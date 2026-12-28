@@ -1,4 +1,5 @@
 /** Code formatters, minifiers and validators. Libraries load on first use. */
+import { countOf } from '@/lib/i18n/count'
 import type { Field, Result, Specs } from '../shell/spec'
 import { bool, num, str } from '../shell/spec'
 import { minifyCss, minifyHtml } from './minify'
@@ -134,8 +135,8 @@ export const CODE_SPECS: Specs = {
       }
       return {
         verdict: ok
-          ? { ok: true, title: `Valid YAML: ${docs.length} document${docs.length === 1 ? '' : 's'}.`, detail }
-          : { ok: false, title: `${errors.length} error${errors.length === 1 ? '' : 's'} found.`, detail: 'The first error is often the cause of the others.' },
+          ? { ok: true, title: `Valid YAML with ${countOf(docs.length, 'document', 'documents')}.`, detail }
+          : { ok: false, title: `${countOf(errors.length, 'error', 'errors')} found.`, detail: 'The first error is often the cause of the others.' },
         rows,
         text: ok ? `Valid YAML. ${detail}` : errors.map((e) => e.message).join('\n\n'),
       }

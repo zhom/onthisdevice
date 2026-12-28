@@ -15,6 +15,7 @@
  *   5. File helpers    — chunked hashing and byte-exact file comparison.
  */
 
+import { countOf } from '@/lib/i18n/count'
 import { hashFile as hashInEngine } from '@/lib/engine/hash'
 import { run } from '@/lib/engine/pool'
 import { nextFrame } from '@/lib/utils'
@@ -238,23 +239,18 @@ const DAY = 86400
 const MONTH = 2629800
 const YEAR = 31557600
 
-function plural(value: number, unit: string): string {
-  const rounded = Math.round(value)
-  return `${rounded.toLocaleString()} ${unit}${rounded === 1 ? '' : 's'}`
-}
-
 /** Human crack times, deliberately vague at the extremes rather than falsely precise. */
 export function formatDuration(seconds: number): string {
   if (!Number.isFinite(seconds)) return 'practically never'
   if (seconds < 1e-3) return 'instantly'
   if (seconds < 1) return 'under a second'
-  if (seconds < MINUTE) return plural(seconds, 'second')
-  if (seconds < HOUR) return plural(seconds / MINUTE, 'minute')
-  if (seconds < DAY) return plural(seconds / HOUR, 'hour')
-  if (seconds < MONTH) return plural(seconds / DAY, 'day')
-  if (seconds < YEAR) return plural(seconds / MONTH, 'month')
+  if (seconds < MINUTE) return countOf(Math.round(seconds), 'second', 'seconds')
+  if (seconds < HOUR) return countOf(Math.round(seconds / MINUTE), 'minute', 'minutes')
+  if (seconds < DAY) return countOf(Math.round(seconds / HOUR), 'hour', 'hours')
+  if (seconds < MONTH) return countOf(Math.round(seconds / DAY), 'day', 'days')
+  if (seconds < YEAR) return countOf(Math.round(seconds / MONTH), 'month', 'months')
   const years = seconds / YEAR
-  if (years < 1000) return plural(years, 'year')
+  if (years < 1000) return countOf(Math.round(years), 'year', 'years')
   if (years < 1e6) return `${Math.round(years / 1000).toLocaleString()} thousand years`
   if (years < 1e9) return `${Math.round(years / 1e6).toLocaleString()} million years`
   if (years < 1e12) return `${Math.round(years / 1e9).toLocaleString()} billion years`

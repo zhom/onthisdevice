@@ -299,7 +299,7 @@ export default function RandomStringGenerator() {
         <ErrorNote title="Nothing to generate from" message={error} />
       ) : (
         <ToolPanel
-          title={values.length === 1 ? 'Your random string' : `${countOf(values.length, 'random string', 'random strings')}`}
+          title={values.length === 1 ? 'Your random string' : countOf(values.length, 'random string', 'random strings')}
           footer={
             <>
               <SecretCopyButton

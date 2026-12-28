@@ -20,34 +20,34 @@ export interface MimeEntry {
 
 export const MIME_TYPES: MimeEntry[] = [
   // text
-  { mime: 'text/plain', extensions: ['txt', 'log', 'text'], name: 'Plain text', group: 'text', note: 'Add `; charset=utf-8`. Without it, browsers guess, and old ones guess Latin-1.' },
+  { mime: 'text/plain', extensions: ['txt', 'log', 'text'], name: 'Plain text', group: 'text', note: 'Add `; charset=utf-8`. Without it, some browsers use Latin-1.' },
   { mime: 'text/html', extensions: ['html', 'htm'], name: 'HTML document', group: 'text' },
-  { mime: 'text/css', extensions: ['css'], name: 'Cascading style sheet', group: 'text', note: 'Serving CSS as text/plain makes browsers refuse it under X-Content-Type-Options: nosniff.' },
-  { mime: 'text/javascript', extensions: ['js', 'mjs'], name: 'JavaScript', group: 'text', note: 'The IANA-registered type. application/javascript is obsolete but still widely accepted.' },
-  { mime: 'text/csv', extensions: ['csv'], name: 'Comma-separated values', group: 'text', note: 'Excel opens text/csv inline; add Content-Disposition: attachment to force a download.' },
+  { mime: 'text/css', extensions: ['css'], name: 'Cascading style sheet', group: 'text', note: 'With X-Content-Type-Options: nosniff, browsers refuse CSS that is served as text/plain.' },
+  { mime: 'text/javascript', extensions: ['js', 'mjs'], name: 'JavaScript', group: 'text', note: 'The registered type. application/javascript is obsolete but still works.' },
+  { mime: 'text/csv', extensions: ['csv'], name: 'Comma-separated values', group: 'text', note: 'To force a download, add Content-Disposition: attachment.' },
   { mime: 'text/markdown', extensions: ['md', 'markdown'], name: 'Markdown', group: 'text' },
   { mime: 'text/calendar', extensions: ['ics'], name: 'iCalendar', group: 'text' },
   { mime: 'text/vcard', extensions: ['vcf'], name: 'vCard contact', group: 'text' },
-  { mime: 'text/xml', extensions: ['xml'], name: 'XML (human-readable)', group: 'text', note: 'Prefer application/xml unless the document is genuinely meant to be read as text.' },
+  { mime: 'text/xml', extensions: ['xml'], name: 'XML (human-readable)', group: 'text', note: 'Use application/xml unless people will read the document as text.' },
   { mime: 'text/tab-separated-values', extensions: ['tsv'], name: 'Tab-separated values', group: 'text' },
-  { mime: 'text/event-stream', extensions: [], name: 'Server-sent events', group: 'text', note: 'Must not be buffered by a proxy or the stream never arrives.' },
+  { mime: 'text/event-stream', extensions: [], name: 'Server-sent events', group: 'text', note: 'A proxy must not buffer it, or the stream does not arrive.' },
 
   // image
-  { mime: 'image/jpeg', extensions: ['jpg', 'jpeg', 'jpe'], name: 'JPEG image', group: 'image', note: 'image/jpg is not a real type. Some servers send it, but it is wrong.' },
+  { mime: 'image/jpeg', extensions: ['jpg', 'jpeg', 'jpe'], name: 'JPEG image', group: 'image', note: 'image/jpg is not a registered type.' },
   { mime: 'image/png', extensions: ['png'], name: 'PNG image', group: 'image' },
   { mime: 'image/gif', extensions: ['gif'], name: 'GIF image', group: 'image' },
   { mime: 'image/webp', extensions: ['webp'], name: 'WebP image', group: 'image' },
   { mime: 'image/avif', extensions: ['avif'], name: 'AVIF image', group: 'image' },
-  { mime: 'image/svg+xml', extensions: ['svg'], name: 'SVG vector image', group: 'image', note: 'SVG can contain script. Serve user-uploaded SVG from a separate origin or with a strict CSP.' },
-  { mime: 'image/x-icon', extensions: ['ico'], name: 'Windows icon', group: 'image', note: 'image/vnd.microsoft.icon is the registered type; image/x-icon is what everything sends.' },
+  { mime: 'image/svg+xml', extensions: ['svg'], name: 'SVG vector image', group: 'image', note: 'SVG can contain scripts. Serve SVG files from users from a separate origin or with a strict CSP.' },
+  { mime: 'image/x-icon', extensions: ['ico'], name: 'Windows icon', group: 'image', note: 'image/vnd.microsoft.icon is the registered type, but most servers send image/x-icon.' },
   { mime: 'image/bmp', extensions: ['bmp'], name: 'Bitmap image', group: 'image' },
   { mime: 'image/tiff', extensions: ['tif', 'tiff'], name: 'TIFF image', group: 'image' },
-  { mime: 'image/heic', extensions: ['heic'], name: 'HEIC image', group: 'image', note: 'iPhone default. Only Safari decodes it natively.' },
+  { mime: 'image/heic', extensions: ['heic'], name: 'HEIC image', group: 'image', note: 'The iPhone default. Only Safari shows it directly.' },
   { mime: 'image/apng', extensions: ['apng'], name: 'Animated PNG', group: 'image' },
 
   // audio
-  { mime: 'audio/mpeg', extensions: ['mp3'], name: 'MP3 audio', group: 'audio', note: 'Not audio/mp3. That type does not exist.' },
-  { mime: 'audio/wav', extensions: ['wav'], name: 'WAV audio', group: 'audio', note: 'audio/x-wav and audio/wave also appear in the wild.' },
+  { mime: 'audio/mpeg', extensions: ['mp3'], name: 'MP3 audio', group: 'audio', note: 'audio/mp3 is not a registered type.' },
+  { mime: 'audio/wav', extensions: ['wav'], name: 'WAV audio', group: 'audio', note: 'Some servers send audio/x-wav or audio/wave.' },
   { mime: 'audio/ogg', extensions: ['ogg', 'oga'], name: 'Ogg audio', group: 'audio' },
   { mime: 'audio/webm', extensions: ['weba'], name: 'WebM audio', group: 'audio' },
   { mime: 'audio/aac', extensions: ['aac'], name: 'AAC audio', group: 'audio' },
@@ -56,7 +56,7 @@ export const MIME_TYPES: MimeEntry[] = [
   { mime: 'audio/opus', extensions: ['opus'], name: 'Opus audio', group: 'audio' },
 
   // video
-  { mime: 'video/mp4', extensions: ['mp4', 'm4v'], name: 'MPEG-4 video', group: 'video', note: 'Add `#t=0.1` or a poster if the first frame is black. That is a container issue, not a MIME one.' },
+  { mime: 'video/mp4', extensions: ['mp4', 'm4v'], name: 'MPEG-4 video', group: 'video', note: 'If the first frame is black, add `#t=0.1` to the URL or set a poster image.' },
   { mime: 'video/webm', extensions: ['webm'], name: 'WebM video', group: 'video' },
   { mime: 'video/quicktime', extensions: ['mov'], name: 'QuickTime video', group: 'video' },
   { mime: 'video/x-msvideo', extensions: ['avi'], name: 'AVI video', group: 'video' },
@@ -65,7 +65,7 @@ export const MIME_TYPES: MimeEntry[] = [
   { mime: 'video/ogg', extensions: ['ogv'], name: 'Ogg video', group: 'video' },
 
   // application / data
-  { mime: 'application/json', extensions: ['json'], name: 'JSON', group: 'application', note: 'No charset parameter is defined. JSON is always UTF-8.' },
+  { mime: 'application/json', extensions: ['json'], name: 'JSON', group: 'application', note: 'It has no charset parameter. JSON is always UTF-8.' },
   { mime: 'application/ld+json', extensions: ['jsonld'], name: 'JSON-LD', group: 'application' },
   { mime: 'application/xml', extensions: ['xml'], name: 'XML', group: 'application' },
   { mime: 'application/pdf', extensions: ['pdf'], name: 'PDF document', group: 'document' },
@@ -74,10 +74,10 @@ export const MIME_TYPES: MimeEntry[] = [
   { mime: 'application/x-tar', extensions: ['tar'], name: 'Tar archive', group: 'archive' },
   { mime: 'application/x-7z-compressed', extensions: ['7z'], name: '7-Zip archive', group: 'archive' },
   { mime: 'application/vnd.rar', extensions: ['rar'], name: 'RAR archive', group: 'archive' },
-  { mime: 'application/octet-stream', extensions: ['bin'], name: 'Arbitrary binary data', group: 'application', note: 'The fallback when nothing is known. Browsers download rather than display it.' },
+  { mime: 'application/octet-stream', extensions: ['bin'], name: 'Arbitrary binary data', group: 'application', note: 'For unknown files. Browsers download it.' },
   { mime: 'application/x-www-form-urlencoded', extensions: [], name: 'URL-encoded form data', group: 'application' },
-  { mime: 'multipart/form-data', extensions: [], name: 'Multipart form data', group: 'application', note: 'Required for file uploads. Never set the boundary yourself; let the client library do it.' },
-  { mime: 'application/wasm', extensions: ['wasm'], name: 'WebAssembly module', group: 'application', note: 'Required for WebAssembly.instantiateStreaming(); the wrong type makes it fall back or fail.' },
+  { mime: 'multipart/form-data', extensions: [], name: 'Multipart form data', group: 'application', note: 'For file uploads. Do not set the boundary yourself, because the client library does it.' },
+  { mime: 'application/wasm', extensions: ['wasm'], name: 'WebAssembly module', group: 'application', note: 'WebAssembly.instantiateStreaming() needs this type.' },
   { mime: 'application/manifest+json', extensions: ['webmanifest'], name: 'Web app manifest', group: 'application' },
   { mime: 'application/rss+xml', extensions: ['rss'], name: 'RSS feed', group: 'application' },
   { mime: 'application/atom+xml', extensions: ['atom'], name: 'Atom feed', group: 'application' },
@@ -99,10 +99,10 @@ export const MIME_TYPES: MimeEntry[] = [
 
   // fonts
   { mime: 'font/woff', extensions: ['woff'], name: 'WOFF font', group: 'font' },
-  { mime: 'font/woff2', extensions: ['woff2'], name: 'WOFF2 font', group: 'font', note: 'The only web font format worth serving in 2026. Every current browser supports it.' },
+  { mime: 'font/woff2', extensions: ['woff2'], name: 'WOFF2 font', group: 'font', note: 'Every current browser supports it, so you do not need other font formats.' },
   { mime: 'font/ttf', extensions: ['ttf'], name: 'TrueType font', group: 'font' },
   { mime: 'font/otf', extensions: ['otf'], name: 'OpenType font', group: 'font' },
-  { mime: 'application/vnd.ms-fontobject', extensions: ['eot'], name: 'Embedded OpenType', group: 'font', note: 'Internet Explorer only. Safe to drop.' },
+  { mime: 'application/vnd.ms-fontobject', extensions: ['eot'], name: 'Embedded OpenType', group: 'font', note: 'Internet Explorer only. You can leave it out.' },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -261,7 +261,7 @@ export function buildAsciiTable(): AsciiRow[] {
         bin,
         char: '–',
         description:
-          'Unassigned in Latin-1 (C1 control range). Windows-1252 puts typographic characters here, which is where “smart quote” mojibake comes from.',
+          'Unassigned in Latin-1 (C1 control range). Windows-1252 has curly quotes and dashes here.',
         group: 'extended',
       })
       continue
@@ -294,16 +294,16 @@ export interface EntityRow {
 
 const raw: [string, string[], string, EntityRow['group']][] = [
   ['&', ['amp'], 'Ampersand: must be escaped in HTML and XML text and attribute values', 'reserved'],
-  ['<', ['lt'], 'Less-than: must be escaped or the parser starts a tag', 'reserved'],
-  ['>', ['gt'], 'Greater-than: escape it for symmetry and to avoid "]]>" edge cases', 'reserved'],
+  ['<', ['lt'], 'Less-than: must be escaped, because it starts a tag', 'reserved'],
+  ['>', ['gt'], 'Greater-than: usually escaped, required after "]]"', 'reserved'],
   ['"', ['quot'], 'Double quote: must be escaped inside a double-quoted attribute', 'reserved'],
-  ["'", ['apos', '#39'], "Apostrophe: &apos; is HTML5 and XML; use &#39; for HTML4 compatibility", 'reserved'],
-  [' ', ['nbsp'], 'Non-breaking space: prevents a line break and collapses differently from a normal space', 'space'],
+  ["'", ['apos', '#39'], 'Apostrophe: &apos; works in HTML5 and XML. For HTML4, use &#39;', 'reserved'],
+  [' ', ['nbsp'], 'Non-breaking space: prevents a line break', 'space'],
   [' ', ['ensp'], 'En space: the width of an n', 'space'],
   [' ', ['emsp'], 'Em space: the width of an m', 'space'],
   [' ', ['thinsp'], 'Thin space: used before French punctuation and inside numbers', 'space'],
   ['‌', ['zwnj'], 'Zero-width non-joiner: stops two characters forming a ligature', 'space'],
-  ['‍', ['zwj'], 'Zero-width joiner: forces a ligature; also glues emoji sequences together', 'space'],
+  ['‍', ['zwj'], 'Zero-width joiner: forces a join, also in emoji sequences', 'space'],
   ['–', ['ndash'], 'En dash: number ranges such as 1914–1918', 'punctuation'],
   ['—', ['mdash'], 'Em dash: a parenthetical break in a sentence', 'punctuation'],
   ['‘', ['lsquo'], 'Left single quotation mark', 'punctuation'],
@@ -313,7 +313,7 @@ const raw: [string, string[], string, EntityRow['group']][] = [
   ['„', ['bdquo'], 'Double low-9 quotation mark: opening quote in German', 'punctuation'],
   ['«', ['laquo'], 'Left-pointing double angle quotation mark: French guillemet', 'punctuation'],
   ['»', ['raquo'], 'Right-pointing double angle quotation mark', 'punctuation'],
-  ['…', ['hellip'], 'Horizontal ellipsis: one character, not three full stops', 'punctuation'],
+  ['…', ['hellip'], 'Horizontal ellipsis: one character', 'punctuation'],
   ['·', ['middot'], 'Middle dot: a separator in breadcrumbs and bylines', 'punctuation'],
   ['•', ['bull'], 'Bullet', 'punctuation'],
   ['†', ['dagger'], 'Dagger: first footnote mark', 'punctuation'],

@@ -88,9 +88,9 @@ export function runToService(cmd: string): { name: string; service: Service; not
     else if (/^-[dit]+$/.test(w)) {
       if (w.includes('i')) s.stdin_open = true
       if (w.includes('t')) s.tty = true
-    } else if (w === '--rm') notes.push('--rm has no Compose equivalent; docker compose down removes containers.')
+    } else if (w === '--rm') notes.push('--rm has no Compose equivalent. docker compose down removes containers.')
     else if (w === '-d' || w === '--detach') continue
-    else if (w === '-P' || w === '--publish-all') notes.push('--publish-all has no Compose equivalent; list the ports.')
+    else if (w === '-P' || w === '--publish-all') notes.push('--publish-all has no Compose equivalent. List the ports.')
     else if (w === '--network-alias') notes.push(`--network-alias ${val}: add it under networks.<name>.aliases.`)
     else if (w === '--ip') notes.push(`--ip ${val}: add it under networks.<name>.ipv4_address.`)
     else notes.push(`${w} is not converted.`)

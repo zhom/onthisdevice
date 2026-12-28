@@ -218,7 +218,7 @@ export default function PinGenerator() {
       </PrivacyNotice>
 
       <ToolPanel
-        title={pins.length === 1 ? 'Your PIN' : `${pins.length} PINs`}
+        title={pins.length === 1 ? 'Your PIN' : countOf(pins.length, 'PIN', 'PINs')}
         description="When a code matches a weak pattern, the tool draws a new one, so every allowed code is equally likely."
       >
         {pins.length === 1 ? (

@@ -414,7 +414,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
 
         {!rangeResult.error && rangeResult.blocks.length > 0 ? (
           <ToolPanel
-            title={`${rangeResult.blocks.length} block${rangeResult.blocks.length === 1 ? '' : 's'}`}
+            title={countOf(rangeResult.blocks.length, 'block', 'blocks')}
             description={`Covering ${countOf(rangeResult.total, 'address', 'addresses')}.`}
             footer={
               <CopyButton

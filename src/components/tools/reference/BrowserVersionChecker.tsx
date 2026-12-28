@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { CircleCheck, Info, TriangleAlert } from 'lucide-react'
@@ -112,7 +113,7 @@ export default function BrowserVersionChecker() {
         : status === 'behind'
           ? safari
             ? 'is out of date'
-            : `is ${verdict.behind} version${verdict.behind === 1 ? '' : 's'} behind`
+            : `is ${countOf(verdict.behind, 'version', 'versions')} behind`
           : status === 'newer'
             ? 'is newer than the latest stable release (beta or developer build)'
             : 'could not be compared'

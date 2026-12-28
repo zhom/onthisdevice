@@ -227,7 +227,7 @@ function NumbersMode() {
 
       {results.length > 0 ? (
         <ToolPanel
-          title={`${results.length} number${results.length === 1 ? '' : 's'}`}
+          title={countOf(results.length, 'number', 'numbers')}
           footer={
             <>
               <CopyButton value={asLines} label="Copy one per line" />

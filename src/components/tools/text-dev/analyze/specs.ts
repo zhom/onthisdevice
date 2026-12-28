@@ -1,4 +1,5 @@
 /** Text analysis tools: frequency, counters, readability, reading time, palindromes. */
+import { countOf } from '@/lib/i18n/count'
 import { countWords, formatDuration, splitSentences } from '@/components/tools/text/text-core'
 import type { Specs } from '../shell/spec'
 import { bool, num, str } from '../shell/spec'
@@ -164,7 +165,7 @@ export const ANALYZE_SPECS: Specs = {
           { label: 'Syllables per word', value: round(r.syllables / r.words, 2) },
         ],
         table: { head: ['Index', 'Score', 'Meaning'], rows: indices.map(([n, s, m]) => [n, round(s), m]) },
-        rows: r.longest.slice(0, 3).map((l, i) => ({ label: `Long sentence ${i + 1} (${l.words} words)`, value: l.sentence })),
+        rows: r.longest.slice(0, 3).map((l, i) => ({ label: `Long sentence ${i + 1} (${countOf(l.words, 'word', 'words')})`, value: l.sentence })),
         text: [
           ...indices.map(([n, s, m]) => `${n}: ${round(s)} (${m})`),
           `Words: ${r.words}, sentences: ${r.sentences}, syllables: ${r.syllables}, words of 3+ syllables: ${r.complex}`,
@@ -206,7 +207,7 @@ export const ANALYZE_SPECS: Specs = {
   'palindrome-checker': {
     input: { label: 'Words or phrases, one per line', sample: 'A man, a plan, a canal: Panama\nracecar\nWas it a car or a cat I saw?\nhello\nÉsope reste ici et se repose' },
     output: { label: 'Results', filename: 'palindromes.txt' },
-    fields: [{ kind: 'toggle', id: 'strict', label: 'Exact characters only', default: false, hint: 'Off ignores case, spaces, punctuation and accents, as palindromes usually do.' }],
+    fields: [{ kind: 'toggle', id: 'strict', label: 'Exact characters only', default: false, hint: 'When off, case, spaces, punctuation and accents do not count, as is usual for palindromes.' }],
     run: (input, v) => {
       const strict = bool(v, 'strict')
       const lines = splitLines(input).filter((l) => l.trim() !== '')
@@ -217,8 +218,8 @@ export const ANALYZE_SPECS: Specs = {
       return {
         verdict:
           results.length === 1
-            ? { ok: first.ok, title: first.ok ? 'This is a palindrome.' : 'This is not a palindrome.', detail: first.ok ? 'It reads the same backwards.' : `Backwards it reads: ${[...first.line].reverse().join('')}` }
-            : { ok: yes > 0, title: `${yes} of ${results.length} lines are palindromes.` },
+            ? { ok: first.ok, title: first.ok ? 'This is a palindrome.' : 'This is not a palindrome.', detail: first.ok ? 'It reads the same backwards.' : `Read backwards: ${[...first.line].reverse().join('')}` }
+            : { ok: yes > 0, title: `${countOf(yes, 'line is a palindrome', 'lines are palindromes')} out of ${results.length}.` },
         table: results.length > 1 ? { head: ['Line', 'Palindrome'], rows: results.map((r) => [r.line, r.ok ? 'Yes' : 'No']) } : undefined,
         rows: longest.length > 2 ? [{ label: 'Longest palindrome inside', value: longest }] : undefined,
         text: results.map((r) => `${r.ok ? 'yes' : 'no'}\t${r.line}`).join('\n'),

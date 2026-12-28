@@ -438,7 +438,7 @@ export default function DevEncodeBinary({
                     {grouped ? groupBits(number.binary, 4) : number.binary}
                   </span>
                 }
-                hint={`${number.bitLength} bit${number.bitLength === 1 ? '' : 's'}`}
+                hint={countOf(number.bitLength, 'bit', 'bits')}
                 emphasis
               />
               <ResultStat

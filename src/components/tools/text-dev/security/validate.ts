@@ -96,7 +96,7 @@ export function checkIban(input: string): IbanCheck {
   const spec = IBAN_LENGTHS[cc]
   if (!/^[A-Z]{2}\d{2}[A-Z0-9]+$/.test(iban)) problems.push('An IBAN starts with two letters and two digits, followed by letters and digits.')
   if (!spec) problems.push(`${cc} is not a country that uses IBANs.`)
-  else if (iban.length !== spec[0]) problems.push(`${spec[1]} IBANs have ${spec[0]} characters; this one has ${iban.length}.`)
+  else if (iban.length !== spec[0]) problems.push(`${spec[1]} IBANs have ${spec[0]} characters, and this one has ${iban.length}.`)
   if (problems.length === 0 && ibanMod97(iban) !== 1) problems.push('The check digits do not match. A character is wrong or two are swapped.')
   return { iban, country: spec?.[1] ?? cc, valid: problems.length === 0, problems, checkDigits: iban.slice(2, 4), bban: iban.slice(4) }
 }
@@ -166,7 +166,7 @@ export function validateCard(input: string): CardCheck {
   const net = networkOf(digits)
   const luhn = /^\d+$/.test(digits) && luhnValid(digits)
   if (!net) problems.push('The first digits do not belong to a known card network.')
-  else if (!net.lengths.includes(digits.length)) problems.push(`${net.name} numbers have ${net.lengths.join(', ')} digits; this one has ${digits.length}.`)
+  else if (!net.lengths.includes(digits.length)) problems.push(`${net.name} numbers have ${net.lengths.join(', ')} digits, and this one has ${digits.length}.`)
   if (/^\d+$/.test(digits) && !luhn) problems.push('The check digit is wrong (Luhn check fails). A digit is mistyped.')
   const masked = digits.length > 10 ? `${digits.slice(0, 6)}${'•'.repeat(digits.length - 10)}${digits.slice(-4)}` : digits
   return { masked: masked.replace(/(.{4})(?=.)/g, '$1 '), network: net?.name ?? 'Unknown', length: digits.length, luhn, valid: problems.length === 0, problems }

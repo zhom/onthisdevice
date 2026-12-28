@@ -54,10 +54,10 @@ export function evaluateCsp(csp: Map<string, string[]>): Finding[] {
   const style = FETCH_FALLBACK(csp, 'style-src')
   if (style?.includes("'unsafe-inline'")) add('Low', 'style-src', "'unsafe-inline' in style-src allows injected styles, which can leak data through CSS selectors.")
   if (!csp.has('default-src')) add('Low', 'default-src', 'No default-src: fetch directives that are not set allow every source.')
-  if (csp.has('report-uri') && !csp.has('report-to')) add('Info', 'report-uri', 'report-uri is deprecated. Add report-to as well; browsers that support it use it instead.')
+  if (csp.has('report-uri') && !csp.has('report-to')) add('Info', 'report-uri', 'report-uri is deprecated. Also add report-to, which newer browsers use.')
   if (!csp.has('upgrade-insecure-requests') && !csp.has('block-all-mixed-content')) add('Info', 'upgrade-insecure-requests', 'upgrade-insecure-requests would load http: resources over https.')
   const known = new Set(['default-src', 'script-src', 'script-src-elem', 'script-src-attr', 'style-src', 'style-src-elem', 'style-src-attr', 'img-src', 'font-src', 'connect-src', 'media-src', 'object-src', 'frame-src', 'child-src', 'worker-src', 'manifest-src', 'base-uri', 'form-action', 'frame-ancestors', 'upgrade-insecure-requests', 'block-all-mixed-content', 'report-uri', 'report-to', 'sandbox', 'require-trusted-types-for', 'trusted-types', 'fenced-frame-src', 'webrtc'])
-  for (const k of csp.keys()) if (!known.has(k)) add('Medium', k, `${k} is not a CSP directive. Check the spelling; browsers ignore it.`)
+  for (const k of csp.keys()) if (!known.has(k)) add('Medium', k, `${k} is not a CSP directive, and browsers ignore it. Check the spelling.`)
   const order: Severity[] = ['High', 'Medium', 'Low', 'Info']
   return f.sort((a, b) => order.indexOf(a.severity) - order.indexOf(b.severity))
 }

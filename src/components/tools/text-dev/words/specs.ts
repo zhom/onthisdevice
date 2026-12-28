@@ -1,4 +1,5 @@
 /** Word tools over the word data: dictionary, thesaurus, rhymes, syllables and word game solvers. */
+import { countOf } from '@/lib/i18n/count'
 import type { Result, Specs } from '../shell/spec'
 import { bool, num, str } from '../shell/spec'
 import {
@@ -53,7 +54,7 @@ export const WORD_SPECS: Specs = {
     run: async (input) => {
       const w = word1(input)
       const hit = await lookup(w)
-      if (!hit) return { verdict: { ok: false, title: `No entry for "${w}".`, detail: 'Check the spelling, or try the base form of the word: run instead of running.' } }
+      if (!hit) return { verdict: { ok: false, title: `No entry for "${w}".`, detail: 'Check the spelling, or try the base form of the word: run, not running.' } }
       const pron = (await cmu()).get(hit.lemma.replace(/ /g, ''))?.[0]
       return {
         rows: [
@@ -80,7 +81,7 @@ export const WORD_SPECS: Specs = {
         rows: ants.length ? [{ label: 'Antonyms (opposites)', value: ants.join(', ') }] : undefined,
         table: { head: ['Meaning', 'Synonyms'], rows: senses.map((s) => [`(${s[0]}) ${s[1]}`, s[3].join(', ')]) },
         text: `Synonyms of ${hit.lemma}: ${all.join(', ') || 'none'}\nAntonyms: ${ants.join(', ') || 'none'}`,
-        note: senses.length === 0 ? 'WordNet lists no synonyms for this word; its meanings are shown in the dictionary.' : undefined,
+        note: senses.length === 0 ? 'WordNet lists no synonyms for this word. The dictionary shows its meanings.' : undefined,
       }
     },
   },
@@ -92,7 +93,7 @@ export const WORD_SPECS: Specs = {
       const hit = await lookup(w)
       const ants = hit?.entry.a ?? []
       if (ants.length === 0) return { verdict: { ok: false, title: `No antonyms found for "${w}".`, detail: 'Antonyms are recorded mainly for adjectives. Try the thesaurus for related words.' } }
-      return { stats: [{ label: 'Antonyms', value: ants.length }], text: ants.join('\n'), note: 'The first ones are direct opposites; later ones are opposites of words with a similar meaning.' }
+      return { stats: [{ label: 'Antonyms', value: ants.length }], text: ants.join('\n'), note: 'The first ones are direct opposites. The others are opposites of words with a similar meaning.' }
     },
   },
   'rhyme-finder': {
@@ -120,7 +121,7 @@ export const WORD_SPECS: Specs = {
       return {
         stats: [{ label: 'Rhymes', value: found.size }, { label: 'Rhyme sound', value: [...targets].join(' / ') }],
         table: { head: ['Syllables', 'Words'], rows: keys.map((k) => [k, (bySyl.get(k) ?? []).slice(0, 80).join(', ')]) },
-        text: keys.map((k) => `${k} syllable${k === 1 ? '' : 's'}: ${(bySyl.get(k) ?? []).join(', ')}`).join('\n'),
+        text: keys.map((k) => `${countOf(k, 'syllable', 'syllables')}: ${(bySyl.get(k) ?? []).join(', ')}`).join('\n'),
         note: found.size === 0 ? `Nothing rhymes perfectly with "${w}" in the dictionary. Turn off Common words only to see rare words.` : undefined,
       }
     },
@@ -202,7 +203,7 @@ export const WORD_SPECS: Specs = {
         stats: [{ label: 'Words', value: found.length }, { label: 'Best', value: found[0] ? `${found[0].w} (${found[0].s})` : '–' }],
         table: { head: ['Word', 'Letters', 'Points'], rows: found.slice(0, MAX).map((x) => [x.w, x.w.length, x.s]) },
         text: found.map((x) => `${x.w}\t${x.s}`).join('\n'),
-        note: 'Points are tile values without board bonuses; using all 7 tiles adds 50. The list is a general English word list, so check a disputed word in an official word list.',
+        note: 'Points are tile values without board bonuses. Using all 7 tiles adds 50. The list is a general English word list, so check a disputed word in an official word list.',
       }
     },
   },
@@ -315,7 +316,7 @@ export const WORD_SPECS: Specs = {
         stats: [{ label: 'Quotes found', value: hits.length }, { label: 'Authors', value: new Set(hits.map((h) => h[1])).size }],
         table: { head: ['Quote', 'Author'], rows: hits.slice(0, 200).map(([t, a]) => [t, a]) },
         text: hits.map(([t, a]) => `"${t}"\n- ${a}`).join('\n\n'),
-        note: hits.length === 0 ? 'No quotes found. Try a shorter word or another spelling.' : 'Attributions come from the source collections and are not checked; famous quotes are often misattributed.',
+        note: hits.length === 0 ? 'No quotes found. Try a shorter word or another spelling.' : 'Attributions come from the source collections and are not checked. Famous quotes are often misattributed.',
       }
     },
   },

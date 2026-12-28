@@ -1,4 +1,5 @@
 /** Developer encoders, decoders, parsers and ID tools. */
+import { countOf } from '@/lib/i18n/count'
 import type { Field, Result, Row, Specs, Values } from '../shell/spec'
 import { bool, num, pick, str } from '../shell/spec'
 import { parseJson } from '../data/convert'
@@ -480,7 +481,7 @@ export const ENCODE_SPECS: Specs = {
     input: { label: 'Snowflake IDs, one per line', sample: '1541815603606036480\n1288834974657', mono: true, rows: 4 },
     output: { label: 'Timestamps', filename: 'snowflakes.txt' },
     fields: [
-      { kind: 'choice', id: 'epoch', label: 'Epoch', default: SNOWFLAKE_EPOCHS[0].value, choices: SNOWFLAKE_EPOCHS, hint: 'Each service counts from its own start time. Pick the one that gives a sensible date.' },
+      { kind: 'choice', id: 'epoch', label: 'Epoch', default: SNOWFLAKE_EPOCHS[0].value, choices: SNOWFLAKE_EPOCHS, hint: 'Each service counts from its own start time. Pick the one that gives a likely date.' },
       { kind: 'text', id: 'custom', label: 'Custom epoch (ms, overrides the list)', default: '', mono: true, placeholder: '1288834974657' },
     ],
     run: (input, v) => {
@@ -640,7 +641,7 @@ docker run -d --name web -p 8080:80 --network backend \\
       const high = findings.filter((x) => x.severity === 'High').length
       const medium = findings.filter((x) => x.severity === 'Medium').length
       return {
-        verdict: { ok: high === 0, title: high ? `${high} high-risk problem${high === 1 ? '' : 's'} found.` : medium ? `No high-risk problems; ${medium} to review.` : 'No serious problems found.', detail: 'A policy protects only as much as its weakest script source.' },
+        verdict: { ok: high === 0, title: high ? `${countOf(high, 'high-risk problem', 'high-risk problems')} found.` : medium ? `No high-risk problems. ${countOf(medium, 'medium-risk problem', 'medium-risk problems')} to review.` : 'No serious problems found.', detail: 'One weak script source can defeat the whole policy.' },
         table: { head: ['Severity', 'Directive', 'Finding'], rows: findings.map((x) => [x.severity, x.directive, x.text]) },
         rows: [...csp].map(([k, vals]) => ({ label: k, value: vals.join(' ') })),
         text: findings.map((x) => `[${x.severity}] ${x.directive}: ${x.text}`).join('\n'),

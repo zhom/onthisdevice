@@ -163,7 +163,7 @@ export const GENERATE_SPECS: Specs = {
       const f = await fake(v)
       const rows = times(num(v, 'count'), () => [f.location.streetAddress(bool(v, 'secondary')), f.location.city(), f.location.state({ abbreviated: true }), f.location.zipCode('#####'), 'United States'])
       const head = ['street', 'city', 'state', 'zip', 'country']
-      return { table: asTable(head, rows), text: Papa.unparse({ fields: head, data: rows }, { newline: '\n' }), note: 'Fictional addresses in the US format. They may match real streets by chance; do not send mail to them.' }
+      return { table: asTable(head, rows), text: Papa.unparse({ fields: head, data: rows }, { newline: '\n' }), note: 'Fictional addresses in the US format. Some may match a real street by chance, so do not send mail to them.' }
     },
   },
   'random-email-generator': {

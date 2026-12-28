@@ -32,7 +32,7 @@ function formatDigest(hex: string, v: Values): string {
 
 function hashSpec(label: string, digest: (data: Uint8Array, v: Values) => Promise<string>, fields: Field[] = []): Spec {
   return {
-    input: { label: 'Text to hash', sample: 'The quick brown fox jumps over the lazy dog', hint: 'The text is hashed as UTF-8 bytes, exactly as typed, including spaces and line breaks.' },
+    input: { label: 'Text to hash', sample: 'The quick brown fox jumps over the lazy dog', hint: 'The text is hashed as UTF-8 bytes, including spaces and line breaks.' },
     output: { label, filename: 'hash.txt', rows: 3 },
     fields: [...fields, FORMAT],
     run: async (input, v) => {
@@ -53,7 +53,7 @@ const bits = (id: string, label: string, options: number[], def: number): Field 
 
 const salt = (n = 16) => crypto.getRandomValues(new Uint8Array(n))
 
-const PASSWORD = { label: 'Password', sample: 'correct horse battery staple', rows: 2, hint: 'Hashing runs on this device. The password is not stored or sent.' }
+const PASSWORD = { label: 'Password', sample: 'correct horse battery staple', rows: 2, hint: 'The password is not saved.' }
 
 async function timed<T>(f: () => Promise<T>): Promise<{ value: T; ms: number }> {
   const t = performance.now()
@@ -61,7 +61,7 @@ async function timed<T>(f: () => Promise<T>): Promise<{ value: T; ms: number }> 
   return { value, ms: Math.round(performance.now() - t) }
 }
 
-const KEY_HINT = 'Keys are made with the WebCrypto API of your browser from its secure random source. They exist only in this tab until you copy or download them.'
+const KEY_HINT = 'The WebCrypto API of your browser makes the keys. The page does not save them.'
 
 function certRows(c: ReturnType<typeof parseCertificate>, sha1: string, sha256: string) {
   const days = Math.floor((c.notAfter.getTime() - Date.now()) / 86_400_000)
@@ -319,7 +319,7 @@ export const SECURITY_SPECS: Specs = {
     },
   },
   'hash-identifier': {
-    input: { label: 'Hash', sample: '$2b$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW\n5d41402abc4b2a76b9719d911017c592', mono: true, rows: 3, hint: 'One hash per line. Only the format is read; nothing is cracked.' },
+    input: { label: 'Hash', sample: '$2b$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW\n5d41402abc4b2a76b9719d911017c592', mono: true, rows: 3, hint: 'One hash per line. The tool reads only the format.' },
     output: { label: 'Report', filename: 'hash-types.txt' },
     run: (input) => {
       const lines = input.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
@@ -537,7 +537,7 @@ export const SECURITY_SPECS: Specs = {
     },
   },
   'credit-card-validator': {
-    input: { label: 'Card numbers, one per line', sample: '4111 1111 1111 1111\n5555 5555 5555 4444\n3782 822463 10005\n4111 1111 1111 1112', mono: true, rows: 4, hint: 'Checked on this device and never sent. Use test numbers when you can.' },
+    input: { label: 'Card numbers, one per line', sample: '4111 1111 1111 1111\n5555 5555 5555 4444\n3782 822463 10005\n4111 1111 1111 1112', mono: true, rows: 4, hint: 'The numbers stay in this tab. Use test numbers when you can.' },
     output: { label: 'Results', filename: 'cards.txt' },
     run: (input) => {
       const lines = input.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
