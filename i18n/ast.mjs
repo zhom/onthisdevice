@@ -44,6 +44,7 @@ const CODE_KEYS = new Set([
 /** Data keys whose value is shown even when it is one lowercase word, such as a unit or a column name. */
 const WORD_KEYS = new Set(['caption', 'heading', 'label', 'noun', 'sub', 'suffix', 'title', 'unit', 'what'])
 const ONE_WORD = /^(?:\d+ )?\p{L}[\p{L}’'-]{2,}$/u
+const CODE = /[<>{}\\]|;(?!\s)|=>/
 /** Keys and names of the lines of a calculation. */
 const LINES = /^(?:steps|working)$/
 /** A whole word between the values of a built string: not a unit such as "km", a call or an id. */
@@ -51,7 +52,11 @@ const WORD = /(?<![\p{L}\d_./@-])\p{L}\p{Ll}{2,}(?![\p{L}\d_/(-])/u
 /** `${a.label} → ${b.label}`: only signs between names that are shown. */
 const isJoin = (n) => {
   const fixed = n.quasis.map((q) => q.value.cooked ?? '').join('')
-  return / /.test(fixed) && /^[ ,.:;·→=()+–-]+$/.test(fixed) && n.expressions.some((e) => /^(?:label|name|plural|symbol|title)$/.test(e.type === 'MemberExpression' && !e.computed ? e.property.name : e.type === 'Identifier' ? e.name : ''))
+  if (!/ /.test(fixed) || !/^(?:[ ,.:;·→=()×%/&+–-]|(?<!\p{L})(?:mg|g|kg|ml|oz|cm|in|ft|k?W|[KMG]?B)(?!\p{L}))+$/u.test(fixed)) return false
+  return n.expressions.some((e) => {
+    const own = e.type === 'CallExpression' && e.callee.property?.name === 'toLowerCase' ? e.callee.object : e
+    return /^(?:label|name|plural|symbol|title)$/.test(own.type === 'MemberExpression' && !own.computed ? own.property.name : own.type === 'Identifier' ? own.name : '')
+  })
 }
 /** Formulas in words, such as 'rate × regular hours'. Those in symbols stay as they are. */
 const FORMULA_KEYS = new Set(['expr', 'formula', 'general'])
@@ -96,7 +101,7 @@ export function isProse(s) {
 }
 
 /** A string that a program reads: CSS, a filter graph, a path, a query, markup. */
-const CODE_LIKE = /[<>{};\\]|=>|\b\w+=[\w[$]|:\/\/|\b(?:circle|inset|translate\w*|scale\w*|rotate|rgba?|url|calc|matrix|polygon|ellipse|path)\(|sans-serif|monospace|\b\w+\/_?\w+\/|\.(?:xml|rels|json|png)\b|\bpx\b.*\bpx\b.*\bpx\b|\b(?:SELECT|CREATE|INSERT|FROM|WHERE)\b|@media|--|\b(?:const|function|return|null|public|import)\b|&\w+=/
+const CODE_LIKE = /[<>{}\\]|;(?!\s)|=>|\b\w+=[\w[$]|:\/\/|\b(?:circle|inset|translate\w*|scale\w*|rotate|rgba?|url|calc|matrix|polygon|ellipse|path)\(|sans-serif|monospace|\b\w+\/_?\w+\/|\.(?:xml|rels|json|png)\b|\bpx\b.*\bpx\b.*\bpx\b|\b(?:SELECT|CREATE|INSERT|FROM|WHERE)\b|@media|--|\b(?:const|function|return|null|public|import)\b|&\w+=/
 
 /** The fixed parts of a built string make a sentence for people: two words at least. */
 export function isSentence(literals) {
@@ -461,7 +466,7 @@ export function transform(file, source, { slugs = new Set() } = {}) {
     else if ((n.type === 'TemplateLiteral' && n.expressions.length) || n.type === 'BinaryExpression') {
       const list = parts(n)
       const words = list.filter((p) => typeof p === 'string').join(' ')
-      if (list.length > 1 && (/\p{L}{2,}/u.test(words) || (n.type === 'TemplateLiteral' && isJoin(n))) && !/[<>{};]|=>/.test(words)) shown(n, ctx, false)
+      if (list.length > 1 && (/\p{L}{2,}/u.test(words) || (n.type === 'TemplateLiteral' && isJoin(n))) && !CODE.test(words)) shown(n, ctx, false)
       else visit(n, ctx)
     } else visit(n, ctx)
   }
@@ -478,7 +483,7 @@ export function transform(file, source, { slugs = new Set() } = {}) {
   const hasWord = (n) => {
     if (n?.type !== 'TemplateLiteral' || !n.expressions.length || done.has(n)) return false
     const words = n.quasis.map((q) => q.value.cooked ?? '').join(' ')
-    return WORD.test(words) && / /.test(words) && !/[<>{};\\]|=>/.test(words)
+    return WORD.test(words) && / /.test(words) && !CODE.test(words)
   }
 
   /** The lines of a calculation: each is a message of its own. */

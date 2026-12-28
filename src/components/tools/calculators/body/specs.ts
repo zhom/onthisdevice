@@ -380,7 +380,7 @@ export const remaining = (mg: number, hours: number, halfLife: number) => mg * M
 
 const caffeineSpec: Spec = {
   inputs: [
-    select('d', 'Drink', 'coffee', DRINKS.map(([v, l, mg]) => [v, `${l} (${mg} mg)`] as const)),
+    select('d', 'Drink', 'coffee', DRINKS.map(([v, label, mg]) => [v, `${label} (${mg} mg)`] as const)),
     pos('cups', 'How many', '2', undefined, { half: true, max: 20 }),
     num('at', 'Drunk at (24-hour clock)', '15', 'h', { half: true, min: 0, max: 23.99 }),
     num('bed', 'Bedtime (24-hour clock)', '23', 'h', { half: true, min: 0, max: 23.99 }),
@@ -656,7 +656,7 @@ const dogFoodSpec: Spec = {
   inputs: [
     choice('u', 'Units', 'us', [['us', 'Pounds'], ['metric', 'Kilograms']]),
     pos('w', 'Dog’s weight', '45', undefined, { unit: (s) => (isUs(s) ? 'lb' : 'kg'), max: 400 }),
-    select('f', 'Life stage and activity', 'neutered', DOG_FACTORS.map(([v, l, k]) => [v, `${l} (× ${k})`] as const)),
+    select('f', 'Life stage and activity', 'neutered', DOG_FACTORS.map(([v, label, k]) => [v, `${label} (× ${k})`] as const)),
     pos('kcal', 'Calories in the food', '380', 'kcal/cup', { hint: 'On the bag, often 300 to 450 kcal a cup.' }),
   ],
   compute: ({ n, s }) => {

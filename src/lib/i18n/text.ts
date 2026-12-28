@@ -82,6 +82,14 @@ export function t(message: string, ...args: unknown[]): string {
   return args.length ? join(parseMessage(text), args) : text
 }
 
+/** A sentence that is added to another one starts with a space; its message does not. */
+function trimmed(value: string): string | undefined {
+  const own = value.trim()
+  if (!own || own === value) return undefined
+  const text = find(own)
+  return text === null ? undefined : value.replace(own, () => text)
+}
+
 /** "Water" is a label and "water" the same word in a sentence: one message is enough for both. */
 function otherCase(value: string): string | undefined {
   const first = value.charAt(0)
@@ -113,7 +121,7 @@ export function d<T>(value: T): T {
   if (typeof value !== 'string' || !value || isLoading()) return value
   const known = find(value)
   if (known !== null) return known as T
-  const text = current() === ENGLISH ? undefined : (built.get(value)?.() ?? otherCase(value) ?? amount(value))
+  const text = current() === ENGLISH ? undefined : (built.get(value)?.() ?? trimmed(value) ?? otherCase(value) ?? amount(value))
   if (text === undefined) return value
   store.__otdUnsaid?.delete(value)
   // The browser may get this text from the page and never load the module that built it.
