@@ -6,6 +6,7 @@ import SearchRuntime from '@/components/site/search/SearchRuntime.astro'
 import { CATEGORIES, GROUPS, TOOL_COUNT_TEXT, categoryHref, toolsByCategory } from '@/lib/tools'
 import { ogImagePath } from '@/lib/seo'
 import { hasPage } from '@/components/site/pages'
+import { CONTACT_EMAIL, REPO_URL } from '@/lib/site'
 
 interface Props {
   title: string
@@ -78,6 +79,8 @@ const organization = {
   name: 'onthisdevice',
   url: `${SITE.origin}/`,
   logo: { '@type': 'ImageObject', url: new URL('/icons/icon-512.png', SITE).href, width: 512, height: 512 },
+  email: CONTACT_EMAIL,
+  sameAs: [REPO_URL],
 }
 
 const website = {
