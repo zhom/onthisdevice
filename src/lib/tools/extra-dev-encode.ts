@@ -1080,7 +1080,7 @@ export const tools: Tool[] = [
         a: 'AWS reserves five addresses in each subnet: the network address, the router, a DNS resolver, one for future use, and the broadcast address. Azure also reserves five, and Google Cloud four. Cloud mode counts five.',
       },
       {
-        q: 'Is a /31 really usable?',
+        q: 'Is a /31 usable?',
         a: 'Yes, on point-to-point links. RFC 3021 makes both addresses usable, because a link between two nodes needs no broadcast address.',
       },
       {

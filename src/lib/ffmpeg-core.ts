@@ -88,7 +88,7 @@ export const FFMPEG_CORE_BYTES = FFMPEG_CORE_JS_BYTES + FFMPEG_WASM_GZ_BYTES
  */
 export async function fetchCoreWasm(onDelta: (bytes: number) => void, signal?: AbortSignal): Promise<Blob> {
   const res = await fetch(FFMPEG_WASM_GZ_URL, { signal, cache: 'force-cache' })
-  if (!res.ok || !res.body) throw new Error(`core download failed (HTTP ${res.status})`)
+  if (!res.ok || !res.body) throw new Error(`The video engine could not be downloaded (HTTP ${res.status}). Check your connection and try again.`)
   const reader = res.body.getReader()
   const chunks: Uint8Array<ArrayBuffer>[] = []
   for (;;) {
@@ -104,7 +104,7 @@ export async function fetchCoreWasm(onDelta: (bytes: number) => void, signal?: A
   if (head[0] === 0x00 && head[1] === 0x61 && head[2] === 0x73 && head[3] === 0x6d) {
     return new Blob([packed], { type: FFMPEG_WASM_MIME })
   }
-  if (head[0] !== 0x1f || head[1] !== 0x8b) throw new Error('core download is not a gzip stream')
+  if (head[0] !== 0x1f || head[1] !== 0x8b) throw new Error('The video engine download is damaged. Reload the page and try again.')
   if (typeof DecompressionStream === 'undefined') {
     throw new Error('This browser cannot unpack the video engine (no DecompressionStream). Update the browser and try again.')
   }

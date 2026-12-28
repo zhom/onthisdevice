@@ -483,7 +483,7 @@ export const tools: Tool[] = [
     popular: true,
     faqs: [
       {
-        q: 'Is this really random?',
+        q: 'Is this random?',
         a: 'The numbers come from crypto.getRandomValues, the secure generator that browsers use for encryption keys. Unlike Math.random(), its output cannot be predicted.',
       },
       {

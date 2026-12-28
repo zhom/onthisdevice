@@ -242,7 +242,7 @@ const YEAR = 31557600
 /** Human crack times, deliberately vague at the extremes rather than falsely precise. */
 export function formatDuration(seconds: number): string {
   if (!Number.isFinite(seconds)) return 'practically never'
-  if (seconds < 1e-3) return 'instantly'
+  if (seconds < 1e-3) return 'under a second'
   if (seconds < 1) return 'under a second'
   if (seconds < MINUTE) return countOf(Math.round(seconds), 'second', 'seconds')
   if (seconds < HOUR) return countOf(Math.round(seconds / MINUTE), 'minute', 'minutes')

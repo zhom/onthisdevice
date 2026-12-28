@@ -71,7 +71,7 @@ export const CORPORA: Corpus[] = [
       'governance', 'compliance', 'oversight', 'efficiency', 'optimisation', 'transformation',
       'benchmark', 'milestone', 'headcount', 'quarter', 'forecast', 'variance', 'mandate',
       'workstream', 'touchpoint', 'bandwidth', 'leverage', 'streamline', 'facilitate', 'cascade',
-      'operationalise', 'incentivise', 'prioritise', 'holistic', 'robust', 'scalable', 'agile',
+      'operationalize', 'incentivize', 'prioritize', 'holistic', 'robust', 'scalable', 'agile',
       'strategic', 'core', 'value-added', 'best-in-class', 'end-to-end', 'cross-functional',
       'the', 'a', 'and', 'of', 'to', 'in', 'with', 'for', 'across', 'toward', 'within', 'through',
     ],

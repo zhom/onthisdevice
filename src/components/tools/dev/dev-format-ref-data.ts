@@ -174,7 +174,7 @@ const PRINTABLE_NOTES: Record<number, string> = {
   43: 'Plus sign: means a space in form-encoded data',
   44: 'Comma',
   45: 'Hyphen-minus',
-  46: 'Full stop',
+  46: 'Period',
   47: 'Solidus / slash',
   58: 'Colon',
   59: 'Semicolon',
