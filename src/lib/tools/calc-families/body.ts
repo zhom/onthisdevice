@@ -218,7 +218,7 @@ export const body: FamilyData = {
       faqs: [
         { q: 'What is a unit of alcohol?', a: 'In the UK, 10 mL or 8 g of pure alcohol. A pint of 4.5% beer has 2.6 units.' },
         { q: 'What is a US standard drink?', a: '14 g of pure alcohol: 12 oz of 5% beer, 5 oz of 12% wine or 1.5 oz of 40% spirits.' },
-        { q: 'What is the weekly guideline?', a: 'The UK Chief Medical Officers advise no more than 14 units a week, spread over 3 days or more. US guidance is 2 drinks a day or less for men and 1 for women.' },
+        { q: 'What is the weekly guideline?', a: 'The UK Chief Medical Officers advise no more than 14 units a week, spread over 3 days or more. US guidance had limits of 2 drinks a day for men and 1 for women until 2025. The 2025 to 2030 guidelines give no number and say to drink less.' },
       ],
       related: ['bac-calculator', 'calorie-calculator', 'caffeine-calculator', 'water-intake-calculator'],
       explain: {
