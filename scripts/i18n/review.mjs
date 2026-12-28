@@ -38,7 +38,7 @@ for (const locale of TRANSLATED.filter((l) => !only.length || only.includes(l.co
   const file = `scripts/.tmp/i18n-reviewed/${locale.code}.json`
   const seen = new Set(fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [])
   const messages = loadMessages(locale.code)
-  const s = { locale, file, seen, messages, fixed: 0, cost: 0, samples: [] }
+  const s = { locale, file, seen, messages, fixed: 0, cost: 0, unread: 0, samples: [] }
   state.push(s)
   const list = [...texts]
     .filter(([text]) => messages[idOf(text)] !== undefined && !seen.has(idOf(text) + idOf(messages[idOf(text)])) && !/^# .* \| # /.test(text))
@@ -75,7 +75,8 @@ await Promise.all(
       const { s, items } = jobs[next++]
       const where = [...new Set(items.map((t) => place(texts.get(t).at)))].slice(0, 6).join(', ')
       const user = JSON.stringify({ in: where, items: Object.fromEntries(items.map((t, i) => [i, [t, s.messages[idOf(t)]]])) })
-      for (let round = 0; round < 3; round++) {
+      let read = false
+      for (let round = 0; round < 6 && !read; round++) {
         try {
           const r = await complete({ model: MODEL, system: prompt(s.locale), user, effort: 'low', signal: AbortSignal.timeout(120_000) })
           s.cost += r.cost
@@ -88,12 +89,14 @@ await Promise.all(
             if (s.samples.length < 6 && Math.random() < 0.02) s.samples.push([text, old, better])
           }
           for (const t of items) s.seen.add(idOf(t) + idOf(s.messages[idOf(t)]))
-          break
+          read = true
         } catch (e) {
           if (e.status === 401 || e.status === 402 || e.status === 403) throw e
-          await new Promise((ok) => setTimeout(ok, 2000 * (round + 1)))
+          // 429: too many requests at once. Wait longer each time, not all at the same moment.
+          await new Promise((ok) => setTimeout(ok, (e.status === 429 ? 5000 : 2000) * (round + 1) * (0.5 + Math.random())))
         }
       }
+      if (!read) s.unread += items.length
       if (++done % 100 === 0) {
         saveAll()
         console.log(`${done}/${jobs.length}, ${Math.round((Date.now() - started) / 1000)} s, $${state.reduce((a, s) => a + s.cost, 0).toFixed(2)}`)
@@ -103,6 +106,6 @@ await Promise.all(
 )
 saveAll()
 for (const s of state) {
-  console.log(`${s.locale.code}: ${s.fixed} corrected, $${s.cost.toFixed(2)}`)
+  console.log(`${s.locale.code}: ${s.fixed} corrected, ${s.unread} not read (run again), $${s.cost.toFixed(2)}`)
   for (const x of s.samples) console.log(`   ${x.map((t) => t.slice(0, 110)).join('\n      ')}`)
 }
