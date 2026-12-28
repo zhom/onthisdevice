@@ -181,7 +181,7 @@ export default function MergePdf() {
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void merge()} disabled={!canMerge}>
-                Merge {totalPages > 0 ? `${formatNumber(totalPages, 0)} pages` : 'PDFs'}
+                Merge {totalPages > 0 ? `${formatNumber(totalPages, 0)} ${totalPages === 1 ? 'page' : 'pages'}` : 'PDFs'}
               </Button>
               <Button variant="ghost" onClick={reset} disabled={busy}>
                 <RotateCcw className="mr-2 size-4" aria-hidden="true" />
@@ -246,7 +246,7 @@ export default function MergePdf() {
                       </div>
                       <p className="mt-0.5 text-xs text-muted-foreground">
                         {formatBytes(item.file.size)}
-                        {item.pageCount > 0 && ` · ${item.pageCount} pages`}
+                        {item.pageCount > 0 && ` · ${item.pageCount} ${item.pageCount === 1 ? 'page' : 'pages'}`}
                         {info.error === null &&
                           item.range.trim() !== '' &&
                           ` · taking ${info.pages.length}`}
