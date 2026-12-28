@@ -107,6 +107,13 @@ export interface Cue {
   loop?: boolean
 }
 
+interface CueNode {
+  gain: GainNode
+  src: AudioBufferSourceNode | null
+  /** Date.now() minus the audio clock when the sound was scheduled. */
+  offset: number
+}
+
 /** Cues this far ahead go to the audio clock, so they sound on time in a throttled tab. */
 export const CUE_AHEAD = 75_000
 
@@ -119,11 +126,9 @@ export function useCues() {
   const [volume, setVolume] = useState(70)
   const ctx = useRef<AudioContext | null>(null)
   const out = useRef<GainNode | null>(null)
-  const nodes = useRef(new Map<string, { gain: GainNode; src: AudioBufferSourceNode | null }>())
+  const nodes = useRef(new Map<string, CueNode>())
   const buffers = useRef(new Map<string, Promise<AudioBuffer>>())
   const level = useRef(volume)
-  /** Date.now() minus the audio clock when the cues were scheduled. */
-  const drift = useRef(0)
 
   /** Call it in a click handler: browsers start sound only after one. */
   const unlock = useCallback(() => {
@@ -165,7 +170,7 @@ export function useCues() {
     return b
   }, [])
 
-  const drop = (n: { gain: GainNode; src: AudioBufferSourceNode | null }) => {
+  const drop = (n: CueNode) => {
     const c = ctx.current
     if (!c) return
     n.gain.gain.setTargetAtTime(0, c.currentTime, 0.015)
@@ -186,15 +191,13 @@ export function useCues() {
         return
       }
       const now = Date.now()
-      // After a sleep the audio clock is behind the wall clock: schedule everything again.
+      // A new context starts slowly, and a sleep stops the audio clock but not the wall clock. A sound
+      // that would come at the wrong moment is scheduled again.
       const offset = now - c.currentTime * 1000
-      if (Math.abs(offset - drift.current) > 150) {
-        for (const [key, n] of nodes.current) {
-          if (Number(key.split('@')[1]) <= now) continue
-          drop(n)
-          nodes.current.delete(key)
-        }
-        drift.current = offset
+      for (const [key, n] of nodes.current) {
+        if (!n.src || Number(key.split('@')[1]) <= now || Math.abs(offset - n.offset) < 60) continue
+        drop(n)
+        nodes.current.delete(key)
       }
       const want = new Set<string>()
       for (const cue of cues) {
@@ -206,7 +209,7 @@ export function useCues() {
         if (!cue.loop && now - cue.at > 1000) continue
         const gain = c.createGain()
         gain.connect(out.current)
-        const node: { gain: GainNode; src: AudioBufferSourceNode | null } = { gain, src: null }
+        const node: CueNode = { gain, src: null, offset: 0 }
         nodes.current.set(key, node)
         void buffer(cue.chime, cue.loop ?? false).then((b) => {
           if (nodes.current.get(key) !== node || c.state === 'closed') return
@@ -216,6 +219,7 @@ export function useCues() {
           src.connect(gain)
           src.start(Math.max(c.currentTime, c.currentTime + (cue.at - Date.now()) / 1000))
           node.src = src
+          node.offset = Date.now() - c.currentTime * 1000
         })
       }
       for (const [key, n] of nodes.current)

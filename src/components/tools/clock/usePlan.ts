@@ -71,10 +71,12 @@ export function usePlan(plan: Phase[], cues: Cues, opts: { auto: boolean; countI
     left: () => (ref.current.endAt === null ? ref.current.left : Math.max(0, ref.current.endAt - Date.now())),
     elapsed: () => planElapsed(ref.current, planRef.current, Date.now()),
     toggle: () => {
+      // Opening the sound output can take 0.2 s, so read the clock first.
+      const pressed = Date.now()
       cues.unlock()
       const s = ref.current
       if (s.index >= planRef.current.length) return go(0, true)
-      put(s.endAt === null ? { ...s, endAt: Date.now() + s.left } : { ...s, left: Math.max(0, s.endAt - Date.now()), endAt: null })
+      put(s.endAt === null ? { ...s, endAt: pressed + s.left } : { ...s, left: Math.max(0, s.endAt - pressed), endAt: null })
     },
     skip: () => go(ref.current.index + 1, ref.current.endAt !== null),
     back: () => {

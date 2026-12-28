@@ -64,15 +64,18 @@ export default function OnlineTimer() {
   const loud = timers.find((t) => ringing.has(t.id))
   useTabTitle(loud ? `Time is up${loud.label ? `: ${loud.label}` : ''}` : next ? `${countdownText(leftOf(next, now))}${next.label ? ` ${next.label}` : ''}` : null)
 
+  // Opening the sound output can take 0.2 s, so every action reads the clock first.
   const toggle = (t: Countdown) => {
+    const pressed = Date.now()
     cues.unlock()
     quiet(t.id)
-    edit(t.id, (x) => (x.endAt !== null ? pauseTimer(x, Date.now()) : startTimer(x, Date.now())))
+    edit(t.id, (x) => (x.endAt !== null ? pauseTimer(x, pressed) : startTimer(x, pressed)))
   }
   const add = (ms: number, start: boolean, label = '') => {
+    const pressed = Date.now()
     cues.unlock()
     const list = ref.current
-    const t: Countdown = { id: nextId.current++, label, total: ms, left: ms, endAt: start ? Date.now() + ms : null }
+    const t: Countdown = { id: nextId.current++, label, total: ms, left: ms, endAt: start ? pressed + ms : null }
     // The first timer is a placeholder until someone uses it.
     const only = list.length === 1 && list[0].endAt === null && list[0].left === list[0].total && !list[0].label
     change(only ? [t] : [...list, t])
@@ -150,9 +153,10 @@ export default function OnlineTimer() {
                         type="button"
                         variant="outline"
                         onClick={() => {
+                          const pressed = Date.now()
                           cues.unlock()
                           quiet(t.id)
-                          edit(t.id, (x) => extendTimer(x, MINUTE, Date.now()))
+                          edit(t.id, (x) => extendTimer(x, MINUTE, pressed))
                         }}
                       >
                         +1 min
