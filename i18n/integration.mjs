@@ -81,11 +81,14 @@ export default function i18n() {
     const { locale, path: english } = splitPath(context.url.pathname.replace(/(?<=.)\/$/, ''))
     if (locale.code === 'en') {
       globalThis.__otdMessages = undefined
+      globalThis.__otdLoading = 0
       return next()
     }
     const b = book(locale)
     globalThis.__otdMessages = b.page
-    const shown = (globalThis.__otdUsed = new Set())
+    globalThis.__otdLoading = 0
+    globalThis.__otdSay = b.say
+    const shown = (globalThis.__otdUsed = new Map())
     try {
       const response = await next()
       const type = response.headers.get('content-type') ?? ''
@@ -104,7 +107,8 @@ export default function i18n() {
         const islands = [...body.matchAll(/<astro-island\b(?:"[^"]*"|[^">])*>/g)].map((m) => /"name":"(\w+)"/.exec(getAttr(m[0], 'opts') ?? '')?.[1]).filter(Boolean)
         const slug = english.slice(1)
         const messages = {}
-        for (const text of new Set([...shown, ...strings.forPage(entryOf(english), islands, slug)])) {
+        for (const [text, t] of shown) if (t !== text) messages[text] = t
+        for (const text of strings.forPage(entryOf(english), islands, slug)) {
           if (Object.hasOwn(b.tools, text)) messages[text] = b.tools[text]
           else if (b.say(text) === undefined) note(text)
         }
@@ -114,6 +118,7 @@ export default function i18n() {
       return answer(html)
     } finally {
       globalThis.__otdUsed = undefined
+      globalThis.__otdSay = undefined
       globalThis.__otdMessages = undefined
     }
   }

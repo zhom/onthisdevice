@@ -20,8 +20,16 @@ export interface PageMessages {
 
 export const MESSAGES_ID = 'otd-messages'
 const ENGLISH: PageMessages = { prefix: '', intl: '', messages: {} }
-/** `__otdUsed`, build only: the messages a page has shown, so the page brings all of them. */
-const store = globalThis as typeof globalThis & { __otdMessages?: PageMessages; __otdUsed?: Set<string> }
+interface Store {
+  __otdMessages?: PageMessages
+  /** Build only: every text that the page has shown in its language, so the page brings them all. */
+  __otdUsed?: Map<string, string>
+  /** Build only: finds texts of the whole site, such as tool names that a page hands to a tool. */
+  __otdSay?: (text: string) => string | undefined
+  /** How many modules are loading now (see `load`). */
+  __otdLoading?: number
+}
+const store = globalThis as typeof globalThis & Store
 
 function current(): PageMessages {
   if (store.__otdMessages) return store.__otdMessages
@@ -34,9 +42,10 @@ function current(): PageMessages {
 /** The message for an English text, or null when the page has none. */
 export function find(key: string): string | null {
   const { messages } = current()
-  if (!Object.hasOwn(messages, key)) return null
-  store.__otdUsed?.add(key)
-  return messages[key]
+  const text = Object.hasOwn(messages, key) ? messages[key] : store.__otdSay?.(key)
+  if (text === undefined) return null
+  store.__otdUsed?.set(key, text)
+  return text
 }
 
 function join(tokens: Token[], args: readonly unknown[]): string {
@@ -48,13 +57,12 @@ function join(tokens: Token[], args: readonly unknown[]): string {
  * stays English, and `d` finds its message and values here when it is shown.
  */
 const built = new Map<string, () => string>()
-let loading = 0
 
 /** The build step puts this around modules that build text while they load. */
 export function load(on: boolean): void {
-  loading = Math.max(0, loading + (on ? 1 : -1))
+  store.__otdLoading = Math.max(0, (store.__otdLoading ?? 0) + (on ? 1 : -1))
 }
-export const isLoading = (): boolean => loading > 0
+export const isLoading = (): boolean => (store.__otdLoading ?? 0) > 0
 
 /** Remembers how to say an English text, and gives the text. */
 export function later(english: string, say: () => string): string {
@@ -64,15 +72,21 @@ export function later(english: string, say: () => string): string {
 
 /** A sentence as a string, with values for its placeholders. */
 export function t(message: string, ...args: unknown[]): string {
-  if (loading) return args.length ? later(join(parseMessage(message), args), () => t(message, ...args)) : message
+  if (isLoading()) return args.length ? later(join(parseMessage(message), args), () => t(message, ...args)) : message
   const text = find(message) ?? message
   return args.length ? join(parseMessage(text), args) : text
 }
 
 /** Text whose English comes from data: translated when the page has a message for it. */
 export function d<T>(value: T): T {
-  if (loading || typeof value !== 'string' || !value) return value
-  return (find(value) ?? (current() === ENGLISH ? null : built.get(value)?.()) ?? value) as T
+  if (typeof value !== 'string' || !value || isLoading()) return value
+  const known = find(value)
+  if (known !== null) return known as T
+  const text = current() === ENGLISH ? undefined : built.get(value)?.()
+  if (text === undefined) return value
+  // The browser may get this text from the page and never load the module that built it.
+  store.__otdUsed?.set(value, text)
+  return text as T
 }
 
 /**
@@ -80,7 +94,7 @@ export function d<T>(value: T): T {
  * for, else US English, never the browser's own: the HTML from the build must match.
  */
 export function l(asked?: string): string {
-  return (loading ? '' : current().intl) || asked || 'en-US'
+  return (isLoading() ? '' : current().intl) || asked || 'en-US'
 }
 
 /** Reading direction of the page, for components that handle arrow keys and positions. */
