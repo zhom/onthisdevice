@@ -182,7 +182,7 @@ export const tools: Tool[] = [
         a: 'Yes. Each tick is calculated from the clock of your device, so the countdown does not drift.',
       },
     ],
-    related: ['days-until-christmas', 'date-difference-calculator', 'timezone-converter', 'time-duration-calculator', 'sleep-calculator'],
+    related: ['days-until-christmas', 'date-difference-calculator', 'online-timer', 'stopwatch', 'alarm-clock', 'timezone-converter', 'time-duration-calculator', 'sleep-calculator'],
     updated: '2026-12-28',
   },
   {
@@ -261,7 +261,7 @@ export const tools: Tool[] = [
         a: 'Copy the summary. It lists the time in each zone, ready for an email or chat.',
       },
     ],
-    related: ['unix-timestamp-converter', 'countdown-timer', 'time-duration-calculator', 'date-difference-calculator'],
+    related: ['unix-timestamp-converter', 'countdown-timer', 'world-clock', 'time-duration-calculator', 'date-difference-calculator'],
     updated: '2026-12-28',
   },
   {

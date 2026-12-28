@@ -9,6 +9,7 @@ import { tools as media } from '@/lib/files/registry/media'
 import { tools as subtitles } from '@/lib/files/registry/subtitles'
 import { tools as csv } from '@/lib/files/registry/csv'
 import { tools as har } from '@/lib/files/registry/har'
+import { tools as image } from '@/lib/files/registry/image'
 import type { Tool } from './types'
 
-export const tools: Tool[] = [...codes, ...archive, ...crypt, ...pdf, ...camera, ...video, ...media, ...subtitles, ...csv, ...har]
+export const tools: Tool[] = [...codes, ...archive, ...crypt, ...pdf, ...camera, ...video, ...media, ...subtitles, ...csv, ...har, ...image]

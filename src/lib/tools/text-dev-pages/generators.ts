@@ -192,7 +192,7 @@ export const GENERATOR_DEFS: Def[] = [
       { q: 'What about duplicate names?', a: 'Duplicates are removed. Add a last name or number to keep two people with the same name.' },
       { q: 'Can I shuffle again?', a: 'Yes. Press Make teams again for a new split.' },
     ],
-    related: ['random-picker', 'random-name-generator', 'coin-flip', 'dice-roller'],
+    related: ['random-picker', 'random-name-generator', 'wheel-spinner', 'secret-santa-generator', 'coin-flip', 'dice-roller'],
     explainer: [RANDOM],
   }),
 ]

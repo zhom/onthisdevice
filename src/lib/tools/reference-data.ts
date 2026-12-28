@@ -278,7 +278,7 @@ export const tools: Tool[] = [
         a: 'Chrome, Edge and Firefox update in the background. Open their About page to start an update now. Safari updates with macOS or iOS in Software Update.',
       },
     ],
-    related: ['end-of-life-checker', 'screen-size-calculator'],
+    related: ['end-of-life-checker', 'screen-size-calculator', 'what-is-my-browser'],
     updated: UPDATED,
   },
   {

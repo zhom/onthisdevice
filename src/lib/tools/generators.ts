@@ -288,7 +288,7 @@ export const tools: Tool[] = [
         a: 'For pie charts, progress rings and color wheels. It sweeps the color around a center point.',
       },
     ],
-    related: ['box-shadow-generator', 'color-palette-generator', 'color-converter', 'placeholder-image-generator', 'meta-tag-generator'],
+    related: ['box-shadow-generator', 'color-palette-generator', 'border-radius-generator', 'cubic-bezier-generator', 'color-converter', 'placeholder-image-generator', 'meta-tag-generator'],
     updated: '2026-11-01',
   },
   {
@@ -330,7 +330,7 @@ export const tools: Tool[] = [
         a: 'box-shadow follows the box, so a transparent PNG gets a rectangular shadow. filter: drop-shadow() follows the visible shape, which is better for logos and icons.',
       },
     ],
-    related: ['css-gradient-generator', 'color-palette-generator', 'color-converter', 'placeholder-image-generator', 'meta-tag-generator'],
+    related: ['css-gradient-generator', 'color-palette-generator', 'border-radius-generator', 'clip-path-generator', 'color-converter', 'placeholder-image-generator', 'meta-tag-generator'],
     updated: '2026-11-01',
   },
   {
@@ -374,7 +374,7 @@ export const tools: Tool[] = [
         a: 'CSS custom properties, a Tailwind color object for v3 and v4, and JSON with the hex, RGB, HSL and contrast values.',
       },
     ],
-    related: ['color-converter', 'css-gradient-generator', 'box-shadow-generator', 'placeholder-image-generator', 'favicon-generator'],
+    related: ['color-converter', 'css-gradient-generator', 'color-contrast-checker', 'color-shades-generator', 'box-shadow-generator', 'placeholder-image-generator', 'favicon-generator'],
     updated: '2026-11-01',
   },
   {

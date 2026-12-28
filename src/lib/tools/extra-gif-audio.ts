@@ -555,7 +555,7 @@ export const tools: Tool[] = [
         a: 'No. It stays in the memory of this tab and is gone when you reload or close the page.',
       },
     ],
-    related: ['voice-recorder', 'webcam-test', 'audio-converter', 'audio-joiner'],
+    related: ['voice-recorder', 'webcam-test', 'speaker-test', 'audio-converter', 'audio-joiner'],
     updated: '2026-12-28',
   },
   {
@@ -596,7 +596,7 @@ export const tools: Tool[] = [
         a: 'Press “Stop and release the camera”. The light goes out within a second. If it stays on, another program or tab still uses the camera.',
       },
     ],
-    related: ['microphone-test', 'voice-recorder', 'video-converter', 'compress-video'],
+    related: ['microphone-test', 'voice-recorder', 'screen-resolution', 'video-converter', 'compress-video'],
     updated: '2026-12-28',
   },
 ]

@@ -324,7 +324,7 @@ export const tools: Tool[] = [
         a: 'Yes. It reads eight-digit hex, rgba() and hsla(), and each output format that can show alpha keeps it.',
       },
     ],
-    related: ['css-gradient-generator', 'color-palette-generator', 'html-entity-encoder', 'json-formatter', 'svg-to-png'],
+    related: ['css-gradient-generator', 'color-palette-generator', 'color-contrast-checker', 'color-shades-generator', 'html-entity-encoder', 'json-formatter', 'svg-to-png'],
     updated: '2026-11-01',
   },
   {

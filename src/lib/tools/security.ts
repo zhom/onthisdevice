@@ -279,14 +279,7 @@ export const tools: Tool[] = [
         a: 'Yes. The result is plain text, and decryption ignores added line breaks. Send the password through a different channel.',
       },
     ],
-    related: [
-      'password-generator',
-      'passphrase-generator',
-      'file-hash-checker',
-      'base64-encoder-decoder',
-      'hash-generator',
-      'password-strength-checker',
-    ],
+    related: ['password-generator', 'passphrase-generator', 'file-hash-checker', 'base64-encoder-decoder', 'hash-generator', 'password-strength-checker'],
     updated: '2026-11-01',
   },
   {

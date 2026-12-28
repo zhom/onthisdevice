@@ -39,14 +39,7 @@ export const tools: Tool[] = [
         a: 'For SEO copy, 0.5–2.5% for your main phrase reads naturally, and above about 4% it looks like keyword stuffing. Set the phrase length to two or three words to see phrases.',
       },
     ],
-    related: [
-      'character-counter',
-      'case-converter',
-      'text-diff-checker',
-      'remove-line-breaks',
-      'sort-lines',
-      'markdown-to-html',
-    ],
+    related: ['character-counter', 'case-converter', 'typing-speed-test', 'online-notepad', 'text-diff-checker', 'remove-line-breaks', 'sort-lines', 'markdown-to-html'],
     updated: '2026-11-01',
   },
   {
@@ -183,13 +176,7 @@ export const tools: Tool[] = [
         a: 'A few megabytes. Above about 6,000 changed lines, the tool does not highlight single words and shows only part of the table. The downloaded diff always contains every change.',
       },
     ],
-    related: [
-      'remove-duplicate-lines',
-      'sort-lines',
-      'find-and-replace',
-      'word-counter',
-      'json-formatter',
-    ],
+    related: ['remove-duplicate-lines', 'sort-lines', 'find-and-replace', 'word-counter', 'json-formatter'],
     updated: '2026-11-01',
   },
   {

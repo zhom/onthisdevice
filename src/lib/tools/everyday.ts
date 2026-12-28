@@ -453,7 +453,7 @@ export const tools: Tool[] = [
         a: 'Almost. Experiments find a slight bias, about 51%, toward the side that faced up when the coin was flipped.',
       },
     ],
-    related: ['dice-roller', 'random-picker', 'uuid-generator', 'percentage-calculator'],
+    related: ['dice-roller', 'random-picker', 'yes-or-no-wheel', 'uuid-generator', 'percentage-calculator'],
     updated: '2026-12-28',
   },
   {
@@ -486,7 +486,7 @@ export const tools: Tool[] = [
         a: 'The draw uses crypto.getRandomValues with an unbiased Fisher–Yates shuffle. It leaves no record that others can check, so record your screen if you need proof.',
       },
     ],
-    related: ['dice-roller', 'coin-flip', 'sort-lines', 'remove-duplicate-lines'],
+    related: ['dice-roller', 'coin-flip', 'wheel-spinner', 'secret-santa-generator', 'sort-lines', 'remove-duplicate-lines'],
     updated: '2026-12-28',
   },
 ]
