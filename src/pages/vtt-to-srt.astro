@@ -1,0 +1,27 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import SubtitleTool from '@/components/tools/files/subtitles/SubtitleTool.tsx'
+---
+
+<ToolLayout slug="vtt-to-srt">
+  <SubtitleTool task="vtt-to-srt" client:load />
+  <Fragment slot="explainer">
+    <h2>When you need SRT</h2>
+    <p>
+      Video editors, TVs, media boxes and upload forms often take SRT and refuse WebVTT. Captions that you download from a web
+      video usually come as VTT. The conversion keeps every time to the millisecond and numbers the subtitles from 1.
+    </p>
+    <h2>What SRT cannot hold</h2>
+    <ul>
+      <li>Styles, regions and comments of the VTT file are left out, because SRT has no place for them.</li>
+      <li>Speaker names in tags such as <code>&lt;v Anna&gt;</code> are left out, and the spoken text stays.</li>
+      <li>Word by word highlights of automatic captions are left out. The whole line shows from the start.</li>
+      <li>A position at the top becomes <code>{'{\\an8}'}</code>, which VLC and MPC-HC understand. Other players show the text at the bottom.</li>
+    </ul>
+    <h2>Automatic captions repeat lines</h2>
+    <p>
+      Many automatic captions show two lines and repeat the older one in the next subtitle. That is how the file was made, and
+      the conversion keeps it. To get clean reading text without the repeats, use <a href="/srt-to-text">SRT to Text</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

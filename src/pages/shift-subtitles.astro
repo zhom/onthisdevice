@@ -1,0 +1,27 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import SubtitleTool from '@/components/tools/files/subtitles/SubtitleTool.tsx'
+---
+
+<ToolLayout slug="shift-subtitles">
+  <SubtitleTool task="shift" client:load />
+  <Fragment slot="explainer">
+    <h2>Which change do you need?</h2>
+    <ul>
+      <li>The text is always early or late by the same time: move all lines. If the text comes 2 seconds too late, enter -2.</li>
+      <li>The text fits at the start and drifts away later: match the first and the last line. Note when both lines are spoken in the video and enter those times.</li>
+      <li>The drift is about 4%, or 2.5 seconds for each minute: the subtitles were made for a film at 23.976 frames per second, and your copy runs at 25, or the other way round. Change the frame rate.</li>
+      <li>The text fits until one scene and is wrong after it: move all lines and set <strong>Change only lines after</strong> to the time of that scene.</li>
+    </ul>
+    <h2>How to find the right number</h2>
+    <p>
+      Open the video in a player and pause at the moment when someone says the first line. Compare that time with the time in
+      the list below. The difference is the number to enter. Test one line near the end too, because a file can have an offset
+      and a drift together. Matching the first and the last line fixes both.
+    </p>
+    <p>
+      The page calculates in whole milliseconds. A line that would end before the start of the video is removed, and the page
+      tells you how many there were. SRT stays SRT, and VTT stays VTT with its styles.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import SubtitleTool from '@/components/tools/files/subtitles/SubtitleTool.tsx'
+---
+
+<ToolLayout slug="srt-to-text">
+  <SubtitleTool task="text" client:load />
+  <Fragment slot="explainer">
+    <h2>From subtitles to a text you can read</h2>
+    <p>
+      The page takes out the numbers, the times and the format tags. It joins the short lines into sentences and starts a new
+      paragraph after a pause or when a line starts with a dash for a new speaker. SRT and VTT files both work.
+    </p>
+    <h2>Repeated lines go away</h2>
+    <p>
+      Automatic captions roll: each subtitle shows the last line again above the new one. A simple copy has most of the text
+      two or three times. The page compares each subtitle with the one before it and keeps every line once.
+    </p>
+    <h2>What people use it for</h2>
+    <ul>
+      <li>Reading a lecture or a talk in place of watching it.</li>
+      <li>Quotes for an article. Turn on the times to find the place in the video again.</li>
+      <li>A script to translate, or text to count with <a href="/word-counter">Word Counter</a>.</li>
+    </ul>
+    <p>
+      If you have only the video and no subtitles, <a href="/video-to-text">Video to Text</a> writes down what is said.
+    </p>
+  </Fragment>
+</ToolLayout>
