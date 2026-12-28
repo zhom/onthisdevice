@@ -29,7 +29,7 @@ import {
   resolveScope,
 } from './pdf-pages-core'
 import type { PageScope } from './pdf-pages-core'
-import { NumberField, PageScopeField, ProofPanel } from './pdf-pages-ui'
+import { NumberField, PageScopeField } from './pdf-pages-ui'
 
 interface CropRect {
   /** Edge positions as fractions 0..1 of the displayed page. */
@@ -272,7 +272,7 @@ export default function CropPdf() {
       void doc.loadingTask.destroy()
       if (!bounds) {
         setError(
-          'No content was found on this page, so there is nothing to crop to. It may be a blank page. Try previewing a different one.',
+          'No content was found on this page. It may be blank. Try another page.',
         )
         return
       }
@@ -311,7 +311,7 @@ export default function CropPdf() {
       const selected = resolveScope(scope, custom, total)
 
       if (selected.size === 0) {
-        throw new Error('That page selection is empty, so nothing would be cropped.')
+        throw new Error('No pages are selected.')
       }
 
       setStatus(`Cropping ${selected.size} of ${total} pages…`)
@@ -369,7 +369,6 @@ export default function CropPdf() {
           title="Drop a PDF here to crop it"
           hint="or click to browse"
         />
-        <ProofPanel what="Your PDF" />
       </div>
     )
   }
@@ -378,7 +377,7 @@ export default function CropPdf() {
     <div className="space-y-5">
       <ToolPanel
         title="Crop area"
-        description="Drag the handles, or type exact trim margins. The same crop is applied proportionally to every page you select."
+        description="Drag the handles or type the trim for each edge. All selected pages get the same crop in proportion to their size."
       >
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
@@ -586,8 +585,8 @@ export default function CropPdf() {
               Shrink the MediaBox too
             </Label>
             <p className="mt-1 text-xs text-muted-foreground text-pretty">
-              On by default, so printers and previewers that ignore the CropBox still show the
-              cropped page. Turn it off to keep the original sheet size recorded in the file.
+              On by default, because some printers read only the MediaBox. Turn it off to keep the original
+              sheet size in the file.
             </p>
           </div>
           <Switch
@@ -613,7 +612,7 @@ export default function CropPdf() {
           </Button>
           {!cropped && (
             <span className="text-sm text-muted-foreground">
-              Drag the rectangle or set a trim margin first.
+              Drag the rectangle or type a trim first.
             </span>
           )}
         </div>
@@ -632,14 +631,12 @@ export default function CropPdf() {
             />
           </div>
           <p className="text-sm text-muted-foreground text-pretty">
-            Only the visible page box changed. Text, vectors and fonts are untouched, so the file
-            stays selectable and searchable.
+            Text stays searchable. The content outside the crop is hidden and still in the file.
           </p>
           <DownloadButton blob={result.blob} filename={result.name} label="Download cropped PDF" />
         </ToolPanel>
       )}
 
-      <ProofPanel what="Your PDF" />
     </div>
   )
 }

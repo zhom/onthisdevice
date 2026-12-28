@@ -54,7 +54,7 @@ export default function PdfToWord() {
       await doc.loadingTask.destroy()
       setPages(collected)
     } catch (err) {
-      setError(describePdfError(err, 'The document text could not be read.'))
+      setError(describePdfError(err, 'The text could not be read. Try another copy of the PDF.'))
     } finally {
       setBusy(false)
     }
@@ -108,8 +108,8 @@ export default function PdfToWord() {
     } catch (err) {
       setError(
         err instanceof Error
-          ? `The Word file could not be created (${err.message}).`
-          : 'The Word file could not be created.',
+          ? `The Word file could not be made (${err.message}).`
+          : 'The Word file could not be made. Try again.',
       )
     } finally {
       setBuilding(false)
@@ -131,19 +131,18 @@ export default function PdfToWord() {
           onFiles={handleFiles}
           maxSizeMb={500}
           title="Drop a PDF here"
-          hint="or click to browse. Conversion runs in this tab."
+          hint="or click to browse"
         />
       )}
 
       <div className="flex items-start gap-3 rounded-lg bg-muted p-4">
         <Info className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="space-y-1 text-sm">
-          <p className="font-medium text-foreground">What this converter keeps and what it drops</p>
+          <p className="font-medium text-foreground">What is in the Word file</p>
           <p className="text-muted-foreground">
-            It rebuilds the <strong className="font-medium text-foreground">text</strong> of a text-based PDF as
-            editable Word paragraphs, with detected headings and one page break per PDF page. It does not reconstruct
-            page layout, columns, tables, images, headers, footers or fonts, and it cannot read scanned pages. If you
-            need a pixel-faithful copy, keep the PDF.
+            You get the <strong className="font-medium text-foreground">text</strong> of the PDF in editable
+            paragraphs, with headings and one page break per page. Layout, columns, tables, images, headers,
+            footers and fonts are not kept. If you need the same look, keep the PDF.
           </p>
         </div>
       </div>
@@ -160,11 +159,9 @@ export default function PdfToWord() {
         >
           <AlertTriangle className="mt-0.5 size-5 shrink-0 text-warning" aria-hidden="true" />
           <div className="space-y-1 text-sm">
-            <p className="font-medium text-foreground">This PDF is a scan, so there is nothing to convert</p>
+            <p className="font-medium text-foreground">This PDF is a scan</p>
             <p className="text-muted-foreground">
-              The pages contain images of text rather than characters. Producing a .docx from them would give you an
-              empty document. You need OCR software to recognise the words first. This tool stops here so that you
-              do not get a blank file.
+              Its pages are images and have no text. Run OCR PDF on this site first, then convert the new file.
             </p>
           </div>
         </div>
@@ -201,7 +198,7 @@ export default function PdfToWord() {
             <ResultStat
               label="Headings"
               value={formatNumber(headingCount, 0)}
-              hint={detectHeadings ? 'detected by line shape' : 'detection off'}
+              hint={detectHeadings ? 'found from the shape of the lines' : 'detection off'}
             />
           </div>
 
@@ -218,8 +215,8 @@ export default function PdfToWord() {
                   Detect headings
                 </Label>
                 <p className="text-xs text-muted-foreground">
-                  Short lines with no closing punctuation, all-caps lines and numbered sections become Word Heading 1
-                  or Heading 2 styles, so the navigation pane and table of contents work.
+                  Short lines, lines in capitals and numbered sections become Word headings, so the navigation
+                  pane works.
                 </p>
               </div>
             </div>
@@ -236,8 +233,7 @@ export default function PdfToWord() {
                   Keep one page break per PDF page
                 </Label>
                 <p className="text-xs text-muted-foreground">
-                  Off, the text flows as one continuous document. This is usually better for editing and worse for
-                  matching the original pagination.
+                  Turn this off to get one continuous text, which is easier to edit.
                 </p>
               </div>
             </div>
@@ -245,15 +241,14 @@ export default function PdfToWord() {
 
           {docxBlob && (
             <p className="mt-4 text-sm text-muted-foreground" role="status" aria-live="polite">
-              Ready: {formatBytes(docxBlob.size)} · a standard OOXML package that opens in Word, LibreOffice, Pages and
-              Google Docs.
+              Ready: {formatBytes(docxBlob.size)}. Opens in Word, LibreOffice, Pages and Google Docs.
             </p>
           )}
         </ToolPanel>
       )}
 
       {pages.length > 0 && !busy && !scanned && (
-        <ToolPanel title="Preview" description="The first part of the document as it will appear in Word.">
+        <ToolPanel title="Preview" description="The start of the Word document.">
           <div className="max-h-96 space-y-3 overflow-auto rounded-lg bg-card p-4">
             {blocks.slice(0, 40).map((block, index) => {
               if (block.type === 'pageBreak') {
@@ -277,7 +272,7 @@ export default function PdfToWord() {
             })}
             {blocks.length > 40 && (
               <p className="pt-2 text-xs text-muted-foreground">
-                … and {formatNumber(blocks.length - 40, 0)} more blocks in the downloaded file.
+                … and {countOf(blocks.length - 40, 'more block', 'more blocks')} in the file.
               </p>
             )}
           </div>

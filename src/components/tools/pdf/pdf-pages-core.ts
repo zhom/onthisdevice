@@ -67,19 +67,19 @@ export function humanPdfError(err: unknown, filename?: string): string {
   const msg = raw.toLowerCase()
 
   if (msg.includes('password') || msg.includes('encrypt')) {
-    return `${where} is password-protected, so its pages cannot be read. Remove the password first, then try again.`
+    return `${where} is password-protected. Remove the password with Unlock PDF first, then try again.`
   }
   if (msg.includes('invalid pdf') || msg.includes('no pdf header') || msg.includes('formaterror')) {
-    return `${where} is not a readable PDF. It may be damaged, or it may be a renamed file of another type.`
+    return `${where} is not a PDF that can be read. It may be damaged or have the wrong extension.`
   }
   if (msg.includes('out of memory') || msg.includes('allocation') || msg.includes('array buffer')) {
-    return 'Your browser ran out of memory for this document. Close other tabs, try fewer pages at a time, or use a desktop browser.'
+    return 'Your browser ran out of memory. Close other tabs, try fewer pages, or use a desktop browser.'
   }
   if (msg.includes('worker')) {
-    return 'The PDF renderer could not start. Reload the page. An extension that blocks web workers is the usual cause.'
+    return 'The PDF viewer could not start. Reload the page. If that does not help, turn off extensions that block scripts.'
   }
   if (msg.includes('missing page contents')) {
-    return `${where} contains a page with no content stream, which cannot be re-laid-out. Try re-saving it from a PDF reader first.`
+    return `${where} has an empty page that cannot be resized. Save the file again in a PDF reader, then try again.`
   }
   return `${where} could not be processed. ${raw}`
 }
@@ -100,7 +100,7 @@ export function allPages(pageCount: number): number[] {
  */
 export function parsePageRanges(spec: string, pageCount: number): number[] {
   const text = spec.trim()
-  if (!text) throw new Error('Enter at least one page or range, for example 1-3, 7, 10-.')
+  if (!text) throw new Error('Type at least one page or range, for example 1-3, 7, 10-.')
 
   const lower = text.toLowerCase()
   if (lower === 'all' || lower === '*') return allPages(pageCount)
@@ -407,7 +407,7 @@ export async function renderPageToCanvas(
   canvas.width = Math.max(1, Math.round(viewport.width))
   canvas.height = Math.max(1, Math.round(viewport.height))
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
-  if (!ctx) throw new Error('This browser would not give us a 2D canvas to draw on.')
+  if (!ctx) throw new Error('Your browser blocked canvas drawing, so the pages cannot be shown.')
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, canvas.width, canvas.height)
   await page.render({ canvas, viewport }).promise

@@ -43,7 +43,8 @@ import {
   resolveScope,
 } from './pdf-pages-core'
 import type { PageScope } from './pdf-pages-core'
-import { NumberField, PageScopeField, ProofPanel } from './pdf-pages-ui'
+import { NumberField, PageScopeField } from './pdf-pages-ui'
+import { countOf } from '@/lib/i18n/count'
 
 export type ResizeMode = 'resize' | 'margins' | 'a4'
 
@@ -147,14 +148,14 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
       const total = srcPages.length
       setPageCount(total)
       const selected = resolveScope(scope, custom, total)
-      if (selected.size === 0) throw new Error('That page selection is empty.')
+      if (selected.size === 0) throw new Error('No pages are selected.')
 
       const rows: RowSummary[] = []
       const lossless = mode === 'margins' && growSheet
 
       /* ---- Lossless path: grow the page boxes, touch nothing else ---- */
       if (lossless) {
-        setStatus('Expanding page boxes…')
+        setStatus('Making the pages larger…')
         for (let i = 0; i < total; i++) {
           const page = srcPages[i]
           if (selected.has(i + 1)) {
@@ -180,7 +181,7 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
                 page: i + 1,
                 from: describePageSize(d.w, d.h),
                 to: describePageSize(nd.w, nd.h),
-                scale: '100% (content untouched)',
+                scale: '100% (unchanged)',
               })
             }
           }
@@ -219,7 +220,7 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
       })
       const embedded = await out.embedPages(srcPages, boxes)
 
-      setStatus(`Laying out ${total} pages…`)
+      setStatus(`Resizing ${countOf(total, 'page', 'pages')}…`)
       for (let i = 0; i < total; i++) {
         const g = geomOf(srcPages[i])
         const emb = embedded[i]
@@ -305,7 +306,6 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
           title={copy.dropTitle}
           hint="or click to browse"
         />
-        <ProofPanel what="Your PDF" />
       </div>
     )
   }
@@ -318,10 +318,10 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
         title={mode === 'margins' ? 'Margins' : 'Target page size'}
         description={
           mode === 'margins'
-            ? 'Extra white space added around the existing page content, in millimetres.'
+            ? 'White space around the page, in millimeters.'
             : mode === 'a4'
-              ? 'Every selected page is placed on an A4 sheet, scaled to fit without distortion.'
-              : 'Every selected page is re-laid onto the sheet you pick, scaled to fit without distortion.'
+              ? 'Each page is scaled to fit an A4 sheet. The proportions stay the same.'
+              : 'Each page is scaled to fit the sheet you choose. The proportions stay the same.'
         }
       >
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
@@ -338,7 +338,7 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
                   Same margin on all four sides
                 </Label>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Turn off for a wider binding edge or an annotation strip.
+                  Turn this off for a wider binding edge or space for notes.
                 </p>
               </div>
               <Switch
@@ -358,7 +358,7 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
                 step={1}
                 value={marginAll}
                 onChange={setMarginAll}
-                hint="20 mm is a typical printable margin; 25 mm suits a three-hole punch."
+                hint="20 mm suits printing, and 25 mm a three-hole punch."
                 className="max-w-xs"
               />
             ) : (
@@ -405,8 +405,7 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
                     Mirror margins for double-sided printing
                   </Label>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Swaps left and right on even pages so the binding margin always falls on the
-                    inside edge.
+                    Swaps left and right on even pages, so the binding margin is always on the inside.
                   </p>
                 </div>
                 <Switch
@@ -424,9 +423,8 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
                   Grow the sheet (lossless)
                 </Label>
                 <p className="mt-1 text-xs text-muted-foreground text-pretty">
-                  On: the paper gets bigger and nothing inside the page moves, so links, bookmarks and
-                  form fields are kept. Off: the paper stays the same size and the content is
-                  shrunk to make room, which rebuilds each page.
+                  On: the paper gets larger, and links, bookmarks and form fields stay. Off: the paper size
+                  stays, the content gets smaller, and links and form fields are lost.
                 </p>
               </div>
               <Switch
@@ -483,7 +481,7 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="fit">Scale to fit the sheet</SelectItem>
-                  <SelectItem value="original">Keep original size and centre</SelectItem>
+                  <SelectItem value="original">Keep original size and center</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -529,11 +527,11 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
             <ResultStat label="Output size" value={formatBytes(outcome.blob.size)} />
             <ResultStat
               label="Method"
-              value={outcome.lossless ? 'Lossless' : 'Re-laid out'}
+              value={outcome.lossless ? 'Lossless' : 'Scaled'}
               hint={
                 outcome.lossless
-                  ? 'Only the page boxes changed'
-                  : 'Pages redrawn onto new sheets'
+                  ? 'Only the page size changed'
+                  : 'Pages drawn on new sheets'
               }
             />
           </div>
@@ -562,14 +560,13 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
           </div>
           {outcome.pages > outcome.rows.length && (
             <p className="text-xs text-muted-foreground">
-              Showing the first {outcome.rows.length} changed pages; the rest used the same rule.
+              The first {outcome.rows.length} changed pages. The others follow the same rule.
             </p>
           )}
 
           {!outcome.lossless && (
             <p className="text-sm text-muted-foreground text-pretty">
-              Text and vectors stay vector (nothing was rasterised), but because each page is drawn
-              onto a fresh sheet, link annotations, bookmarks and form fields are not carried over.
+              Text stays sharp and searchable. Links, bookmarks and form fields are not kept.
             </p>
           )}
 
@@ -577,7 +574,6 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
         </ToolPanel>
       )}
 
-      <ProofPanel what="Your PDF" />
     </div>
   )
 }

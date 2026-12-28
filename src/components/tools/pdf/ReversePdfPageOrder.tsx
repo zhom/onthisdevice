@@ -19,7 +19,6 @@ import {
   pdfBlob,
   readFileBytes,
 } from './pdf-pages-core'
-import { ProofPanel } from './pdf-pages-ui'
 import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'all' | 'range' | 'pairs'
@@ -145,7 +144,6 @@ export default function ReversePdfPageOrder() {
           title="Drop a PDF to flip its page order"
           hint="or click to browse"
         />
-        <ProofPanel what="Your PDF" />
       </div>
     )
   }
@@ -154,7 +152,7 @@ export default function ReversePdfPageOrder() {
     <div className="space-y-5">
       <ToolPanel
         title="Reverse order"
-        description="Pages are copied whole, in the new order. Nothing is re-rendered, so quality and text stay exactly as they were."
+        description="The pages stay unchanged. Only their order changes."
       >
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
@@ -273,7 +271,6 @@ export default function ReversePdfPageOrder() {
         </ToolPanel>
       )}
 
-      <ProofPanel what="Your PDF" />
     </div>
   )
 }

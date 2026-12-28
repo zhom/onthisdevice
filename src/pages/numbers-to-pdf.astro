@@ -10,12 +10,13 @@ import PdfSecureIWorkToPdf from '@/components/tools/pdf-convert/PdfSecureIWorkTo
     <section>
       <h2>How to convert Numbers to PDF</h2>
       <p>
-        Drop the <code>.numbers</code> file. Numbers saves a PDF preview inside each document, and
-        this page takes it out unchanged. It works on Windows, Linux and phones without Numbers.
+        Drop the <code>.numbers</code> file. Numbers saves a preview inside each file, and this page
+        takes it out as a PDF. It works on Windows, Linux and phones without Numbers.
       </p>
       <p>
-        The PDF shows the sheets as Numbers would print them, with tables, charts, headers and
-        footers. You can read, search and print it.
+        Older files hold a full PDF preview with all printed sheets. Newer files hold only an image of
+        the first sheet, and you get a PDF with one page. For all sheets of a newer file, ask the
+        sender for File → Export To → PDF.
       </p>
     </section>
 
@@ -26,15 +27,18 @@ import PdfSecureIWorkToPdf from '@/components/tools/pdf-convert/PdfSecureIWorkTo
           Ask the sender for File → Export To → Excel or CSV in Numbers. This gives the best result.
         </li>
         <li>
-          Or convert the file here and then use <a href="/pdf-to-excel">PDF to Excel</a>. It works
-          well on a plain table and badly on merged cells and charts. Check the totals.
+          For an older file, convert it here and then use <a href="/pdf-to-excel">PDF to Excel</a>. It
+          works well on a plain table and badly on merged cells and charts. Check the totals.
         </li>
-        <li>For a small table, copy the text from the PDF into a spreadsheet.</li>
+        <li>
+          For a newer file, the PDF is an image. Make the text readable first with <a
+          href="/ocr-pdf">OCR PDF</a>.
+        </li>
       </ol>
     </section>
 
     <section>
-      <h2>What appears in the PDF</h2>
+      <h2>What an older file gives you</h2>
       <ul>
         <li>Sheets that the author excluded from printing are missing.</li>
         <li>Page breaks, scale and orientation are as the author set them.</li>

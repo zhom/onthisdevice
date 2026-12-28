@@ -54,19 +54,19 @@ export function humanPdfError(err: unknown, filename?: string): string {
   const msg = raw.toLowerCase()
 
   if (msg.includes('password') || msg.includes('encrypt')) {
-    return `${where} is password-protected, so it cannot be edited until the password is removed. Open it in a reader with the password and re-save it, then try again.`
+    return `${where} is password-protected. Remove the password with Unlock PDF first, then try again.`
   }
   if (msg.includes('invalid pdf') || msg.includes('no pdf header') || msg.includes('formaterror')) {
-    return `${where} is not a readable PDF. It may be damaged, or it may be another file type with a .pdf name.`
+    return `${where} is not a PDF that can be read. It may be damaged or have the wrong extension.`
   }
   if (msg.includes('cannot encode') || msg.includes('winansi')) {
-    return 'Those characters cannot be drawn with the fonts built into every PDF reader, which cover Western European alphabets only. Remove them, or place the text as an image instead.'
+    return 'Some characters are not in the PDF fonts, which cover only Western European alphabets. Remove them, or place the text as an image.'
   }
   if (msg.includes('out of memory') || msg.includes('allocation') || msg.includes('array buffer')) {
-    return 'Your browser ran out of memory for this document. Close other tabs, lower the output quality, or try it on a desktop browser.'
+    return 'Your browser ran out of memory. Close other tabs, choose a lower quality, or use a desktop browser.'
   }
   if (msg.includes('worker')) {
-    return 'The PDF renderer could not start. Reload the page. An extension that blocks web workers is the usual cause.'
+    return 'The PDF viewer could not start. Reload the page. If that does not help, turn off extensions that block scripts.'
   }
   return `${where} could not be processed. ${raw}`
 }
@@ -237,7 +237,7 @@ export function geometryFromPdfLib(pages: ReadonlyArray<{
 export function get2dContext(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
   if (!ctx) {
-    throw new Error('This browser would not give us a 2D canvas to draw on.')
+    throw new Error('Your browser blocked canvas drawing, so the pages cannot be processed.')
   }
   return ctx
 }
@@ -270,7 +270,7 @@ export async function encodeCanvasJpeg(
 
 export async function encodeCanvasPng(canvas: HTMLCanvasElement): Promise<Uint8Array> {
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
-  if (!blob) throw new Error('The browser could not encode the rendered page as a PNG.')
+  if (!blob) throw new Error('Your browser could not save the page as a PNG.')
   return new Uint8Array(await blob.arrayBuffer())
 }
 
@@ -341,7 +341,7 @@ async function loadBitmap(file: File): Promise<CanvasImageSource & ClosableBitma
     await new Promise<void>((resolve, reject) => {
       img.onload = () => resolve()
       img.onerror = () =>
-        reject(new Error(`“${file.name}” could not be decoded as an image by this browser.`))
+        reject(new Error(`“${file.name}” is not an image your browser can read. Try a PNG or JPEG.`))
       img.src = url
     })
     return Object.assign(img, { width: img.naturalWidth, height: img.naturalHeight })

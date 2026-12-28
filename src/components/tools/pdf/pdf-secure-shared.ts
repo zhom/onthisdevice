@@ -35,18 +35,18 @@ export function humanPdfError(err: unknown, filename?: string): string {
   const raw = err instanceof Error ? `${err.name}: ${err.message}` : String(err)
   const msg = raw.toLowerCase()
 
-  if (msg.includes('cancelled-by-user')) return 'Cancelled. Nothing was changed.'
+  if (msg.includes('cancelled-by-user')) return 'Canceled. Nothing was changed.'
   if (msg.includes('password') || msg.includes('encrypt')) {
-    return `${where} is password-protected. Remove the password with Unlock PDF first, then come back.`
+    return `${where} is password-protected. Remove the password with Unlock PDF first, then try again.`
   }
   if (msg.includes('invalid pdf') || msg.includes('no pdf header') || msg.includes('formaterror')) {
-    return `${where} is not a readable PDF. It may be damaged, or it may be a renamed file of another type.`
+    return `${where} is not a PDF that can be read. It may be damaged or have the wrong extension.`
   }
   if (msg.includes('out of memory') || msg.includes('allocation') || msg.includes('array buffer')) {
-    return 'Your browser ran out of memory for this document. Close other tabs, or try it on a desktop browser.'
+    return 'Your browser ran out of memory. Close other tabs, or use a desktop browser.'
   }
   if (msg.includes('worker')) {
-    return 'The PDF renderer could not start. Reload the page. An extension that blocks web workers can cause this.'
+    return 'The PDF viewer could not start. Reload the page. If that does not help, turn off extensions that block scripts.'
   }
   return `${where} could not be processed. ${raw}`
 }

@@ -41,7 +41,7 @@ import {
   pdfBlob,
   readFileBytes,
 } from './pdf-pages-core'
-import { NumberField, ProofPanel } from './pdf-pages-ui'
+import { NumberField } from './pdf-pages-ui'
 import { countOf } from '@/lib/i18n/count'
 
 type Corner =
@@ -54,10 +54,10 @@ type Corner =
 
 const CORNERS: { id: Corner; label: string }[] = [
   { id: 'bottom-right', label: 'Bottom right (legal standard)' },
-  { id: 'bottom-center', label: 'Bottom centre' },
+  { id: 'bottom-center', label: 'Bottom center' },
   { id: 'bottom-left', label: 'Bottom left' },
   { id: 'top-right', label: 'Top right' },
-  { id: 'top-center', label: 'Top centre' },
+  { id: 'top-center', label: 'Top center' },
   { id: 'top-left', label: 'Top left' },
 ]
 
@@ -137,7 +137,7 @@ export default function BatesNumberingPdf() {
     const bad = findUnsupportedCharacter(`${prefix}${suffix}`)
     if (bad) {
       setError(
-        `The character “${bad}” cannot be drawn with the fonts built into PDF, which cover Western European alphabets only. Use plain letters, digits, hyphens or underscores in the prefix and suffix.`,
+        `The character “${bad}” is not in the PDF fonts. Use plain letters, digits, hyphens or underscores.`,
       )
       return
     }
@@ -235,7 +235,7 @@ export default function BatesNumberingPdf() {
 
       let zip: Blob | null = null
       if (results.length > 1) {
-        setStatus('Bundling the stamped files…')
+        setStatus('Making the ZIP…')
         const JSZip = (await import('jszip')).default
         const archive = new JSZip()
         for (const item of results) archive.file(item.name, item.blob)
@@ -281,7 +281,7 @@ export default function BatesNumberingPdf() {
     <div className="space-y-5">
       <ToolPanel
         title="Documents to stamp"
-        description="Add every file in the production, in order. Numbering runs continuously across them."
+        description="Add all files in production order."
       >
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
         <FileDropzone
@@ -332,7 +332,7 @@ export default function BatesNumberingPdf() {
                 max={100}
                 value={step}
                 onChange={setStep}
-                hint="Leave at 1 unless your protocol numbers every other page."
+                hint="Leave this at 1 unless your protocol numbers every other page."
               />
               <div className="space-y-2">
                 <Label id="bates-sample-label">Preview</Label>
@@ -351,8 +351,8 @@ export default function BatesNumberingPdf() {
                   Continuous numbering across files
                 </Label>
                 <p className="mt-1 text-xs text-muted-foreground text-pretty">
-                  On: file 2 carries on where file 1 stopped, as a production requires. Off: every
-                  file restarts at the start number.
+                  On: file 2 continues after the last number of file 1. Off: every file starts at the start
+                  number.
                 </p>
               </div>
               <Switch
@@ -424,7 +424,7 @@ export default function BatesNumberingPdf() {
               />
 
               <div className="space-y-2">
-                <Label htmlFor="bates-colour">Colour</Label>
+                <Label htmlFor="bates-colour">Color</Label>
                 <div className="flex items-center gap-2">
                   <input
                     id="bates-colour"
@@ -438,7 +438,7 @@ export default function BatesNumberingPdf() {
                     value={colour}
                     disabled={busy}
                     onChange={(e) => setColour(e.target.value)}
-                    aria-label="Bates number colour as a hex code"
+                    aria-label="Bates number color as a hex code"
                     className="font-mono"
                   />
                 </div>
@@ -482,7 +482,7 @@ export default function BatesNumberingPdf() {
       {busy && <ProgressPanel label={status || 'Stamping…'} value={progress} />}
 
       {outcome && (
-        <ToolPanel title="Stamped and logged">
+        <ToolPanel title="Files stamped">
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Files" value={outcome.files.length} />
             <ResultStat label="Pages stamped" value={outcome.totalPages} emphasis />
@@ -546,13 +546,12 @@ export default function BatesNumberingPdf() {
           </div>
 
           <p className="text-sm text-muted-foreground text-pretty">
-            Each stamp is real PDF text, so it is searchable, copyable and sharp at any
-            zoom. Total output {formatBytes(outcome.files.reduce((a, f) => a + f.blob.size, 0))}.
+            You can search and copy the stamps. Total size:
+            {formatBytes(outcome.files.reduce((a, f) => a + f.blob.size, 0))}.
           </p>
         </ToolPanel>
       )}
 
-      <ProofPanel what="Your production set" />
     </div>
   )
 }

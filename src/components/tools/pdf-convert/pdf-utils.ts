@@ -37,25 +37,25 @@ export async function openPdf(file: File | Blob): Promise<PdfDocumentProxy> {
 export type { PdfDocumentProxy }
 
 /** Turn a pdf.js / pdf-lib failure into something a human can act on. */
-export function describePdfError(err: unknown, fallback = 'Something went wrong while reading that PDF.'): string {
+export function describePdfError(err: unknown, fallback = 'The PDF could not be read. Try another copy.'): string {
   const e = err as { name?: string; message?: string } | null
   const name = e?.name ?? ''
   const message = e?.message ?? ''
 
   if (name === 'PasswordException' || /password/i.test(message)) {
-    return 'This PDF is password-protected. Remove the password in your PDF reader, then convert it here.'
+    return 'This PDF is password-protected. Remove the password with Unlock PDF on this site, then try again.'
   }
   if (name === 'InvalidPDFException' || /invalid pdf|no pdf header|structure/i.test(message)) {
-    return 'That file is not a readable PDF. It may be corrupted, truncated, or renamed from another format.'
+    return 'That file is not a PDF that can be read. It may be damaged or have the wrong extension.'
   }
   if (name === 'MissingPDFException') {
-    return 'The PDF data could not be read. Try selecting the file again.'
+    return 'The PDF could not be read. Choose the file again.'
   }
   if (/encrypt/i.test(message)) {
-    return 'This PDF uses an encryption scheme that cannot be opened in the browser. Remove its protection first.'
+    return 'This PDF uses an encryption that browsers cannot open. Remove the protection first.'
   }
   if (name === 'RangeError' || /out of memory|allocation failed|array buffer/i.test(message)) {
-    return 'The browser ran out of memory on this file. Try a lower DPI, or split the PDF into smaller parts first.'
+    return 'The browser ran out of memory. Try a lower DPI, or split the PDF first.'
   }
   if (message) return `${fallback} (${message})`
   return fallback
@@ -113,7 +113,7 @@ function makeCanvas(width: number, height: number): HTMLCanvasElement {
 function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: number): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('the browser could not encode the image'))),
+      (blob) => (blob ? resolve(blob) : reject(new Error('the browser could not save the image'))),
       mime,
       quality,
     )
@@ -128,7 +128,7 @@ export async function renderPage(page: PdfPageProxy, options: RenderOptions): Pr
 
   const canvas = makeCanvas(viewport.width, viewport.height)
   const ctx = canvas.getContext('2d', { alpha: options.background === null })
-  if (!ctx) throw new Error('this browser refused to create a 2D canvas')
+  if (!ctx) throw new Error('the browser blocked canvas drawing')
 
   await page.render({
     canvas,

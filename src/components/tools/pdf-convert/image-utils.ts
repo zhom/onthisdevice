@@ -71,7 +71,7 @@ export function readJpegOrientation(bytes: Uint8Array): number {
 function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: number): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('the browser could not re-encode this image'))),
+      (blob) => (blob ? resolve(blob) : reject(new Error('the browser could not save this image'))),
       mime,
       quality,
     )
@@ -96,7 +96,7 @@ async function bitmapToBytes(
   canvas.width = bitmap.width
   canvas.height = bitmap.height
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('this browser refused to create a 2D canvas')
+  if (!ctx) throw new Error('the browser blocked canvas drawing')
   ctx.drawImage(bitmap, 0, 0)
   const blob = await canvasToBlob(canvas, mime, quality)
   canvas.width = 0
@@ -134,7 +134,7 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
     bitmap = await bitmapFrom(file)
   } catch {
     throw new Error(
-      `"${file.name}" could not be decoded. It may be corrupted, or in a format this browser cannot read.`,
+      `"${file.name}" could not be read. It may be damaged, or your browser does not support the format.`,
     )
   }
 

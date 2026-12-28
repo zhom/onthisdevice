@@ -40,10 +40,10 @@ type FormatId = 'plain' | 'slash' | 'page-of' | 'custom'
 
 const CORNERS: { id: Corner; label: string }[] = [
   { id: 'top-left', label: 'Top left' },
-  { id: 'top-center', label: 'Top centre' },
+  { id: 'top-center', label: 'Top center' },
   { id: 'top-right', label: 'Top right' },
   { id: 'bottom-left', label: 'Bottom left' },
-  { id: 'bottom-center', label: 'Bottom centre' },
+  { id: 'bottom-center', label: 'Bottom center' },
   { id: 'bottom-right', label: 'Bottom right' },
 ]
 
@@ -132,7 +132,7 @@ export default function AddPageNumbers() {
     const bad = findUnsupportedCharacter(labelFor(start, 1))
     if (bad) {
       setError(
-        `The character “${bad}” cannot be drawn with the built-in PDF fonts. Stick to Latin characters and common punctuation.`,
+        `The character “${bad}” is not in the PDF fonts. Use Latin letters, digits and common punctuation.`,
       )
       return
     }
@@ -388,7 +388,7 @@ export default function AddPageNumbers() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="pn-color">Colour</Label>
+                  <Label htmlFor="pn-color">Color</Label>
                   <div className="flex items-center gap-2">
                     <input
                       id="pn-color"
@@ -401,7 +401,7 @@ export default function AddPageNumbers() {
                       className="h-9 w-12 cursor-pointer rounded-md border border-input bg-background p-1"
                     />
                     <Input
-                      aria-label="Colour hex value"
+                      aria-label="Color hex value"
                       value={color}
                       onChange={(e) => {
                         setColor(e.target.value)
@@ -427,7 +427,7 @@ export default function AddPageNumbers() {
             </div>
           </ToolPanel>
 
-          <ToolPanel title="Live preview" description="Exactly where the number will sit on the page.">
+          <ToolPanel title="Live preview" description="Shows where the number will be.">
             <div className="flex flex-col items-center gap-3">
               <div
                 className="relative overflow-hidden rounded-md border border-border"
@@ -495,18 +495,18 @@ export default function AddPageNumbers() {
               </div>
               <p className={cn('text-xs text-muted-foreground', previewLabel === null && 'text-warning')}>
                 {previewLabel === null
-                  ? 'This page is outside the selected range, so it will not be numbered.'
-                  : `This page will read “${previewLabel}”.`}
+                  ? 'This page is outside the range and gets no number.'
+                  : `This page gets “${previewLabel}”.`}
               </p>
             </div>
           </ToolPanel>
         </div>
       )}
 
-      {busy && <ProgressPanel label="Stamping page numbers…" value={progress} />}
+      {busy && <ProgressPanel label="Adding page numbers…" value={progress} />}
 
       {result && !busy && (
-        <ToolPanel title="Numbered PDF ready" description="The numbers are drawn into the page content, ready to print.">
+        <ToolPanel title="Numbered PDF ready">
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Pages numbered" value={formatNumber(result.stamped, 0)} emphasis />
             <ResultStat label="First number" value={formatNumber(start, 0)} hint={`last: ${total}`} />

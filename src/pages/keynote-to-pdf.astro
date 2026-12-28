@@ -10,14 +10,18 @@ import PdfSecureIWorkToPdf from '@/components/tools/pdf-convert/PdfSecureIWorkTo
     <section>
       <h2>How to convert Keynote to PDF</h2>
       <p>
-        Drop the <code>.key</code> file. Keynote saves a PDF preview of the slides inside each
-        document, and this page takes it out unchanged. The PDF has one page per slide with the
-        original fonts. You do not need Keynote or a Mac.
+        Drop the <code>.key</code> file. Keynote saves a preview inside each file, and this page takes
+        it out as a PDF. You do not need Keynote or a Mac.
+      </p>
+      <p>
+        Older files hold a full PDF preview, and you get one page per slide with the original fonts.
+        Newer files hold only an image of the first slide, and you get a PDF with one page. For all
+        slides of a newer file, ask the sender for File → Export To → PDF.
       </p>
     </section>
 
     <section>
-      <h2>What the PDF contains</h2>
+      <h2>What an older file gives you</h2>
       <div class="overflow-x-auto">
         <table>
           <thead>
@@ -69,14 +73,10 @@ import PdfSecureIWorkToPdf from '@/components/tools/pdf-convert/PdfSecureIWorkTo
     </section>
 
     <section>
-      <h2>If the file has no preview</h2>
-      <p>Keynote can save files without a preview, and very old versions never saved one.</p>
+      <h2>If there is no preview</h2>
+      <p>Some files are saved without one.</p>
       <ol>
-        <li>
-          Ask the sender to open Keynote → Settings → General, turn on <strong>Include preview in
-          document by default</strong>, save the file and send it again.
-        </li>
-        <li>Or ask for a PDF from File → Export To → PDF.</li>
+        <li>Ask the sender for a PDF from File → Export To → PDF in Keynote.</li>
         <li>
           If the file is a macOS package (a folder), compress it to a .zip first and drop that here.
         </li>

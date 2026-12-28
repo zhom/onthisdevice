@@ -53,19 +53,19 @@ export function humanPdfError(err: unknown, filename?: string): string {
   const msg = raw.toLowerCase()
 
   if (msg.includes('encrypt') || msg.includes('password')) {
-    return `${where} is password-protected. Open it in a PDF reader, remove the password, then try again.`
+    return `${where} is password-protected. Remove the password with Unlock PDF first, then try again.`
   }
   if (msg.includes('invalid pdf') || msg.includes('no pdf header') || msg.includes('formaterror')) {
-    return `${where} is not a readable PDF. It may be damaged, or it may be a renamed file of another type.`
+    return `${where} is not a PDF that can be read. It may be damaged or have the wrong extension.`
   }
   if (msg.includes('cannot encode') || msg.includes('winansi')) {
-    return 'Some characters in that text cannot be drawn with the fonts built into PDF, which cover Western European alphabets only. Remove them, or use an image instead.'
+    return 'Some characters are not in the PDF fonts, which cover only Western European alphabets. Remove them, or use an image.'
   }
   if (msg.includes('out of memory') || msg.includes('allocation')) {
-    return 'Your browser ran out of memory for this document. Try a smaller file, fewer files at once, or close other tabs.'
+    return 'Your browser ran out of memory. Try a smaller file or fewer files, or close other tabs.'
   }
   if (msg.includes('worker')) {
-    return 'The PDF renderer could not start. Reload the page and try again. A browser extension that blocks web workers can cause this.'
+    return 'The PDF viewer could not start. Reload the page. If that does not help, turn off extensions that block scripts.'
   }
   return `${where} could not be processed. ${raw}`
 }
@@ -80,7 +80,7 @@ export function humanPdfError(err: unknown, filename?: string): string {
  */
 export function parsePageRanges(spec: string, pageCount: number): number[] {
   const text = spec.trim()
-  if (!text) throw new Error('Enter at least one page or range, for example 1-3, 7, 10-.')
+  if (!text) throw new Error('Type at least one page or range, for example 1-3, 7, 10-.')
 
   const lower = text.toLowerCase()
   if (lower === 'all' || lower === '*') return allPages(pageCount)
@@ -119,7 +119,7 @@ export function parsePageRanges(spec: string, pageCount: number): number[] {
       const from = range[1] ? Number(range[1]) : 1
       const to = range[2] ? Number(range[2]) : pageCount
       if (!Number.isFinite(from) || !Number.isFinite(to)) {
-        throw new Error(`“${partRaw.trim()}” is not a page range. Try something like 4-9.`)
+        throw new Error(`“${partRaw.trim()}” is not a page range. Use a range like 4-9.`)
       }
       const step = from <= to ? 1 : -1
       for (let p = from; step > 0 ? p <= to : p >= to; p += step) add(p)

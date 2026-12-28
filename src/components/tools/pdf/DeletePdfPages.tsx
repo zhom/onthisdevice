@@ -96,7 +96,7 @@ export default function DeletePdfPages() {
 
       {file && thumbs.status === 'loading' && (
         <ProgressPanel
-          label={`Rendering page previews… ${thumbs.pages.length}/${thumbs.pageCount || '?'}`}
+          label={`Loading pages… ${thumbs.pages.length}/${thumbs.pageCount || '?'}`}
           value={thumbs.progress}
         />
       )}
@@ -104,7 +104,7 @@ export default function DeletePdfPages() {
       {file && thumbs.pageCount > 0 && (
         <ToolPanel
           title="Choose the pages to delete"
-          description="Click a page to mark it for deletion, or type a range. Marked pages are dimmed and struck through."
+          description="Click a page to mark it, or type a range."
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button
@@ -116,11 +116,11 @@ export default function DeletePdfPages() {
                 Delete {countOf(toDelete.size, 'page', 'pages')}
               </Button>
               <span className="text-sm text-muted-foreground" role="status" aria-live="polite">
-                {keptPages.length} of {thumbs.pageCount} pages will be kept
+                {keptPages.length} of {thumbs.pageCount} pages stay
               </span>
               {keptPages.length === 0 && thumbs.pageCount > 0 && (
                 <span className="text-sm text-destructive" role="alert">
-                  A PDF needs at least one page. Keep one.
+                  A PDF needs at least one page.
                 </span>
               )}
             </div>
@@ -180,10 +180,10 @@ export default function DeletePdfPages() {
         </ToolPanel>
       )}
 
-      {busy && <ProgressPanel label="Writing the trimmed PDF…" />}
+      {busy && <ProgressPanel label="Making the new PDF…" />}
 
       {result && !busy && (
-        <ToolPanel title="Pages removed" description="The remaining pages were copied into a fresh document.">
+        <ToolPanel title="Pages removed" description="The remaining pages are in a new document.">
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Pages kept" value={formatNumber(result.kept, 0)} emphasis />
             <ResultStat
@@ -198,7 +198,7 @@ export default function DeletePdfPages() {
             />
           </div>
           <div className="mt-4">
-            <DownloadButton blob={result.blob} filename={result.filename} label="Download trimmed PDF" />
+            <DownloadButton blob={result.blob} filename={result.filename} label="Download PDF" />
           </div>
         </ToolPanel>
       )}

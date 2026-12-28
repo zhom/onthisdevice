@@ -105,7 +105,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     signature: true,
     panelTitle: 'Edit your PDF',
     panelDescription:
-      'Add text, images, drawings, highlights and white-out boxes anywhere on any page. The original text and vectors underneath stay exactly as they were.',
+      'Add text, images, drawings, highlights and white-out boxes. The original content of the page does not change.',
     dropTitle: 'Drop a PDF to start editing',
     dropHint: 'or click to browse',
     suffix: '-edited',
@@ -117,7 +117,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     signature: false,
     panelTitle: 'Annotate your PDF',
     panelDescription:
-      'Mark up a document the way you would with a pen: highlight passages, draw freehand, box a figure, add a margin note.',
+      'Highlight passages, draw, box a figure or add a note in the margin.',
     dropTitle: 'Drop the PDF you want to mark up',
     dropHint: 'or click to browse',
     suffix: '-annotated',
@@ -129,7 +129,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     signature: false,
     panelTitle: 'Type onto the page',
     panelDescription:
-      'Click anywhere on the page and start typing. Use it to fill in a scanned form that has no form fields.',
+      'Click anywhere on the page and type. This also works on scanned forms.',
     dropTitle: 'Drop the PDF you want to type on',
     dropHint: 'or click to browse',
     suffix: '-text',
@@ -141,7 +141,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     signature: true,
     panelTitle: 'Place your signature',
     panelDescription:
-      'Build a signature by drawing, typing or uploading one, then drag it into place. Add the date and your initials as text while you are here.',
+      'Draw, type or upload a signature and drag it into place. Add the date and your initials as text.',
     dropTitle: 'Drop the PDF you need to sign',
     dropHint: 'or click to browse',
     suffix: '-signed',
@@ -153,7 +153,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     signature: false,
     panelTitle: 'Cover and retype',
     panelDescription:
-      'Drag an opaque white box over anything that should disappear visually, then type the replacement on top.',
+      'Drag a white box over the text, then type the replacement on top. The old text stays in the file.',
     dropTitle: 'Drop the PDF you want to correct',
     dropHint: 'or click to browse',
     suffix: '-whiteout',
@@ -165,7 +165,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     signature: false,
     panelTitle: 'Highlight the page',
     panelDescription:
-      'Drag across a passage to lay a translucent highlight over it. The words underneath stay readable, selectable and searchable.',
+      'Drag across a passage to highlight it. You can still read and search the words.',
     dropTitle: 'Drop the PDF you want to highlight',
     dropHint: 'or click to browse',
     suffix: '-highlighted',
@@ -177,7 +177,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     signature: false,
     panelTitle: 'Place an image',
     panelDescription:
-      'Drop a logo, stamp, photo or chart onto any page, then drag and resize it. PNG transparency is preserved.',
+      'Put a logo, stamp, photo or chart on any page. Transparent PNGs work.',
     dropTitle: 'Drop the PDF that needs an image',
     dropHint: 'or click to browse',
     suffix: '-image',
@@ -317,7 +317,7 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
           updateMetadata: false,
         })
         const geometry = geometryFromPdfLib(libDoc.getPages())
-        if (geometry.length === 0) throw new Error('That PDF has no pages.')
+        if (geometry.length === 0) throw new Error('That PDF has no pages. Choose another file.')
 
         const pdfjs = await loadPdfJs()
         const jsDoc = await pdfjs.getDocument({ data: copyBytes(raw) })
@@ -862,8 +862,7 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
         {loading ? <ProgressPanel label="Opening the document…" /> : null}
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
         <p className="text-sm text-muted-foreground">
-          {config.panelDescription} Everything happens in this browser tab, and it works with the
-          network turned off.
+          {config.panelDescription}
         </p>
       </div>
     )
@@ -984,7 +983,7 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
         {/* Style bar */}
         <div className="flex flex-wrap items-end gap-4 rounded-lg bg-muted p-3">
           <fieldset className="space-y-1.5">
-            <legend className="text-xs font-medium text-muted-foreground">Colour</legend>
+            <legend className="text-xs font-medium text-muted-foreground">Color</legend>
             <div className="flex items-center gap-1.5">
               {SWATCHES.map((hex) => (
                 <button
@@ -1005,7 +1004,7 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
               ))}
               <Input
                 type="color"
-                aria-label="Custom colour"
+                aria-label="Custom color"
                 value={color}
                 className="h-8 w-10 cursor-pointer p-1"
                 onChange={(e) => {
@@ -1468,9 +1467,8 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
             ) : null}
 
             <p className="text-xs text-muted-foreground">
-              Position {Math.round(boundsOf(selected).x)} × {Math.round(boundsOf(selected).y)} pt from
-              the top-left of page {selected.page}. Nudge with the arrow keys while it is focused,
-              10 pt at a time with Shift.
+              Position: {Math.round(boundsOf(selected).x)} × {Math.round(boundsOf(selected).y)} pt from the top
+              left of page {selected.page}. The arrow keys move the object 1 pt, or 10 pt with Shift.
             </p>
           </div>
         ) : null}
@@ -1531,9 +1529,7 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
           />
         </div>
         <p className="text-xs text-muted-foreground">
-          Everything you added is written into the original file's own content stream, so the text
-          and vector graphics that were already there stay selectable and sharp. It does not reflow text:
-          existing paragraphs cannot be rewritten, only covered and retyped.
+          You can still select the original text. To change it, cover it with white-out and type the new text.
         </p>
       </ToolPanel>
 
@@ -1542,8 +1538,7 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
           <DialogHeader>
             <DialogTitle>Create a signature</DialogTitle>
             <DialogDescription>
-              Draw it, type it or upload a photo of one. It becomes a transparent PNG held in this
-              tab's memory and is not stored.
+              Draw it, type it or upload a photo. It is not stored.
             </DialogDescription>
           </DialogHeader>
           <PdfEditSignaturePad

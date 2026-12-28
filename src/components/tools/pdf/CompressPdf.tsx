@@ -21,6 +21,7 @@ import {
   percentSaved,
   readFileBytes,
 } from './pdf-shared'
+import { countOf } from '@/lib/i18n/count'
 
 type Preset = 'strong' | 'recommended' | 'light' | 'custom'
 type Mode = 'raster' | 'lossless'
@@ -30,19 +31,19 @@ const PRESETS: Record<Exclude<Preset, 'custom'>, { dpi: number; quality: number;
     dpi: 72,
     quality: 0.5,
     label: 'Strong: smallest file',
-    blurb: 'Screen reading only. Fine print may soften.',
+    blurb: 'For reading on screen. Small print can go soft.',
   },
   recommended: {
     dpi: 110,
     quality: 0.62,
     label: 'Recommended: balanced',
-    blurb: 'Good for email and web sharing. The usual choice.',
+    blurb: 'For email and the web.',
   },
   light: {
     dpi: 150,
     quality: 0.8,
     label: 'Light: best quality',
-    blurb: 'Close to print quality, smaller savings.',
+    blurb: 'Close to print quality, with a smaller saving.',
   },
 }
 
@@ -135,7 +136,7 @@ export default function CompressPdf() {
 
     for (let n = 1; n <= total; n++) {
       if (cancelled.current) break
-      setProgressLabel(`Re-encoding page ${n} of ${total}…`)
+      setProgressLabel(`Compressing page ${n} of ${total}…`)
       const page = await doc.getPage(n)
       const pointViewport = page.getViewport({ scale: 1 })
       const viewport = page.getViewport({ scale })
@@ -143,7 +144,7 @@ export default function CompressPdf() {
       canvas.width = Math.max(1, Math.round(viewport.width))
       canvas.height = Math.max(1, Math.round(viewport.height))
       const ctx = canvas.getContext('2d', { alpha: false })
-      if (!ctx) throw new Error('This browser would not give us a 2D canvas to draw on.')
+      if (!ctx) throw new Error('Your browser blocked canvas drawing, so the pages cannot be compressed.')
       ctx.fillStyle = '#ffffff'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       await page.render({ canvas, viewport }).promise
@@ -164,7 +165,7 @@ export default function CompressPdf() {
       const jpeg = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, 'image/jpeg', effectiveQuality),
       )
-      if (!jpeg) throw new Error('The browser could not encode this page as a JPEG.')
+      if (!jpeg) throw new Error('Your browser could not save this page as a JPEG.')
       const embedded = await out.embedJpg(new Uint8Array(await jpeg.arrayBuffer()))
       const newPage = out.addPage([pointViewport.width, pointViewport.height])
       newPage.drawImage(embedded, {
@@ -193,13 +194,13 @@ export default function CompressPdf() {
     setError(null)
     setResult(null)
     setProgress(0)
-    setProgressLabel(mode === 'raster' ? 'Rendering pages…' : 'Rebuilding the document…')
+    setProgressLabel(mode === 'raster' ? 'Rendering pages…' : 'Making the PDF…')
     try {
       let saved = mode === 'raster' ? await compressRaster(bytes) : await compressLossless(bytes)
       let usedMode = mode
       if (mode === 'raster' && saved.byteLength >= file.size) {
         // Re-rendering a text PDF often makes it bigger; a clean-up may still help.
-        setProgressLabel('Trying a lossless clean-up instead…')
+        setProgressLabel('Trying the lossless clean-up…')
         const lossless = await compressLossless(bytes)
         if (lossless.byteLength < saved.byteLength) {
           saved = lossless
@@ -221,7 +222,7 @@ export default function CompressPdf() {
       setProgress(100)
     } catch (err) {
       if (err instanceof Error && err.message === 'cancelled-by-user') {
-        setError('Compression cancelled. Nothing was changed.')
+        setError('Canceled. Your file was not changed.')
       } else {
         setError(humanPdfError(err, file.name))
       }
@@ -247,7 +248,7 @@ export default function CompressPdf() {
       {file && pageCount > 0 && (
         <ToolPanel
           title="Compression settings"
-          description={`${file.name} · ${formatNumber(pageCount, 0)} pages · ${formatBytes(file.size)}`}
+          description={`${file.name} · ${countOf(pageCount, 'page', 'pages')} · ${formatBytes(file.size)}`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void run()} disabled={busy}>
@@ -274,12 +275,12 @@ export default function CompressPdf() {
               <div className="flex items-center gap-2">
                 <RadioGroupItem value="raster" id="cmp-raster" />
                 <Label htmlFor="cmp-raster" className="font-medium">
-                  Quality presets: large size reduction
+                  Quality presets: large savings
                 </Label>
               </div>
               <p className="mt-1 ps-6 text-xs text-muted-foreground">
-                Each page is re-rendered as a JPEG at the chosen resolution. Best for scans and
-                image-heavy files. Text becomes part of the picture.
+                Each page becomes a JPEG image. Best for scans and files with many images. You cannot select the
+                text afterward.
               </p>
 
               {mode === 'raster' && (
@@ -358,7 +359,7 @@ export default function CompressPdf() {
                       }}
                     />
                     <Label htmlFor="grayscale" className="font-normal">
-                      Convert pages to greyscale (extra saving on colour scans)
+                      Convert pages to grayscale (saves more on color scans)
                     </Label>
                   </div>
                 </div>
@@ -373,8 +374,7 @@ export default function CompressPdf() {
                 </Label>
               </div>
               <p className="mt-1 ps-6 text-xs text-muted-foreground">
-                Rebuilds the file with compressed object streams and drops unreferenced objects.
-                Nothing is re-rendered, so quality is identical. Savings are typically 2-20%.
+                Cleans up the file structure. The pages stay the same, and the file is usually 2–20% smaller.
               </p>
               {mode === 'lossless' && (
                 <div className="mt-3 flex items-center gap-2 ps-6">
@@ -403,10 +403,10 @@ export default function CompressPdf() {
           title="Compression finished"
           description={
             result.kept
-              ? 'No change: the original is the smallest version.'
+              ? 'The original is the smallest version.'
               : result.mode === 'raster'
-                ? `Pages were re-rendered at ${effectiveDpi} DPI.`
-                : 'The document structure was rebuilt without touching page content.'
+                ? `Pages were saved at ${effectiveDpi} DPI.`
+                : 'The file structure was cleaned up. The pages are unchanged.'
           }
         >
           <div className="grid gap-3 sm:grid-cols-3">
@@ -423,24 +423,21 @@ export default function CompressPdf() {
             <p role="status" className="flex items-start gap-2 mt-4 rounded-lg bg-muted p-3 text-sm">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                Already as small as it gets. Compressing made this file larger, so you get the original
-                back, unchanged.
+                Compressing made this file larger, so you get the original back.
               </span>
             </p>
           ) : saved <= 0.5 ? (
             <p role="status" className="flex items-start gap-2 mt-4 rounded-lg bg-muted p-3 text-sm">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                This file was already well optimised, so there was little to remove.{' '}
-                {result.mode === 'lossless'
-                  ? 'Try a quality preset if the document is mostly scanned pages.'
-                  : 'Only a lower DPI or greyscale conversion can make it smaller. The original may also be a compressed scan already.'}
+                This file had little to remove.
+                {result.mode === 'lossless' ? 'If it has mostly scanned pages, try a quality preset.' : 'Only a lower DPI or grayscale can make it smaller.'}
               </span>
             </p>
           ) : result.mode !== mode ? (
             <p role="status" className="mt-4 text-sm text-muted-foreground">
-              Re-rendering made the file larger, so the pages were kept as they are and only the
-              structure was cleaned up. Text stays selectable.
+              The images were larger than the original pages, so the pages are unchanged and only the structure
+              was cleaned up. You can still select the text.
             </p>
           ) : null}
 

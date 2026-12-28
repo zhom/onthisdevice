@@ -74,7 +74,7 @@ async function encodeCanvas(canvas: HTMLCanvasElement, quality: number): Promise
   const blob = await new Promise<Blob | null>((resolve) =>
     canvas.toBlob(resolve, 'image/jpeg', quality),
   )
-  if (!blob) throw new Error('The browser could not encode this page as a JPEG.')
+  if (!blob) throw new Error('Your browser could not save this page as a JPEG.')
   return new Uint8Array(await blob.arrayBuffer())
 }
 
@@ -83,7 +83,7 @@ function downscale(source: HTMLCanvasElement, factor: number): HTMLCanvasElement
   next.width = Math.max(1, Math.round(source.width * factor))
   next.height = Math.max(1, Math.round(source.height * factor))
   const ctx = next.getContext('2d', { alpha: false })
-  if (!ctx) throw new Error('This browser would not give us a 2D canvas to draw on.')
+  if (!ctx) throw new Error('Your browser blocked canvas drawing, so the pages cannot be compressed.')
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, next.width, next.height)
   ctx.imageSmoothingEnabled = true
@@ -143,7 +143,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
   const run = async () => {
     if (!bytes || !file) return
     if (target <= 0) {
-      setError('Enter a target size bigger than zero.')
+      setError('Type a target size above zero.')
       return
     }
     const original = (attempts: Attempt[] = [], dpi = 0): CompressResult => ({
@@ -193,7 +193,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
 
       for (let n = 1; n <= total; n++) {
         if (cancelled.current) throw new Error('cancelled-by-user')
-        setStage(`Page ${n} of ${total}: searching for the highest quality that fits…`)
+        setStage(`Page ${n} of ${total}: finding the best quality that fits…`)
         setProgress(Math.round(((n - 1) / total) * 94))
 
         const page = await src.getPage(n)
@@ -203,7 +203,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
         canvas.width = Math.max(1, Math.round(viewport.width))
         canvas.height = Math.max(1, Math.round(viewport.height))
         const ctx = canvas.getContext('2d', { alpha: false })
-        if (!ctx) throw new Error('This browser would not give us a 2D canvas to draw on.')
+        if (!ctx) throw new Error('Your browser blocked canvas drawing, so the pages cannot be compressed.')
         ctx.fillStyle = '#ffffff'
         ctx.fillRect(0, 0, canvas.width, canvas.height)
         await page.render({ canvas, viewport }).promise
@@ -278,7 +278,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
       }
 
       void src.loadingTask.destroy()
-      setStage('Assembling the compressed PDF…')
+      setStage('Making the PDF…')
       setProgress(96)
       await nextFrame()
 
@@ -310,7 +310,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
       setProgress(100)
     } catch (err) {
       if (err instanceof Error && err.message === 'cancelled-by-user') {
-        setError('Cancelled. Your original file is untouched.')
+        setError('Canceled. Your original file is unchanged.')
       } else {
         setError(humanPdfError(err, file.name))
       }
@@ -392,9 +392,8 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
             <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-pretty">
               <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                This file is already {formatBytes(file.size)}, which is under your{' '}
-                {formatBytes(target)} target. Compressing it further only lowers the quality.
-                Upload it as it is.
+                This file is {formatBytes(file.size)}, already under your {formatBytes(target)} target. You can
+                use it as it is.
               </span>
             </p>
           )}
@@ -407,7 +406,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
               aria-expanded={showAdvanced}
               onClick={() => setShowAdvanced((v) => !v)}
             >
-              {showAdvanced ? 'Hide' : 'Show'} resolution and colour options
+              {showAdvanced ? 'Hide' : 'Show'} resolution and color options
             </Button>
           </div>
 
@@ -434,8 +433,8 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-muted-foreground text-pretty">
-                  Higher resolution keeps small print legible but forces the quality search lower.
-                  Automatic picks from your target divided by the page count.
+                  A higher resolution keeps small print sharp but lowers the JPEG quality. Automatic uses the
+                  target and the number of pages.
                 </p>
               </div>
               <div className="flex items-start gap-3">
@@ -453,7 +452,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
                     Convert to grayscale
                   </Label>
                   <p className="text-xs text-muted-foreground text-pretty">
-                    Typically buys another 10–25% at the same quality on colour scans.
+                    Usually leaves 10–25% more space on color scans.
                   </p>
                 </div>
               </div>
@@ -461,9 +460,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
           )}
 
           <p className="text-sm text-muted-foreground text-pretty">
-            Every page is rendered once, then re-encoded up to nine times at different JPEG
-            qualities until it fits its share of the budget. The loop runs on your
-            device, so the extra attempts cost nothing.
+            Each page is encoded up to nine times until it fits.
           </p>
         </ToolPanel>
       )}
@@ -472,7 +469,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
         <ProgressPanel
           label={stage}
           value={progress}
-          sublabel="Binary-searching the JPEG quality."
+          sublabel="Finding the JPEG quality."
         />
       )}
 
@@ -485,7 +482,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
                 : 'Original kept'
               : result.hitTarget
                 ? 'Target met'
-                : 'Smallest we could get'
+                : 'The target was missed'
           }
           description={result.filename}
           footer={
@@ -499,8 +496,8 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
           {result.kept ? (
             <p role="status" className="text-sm text-pretty">
               {result.hitTarget
-                ? `This file is ${formatBytes(result.before)}, already under ${formatBytes(result.target)}. You get the original back, unchanged.`
-                : `Compressing made this file larger, so you get the original back, unchanged. It is ${formatBytes(result.before)}; split it or lower the resolution under the options above.`}
+                ? `This file is ${formatBytes(result.before)}, already under ${formatBytes(result.target)}, so you get the original back.`
+                : `Compressing made this file larger, so you get the original back (${formatBytes(result.before)}). Split it, or choose a lower resolution above.`}
             </p>
           ) : (
             <>
@@ -544,7 +541,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
               </div>
             </div>
 
-            <Formula caption="The budget the search aimed at, with your numbers substituted. Unused allowance from simple pages rolls forward to the dense ones, so individual pages may exceed the per-page figure.">
+            <Formula caption="A simple page leaves its unused bytes to later pages, so a page can be larger than this figure.">
               {[
                 `image budget = target − container overhead`,
                 `             = ${formatNumber(result.target, 0)} B − ${formatNumber(result.overheadEstimate, 0)} B`,
@@ -566,9 +563,8 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
               <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-pretty">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  {countOf(result.downscaledPages, 'page', 'pages')} had to be
-                  reduced in resolution as well as quality to fit. Check the small print before you
-                  submit this anywhere official.
+                  Also lower in resolution: {countOf(result.downscaledPages, 'page', 'pages')}. Check the small
+                  print before you submit the file.
                 </span>
               </p>
             )}
@@ -576,17 +572,16 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
               <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-pretty">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  Even at the lowest setting this document came out at {formatBytes(result.after)}.
-                  With {formatNumber(result.pages, 0)} pages there is a floor of a few hundred bytes per
-                  page just for the file structure. Split the document, or drop the resolution manually
-                  under the options above.
+                  The smallest version is {formatBytes(result.after)}. Each of the
+                  {formatNumber(result.pages, 0)} pages needs a few hundred bytes. Split the document, or choose
+                  a lower resolution above.
                 </span>
               </p>
             )}
 
             <details className="rounded-lg bg-muted">
               <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground">
-                Per-page search result
+                Result for each page
               </summary>
               <div className="overflow-x-auto border-t border-border">
                 <table className="w-full min-w-[26rem] text-sm">
@@ -617,9 +612,8 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
             </details>
 
             <p className="text-sm text-muted-foreground text-pretty">
-              Pages are now images, so text in the output is no longer selectable or searchable. That
-              is unavoidable when the target is this small. If you need the text layer, use a
-              lossless clean-up instead.
+              The pages are now images, so you cannot select or search the text. To keep the text, use the
+              lossless clean-up in Compress PDF.
             </p>
             </>
           )}

@@ -19,6 +19,7 @@ import {
   openPdf,
   type PageText,
 } from './pdf-utils'
+import { countOf } from '@/lib/i18n/count'
 
 export default function PdfToText() {
   const [file, setFile] = useState<File | null>(null)
@@ -58,7 +59,7 @@ export default function PdfToText() {
       setPages(collected)
       await doc.loadingTask.destroy()
     } catch (err) {
-      setError(describePdfError(err, 'The text layer could not be read.'))
+      setError(describePdfError(err, 'The text could not be read. Try another copy of the PDF.'))
       setPages([])
     } finally {
       setBusy(false)
@@ -132,12 +133,10 @@ export default function PdfToText() {
         >
           <AlertTriangle className="mt-0.5 size-5 shrink-0 text-warning" aria-hidden="true" />
           <div className="space-y-1 text-sm">
-            <p className="font-medium text-foreground">This PDF has no usable text layer</p>
+            <p className="font-medium text-foreground">This PDF has no text</p>
             <p className="text-muted-foreground">
-              Every page appears to be an image: a scan, a photo, or an export that flattened its text into pixels.
-              There are no characters to extract, so any output here would be empty. Reading it requires OCR (optical
-              character recognition), which this tool does not perform. If you have the original document, export a
-              fresh PDF from it instead.
+              Its pages are images, for example scans or photos. Use Extract Text from Scanned PDF on this site,
+              which reads them with OCR.
             </p>
           </div>
         </div>
@@ -172,36 +171,33 @@ export default function PdfToText() {
               <ResultStat
                 label="Pages without text"
                 value={formatNumber(stats.emptyPages, 0)}
-                hint={stats.emptyPages > 0 ? 'likely scanned or image-only' : 'all pages had text'}
+                hint={stats.emptyPages > 0 ? 'probably scans or images' : 'all pages have text'}
               />
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-3 rounded-lg bg-card px-3 py-2.5">
               <Switch id="page-markers" checked={pageMarkers} onCheckedChange={setPageMarkers} />
               <Label htmlFor="page-markers" className="cursor-pointer text-sm font-normal">
-                Insert a <code className="rounded bg-muted px-1 py-0.5 text-xs">--- Page n ---</code> separator between
-                pages
+                Put <code className="rounded bg-muted px-1 py-0.5 text-xs">--- Page n ---</code> between pages
               </Label>
             </div>
           </ToolPanel>
 
-          <ToolPanel title="Page by page" description="Copy just the section you need.">
+          <ToolPanel title="Page by page" description="Copy only the pages you need.">
             <ol className="space-y-3">
               {pages.map((page) => (
                 <li key={page.pageNumber} className="rounded-lg bg-card">
                   <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
                     <h3 className="text-sm font-medium text-foreground">
                       Page {page.pageNumber}
-                      <span className="ms-2 font-normal text-muted-foreground">
-                        {page.chars === 0 ? 'no text layer' : `${formatNumber(page.chars, 0)} characters`}
-                      </span>
+                      <span className="ms-2 font-normal text-muted-foreground">{page.chars === 0 ? 'no text' : countOf(page.chars, 'character', 'characters')}</span>
                     </h3>
                     {page.chars > 0 && <CopyButton value={page.text} label="Copy" />}
                   </div>
                   <div className="max-h-72 overflow-auto p-3">
                     {page.chars === 0 ? (
                       <p className="text-sm text-muted-foreground">
-                        Nothing selectable on this page. It is an image.
+                        This page has no text. It is an image.
                       </p>
                     ) : (
                       <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-foreground">
@@ -230,11 +226,9 @@ export default function PdfToText() {
         <p className="flex items-start gap-2 text-sm text-muted-foreground">
           <FileDown className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>
-            Need an editable document rather than plain text? The{' '}
-            <a className="underline underline-offset-2 hover:text-foreground" href="/pdf-to-word">
-              PDF to Word converter
-            </a>{' '}
-            wraps the same extraction in a real .docx file.
+            For an editable document, use
+            <a className="underline underline-offset-2 hover:text-foreground" href="/pdf-to-word">PDF to
+            Word</a>.
           </span>
         </p>
       )}

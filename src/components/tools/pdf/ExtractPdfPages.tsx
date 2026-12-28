@@ -147,7 +147,7 @@ export default function ExtractPdfPages() {
 
       {file && thumbs.status === 'loading' && (
         <ProgressPanel
-          label={`Rendering page previews… ${thumbs.pages.length}/${thumbs.pageCount || '?'}`}
+          label={`Loading pages… ${thumbs.pages.length}/${thumbs.pageCount || '?'}`}
           value={thumbs.progress}
         />
       )}
@@ -155,7 +155,7 @@ export default function ExtractPdfPages() {
       {file && thumbs.pageCount > 0 && (
         <ToolPanel
           title="Pick the pages to keep"
-          description="Click pages in the order you want them, or type a range. Everything else is discarded."
+          description="Click pages in the order you want, or type a range."
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void extract()} disabled={busy || selection.length === 0}>
@@ -273,13 +273,13 @@ export default function ExtractPdfPages() {
       {busy && <ProgressPanel label="Extracting pages…" value={progress} />}
 
       {result && !busy && (
-        <ToolPanel title="Extraction complete" description="Pages were copied as they are, so the quality did not change.">
+        <ToolPanel title="Extraction complete" description="The pages are unchanged.">
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Pages extracted" value={formatNumber(selection.length, 0)} emphasis />
             <ResultStat
               label="Files"
               value={formatNumber(result.files, 0)}
-              hint={result.files > 1 ? 'bundled as a ZIP' : 'single PDF'}
+              hint={result.files > 1 ? 'in one ZIP' : 'one PDF'}
             />
             <ResultStat label="Download size" value={formatBytes(result.blob.size)} />
           </div>

@@ -184,7 +184,7 @@ export default function OrganizePdf() {
 
       {file && thumbs.status === 'loading' && (
         <ProgressPanel
-          label={`Rendering page previews… ${thumbs.pages.length}/${thumbs.pageCount || '?'}`}
+          label={`Loading pages… ${thumbs.pages.length}/${thumbs.pageCount || '?'}`}
           value={thumbs.progress}
         />
       )}
@@ -192,7 +192,7 @@ export default function OrganizePdf() {
       {file && items.length > 0 && (
         <ToolPanel
           title={`${countOf(items.length, 'page', 'pages')} in the new document`}
-          description="Drag a page to move it, or use the arrows on each card. Rotate, duplicate and delete act on that page only."
+          description="Drag a page to move it, or use the buttons on each card."
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void exportPdf()} disabled={busy}>
@@ -320,7 +320,7 @@ export default function OrganizePdf() {
       {removed.length > 0 && (
         <ToolPanel
           title={`${countOf(removed.length, 'page', 'pages')} removed`}
-          description="They are not in the export. Put any of them back until you leave the page."
+          description="They are not in the new PDF. Click a page to put it back."
         >
           <div className="flex flex-wrap gap-2">
             {removed.map((item) => (
@@ -339,21 +339,21 @@ export default function OrganizePdf() {
         </ToolPanel>
       )}
 
-      {busy && <ProgressPanel label="Building the reorganised PDF…" />}
+      {busy && <ProgressPanel label="Making the PDF…" />}
 
       {result && !busy && (
-        <ToolPanel title="Reorganised PDF ready" description="Pages were copied without re-rendering, so quality is unchanged.">
+        <ToolPanel title="Your PDF is ready" description="The quality of the pages is unchanged.">
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Pages exported" value={formatNumber(result.pages, 0)} emphasis />
             <ResultStat
               label="Pages removed"
               value={formatNumber(removed.length, 0)}
-              hint={`from ${thumbs.pageCount} original`}
+              hint={`from ${countOf(thumbs.pageCount, 'original page', 'original pages')}`}
             />
             <ResultStat label="File size" value={formatBytes(result.blob.size)} />
           </div>
           <div className="mt-4">
-            <DownloadButton blob={result.blob} filename={result.filename} label="Download organised PDF" />
+            <DownloadButton blob={result.blob} filename={result.filename} label="Download PDF" />
           </div>
         </ToolPanel>
       )}

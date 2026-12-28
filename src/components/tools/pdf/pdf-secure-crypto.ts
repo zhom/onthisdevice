@@ -52,7 +52,7 @@ export function randomBytes(n: number): Bytes {
   const c = globalThis.crypto
   if (!c || typeof c.getRandomValues !== 'function') {
     throw new Error(
-      'This browser does not expose a secure random number generator, so we will not pretend to encrypt anything.',
+      'This browser has no secure random number generator, so the file cannot be encrypted.',
     )
   }
   c.getRandomValues(out)
@@ -63,7 +63,7 @@ function subtle(): SubtleCrypto {
   const c = globalThis.crypto
   if (!c || !c.subtle) {
     throw new Error(
-      'Encryption needs WebCrypto, which browsers only expose over HTTPS (or on localhost). Open this page over HTTPS and try again.',
+      'Encryption works only on a secure page. Open this page with https:// and try again.',
     )
   }
   return c.subtle
@@ -239,7 +239,7 @@ export async function aesCbcNoPadDecrypt(
 ): Promise<Bytes> {
   if (data.length === 0) return new Uint8Array(0)
   if (data.length % 16 !== 0) {
-    throw new Error('An encrypted block in this PDF is not a whole number of AES blocks.')
+    throw new Error('The encrypted data in this PDF is damaged.')
   }
   const last = data.subarray(data.length - 16)
   const target = new Uint8Array(16)
@@ -314,7 +314,7 @@ export async function hash2B(
     for (let i = 0; i < 16; i++) mod = (mod + e[i]) % 3
     k = await sha(mod === 0 ? 256 : mod === 1 ? 384 : 512, e)
     round += 1
-    if (round > 1000) throw new Error('The password hash did not converge; this file looks corrupt.')
+    if (round > 1000) throw new Error('The password data in this PDF is damaged.')
   }
   return k.slice(0, 32)
 }
@@ -571,14 +571,14 @@ export async function unlockKey(
     const userHash = await hash2B(info.revision, pw, userValidation, new Uint8Array(0))
     if (bytesEqual(userHash, info.U.subarray(0, 32))) {
       const inter = await hash2B(info.revision, pw, info.U.subarray(40, 48), new Uint8Array(0))
-      if (!info.UE) throw new Error('This PDF is missing its /UE entry and cannot be decrypted.')
+      if (!info.UE) throw new Error('This PDF cannot be decrypted, because its /UE entry is missing.')
       return { key: await aesCbcNoPadDecrypt(inter, ZERO_IV, info.UE), matched: 'user' }
     }
     const ownerValidation = info.O.subarray(32, 40)
     const ownerHash = await hash2B(info.revision, pw, ownerValidation, info.U.subarray(0, 48))
     if (bytesEqual(ownerHash, info.O.subarray(0, 32))) {
       const inter = await hash2B(info.revision, pw, info.O.subarray(40, 48), info.U.subarray(0, 48))
-      if (!info.OE) throw new Error('This PDF is missing its /OE entry and cannot be decrypted.')
+      if (!info.OE) throw new Error('This PDF cannot be decrypted, because its /OE entry is missing.')
       return { key: await aesCbcNoPadDecrypt(inter, ZERO_IV, info.OE), matched: 'owner' }
     }
     return null

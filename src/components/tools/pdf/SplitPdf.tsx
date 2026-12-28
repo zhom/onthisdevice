@@ -89,7 +89,7 @@ export default function SplitPdf() {
         .map((s) => s.trim())
         .filter(Boolean)
       if (segments.length === 0) {
-        return { groups: [], error: 'Enter at least one range, for example 1-3, 7, 10-.' }
+        return { groups: [], error: 'Type at least one range, for example 1-3, 7, 10-.' }
       }
       return { groups: segments.map((seg) => parsePageRanges(seg, pageCount)), error: null }
     } catch (err) {
@@ -104,7 +104,7 @@ export default function SplitPdf() {
     setParts([])
     setZip(null)
     setProgress(0)
-    setProgressLabel('Building the split files…')
+    setProgressLabel('Splitting the PDF…')
     try {
       const { PDFDocument } = await loadPdfLib()
       const source = await PDFDocument.load(bytes, { updateMetadata: false })
@@ -135,7 +135,7 @@ export default function SplitPdf() {
       setParts(built)
 
       if (built.length > 1) {
-        setProgressLabel('Packing the ZIP…')
+        setProgressLabel('Making the ZIP…')
         const JSZip = (await import('jszip')).default
         const archive = new JSZip()
         for (const part of built) archive.file(part.name, part.blob)
@@ -170,7 +170,7 @@ export default function SplitPdf() {
       {file && pageCount > 0 && (
         <ToolPanel
           title="How should it be split?"
-          description={`${file.name} · ${formatNumber(pageCount, 0)} pages · ${formatBytes(file.size)}`}
+          description={`${file.name} · ${countOf(pageCount, 'page', 'pages')} · ${formatBytes(file.size)}`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void split()} disabled={busy || plan.groups.length === 0}>
@@ -218,8 +218,8 @@ export default function SplitPdf() {
                     className="max-w-xs font-mono"
                   />
                   <p className="text-xs text-muted-foreground">
-                    Each comma-separated range becomes its own PDF. Open ranges like{' '}
-                    <code className="font-mono">10-</code> run to the last page.
+                    Each range becomes its own PDF. An open range such as <code className="font-mono">10-</code>
+                    goes to the last page.
                   </p>
                 </div>
               )}
@@ -263,7 +263,7 @@ export default function SplitPdf() {
               </div>
               {mode === 'each' && (
                 <p className="mt-2 ps-6 text-xs text-muted-foreground">
-                  Produces {formatNumber(pageCount, 0)} single-page PDFs, delivered as one ZIP.
+                  Gives {countOf(pageCount, 'PDF', 'PDFs')} with one page each, in one ZIP.
                 </p>
               )}
             </div>
@@ -271,13 +271,12 @@ export default function SplitPdf() {
 
           {plan.groups.length > 0 && !plan.error && (
             <div className="mt-4 rounded-lg bg-muted p-3 text-sm">
-              <p className="font-medium">Preview of the {plan.groups.length} output files</p>
+              <p className="font-medium">Files: {plan.groups.length}</p>
               <div className="mt-2 max-h-40 overflow-y-auto">
                 <ul className="space-y-1 text-xs text-muted-foreground">
                   {plan.groups.slice(0, 60).map((g, i) => (
                     <li key={i} className="font-mono">
-                      {i + 1}. pages {pagesToRangeString(g)}{' '}
-                      <span className="not-italic">({g.length})</span>
+                      {i + 1}. pages {pagesToRangeString(g)} <span className="not-italic">({g.length})</span>
                     </li>
                   ))}
                   {plan.groups.length > 60 && <li>…and {plan.groups.length - 60} more</li>}
@@ -293,7 +292,7 @@ export default function SplitPdf() {
       {parts.length > 0 && !busy && (
         <ToolPanel
           title={`${countOf(parts.length, 'file', 'files')} ready`}
-          description="Download them all at once, or grab individual files below."
+          description="Download all files as a ZIP, or one by one below."
         >
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Files created" value={formatNumber(parts.length, 0)} emphasis />

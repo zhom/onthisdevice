@@ -27,7 +27,7 @@ import {
   outputName,
   readFileBytes,
 } from './pdf-pages-core'
-import { NumberField, ProofPanel } from './pdf-pages-ui'
+import { NumberField } from './pdf-pages-ui'
 import { countOf } from '@/lib/i18n/count'
 
 interface TextLike {
@@ -199,7 +199,6 @@ export default function PdfWordCounter() {
           title="Drop a PDF to count its words"
           hint="or click to browse"
         />
-        <ProofPanel what="Your manuscript" />
       </div>
     )
   }
@@ -207,7 +206,7 @@ export default function PdfWordCounter() {
   return (
     <div className="space-y-5">
       {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
-      {busy && <ProgressPanel label="Reading the text layer…" value={progress} />}
+      {busy && <ProgressPanel label="Reading the text…" value={progress} />}
 
       {report && (
         <>
@@ -229,18 +228,15 @@ export default function PdfWordCounter() {
               >
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  Almost no text was found. This PDF is very likely a scan: a picture of a document
-                  with no text layer. Counting the words in it would need OCR, which this tool does not
-                  have. Open it in a reader and try to select a word: if the
-                  cursor will not highlight anything, there is nothing here to count.
+                  Almost no text was found. This PDF is probably a scan. Run OCR PDF on this site first, then
+                  count the words in the new file.
                 </span>
               </p>
             )}
 
             {!scanned && report.emptyPages > 0 && (
               <p className="text-sm text-muted-foreground text-pretty">
-                {countOf(report.emptyPages, 'page', 'pages')} contained no selectable
-                text. These are usually full-page images, plates or separators.
+                Without text: {countOf(report.emptyPages, 'page', 'pages')}. These are usually images.
               </p>
             )}
 
@@ -283,7 +279,7 @@ export default function PdfWordCounter() {
             </TabsList>
 
             <TabsContent value="time" className="mt-4">
-              <ToolPanel title="How long it takes to read or say">
+              <ToolPanel title="Reading and speaking time">
                 <NumberField
                   label="Reading speed"
                   suffix="words / min"
@@ -292,7 +288,7 @@ export default function PdfWordCounter() {
                   step={10}
                   value={wpm}
                   onChange={setWpm}
-                  hint="238 wpm is the mean for silent reading of English non-fiction; use 150 for dense technical text."
+                  hint="238 is the mean for silent reading of English non-fiction. Use 150 for difficult technical text."
                   className="max-w-xs"
                 />
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -304,10 +300,10 @@ export default function PdfWordCounter() {
                   <ResultStat
                     label="Read aloud (130 wpm)"
                     value={formatDuration(speakingMinutes)}
-                    hint="A typical presentation pace"
+                    hint="A usual pace for a presentation"
                   />
                 </div>
-                <Formula caption="Your numbers, substituted.">
+                <Formula caption="With your numbers:">
                   {`reading time = words ÷ reading speed
              = ${formatNumber(report.words, 0)} ÷ ${wpm}
              = ${readingMinutes.toFixed(1)} minutes  (${formatDuration(readingMinutes)})`}
@@ -317,8 +313,8 @@ export default function PdfWordCounter() {
 
             <TabsContent value="fee" className="mt-4">
               <ToolPanel
-                title="What this document is worth at your rate"
-                description="For translators, copy-editors and writers who quote per word."
+                title="Price estimate"
+                description="For translators, editors and writers who charge per word."
               >
                 <NumberField
                   label="Your rate"
@@ -335,14 +331,14 @@ export default function PdfWordCounter() {
                     label="Estimated fee"
                     value={formatNumber(fee, 2)}
                     emphasis
-                    hint="In the currency of your rate. No exchange rate is applied."
+                    hint="In the currency of your rate"
                   />
                   <ResultStat
                     label="Average words per page"
                     value={formatNumber(report.words / Math.max(1, report.pages.length), 0)}
                   />
                 </div>
-                <Formula caption="Standard-page pricing uses 250 words (English) or 1,800 characters (German, Polish) per page.">
+                <Formula caption="A standard page has 250 words (English) or 1,800 characters (Polish and others).">
                   {`fee            = words × rate
                = ${formatNumber(report.words, 0)} × ${ratePerWord}
                = ${formatNumber(fee, 2)}
@@ -354,7 +350,7 @@ standard pages = words ÷ 250          = ${(report.words / 250).toFixed(2)}
             </TabsContent>
 
             <TabsContent value="pages" className="mt-4">
-              <ToolPanel title="Words on every page">
+              <ToolPanel title="Words per page">
                 <div className="max-h-[28rem] overflow-auto rounded-lg bg-muted">
                   <Table>
                     <TableHeader>
@@ -389,7 +385,6 @@ standard pages = words ÷ 250          = ${(report.words / 250).toFixed(2)}
         </>
       )}
 
-      <ProofPanel what="Your manuscript" />
     </div>
   )
 }

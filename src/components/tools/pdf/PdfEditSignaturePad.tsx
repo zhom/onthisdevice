@@ -213,7 +213,7 @@ export function PdfEditSignaturePad({ onCreate, noun = 'signature' }: Props) {
     setError(null)
     const text = typed.trim()
     if (!text) {
-      setError(`Type the name you want to use as your ${noun}.`)
+      setError(`Type your name first.`)
       return
     }
     try {
@@ -285,8 +285,7 @@ export function PdfEditSignaturePad({ onCreate, noun = 'signature' }: Props) {
             aria-label={`Draw your ${noun} with a mouse, trackpad, stylus or finger`}
           />
           <p className="text-xs text-muted-foreground">
-            Sign with a finger or stylus on a touchscreen. It is much steadier than a mouse. The
-            drawing becomes a transparent PNG in this tab.
+            A finger or stylus is steadier than a mouse.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" variant="outline" size="sm" onClick={undoStroke} disabled={!hasInk}>
@@ -341,9 +340,8 @@ export function PdfEditSignaturePad({ onCreate, noun = 'signature' }: Props) {
               ))}
             </div>
             <p className="text-xs text-muted-foreground">
-              These are the handwriting fonts already installed on your system. No font is
-              downloaded, so the exact shapes depend on your operating system. The rendered result is
-              embedded as an image, so it looks identical everywhere once exported.
+              These are fonts on your device. The signature is saved as an image, so it looks the same
+              everywhere.
             </p>
           </fieldset>
           <Button type="button" size="sm" onClick={() => void useTyped()}>
@@ -364,10 +362,8 @@ export function PdfEditSignaturePad({ onCreate, noun = 'signature' }: Props) {
           ) : null}
           <div className="flex items-center justify-between gap-3 rounded-lg bg-muted p-3">
             <Label htmlFor={`${ids}-drop-bg`} className="text-sm font-normal">
-              Make the paper transparent
-              <span className="mt-0.5 block text-xs text-muted-foreground">
-                Fades near-white pixels so the ink sits on the PDF instead of a white card.
-              </span>
+              Make the paper transparent <span className="mt-0.5 block text-xs text-muted-foreground">Only the
+              ink goes onto the PDF.</span>
             </Label>
             <Switch id={`${ids}-drop-bg`} checked={dropBackground} onCheckedChange={setDropBackground} />
           </div>
@@ -379,7 +375,7 @@ export function PdfEditSignaturePad({ onCreate, noun = 'signature' }: Props) {
 
       <div className="flex flex-wrap items-center gap-4">
         <fieldset className="flex items-center gap-2">
-          <legend className="sr-only">Ink colour</legend>
+          <legend className="sr-only">Ink color</legend>
           {INK_COLORS.map((ink) => (
             <button
               key={ink.value}

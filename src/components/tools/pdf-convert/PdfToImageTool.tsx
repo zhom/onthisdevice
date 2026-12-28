@@ -101,7 +101,7 @@ export default function PdfToImageTool({ format }: Props) {
 
       for (let n = 1; n <= total; n++) {
         if (cancelled.current) break
-        setProgressLabel(`Rendering page ${n} of ${total}…`)
+        setProgressLabel(`Converting page ${n} of ${total}…`)
         const page = await doc.getPage(n)
         const rendered = await renderPage(page, {
           dpi: Number(dpi),
@@ -123,7 +123,7 @@ export default function PdfToImageTool({ format }: Props) {
       await doc.loadingTask.destroy()
       if (!cancelled.current) setProgressLabel('Done')
     } catch (err) {
-      setError(describePdfError(err, 'The pages could not be rendered.'))
+      setError(describePdfError(err, 'The pages could not be converted. Try a lower DPI.'))
     } finally {
       setBusy(false)
     }
@@ -141,7 +141,7 @@ export default function PdfToImageTool({ format }: Props) {
       const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' })
       downloadBlob(blob, `${stripExtension(file.name)}-${extension}.zip`)
     } catch (err) {
-      setError(err instanceof Error ? `The ZIP could not be created (${err.message}).` : 'The ZIP could not be created.')
+      setError(err instanceof Error ? `The ZIP could not be made (${err.message}). Download the pages one by one.` : 'The ZIP could not be made. Download the pages one by one.')
     } finally {
       setZipping(false)
     }
@@ -201,8 +201,8 @@ export default function PdfToImageTool({ format }: Props) {
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                {DPI_OPTIONS.find((o) => o.value === dpi)?.hint} · an A4 page becomes about{' '}
-                {estimatePixels(Number(dpi))}.
+                {DPI_OPTIONS.find((o) => o.value === dpi)?.hint} · an A4 page has about
+                {estimatePixels(Number(dpi))}
               </p>
             </div>
 
@@ -223,7 +223,7 @@ export default function PdfToImageTool({ format }: Props) {
                   aria-label="JPG quality"
                 />
                 <p className="text-xs text-muted-foreground">
-                  85–92 is visually lossless for page renders. Below 70 you will see ringing around text.
+                  85–92 looks the same as the page. Below 70 you see halos around text.
                 </p>
               </div>
             ) : (
@@ -237,11 +237,11 @@ export default function PdfToImageTool({ format }: Props) {
                     disabled={busy}
                   />
                   <span className="text-sm text-muted-foreground">
-                    {transparent ? 'No white fill behind the page' : 'White page background (default)'}
+                    {transparent ? 'No white background' : 'White background (default)'}
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Only helps on vector PDFs. A scanned page is itself a white image, so it stays opaque.
+                  A scanned page stays white, because the white is part of the scan.
                 </p>
               </div>
             )}
@@ -254,7 +254,7 @@ export default function PdfToImageTool({ format }: Props) {
       {results.length > 0 && (
         <ToolPanel
           title={`${countOf(results.length, 'image', 'images')}`}
-          description={`${extension.toUpperCase()} · ${dpi} DPI · ${formatBytes(totalBytes)} total`}
+          description={`${extension.toUpperCase()} · ${dpi} DPI · ${formatBytes(totalBytes)} in total`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={downloadZip} disabled={zipping}>

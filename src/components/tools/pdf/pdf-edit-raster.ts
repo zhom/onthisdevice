@@ -87,7 +87,7 @@ export async function rasterisePdf(
   try {
     for (let pageNo = 1; pageNo <= total; pageNo++) {
       if (cancel?.cancelled) throw new DOMException('Cancelled', 'AbortError')
-      onProgress?.({ page: pageNo, total, label: `Rendering page ${pageNo} of ${total}` })
+      onProgress?.({ page: pageNo, total, label: `Reading page ${pageNo} of ${total}` })
 
       const page = await doc.getPage(pageNo)
       const base = page.getViewport({ scale: 1 })
@@ -127,7 +127,7 @@ export async function rasterisePdf(
         }
       }
 
-      onProgress?.({ page: pageNo, total, label: `Encoding page ${pageNo} of ${total}` })
+      onProgress?.({ page: pageNo, total, label: `Saving page ${pageNo} of ${total}` })
       const imageBytes =
         options.format === 'png'
           ? await encodeCanvasPng(canvas)

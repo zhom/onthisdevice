@@ -73,7 +73,7 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
         })
         void doc.loadingTask.destroy()
 
-        setStage('Clustering columns…')
+        setStage('Finding columns…')
         setProgress(94)
         await nextFrame()
 
@@ -88,7 +88,7 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
 
         if (next.every((grid) => grid.rows.length === 0)) {
           setError(
-            'No text layer was found in this PDF, so there are no table cells to read. The file is a scan, and this tool has no OCR to read its numbers. If the document came from a spreadsheet or a report generator, ask for the original.',
+            'This PDF has no text, because it is a scan. Run OCR PDF on this site first and check every number, or ask for the original file.',
           )
           setBusy(false)
           return
@@ -99,7 +99,7 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
         setProgress(100)
       } catch (err) {
         if (err instanceof Error && err.message === 'cancelled-by-user') {
-          setError('Cancelled. Nothing was converted.')
+          setError('Canceled. Nothing was converted.')
         } else {
           setError(humanPdfError(err, source.name))
         }
@@ -148,7 +148,7 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
           XLSX.utils.book_append_sheet(workbook, sheet, `Page ${grid.page}`.slice(0, 31))
           added += 1
         }
-        if (added === 0) throw new Error('No page produced any rows.')
+        if (added === 0) throw new Error('No rows were found on any page.')
         const raw = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' }) as ArrayBuffer
         setOutputBlob(
           new Blob([raw], {
@@ -191,16 +191,13 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
       {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
       {busy && (
-        <ProgressPanel label={stage} value={progress} sublabel="Working on your device." />
+        <ProgressPanel label={stage} value={progress} />
       )}
 
       {grids && current && (
         <ToolPanel
           title="Detected tables"
-          description={`${formatNumber(pagesWithData, 0)} of ${formatNumber(
-            grids.length,
-            0,
-          )} pages produced rows`}
+          description={`Rows found on ${formatNumber(pagesWithData, 0)} of ${formatNumber(grids.length, 0)} pages`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void build()} disabled={busy}>
@@ -221,7 +218,7 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Rows found" value={formatNumber(totalRows, 0)} emphasis />
             <ResultStat label="Columns on this page" value={formatNumber(current.columns, 0)} />
-            <ResultStat label="Pages with a text layer" value={formatNumber(pagesWithData, 0)} />
+            <ResultStat label="Pages with text" value={formatNumber(pagesWithData, 0)} />
           </div>
 
           <div className="flex flex-wrap items-end gap-4">
@@ -260,7 +257,7 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
                 }}
               />
               <p className="text-xs text-muted-foreground text-pretty">
-                Raise it if one column is being split in two; lower it if two columns are merging.
+                Raise it if one column is split in two. Lower it if two columns are joined.
               </p>
             </div>
           </div>
@@ -282,15 +279,12 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
           </div>
           {current.rows.length > 40 && (
             <p className="text-xs text-muted-foreground">
-              Showing the first 40 of {formatNumber(current.rows.length, 0)} rows. The export
-              contains all of them.
+              Showing the first 40 of {formatNumber(current.rows.length, 0)} rows. The file has all of them.
             </p>
           )}
 
           <p className="text-sm text-muted-foreground text-pretty">
-            Columns are inferred from where text fragments start on the page, not from ruling
-            lines, so a table with ragged alignment may need the snapping slider nudged. Check the
-            preview before you trust the numbers.
+            Check the preview before you use the numbers. If the columns are wrong, move the slider.
           </p>
         </ToolPanel>
       )}

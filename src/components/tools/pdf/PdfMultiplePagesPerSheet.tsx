@@ -36,7 +36,7 @@ import {
   resolveScope,
 } from './pdf-pages-core'
 import type { PageScope } from './pdf-pages-core'
-import { NumberField, PageScopeField, ProofPanel } from './pdf-pages-ui'
+import { NumberField, PageScopeField } from './pdf-pages-ui'
 
 type Orientation = 'auto' | 'portrait' | 'landscape'
 type Order = 'across' | 'down'
@@ -131,7 +131,7 @@ export default function PdfMultiplePagesPerSheet() {
       const indices = Array.from({ length: total }, (_, i) => i).filter((i) =>
         selectedSet.has(i + 1),
       )
-      if (indices.length === 0) throw new Error('That page selection is empty.')
+      if (indices.length === 0) throw new Error('No pages are selected.')
 
       setStatus('Preparing pages…')
       const out = await lib.PDFDocument.create()
@@ -188,12 +188,12 @@ export default function PdfMultiplePagesPerSheet() {
 
       if (!layout) {
         throw new Error(
-          'The margin and gutter leave no room for the pages. Reduce them, or choose a larger sheet.',
+          'The margin and gap leave no space for the pages. Make them smaller, or choose a larger sheet.',
         )
       }
       const { sheetW, sheetH, cols, rows, cellW, cellH } = layout
 
-      setStatus('Composing sheets…')
+      setStatus('Making the sheets…')
       const perPage = cols * rows
       const sheets = Math.ceil(embedded.length / perPage)
 
@@ -265,7 +265,6 @@ export default function PdfMultiplePagesPerSheet() {
           title="Drop a PDF to print several pages per sheet"
           hint="or click to browse"
         />
-        <ProofPanel what="Your PDF" />
       </div>
     )
   }
@@ -274,7 +273,7 @@ export default function PdfMultiplePagesPerSheet() {
     <div className="space-y-5">
       <ToolPanel
         title="Layout"
-        description="Pages are placed as vector graphics, so text stays sharp and selectable at any zoom."
+        description="Text stays sharp and searchable."
       >
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
@@ -332,7 +331,7 @@ export default function PdfMultiplePagesPerSheet() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="auto">Auto (whichever fits biggest)</SelectItem>
+                  <SelectItem value="auto">Auto (largest pages)</SelectItem>
                   <SelectItem value="portrait">Portrait</SelectItem>
                   <SelectItem value="landscape">Landscape</SelectItem>
                 </SelectContent>
@@ -456,7 +455,7 @@ export default function PdfMultiplePagesPerSheet() {
             <ResultStat label="Output size" value={formatBytes(outcome.blob.size)} />
           </div>
 
-          <Formula caption="How the cell size, and so the shrink factor, was worked out.">
+          <Formula caption="How the page size on the sheet is calculated.">
             {`sheet          = ${outcome.sheetLabel}
 grid           = ${outcome.cols} across × ${outcome.rows} down
 cell           = (sheet − 2 × ${outcome.marginMm} mm margin − gaps of ${outcome.gutterMm} mm) ÷ grid
@@ -469,15 +468,13 @@ paper saved    = ${outcome.sourcePages} pages → ${outcome.sheets} sheets (${(
           </Formula>
 
           <p className="text-sm text-muted-foreground text-pretty">
-            Print this at 100% (&ldquo;actual size&rdquo;). If the printer scales it again, the
-            text shrinks a second time.
+            Print at 100% (&ldquo;actual size&rdquo;), or the text gets smaller again.
           </p>
 
           <DownloadButton blob={outcome.blob} filename={outcome.name} label="Download N-up PDF" />
         </ToolPanel>
       )}
 
-      <ProofPanel what="Your PDF" />
     </div>
   )
 }

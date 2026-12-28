@@ -341,7 +341,7 @@ export async function exportEditedPdf(
     const bad = findUnsupportedCharacter(obj.text)
     if (bad) {
       throw new Error(
-        `The character “${bad}” cannot be drawn with the fonts built into every PDF reader (they cover Western European alphabets only). Remove it, or place that text as an image.`,
+        `The character “${bad}” is not in the PDF fonts, which cover only Western European alphabets. Remove it, or place the text as an image.`,
       )
     }
   }
@@ -364,7 +364,7 @@ export async function exportEditedPdf(
     onProgress?.({
       done,
       total: pageNumbers.length,
-      label: `Compositing page ${pageNo}`,
+      label: `Working on page ${pageNo}`,
     })
 
     for (const obj of byPage.get(pageNo) ?? []) {

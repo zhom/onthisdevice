@@ -51,7 +51,7 @@ export default function WordToPdf() {
     try {
       if (fileExtension(picked.name) === 'doc') {
         throw new Error(
-          'This is a legacy .doc file. Open it in Word or LibreOffice and save it as .docx, then convert it here.',
+          'This is an older .doc file. Open it in Word or LibreOffice, save it as .docx, and convert that copy.',
         )
       }
       const [mammothModule, { htmlToBlocks }] = await Promise.all([import('mammoth'), import('./rich-blocks')])
@@ -60,7 +60,7 @@ export default function WordToPdf() {
       const { value } = await mammoth.convertToHtml({ arrayBuffer })
       const parsed = htmlToBlocks(value)
       if (parsed.blocks.length === 0) {
-        throw new Error('The document appears to be empty. No paragraphs, headings or lists were found.')
+        throw new Error('No text was found in this document.')
       }
       setBlocks(parsed.blocks)
       setSkippedImages(parsed.images)
@@ -70,7 +70,7 @@ export default function WordToPdf() {
       setError(
         /legacy \.doc|empty/.test(message)
           ? message
-          : `That .docx could not be read${message ? ` (${message})` : ''}. Make sure it is a real Word document and not renamed from another format.`,
+          : `That .docx could not be read${message ? ` (${message})` : ''}. Open it in Word, save it again and retry.`,
       )
       setFile(null)
     } finally {
@@ -129,8 +129,8 @@ export default function WordToPdf() {
     } catch (err) {
       setError(
         err instanceof Error
-          ? `The PDF could not be produced (${err.message}).`
-          : 'The PDF could not be produced.',
+          ? `The PDF could not be made (${err.message}).`
+          : 'The PDF could not be made. Try again.',
       )
     } finally {
       setBuilding(false)
@@ -165,18 +165,18 @@ export default function WordToPdf() {
           onFiles={handleFiles}
           maxSizeMb={100}
           title="Drop a .docx file here"
-          hint="or click to browse. The document is read on your device."
+          hint="or click to browse"
         />
       )}
 
       <div className="flex items-start gap-3 rounded-lg bg-muted p-4">
         <Info className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="space-y-1 text-sm">
-          <p className="font-medium text-foreground">The text is typeset again, and the original layout is not kept</p>
+          <p className="font-medium text-foreground">The PDF does not look exactly like the Word page</p>
           <p className="text-muted-foreground">
-            Headings, paragraphs, bold, italic, bullet and numbered lists, blockquotes, simple tables and horizontal
-            rules are carried over. Images, columns, text boxes, footnotes, headers and footers, colours and your
-            document’s own fonts are not. Matching those needs Word’s layout engine, which no browser has.
+            Headings, paragraphs, bold, italic, lists, quotes and simple tables are kept. Images, columns, text
+            boxes, footnotes, headers, footers, colors and fonts are not. For the same look, use Save as PDF in
+            Word.
           </p>
         </div>
       </div>
@@ -252,7 +252,7 @@ export default function WordToPdf() {
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                Standard PDF fonts. They are not embedded, so the file stays small and looks the same everywhere.
+                These fonts are built into every PDF reader, so the file stays small.
               </p>
             </div>
 
@@ -286,7 +286,7 @@ export default function WordToPdf() {
                 value={[marginMm]}
                 onValueChange={(v) => setMarginMm(v[0] ?? 20)}
                 disabled={building}
-                aria-label="Page margin in millimetres"
+                aria-label="Page margin in millimeters"
               />
             </div>
           </div>
@@ -299,7 +299,7 @@ export default function WordToPdf() {
               disabled={building}
             />
             <Label htmlFor="wtp-pagenumbers" className="cursor-pointer text-sm font-normal">
-              Stamp page numbers in the bottom margin
+              Add page numbers at the bottom
             </Label>
           </div>
 
@@ -320,7 +320,7 @@ export default function WordToPdf() {
         </ToolPanel>
       )}
 
-      {building && <ProgressPanel label="Laying out pages…" />}
+      {building && <ProgressPanel label="Making the pages…" />}
 
       {result && !building && (
         <ToolPanel
@@ -344,8 +344,7 @@ export default function WordToPdf() {
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Every character in the document was representable in the chosen typeface. Adjust any setting above and
-              press Rebuild PDF to try a different layout.
+              All characters are in the PDF. Change a setting and press Rebuild PDF to try another layout.
             </p>
           )}
         </ToolPanel>

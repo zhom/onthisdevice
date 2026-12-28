@@ -26,7 +26,7 @@ const TARGET_PAGES: TargetPage[] = [
     title: 'Compress PDF to 100KB',
     h1: 'Compress a PDF to under 100 KB',
     description:
-      'Compress a PDF to under 100 KB for government and university upload forms. The tool searches JPEG quality page by page to fit the limit.',
+      'Compress a PDF to under 100 KB for government and university upload forms. The tool finds the best JPEG quality for each page that fits.',
     keywords: [
       'reduce pdf size to 100kb',
       'pdf 100kb converter',
@@ -36,24 +36,20 @@ const TARGET_PAGES: TargetPage[] = [
     icon: 'Gauge',
     faqs: [
       {
-        q: 'Why do so many forms ask for 100 KB?',
-        a: 'It is an old default in much government and university upload software, often a database column limit for one field. It has nothing to do with how readable the document is, so meeting it usually costs visible quality.',
-      },
-      {
         q: 'Will my scanned ID still be readable at 100 KB?',
-        a: 'A single-page scan usually stays readable, because the whole budget goes to one image. At 100 KB, a document of more than about four pages starts to look rough. The result panel shows the JPEG quality of each page, so you can check it before you submit.',
+        a: 'One page usually stays readable. With more than about four pages, 100 KB starts to look rough. The result shows the quality of each page.',
       },
       {
         q: 'What if the file is already under 100 KB?',
-        a: 'The tool tells you and recommends that you upload it unchanged. Compressing a PDF that is already small only removes quality.',
+        a: 'The tool tells you. Upload it unchanged.',
       },
       {
         q: 'Does the text stay searchable?',
-        a: 'No. To reach a hard byte target, each page is rendered again as a JPEG, so the text layer is lost. If searchable text matters more than the exact size, use our lossless compression instead.',
+        a: 'No. Each page becomes an image. To keep the text, use the lossless clean-up in Compress PDF.',
       },
       {
         q: 'Is there a page limit?',
-        a: 'No. The work happens on your device, so a 200-page document only takes more time and memory.',
+        a: 'No, but each page gets less space. More than about 10 pages look bad at 100 KB.',
       },
     ],
     related: ['compress-pdf-to-200kb', 'compress-pdf-to-size', 'compress-pdf', 'compress-image'],
@@ -73,20 +69,20 @@ const TARGET_PAGES: TargetPage[] = [
     icon: 'Gauge',
     faqs: [
       {
-        q: 'How is 200 KB different from 100 KB in practice?',
-        a: 'Doubling the budget is roughly one full quality step, or about 40 extra DPI on a scan. A two-page document that looks blocky at 100 KB is usually clean at 200 KB.',
+        q: 'How much better is 200 KB than 100 KB?',
+        a: 'A two-page document that shows blocks at 100 KB usually looks clean at 200 KB.',
       },
       {
         q: 'Which upload forms use a 200 KB limit?',
-        a: 'It is common on Indian job portals and exam registration systems (SSC, UPSC, IBPS), on several university application systems, and on older HR document upload flows.',
+        a: 'Many Indian job portals and exam systems (SSC, UPSC, IBPS), and some university application systems.',
       },
       {
         q: 'Can I compress several documents to 200 KB one after another?',
-        a: 'Yes, and there is no daily limit. Drop the next file onto the same page. The files are processed on your device, so nothing is queued or counted.',
+        a: 'Yes. Drop the next file on the same page.',
       },
       {
         q: 'What decides how much quality I lose?',
-        a: 'Mainly the number of pages. The budget is split across the pages, and budget that simple pages do not use goes to the dense ones. So a one-page form keeps far more detail than a twelve-page report at the same target.',
+        a: 'Mainly the number of pages, because they share the 200 KB. Simple pages leave more space for dense ones.',
       },
     ],
     related: ['compress-pdf-to-100kb', 'compress-pdf-to-300kb', 'compress-pdf-to-size', 'split-pdf'],
@@ -96,7 +92,7 @@ const TARGET_PAGES: TargetPage[] = [
     title: 'Compress PDF to 300KB',
     h1: 'Compress a PDF to under 300 KB',
     description:
-      'Compress a PDF to under 300 KB for a multi-page upload. A scan of three to six pages gets about 50 KB a page, which holds up at 100 DPI.',
+      'Compress a PDF to under 300 KB for an upload form. A scan of three to six pages gets about 50 KB a page, which stays readable at 100 DPI.',
     keywords: [
       'reduce pdf to 300kb',
       'pdf 300kb compressor',
@@ -107,19 +103,19 @@ const TARGET_PAGES: TargetPage[] = [
     faqs: [
       {
         q: 'Is 300 KB enough for a multi-page document?',
-        a: 'For three to six pages of scanned text, yes. That is about 50 KB a page, which holds up at around 100 DPI. Photographic pages look softer.',
+        a: 'For three to six pages of scanned text, yes. Pages with photos look softer.',
       },
       {
         q: 'Why is my result 291 KB when the target is 300 KB?',
-        a: 'The search stops at the highest quality that still fits. JPEG size changes in steps, so the next quality step up would be larger than the target. A result just under the target is correct.',
+        a: 'JPEG size changes in steps, and the next quality step would be over the limit.',
       },
       {
-        q: 'Can I keep colour?',
-        a: 'Yes. Colour is kept by default. The advanced controls have a grayscale option, which usually saves another 10 to 25 per cent.',
+        q: 'Can I keep the color?',
+        a: 'Yes, by default. Grayscale usually saves another 10 to 25 percent.',
       },
       {
         q: 'Does this work on a phone?',
-        a: 'Yes. It is slower than on a laptop, and a very large scan can reach the memory limit of a mobile browser. A normal document of a few pages compresses fine on a phone.',
+        a: 'Yes, but it is slower, and a very large scan can use up the memory of a mobile browser.',
       },
     ],
     related: ['compress-pdf-to-200kb', 'compress-pdf-to-500kb', 'compress-pdf-to-size', 'compress-pdf'],
@@ -129,7 +125,7 @@ const TARGET_PAGES: TargetPage[] = [
     title: 'Compress PDF to 500KB',
     h1: 'Compress a PDF to under 500 KB',
     description:
-      'Compress a PDF to under 500 KB for email attachments and portal uploads. Pages are rendered at 72 to 200 DPI to keep as much detail as fits.',
+      'Compress a PDF to under 500 KB for email attachments and upload forms. The tool chooses 72 to 200 DPI and keeps as much detail as fits.',
     keywords: [
       'reduce pdf to 500kb',
       'compress pdf 500kb',
@@ -140,19 +136,19 @@ const TARGET_PAGES: TargetPage[] = [
     faqs: [
       {
         q: 'Is 500 KB a sensible target for emailing?',
-        a: 'It is a good default. Most corporate mail gateways reject attachments somewhere between 10 MB and 25 MB, and a file under 1 MB also downloads quickly for a recipient with a slow connection.',
+        a: 'Yes. It passes all common mail limits (5 to 25 MB) and opens fast on a phone.',
       },
       {
         q: 'Will 500 KB keep a photo-heavy brochure looking good?',
-        a: 'Partly. Photographs compress worse than text scans, so a ten-page brochure at 500 KB shows JPEG artefacts in gradients. Try 1 MB or 2 MB first, and go lower only if the form requires it.',
+        a: 'Partly. A ten-page brochure at 500 KB shows bands in gradients. Try 1 MB or 2 MB first.',
       },
       {
         q: 'Can I choose the rendering resolution myself?',
-        a: 'Yes. Open the resolution options and pick 72, 110, 150 or 200 DPI in place of the automatic choice. A higher DPI keeps small print sharp, but then the quality search must go lower to stay inside the same byte budget.',
+        a: 'Yes: 72, 110, 150 or 200 DPI. A higher DPI keeps small print sharp but lowers the JPEG quality.',
       },
       {
         q: 'Does compressing remove metadata?',
-        a: 'Yes, as a side effect. The output is rebuilt as image pages, so the original author, producer, creation date and any XMP block do not carry over.',
+        a: 'Yes. The new file has no author, dates or XMP data from the original.',
       },
     ],
     related: ['compress-pdf-to-300kb', 'compress-pdf-to-1mb', 'compress-pdf-to-size', 'merge-pdf'],
@@ -162,7 +158,7 @@ const TARGET_PAGES: TargetPage[] = [
     title: 'Compress PDF to 1MB',
     h1: 'Compress a PDF to under 1 MB',
     description:
-      'Compress a PDF to under 1 MB with the pages still legible. A document of ten pages or fewer usually shows little visible loss at this size.',
+      'Compress a PDF to under 1 MB with the pages still easy to read. A document of ten pages or fewer usually shows little visible loss at this size.',
     keywords: [
       'compress pdf to 1mb',
       'reduce pdf under 1mb',
@@ -173,19 +169,15 @@ const TARGET_PAGES: TargetPage[] = [
     faqs: [
       {
         q: 'How much quality do I lose at 1 MB?',
-        a: 'For a document of ten pages or fewer, usually very little that is visible on screen. The table in the result shows the JPEG quality of each page. Above about 70, it is hard to see a difference from the original.',
-      },
-      {
-        q: 'Why is 1 MB such a common limit?',
-        a: 'It is the usual limit on web application forms and content management uploads, so that a page of attachments still loads quickly. Below about 1 MB, email previews also load without delay.',
+        a: 'Usually very little with ten pages or fewer. The result shows the JPEG quality of each page. Above about 70, you hardly see a difference.',
       },
       {
         q: 'My scan is 40 MB. Can it really come down to 1 MB?',
-        a: 'Almost always. Phone scanners save very large JPEGs at 300 DPI or more. Rendering the same page again at 110 DPI removes about 90 per cent of the pixels before the JPEG quality changes at all.',
+        a: 'Almost always. Phone scanners save very large images. At 110 DPI, a page has about 90 percent fewer pixels.',
       },
       {
         q: 'Is there a size limit on the file I start with?',
-        a: 'Only the memory of your device. A 500 MB scan works if your browser can hold it in RAM.',
+        a: 'Only the memory of your device. A 500 MB scan can work in a desktop browser.',
       },
     ],
     related: ['compress-pdf-to-500kb', 'compress-pdf-to-2mb', 'compress-pdf-to-size', 'compress-pdf'],
@@ -206,19 +198,19 @@ const TARGET_PAGES: TargetPage[] = [
     faqs: [
       {
         q: 'What kind of document suits a 2 MB target?',
-        a: 'Long ones. Twenty to sixty pages of scanned text fit at 2 MB and stay readable. At that length, smaller targets start to fail.',
+        a: 'Long ones: twenty to sixty pages of scanned text.',
       },
       {
         q: 'Will a 300-page document work?',
-        a: 'It runs, but each page gets only a few kilobytes at 2 MB, so the result is heavily degraded. If the content matters, split the document first and compress the parts separately.',
+        a: 'It runs, but each page gets only a few kilobytes and looks bad. Split the document first.',
       },
       {
         q: 'How long does a large document take?',
-        a: 'About a third to half a second per page on a laptop, because each page is rendered once and then encoded up to nine times. Progress is shown for each page, and you can cancel at any time.',
+        a: 'About a third to half a second per page on a laptop.',
       },
       {
         q: 'Can I stop it halfway?',
-        a: 'Yes. Cancel leaves your original file unchanged. The tool never modifies it in place.',
+        a: 'Yes. Your original file does not change.',
       },
     ],
     related: ['compress-pdf-to-1mb', 'compress-pdf-to-size', 'split-pdf', 'compress-pdf'],
@@ -228,7 +220,7 @@ const TARGET_PAGES: TargetPage[] = [
     title: 'Compress PDF to a Size',
     h1: 'Compress a PDF to any size you choose',
     description:
-      'Compress a PDF to an exact size in KB or MB. Type the limit that your form sets, and the encoder finds the highest JPEG quality that fits.',
+      'Compress a PDF to the size you type in KB or MB. The tool finds the highest JPEG quality that fits under the limit of your upload form.',
     keywords: [
       'compress pdf to exact size',
       'pdf size reducer custom',
@@ -238,24 +230,20 @@ const TARGET_PAGES: TargetPage[] = [
     icon: 'Gauge',
     faqs: [
       {
-        q: 'How does the search actually work?',
-        a: 'Each page is rendered once. Then the encoder does a binary search of JPEG quality between 5 and 94, with up to nine attempts, to find the highest setting that fits the share of the budget for that page. If even the lowest quality is too big, the page is scaled down and the search runs again.',
-      },
-      {
-        q: 'Why can an upload service not do this?',
-        a: 'It can, but each attempt costs the server a round trip and CPU time. Ten encodes per page are trivial on your own hardware and expensive on a server, so upload converters usually offer three fixed presets.',
+        q: 'How does the search work?',
+        a: 'Each page is encoded up to nine times to find the best quality that fits its share of the limit. If the lowest quality is still too large, the page gets smaller in pixels.',
       },
       {
         q: 'Is there a smallest possible size?',
-        a: 'Yes. A PDF still needs a catalog, a page tree and a cross-reference table, so each page needs a few hundred bytes before any image data. The tool tells you when it reaches that floor and cannot meet your target.',
+        a: 'Yes. Each page needs a few hundred bytes, even without an image. The tool tells you when it cannot reach your target.',
       },
       {
         q: 'Can I aim for a size in MB?',
-        a: 'Yes. Change the unit next to the number. The tool accepts anything from a few kilobytes to hundreds of megabytes, and the search works the same way at every size.',
+        a: 'Yes. Change the unit next to the number.',
       },
       {
-        q: 'Does the target include the file structure or only the images?',
-        a: 'The target is the final file size on disk. The tool first estimates the container overhead and subtracts it, then divides the rest between the pages. The formula with your numbers is shown under the result.',
+        q: 'Is the target the size of the whole file?',
+        a: 'Yes. The result shows how the space was divided between the pages.',
       },
     ],
     related: [
@@ -292,7 +280,7 @@ export const tools: Tool[] = [
     title: 'Password Protect PDF',
     h1: 'Password protect a PDF with AES-256',
     description:
-      'Password protect a PDF with AES-256 encryption and set permission flags for printing, copying and editing. The file and password stay in this tab.',
+      'Set a password on a PDF with AES-256 encryption, and limit printing, copying and editing. The file and the password stay in this tab.',
     keywords: [
       'encrypt pdf',
       'add password to pdf',
@@ -306,24 +294,24 @@ export const tools: Tool[] = [
     accepts: ['pdf'],
     faqs: [
       {
-        q: 'What encryption is actually used?',
-        a: 'The PDF 2.0 standard security handler, version 5, revision 6: AES-256 in CBC mode on every string and stream. The key comes from the iterated SHA-256/384/512 hash in the specification. It is the strongest scheme that the PDF format defines.',
+        q: 'What encryption is used?',
+        a: 'AES-256 with the PDF 2.0 standard security handler (version 5, revision 6), the strongest in the PDF standard.',
       },
       {
         q: 'Can you recover my password if I lose it?',
-        a: 'No, and nobody else can. The key comes from your password through a deliberately slow hash, and it is never written down, sent or stored. If you lose the password, you lose the document. Save it in a password manager before you download the file.',
+        a: 'No, and nobody else can. Save it in a password manager before you download the file.',
       },
       {
         q: 'What is the difference between the open password and the owner password?',
-        a: 'The open (user) password is necessary to read the document at all. The owner password removes the permission restrictions (printing, copying, editing) for a person who has it. Use two different passwords if you want people to read but not print.',
+        a: 'The open password is needed to read the document. The owner password removes the limits on printing, copying and editing.',
       },
       {
-        q: 'Do the permission flags really stop anyone printing?',
-        a: 'They stop readers that follow the standard. The flags are inside the encrypted, tamper-checked /Perms block, so nobody can edit them without the key. But a tool can choose to ignore them. Only the open password makes the content unreadable.',
+        q: 'Do the limits stop people from printing?',
+        a: 'Only in readers that respect them, which common readers do. Some programs ignore them. Only the open password makes the content unreadable.',
       },
       {
         q: 'How do I know the encryption worked?',
-        a: 'Before it shows the download button, the tool opens its own output again with your password and reports the page count it reads. If that check fails, the tool tells you.',
+        a: 'The tool opens the new file with your password and counts the pages. If that fails, it tells you.',
       },
     ],
     related: ['unlock-pdf', 'compress-pdf-to-size', 'merge-pdf', 'password-generator', 'watermark-pdf'],
@@ -334,7 +322,7 @@ export const tools: Tool[] = [
     title: 'Unlock PDF',
     h1: 'Unlock a PDF and remove its password',
     description:
-      'Unlock a PDF with its known password, or remove print and copy restrictions. Text, links, bookmarks and form fields stay where possible.',
+      'Unlock a PDF with its password, or remove print and copy restrictions without one. Text, links, bookmarks and form fields stay where possible.',
     keywords: [
       'remove pdf password',
       'pdf password remover',
@@ -347,24 +335,24 @@ export const tools: Tool[] = [
     accepts: ['pdf'],
     faqs: [
       {
-        q: 'Can this crack a password I do not know?',
-        a: 'No. There is no brute-force mode. AES-256 with the iterated hash of the specification makes guessing too slow to be practical.',
+        q: 'Can it find a password I do not know?',
+        a: 'No. The tool does not guess passwords.',
       },
       {
-        q: 'My PDF opens fine but will not let me print or copy. Does that count?',
-        a: 'Yes, and it is the easy case. These files have an empty user password and only permission flags, so you do not need a password. Drop the file in and press Remove protection.',
+        q: 'My PDF opens but I cannot print or copy. Can I fix that?',
+        a: 'Yes, and you do not need a password. Drop the file in and press Remove protection.',
       },
       {
         q: 'Does unlocking damage the file?',
-        a: 'Normally not. The tool decrypts each string and stream in place and rewrites the object graph, so text, links, bookmarks and form fields stay. If a document does not allow that rewrite, the tool renders the pages as images and tells you.',
+        a: 'Normally not. Text, links, bookmarks and form fields stay. If a file cannot be decrypted that way, its pages are saved as images, and the tool tells you.',
       },
       {
         q: 'Which encryption schemes are supported?',
-        a: 'All revisions of the standard handler: RC4 40-bit and 128-bit (revisions 2 and 3), AES-128 (revision 4) and AES-256 (revisions 5 and 6). Vendor DRM handlers are not part of the PDF specification. The tool cannot remove them and tells you so.',
+        a: 'All standard ones: RC4 40-bit and 128-bit, AES-128 and AES-256 (revisions 2 to 6). Rights management systems of other companies are not supported.',
       },
       {
         q: 'Is it legal to remove a password?',
-        a: 'That depends on the document and on where you are. The tool assumes that you own the file or have permission to open it. It cannot check this, so the decision is yours.',
+        a: 'It depends on the document and the country. Remove protection only from files you are allowed to use.',
       },
     ],
     related: ['password-protect-pdf', 'compress-pdf', 'merge-pdf', 'pdf-to-text', 'split-pdf'],
@@ -381,7 +369,7 @@ export const tools: Tool[] = [
     title: 'PDF to Markdown',
     h1: 'Convert a PDF to Markdown',
     description:
-      'Convert a PDF to Markdown with headings, lists and tables found from the page layout. Paste the result into a language model or a docs site.',
+      'Convert a PDF to Markdown with headings, lists and tables found from the page layout. Paste the result into a chatbot, a wiki or a docs site.',
     keywords: [
       'pdf to md',
       'convert pdf to markdown',
@@ -393,24 +381,24 @@ export const tools: Tool[] = [
     accepts: ['pdf'],
     faqs: [
       {
-        q: 'How are headings worked out when a PDF has no heading tags?',
-        a: 'From the font sizes. The size with the most characters is taken as body text, and the larger sizes above it become heading levels one to four, from largest to smallest. A PDF has no markup to read, so the tool uses the geometry.',
+        q: 'How are headings found?',
+        a: 'From the font size. The most common size is body text, and larger sizes become heading levels one to four.',
       },
       {
         q: 'What does Markdown give me over plain text?',
-        a: 'It keeps the structure. Language models follow a document better when headings, bullets and tables are marked up, and Markdown is the format they were trained on most. It also pastes into Obsidian, Notion, a static site or a pull request.',
+        a: 'Headings, lists and tables. This helps language models, and you can paste it into Obsidian, Notion or a static site.',
       },
       {
         q: 'Does it work on scanned documents?',
-        a: 'No. A scan has no text layer, only pixels, and reading pixels needs OCR, which this tool does not have. The tool tells you this and does not return an empty file.',
+        a: 'Not directly. Run OCR PDF on this site first, then convert the new file.',
       },
       {
         q: 'What happens to tables?',
-        a: 'Groups of three or more lines that split into the same number of aligned columns become GFM pipe tables. Ragged tables and tables with merged cells are not recognised and come through as ordinary lines. If detection guesses wrongly, turn it off.',
+        a: 'Three or more lines with matching columns become a table. Tables with merged cells come out as ordinary lines. You can turn table detection off.',
       },
       {
-        q: 'Is the document sent anywhere when I press “Copy for ChatGPT”?',
-        a: 'No. That button only puts text on your clipboard. If you then paste it into a chatbot, it goes to that company, so first make sure that you are allowed to share the document.',
+        q: 'What does “Copy for ChatGPT” do?',
+        a: 'It copies the text to your clipboard. When you paste it into a chatbot, it goes to that company, so check that you may share it.',
       },
     ],
     related: ['pdf-to-text', 'pdf-to-word', 'markdown-to-word', 'markdown-to-pdf', 'docx-to-markdown'],
@@ -421,7 +409,7 @@ export const tools: Tool[] = [
     title: 'PDF to Excel',
     h1: 'Convert PDF tables to Excel',
     description:
-      'Convert PDF to Excel: tables in a digital PDF go into an .xlsx workbook with one sheet per page. Adjust column snapping with a live preview.',
+      'Convert the tables of a PDF to an .xlsx workbook with one sheet per page. Check the columns in a live preview and correct them with a slider.',
     keywords: [
       'pdf to xlsx',
       'extract table from pdf',
@@ -434,23 +422,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How are columns detected?',
-        a: 'Each text fragment on a page adds its starting x position to a histogram. Positions that cluster within a few points become a column, and each fragment goes to its nearest column. A person reads a printed table in the same way.',
+        a: 'From the positions of the text. Text that starts at about the same horizontal position becomes one column.',
       },
       {
         q: 'One column is being split into two. How do I fix it?',
-        a: 'Raise the column-snapping value. It is the tolerance in points for merging nearby start positions: a wider tolerance merges more, and a narrower one splits more. The preview runs again when you release the slider.',
+        a: 'Raise the column snapping value. If two columns are joined, lower it.',
       },
       {
         q: 'Will this read a scanned bank statement?',
-        a: 'No. A scan is an image and has no text to cluster. This tool is for PDFs that were generated digitally, such as exports from accounting software, statements downloaded from a bank and reports from a database.',
+        a: 'Not directly, because a scan has no text. Run OCR PDF on this site first and check every number, or ask the bank for the original file.',
       },
       {
         q: 'Where does each page end up in the workbook?',
-        a: 'On its own worksheet, named “Page 1”, “Page 2” and so on. A multi-page statement stays in order and is not joined into one long sheet.',
+        a: 'On its own sheet, named “Page 1”, “Page 2” and so on.',
       },
       {
         q: 'Is my financial data uploaded to check the table?',
-        a: 'No. Text extraction, clustering and writing the .xlsx all run in this tab. Watch the network panel of your browser while it works: it stays empty.',
+        a: 'No. The workbook is made in this browser tab.',
       },
     ],
     related: ['pdf-to-csv', 'excel-to-pdf', 'excel-to-csv', 'pdf-to-text', 'csv-to-excel'],
@@ -461,7 +449,7 @@ export const tools: Tool[] = [
     title: 'PDF to CSV',
     h1: 'Convert PDF tables to CSV',
     description:
-      'Convert PDF to CSV: the table rows of each page go into one plain CSV file, with a blank line between pages. Copy the result or download it.',
+      'Convert the tables of a PDF to one plain CSV file, with a blank line between pages. Copy the result or download it.',
     keywords: [
       'pdf table to csv',
       'convert pdf to csv',
@@ -474,19 +462,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why choose CSV over Excel?',
-        a: 'CSV is plain text. It imports into anything (pandas, R, a database loader, a spreadsheet), it diffs cleanly in version control, and it has no binary format. Take the CSV if a script reads the data, and Excel if a person does.',
+        a: 'CSV suits scripts, databases and version control. Choose Excel if a person will edit the table.',
       },
       {
         q: 'How are pages separated in the output?',
-        a: 'The rows of each page are written in order, with a blank line between pages. A multi-page statement stays in one file, with a clear boundary that you can split on.',
+        a: 'All pages go into one file, with a blank line between them.',
       },
       {
         q: 'What about commas and quotes inside a cell?',
-        a: 'They are escaped to RFC 4180 rules: a cell that contains a comma, a double quote or a newline is put in quotes, and its quotes are doubled. The file opens correctly in Excel, Numbers, LibreOffice and standard CSV parsers.',
+        a: 'The cell is put in quotes, and quotes inside it are doubled (RFC 4180). Excel, Numbers and LibreOffice read this correctly.',
       },
       {
         q: 'Can I copy the result instead of downloading it?',
-        a: 'Yes. The Copy CSV button is next to the download. It is faster when you only want to paste a few rows into a sheet that is already open.',
+        a: 'Yes. Press Copy CSV.',
       },
     ],
     related: ['pdf-to-excel', 'csv-to-pdf', 'csv-to-json', 'json-to-csv', 'excel-to-csv'],
@@ -497,7 +485,7 @@ export const tools: Tool[] = [
     title: 'Excel to PDF',
     h1: 'Convert an Excel workbook to PDF',
     description:
-      'Convert Excel to PDF: .xlsx sheets become a paginated PDF table with a repeated header row, fit-to-width columns and a landscape option.',
+      'Convert .xlsx sheets to a PDF table with a repeated header row, columns that fit the page width, and a landscape option for wide tables.',
     keywords: [
       'xlsx to pdf',
       'spreadsheet to pdf',
@@ -510,23 +498,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Are formulas recalculated?',
-        a: 'No. The tool prints the cached results that Excel stored when the workbook was last saved, which is what the file contains. Nothing is calculated again, so volatile functions print the values they had at the last save.',
+        a: 'No. The PDF shows the values that were saved in the file.',
       },
       {
-        q: 'Does it keep my cell colours and fonts?',
-        a: 'No. The tool draws a plain table with column widths, a repeated header row, optional zebra stripes and grid lines. For the exact styling, print to PDF from Excel.',
+        q: 'Does it keep my cell colors and fonts?',
+        a: 'No. You get a plain table with optional stripes and grid lines. For the same look, print to PDF from Excel.',
       },
       {
         q: 'My table is very wide. What are my options?',
-        a: 'Switch to landscape, use A3, make the font smaller, or keep fit-to-width on. Fit-to-width scales all columns by the same ratio, so the whole table fits inside the margins and nothing is cut off at the page edge.',
+        a: 'Use landscape, A3 or a smaller font. Fit-to-width is on by default, so no column is cut off.',
       },
       {
         q: 'Can I export only one worksheet?',
-        a: 'Yes. When a workbook has several sheets, a picker appears. Choose one sheet or all of them. With all sheets, the name of each sheet is printed above its table.',
+        a: 'Yes. Choose one sheet or all of them.',
       },
       {
         q: 'Which characters might not survive?',
-        a: 'Characters outside the Western European (WinAnsi) range. The tool uses the fourteen standard fonts that all PDF readers have, and it does not download fonts from a server. So Greek, Cyrillic, Arabic and CJK text is replaced with a question mark, and the tool reports how many characters it replaced.',
+        a: 'Greek, Cyrillic, Arabic, Chinese, Japanese, Korean and other text outside Western European alphabets. It becomes question marks, and the tool shows how many.',
       },
     ],
     related: ['csv-to-pdf', 'pdf-to-excel', 'excel-to-csv', 'excel-to-json', 'word-to-pdf'],
@@ -537,7 +525,7 @@ export const tools: Tool[] = [
     title: 'CSV to PDF',
     h1: 'Convert a CSV file to a PDF table',
     description:
-      'Convert CSV to PDF: a CSV export becomes a printable table with a repeated header row and automatic column widths. The delimiter is detected.',
+      'Convert a CSV file to a printable PDF table with a repeated header row and automatic column widths. The delimiter is detected.',
     keywords: [
       'csv to pdf converter',
       'print csv as pdf',
@@ -550,19 +538,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does it detect the delimiter automatically?',
-        a: 'Yes. The tool detects commas, semicolons, tabs and pipes from the content. European CSVs with semicolons and tab-separated exports work without a setting.',
+        a: 'Yes: commas, semicolons, tabs and pipes.',
       },
       {
         q: 'What happens to a very long CSV?',
-        a: 'It continues on as many pages as necessary, and the header row is drawn again at the top of each page. A 5,000-row export stays readable.',
+        a: 'It continues on as many pages as necessary, with the header row at the top of each page.',
       },
       {
         q: 'Can I control how the table looks?',
-        a: 'You can set the paper size, orientation and font size, and turn grid lines, zebra stripes, the repeated header and fit-to-width columns on or off. Long cells wrap to at most four lines and are marked as trimmed if they are longer.',
+        a: 'Yes. Set the paper size, orientation, font size, grid lines, stripes, repeated header and fit-to-width. Long cells wrap to at most four lines.',
       },
       {
         q: 'Is a CSV containing personal data safe here?',
-        a: 'JavaScript in this tab reads the CSV and draws the PDF. The page has no server endpoint, so the data cannot be sent anywhere.',
+        a: 'Yes. The file is read in this browser tab and is not sent anywhere.',
       },
     ],
     related: ['excel-to-pdf', 'pdf-to-csv', 'csv-to-excel', 'csv-to-json', 'text-to-pdf'],
@@ -573,7 +561,7 @@ export const tools: Tool[] = [
     title: 'Pages to PDF',
     h1: 'Open an Apple Pages file as a PDF',
     description:
-      'Convert an Apple Pages file to PDF on Windows or Linux without iWork or iCloud. The tool extracts the preview that Pages stored in the file.',
+      'Convert an Apple Pages file to PDF on Windows, Linux or a phone, without Pages or iCloud. Newer files give only the first page.',
     keywords: [
       'open pages file on windows',
       'apple pages to pdf',
@@ -586,23 +574,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How can this work without Pages installed?',
-        a: 'A .pages file is a zip archive with a preview inside. Older files hold a full PDF preview, which you get untouched. Newer files hold only an image of the first page, which becomes a one-page PDF. The archive is opened in your browser.',
+        a: 'Pages saves a preview inside the file, and this tool takes it out. Older files hold a full PDF. Newer files hold only an image of the first page.',
       },
       {
-        q: 'Is the result identical to what the Mac showed?',
-        a: 'For older files, yes: it is the PDF the Mac made. Newer files give an image of the first page only. For the full document, use File → Export To → PDF in Pages.',
+        q: 'Do I get the whole document?',
+        a: 'Only from older files. For a newer file, ask the sender for File → Export To → PDF in Pages.',
       },
       {
         q: 'It says there is no preview inside. What now?',
-        a: 'The document was saved without a preview. Ask the sender to export a PDF from Pages (File → Export To → PDF).',
+        a: 'Ask the sender to export a PDF from Pages (File → Export To → PDF).',
       },
       {
-        q: 'My .pages file is a folder, not a file.',
-        a: 'Older Pages documents are macOS packages: folders that Finder shows as one item. Compress the package into a .zip and drop the .zip in. The tool reads it the same way.',
+        q: 'My .pages file is a folder. What can I do?',
+        a: 'Compress the folder to a .zip and drop that here.',
       },
       {
         q: 'Can I convert several at once?',
-        a: 'Yes. Drop as many as you like and download them one by one or as one zip. There is no per-file charge or daily limit, because the files are processed on your device.',
+        a: 'Yes. Download them one by one or as one ZIP.',
       },
     ],
     related: ['keynote-to-pdf', 'numbers-to-pdf', 'word-to-pdf', 'pdf-to-jpg', 'merge-pdf'],
@@ -613,7 +601,7 @@ export const tools: Tool[] = [
     title: 'Keynote to PDF',
     h1: 'Open an Apple Keynote file as a PDF',
     description:
-      'Convert a Keynote file to a PDF that opens anywhere. The tool extracts the slide preview that Keynote saved inside the .key file.',
+      'Convert a Keynote .key file to PDF on Windows, Linux or a phone, without Keynote. Newer files give only the first slide.',
     keywords: [
       'open keynote on windows',
       'key to pdf',
@@ -626,19 +614,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Do I get one page per slide?',
-        a: 'Only from older files, which hold a full PDF preview. Newer files hold an image of the first slide only, so you get a one-page PDF. For every slide, use File → Export To → PDF in Keynote.',
+        a: 'Only from older files. Newer files hold only an image of the first slide. For every slide, use File → Export To → PDF in Keynote.',
       },
       {
-        q: 'What happens to builds, transitions and presenter notes?',
-        a: 'They are lost, because a PDF has no animation. Each slide shows its final built state, which is what “Export to PDF” in Keynote does with the default settings.',
+        q: 'What happens to animations and presenter notes?',
+        a: 'They are not in the PDF. Each slide shows its final state.',
       },
       {
         q: 'Are embedded videos included?',
-        a: 'No. A video placeholder appears as its poster frame. PDF has no reliable cross-reader video support, and Keynote’s preview does not attempt it either.',
-      },
-      {
-        q: 'Why is this faster than an online converter?',
-        a: 'Nothing is uploaded or re-rendered. The file is unzipped in your browser and the preview inside it is read out, which takes about a second.',
+        a: 'No. The PDF shows a still picture in place of the video.',
       },
     ],
     related: ['pages-to-pdf', 'numbers-to-pdf', 'pdf-to-jpg', 'merge-pdf', 'compress-pdf'],
@@ -649,7 +633,7 @@ export const tools: Tool[] = [
     title: 'Numbers to PDF',
     h1: 'Open an Apple Numbers file as a PDF',
     description:
-      'Convert an Apple Numbers file to PDF without a Mac. The tool extracts the print-ready preview that Numbers stores inside the .numbers file.',
+      'Convert an Apple Numbers file to PDF on Windows, Linux or a phone, without Numbers. Newer files give only the first sheet.',
     keywords: [
       'open numbers file on windows',
       'numbers to pdf',
@@ -661,20 +645,20 @@ export const tools: Tool[] = [
     accepts: ['numbers', 'zip'],
     faqs: [
       {
-        q: 'Will I get the data as a spreadsheet or as a picture of one?',
-        a: 'A picture. The cells are not editable. Older files give the full print layout; newer files give an image of the first sheet only. For the data, ask for an .xlsx or .csv export.',
+        q: 'Can I edit the numbers in the PDF?',
+        a: 'No. For the data, ask the sender for File → Export To → Excel or CSV in Numbers.',
       },
       {
         q: 'Are charts included?',
-        a: 'Yes, as they appear in the preview. In older files they stay vector graphics; in newer files the preview is an image.',
+        a: 'Yes, as they look in the preview.',
       },
       {
         q: 'Do all the sheets come through?',
-        a: 'Only from older files, which hold a full PDF preview. Newer files hold an image of the first sheet only. For every sheet, use File → Export To → PDF in Numbers.',
+        a: 'Only from older files. Newer files hold only an image of the first sheet. For every sheet, use File → Export To → PDF in Numbers.',
       },
       {
         q: 'Can I then convert that PDF to Excel?',
-        a: 'You can try our PDF to Excel tool on the result. It recovers the values from the text positions, but merged cells and charts are lost. Use it only to rescue data.',
+        a: 'From an older file, you can try PDF to Excel on the result. Merged cells and charts are lost.',
       },
     ],
     related: ['pages-to-pdf', 'keynote-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-csv'],
@@ -689,7 +673,7 @@ export const tools: Tool[] = [
     title: 'Markdown to Word',
     h1: 'Convert Markdown to a Word .docx file',
     description:
-      'Convert Markdown to Word, including AI chat output. The .docx file uses the built-in Word styles for headings, lists and tables.',
+      'Convert Markdown to a Word .docx file, for example the answer of a chatbot. Headings, lists and tables use the built-in Word styles.',
     keywords: [
       'md to docx',
       'markdown to docx',
@@ -701,24 +685,20 @@ export const tools: Tool[] = [
     accepts: ['md', 'markdown', 'txt'],
     faqs: [
       {
-        q: 'Is this a real .docx or a renamed HTML file?',
-        a: 'A real one. The output is a zip with [Content_Types].xml, the document part, a styles part and a numbering part, which is the OOXML structure that Word writes. It opens in Word, LibreOffice, Pages and Google Docs.',
+        q: 'Which programs open the file?',
+        a: 'Word 2007 and later, LibreOffice, Pages and Google Docs.',
       },
       {
         q: 'Which Markdown features are supported?',
-        a: 'Headings one to six, bold, italic, strikethrough, inline code, fenced code blocks, links, ordered and unordered lists with nesting, task lists, block quotes, horizontal rules and GFM tables.',
+        a: 'Headings, bold, italic, strikethrough, code, links, nested lists, task lists, quotes, horizontal lines and tables.',
       },
       {
         q: 'Why do headings use Word styles?',
-        a: 'Styles make the navigation pane, an automatic table of contents and your organisation’s template work. Big bold text looks the same, but it breaks all three, and you cannot restyle it later.',
+        a: 'With styles, the navigation pane, the table of contents and your company template work.',
       },
       {
         q: 'Are the bullets real Word lists?',
-        a: 'Yes. A numbering definition is written into the document, so bullets and numbers renumber themselves when you edit, and demoting an item with Tab behaves normally.',
-      },
-      {
-        q: 'Is this safe for confidential AI output?',
-        a: 'The conversion is. JavaScript in this tab turns the text into XML and zips it. Text that you already pasted into a chatbot is a separate question, which this page cannot help with.',
+        a: 'Yes. The numbers update when you edit the list.',
       },
     ],
     related: ['html-to-word', 'text-to-word', 'markdown-to-pdf', 'markdown-to-html', 'docx-to-markdown'],
@@ -741,20 +721,20 @@ export const tools: Tool[] = [
     accepts: ['html', 'htm'],
     faqs: [
       {
-        q: 'How is the HTML interpreted?',
-        a: 'It is converted to Markdown first, with the same rules as our HTML to Markdown tool, and then written as OOXML. That step removes presentational markup and keeps the structure, which is what Word needs.',
+        q: 'What happens to the HTML?',
+        a: 'The tool keeps headings, emphasis, lists, tables, links and code, and writes them with Word styles.',
       },
       {
-        q: 'Do CSS styles carry over?',
-        a: 'No. The tool drops inline colours, fonts and layout. It keeps the meaning (headings, emphasis, lists, tables, links and code) and renders it with the Word styles, so it matches your template.',
+        q: 'Are CSS styles kept?',
+        a: 'No. Colors, fonts and layout are dropped, so the document follows your Word template.',
       },
       {
         q: 'What about images?',
-        a: 'Images are not embedded. Each one is noted in place as a caption in brackets, because an <img> usually points at a remote URL and this page makes no network requests. Paste the images into Word yourself.',
+        a: 'Each image becomes a short note in the text, because the page does not load files from other sites. Insert the pictures in Word.',
       },
       {
         q: 'Can I convert a whole saved web page?',
-        a: 'Yes. Drop the .html file in. Expect navigation and footer text to come with it. It is quicker to delete those in Word than to guess which part of a page is the article.',
+        a: 'Yes. Navigation and footer text come with it, so delete them in Word.',
       },
     ],
     related: ['markdown-to-word', 'text-to-word', 'html-to-markdown', 'markdown-to-html', 'html-entity-encoder'],
@@ -765,7 +745,7 @@ export const tools: Tool[] = [
     title: 'Text to Word',
     h1: 'Convert plain text to a Word .docx file',
     description:
-      'Convert text to Word: a .txt file or pasted text becomes a .docx file. Blank lines start paragraphs, and bullets and ALL-CAPS headings are detected.',
+      'Convert a .txt file or pasted text to a Word .docx file. Blank lines start paragraphs, and bullets and headings in capitals are detected.',
     keywords: [
       'txt to docx',
       'text file to word',
@@ -778,19 +758,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How does it decide where paragraphs end?',
-        a: 'A blank line starts a new paragraph, which is the convention almost every plain-text document follows. Single line breaks inside a paragraph are joined into flowing text unless you tick “Keep every line break”.',
+        a: 'At blank lines. Single line breaks are joined into flowing text unless you turn on “Keep every line break”.',
       },
       {
         q: 'When should I keep every line break?',
-        a: 'For poetry, addresses, log excerpts, song lyrics or anything where the line endings are meaningful. For prose that was hard-wrapped at 72 columns, leave it off so the text reflows properly in Word.',
+        a: 'For poems, addresses, logs and song lyrics. Leave it off for text with fixed line lengths, such as old emails.',
       },
       {
-        q: 'What does the ALL-CAPS heading option do?',
-        a: 'A short line entirely in capitals, on its own, with no full stop, is treated as a section heading and given Word’s Heading 2 style. It is the usual convention in plain-text reports, and you can turn it off if your text shouts for other reasons.',
+        q: 'What does the heading option do?',
+        a: 'A short line in capitals on its own, with no period at the end, becomes a Heading 2. Turn it off if your text uses capitals for other reasons.',
       },
       {
-        q: 'Are bullets recognised?',
-        a: 'Yes. A block where each line starts with -, * or • becomes a real Word bulleted list, which renumbers and indents correctly when you edit it.',
+        q: 'Are bullets recognized?',
+        a: 'Yes. Lines that start with -, * or • become a Word bulleted list.',
       },
     ],
     related: ['markdown-to-word', 'html-to-word', 'text-to-pdf', 'word-counter', 'case-converter'],

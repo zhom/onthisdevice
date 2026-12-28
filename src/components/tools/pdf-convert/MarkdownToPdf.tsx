@@ -90,7 +90,7 @@ export default function MarkdownToPdf() {
           setError(null)
         } catch (err) {
           if (parseToken.current !== token) return
-          setError(err instanceof Error ? `The Markdown could not be parsed (${err.message}).` : 'The Markdown could not be parsed.')
+          setError(err instanceof Error ? `The Markdown could not be parsed (${err.message}).` : 'The Markdown could not be read. Check it and try again.')
         } finally {
           if (parseToken.current === token) setParsing(false)
         }
@@ -111,13 +111,13 @@ export default function MarkdownToPdf() {
       setFilename(stripExtension(picked.name) || 'document')
       setError(null)
     } catch {
-      setError('That file could not be read as text. Markdown files are plain text with an .md extension.')
+      setError('That file could not be read. Use a plain text file with an .md extension.')
     }
   }, [])
 
   const build = useCallback(async () => {
     if (blocks.length === 0) {
-      setError('Write or paste some Markdown first. The PDF would otherwise be blank.')
+      setError('Write or paste some Markdown first.')
       return
     }
     setBuilding(true)
@@ -143,7 +143,7 @@ export default function MarkdownToPdf() {
       setResult(toBlob(bytes, 'application/pdf'))
     } catch (err) {
       setError(
-        err instanceof Error ? `The PDF could not be produced (${err.message}).` : 'The PDF could not be produced.',
+        err instanceof Error ? `The PDF could not be made (${err.message}).` : 'The PDF could not be made. Try again.',
       )
     } finally {
       setBuilding(false)
@@ -190,7 +190,7 @@ export default function MarkdownToPdf() {
             onFiles={handleFiles}
             maxSizeMb={20}
             title="Or drop a .md file"
-            hint="its contents replace the editor above"
+            hint="it replaces the text above"
           />
         </TabsContent>
 
@@ -207,8 +207,8 @@ export default function MarkdownToPdf() {
             )}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            The preview shows the block structure that will be typeset (headings, lists, quotes, code and
-            tables). It is not a browser rendering of the HTML.
+            The preview shows the headings, lists, quotes, code and tables of the PDF. The layout is different
+            in the PDF.
           </p>
         </TabsContent>
       </Tabs>
@@ -280,7 +280,7 @@ export default function MarkdownToPdf() {
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-xs text-muted-foreground">Code always uses Courier so columns stay aligned.</p>
+            <p className="text-xs text-muted-foreground">Code always uses Courier.</p>
           </div>
 
           <div className="space-y-2">
@@ -298,7 +298,7 @@ export default function MarkdownToPdf() {
               disabled={building}
               aria-label="Body text size in points"
             />
-            <p className="text-xs text-muted-foreground">Headings scale from this size, so one slider sets the lot.</p>
+            <p className="text-xs text-muted-foreground">Headings scale with this size.</p>
           </div>
 
           <div className="space-y-2">
@@ -314,7 +314,7 @@ export default function MarkdownToPdf() {
               value={[marginMm]}
               onValueChange={(v) => setMarginMm(v[0] ?? 20)}
               disabled={building}
-              aria-label="Page margin in millimetres"
+              aria-label="Page margin in millimeters"
             />
           </div>
         </div>
@@ -329,20 +329,19 @@ export default function MarkdownToPdf() {
           <div className="flex items-center gap-3 rounded-lg bg-card px-3 py-2.5">
             <Switch id="mtp-links" checked={showLinkUrls} onCheckedChange={setShowLinkUrls} disabled={building} />
             <Label htmlFor="mtp-links" className="cursor-pointer text-sm font-normal">
-              Print link targets after the link text
+              Show link addresses after the link text
             </Label>
           </div>
         </div>
 
         {images > 0 && (
           <p className="mt-4 text-sm text-muted-foreground" role="status">
-            {countOf(images, 'image reference', 'image references')} will be skipped. The converter has no
-            network access, so remote images cannot be fetched into the PDF.
+            Not in the PDF: {countOf(images, 'image', 'images')}. The page cannot load images from links.
           </p>
         )}
       </ToolPanel>
 
-      {building && <ProgressPanel label="Typesetting the document…" />}
+      {building && <ProgressPanel label="Making the PDF…" />}
 
       {result && !building && (
         <ToolPanel
@@ -353,13 +352,12 @@ export default function MarkdownToPdf() {
           <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
             {dropped > 0 ? (
               <>
-                <strong className="font-medium text-foreground">
-                  {countOf(dropped, 'character', 'characters')} were replaced with “?”
-                </strong>
-                . The standard PDF typefaces cover Western European alphabets only.
+                <strong className="font-medium text-foreground">Replaced with “?”:
+                {countOf(dropped, 'character', 'characters')}.</strong> The PDF fonts cover only Western
+                European alphabets.
               </>
             ) : (
-              <>Every character was representable in the chosen typeface.</>
+              <>All characters are in the PDF.</>
             )}
           </p>
         </ToolPanel>
@@ -368,7 +366,7 @@ export default function MarkdownToPdf() {
       {blocks.length === 0 && !parsing && (
         <p className="flex items-start gap-2 text-sm text-muted-foreground">
           <FileCode2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <span>Paste a README, a changelog, meeting notes or any other Markdown, and export it as a PDF.</span>
+          <span>Paste a README, meeting notes or any other Markdown.</span>
         </p>
       )}
 

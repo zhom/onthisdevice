@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { Check, Eye, EyeOff, Lock, ShieldCheck, TriangleAlert } from 'lucide-react'
+import { Check, Eye, EyeOff, Lock, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -23,25 +23,25 @@ interface PermissionRow {
 }
 
 const PERMISSION_ROWS: PermissionRow[] = [
-  { key: 'print', label: 'Printing', hint: 'Send the document to a printer or a PDF printer driver.' },
+  { key: 'print', label: 'Printing', hint: 'Print the document.' },
   {
     key: 'highQualityPrint',
     label: 'High-resolution printing',
-    hint: 'Without this, readers may only allow a degraded 150 dpi print.',
+    hint: 'Without this, some readers print only at 150 DPI.',
   },
-  { key: 'copy', label: 'Copying text and images', hint: 'Select-and-copy, and text extraction.' },
-  { key: 'modify', label: 'Editing the content', hint: 'Changing text, images and page content.' },
-  { key: 'annotate', label: 'Comments and annotations', hint: 'Sticky notes, highlights, markup.' },
-  { key: 'fillForms', label: 'Filling in form fields', hint: 'Typing into an existing AcroForm.' },
+  { key: 'copy', label: 'Copying text and images', hint: 'Select and copy text and images.' },
+  { key: 'modify', label: 'Editing the content', hint: 'Change text, images and pages.' },
+  { key: 'annotate', label: 'Comments and annotations', hint: 'Add notes and highlights.' },
+  { key: 'fillForms', label: 'Filling in form fields', hint: 'Type into form fields.' },
   {
     key: 'assemble',
     label: 'Assembling pages',
-    hint: 'Inserting, deleting, rotating pages and adding bookmarks.',
+    hint: 'Insert, delete and rotate pages, and add bookmarks.',
   },
   {
     key: 'accessibility',
     label: 'Screen-reader access',
-    hint: 'Leave this on unless you have a specific reason not to.',
+    hint: 'Leave this on for people who use a screen reader.',
   },
 ]
 
@@ -128,7 +128,7 @@ export default function PdfSecurePasswordProtect() {
       const message = err instanceof Error ? err.message : String(err)
       if (message.toLowerCase().includes('encrypt')) {
         setError(
-          'This PDF already has a password on it. Remove the existing one with Unlock PDF first, then protect it again with a new password.',
+          'This PDF already has a password. Remove it with Unlock PDF first, then set a new one.',
         )
       } else {
         setError(humanPdfError(err, next.name))
@@ -152,11 +152,11 @@ export default function PdfSecurePasswordProtect() {
   const run = async () => {
     if (!bytes || !file) return
     if (!userPassword) {
-      setError('Type the password people will need in order to open the document.')
+      setError('Type the password for opening the document.')
       return
     }
     if (mismatch) {
-      setError('The two passwords do not match. Check for a stray space or a different keyboard layout.')
+      setError('The two passwords do not match. Check for spaces and the keyboard layout.')
       return
     }
     cancelled.current = false
@@ -164,7 +164,7 @@ export default function PdfSecurePasswordProtect() {
     setError(null)
     setResult(null)
     setProgress(0)
-    setStage('Reading the document structure…')
+    setStage('Reading the document…')
 
     try {
       const [{ PDFDocument }, doc] = await Promise.all([
@@ -176,7 +176,7 @@ export default function PdfSecurePasswordProtect() {
       await pdf.flush()
       await nextFrame()
 
-      setStage('Deriving the AES-256 key…')
+      setStage('Making the AES-256 key…')
       setProgress(4)
       await nextFrame()
 
@@ -199,7 +199,7 @@ export default function PdfSecurePasswordProtect() {
       const saved = await doc.serializeContext(lib, pdf.context)
       const blob = bytesToBlob(saved)
 
-      setStage('Checking the file opens with your password…')
+      setStage('Checking that the file opens with your password…')
       setProgress(97)
       await nextFrame()
 
@@ -214,13 +214,11 @@ export default function PdfSecurePasswordProtect() {
         const opened = await task.promise
         verified = opened.numPages === pageCount
         verifyNote = verified
-          ? `Re-opened with your password and counted ${formatNumber(opened.numPages, 0)} pages.`
-          : `Opened, but reported ${formatNumber(opened.numPages, 0)} pages instead of ${formatNumber(pageCount, 0)}.`
+          ? `The file opens with your password and has ${countOf(opened.numPages, 'page', 'pages')}.`
+          : `The file opens, but it has ${countOf(opened.numPages, 'page', 'pages')} and not ${formatNumber(pageCount, 0)}.`
         void opened.loadingTask.destroy()
       } catch (verifyErr) {
-        verifyNote = `Could not re-open the encrypted file for checking (${
-          verifyErr instanceof Error ? verifyErr.message : String(verifyErr)
-        }).`
+        verifyNote = `The encrypted file could not be checked (${ verifyErr instanceof Error ? verifyErr.message : String(verifyErr) }).`
       }
 
       if (report.opaque > 0) {
@@ -239,7 +237,7 @@ export default function PdfSecurePasswordProtect() {
       setProgress(100)
     } catch (err) {
       if (err instanceof Error && err.message === 'cancelled-by-user') {
-        setError('Cancelled. Your original file is untouched.')
+        setError('Canceled. Your original file is unchanged.')
       } else {
         setError(humanPdfError(err, file.name))
       }
@@ -255,7 +253,7 @@ export default function PdfSecurePasswordProtect() {
         maxSizeMb={800}
         onFiles={(files) => void onFiles(files)}
         title={file ? 'Choose a different PDF' : 'Drop a PDF here to encrypt it'}
-        hint="or click to browse. The file and the password stay on this device."
+        hint="or click to browse"
         icon={Lock}
       />
 
@@ -348,9 +346,7 @@ export default function PdfSecurePasswordProtect() {
             <p className="flex items-start gap-2 text-pretty">
               <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
               <span>
-                There is no recovery. The password is not stored or sent anywhere, so if you lose it,
-                you cannot open the document. Save it in a password manager before you
-                download.
+                Nobody can recover a lost password. Save it in a password manager before you download the file.
               </span>
             </p>
           </div>
@@ -376,8 +372,7 @@ export default function PdfSecurePasswordProtect() {
                     Separate owner password
                   </Label>
                   <p className="mt-1 text-sm text-muted-foreground text-pretty">
-                    A second password that lifts the restrictions below. Leave this off and the
-                    open password doubles as the owner password.
+                    This password removes the limits below. If this is off, both passwords are the same.
                   </p>
                 </div>
                 <Switch
@@ -430,16 +425,15 @@ export default function PdfSecurePasswordProtect() {
               </fieldset>
 
               <p className="text-xs text-muted-foreground text-pretty">
-                Permission flags are a request that conforming readers honour. They are written
-                into the encrypted, tamper-checked /Perms block, but a determined tool can ignore
-                them. Only the open password actually keeps the content unreadable.
+                Common PDF readers respect these limits, but some programs ignore them. Only the open password
+                keeps the content secret.
               </p>
             </div>
           )}
         </ToolPanel>
       )}
 
-      {busy && <ProgressPanel label={stage} value={progress} sublabel="Encrypting the document." />}
+      {busy && <ProgressPanel label={stage} value={progress} />}
 
       {result && (
         <ToolPanel
@@ -454,7 +448,7 @@ export default function PdfSecurePasswordProtect() {
           }
         >
           <div className="grid gap-3 sm:grid-cols-3">
-            <ResultStat label="Encryption" value="AES-256" hint="V5 / R6 standard handler" emphasis />
+            <ResultStat label="Encryption" value="AES-256" hint="Newest PDF standard (V5 / R6)" emphasis />
             <ResultStat label="Pages" value={formatNumber(result.pages, 0)} />
             <ResultStat
               label="Size"
@@ -474,18 +468,11 @@ export default function PdfSecurePasswordProtect() {
             )}
             <span>
               <strong className="font-medium text-foreground">
-                {result.verified ? 'Self-check passed.' : 'Self-check inconclusive.'}
+                {result.verified ? 'The check passed.' : 'The check was not complete.'}
               </strong>{' '}
               {result.verifyNote}
             </span>
           </div>
-          <p className="flex items-start gap-2 text-sm text-muted-foreground text-pretty">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-            <span>
-              The key was generated by your browser&rsquo;s own random number generator and exists
-              only in this tab&rsquo;s memory. Close the tab and it is gone.
-            </span>
-          </p>
         </ToolPanel>
       )}
     </div>

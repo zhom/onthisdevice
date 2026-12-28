@@ -117,7 +117,7 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
       setBusy(true)
       reset()
       setProgress(0)
-      setStage('Opening the package…')
+      setStage('Opening the file…')
       const found: Extracted[] = []
       const failed: Failure[] = []
 
@@ -142,27 +142,27 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
             if (!pdfEntry && !imageEntry) {
               failed.push({
                 name: file.name,
-                reason: `no preview inside. This ${meta.noun} was saved with previews turned off. Open it in ${meta.appName} and use File → Export To → PDF`,
+                reason: `no preview inside. Open the file in ${meta.appName} and use File → Export To → PDF`,
               })
               continue
             }
 
             const entry = zip.file((pdfEntry ?? imageEntry) as string)
             if (!entry) {
-              failed.push({ name: file.name, reason: 'the preview entry could not be read' })
+              failed.push({ name: file.name, reason: 'the preview could not be read' })
               continue
             }
             let bytes = await entry.async('uint8array')
             let note: string | undefined
             if (imageEntry) {
               if (bytes.length < 3 || bytes[0] !== 0xff || bytes[1] !== 0xd8) {
-                failed.push({ name: file.name, reason: 'the embedded preview is not a valid JPEG' })
+                failed.push({ name: file.name, reason: 'the preview is not a valid JPEG' })
                 continue
               }
               bytes = await jpegToPdf(bytes)
-              note = `Only the first ${kind === 'keynote' ? 'slide' : 'page'}. Newer ${meta.appName} files store a preview image, not the whole ${meta.noun}. For every ${kind === 'keynote' ? 'slide' : 'page'}, use File → Export To → PDF in ${meta.appName}.`
+              note = `Only the first ${kind === 'keynote' ? 'slide' : 'page'}. Newer ${meta.appName} files hold only an image of it. For all of them, use File → Export To → PDF in ${meta.appName}.`
             } else if (bytes.length < 5 || String.fromCharCode(...bytes.subarray(0, 4)) !== '%PDF') {
-              failed.push({ name: file.name, reason: 'the embedded preview is not a valid PDF' })
+              failed.push({ name: file.name, reason: 'the preview is not a valid PDF' })
               continue
             }
             const buffer = new ArrayBuffer(bytes.byteLength)
@@ -179,14 +179,14 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
             failed.push({
               name: file.name,
               reason: /zip|end of central directory|corrupt/i.test(message)
-                ? `this is not a zipped ${meta.extension} package. On a Mac, ${meta.appName} files are folders unless you tick “Copy as single file”. Compress it first, or re-save it`
+                ? `this is not a zipped ${meta.extension} file. On a Mac, some ${meta.appName} files are folders. Compress it to a .zip first`
                 : message,
             })
           }
         }
 
         if (found.length > 1) {
-          setStage('Bundling the results…')
+          setStage('Making the ZIP…')
           setProgress(95)
           await nextFrame()
           const zip = new JSZip()
@@ -199,7 +199,7 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
         setResults(found)
         setFailures(failed)
         if (found.length === 0 && failed.length === 0) {
-          setError('Nothing was extracted.')
+          setError('No PDF was found in these files.')
         }
         setProgress(100)
       } catch (err) {
@@ -225,7 +225,7 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
           void extract(picked)
         }}
         title={`Drop ${meta.extension} files here`}
-        hint="or click to browse. The package is unzipped in this tab."
+        hint="or click to browse"
         icon={Icon}
       />
 
@@ -244,7 +244,7 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
       {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
       {busy && (
-        <ProgressPanel label={stage} value={progress} sublabel="Reading the package." />
+        <ProgressPanel label={stage} value={progress} sublabel="Reading the file." />
       )}
 
       {results.length > 0 && (
@@ -252,8 +252,8 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
           title={`${countOf(results.length, 'PDF', 'PDFs')} extracted`}
           description={
             results.some((item) => item.note)
-              ? `${formatBytes(totalBytes)} total · built from the preview stored inside the file`
-              : `${formatBytes(totalBytes)} total · byte-for-byte the preview stored inside the file`
+              ? `${formatBytes(totalBytes)} in total`
+              : `${formatBytes(totalBytes)} in total`
           }
           footer={
             <div className="flex flex-wrap items-center gap-2">
@@ -307,16 +307,14 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
           </ul>
           {results.some((item) => !item.note) ? (
             <p className="text-sm text-muted-foreground text-pretty">
-              Nothing was re-rendered. Older {meta.appName} files hold a PDF preview inside the
-              package, and you get that file: the same fonts, layout and
-              page count as on the Mac it came from.
+              This is the PDF preview that {meta.appName} saved in the file, with the original fonts and layout.
             </p>
           ) : null}
         </ToolPanel>
       )}
 
       {failures.length > 0 && (
-        <ToolPanel title="Could not extract">
+        <ToolPanel title="No PDF found">
           <ul className="space-y-2" role="alert">
             {failures.map((item) => (
               <li key={item.name} className="flex items-start gap-2 text-sm">

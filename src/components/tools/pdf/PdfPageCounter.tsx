@@ -228,12 +228,10 @@ export default function PdfPageCounter() {
   const summaryText = reports
     .map(
       (r) =>
-        `${r.name}: ${r.pageCount} pages, ${formatBytes(r.bytes)}, PDF ${r.version}${
-          r.encrypted ? ', encrypted' : ''
-        }`,
+        `${r.name}: ${countOf(r.pageCount, 'page', 'pages')}, ${formatBytes(r.bytes)}, PDF ${r.version}${ r.encrypted ? ', encrypted' : '' }`,
     )
     .join('\n')
-    .concat(reports.length > 1 ? `\nTotal: ${totalPages} pages across ${reports.length} files` : '')
+    .concat(reports.length > 1 ? `\nTotal: ${countOf(totalPages, 'page', 'pages')} in ${countOf(reports.length, 'file', 'files')}` : '')
 
   const csv = [
     'File,Pages,Size (bytes),PDF version,Encrypted,Title,Author,Creator,Producer,Created,Modified',
@@ -273,7 +271,7 @@ export default function PdfPageCounter() {
       {reports.length > 0 && (
         <ToolPanel
           title="Summary"
-          description={`${countOf(reports.length, 'file', 'files')} inspected`}
+          description={`${countOf(reports.length, 'file', 'files')}`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <CopyButton value={summaryText} label="Copy summary" />
@@ -308,7 +306,7 @@ export default function PdfPageCounter() {
           <ToolPanel
             key={report.id}
             title={report.name}
-            description={`${formatNumber(report.pageCount, 0)} pages · ${formatBytes(report.bytes)} · PDF ${report.version}`}
+            description={`${countOf(report.pageCount, 'page', 'pages')} · ${formatBytes(report.bytes)} · PDF ${report.version}`}
           >
             {report.error ? (
               <ErrorNote message={report.error} />
@@ -324,7 +322,7 @@ export default function PdfPageCounter() {
                   <ResultStat
                     label="Encrypted"
                     value={report.encrypted ? 'Yes' : 'No'}
-                    hint={report.encrypted ? 'content may be restricted' : 'no password set'}
+                    hint={report.encrypted ? 'some actions may be restricted' : 'no password'}
                   />
                 </div>
 
@@ -371,7 +369,7 @@ export default function PdfPageCounter() {
                             Points
                           </th>
                           <th scope="col" className="py-2 pe-3 font-medium">
-                            Millimetres
+                            Millimeters
                           </th>
                           <th scope="col" className="py-2 pe-3 font-medium">
                             Inches
@@ -426,7 +424,7 @@ export default function PdfPageCounter() {
                       </span>
                     )}
                   </div>
-                  {report.measuring && <ProgressPanel label="Re-saving each page to measure it…" />}
+                  {report.measuring && <ProgressPanel label="Measuring each page…" />}
                   {report.weights && (
                     <div className="max-h-72 overflow-y-auto rounded-lg bg-muted p-3">
                       <ul className="space-y-1">
@@ -460,8 +458,7 @@ export default function PdfPageCounter() {
         <div className="flex items-start gap-3 rounded-lg bg-muted p-4 text-sm text-muted-foreground">
           <FileSearch className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <p>
-            Drop one PDF for a full inspection, or a whole batch to get a page count per file and a
-            grand total you can copy or export as CSV.
+            Drop one PDF to see its details, or many to get the page count of each file and the total.
           </p>
         </div>
       )}

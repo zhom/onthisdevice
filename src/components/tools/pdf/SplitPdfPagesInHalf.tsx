@@ -32,7 +32,7 @@ import {
   resolveScope,
 } from './pdf-pages-core'
 import type { PageBox, PageScope } from './pdf-pages-core'
-import { NumberField, PageScopeField, ProofPanel } from './pdf-pages-ui'
+import { NumberField, PageScopeField } from './pdf-pages-ui'
 import { countOf } from '@/lib/i18n/count'
 
 type Axis = 'vertical' | 'horizontal'
@@ -161,7 +161,7 @@ export default function SplitPdfPagesInHalf() {
       const gutter = findGutter(profile)
       if (gutter === null) {
         setError(
-          'No clear gutter was found on this page: the content runs through the middle. Set the split position by hand, or preview a page that shows the spine.',
+          'No clear gap was found on this page. Set the split position by hand, or try another page.',
         )
         return
       }
@@ -208,12 +208,12 @@ export default function SplitPdfPagesInHalf() {
       if (splitCount === 0) {
         throw new Error(
           onlyWide
-            ? 'No page in that selection is wider than it is tall, so nothing was split. Turn off “only split wide pages” to split every page anyway.'
-            : 'That page selection is empty, so nothing would be split.',
+            ? 'No selected page is wider than it is tall. Turn off “only split wide pages” to split every page.'
+            : 'No pages are selected.',
         )
       }
 
-      setStatus('Preparing halves…')
+      setStatus('Preparing the pages…')
       const gutterPt = mmToPt(gutterMm)
       const fraction = clamp(position / 100, 0.05, 0.95)
 
@@ -249,7 +249,7 @@ export default function SplitPdfPagesInHalf() {
         embedTargets.map((t) => t.box),
       )
 
-      setStatus(`Building ${splitCount * 2} new pages…`)
+      setStatus(`Making ${countOf(splitCount * 2, 'new page', 'new pages')}…`)
       const copies = await out.copyPages(
         src,
         plan.filter((p) => !p.split).map((p) => p.index),
@@ -303,7 +303,6 @@ export default function SplitPdfPagesInHalf() {
           title="Drop a scanned book or two-up PDF"
           hint="or click to browse"
         />
-        <ProofPanel what="Your scan" />
       </div>
     )
   }
@@ -312,7 +311,7 @@ export default function SplitPdfPagesInHalf() {
     <div className="space-y-5">
       <ToolPanel
         title="Where to cut"
-        description="The blue line is the cut. Slide it onto the spine, or let the tool find the gutter for you."
+        description="The blue line is the cut. Move it to the spine, or let the tool find the spine."
       >
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
@@ -440,7 +439,7 @@ export default function SplitPdfPagesInHalf() {
               step={0.5}
               value={gutterMm}
               onChange={setGutterMm}
-              hint="Removes this much from the inner edge of both halves. Use it for the dark curve of a book spine."
+              hint="Removes this much from both halves. Use it for the dark edge of a book scan."
             />
 
             <fieldset className="space-y-2">
@@ -474,7 +473,7 @@ export default function SplitPdfPagesInHalf() {
                   Only split {axis === 'vertical' ? 'wide' : 'tall'} pages
                 </Label>
                 <p className="mt-1 text-xs text-muted-foreground text-pretty">
-                  Leaves the cover and any single-page scans alone.
+                  Keeps the cover and single pages whole.
                 </p>
               </div>
               <Switch
@@ -534,7 +533,6 @@ export default function SplitPdfPagesInHalf() {
         </ToolPanel>
       )}
 
-      <ProofPanel what="Your scan" />
     </div>
   )
 }

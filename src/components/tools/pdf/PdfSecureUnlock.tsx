@@ -123,7 +123,7 @@ export default function PdfSecureUnlock() {
     const total = src.numPages
     for (let n = 1; n <= total; n++) {
       if (cancelled.current) throw new Error('cancelled-by-user')
-      setStage(`Rebuilding page ${n} of ${total} as an image…`)
+      setStage(`Saving page ${n} of ${total} as an image…`)
       setProgress(20 + Math.round((n / total) * 70))
       const page = await src.getPage(n)
       const points = page.getViewport({ scale: 1 })
@@ -132,7 +132,7 @@ export default function PdfSecureUnlock() {
       canvas.width = Math.max(1, Math.round(viewport.width))
       canvas.height = Math.max(1, Math.round(viewport.height))
       const ctx = canvas.getContext('2d', { alpha: false })
-      if (!ctx) throw new Error('This browser would not give us a 2D canvas to draw on.')
+      if (!ctx) throw new Error('Your browser blocked canvas drawing, so the pages cannot be saved.')
       ctx.fillStyle = '#ffffff'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       await page.render({ canvas, viewport }).promise
@@ -140,7 +140,7 @@ export default function PdfSecureUnlock() {
       const jpeg = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, 'image/jpeg', 0.86),
       )
-      if (!jpeg) throw new Error('The browser could not encode this page as a JPEG.')
+      if (!jpeg) throw new Error('Your browser could not save this page as a JPEG.')
       const embedded = await out.embedJpg(new Uint8Array(await jpeg.arrayBuffer()))
       const newPage = out.addPage([points.width, points.height])
       newPage.drawImage(embedded, { x: 0, y: 0, width: points.width, height: points.height })
@@ -180,14 +180,14 @@ export default function PdfSecureUnlock() {
       if (!unlocked) {
         setError(
           probe.needsOpenPassword
-            ? 'That password did not open the document. Passwords are case-sensitive; check for a trailing space or a different keyboard layout. This tool cannot find an unknown password.'
-            : 'The password you supplied did not match. Leave the field empty if the file opens without one.',
+            ? 'That password is wrong. Check capital letters, spaces at the end and the keyboard layout.'
+            : 'That password is wrong. Leave the field empty if the file opens without one.',
         )
         setBusy(false)
         return
       }
 
-      setStage('Decrypting objects…')
+      setStage('Decrypting…')
       setProgress(8)
       await nextFrame()
 
@@ -213,7 +213,7 @@ export default function PdfSecureUnlock() {
         await nextFrame()
         const candidate = await doc.serializeContext(lib, context)
 
-        setStage('Verifying the result opens without a password…')
+        setStage('Checking that the new file opens without a password…')
         setProgress(92)
         await nextFrame()
         const { pdfjs } = await import('./pdf-secure-pdfjs')
@@ -228,14 +228,7 @@ export default function PdfSecureUnlock() {
         void check.loadingTask.destroy()
         if (pages > 0) {
           losslessBytes = candidate
-          note = `Text, links and bookmarks are intact: ${formatNumber(
-            report.streams,
-            0,
-          )} streams decrypted in place${
-            report.recoveredObjectStreams > 0
-              ? `, including ${formatNumber(report.recoveredObjectStreams, 0)} compressed object streams`
-              : ''
-          }.`
+          note = `Text, links and bookmarks are kept.`
         }
       } catch {
         losslessBytes = null
@@ -249,7 +242,7 @@ export default function PdfSecureUnlock() {
         outBytes = losslessBytes
         path = 'lossless'
       } else {
-        setStage('Falling back to a page-by-page rebuild…')
+        setStage('Saving the pages as images…')
         setProgress(18)
         await nextFrame()
         const rebuilt = await rasterRebuild(bytes, password)
@@ -257,7 +250,7 @@ export default function PdfSecureUnlock() {
         pages = rebuilt.pages
         path = 'raster'
         note =
-          'This document resisted a structural rewrite, so each page was re-rendered as an image. The result opens anywhere, but the text is no longer selectable or searchable.'
+          'This file could not be decrypted normally, so each page was saved as an image. You cannot select or search the text.'
       }
 
       const blob = bytesToBlob(outBytes)
@@ -274,7 +267,7 @@ export default function PdfSecureUnlock() {
       setProgress(100)
     } catch (err) {
       if (err instanceof Error && err.message === 'cancelled-by-user') {
-        setError('Cancelled. Your original file is untouched.')
+        setError('Canceled. Your original file is unchanged.')
       } else {
         setError(humanPdfError(err, file.name))
       }
@@ -293,7 +286,7 @@ export default function PdfSecureUnlock() {
           if (next) void inspect(next)
         }}
         title={file ? 'Choose a different PDF' : 'Drop a locked PDF here'}
-        hint="or click to browse. The password you type stays in this tab."
+        hint="or click to browse"
         icon={LockOpen}
       />
 
@@ -302,9 +295,8 @@ export default function PdfSecureUnlock() {
       {file && probe && !probe.encrypted && (
         <ToolPanel title="No password on this file" description={file.name}>
           <p className="text-sm text-muted-foreground text-pretty">
-            This PDF has no /Encrypt dictionary, so there is nothing to remove. It already
-            opens, prints and copies in any reader. If a reader is still refusing to let you edit it, the
-            restriction comes from that application. The file has none.
+            The file opens, prints and copies in any reader. If a program does not let you edit it, the limit
+            comes from that program.
           </p>
         </ToolPanel>
       )}
@@ -334,8 +326,8 @@ export default function PdfSecureUnlock() {
               value={probe.needsOpenPassword ? 'No' : 'Yes'}
               hint={
                 probe.needsOpenPassword
-                  ? 'A user password is required to read it.'
-                  : 'Only permission restrictions are set.'
+                  ? 'You need the password to read it.'
+                  : 'Only printing, copying or editing is limited.'
               }
             />
           </div>
@@ -401,14 +393,14 @@ export default function PdfSecureUnlock() {
             </div>
             <p className="text-sm text-muted-foreground text-pretty">
               {probe.needsOpenPassword
-                ? 'You need the password. This tool decrypts the file with a password you know. It has no brute-force mode.'
-                : 'This file only carries permission flags, so no password is needed. An owner password will also be accepted if you have it.'}
+                ? 'Type the password of the file. This tool cannot find an unknown password.'
+                : 'This file opens without a password. If you have the owner password, you can also use it.'}
             </p>
           </div>
         </ToolPanel>
       )}
 
-      {busy && <ProgressPanel label={stage} value={progress} sublabel="Decrypting on your device." />}
+      {busy && <ProgressPanel label={stage} value={progress} />}
 
       {result && (
         <ToolPanel
@@ -439,9 +431,8 @@ export default function PdfSecureUnlock() {
           <p className="flex items-start gap-2 text-sm text-muted-foreground text-pretty">
             <ShieldAlert className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
             <span>
-              Matched the <strong className="text-foreground">{result.matched}</strong> password.
-              Removing a password you were given is your decision. This tool assumes you own
-              the document or have permission to open it.
+              Opened with the <strong className="text-foreground">{result.matched}</strong> password. Remove
+              protection only from files you are allowed to use.
             </span>
           </p>
         </ToolPanel>

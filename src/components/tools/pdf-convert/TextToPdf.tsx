@@ -19,14 +19,12 @@ import type { FontFamily } from './pdf-layout'
 import { countOf } from '@/lib/i18n/count'
 
 const FAMILY_OPTIONS: { value: FontFamily; label: string; note: string }[] = [
-  { value: 'helvetica', label: 'Helvetica', note: 'Neutral sans serif, the default for notes and letters.' },
-  { value: 'times', label: 'Times', note: 'Serif, denser on the page and traditional for long prose.' },
-  { value: 'courier', label: 'Courier', note: 'Monospaced. Keeps columns in logs, tables and code aligned.' },
+  { value: 'helvetica', label: 'Helvetica', note: 'Sans serif, for notes and letters.' },
+  { value: 'times', label: 'Times', note: 'Serif, for long texts. Fits more words on a page.' },
+  { value: 'courier', label: 'Courier', note: 'All characters have the same width. For logs, tables and code.' },
 ]
 
-const SAMPLE_PLACEHOLDER = `Paste or type anything here.
-
-Blank lines become paragraph spacing and every hard line break is kept, so notes, logs, poetry and code all hold their shape.`
+const SAMPLE_PLACEHOLDER = `Type or paste your text. Line breaks and blank lines are kept.`
 
 export default function TextToPdf() {
   const [text, setText] = useState('')
@@ -66,13 +64,13 @@ export default function TextToPdf() {
       setFilename(stripExtension(picked.name) || 'document')
       setResult(null)
     } catch {
-      setError('That file could not be read as text. Plain .txt, .log, .csv and .md files work best.')
+      setError('That file could not be read. Use a .txt, .log, .csv or .md file.')
     }
   }, [])
 
   const build = useCallback(async () => {
     if (text.trim() === '') {
-      setError('Add some text first. The PDF would otherwise be blank.')
+      setError('Type or paste some text first.')
       return
     }
     setBuilding(true)
@@ -107,7 +105,7 @@ export default function TextToPdf() {
       setResult(toBlob(bytes, 'application/pdf'))
     } catch (err) {
       setError(
-        err instanceof Error ? `The PDF could not be produced (${err.message}).` : 'The PDF could not be produced.',
+        err instanceof Error ? `The PDF could not be made (${err.message}).` : 'The PDF could not be made. Try again.',
       )
     } finally {
       setBuilding(false)
@@ -126,7 +124,7 @@ export default function TextToPdf() {
     <div className="space-y-6">
       <ToolPanel
         title="Your text"
-        description="Type or paste directly, or drop a plain-text file below."
+        description="Type or paste it, or drop a file below."
         footer={
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
@@ -172,7 +170,7 @@ export default function TextToPdf() {
             onFiles={handleFiles}
             maxSizeMb={50}
             title="Or drop a .txt file"
-            hint="its contents replace the editor above"
+            hint="it replaces the text above"
           />
         </div>
       </ToolPanel>
@@ -180,8 +178,7 @@ export default function TextToPdf() {
       {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
       <ToolPanel
-        title="Typesetting"
-        description="These settings are applied when the PDF is generated."
+        title="Layout"
         footer={
           <div className="flex flex-wrap items-center gap-2">
             <Button onClick={build} disabled={building || text.trim() === ''}>
@@ -277,7 +274,7 @@ export default function TextToPdf() {
               value={[marginMm]}
               onValueChange={(v) => setMarginMm(v[0] ?? 20)}
               disabled={building}
-              aria-label="Page margin in millimetres"
+              aria-label="Page margin in millimeters"
             />
           </div>
 
@@ -291,14 +288,14 @@ export default function TextToPdf() {
                 disabled={building}
               />
               <span className="text-sm text-muted-foreground">
-                {pageNumbers ? 'Centred in the bottom margin as “3 / 12”' : 'No page numbers'}
+                {pageNumbers ? 'Centered at the bottom, as “3 / 12”' : 'No page numbers'}
               </span>
             </div>
           </div>
         </div>
       </ToolPanel>
 
-      {building && <ProgressPanel label="Wrapping and paginating text…" value={progress} />}
+      {building && <ProgressPanel label="Making the pages…" value={progress} />}
 
       {result && !building && (
         <ToolPanel
@@ -309,16 +306,13 @@ export default function TextToPdf() {
           <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
             {dropped > 0 ? (
               <>
-                <strong className="font-medium text-foreground">
-                  {countOf(dropped, 'character', 'characters')} were replaced with “?”
-                </strong>
-                . The standard PDF fonts cover Western European alphabets only, so Cyrillic, Greek, CJK and emoji
-                cannot be drawn without embedding a font file.
+                <strong className="font-medium text-foreground">Replaced with “?”:
+                {countOf(dropped, 'character', 'characters')}.</strong> The PDF fonts cover only Western
+                European alphabets, not Cyrillic, Greek, Chinese, Japanese, Korean or emoji.
               </>
             ) : (
               <>
-                Every character was representable. Adjust the settings above and press Rebuild PDF to try a different
-                layout. Your text stays in the editor.
+                All characters are in the PDF. Change a setting and press Rebuild PDF to try another layout.
               </>
             )}
           </p>

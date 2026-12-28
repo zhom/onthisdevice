@@ -10,17 +10,21 @@ import PdfSecureIWorkToPdf from '@/components/tools/pdf-convert/PdfSecureIWorkTo
     <section>
       <h2>How to convert Pages to PDF</h2>
       <p>
-        Drop the <code>.pages</code> file. Pages saves a PDF preview inside each document, and this
-        page takes it out unchanged, with the original layout and fonts. You do not need Pages, a Mac
-        or an Apple account.
+        Drop the <code>.pages</code> file. Pages saves a preview inside each file, and this page takes
+        it out as a PDF. You do not need Pages, a Mac or an Apple account.
+      </p>
+      <p>
+        Older files hold a full PDF preview with the original layout and fonts. Newer files hold only
+        an image of the first page, and you get a PDF with one page. For the full text of a newer
+        file, ask the sender for File → Export To → PDF.
       </p>
     </section>
 
     <section>
       <h2>What you can do with the PDF</h2>
       <ul>
-        <li>You can read, print and search it, and copy text from it.</li>
-        <li>You cannot edit the document. For that, ask the sender for File → Export To → Word.</li>
+        <li>You can read and print it. You can search and copy the text of a full PDF preview.</li>
+        <li>To edit the document, ask the sender for File → Export To → Word.</li>
         <li>Comments and tracked changes are not shown.</li>
       </ul>
     </section>
@@ -30,25 +34,12 @@ import PdfSecureIWorkToPdf from '@/components/tools/pdf-convert/PdfSecureIWorkTo
       <div class="overflow-x-auto">
         <table>
           <thead>
-            <tr>
-              <th scope="col">Message</th>
-              <th scope="col">Cause</th>
-              <th scope="col">Fix</th>
-            </tr>
+            <tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr>
           </thead>
           <tbody>
-            <tr> <td>No QuickLook preview inside</td> <td> Saved with "Include preview in document" turned off, or by an old Pages version </td> <td> Ask the sender to turn on that option in Pages → Settings → General and save again, or to export a PDF </td> </tr>
-            <tr>
-              <td>Not a zipped .pages package</td>
-              <td>
-                The document is a macOS package (a folder that Finder shows as one item), not a
-                single file
-              </td>
-              <td>
-                Right-click it on the Mac and choose Compress, then drop the resulting .zip here
-              </td>
-            </tr>
-            <tr> <td>The preview is not a valid PDF</td> <td>The file is incomplete, usually from a failed transfer</td> <td>Get the file again</td> </tr>
+            <tr><td>There is no preview inside</td><td>The file was saved without one</td><td>Ask the sender to export a PDF</td></tr>
+            <tr><td>The file is not a zipped .pages file</td><td>It is a macOS package, a folder that Finder shows as one item</td><td>Right-click it on the Mac, choose Compress, and drop the .zip here</td></tr>
+            <tr><td>The preview is not valid</td><td>The file is incomplete, usually from a failed transfer</td><td>Get the file again</td></tr>
           </tbody>
         </table>
       </div>

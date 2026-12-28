@@ -129,9 +129,7 @@ export function PdfEditFlattenPdf() {
           }
         } catch (err) {
           throw new Error(
-            `The form fields could not be flattened. ${
-              err instanceof Error ? err.message : String(err)
-            } Try turning “Flatten form fields” off and flattening the comments only.`,
+            `The form fields could not be flattened. ${ err instanceof Error ? err.message : String(err) } Turn off “Flatten form fields” and try again.`,
           )
         }
       }
@@ -168,12 +166,11 @@ export function PdfEditFlattenPdf() {
           hint="or click to browse"
           disabled={loading}
         />
-        {loading ? <ProgressPanel label="Inspecting fields and annotations…" /> : null}
+        {loading ? <ProgressPanel label="Reading fields and annotations…" /> : null}
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
         <p className="text-sm text-muted-foreground">
-          Flattening turns everything that sits on top of a page (form answers, highlights,
-          stamps, signatures, sticky notes) into part of the page itself, so it prints, emails and
-          renders the same everywhere.
+          Makes form answers, highlights, stamps, signatures and notes part of the page, so they show and print
+          everywhere.
         </p>
       </div>
     )
@@ -190,17 +187,17 @@ export function PdfEditFlattenPdf() {
       >
         <div className="grid gap-3 sm:grid-cols-3">
           <ResultStat label="Form fields" value={analysis.fields} hint={
-            analysis.readOnlyFields > 0 ? `${analysis.readOnlyFields} already read-only` : 'Editable widgets'
+            analysis.readOnlyFields > 0 ? `${analysis.readOnlyFields} already read-only` : 'Editable fields'
           } />
           <ResultStat
             label="Annotations"
             value={analysis.annotations.total}
-            hint={`${analysis.annotations.drawable} with a drawable appearance`}
+            hint={`${analysis.annotations.drawable} can be flattened`}
           />
           <ResultStat
             label="Links"
             value={analysis.annotations.links}
-            hint="Clickable areas, optional to keep"
+            hint="You can keep them"
           />
         </div>
 
@@ -208,7 +205,7 @@ export function PdfEditFlattenPdf() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[320px] text-sm">
               <caption className="pb-2 text-start text-xs text-muted-foreground">
-                Annotation types found, by PDF subtype name
+                Annotation types in this file
               </caption>
               <thead>
                 <tr className="border-b border-border text-start">
@@ -233,8 +230,7 @@ export function PdfEditFlattenPdf() {
             <CheckCircle2 className="size-4" aria-hidden="true" />
             <AlertTitle>This PDF is already flat</AlertTitle>
             <AlertDescription>
-              There are no form fields and no annotations, so every mark on every page is already
-              part of the page content. Flattening it again would change nothing.
+              It has no form fields and no annotations.
             </AlertDescription>
           </Alert>
         ) : null}
@@ -242,25 +238,20 @@ export function PdfEditFlattenPdf() {
         {analysis.hasXfa ? (
           <Alert role="note">
             <FileCheck2 className="size-4" aria-hidden="true" />
-            <AlertTitle>XFA form detected</AlertTitle>
+            <AlertTitle>This is an XFA form</AlertTitle>
             <AlertDescription>
-              This file carries an Adobe XFA payload. We flatten the AcroForm layer underneath it,
-              which is what non-Acrobat readers display, but the XFA layout itself cannot be
-              rendered outside Acrobat. Check the result before relying on it.
+              Only the standard form fields can be flattened. The XFA layout is lost, so check the result.
             </AlertDescription>
           </Alert>
         ) : null}
       </ToolPanel>
 
-      <ToolPanel title="What to flatten" description="Sensible defaults are already set.">
+      <ToolPanel title="What to flatten">
         <div className="space-y-3">
           <div className="flex items-start justify-between gap-4 rounded-lg bg-muted p-3">
             <Label htmlFor={`${ids}-fields`} className="font-normal">
-              Flatten form fields
-              <span className="mt-0.5 block text-xs text-muted-foreground">
-                Answers become page content. Nobody can retype them, and readers that ignore field
-                appearances stop showing empty boxes.
-              </span>
+              Flatten form fields <span className="mt-0.5 block text-xs text-muted-foreground">The answers
+              become page content, and nobody can change them.</span>
             </Label>
             <Switch id={`${ids}-fields`} checked={doFields} onCheckedChange={setDoFields} />
           </div>
@@ -268,21 +259,16 @@ export function PdfEditFlattenPdf() {
           <div className="flex items-start justify-between gap-4 rounded-lg bg-muted p-3">
             <Label htmlFor={`${ids}-annots`} className="font-normal">
               Flatten comments and markup
-              <span className="mt-0.5 block text-xs text-muted-foreground">
-                Highlights, ink, stamps, free text and sticky notes are drawn into the page using
-                their own appearance streams, then removed as annotations.
-              </span>
+              <span className="mt-0.5 block text-xs text-muted-foreground">Highlights, drawings, stamps and
+              notes become page content.</span>
             </Label>
             <Switch id={`${ids}-annots`} checked={doAnnotations} onCheckedChange={setDoAnnotations} />
           </div>
 
           <div className="flex items-start justify-between gap-4 rounded-lg bg-muted p-3">
             <Label htmlFor={`${ids}-links`} className="font-normal">
-              Keep clickable links
-              <span className="mt-0.5 block text-xs text-muted-foreground">
-                Link annotations draw nothing, so keeping them costs nothing visually and preserves
-                a working table of contents.
-              </span>
+              Keep clickable links <span className="mt-0.5 block text-xs text-muted-foreground">Links and a
+              table of contents still work.</span>
             </Label>
             <Switch
               id={`${ids}-links`}
@@ -328,21 +314,20 @@ export function PdfEditFlattenPdf() {
 
         {outcome ? (
           <div className="space-y-2 rounded-lg bg-muted p-3" role="status" aria-live="polite">
-            <p className="text-sm font-medium text-foreground">Flattening finished</p>
+            <p className="text-sm font-medium text-foreground">Your PDF is flat</p>
             <ul className="space-y-1 text-sm text-muted-foreground">
-              <li>{countOf(outcome.fields, 'form field', 'form fields')} merged into the page content.</li>
+              <li>{countOf(outcome.fields, 'form field', 'form fields')} flattened.</li>
               <li>
-                {countOf(outcome.drawn, 'annotation', 'annotations')} drawn into the page and{' '}
-                {countOf(outcome.removed, 'annotation object', 'annotation objects')} removed.
+                {countOf(outcome.drawn, 'annotation', 'annotations')} drawn into the page.
               </li>
               {outcome.skipped > 0 ? (
                 <li>
-                  {countOf(outcome.skipped, 'annotation', 'annotations')} had no stored appearance, so it was left
-                  in place. Removing it would have deleted something visible.
+                  Not flattened, because the file has no picture of them:
+                  {countOf(outcome.skipped, 'annotation', 'annotations')}.
                 </li>
               ) : null}
               <li>
-                Output is {formatBytes(outcome.size)}, from {formatBytes(file.size)}.
+                Size: {formatBytes(outcome.size)} (was {formatBytes(file.size)}).
               </li>
             </ul>
           </div>

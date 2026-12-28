@@ -42,9 +42,9 @@ const DROP_TITLE: Record<ImagesMode, string> = {
 }
 
 const FIT_OPTIONS: { value: FitMode; label: string; hint: string }[] = [
-  { value: 'contain', label: 'Fit (whole image visible)', hint: 'Scales the image inside the margins; may leave white space.' },
-  { value: 'cover', label: 'Fill (cover the page)', hint: 'Scales up until the page is covered; the overflow is cropped.' },
-  { value: 'stretch', label: 'Stretch (distort to fill)', hint: 'Forces the image to the page box and changes its aspect ratio.' },
+  { value: 'contain', label: 'Fit (whole image visible)', hint: 'Keeps the whole image. There can be white space at the sides.' },
+  { value: 'cover', label: 'Fill (cover the page)', hint: 'Covers the page and cuts off the edges of the image.' },
+  { value: 'stretch', label: 'Stretch (distort to fill)', hint: 'Changes the proportions of the image.' },
 ]
 
 export default function ImagesToPdfTool({ mode }: Props) {
@@ -167,8 +167,8 @@ export default function ImagesToPdfTool({ mode }: Props) {
     } catch (err) {
       setError(
         err instanceof Error
-          ? `The PDF could not be built (${err.message}).`
-          : 'The PDF could not be built. Try removing the most recently added image.',
+          ? `The PDF could not be made (${err.message}). Remove the last image and try again.`
+          : 'The PDF could not be made. Remove the last image and try again.',
       )
     } finally {
       setBuilding(false)
@@ -191,12 +191,12 @@ export default function ImagesToPdfTool({ mode }: Props) {
 
       {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
-      {reading && <ProgressPanel label="Decoding images…" value={readProgress} />}
+      {reading && <ProgressPanel label="Reading images…" value={readProgress} />}
 
       {images.length > 0 && (
         <ToolPanel
           title={`${countOf(images.length, 'image', 'images')}`}
-          description={`${formatBytes(totalBytes)} in total · drag a card, or use its arrow buttons, to change the page order`}
+          description={`${formatBytes(totalBytes)} in total. Drag a card or use its arrow buttons to change the order.`}
           footer={
             <Button variant="ghost" onClick={reset} disabled={building}>
               <RotateCcw className="size-4" aria-hidden="true" />
@@ -292,7 +292,7 @@ export default function ImagesToPdfTool({ mode }: Props) {
       {images.length > 0 && (
         <ToolPanel
           title="Page layout"
-          description="Applies to every page in the document."
+          description="Used for every page."
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={build} disabled={building || reading}>
@@ -321,8 +321,8 @@ export default function ImagesToPdfTool({ mode }: Props) {
               </Select>
               <p className="text-xs text-muted-foreground">
                 {autoSize
-                  ? 'No borders. Each page takes the exact proportions of its image.'
-                  : 'Every page gets identical dimensions, which is what you want for printing or filing.'}
+                  ? 'No borders. Each page has the shape of its image.'
+                  : 'All pages have the same size. This suits printing.'}
               </p>
             </div>
 
@@ -344,8 +344,8 @@ export default function ImagesToPdfTool({ mode }: Props) {
               </Select>
               <p className="text-xs text-muted-foreground">
                 {autoSize
-                  ? 'Not used while the page size is Auto.'
-                  : 'Auto rotates the page per image so a landscape photo never sits letterboxed on a portrait page.'}
+                  ? 'Not used when the page size is Auto.'
+                  : 'Auto turns the page for landscape photos.'}
               </p>
             </div>
 
@@ -364,7 +364,7 @@ export default function ImagesToPdfTool({ mode }: Props) {
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                {autoSize ? 'Not used while the page size is Auto.' : FIT_OPTIONS.find((o) => o.value === fit)?.hint}
+                {autoSize ? 'Not used when the page size is Auto.' : FIT_OPTIONS.find((o) => o.value === fit)?.hint}
               </p>
             </div>
 
@@ -381,26 +381,24 @@ export default function ImagesToPdfTool({ mode }: Props) {
                 value={[marginMm]}
                 onValueChange={(v) => setMarginMm(v[0] ?? 0)}
                 disabled={building}
-                aria-label="Page margin in millimetres"
+                aria-label="Page margin in millimeters"
               />
               <p className="text-xs text-muted-foreground">
-                A white border on all four sides. 10–15 mm suits printing; 0 mm is right for screenshots.
+                Use 10–15 mm for printing and 0 mm for screenshots.
               </p>
             </div>
           </div>
 
           {mode === 'png' && (
             <p className="mt-4 rounded-lg bg-muted p-3 text-sm text-muted-foreground">
-              <strong className="font-medium text-foreground">Transparency becomes white.</strong> A PDF page has no
-              background layer of its own, so anything transparent in your PNG will show the reader’s page colour,
-              which is white in every mainstream viewer and in print.
+              <strong className="font-medium text-foreground">Transparent areas become white.</strong> A PDF
+              page has no background of its own, so they show the white of the page.
             </p>
           )}
           {mode === 'mixed' && (
             <p className="mt-4 rounded-lg bg-muted p-3 text-sm text-muted-foreground">
-              <strong className="font-medium text-foreground">How formats are handled.</strong> JPG and PNG are
-              embedded byte-for-byte with no re-compression. WebP, AVIF, GIF and BMP have no native PDF image type, so
-              they are decoded here and stored losslessly as PNG.
+              <strong className="font-medium text-foreground">Image quality:</strong> JPG and PNG images go into
+              the PDF unchanged. WebP, AVIF, GIF and BMP images are saved as PNG without loss.
             </p>
           )}
         </ToolPanel>
@@ -415,8 +413,7 @@ export default function ImagesToPdfTool({ mode }: Props) {
           footer={<DownloadButton blob={result} filename={outputName(mode)} label="Download PDF" />}
         >
           <p className="text-sm text-muted-foreground">
-            The document was assembled in this browser tab. Change any option above and press Rebuild PDF to
-            try a different layout. Your images stay loaded.
+            Change an option and press Rebuild PDF to try another layout. Your images stay loaded.
           </p>
         </ToolPanel>
       )}
@@ -425,8 +422,7 @@ export default function ImagesToPdfTool({ mode }: Props) {
         <p className="flex items-start gap-2 text-sm text-muted-foreground">
           <Plus className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>
-            Add as many images as you like. They become pages in the order shown, and you can reorder or remove any of
-            them before exporting.
+            Each image becomes one page. You can change the order or remove images before you make the PDF.
           </span>
         </p>
       )}

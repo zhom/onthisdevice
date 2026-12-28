@@ -178,7 +178,7 @@ export default function MergePdf() {
       {items.length > 0 && (
         <ToolPanel
           title={`${countOf(items.length, 'file', 'files')} in order`}
-          description="Drag a row by its handle, or use the arrow buttons, to change the order. Leave a page range empty to use the whole file."
+          description="Drag a row or use its arrow buttons to change the order. Leave a page range empty to use the whole file."
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void merge()} disabled={!canMerge}>
@@ -250,7 +250,7 @@ export default function MergePdf() {
                         {item.pageCount > 0 && ` · ${countOf(item.pageCount, 'page', 'pages')}`}
                         {info.error === null &&
                           item.range.trim() !== '' &&
-                          ` · taking ${info.pages.length}`}
+                          ` · uses ${countOf(info.pages.length, 'page', 'pages')}`}
                       </p>
 
                       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -316,12 +316,11 @@ export default function MergePdf() {
         </ToolPanel>
       )}
 
-      {busy && <ProgressPanel label="Copying pages into the merged document…" value={progress} />}
+      {busy && <ProgressPanel label="Merging pages…" value={progress} />}
 
       {result && (
         <ToolPanel
           title="Your merged PDF is ready"
-          description="The file was assembled on this device and was never uploaded."
         >
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Pages" value={formatNumber(result.pages, 0)} emphasis />
@@ -342,9 +341,8 @@ export default function MergePdf() {
         <div className="flex items-start gap-3 rounded-lg bg-muted p-4 text-sm text-muted-foreground">
           <FileText className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <p>
-            Add two or more PDFs to begin. You can reorder them afterwards and, if you only need
-            part of a file, type a page range such as <code className="font-mono">1-3, 8, 12-</code>{' '}
-            next to it.
+            Add two or more PDFs. To use only a part of a file, type a page range such as
+            <code className="font-mono">1-3, 8, 12-</code> next to it.
           </p>
         </div>
       )}

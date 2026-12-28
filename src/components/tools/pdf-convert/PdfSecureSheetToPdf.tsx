@@ -102,7 +102,7 @@ export default function PdfSecureSheetToPdf({ source }: PdfSecureSheetToPdfProps
           }).filter((sheet) => sheet.rows.length > 0)
         }
 
-        if (sheets.length === 0) throw new Error('No rows were found in this file.')
+        if (sheets.length === 0) throw new Error('No rows were found in this file. Check that it has data.')
 
         setLoaded({
           sheets,
@@ -134,7 +134,7 @@ export default function PdfSecureSheetToPdf({ source }: PdfSecureSheetToPdfProps
     setError(null)
     setOutput(null)
     setProgress(0)
-    setStage('Laying out the table…')
+    setStage('Making the table…')
     try {
       const lib = await import('pdf-lib')
       const renderer = await import('./pdf-secure-table-pdf')
@@ -168,7 +168,7 @@ export default function PdfSecureSheetToPdf({ source }: PdfSecureSheetToPdfProps
       setProgress(100)
     } catch (err) {
       if (err instanceof Error && err.message === 'cancelled-by-user') {
-        setError('Cancelled. Nothing was written.')
+        setError('Canceled. No PDF was made.')
       } else {
         setError(humanFileError(err, file.name))
       }
@@ -238,7 +238,7 @@ export default function PdfSecureSheetToPdf({ source }: PdfSecureSheetToPdfProps
                     <SelectItem value="all">All sheets</SelectItem>
                     {loaded.sheets.map((sheet, index) => (
                       <SelectItem key={sheet.name} value={String(index)}>
-                        {sheet.name} ({sheet.rows.length} rows)
+                        {sheet.name} ({countOf(sheet.rows.length, 'row', 'rows')})
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -352,7 +352,7 @@ export default function PdfSecureSheetToPdf({ source }: PdfSecureSheetToPdfProps
       )}
 
       {busy && (
-        <ProgressPanel label={stage} value={progress} sublabel="Drawing on this device." />
+        <ProgressPanel label={stage} value={progress} />
       )}
 
       {output && (
@@ -374,13 +374,12 @@ export default function PdfSecureSheetToPdf({ source }: PdfSecureSheetToPdfProps
           )}
           {output.truncatedCells > 0 && (
             <p className="text-sm text-muted-foreground text-pretty">
-              {formatNumber(output.truncatedCells, 0)} long cells were trimmed to four lines. Use
-              landscape, a bigger page or a smaller font to fit more.
+              Cut to four lines: {countOf(output.truncatedCells, 'long cell', 'long cells')}. Use landscape, a
+              larger page or a smaller font to fit more.
             </p>
           )}
           <p className="text-sm text-muted-foreground text-pretty">
-            Values are taken from the cached results stored in the file, as they were when the
-            workbook was last saved. Formulas are not recalculated.
+            Formulas show the value that was saved in the file. They are not calculated again.
           </p>
         </ToolPanel>
       )}

@@ -42,13 +42,13 @@ type Layer = 'over' | 'behind'
 
 const POSITIONS: { id: WatermarkPosition; label: string }[] = [
   { id: 'top-left', label: 'Top left' },
-  { id: 'top-center', label: 'Top centre' },
+  { id: 'top-center', label: 'Top center' },
   { id: 'top-right', label: 'Top right' },
   { id: 'middle-left', label: 'Middle left' },
-  { id: 'middle-center', label: 'Centre' },
+  { id: 'middle-center', label: 'Center' },
   { id: 'middle-right', label: 'Middle right' },
   { id: 'bottom-left', label: 'Bottom left' },
-  { id: 'bottom-center', label: 'Bottom centre' },
+  { id: 'bottom-center', label: 'Bottom center' },
   { id: 'bottom-right', label: 'Bottom right' },
 ]
 
@@ -115,7 +115,7 @@ export default function WatermarkPdf() {
     const isJpg =
       next.type === 'image/jpeg' || lower.endsWith('.jpg') || lower.endsWith('.jpeg')
     if (!isPng && !isJpg) {
-      setError('The watermark image has to be a PNG or a JPEG. PDF can embed these formats directly.')
+      setError('The watermark image must be a PNG or a JPEG.')
       return
     }
     const url = URL.createObjectURL(next)
@@ -133,7 +133,7 @@ export default function WatermarkPdf() {
     }
     img.onerror = () => {
       URL.revokeObjectURL(url)
-      setError('That image could not be read. Try re-saving it as a PNG or JPEG.')
+      setError('That image could not be read. Save it again as a PNG or JPEG.')
     }
     img.src = url
   }, [])
@@ -277,13 +277,13 @@ export default function WatermarkPdf() {
       const bad = findUnsupportedCharacter(text)
       if (bad) {
         setError(
-          `The character “${bad}” is outside the WinAnsi range the built-in PDF fonts support. Remove it or use an image watermark instead.`,
+          `The character “${bad}” is not in the PDF fonts. Remove it, or use an image watermark.`,
         )
         return
       }
     }
     if (mode === 'image' && !image) {
-      setError('Choose a PNG or JPEG to use as the watermark.')
+      setError('Choose a PNG or JPEG image first.')
       return
     }
 
@@ -473,7 +473,7 @@ export default function WatermarkPdf() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="wm-color">Colour</Label>
+                    <Label htmlFor="wm-color">Color</Label>
                     <div className="flex items-center gap-2">
                       <input
                         id="wm-color"
@@ -483,7 +483,7 @@ export default function WatermarkPdf() {
                         className="h-9 w-12 cursor-pointer rounded-md border border-input bg-background p-1"
                       />
                       <Input
-                        aria-label="Watermark colour hex value"
+                        aria-label="Watermark color hex value"
                         value={color}
                         onChange={(e) => setColor(e.target.value)}
                         className="w-28 font-mono"
@@ -540,7 +540,7 @@ export default function WatermarkPdf() {
                     maxSizeMb={20}
                     onFiles={onImageFiles}
                     title="Drop a PNG or JPEG logo"
-                    hint="transparency in a PNG is preserved"
+                    hint="Transparent PNGs work"
                   />
                 )}
 
@@ -578,7 +578,7 @@ export default function WatermarkPdf() {
                 </div>
                 {tile && (
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Position is ignored while tiling covers the whole page.
+                    Tiling covers the whole page, so the position is not used.
                   </p>
                 )}
               </fieldset>
@@ -664,15 +664,14 @@ export default function WatermarkPdf() {
                 <div className="flex items-center gap-2">
                   <RadioGroupItem value="behind" id="layer-behind" />
                   <Label htmlFor="layer-behind" className="font-normal">
-                    Behind the content (keeps text crisp; rebuilds the file, so links and form
-                    fields are flattened)
+                    Behind the content (links and form fields stop working)
                   </Label>
                 </div>
               </RadioGroup>
             </div>
           </ToolPanel>
 
-          <ToolPanel title="Live preview" description="Page rendered with the watermark exactly as it will be written.">
+          <ToolPanel title="Live preview" description="Shows the page with the watermark.">
             <div className="flex flex-col items-center gap-3">
               <canvas
                 ref={canvasRef}
@@ -706,18 +705,17 @@ export default function WatermarkPdf() {
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Text width in the preview uses a system font, so the export can be a few points
-                wider or narrower.
+                The width of the text can differ from the preview by a few points.
               </p>
             </div>
           </ToolPanel>
         </div>
       )}
 
-      {busy && <ProgressPanel label="Stamping the watermark…" value={progress} />}
+      {busy && <ProgressPanel label="Adding the watermark…" value={progress} />}
 
       {result && !busy && (
-        <ToolPanel title="Watermarked PDF ready" description="The watermark is part of the page content now.">
+        <ToolPanel title="Watermarked PDF ready">
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Pages watermarked" value={formatNumber(result.pages, 0)} emphasis />
             <ResultStat

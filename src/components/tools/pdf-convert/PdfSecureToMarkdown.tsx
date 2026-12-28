@@ -62,14 +62,14 @@ export default function PdfSecureToMarkdown() {
           detectFonts: detectFonts && doc.numPages <= 60,
           onProgress: async (page, total) => {
             if (cancelled.current) throw new Error('cancelled-by-user')
-            setStage(`Reading the text layer: page ${page} of ${total}…`)
+            setStage(`Reading page ${page} of ${total}…`)
             setProgress(Math.round((page / total) * 88))
             await nextFrame()
           },
         })
         void doc.loadingTask.destroy()
 
-        setStage('Inferring headings, lists and tables…')
+        setStage('Finding headings, lists and tables…')
         setProgress(92)
         await nextFrame()
 
@@ -82,7 +82,7 @@ export default function PdfSecureToMarkdown() {
         const emptyPages = pages.filter((page) => page.lines.length === 0).length
         if (markdown.trim().length === 0) {
           setError(
-            'This PDF has no text layer. Every page is an image, which almost always means it is a scan or a photo. This tool has no OCR, so it cannot extract the words. Try the original digital file if you have it.',
+            'This PDF has no text, because it is a scan or a photo. Run OCR PDF on this site first, then convert the new file.',
           )
           setBusy(false)
           return
@@ -99,7 +99,7 @@ export default function PdfSecureToMarkdown() {
         setProgress(100)
       } catch (err) {
         if (err instanceof Error && err.message === 'cancelled-by-user') {
-          setError('Cancelled. Nothing was converted.')
+          setError('Canceled. Nothing was converted.')
         } else {
           setError(humanPdfError(err, source.name))
         }
@@ -132,12 +132,12 @@ export default function PdfSecureToMarkdown() {
 
       <ToolPanel
         title="Conversion options"
-        description="Change an option and re-run to see the effect."
+        description="Change an option and convert again to see the difference."
         footer={
           file ? (
             <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" disabled={busy} onClick={() => void convert(file)}>
-                Re-convert with these options
+                Convert again with these options
               </Button>
               {busy && (
                 <Button variant="ghost" onClick={() => (cancelled.current = true)}>
@@ -161,7 +161,7 @@ export default function PdfSecureToMarkdown() {
                 Detect tables
               </Label>
               <p className="text-xs text-muted-foreground text-pretty">
-                Runs of three or more column-aligned lines become GFM tables.
+                Three or more lines with matching columns become a table.
               </p>
             </div>
           </div>
@@ -177,7 +177,7 @@ export default function PdfSecureToMarkdown() {
                 Strip running heads
               </Label>
               <p className="text-xs text-muted-foreground text-pretty">
-                Removes the header, footer and page number that repeat on most pages.
+                Removes headers, footers and page numbers that repeat on most pages.
               </p>
             </div>
           </div>
@@ -193,7 +193,7 @@ export default function PdfSecureToMarkdown() {
                 Keep page breaks
               </Label>
               <p className="text-xs text-muted-foreground text-pretty">
-                Writes a horizontal rule between pages.
+                Adds a horizontal line between pages.
               </p>
             </div>
           </div>
@@ -209,8 +209,7 @@ export default function PdfSecureToMarkdown() {
                 Read font names for bold
               </Label>
               <p className="text-xs text-muted-foreground text-pretty">
-                A little slower; needed to turn bold runs into <code>**bold**</code>. Skipped
-                automatically past 60 pages.
+                Turns bold text into <code>**bold**</code>. A little slower, and skipped above 60 pages.
               </p>
             </div>
           </div>
@@ -218,7 +217,7 @@ export default function PdfSecureToMarkdown() {
       </ToolPanel>
 
       {busy && (
-        <ProgressPanel label={stage} value={progress} sublabel="Parsing the text layer." />
+        <ProgressPanel label={stage} value={progress} />
       )}
 
       {result && (
@@ -242,7 +241,7 @@ export default function PdfSecureToMarkdown() {
             <ResultStat
               label="Characters"
               value={formatNumber(result.characters, 0)}
-              hint={`≈ ${formatNumber(Math.round(result.characters / 4), 0)} tokens`}
+              hint={`about ${countOf(Math.round(result.characters / 4), 'token', 'tokens')}`}
             />
           </div>
 
@@ -270,9 +269,8 @@ export default function PdfSecureToMarkdown() {
           <p className="flex items-start gap-2 text-sm text-muted-foreground text-pretty">
             <Bot className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
             <span>
-              Pasting a document into a chatbot sends it to that company&rsquo;s servers. This
-              conversion step sends nothing, but the paste afterwards does. Check that the document is
-              one you are allowed to share before you use the second button.
+              When you paste the text into a chatbot, it goes to the company that runs it. Check that you may
+              share the document.
             </span>
           </p>
         </ToolPanel>

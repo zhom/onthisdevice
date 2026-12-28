@@ -118,7 +118,7 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
       const lib = await loadPdfLib()
       const doc = await lib.PDFDocument.load(raw, { ignoreEncryption: true, updateMetadata: false })
       const geometry = geometryFromPdfLib(doc.getPages())
-      if (geometry.length === 0) throw new Error('That PDF has no pages.')
+      if (geometry.length === 0) throw new Error('That PDF has no pages. Choose another file.')
       const pdfjs = await loadPdfJs()
       docRef.current = await pdfjs.getDocument({ data: copyBytes(raw) })
         .promise
@@ -213,7 +213,7 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
       setResult(pdfBlob(out.bytes))
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
-        setError('Conversion cancelled. Nothing was written.')
+        setError('Canceled. No PDF was made.')
       } else {
         setError(humanPdfError(err, file.name))
       }
@@ -238,8 +238,8 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
         <p className="text-sm text-muted-foreground">
           {isGray
-            ? 'Every page is rendered, desaturated and rebuilt, so a printer that charges per colour page uses no colour ink. The black-and-white mode makes scanned documents much smaller.'
-            : 'Every page is rendered, inverted and rebuilt, giving you a dark-background copy that is far easier on the eyes at night and uses a fraction of the light on an OLED screen.'}
+            ? 'Removes the color from every page, so a printer that charges for color pages uses only black. Black-and-white mode also makes scans much smaller.'
+            : 'Makes a copy with a dark background for reading at night.'}
         </p>
       </div>
     )
@@ -249,7 +249,7 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
     <div className="space-y-4">
       <ToolPanel
         title={isGray ? 'Choose a grayscale method' : 'Choose an inversion method'}
-        description="The preview below is the real pixel pipeline, rendered at screen resolution."
+        description="The preview uses the same method as the export."
       >
         <div className="grid gap-3 sm:grid-cols-2">
           {isGray ? (
@@ -260,7 +260,7 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="luma">Perceptual grey (Rec. 709 luma)</SelectItem>
+                  <SelectItem value="luma">Perceptual gray (Rec. 709 luma)</SelectItem>
                   <SelectItem value="average">Flat average of R, G and B</SelectItem>
                   <SelectItem value="threshold">Pure black and white (1-bit)</SelectItem>
                   <SelectItem value="dither">Dithered black and white</SelectItem>
@@ -268,12 +268,12 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
               </Select>
               <p className="text-xs text-muted-foreground">
                 {grayMethod === 'luma'
-                  ? 'Weights green far more heavily than blue, matching how the eye reads brightness. This is what "convert to grayscale" means in Photoshop and in print workflows.'
+                  ? 'Matches how the eye sees brightness. Best for most documents.'
                   : grayMethod === 'average'
-                    ? 'Treats all three channels equally. Reds come out lighter and blues darker than they look, but it preserves more contrast between similarly-bright colours.'
+                    ? 'Reds become lighter and blues darker than they look. Keeps similar colors apart.'
                     : grayMethod === 'threshold'
-                      ? 'Every pixel becomes pure black or pure white. Text scans get dramatically smaller and crisper; photographs turn into blobs.'
-                      : 'Floyd–Steinberg error diffusion keeps photographs readable in 1-bit by scattering the error into neighbouring pixels. The result looks like a newspaper halftone.'}
+                      ? 'Every pixel becomes black or white. Text scans get much smaller. Photos do not work.'
+                      : 'Keeps photos readable in black and white with a pattern of dots, like a newspaper.'}
               </p>
             </div>
           ) : (
@@ -284,14 +284,14 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="darkmode">Dark mode: flip lightness, keep colours</SelectItem>
-                  <SelectItem value="negative">True negative: invert every channel</SelectItem>
+                  <SelectItem value="darkmode">Dark mode: change brightness, keep colors</SelectItem>
+                  <SelectItem value="negative">True negative: invert every color</SelectItem>
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
                 {invertMethod === 'darkmode'
-                  ? 'White paper becomes black and black text becomes white, but a red stamp stays red and a blue heading stays blue. This is the mode you want for night reading.'
-                  : 'A photographic negative: white becomes black and red becomes cyan. Useful for reading a scanned film negative or a chalkboard photograph, jarring for ordinary documents.'}
+                  ? 'White paper becomes black and black text white, but a red stamp stays red. Best for reading.'
+                  : 'White becomes black and red becomes cyan. For scanned film negatives and photos of a chalkboard.'}
               </p>
             </div>
           )}
@@ -308,8 +308,8 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
                 onValueChange={(v) => setCut(v[0] ?? 160)}
               />
               <p className="text-xs text-muted-foreground">
-                Anything brighter than this becomes white. Raise it if faint pencil or a light scan
-                is disappearing; lower it if grey paper is coming out black.
+                Lighter pixels become white. Raise it if faint text disappears. Lower it if gray paper becomes
+                black.
               </p>
             </div>
           ) : null}
@@ -348,8 +348,7 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
             <div className="space-y-1.5">
               <span className="text-sm font-medium text-foreground">Output format</span>
               <p className="text-sm text-muted-foreground">
-                PNG, because JPEG's blocking artefacts are visible and expensive on pure black and
-                white. Flat 1-bit pages compress extremely well.
+                PNG, which suits pure black and white.
               </p>
             </div>
           )}
@@ -412,11 +411,7 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
           <Info className="size-4" aria-hidden="true" />
           <AlertTitle>Every page becomes an image</AlertTitle>
           <AlertDescription>
-            There is no way to recolour a PDF's text and vectors in a browser without redrawing the
-            pages, so the output is a picture of each page. Text stops being selectable, searchable
-            and screen-reader accessible, links stop working, and the file size is driven by the
-            resolution above rather than by the original. Keep the original for anything that has to
-            stay searchable.
+            You cannot select or search the text of the new file, and links stop working. Keep the original.
           </AlertDescription>
         </Alert>
 
@@ -425,7 +420,7 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
 
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" onClick={() => void run()} disabled={busy}>
-            {busy ? 'Working…' : isGray ? 'Convert to grayscale' : 'Invert colours'}
+            {busy ? 'Working…' : isGray ? 'Convert to grayscale' : 'Invert colors'}
           </Button>
           {busy ? (
             <Button
@@ -470,7 +465,7 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
               )}%`}
               hint={
                 result.size > file.size
-                  ? 'Rendered pages are often larger than compact vector originals'
+                  ? 'Pages saved as images are often larger than the original'
                   : 'Smaller than the original'
               }
             />

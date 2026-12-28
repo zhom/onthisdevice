@@ -256,7 +256,7 @@ export function readEncryption(
   const filterName = filter instanceof lib.PDFName ? filter.asString().replace(/^\//, '') : ''
   if (filterName && filterName !== 'Standard') {
     throw new Error(
-      `This PDF uses the “${filterName}” security handler, which is a vendor extension (usually enterprise DRM). Only the standard password handler can be removed locally.`,
+      `This PDF uses the “${filterName}” protection, which needs the software of its publisher. This tool can remove only standard PDF passwords.`,
     )
   }
 
@@ -300,7 +300,7 @@ export function readEncryption(
 
   const O = bytesAt(lib, dict, 'O')
   const U = bytesAt(lib, dict, 'U')
-  if (!O || !U) throw new Error('This PDF declares encryption but is missing its /O or /U entry.')
+  if (!O || !U) throw new Error('This PDF is marked as encrypted, but its /O or /U entry is missing.')
 
   const encryptMetadataValue = dict.lookup(lib.PDFName.of('EncryptMetadata'))
   const encryptMetadata =

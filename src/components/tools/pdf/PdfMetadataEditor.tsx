@@ -18,7 +18,6 @@ import { FileDropzone } from '@/components/shared/FileDropzone'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { formatBytes } from '@/lib/utils'
 import { humanPdfError, loadPdfLib, outputName, pdfBlob, readFileBytes } from './pdf-pages-core'
-import { ProofPanel } from './pdf-pages-ui'
 
 interface Fields {
   title: string
@@ -194,7 +193,6 @@ export default function PdfMetadataEditor() {
           title="Drop a PDF to read and edit its metadata"
           hint="or click to browse"
         />
-        <ProofPanel what="Your document and its hidden properties" />
       </div>
     )
   }
@@ -206,7 +204,7 @@ export default function PdfMetadataEditor() {
       {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
       {info && (
-        <ToolPanel title="Document" description="Read-only facts about the file you opened.">
+        <ToolPanel title="Document" description="Details of the file you opened.">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -237,8 +235,7 @@ export default function PdfMetadataEditor() {
             <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-foreground text-pretty">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                This PDF carries encryption or permission flags. The metadata was read anyway, but the
-                saved copy will not keep the original protection.
+                This PDF is protected. The saved copy will have no protection.
               </span>
             </p>
           )}
@@ -247,7 +244,7 @@ export default function PdfMetadataEditor() {
 
       <ToolPanel
         title="Document properties"
-        description="These are the fields a reader shows under File → Properties, and the ones search indexes and DLP scanners pick up."
+        description="Readers show these fields under File → Properties."
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
@@ -331,8 +328,7 @@ export default function PdfMetadataEditor() {
 
         {stripXmp && (
           <p className="rounded-lg bg-muted p-3 text-sm text-foreground text-pretty">
-            Strip mode is on: every field above will be written empty, both dates will be zeroed,
-            and the XMP packet will be removed from the document catalogue.
+            All fields, both dates and the XMP data will be removed.
           </p>
         )}
 
@@ -373,8 +369,8 @@ export default function PdfMetadataEditor() {
       {result && (
         <ToolPanel title="Saved">
           <p className="text-sm text-muted-foreground text-pretty">
-            Pages, fonts and images are untouched. Only the information dictionary
-            {stripXmp ? ' and the XMP packet were' : ' was'} rewritten.
+            The pages are unchanged.
+            {stripXmp ? 'The properties and the XMP data were removed.' : 'Only the document properties changed.'}
           </p>
           <div className="flex items-center gap-2">
             <FileCog className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -386,7 +382,6 @@ export default function PdfMetadataEditor() {
         </ToolPanel>
       )}
 
-      <ProofPanel what="Your document and its hidden properties" />
     </div>
   )
 }

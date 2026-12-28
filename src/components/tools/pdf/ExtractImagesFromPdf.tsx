@@ -11,7 +11,7 @@ import { formatBytes, nextFrame } from '@/lib/utils'
 import { humanPdfError, loadPdfLib, readFileBytes } from './pdf-pages-core'
 import { extractImages } from './pdf-pages-images'
 import type { ExtractedImage, SkippedImage } from './pdf-pages-images'
-import { NumberField, ProofPanel } from './pdf-pages-ui'
+import { NumberField } from './pdf-pages-ui'
 import { countOf } from '@/lib/i18n/count'
 
 interface Gallery {
@@ -114,7 +114,7 @@ export default function ExtractImagesFromPdf() {
       const blob = await archive.generateAsync({ type: 'blob', compression: 'STORE' })
       setZip(blob)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The ZIP could not be built.')
+      setError(err instanceof Error ? err.message : 'The ZIP could not be made. Save the images one by one.')
     } finally {
       setZipping(false)
     }
@@ -129,7 +129,6 @@ export default function ExtractImagesFromPdf() {
           title="Drop a PDF to pull out its images"
           hint="or click to browse"
         />
-        <ProofPanel what="Your PDF" />
       </div>
     )
   }
@@ -138,7 +137,7 @@ export default function ExtractImagesFromPdf() {
     <div className="space-y-5">
       <ToolPanel
         title="Find embedded images"
-        description="This reads the pictures that were placed into the PDF, at the resolution they were stored in. It does not take a screenshot of the page."
+        description="Finds the pictures inside the PDF at their stored resolution."
       >
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
@@ -153,7 +152,7 @@ export default function ExtractImagesFromPdf() {
           max={1000}
           value={minSide}
           onChange={setMinSide}
-          hint="Filters out the 1 × 1 spacers, gradient strips and hairline rules that documents are full of."
+          hint="Skips spacers and thin lines."
           className="max-w-xs"
         />
 
@@ -185,20 +184,17 @@ export default function ExtractImagesFromPdf() {
         <ToolPanel title={`${countOf(gallery.images.length, 'image', 'images')} found`}>
           {gallery.images.length === 0 ? (
             <p className="text-sm text-muted-foreground text-pretty">
-              No embedded images passed the filter. If this PDF is a scan, the whole page is one
-              picture. Lower the size filter to catch it, or use a PDF-to-JPG converter to render
-              pages instead. If the artwork is line drawings or charts, it is probably vector
-              graphics, which are drawing instructions rather than images and cannot be exported
-              this way.
+              No images were found. If this PDF is a scan, lower the size filter. Charts and line drawings are
+              often vector graphics, which are not images. For those, use PDF to PNG.
             </p>
           ) : (
             <>
               <div className="grid gap-3 sm:grid-cols-3">
                 <ResultStat label="Images" value={gallery.images.length} emphasis />
                 <ResultStat
-                  label="Untouched originals"
+                  label="Unchanged originals"
                   value={`${gallery.originals} of ${gallery.images.length}`}
-                  hint="JPEGs written out byte-for-byte"
+                  hint="JPEG images copied from the file"
                 />
                 <ResultStat label="Total size" value={formatBytes(gallery.totalBytes)} />
               </div>
@@ -281,7 +277,6 @@ export default function ExtractImagesFromPdf() {
         </ToolPanel>
       )}
 
-      <ProofPanel what="Your PDF and every image in it" />
     </div>
   )
 }

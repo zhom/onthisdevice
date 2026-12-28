@@ -24,23 +24,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What DPI should I choose?',
-        a: '72 DPI matches screen resolution and keeps files small. 150 DPI is good for sharing and reading on screen. 300 DPI matches print resolution: use it for print or OCR. It has about 17× the pixels of a 72 DPI render.',
+        a: '150 DPI for screens and 300 DPI for print. 72 DPI gives the smallest files.',
       },
       {
         q: 'Are my pages uploaded anywhere?',
-        a: 'No. pdf.js reads and renders the PDF in this tab, and the canvas encoder of your browser makes the JPGs. Nothing is sent, so the tool also works offline.',
+        a: 'No. The pages are converted in this browser tab, also without a network connection.',
       },
       {
         q: 'Why does my scanned PDF look soft at 300 DPI?',
-        a: 'Rendering cannot add detail that is not in the file. If a page contains a 150 DPI scan, 300 DPI only upscales those pixels. Text-based PDFs are vector, so they get sharper at higher DPI.',
+        a: 'If the scan has 150 DPI, 300 DPI adds no detail. Pages with real text get sharper.',
       },
       {
         q: 'Is there a page or file-size limit?',
-        a: 'Only the memory of your device. Hundreds of pages work. Very large pages at 300 DPI use a lot of RAM, so the tool limits the canvas size to prevent a failure.',
+        a: 'No fixed limit. Hundreds of pages work. For very large pages at 300 DPI, the tool lowers the size so the browser does not run out of memory.',
       },
       {
         q: 'Can I convert just one page?',
-        a: 'Yes. Convert the document, then use the download button on the thumbnail of that page.',
+        a: 'Yes. Convert the document, then use the download button on that page.',
       },
     ],
     related: ['pdf-to-png', 'jpg-to-pdf', 'pdf-to-text', 'images-to-pdf', 'split-pdf', 'compress-pdf'],
@@ -51,7 +51,7 @@ export const tools: Tool[] = [
     title: 'PDF to PNG',
     h1: 'Convert PDF to PNG images',
     description:
-      'Convert PDF to PNG images at up to 300 DPI. Each page becomes a lossless PNG, and an option gives the pages a transparent background.',
+      'Convert PDF to PNG images at up to 300 DPI. Each page becomes a lossless PNG, with a transparent background if you want.',
     keywords: [
       'pdf to png',
       'pdf to transparent png',
@@ -65,19 +65,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'When should I pick PNG over JPG?',
-        a: 'PNG is lossless, so text edges and line art stay sharp with no compression artefacts. It also supports transparency. Choose JPG only when the page is a photo and you need a small file.',
+        a: 'For text, drawings and screenshots, because PNG keeps edges sharp and can be transparent. JPG suits photos and small files.',
       },
       {
         q: 'How does the transparent background option work?',
-        a: 'A PDF page has no background of its own. Viewers paint white behind it. With the option on, the tool skips that fill, so areas the page does not draw stay transparent. Scanned pages stay opaque because the scan is a white image.',
+        a: 'Areas with nothing on them become transparent. Scanned pages stay white, because the white is part of the scan.',
       },
       {
         q: 'Why are PNG files so much bigger than JPG?',
-        a: 'PNG stores each pixel exactly. A 300 DPI A4 page is about 8.7 megapixels: a few megabytes as PNG and a few hundred kilobytes as JPG.',
-      },
-      {
-        q: 'Does this work offline?',
-        a: 'Yes. pdf.js and the canvas PNG encoder in your browser do all the rendering. After the page loads, you can disconnect from the internet.',
+        a: 'PNG stores every pixel. An A4 page at 300 DPI is a few megabytes as PNG and a few hundred kilobytes as JPG.',
       },
     ],
     related: ['pdf-to-jpg', 'png-to-pdf', 'images-to-pdf', 'pdf-to-text', 'png-to-jpg'],
@@ -88,7 +84,7 @@ export const tools: Tool[] = [
     title: 'JPG to PDF',
     h1: 'Convert JPG images to PDF',
     description:
-      'Convert JPG to PDF. Drag the photos into order and set page size, orientation, margin and fit. Each JPG is embedded without recompression.',
+      'Convert JPG to PDF. Drag the photos into order and set page size, orientation, margin and fit. The photos keep their quality.',
     keywords: [
       'jpg to pdf',
       'jpeg to pdf',
@@ -104,23 +100,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does it keep my photos at full quality?',
-        a: 'Yes. Each JPG is embedded into the PDF byte for byte, with no recompression, so the pages are as sharp as the originals. The exception is a photo with an EXIF rotation tag, which is saved again upright at quality 94.',
+        a: 'Yes. The JPG data goes into the PDF unchanged. Only a photo that the camera stored sideways is saved again, at quality 94.',
       },
       {
         q: 'What is the difference between Fit, Fill and Stretch?',
-        a: 'Fit scales the whole image inside the margins and leaves white space on the short side. Fill scales it up until it covers the page, cropping the overflow. Stretch forces the image to the page box and distorts its aspect ratio.',
+        a: 'Fit shows the whole image with white space at the sides. Fill covers the page and cuts off the edges. Stretch changes the proportions.',
       },
       {
         q: 'How do I change the page order?',
-        a: 'Drag a thumbnail to a new position, or use the arrow buttons on each card. The buttons also work with the keyboard.',
+        a: 'Drag a page, or use the arrow buttons on each card.',
       },
       {
         q: 'Should I use "Auto" page size?',
-        a: 'Auto makes each page the size of its image, with no white borders. Use it for screenshots or artwork. Choose A4 or Letter when you will print the result or file it with other documents.',
+        a: 'Use Auto for screenshots and artwork: each page has the size of its image. Choose A4 or Letter for printing.',
       },
       {
         q: 'Are the photos uploaded?',
-        a: 'No. Decoding and PDF assembly happen in this tab with pdf-lib, so the images stay on your device. This matters for passports, receipts and ID scans.',
+        a: 'No. The PDF is made in this browser tab.',
       },
     ],
     related: ['png-to-pdf', 'images-to-pdf', 'pdf-to-jpg', 'merge-pdf', 'compress-pdf', 'jpg-to-png'],
@@ -145,19 +141,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What happens to transparent areas?',
-        a: 'PDF pages have no background layer, so any transparent pixel shows the viewer’s page colour, which is white in every mainstream reader and on print. Add a solid background before converting if you need a specific colour.',
+        a: 'They show as white. For another color, add a background to the image first.',
       },
       {
-        q: 'Is the PNG re-compressed?',
-        a: 'No. The original PNG stream is embedded directly, so the pages are pixel-identical to your files.',
+        q: 'Does the image quality change?',
+        a: 'No. The PNG goes into the PDF unchanged.',
       },
       {
         q: 'My screenshots are different sizes. Which page size should I pick?',
-        a: 'Use the Auto page size so each page matches its own screenshot, or pick a fixed size with Fit so every page has the same size and margin.',
+        a: 'Auto, if each page should match its screenshot. A fixed size with Fit, if all pages should have the same size.',
       },
       {
         q: 'Can I mix PNGs with JPGs?',
-        a: 'Not in this tool. Use Images to PDF, which accepts JPG, PNG and WebP in one batch and has the same layout options.',
+        a: 'Use Images to PDF, which accepts both and has the same options.',
       },
     ],
     related: ['jpg-to-pdf', 'images-to-pdf', 'pdf-to-png', 'merge-pdf', 'png-to-jpg'],
@@ -183,19 +179,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which formats can I mix?',
-        a: 'JPG, PNG, WebP, GIF, BMP and AVIF, in any combination and any order. JPG and PNG are embedded unchanged. Other formats are decoded and saved as lossless PNG, so there is no visible quality loss.',
+        a: 'JPG, PNG, WebP, GIF, BMP and AVIF, in any order.',
       },
       {
         q: 'Why is WebP converted to PNG?',
-        a: 'The PDF format has no WebP image type, so readers cannot draw it. The tool decodes the WebP in the browser and stores it as PNG, which every PDF viewer can show, with no quality loss.',
+        a: 'PDF does not support WebP. The PNG has the same quality.',
       },
       {
         q: 'How many images can I add at once?',
-        a: 'There is no fixed limit. Memory limits very large batches. The tool shows progress and stays responsive because it pauses for the browser between images.',
+        a: 'There is no fixed limit. Very large batches need much memory.',
       },
       {
         q: 'Does it keep the file order I selected?',
-        a: 'Files are added in the order the picker returns them, then you can drag any card or use its arrow buttons to move it. The page order in the PDF always matches the order shown on screen.',
+        a: 'Files are added in the order you select them. You can then drag a card or use its arrow buttons.',
       },
     ],
     related: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-jpg', 'merge-pdf', 'webp-to-png', 'compress-pdf'],
@@ -206,7 +202,7 @@ export const tools: Tool[] = [
     title: 'PDF to Text',
     h1: 'Extract text from a PDF',
     description:
-      'Convert PDF to text page by page, with reading order and paragraph breaks kept. Copy the text or download it as a plain .txt file.',
+      'Extract the text of a PDF page by page, with paragraphs in reading order. Copy it or download it as a plain .txt file.',
     keywords: [
       'pdf to text',
       'extract text from pdf',
@@ -221,19 +217,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'The tool says my PDF has no text layer. What does that mean?',
-        a: 'The file is a picture of a page, such as a scan or a photo saved as PDF. It has pixels and no characters to extract. You need OCR (optical character recognition) to read it, and this tool does not do OCR.',
+        a: 'It is a scan or a photo, so it contains no characters. Use Extract Text from Scanned PDF, which reads the pages with OCR.',
       },
       {
-        q: 'How do you decide where paragraphs start?',
-        a: 'pdf.js returns positioned glyph runs and no paragraphs. The tool groups runs into lines by baseline and sorts them top to bottom. A larger line gap, a first-line indent or a list marker starts a new paragraph. Words split by a hyphen at a line end are joined again.',
+        q: 'How are paragraphs found?',
+        a: 'From larger gaps between lines, indents and list markers. Words split by a hyphen at the end of a line are joined.',
       },
       {
         q: 'Why is the text out of order on some pages?',
-        a: 'Multi-column layouts, sidebars and tables store text in the order the generator wrote it. The tool sorts by vertical position. This is correct for single-column pages, but it mixes the columns of magazine-style layouts.',
+        a: 'The tool reads from top to bottom, so on pages with columns or sidebars, lines can mix.',
       },
       {
         q: 'Can I get one file per page?',
-        a: 'The download puts all pages in one file with a separator between them. Each page also has a copy button in the results list.',
+        a: 'No. The download has all pages in one file. Each page has its own copy button.',
       },
     ],
     related: ['pdf-to-word', 'pdf-to-jpg', 'text-to-pdf', 'word-counter', 'markdown-to-pdf'],
@@ -244,7 +240,7 @@ export const tools: Tool[] = [
     title: 'PDF to Word',
     h1: 'Convert PDF to Word (.docx)',
     description:
-      'Convert PDF to Word (.docx) with paragraphs, detected headings and page breaks kept. The PDF must have a text layer; scanned pages do not convert.',
+      'Convert PDF to Word (.docx) with paragraphs, detected headings and page breaks. The PDF must contain text, so run OCR on a scan first.',
     keywords: [
       'pdf to word',
       'pdf to docx',
@@ -259,23 +255,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Will my layout, tables and images come across?',
-        a: 'No. The tool converts the text layer into editable paragraphs. Columns, tables, images, headers and footers are not rebuilt. You get the words in the correct order, ready to edit.',
+        a: 'No. You get the text in editable paragraphs. Columns, tables, images, headers and footers are not rebuilt.',
       },
       {
         q: 'Does it work on scanned PDFs?',
-        a: 'No. A scan holds no characters, only an image of them, so there is nothing to place in the document. The tool detects this and tells you, so you do not get an empty file.',
+        a: 'Not directly. Run OCR PDF on this site first, then convert the new file.',
       },
       {
-        q: 'Is the .docx a real Word file?',
-        a: 'Yes. It is an OOXML package ([Content_Types].xml, relationships, styles and document parts, zipped as a .docx), so Word, LibreOffice, Pages and Google Docs open it.',
+        q: 'Which programs open the file?',
+        a: 'Word, LibreOffice, Pages and Google Docs.',
       },
       {
         q: 'How are headings detected?',
-        a: 'By shape, since PDFs carry no structure: short lines with no terminal punctuation, all-caps lines, and numbered section prefixes such as "2." or "2.1" become Heading 1 or Heading 2. You can restyle anything in Word afterwards.',
+        a: 'Short lines without a period, lines in capitals and numbered sections such as 2.1 become headings. You can turn this off.',
       },
       {
-        q: 'Is the file uploaded to a converter service?',
-        a: 'No. pdf.js extracts the text and JSZip builds the .docx in your browser. This makes it safe for contracts, medical letters and other confidential files.',
+        q: 'Is the file uploaded?',
+        a: 'No. The Word file is made in this browser tab.',
       },
     ],
     related: ['word-to-pdf', 'pdf-to-text', 'markdown-to-pdf', 'text-to-pdf', 'pdf-to-jpg'],
@@ -286,7 +282,7 @@ export const tools: Tool[] = [
     title: 'Word to PDF',
     h1: 'Convert Word (.docx) to PDF',
     description:
-      'Convert Word (.docx) to PDF with headings, bold and italic text, bullet and numbered lists and blockquotes kept. Tables become rows of text.',
+      'Convert Word (.docx) to PDF with headings, bold and italic text, lists, quotes and simple tables. Set the page size, font and margins.',
     keywords: [
       'word to pdf',
       'docx to pdf',
@@ -299,20 +295,16 @@ export const tools: Tool[] = [
     accepts: ['docx'],
     faqs: [
       {
-        q: 'How faithful is the result?',
-        a: 'The tool typesets the document again. Headings, paragraphs, bold, italic, lists, blockquotes and horizontal rules are kept. Tables become text rows, and images, columns, footnotes, headers and footers are dropped.',
-      },
-      {
-        q: 'Why is it different from Word’s own export?',
-        a: 'An exact match needs Word’s layout engine and your installed fonts. In the browser, the tool reads the document with Mammoth and sets it in the standard PDF fonts, so line breaks and spacing can differ from Word.',
+        q: 'Will the PDF look like my Word document?',
+        a: 'Not exactly. Headings, text, lists, quotes and simple tables are kept. Images, columns, footnotes, headers, footers and your fonts are not.',
       },
       {
         q: 'Does it support .doc files?',
-        a: 'No. It reads only the .docx format. The old binary .doc format has a different structure. Open the file in Word or LibreOffice and save it as .docx first.',
+        a: 'No. Open the file in Word or LibreOffice, save it as .docx, and convert that copy.',
       },
       {
         q: 'What about non-Latin text?',
-        a: 'The standard PDF fonts cover Western European characters. Greek, Cyrillic, Hebrew, Arabic and CJK cannot be embedded from those fonts, so the tool tells you how many characters it replaced.',
+        a: 'The PDF fonts cover Western European characters. Greek, Cyrillic, Hebrew, Arabic, Chinese, Japanese and Korean are replaced, and the tool shows how many.',
       },
     ],
     related: ['pdf-to-word', 'markdown-to-pdf', 'text-to-pdf', 'pdf-to-text', 'merge-pdf'],
@@ -338,19 +330,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which fonts can I use?',
-        a: 'Helvetica, Times and Courier, the standard PDF typefaces built into every reader. They are not embedded, so the file is only a few kilobytes and looks the same in every reader.',
+        a: 'Helvetica, Times and Courier. They are built into every PDF reader, so the file stays small.',
       },
       {
         q: 'Is long text wrapped or cut off?',
-        a: 'Wrapped, using real font metrics. Words break at spaces, and a single token wider than the column (a long URL or hash) is split between characters, so no text runs off the page.',
+        a: 'Wrapped at spaces. A very long word, such as a URL, is split so no text is lost.',
       },
       {
         q: 'Does it keep my line breaks?',
-        a: 'Yes. Hard line breaks are preserved and blank lines become paragraph spacing, so code snippets, logs and poetry keep their shape. Pick Courier for anything where column alignment matters.',
+        a: 'Yes. Choose Courier for code, logs and tables, where columns must line up.',
       },
       {
         q: 'Can I add page numbers?',
-        a: 'Yes. Turn on page numbers, and each page gets "page / total" centred in the bottom margin.',
+        a: 'Yes. They show as "3 / 12" at the bottom of each page.',
       },
     ],
     related: ['markdown-to-pdf', 'pdf-to-text', 'word-to-pdf', 'pdf-to-word', 'word-counter'],
@@ -361,7 +353,7 @@ export const tools: Tool[] = [
     title: 'Markdown to PDF',
     h1: 'Convert Markdown to PDF',
     description:
-      'Convert Markdown to PDF with headings, lists, tables, code blocks and blockquotes. A preview shows the paginated result as you type.',
+      'Convert Markdown to PDF with headings, lists, tables, code blocks and quotes. Check the structure in the preview, then set the page layout.',
     keywords: [
       'markdown to pdf',
       'md to pdf',
@@ -376,19 +368,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which Markdown features are supported?',
-        a: 'Headings 1–6, paragraphs, bold, italic, inline code, links, fenced and indented code blocks, ordered and unordered lists including nesting, task lists, blockquotes, horizontal rules and simple tables. Parsing is done by marked in CommonMark-ish GFM mode.',
+        a: 'Headings, bold, italic, inline code, links, code blocks, nested lists, task lists, quotes, horizontal lines and simple tables.',
       },
       {
         q: 'What happens to images and raw HTML?',
-        a: 'Images are skipped, because the PDF is built locally with no network access and remote images cannot be fetched. Raw HTML blocks become their text content.',
+        a: 'Images are skipped, because the page does not load files from links. Raw HTML becomes plain text.',
       },
       {
         q: 'How are code blocks styled?',
-        a: 'In Courier on a light tinted panel with a thin border. Long lines wrap to the column width, and a block longer than the space left on a page continues on the next page. There is no syntax highlighting.',
+        a: 'In Courier with a border. Long lines wrap, and long blocks continue on the next page. There is no syntax highlighting.',
       },
       {
         q: 'Can I convert a README straight from disk?',
-        a: 'Yes. Drop the .md file and its text loads into the editor, where you can change it before you export. You can also paste Markdown.',
+        a: 'Yes. Drop the .md file, and you can edit the text before you export.',
       },
     ],
     related: ['text-to-pdf', 'word-to-pdf', 'pdf-to-text', 'markdown-to-html', 'html-to-markdown'],

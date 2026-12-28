@@ -531,7 +531,7 @@ export async function extractImages(
         pages: pageList,
         width,
         height,
-        reason: `smaller than the ${options.minSide} px filter (usually a spacer or a rule)`,
+        reason: `smaller than the ${options.minSide} px filter`,
       })
       finish()
       continue
@@ -554,7 +554,7 @@ export async function extractImages(
           ext: 'jpg',
           blob: bytesToBlob(raw, 'image/jpeg'),
           original: true,
-          note: 'Original JPEG, byte-for-byte',
+          note: 'Original JPEG',
           filename: `image-${String(index).padStart(3, '0')}-${pageLabel}-${width}x${height}.jpg`,
         })
       } else if (last === 'JPXDecode' && filters.length === 1) {
@@ -577,7 +577,7 @@ export async function extractImages(
           pages: pageList,
           width,
           height,
-          reason: `stored with ${last}, a fax/scanner codec no browser can decode`,
+          reason: `${last} compression, which browsers cannot decode`,
         })
       } else {
         const raster = await decodeRaster(lib, doc, stream)
@@ -587,7 +587,7 @@ export async function extractImages(
             pages: pageList,
             width,
             height,
-            reason: filters.length > 1 ? `filter chain ${filters.join(' + ')} is not supported` : 'the pixel data could not be decoded',
+            reason: filters.length > 1 ? `the compression ${filters.join(' + ')} is not supported` : 'the image data could not be read',
           })
         } else {
           const blob = await rasterToPngBlob(raster)
@@ -597,7 +597,7 @@ export async function extractImages(
               pages: pageList,
               width,
               height,
-              reason: 'the browser refused to encode a PNG this large',
+              reason: 'the image is too large for your browser',
             })
           } else {
             images.push({
@@ -609,7 +609,7 @@ export async function extractImages(
               ext: 'png',
               blob,
               original: false,
-              note: `Rebuilt losslessly as PNG from ${last || 'raw'} data`,
+              note: `Saved as PNG without loss from ${last || 'raw'} data`,
               filename: `image-${String(index).padStart(3, '0')}-${pageLabel}-${width}x${height}.png`,
             })
           }

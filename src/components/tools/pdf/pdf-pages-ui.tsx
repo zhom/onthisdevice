@@ -4,7 +4,6 @@
  */
 import { useId } from 'react'
 import type { ReactNode } from 'react'
-import { ShieldCheck, WifiOff } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
@@ -147,50 +146,4 @@ export function NumberField({
   )
 }
 
-export interface ProofPanelProps {
-  /** One sentence naming what specifically stays local on this page. */
-  what: string
-  className?: string
-}
 
-/**
- * The "prove it" disclosure: how to verify for yourself that this page made no
- * network request while it processed your file.
- */
-export function ProofPanel({ what, className }: ProofPanelProps) {
-  return (
-    <details
-      className={cn(
-        'group rounded-lg bg-muted px-4 py-3 text-sm',
-        className,
-      )}
-    >
-      <summary className="flex cursor-pointer list-none items-center gap-2 font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-        <ShieldCheck className="size-4 shrink-0 text-success" aria-hidden="true" />
-        {what} never leaves this tab. Here is how to check
-      </summary>
-      <div className="mt-3 space-y-2 text-muted-foreground">
-        <p className="text-pretty">
-          This page has no upload step and no server behind it. Two ways to confirm that yourself,
-          neither of which requires trusting us:
-        </p>
-        <ul className="list-disc space-y-1.5 ps-5">
-          <li className="text-pretty">
-            <WifiOff className="me-1 inline size-3.5 align-[-2px]" aria-hidden="true" />
-            Turn off Wi-Fi or put the device in aeroplane mode after this page has loaded, then run
-            the tool. It still works.
-          </li>
-          <li className="text-pretty">
-            Open your browser&rsquo;s developer tools, switch to the Network tab, clear it, and
-            process a file. No request appears.
-          </li>
-        </ul>
-        <p className="text-pretty">
-          In 2025 an upload-based PDF service was found exposing about 3.5 million user-uploaded
-          documents, and two online code formatter sites leaked over 80,000 saved snippets with
-          live cloud credentials. A file that is never sent cannot be exposed that way.
-        </p>
-      </div>
-    </details>
-  )
-}

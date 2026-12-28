@@ -377,9 +377,7 @@ export function PdfEditFillForm() {
           }
         } catch (err) {
           throw new Error(
-            `The field “${model.name}” would not accept that value. ${
-              err instanceof Error ? err.message : String(err)
-            }`,
+            `The field “${model.name}” does not accept that value. ${ err instanceof Error ? err.message : String(err) }`,
           )
         }
       }
@@ -417,9 +415,7 @@ export function PdfEditFillForm() {
         {loading ? <ProgressPanel label="Reading the form fields…" /> : null}
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
         <p className="text-sm text-muted-foreground">
-          Works with standard AcroForm PDFs, the kind that most form software and government
-          departments produce. Your entries are held in this
-          browser tab and written into the file when you save.
+          Works with standard PDF forms. Your answers are saved only when you download the file.
         </p>
       </div>
     )
@@ -441,13 +437,8 @@ export function PdfEditFillForm() {
           <AlertTriangle className="size-4" aria-hidden="true" />
           <AlertTitle>This is an XFA form</AlertTitle>
           <AlertDescription>
-            XFA is an XML form format that most PDF readers cannot render. A browser cannot fill it
-            correctly, and a file filled here could lose your answers. Open it in a desktop PDF
-            reader that supports XFA, or print it and use{' '}
-            <a href="/add-text-to-pdf" className="underline">
-              Add Text to PDF
-            </a>{' '}
-            on a flattened copy.
+            Browsers cannot fill XFA forms. Open the file in a desktop PDF reader that supports XFA, or ask the
+            issuer for a standard version.
           </AlertDescription>
         </Alert>
       ) : null}
@@ -457,12 +448,8 @@ export function PdfEditFillForm() {
           <AlertTriangle className="size-4" aria-hidden="true" />
           <AlertTitle>No form fields in this PDF</AlertTitle>
           <AlertDescription>
-            This file has no AcroForm fields, so there is nothing to fill. It is almost certainly a
-            scan or a flat design that only looks like a form. Use{' '}
-            <a href="/add-text-to-pdf" className="underline">
-              Add Text to PDF
-            </a>{' '}
-            to type onto it instead.
+            This file is probably a scan or was already flattened. Use
+            <a href="/add-text-to-pdf" className="underline">Add Text to PDF</a> to type onto it.
           </AlertDescription>
         </Alert>
       ) : null}
@@ -470,7 +457,7 @@ export function PdfEditFillForm() {
       {fields.length > 0 ? (
         <ToolPanel
           title="Fill the form"
-          description={`${countOf(fillable.length, 'fillable field', 'fillable fields')} found · ${filledCount} filled in so far. Click on the page, or use the list below. Both edit the same values.`}
+          description={`${countOf(fillable.length, 'field', 'fields')} found, ${filledCount} filled in. Click on the page or use the list below.`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1">
@@ -629,7 +616,7 @@ export function PdfEditFillForm() {
       {fillable.length > 0 ? (
         <ToolPanel
           title="All fields"
-          description="Every field in the document, including the ones on pages you have not scrolled to. Fully keyboard operable."
+          description="Every field in the document, with the ones on other pages."
         >
           <div className="space-y-4">
             {fields.map((field) => {
@@ -683,15 +670,8 @@ export function PdfEditFillForm() {
 
                   {field.type === 'checkbox' ? (
                     <label className="flex items-center gap-2 text-sm">
-                      <input
-                        id={inputId}
-                        type="checkbox"
-                        className="size-4 accent-primary"
-                        disabled={field.readOnly}
-                        checked={values[field.name] === true}
-                        onChange={(e) => setValue(field.name, e.target.checked)}
-                      />
-                      Ticked
+                      <input id={inputId} type="checkbox" className="size-4 accent-primary" disabled={field.readOnly} checked={values[field.name] === true} onChange={(e) => setValue(field.name, e.target.checked)} />
+                      Checked
                     </label>
                   ) : null}
 
@@ -749,12 +729,8 @@ export function PdfEditFillForm() {
 
                   {field.type === 'signature' ? (
                     <p className="text-sm text-muted-foreground">
-                      A digital-signature placeholder. We do not issue certificates, so this stays
-                      empty. Place a visual signature with{' '}
-                      <a href="/sign-pdf" className="text-primary underline">
-                        Sign PDF
-                      </a>{' '}
-                      instead.
+                      This field is for a digital signature and stays empty. To place a visible signature, use
+                      <a href="/sign-pdf" className="text-primary underline">Sign PDF</a>.
                     </p>
                   ) : null}
                 </div>
@@ -768,14 +744,13 @@ export function PdfEditFillForm() {
         title="Save the filled form"
         description={`${file.name} · ${formatBytes(file.size)}`}
       >
-        {busy ? <ProgressPanel label="Writing your answers into the PDF…" /> : null}
+        {busy ? <ProgressPanel label="Saving your answers…" /> : null}
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg bg-muted p-3">
             <h3 className="text-sm font-semibold text-foreground">Keep it editable</h3>
             <p className="mt-1 mb-3 text-xs text-muted-foreground">
-              The fields stay live, so the next person can change an answer. Best while a form is
-              still going round.
+              Other people can still change the answers.
             </p>
             <Button type="button" size="sm" disabled={busy} onClick={() => void build(false)}>
               Build editable PDF
@@ -784,8 +759,7 @@ export function PdfEditFillForm() {
           <div className="rounded-lg bg-muted p-3">
             <h3 className="text-sm font-semibold text-foreground">Flatten it</h3>
             <p className="mt-1 mb-3 text-xs text-muted-foreground">
-              The answers become part of the page. Nothing can be retyped, and every reader shows it
-              the same way. Use this for the copy you send back.
+              The answers become part of the page and show in every reader. Use this for the copy you send back.
             </p>
             <Button
               type="button"

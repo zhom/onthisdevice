@@ -117,7 +117,7 @@ export default function RotatePdf() {
 
       {file && thumbs.status === 'loading' && (
         <ProgressPanel
-          label={`Rendering page previews… ${thumbs.pages.length}/${thumbs.pageCount || '?'}`}
+          label={`Loading pages… ${thumbs.pages.length}/${thumbs.pageCount || '?'}`}
           value={thumbs.progress}
         />
       )}
@@ -125,7 +125,7 @@ export default function RotatePdf() {
       {file && thumbs.pageCount > 0 && (
         <ToolPanel
           title="Rotate pages"
-          description="With nothing selected the buttons rotate every page. Select pages first to rotate only those."
+          description="The buttons rotate all pages. Select pages first to rotate only those."
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void save()} disabled={busy || changedPages.length === 0}>
@@ -230,10 +230,10 @@ export default function RotatePdf() {
         </ToolPanel>
       )}
 
-      {busy && <ProgressPanel label="Writing the rotated PDF…" />}
+      {busy && <ProgressPanel label="Saving the rotated PDF…" />}
 
       {result && !busy && (
-        <ToolPanel title="Rotated PDF ready" description="Rotation is stored in the page itself, so every reader honours it.">
+        <ToolPanel title="Rotated PDF ready" description="The rotation is saved in the file, so it shows in every reader.">
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat
               label="Pages rotated"

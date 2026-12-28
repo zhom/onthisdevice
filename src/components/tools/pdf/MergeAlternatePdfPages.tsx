@@ -24,7 +24,6 @@ import {
   pdfBlob,
   readFileBytes,
 } from './pdf-pages-core'
-import { ProofPanel } from './pdf-pages-ui'
 import { countOf } from '@/lib/i18n/count'
 
 type Leftovers = 'append' | 'drop'
@@ -115,7 +114,7 @@ export default function MergeAlternatePdfPages() {
       const docA = await lib.PDFDocument.load(bytesA, { updateMetadata: false })
       const docB = await lib.PDFDocument.load(bytesB, { updateMetadata: false })
 
-      setStatus('Interleaving pages…')
+      setStatus('Putting the pages in order…')
       const out = await lib.PDFDocument.create()
       const title = docA.getTitle()
       if (title) out.setTitle(title)
@@ -186,7 +185,7 @@ export default function MergeAlternatePdfPages() {
               accept=".pdf,application/pdf"
               onFiles={(files) => void accept('a')(files)}
               title="Drop the odd-page scan"
-              hint="the first pass through the feeder"
+              hint="the first scan"
             />
           )}
         </ToolPanel>
@@ -212,22 +211,21 @@ export default function MergeAlternatePdfPages() {
               accept=".pdf,application/pdf"
               onFiles={(files) => void accept('b')(files)}
               title="Drop the even-page scan"
-              hint="the second pass, usually in reverse"
+              hint="the second scan, usually in reverse order"
             />
           )}
         </ToolPanel>
       </div>
 
       {a && b && (
-        <ToolPanel title="How to interleave">
+        <ToolPanel title="Page order">
           <div className="flex items-start justify-between gap-4 rounded-lg bg-muted p-3">
             <div className="min-w-0">
               <Label htmlFor="reverse-b" className="cursor-pointer">
                 Reverse file B (the even pages)
               </Label>
               <p className="mt-1 text-xs text-muted-foreground text-pretty">
-                Turn this on when you flipped the whole stack over and fed it again. The backs come
-                out last-page-first. This is the usual case, so it is on by default.
+                Leave this on if you turned the whole stack over before the second scan.
               </p>
             </div>
             <Switch
@@ -281,16 +279,15 @@ export default function MergeAlternatePdfPages() {
             >
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                The two files have different page counts ({a.pageCount} and {b.pageCount}). That is
-                normal when the last sheet is single-sided. Check the order preview below before you
-                download.
+                The files have different page counts ({a.pageCount} and {b.pageCount}). This is normal when the
+                last sheet has one side. Check the order below.
               </span>
             </p>
           )}
 
           <div>
             <p className="mb-2 text-sm font-medium text-foreground">
-              Resulting order ({plan.length} pages)
+              New order ({countOf(plan.length, 'page', 'pages')})
             </p>
             <div className="overflow-x-auto">
               <ol className="flex w-max min-w-full gap-1.5">
@@ -340,25 +337,23 @@ export default function MergeAlternatePdfPages() {
       {busy && <ProgressPanel label={status || 'Merging…'} value={progress} />}
 
       {outcome && (
-        <ToolPanel title="Collated PDF ready">
+        <ToolPanel title="Your PDF is ready">
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Pages" value={outcome.pages} emphasis />
             <ResultStat label="From file A" value={outcome.fromA} />
             <ResultStat label="From file B" value={outcome.fromB} />
           </div>
           <p className="text-sm text-muted-foreground text-pretty">
-            Pages are copied object for object, so the scan quality, text layer and page size of both
-            originals are preserved exactly.
+            The pages are unchanged, with their images and searchable text.
           </p>
           <DownloadButton
             blob={outcome.blob}
             filename={outcome.name}
-            label="Download collated PDF"
+            label="Download PDF"
           />
         </ToolPanel>
       )}
 
-      <ProofPanel what="Both scans" />
     </div>
   )
 }
