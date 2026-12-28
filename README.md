@@ -34,4 +34,6 @@ npm run smoke
 
 ## License
 
-All rights reserved. Contact: contact@geolara.com
+[MIT](LICENSE). Parts that the site redistributes keep their own licenses: FFmpeg is GPL-2.0-or-later and libheif is LGPL-3.0. [public/licenses](public/licenses/README.txt) lists them.
+
+Contact: contact@onthisdevice.com
