@@ -73,6 +73,9 @@ window.addEventListener('paste', (e) => {
   if (e.defaultPrevented || editable(e.target) || document.querySelector('main input[type="file"]')) return
   const files = Array.from(e.clipboardData?.files ?? [])
   if (files.length === 0) return
-  e.preventDefault()
-  void load().then((m) => m.drop(files, window.innerWidth / 2, window.innerHeight / 2))
+  // A tool that takes pastes itself registers its listener after this one: let it answer first.
+  window.setTimeout(() => {
+    if (e.defaultPrevented) return
+    void load().then((m) => m.drop(files, window.innerWidth / 2, window.innerHeight / 2))
+  })
 })

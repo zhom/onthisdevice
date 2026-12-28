@@ -98,19 +98,21 @@ export function ScreenshotRedactor({ chat = false }: { chat?: boolean }) {
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<Blob | null>(null)
   const [ocrCached, setOcrCached] = useState(true)
+  const ocrCachedRef = useRef(true)
   const [copied, setCopied] = useState(false)
   const [seed] = useState(() => Math.floor(Math.random() * 2 ** 31))
   const ner = useNer('', true)
   const modelReady = ner.phase === 'ready' || ner.phase === 'running'
-  const runToken = useRef(0)
 
   useEffect(() => {
-    void ocrIsCached().then(setOcrCached)
+    void ocrIsCached().then((cached) => {
+      ocrCachedRef.current = cached
+      setOcrCached(cached)
+    })
   }, [])
   useEffect(() => {
     if (fakeNames && !faker) void loadFaker().then(setFaker)
   }, [fakeNames, faker])
-  useEffect(() => () => image?.bitmap.close(), [image])
 
   const open = useCallback(async (file: File | Blob, name: string) => {
     setError(null)
@@ -141,27 +143,34 @@ export function ScreenshotRedactor({ chat = false }: { chat?: boolean }) {
     return () => window.removeEventListener('paste', onPaste)
   }, [open])
 
-  // OCR, faces and pictures run once per image.
+  // OCR, faces and pictures run once per image. The bitmap is freed only when the run that
+  // reads it has ended, as a closed bitmap cannot be drawn.
   useEffect(() => {
     if (!image) return
-    const token = ++runToken.current
-    void (async () => {
+    let live = true
+    const run = (async () => {
       try {
-        setProgress({ label: ocrCached ? 'Reading the text' : `Downloading the text reader (${formatBytes(ocrDownloadBytes())}, once)`, value: 0 })
-        const st = await readScreen(image.bitmap, (p) => token === runToken.current && setProgress({ label: 'Reading the text', value: p * 85 }))
-        if (token !== runToken.current) return
+        setProgress({ label: ocrCachedRef.current ? 'Reading the text' : `Downloading the text reader (${formatBytes(ocrDownloadBytes())}, once)`, value: 0 })
+        const st = await readScreen(image.bitmap, (p) => live && setProgress({ label: 'Reading the text', value: p * 85 }))
+        if (!live) return
+        ocrCachedRef.current = true
         setOcrCached(true)
         setScreen(st)
         setProgress({ label: 'Looking for faces and profile pictures', value: 90 })
         const pics = await findPictures(image.bitmap, st)
-        if (token === runToken.current) setPictures(pics)
+        if (live) setPictures(pics)
       } catch (err) {
-        if (token === runToken.current) setError(err instanceof Error ? err.message : 'The screenshot could not be read.')
+        if (live) setError(err instanceof Error ? err.message : 'The screenshot could not be read.')
       } finally {
-        if (token === runToken.current) setProgress(null)
+        if (live) setProgress(null)
       }
     })()
-  }, [image, ocrCached])
+    return () => {
+      live = false
+      setProgress(null)
+      void run.finally(() => image.bitmap.close())
+    }
+  }, [image])
 
   // The language model reads the text once it is loaded.
   useEffect(() => {
