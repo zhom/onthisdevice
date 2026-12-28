@@ -535,6 +535,28 @@ function check(name, cond, detail = '') {
 const providerRules = new Set(SECRET_RULES.map((rule) => rule.id))
 check('60+ secret formats', providerRules.size >= 60, String(providerRules.size))
 
+/* ── Profile pictures: a round picture is found, the round ends of a chat bubble are not ── */
+{
+  const { findAvatars } = await import(new URL('../ocr/avatars.ts', root).href)
+  const W = 390
+  const H = 300
+  const data = new Uint8ClampedArray(W * H * 4).fill(255)
+  const paint = (inside, [r, g, b]) => {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (inside(x + 0.5, y + 0.5)) data.set([r, g, b, 255], (y * W + x) * 4)
+  }
+  const pill = (x0, y0, w, h) => (x, y) => {
+    const r = h / 2
+    const cx = Math.min(Math.max(x, x0 + r), x0 + w - r)
+    return Math.hypot(x - cx, y - (y0 + r)) <= r
+  }
+  paint((x, y) => Math.hypot(x - 32, y - 34) <= 20, [160, 60, 20])
+  paint(pill(220, 90, 156, 38), [0, 122, 255])
+  paint(pill(300, 140, 78, 38), [0, 122, 255])
+  paint(pill(12, 200, 180, 38), [233, 233, 235])
+  const circles = findAvatars({ data, width: W, height: H }, 14)
+  check('one profile picture, no bubble ends', circles.length === 1 && Math.hypot(circles[0].x - 32, circles[0].y - 34) < 4, JSON.stringify(circles.map((c) => [c.x, c.y, c.r])))
+}
+
 console.log(failures.join('\n'))
 console.log(`\n${pass} passed, ${fail} failed, ${providerRules.size} secret rules`)
 process.exit(fail ? 1 : 0)
