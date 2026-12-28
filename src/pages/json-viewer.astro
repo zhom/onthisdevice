@@ -9,18 +9,18 @@ import JsonViewer from '@/components/tools/data/JsonViewer.tsx'
   <Fragment slot="explainer">
     <h2>How to use the JSON viewer</h2>
     <ol>
-      <li>Paste your JSON or drop a <code>.json</code> file onto the left pane. Validation runs as you type.</li>
-      <li>Explore the tree. Expand and collapse nodes, or set a default depth so large documents open at a readable level.</li>
-      <li>Click a row to see its full path in the breadcrumb above the tree, then copy it for your code.</li>
+      <li>
+        Paste your JSON or drop a <code>.json</code> file onto the left pane. Validation runs as you
+        type.
+      </li>
+      <li>Expand and collapse nodes in the tree, or set a default depth.</li>
+      <li>Click a row to see its full path above the tree, then copy it.</li>
       <li>Search for a key or value. Matching branches stay visible, with their parents expanded.</li>
       <li>Switch tabs to beautify or minify the document, or to read the size and shape statistics.</li>
     </ol>
 
-    <h2>Reading the error messages</h2>
-    <p>
-      When JSON is invalid, the JSON viewer shows the line, the column, and the bad line with a caret under
-      the exact character. Almost all failures have one of these causes:
-    </p>
+    <h2>Fixing invalid JSON</h2>
+    <p>The error shows the line, the column and the exact character. Common causes:</p>
     <div class="overflow-x-auto">
       <table class="w-full min-w-max border-collapse text-sm">
         <thead>
@@ -70,41 +70,30 @@ import JsonViewer from '@/components/tools/data/JsonViewer.tsx'
       </table>
     </div>
 
-    <h2>Paths you can paste into code</h2>
+    <h2>Copying a path</h2>
     <p>
-      Selecting a node builds a JSONPath-style expression such as
-      <code>$.store.books[2].title</code>. Identifier-safe keys use dot notation. Other keys (with a space, a
-      dash or a dot) use bracket notation with quotes, for example <code>$["order-id"]</code>. Array elements
-      always use numeric brackets. You can use the result directly with <code>jq</code>, JSONPath libraries and
-      most API testing tools, and it reads almost the same as JavaScript property access.
+      A selected node gives a path such as <code>$.store.books[2].title</code>. Keys with a space, a
+      dash or a dot use brackets, for example <code>$["order-id"]</code>. The path works in JSONPath
+      libraries and most API testing tools. For <code>jq</code>, remove the <code>$</code>.
     </p>
 
-    <h2>What the statistics tell you</h2>
+    <h2>Statistics</h2>
     <ul>
-      <li>Total keys and max depth: a quick check that a payload matches the schema you expected.</li>
-      <li>Type counts: a large null count often means an optional field is never filled upstream.</li>
-      <li>Beautified and minified size: how much whitespace costs on the wire. Minifying usually saves 15-30% before compression. Gzip makes the gap smaller but does not remove it.</li>
+      <li>Total keys and depth help you check a payload against its schema.</li>
+      <li>A large null count often means that a field is never filled.</li>
+      <li>Minified size: minifying usually saves 15–30% before compression.</li>
     </ul>
 
-    <h2>Beautify, minify, validate</h2>
+    <h2>Beautify and minify</h2>
     <p>
-      Beautify writes the document with two, four or eight-space indentation, to read a response or to make
-      diffs that a reviewer can follow. Minify removes all optional bytes, for a request body or an embedded
-      config. Sorted keys let you compare two documents from different sources directly, because JSON object
-      member order has no meaning.
+      Beautify indents with two, four or eight spaces. Minify removes all spaces that JSON does not
+      need. Sort the keys to compare two documents.
     </p>
 
-    <h2>Handling big documents</h2>
+    <h2>Large documents</h2>
     <p>
-      The browser’s native JSON engine parses the document, so a few megabytes is fine. To keep the interface
-      responsive, a node with more than 300 children shows the first 300 and the number left out. The tool still
-      validates, formats and downloads the full document.
-    </p>
-
-    <h2>Nothing is uploaded</h2>
-    <p>
-      API responses often contain access tokens, personal data and internal hostnames. Parsing, formatting and
-      search happen in this tab, and the page also works offline.
+      A few megabytes work well. A node with more than 300 children shows the first 300 and the number
+      left out. Formatting and download use the full document.
     </p>
   </Fragment>
 </ToolLayout>

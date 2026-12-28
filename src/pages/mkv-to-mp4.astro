@@ -8,23 +8,17 @@ import VideoRemux from '@/components/tools/media/VideoRemux.tsx'
     client:load
     from="mkv"
     target="mp4"
-    hint="Matroska files of any size. A 4 GB film is fine, because nothing is uploaded"
+    hint="Matroska video files"
   />
   <Fragment slot="explainer">
-    <h2>Turning a Matroska file into something your TV will accept</h2>
+    <h2>How MKV to MP4 works</h2>
     <p>
-      MKV is the most capable video container in common use: it can hold any codec, any number of audio
-      tracks, chapters, attachments and several kinds of subtitle at once. That flexibility is why
-      hardware refuses it. Smart TVs, games consoles, older Android phones and most upload forms support
-      only MP4, and they reject the file for its wrapper alone. Usually the video inside is ordinary
-      H.264 that the device could decode easily.
-    </p>
-    <p>
-      So MKV to MP4 is a change of wrapper, and it costs no quality. FFmpeg reads the Matroska index,
-      copies each compressed packet across and writes an MP4 index in front of it. No frame is decoded.
+      Many TVs, consoles, phones and upload forms accept only MP4. The video inside an MKV is usually
+      H.264, which MP4 also supports. The tool then copies the video into an MP4 without encoding it
+      again, so the quality does not change and it takes seconds.
     </p>
 
-    <h2>What survives the conversion, and what does not</h2>
+    <h2>What is kept</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -45,11 +39,7 @@ import VideoRemux from '@/components/tools/media/VideoRemux.tsx'
             <td>Copied unchanged</td>
             <td>Both are standard MP4 audio</td>
           </tr>
-          <tr>
-            <td>FLAC, DTS or Vorbis audio</td>
-            <td>Re-encoded to AAC 160 kbps</td>
-            <td>MP4 has no slot for them</td>
-          </tr>
+          <tr> <td>FLAC, DTS or Vorbis audio</td> <td>Re-encoded to AAC 160 kbps</td> <td>Many MP4 players cannot play them</td> </tr>
           <tr>
             <td>VP9 or AV1 video</td>
             <td>Re-encoded to H.264 (slow)</td>
@@ -74,35 +64,24 @@ import VideoRemux from '@/components/tools/media/VideoRemux.tsx'
       </table>
     </div>
     <p>
-      If you need subtitles, keep the MKV and play it in a media player that supports MKV. To burn
-      subtitles into the picture is a re-encode and makes them permanent, which people rarely want.
+      To keep subtitles, burn them into the picture with <a href="/burn-subtitles-into-video">Burn
+      Subtitles into Video</a>, or keep the MKV.
     </p>
 
     <h2>Very large files</h2>
     <p>
-      Here a browser tool has a real limit. The input and the output are both in the tab’s memory, and
-      browsers give WebAssembly about 2 GB. The copy path needs no decoding buffer in addition, so
-      multi-gigabyte films usually convert on a desktop with free RAM. On a phone, or with thirty other
-      tabs open, they may not. If memory runs out, the page tells you so in a sentence.
-    </p>
-    <p>
-      An upload converter means 4 GB up, often against a 1 GB cap on free accounts, a queue, and 4 GB
-      back down. Here there is no transfer.
+      Your browser holds the input and the output in memory, and WebAssembly can use about 2 GB.
+      Larger files can fail, most of all on a phone. Close other tabs first. The page shows an error
+      if the memory runs out.
     </p>
 
-    <h2>Does converting MKV to MP4 lose quality?</h2>
-    <p>
-      Not when the streams are copied. The output is bit-for-bit the same video data in a different
-      wrapper, and the file size is within a fraction of a percent of the original. The page tells you
-      before it starts if your file qualifies. Quality is lost only when something in the MKV has no
-      MP4 equivalent, and then you get a clear warning and a choice.
-    </p>
+    <h2>If the video must be re-encoded</h2>
+    <p>The page tells you before it starts. Encoding takes much longer and loses a little quality.</p>
 
-    <h2>Related jobs</h2>
+    <h2>Related tools</h2>
     <p>
-      For only the soundtrack, <a href="/mkv-to-mp3">MKV to MP3</a> skips the video. If the file is too
-      big for a messaging app, <a href="/compress-video">compress video</a> targets a size. If it is too
-      long, <a href="/trim-video">trim video</a> cuts it without re-encoding.
+      For only the sound, use <a href="/mkv-to-mp3">MKV to MP3</a>. For a smaller file, use <a
+      href="/compress-video">compress video</a>. To cut it, use <a href="/trim-video">trim video</a>.
     </p>
   </Fragment>
 </ToolLayout>

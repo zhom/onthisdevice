@@ -9,11 +9,26 @@ import JsonToCsv from '@/components/tools/data/JsonToCsv.tsx'
   <Fragment slot="explainer">
     <h2>How to convert JSON to CSV</h2>
     <ol>
-      <li>Paste or drop your JSON. An array of objects is the usual input. The tool also recognises single objects, arrays of arrays and column-array objects.</li>
-      <li>Pick a delimiter. Comma is standard. Semicolon suits many European Excel installs. Tab gives a TSV that you can paste into a spreadsheet.</li>
-      <li>Set how deep to flatten. Nested objects become dotted columns. Arrays stay as one JSON-encoded cell or spread into indexed columns.</li>
-      <li>Order the columns. Keep source order, sort alphabetically, or type an exact list. Columns you leave out go at the end.</li>
-      <li>Add the UTF-8 BOM if the file goes into Excel, then download the <code>.csv</code> or <code>.tsv</code>.</li>
+      <li>
+        Paste or drop your JSON. An array of objects is the usual input. The tool also recognizes
+        single objects, arrays of arrays and column-array objects.
+      </li>
+      <li>
+        Pick a delimiter. Comma is standard. Semicolon suits many European Excel installs. Tab gives a
+        TSV that you can paste into a spreadsheet.
+      </li>
+      <li>
+        Set how deep to flatten. Nested objects become dotted columns. Arrays stay as one JSON-encoded
+        cell or spread into indexed columns.
+      </li>
+      <li>
+        Order the columns. Keep source order, sort alphabetically, or type an exact list. Columns you
+        leave out go at the end.
+      </li>
+      <li>
+        Add the UTF-8 BOM if the file goes into Excel, then download the <code>.csv</code> or
+        <code>.tsv</code>.
+      </li>
     </ol>
 
     <h2>How each JSON shape becomes a table</h2>
@@ -50,44 +65,36 @@ import JsonToCsv from '@/components/tools/data/JsonToCsv.tsx'
       </table>
     </div>
 
-    <h2>Flattening rules</h2>
+    <h2>Nested objects and arrays</h2>
     <p>
-      Each leaf of the document becomes one column, named by its path. From
-      <code>&#123; "contact": &#123; "email": "a@b.c" &#125;, "skills": ["go", "sql"] &#125;</code> you get:
+      Each value becomes a column named by its path. From
+      <code>&#123; "contact": &#123; "email": "a@b.c" &#125;, "skills": ["go", "sql"] &#125;</code>
+      you get:
     </p>
     <ul>
-      <li><code>contact.email</code>, always, when flattening is on.</li>
-      <li><code>skills</code> with <code>["go","sql"]</code>, by default. This keeps the array whole, so you can import it again.</li>
-      <li><code>skills.0</code> and <code>skills.1</code> when <strong>Split arrays into columns</strong> is on. This is better for pivot tables and filters.</li>
+      <li><code>contact.email</code>, when flattening is on.</li>
+      <li><code>skills</code> with <code>["go","sql"]</code> by default.</li>
+      <li>
+        <code>skills.0</code> and <code>skills.1</code> when <strong>Split arrays into
+        columns</strong> is on.
+      </li>
     </ul>
     <p>
-      Records with different keys are merged: the header has each column that appears anywhere, and rows
-      without a field get an empty cell. Column order follows first appearance in the document unless you
-      change it.
+      If records have different keys, the header has all of them, and missing values are empty cells.
     </p>
 
-    <h2>Quoting and escaping</h2>
+    <h2>Quotes</h2>
     <p>
-      By default a field is quoted only when it contains the delimiter, a double quote, a carriage return
-      or a newline. Quotes inside a quoted field are doubled, per RFC 4180, so <code>She said "hi"</code>
-      becomes <code>"She said ""hi"""</code>. Switch on <strong>Quote every field</strong> when the
-      receiving system is strict about types and must treat all values as text.
+      A field is quoted when it contains the delimiter, a quote or a line break. Quotes inside it are
+      doubled, so <code>She said "hi"</code> becomes <code>"She said ""hi"""</code>. Turn on
+      <strong>Quote every field</strong> if the receiving system needs it.
     </p>
 
-    <h2>Getting a clean import into Excel</h2>
+    <h2>Opening the CSV in Excel</h2>
     <p>
-      Two settings matter. First, the UTF-8 BOM: without those three leading bytes, Excel assumes the local
-      code page and turns José into JosÃ©. Second, the delimiter: Excel uses your Windows list separator,
-      which is a semicolon in much of Europe. If a double-click puts each row in column A, export again with
-      semicolons, or use the <a href="/csv-to-excel">CSV to Excel converter</a>, which writes a real
-      <code>.xlsx</code> workbook.
-    </p>
-
-    <h2>Everything stays on your device</h2>
-    <p>
-      API dumps often contain email addresses, tokens and order histories. Papa Parse parses the JSON and
-      builds the CSV in your tab, and the download comes from an in-memory blob, so the data stays on your
-      device.
+      Turn on the UTF-8 BOM, or Excel can show José as JosÃ©. If all data lands in column A, export
+      again with semicolons, which Excel expects in much of Europe. Or use <a href="/csv-to-excel">CSV
+      to Excel</a> for a real <code>.xlsx</code> file.
     </p>
   </Fragment>
 </ToolLayout>

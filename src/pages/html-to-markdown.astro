@@ -10,9 +10,12 @@ import HtmlToMarkdown from '@/components/tools/data/HtmlToMarkdown.tsx'
     <h2>How to convert HTML to Markdown</h2>
     <ol>
       <li>Paste the HTML (a fragment or a whole page), or drop an <code>.html</code> file.</li>
-      <li>Leave <strong>Body only</strong> on, so the tool ignores the <code>&lt;head&gt;</code> and its scripts and styles.</li>
+      <li>
+        Leave <strong>Body only</strong> on, so the tool ignores the <code>&lt;head&gt;</code> and its
+        scripts and styles.
+      </li>
       <li>Set the style options to match your project’s Markdown conventions.</li>
-      <li>Copy or download the <code>.md</code>. The conversion runs again each time you change an option.</li>
+      <li>Copy or download the <code>.md</code>.</li>
     </ol>
 
     <h2>Style options and what they produce</h2>
@@ -67,43 +70,31 @@ import HtmlToMarkdown from '@/components/tools/data/HtmlToMarkdown.tsx'
 
     <h2>Tables, task lists and strikethrough</h2>
     <p>
-      Plain Markdown has none of these. GitHub-flavoured Markdown has all three, and each has its own
-      toggle here. A <code>&lt;table&gt;</code> becomes a pipe table with the first row as the header, and
-      <code>align</code> attributes go into the divider row. A list item whose first child is a checkbox
-      becomes <code>- [x]</code> or <code>- [ ]</code>. <code>&lt;del&gt;</code> and <code>&lt;s&gt;</code>
-      become <code>~~text~~</code>. Turn them off when the destination reads only CommonMark.
+      These are GitHub extensions, and each has its own switch. A <code>&lt;table&gt;</code> becomes a
+      pipe table with the first row as the header. A list item that starts with a checkbox becomes
+      <code>- [x]</code> or <code>- [ ]</code>. <code>&lt;del&gt;</code> and <code>&lt;s&gt;</code>
+      become <code>~~text~~</code>. Turn them off for software that reads only CommonMark.
     </p>
 
     <h2>Why some HTML stays as HTML</h2>
     <p>
-      Markdown is a small language. It has no syntax for a <code>&lt;details&gt;</code> disclosure, a
-      definition list, a superscript or a cell that spans two columns. The HTML to Markdown converter keeps
-      those elements as inline HTML, which is legal in a Markdown document and renders correctly almost
-      everywhere. For strictly plain Markdown, remove those elements from the source first.
+      Markdown has no syntax for <code>&lt;details&gt;</code>, definition lists or superscript. The
+      converter keeps those elements as inline HTML, which Markdown allows. For plain Markdown, remove
+      them from the source first.
     </p>
 
     <h2>Pasting a whole web page</h2>
-    <p>
-      With <strong>Body only</strong> on, the tool parses the input as a document and converts only the body
-      content. It ignores the title, meta tags, inline styles and analytics snippets. Two caveats:
-    </p>
     <ul>
-      <li>View-source is different from the page you see. Content that JavaScript adds is not in the HTML you copied, so it is not in the Markdown. Copy from the browser’s element inspector.</li>
-      <li>Navigation is included. Menus, cookie banners and footers are body content. For a clean result, paste only the <code>&lt;article&gt;</code> or <code>&lt;main&gt;</code> element.</li>
+      <li>With <strong>Body only</strong> on, the title, meta tags, styles and scripts are ignored.</li>
+      <li>
+        View-source does not show content that JavaScript adds. Copy it from the element inspector
+        instead.
+      </li>
+      <li>
+        Menus, cookie banners and footers are converted too. For a clean result, paste only the
+        <code>&lt;article&gt;</code> or <code>&lt;main&gt;</code> element.
+      </li>
     </ul>
-
-    <h2>Common uses</h2>
-    <ul>
-      <li>Move a CMS or blog export into Markdown files for a static site.</li>
-      <li>Turn a rich-text email or a Google Doc export into repository documentation.</li>
-      <li>Reduce pasted rich text to plain structural markup before you commit it.</li>
-      <li>Edit in Markdown, then publish as HTML with <a href="/markdown-to-html">Markdown to HTML</a>.</li>
-    </ul>
-
-    <h2>Runs entirely in your browser</h2>
-    <p>
-      Turndown and the browser’s own HTML parser do the work in this tab, so draft posts, intranet pages and
-      client documents stay on your machine. The tool also works offline.
-    </p>
+    <p>For the other direction, use <a href="/markdown-to-html">Markdown to HTML</a>.</p>
   </Fragment>
 </ToolLayout>

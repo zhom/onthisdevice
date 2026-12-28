@@ -9,10 +9,13 @@ import MarkdownToHtml from '@/components/tools/data/MarkdownToHtml.tsx'
   <Fragment slot="explainer">
     <h2>How to convert Markdown to HTML</h2>
     <ol>
-      <li>Type or paste Markdown on the left, or drop a <code>.md</code> file. The preview renders as you type.</li>
-      <li>Choose the flavour. GitHub-flavoured Markdown adds tables, task lists, strikethrough and autolinks to CommonMark.</li>
-      <li>Switch to the HTML tab to see the sanitised markup, with indentation if you want it.</li>
-      <li>Turn on <strong>Full HTML document</strong> for a complete, styled page, not a fragment to paste into a template.</li>
+      <li>Type or paste Markdown on the left, or drop a <code>.md</code> file.</li>
+      <li>
+        Choose the dialect. GitHub Markdown adds tables, task lists, strikethrough and automatic
+        links.
+      </li>
+      <li>Open the HTML tab to see the code.</li>
+      <li>Turn on <strong>Full HTML document</strong> if you want a complete, styled page.</li>
     </ol>
 
     <h2>Markdown syntax reference</h2>
@@ -43,47 +46,32 @@ import MarkdownToHtml from '@/components/tools/data/MarkdownToHtml.tsx'
       </table>
     </div>
 
-    <h2>What the sanitiser removes</h2>
+    <h2>What is removed from the HTML</h2>
     <p>
-      Markdown allows raw HTML, so a converted document can contain anything the author wrote, including a
-      script tag. Each result passes through an allowlist sanitiser before you see or download it. Elements
-      outside the allowlist (<code>script</code>, <code>style</code>, <code>iframe</code>,
-      <code>object</code>, <code>form</code> and others) are dropped, all <code>on*</code> attributes are
-      removed, and URLs are checked so <code>javascript:</code> cannot stay in an <code>href</code>. Links
-      that open in a new tab get <code>rel="noopener noreferrer"</code>. When the sanitiser removes
-      something, the tool tells you how much.
+      Markdown can contain raw HTML. The tool removes <code>script</code>, <code>style</code>,
+      <code>iframe</code>, <code>object</code> and <code>form</code> elements, all <code>on*</code>
+      attributes and <code>javascript:</code> links, and shows how much it removed.
     </p>
 
-    <h2>Line breaks: the most requested option</h2>
+    <h2>Line breaks</h2>
     <p>
-      In standard Markdown a single newline is whitespace, so two lines of prose join into one paragraph. To
-      force a break, end a line with two spaces or a backslash. GitHub comments, Slack and most chat tools
-      treat each newline as a <code>&lt;br&gt;</code>, so pasted text often renders differently than you
-      expect. The <strong>Single newline = &lt;br&gt;</strong> toggle switches between the two behaviours.
+      In standard Markdown, a single new line is a space. To force a break, end the line with two
+      spaces or a backslash. With <strong>Single newline = &lt;br&gt;</strong> on, every new line
+      becomes a break, as in GitHub comments and Slack.
     </p>
 
-    <h2>Fragment or full document?</h2>
+    <h2>Fragment or full document</h2>
     <p>
-      The default output is a fragment: headings, paragraphs and lists with no wrapper, ready for a
-      template, an email builder or a CMS field. Switch on <strong>Full HTML document</strong> and you get a
-      doctype, <code>&lt;meta charset&gt;</code> and viewport tags, a <code>&lt;title&gt;</code> you control,
-      and an embedded stylesheet for line length, spacing, code blocks and tables, with a
-      <code>prefers-color-scheme</code> dark variant. Save it as <code>.html</code> and it opens correctly
-      from disk as a finished page.
+      A fragment has only the headings, paragraphs and lists, ready for a template or a CMS. The full
+      document adds a <code>&lt;title&gt;</code>, meta tags and a stylesheet with a dark version, so
+      you can open the file directly.
     </p>
 
-    <h2>Heading anchors</h2>
+    <h2>Links to headings</h2>
     <p>
-      Each heading gets a slugified <code>id</code>: “Getting started” becomes
-      <code>id="getting-started"</code>, so you can link to <code>#getting-started</code> from a table of
-      contents or another page. Duplicate headings get numbers, so no two ids are the same.
+      Each heading gets an <code>id</code>: “Getting started” becomes
+      <code>id="getting-started"</code>. Repeated headings get numbers.
     </p>
-
-    <h2>Private and offline</h2>
-    <p>
-      The Markdown to HTML conversion uses marked in this tab, so drafts, release notes and internal
-      documentation stay on your device. The page also works offline. For the other direction, use
-      <a href="/html-to-markdown">HTML to Markdown</a>.
-    </p>
+    <p>For the other direction, use <a href="/html-to-markdown">HTML to Markdown</a>.</p>
   </Fragment>
 </ToolLayout>

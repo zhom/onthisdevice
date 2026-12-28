@@ -539,7 +539,7 @@ export const tools: Tool[] = [
       'check microphone',
       'mic not working',
     ],
-    category: 'media',
+    category: 'device',
     icon: 'MicVocal',
     faqs: [
       {
@@ -580,7 +580,7 @@ export const tools: Tool[] = [
       'webcam not working',
       'online camera test',
     ],
-    category: 'media',
+    category: 'device',
     icon: 'Webcam',
     faqs: [
       {
