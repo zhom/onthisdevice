@@ -126,7 +126,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How is PPI calculated?',
-        a: 'Divide the diagonal in pixels, √(width² + height²), by the diagonal in inches. A 27 inch 2560 × 1440 monitor has 2937.5 pixels across its diagonal, so 108.8 PPI.',
+        a: 'Divide the diagonal in pixels, √(width² + height²), by the diagonal in inches. A 27 inch 2560 × 1440 monitor has 2937.2 pixels across its diagonal, so 108.8 PPI.',
       },
       {
         q: 'Is PPI the same as DPI?',
@@ -134,11 +134,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'What PPI is enough?',
-        a: 'It depends on the distance. With normal eyesight a pixel disappears when it is smaller than one minute of arc: about 60 cm for a 110 PPI monitor and 25 cm for a 330 PPI phone.',
+        a: 'It depends on the distance. With normal eyesight a pixel disappears when it is smaller than one minute of arc: from about 79 cm for a 110 PPI monitor and 26 cm for a 330 PPI phone.',
       },
     ],
     related: ['screen-size-calculator', 'aspect-ratio-calculator', 'px-to-em', 'change-image-dpi', 'download-time-calculator'],
-    updated: '2026-11-02',
+    updated: '2026-12-28',
   },
   {
     slug: 'download-time-calculator',

@@ -8,17 +8,14 @@ import DiceRoller from '@/components/tools/everyday/DiceRoller.tsx'
   <Fragment slot="explainer">
     <h2>How to use the dice roller</h2>
     <ol>
-      <li>Type dice notation, or tap one of the presets.</li>
+      <li>Type dice notation, or tap a preset.</li>
       <li>Press <strong>Roll</strong>, or press Enter in the notation box.</li>
       <li>
-        To roll the same expression many times, set the <strong>×</strong> field. The outcome
-        distribution chart then appears below, with the mean and standard deviation of the batch.
+        To roll the same dice many times, set the <strong>×</strong> field. A chart then shows the totals, with
+        the mean and standard deviation.
       </li>
     </ol>
-    <p>
-      The tool shows each die, strikes through dropped dice, and keeps the last forty rolls in the
-      history, so you can settle an argument about what you rolled.
-    </p>
+    <p>The history keeps the last forty rolls and shows each die. Dropped dice are struck through.</p>
 
     <h2>Dice notation</h2>
     <div class="overflow-x-auto">
@@ -43,29 +40,19 @@ import DiceRoller from '@/components/tools/everyday/DiceRoller.tsx'
         </tbody>
       </table>
     </div>
+    <p>You can use up to 500 dice per term and 1,000 sides per die.</p>
+
+    <h2>Are the rolls fair?</h2>
     <p>
-      Up to 500 dice per term and 1,000 sides per die, with as many terms as you need. If the parser
-      cannot read part of the input, it explains why in plain English.
+      Each die reads a new value from <code>crypto.getRandomValues</code>, the secure random generator of the
+      browser. <strong>Rejection sampling</strong> throws away values that would make some faces slightly more
+      likely.
     </p>
 
-    <h2>Where the randomness comes from</h2>
+    <h2>Why 3d6 gives more middle totals</h2>
     <p>
-      Each die reads new entropy from <code>crypto.getRandomValues</code>, the cryptographically secure
-      random number generator of the browser, which the operating system seeds. It does not use
-      <code>Math.random</code> or a seed from the clock.
-    </p>
-    <p>
-      The raw values are mapped onto the faces with <strong>rejection sampling</strong>: values in the
-      incomplete last block of the 2³² range are discarded and drawn again. A simple remainder would make
-      the low-numbered faces very slightly more likely (the classic modulo bias). For a d6, nobody could
-      notice the bias, but discarding a value costs nothing.
-    </p>
-
-    <h2>Why 3d6 is not the same as 1d18</h2>
-    <p>
-      Both go from 3 to 18, but they behave very differently. A single die is flat: each face is equally
-      likely. The sum of several dice has a bell-shaped distribution, because there are many more ways to
-      make a middle total than an extreme one.
+      There are many more ways to make a middle total than an extreme one: a 10 or an 11 is twenty-seven times
+      as likely as a 3.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -88,12 +75,8 @@ import DiceRoller from '@/components/tools/everyday/DiceRoller.tsx'
         </tbody>
       </table>
     </div>
-    <p>
-      The 216 combinations add up: a 10 or an 11 is twenty-seven times as likely as a 3. Roll a batch of a
-      few hundred here, and the chart draws that curve.
-    </p>
 
-    <h2>Averages worth knowing</h2>
+    <h2>Average rolls</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -104,37 +87,19 @@ import DiceRoller from '@/components/tools/everyday/DiceRoller.tsx'
           </tr>
         </thead>
         <tbody>
-          <tr><td>1d4</td><td>2.5</td><td>Any single die averages (sides + 1) ÷ 2</td></tr>
+          <tr><td>1d4</td><td>2.5</td><td>A single die averages (sides + 1) ÷ 2</td></tr>
           <tr><td>1d6</td><td>3.5</td><td></td></tr>
           <tr><td>1d8</td><td>4.5</td><td></td></tr>
           <tr><td>1d10</td><td>5.5</td><td></td></tr>
           <tr><td>1d12</td><td>6.5</td><td></td></tr>
           <tr><td>1d20</td><td>10.5</td><td></td></tr>
-          <tr><td>3d6</td><td>10.5</td><td>Same average as 1d20, much tighter spread</td></tr>
+          <tr><td>3d6</td><td>10.5</td><td>Same average as 1d20, with a smaller spread</td></tr>
           <tr><td>4d6 keep highest 3</td><td>≈12.24</td><td>The classic ability-score roll</td></tr>
-          <tr><td>2d20 keep highest</td><td>≈13.83</td><td>Advantage: about +3.3 on average</td></tr>
+          <tr><td>2d20 keep highest</td><td>≈13.83</td><td>Advantage: about +3.3</td></tr>
           <tr><td>2d20 keep lowest</td><td>≈7.17</td><td>Disadvantage</td></tr>
         </tbody>
       </table>
     </div>
-    <p>
-      Keep-highest and keep-lowest have no simple closed-form average, so the tool shows the exact range for
-      them and leaves the expected value to a batch simulation. Roll 4d6kh3 a thousand times here, and the
-      mean comes very close to 12.24.
-    </p>
-
-    <h2>Uses beyond tabletop games</h2>
-    <ul>
-      <li>Board games with missing dice</li>
-      <li>Classroom probability lessons: batch a thousand rolls and show the distribution as it forms</li>
-      <li>Random selection when a coin flip has too few outcomes</li>
-      <li>Simulation and playtesting of homebrew game mechanics</li>
-    </ul>
-
-    <h2>Privacy</h2>
-    <p>
-      No server sees your rolls. The history stays in the page and is deleted when you close the tab or
-      press Clear.
-    </p>
+    <p>For keep-highest and keep-lowest the tool shows the range. Roll a batch to estimate the average.</p>
   </Fragment>
 </ToolLayout>

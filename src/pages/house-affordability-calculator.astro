@@ -9,47 +9,32 @@ import CalcMoneyAffordability from '@/components/tools/finance/CalcMoneyAffordab
   <Fragment slot="explainer">
     <h2>How a lender decides what you can borrow</h2>
     <p>
-      A lender takes your gross monthly income and applies two limits to it. The front-end ratio caps
-      the housing payment alone. The back-end ratio caps the housing payment plus all your other debt
-      payments. The lower of the two is your limit, and this house affordability calculator shows which
-      one it is.
+      A lender applies two limits to your gross monthly income. The front-end ratio limits the housing payment.
+      The back-end ratio limits the housing payment plus all other debt payments. The lower of the two is your
+      limit.
     </p>
     <p>
-      The conventional benchmark is 28/36. FHA underwriting is looser, around 31/43. The Qualified
-      Mortgage rule caps the back-end ratio at 43% for most loans that lenders want to keep saleable.
-      The comparison table above applies each of these to your income.
+      The usual benchmark is 28/36. FHA loans allow about 31/43. The Qualified Mortgage rule limits the back-end
+      ratio to 43% for most loans. The table above applies each to your income.
     </p>
 
-    <h2>Why the housing figure is PITI, not the mortgage payment</h2>
-    <p>
-      Lenders test the full cost of the home, not only the loan:
-    </p>
+    <h2>What counts as the housing payment</h2>
     <ul>
       <li>Principal and interest: the mortgage payment.</li>
-      <li>
-        Taxes: property tax, usually a percentage of assessed value, collected monthly into escrow.
-      </li>
-      <li>Insurance: homeowners cover, required for the life of the loan.</li>
-      <li>
-        PMI: private mortgage insurance, charged while the loan is more than 80% of value. It protects
-        the lender, not you.
-      </li>
-      <li>
-        HOA or condo fees: not part of the mortgage, but counted in full because you pay them each
-        month.
-      </li>
+      <li>Property tax, usually collected monthly into escrow.</li>
+      <li>Homeowners insurance.</li>
+      <li>PMI: private mortgage insurance, charged while the loan is more than 80% of the value.</li>
+      <li>HOA or condo fees.</li>
     </ul>
     <p>
-      This matters most in high-tax areas. A 1.1% property tax rate on a 400,000 house is 367 a month.
-      That is more than a fifth of the total housing payment, and it moves your maximum price by tens of
-      thousands.
+      A 1.1% property tax rate on a 400,000 house is 367 a month, so the tax rate moves your maximum price by
+      tens of thousands.
     </p>
 
-    <h2>What existing debt really costs you</h2>
+    <h2>What existing debt costs you</h2>
     <p>
-      Car finance and student loans reduce your limit through the back-end ratio. Each 100 of monthly
-      debt payment removes 100 of housing allowance. At a 6.25% thirty-year rate, with property tax,
-      insurance and PMI counted, that is about 15,000 of purchase price.
+      At a 6.25% thirty-year rate, each 100 of monthly debt payments takes about 15,000 off the price you can
+      afford.
     </p>
     <div class="overflow-x-auto">
       <table class="w-full min-w-[420px] border-collapse text-sm">
@@ -70,55 +55,26 @@ import CalcMoneyAffordability from '@/components/tools/finance/CalcMoneyAffordab
       </table>
     </div>
     <p class="text-sm">
-      Rough figures at 6.25% over 30 years with a 10% deposit and typical tax, insurance and PMI. To pay
-      off a car loan before you apply often increases your budget more than any other step.
-    </p>
-
-    <h2>Lenders count minimum payments, not balances</h2>
-    <p>
-      A 12,000 card balance with a 240 minimum counts as 240, not 12,000. This has two results. If you
-      pay a card down and keep it open, the minimum falls and your ratio improves. If you consolidate
-      short-term debt into a longer term, the monthly payment falls and the ratio improves, but the total
-      owed stays the same and you pay more interest overall.
+      Rough figures at 6.25% over 30 years with 10% down and typical tax, insurance and PMI.
     </p>
     <p>
-      Lenders do not count utilities, groceries, childcare, commuting, phone bills, pension
-      contributions, or other costs that are not credit obligations. So a lender's maximum is a ceiling,
-      not a recommendation.
+      Lenders count the minimum payment and not the balance: a 12,000 card balance with a 240 minimum counts as
+      240.
     </p>
+    <p>They do not count utilities, groceries, childcare, commuting or phone bills, so leave room for those.</p>
 
-    <h2>How the maximum price is solved</h2>
+    <h2>How the maximum price is found</h2>
     <p>
-      There is no closed-form answer, because property tax and PMI both depend on the price. A higher
-      price means a larger loan, which raises the interest, the tax and the PMI together. So the
-      calculator uses bisection. It halves the search interval between the down payment and a very large
-      number, again and again, and tests if the PITI fits inside both caps. After sixty iterations the
-      answer is accurate to well under one unit of currency. The working panel shows the test at the
-      final price.
+      Property tax and PMI depend on the price, so there is no direct formula. The calculator tries prices,
+      halving the range each time, until it finds the highest one that fits both limits.
     </p>
 
-    <h2>What this does not include</h2>
+    <h2>What is not included</h2>
     <ul>
-      <li>
-        Closing costs: usually 2% to 5% of the price in the US, plus stamp duty or land transfer tax
-        elsewhere. You pay these from your cash, not the loan.
-      </li>
-      <li>
-        Reserves: many lenders want several months of PITI left in the bank after closing.
-      </li>
-      <li>
-        Maintenance: a common rule of thumb is 1% of the property value a year, and you must pay it.
-      </li>
-      <li>
-        Rate movement: a one-point rise in rates cuts buying power by about 10%. Run the numbers again
-        when you get your rate lock quote.
-      </li>
+      <li>Closing costs: usually 2% to 5% of the price in the US, paid from your cash.</li>
+      <li>Reserves: many lenders want several months of payments left in the bank.</li>
+      <li>Maintenance: a common rule of thumb is 1% of the property value a year.</li>
+      <li>Rate changes: one point more cuts buying power by about 10%.</li>
     </ul>
-
-    <h2>Why this page has no form</h2>
-    <p>
-      This page has no lead form and no account. Your income and debts stay in this browser tab, and the
-      page also works offline.
-    </p>
   </Fragment>
 </ToolLayout>

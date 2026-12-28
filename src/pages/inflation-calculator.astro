@@ -10,35 +10,26 @@ import InflationCalculator from '@/components/tools/finance/InflationCalculator.
     <h2>How to use the inflation calculator</h2>
     <ol>
       <li>
-        Stay in <strong>US CPI data</strong> mode to compare two real years. Enter an amount, the
-        year it applies to, and the year you want it expressed in.
+        In <strong>US CPI data</strong> mode, enter an amount, the year it applies to, and the year to convert
+        it to. The second year can be earlier than the first.
       </li>
       <li>
-        The comparison works in both directions. Set the second year earlier than the first to ask
-        what today's money was worth back then.
+        In <strong>custom rate</strong> mode, choose a rate yourself, for the future or for another country.
       </li>
       <li>
-        Switch to <strong>custom rate</strong> mode to project forward at a rate you choose. Use it for
-        planning, and for countries outside the US.
-      </li>
-      <li>
-        The year-by-year table shows the index, the annual inflation rate, and the value of your amount
-        in each year between. Export it as CSV for a spreadsheet.
+        The table shows the index, the inflation rate and the value of your amount for each year. You can export
+        it as CSV.
       </li>
     </ol>
 
     <h2>How the calculation works</h2>
     <p>
-      Each result of the inflation calculator comes from one ratio:
-      <code>Value = amount × CPI(to year) / CPI(from year)</code>. The Consumer Price Index measures
-      the cost of a fixed basket of goods and services, so the ratio of two index values is the ratio
-      of two price levels. Cumulative inflation is that ratio minus one. The average annual rate is the
-      ratio to the power of one over the number of years, minus one.
+      <code>Value = amount × CPI(to year) / CPI(from year)</code>. Cumulative inflation is that ratio minus one.
+      The average annual rate is the ratio to the power of one over the number of years, minus one.
     </p>
     <p>
-      The data is the annual average CPI-U series from the US Bureau of Labor Statistics: Consumer Price
-      Index for All Urban Consumers, US city average, all items, with the index base 1982-84 = 100. The
-      complete series from 1913 is in this page, so the calculator works offline.
+      The data is the annual average CPI-U from the US Bureau of Labor Statistics: Consumer Price Index for All
+      Urban Consumers, US city average, all items, index base 1982-84 = 100, from 1913.
     </p>
 
     <h2>Average annual US inflation by decade</h2>
@@ -66,11 +57,6 @@ import InflationCalculator from '@/components/tools/finance/InflationCalculator.
         </tbody>
       </table>
     </div>
-    <p>
-      The 1920s and 1930s were deflationary: prices fell. In the 1970s, prices more than doubled in a
-      decade. The 2010s were the calmest period on record, which is part of why the 2021–2023 period
-      felt so sharp.
-    </p>
 
     <h2>What 100 from a past year is worth now</h2>
     <div class="overflow-x-auto">
@@ -116,32 +102,19 @@ import InflationCalculator from '@/components/tools/finance/InflationCalculator.
         </tbody>
       </table>
     </div>
-    <p>
-      All values are final BLS annual averages. The calculator's table is refreshed each month from
-      the BLS.
-    </p>
 
-    <h2>Why your personal inflation rate is different</h2>
+    <h2>Why your own inflation rate is different</h2>
     <p>
-      CPI-U tracks one basket weighted to the spending of the average urban US household: about a third
-      housing, an eighth food, a sixth transport, and so on. Your basket is different. Renters in a
-      tight housing market, families who pay for childcare, and people with large medical or tuition
-      costs have had higher inflation than the headline number for most of the past twenty years. A
-      person with a fixed-rate mortgage and a short commute has had less.
+      CPI-U tracks the spending of the average urban US household: about a third housing, an eighth food and a
+      sixth transport. If you rent in a tight market, pay for childcare, or have large medical or tuition costs,
+      your prices have risen faster for most of the past twenty years.
     </p>
-    <p>
-      There are also method caveats. The index here uses annual averages, so a comparison between two
-      years compares two twelve-month averages, not two specific dates. The BLS also applies hedonic
-      quality adjustments and substitution assumptions. These are defensible, but the index is not a
-      simple price tag comparison.
-    </p>
+    <p>The index here uses annual averages, so it compares two years and not two dates.</p>
 
-    <h2>Using this outside the United States</h2>
+    <h2>Other countries</h2>
     <p>
-      The embedded table is US-only. For other countries, switch to custom rate mode and use the average
-      inflation rate for the period from your national statistics office: the ONS in the UK, Eurostat or
-      your national institute in the euro area, Statistics Canada, or the ABS in Australia. The
-      arithmetic is the same. Only the index differs.
+      Use custom rate mode with the average rate from your national statistics office, such as the ONS in the
+      UK, Eurostat in the euro area, Statistics Canada or the ABS in Australia.
     </p>
   </Fragment>
 </ToolLayout>

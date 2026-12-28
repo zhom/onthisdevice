@@ -9,44 +9,36 @@ import RetirementCalculator from '@/components/tools/finance/RetirementCalculato
   <Fragment slot="explainer">
     <h2>How to use the retirement calculator</h2>
     <ol>
+      <li>Set your <strong>current age</strong> and the <strong>age you want to stop working</strong>.</li>
       <li>
-        Set your <strong>current age</strong> and the <strong>age you want to stop working</strong>. The
-        gap between them has the largest effect on the projection.
+        Enter your <strong>current retirement savings</strong> in all accounts, such as a 401(k), IRA or
+        pension.
       </li>
       <li>
-        Enter your <strong>current retirement savings</strong> across all accounts: workplace pension,
-        personal pension, 401(k), IRA, ISA and any other money kept for retirement.
+        Enter your <strong>monthly contribution</strong> with any employer match, and a <strong>yearly
+        increase</strong> if it rises with your pay.
       </li>
       <li>
-        Enter your <strong>monthly contribution</strong> including any employer match, and set a
-        <strong>yearly increase</strong> if your contributions rise with your pay.
+        Choose an <strong>expected return</strong> after fund fees, and an <strong>inflation rate</strong>.
       </li>
       <li>
-        Choose an <strong>expected return</strong> for your actual asset mix, minus fund fees, and an
-        <strong>inflation rate</strong> so the projection can show today's money.
-      </li>
-      <li>
-        Read both numbers: the nominal balance is what the statement will say, and the real balance is
+        Read both results: the nominal balance is the number on your future statement, and the real balance is
         what it will buy.
       </li>
     </ol>
 
-    <h2>Why the real figure matters</h2>
+    <h2>Nominal and real balance</h2>
     <p>
-      If you are 35 now, a million at 65 is less than a million in today's terms. At 2.5% inflation,
-      prices roughly double over 30 years, so that million buys what about 477,000 buys today. The
-      calculator shows both figures and the gap, because plans built only on the nominal number
-      overestimate how comfortable they are.
+      At 2.5% inflation, prices roughly double over 30 years, so a million then buys what about 477,000 buys
+      today.
     </p>
     <p>
-      The real return is <code>(1 + r) / (1 + inflation) − 1</code>. A 7% nominal return with 2.5%
-      inflation is about 4.39% real. That is the rate at which your purchasing power compounds.
+      The real return is <code>(1 + r) / (1 + inflation) − 1</code>. A 7% nominal return with 2.5% inflation is
+      about 4.39% real.
     </p>
 
     <h2>What 500 a month builds by 65</h2>
-    <p>
-      Starting from nothing, 7% nominal return, 2.5% inflation, contributions flat in cash terms.
-    </p>
+    <p>Starting from nothing, with a 7% nominal return, 2.5% inflation and the same contribution every year:</p>
     <div class="overflow-x-auto">
       <table class="w-full min-w-[500px] border-collapse text-sm">
         <thead>
@@ -69,11 +61,7 @@ import RetirementCalculator from '@/components/tools/finance/RetirementCalculato
         </tbody>
       </table>
     </div>
-    <p>
-      If you start at 25 in place of 35, you contribute twice as much and end with more than twice as
-      much: 1.31 million against 610,000. The earliest contributions compound the longest, so the extra
-      decade is worth more than the extra money.
-    </p>
+    <p>From 25 you pay in a third more than from 35, but the balance is more than twice as large.</p>
 
     <h2>Monthly contribution needed to reach a million by 65</h2>
     <p>At a 7% nominal return, starting from zero:</p>
@@ -97,37 +85,26 @@ import RetirementCalculator from '@/components/tools/finance/RetirementCalculato
       </table>
     </div>
 
-    <h2>The 4% rule and its limits</h2>
+    <h2>The 4% rule</h2>
     <p>
-      The 4% rule comes from studies of historical US portfolios. Withdraw 4% of the starting balance in
-      year one, then increase that amount with inflation each year: the portfolio survived every
-      historical 30-year window tested. The calculator uses it to turn a pot into an income. The rate is
-      adjustable, because whether 4% is still right is disputed.
+      In studies of historical US portfolios, a withdrawal of 4% of the balance in year one, raised with
+      inflation each year, lasted through every 30-year window tested. You can change the rate here.
     </p>
     <p>
-      The rule does not account for your asset mix, fees, tax, longer retirements, non-US markets or
-      sequence-of-returns risk. A bad first five years hurts far more than the same bad years later,
-      because you sell assets as prices fall. Use 4% to size the pot while you save, not as a withdrawal
-      policy for the day you retire.
+      The rule does not account for your mix of assets, fees, tax, a longer retirement, other markets, or bad
+      years at the start of retirement. Use it to choose a savings target.
     </p>
 
-    <h2>What this projection excludes</h2>
+    <h2>What is not included</h2>
     <ul>
-      <li>State pensions, social security and any defined-benefit pension income.</li>
+      <li>State pensions, social security and defined-benefit pensions.</li>
+      <li>Contribution limits and tax relief, which differ by country and account.</li>
       <li>
-        Contribution limits and tax relief rules, which differ by country and by account type.
+        Investment fees. A 0.75% fee over 30 years typically costs a fifth of the final balance, so subtract
+        your fees from the return.
       </li>
-      <li>
-        Investment fees. Subtract your total ongoing charge from the expected return. A 0.75% fee over 30
-        years typically costs a fifth of the final balance.
-      </li>
-      <li>
-        Career breaks and redundancy. Almost nobody contributes without interruption for four decades.
-      </li>
-      <li>
-        Volatility. A steady 7% and an average 7% with real market swings give very different outcomes,
-        most of all close to retirement.
-      </li>
+      <li>Years without contributions.</li>
+      <li>Good and bad years. The Monte Carlo retirement calculator shows their effect.</li>
     </ul>
   </Fragment>
 </ToolLayout>

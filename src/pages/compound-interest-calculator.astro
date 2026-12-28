@@ -9,29 +9,19 @@ import CompoundInterestCalculator from '@/components/tools/finance/CompoundInter
   <Fragment slot="explainer">
     <h2>How to use the compound interest calculator</h2>
     <ol>
+      <li>Enter your <strong>starting balance</strong>. It can be zero.</li>
+      <li>Enter the <strong>regular deposit</strong> and how often you make it.</li>
       <li>
-        Enter your <strong>starting balance</strong>. Set it to zero if you start from nothing and only
-        make regular deposits.
+        Set the <strong>annual interest rate</strong> and the <strong>compounding frequency</strong>. The
+        effective annual rate shows next to it. Use this rate to compare accounts.
       </li>
       <li>
-        Enter the <strong>regular deposit</strong> and how often you make it. The annual equivalent
-        shows below, so you can check it.
+        Choose the number of <strong>years</strong>, and if you deposit at the start or the end of each period.
       </li>
-      <li>
-        Set the <strong>annual interest rate</strong> and the <strong>compounding frequency</strong>.
-        The effective annual rate shows next to the frequency. Use this number to compare accounts.
-      </li>
-      <li>
-        Choose the number of <strong>years</strong>. If you deposit at the start of each period, change
-        the deposit timing.
-      </li>
-      <li>
-        Read the projection, then use the stacked chart to see when interest starts to contribute more
-        than your own deposits.
-      </li>
+      <li>Read the projection. The chart shows when interest adds more than your deposits.</li>
     </ol>
 
-    <h2>The formula, and why frequency matters</h2>
+    <h2>The formula</h2>
     <p>
       A lump sum grows by <code>FV = P × (1 + r/m)^(m·t)</code>, where <code>r</code> is the nominal
       annual rate, <code>m</code> is the number of compounding periods per year and <code>t</code> is
@@ -39,9 +29,7 @@ import CompoundInterestCalculator from '@/components/tools/finance/CompoundInter
       <code>FV = PMT × [((1 + i)^n − 1) / i]</code>.
     </p>
     <p>
-      More frequent compounding raises the effective rate, because interest starts to earn interest
-      sooner. The gain is real but modest, and it gets smaller as frequency rises: annual to monthly
-      gains much more than monthly to daily.
+      More frequent compounding raises the effective rate. From annual to monthly the gain is much larger than from monthly to daily.
     </p>
     <div class="overflow-x-auto">
       <table class="w-full min-w-[420px] border-collapse text-sm">
@@ -64,7 +52,7 @@ import CompoundInterestCalculator from '@/components/tools/finance/CompoundInter
     </div>
 
     <h2>What a lump sum becomes</h2>
-    <p>10,000 with no further deposits:</p>
+    <p>10,000 with no further deposits, compounded annually, before tax and inflation:</p>
     <div class="overflow-x-auto">
       <table class="w-full min-w-[480px] border-collapse text-sm">
         <thead>
@@ -85,7 +73,6 @@ import CompoundInterestCalculator from '@/components/tools/finance/CompoundInter
         </tbody>
       </table>
     </div>
-    <p>Compounded annually, no deposits, before tax and inflation.</p>
 
     <h2>What 500 a month becomes</h2>
     <p>Deposits only, no starting balance, compounded monthly:</p>
@@ -107,17 +94,10 @@ import CompoundInterestCalculator from '@/components/tools/finance/CompoundInter
         </tbody>
       </table>
     </div>
-    <p>
-      At 8% over 40 years, you deposit 240,000 and end with about 1.75 million. Over 10 years, you
-      deposit 60,000 and end with 91,473. The deposit and the rate are the same; only the time is
-      different.
-    </p>
+    <p>At 8%, 40 years of deposits (240,000) end at about 1.75 million, and 10 years (60,000) end at 91,473.</p>
 
-    <h2>How long does money take to double?</h2>
-    <p>
-      The rule of 72: divide 72 by the annual percentage rate. It is a good mental shortcut from 6% to
-      10% and less accurate at the extremes.
-    </p>
+    <h2>How long money takes to double</h2>
+    <p>The rule of 72: divide 72 by the annual percentage rate. It works well from 6% to 10%.</p>
     <div class="overflow-x-auto">
       <table class="w-full min-w-[360px] border-collapse text-sm">
         <thead>
@@ -138,13 +118,11 @@ import CompoundInterestCalculator from '@/components/tools/finance/CompoundInter
       </table>
     </div>
 
-    <h2>Read the projection honestly</h2>
+    <h2>Limits</h2>
     <p>
-      A constant rate is a model, not a forecast. A savings rate changes when the central bank moves,
-      and investment returns come as a mix of good and bad years with an average. Two adjustments make
-      the number more useful: subtract your platform and fund fees from the expected return, and put
-      the final figure through an inflation calculator to see it in today's money. A 40-year projection
-      at 7% nominal is about 4.4% in real terms if inflation is 2.5%.
+      The rate stays the same every year. Real rates change, and investment returns vary from year to year.
+      Subtract your fund fees from the return, and use the inflation calculator to see the result in today's
+      money. At 2.5% inflation, 7% nominal is about 4.4% in real terms.
     </p>
   </Fragment>
 </ToolLayout>

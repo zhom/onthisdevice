@@ -808,7 +808,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Does the grout joint matter?',
-        a: 'For small mosaic tiles, yes: a 1/8 inch joint around a 2 inch tile is over 12% of the area. For large tiles the effect is small, but it can change the number of boxes by one.',
+        a: 'For small mosaic tiles, yes: a 1/8 inch joint takes about 11% of the area with 2 inch tiles. For large tiles the effect is small, but it can change the number of boxes by one.',
       },
       {
         q: 'How much extra should I buy?',

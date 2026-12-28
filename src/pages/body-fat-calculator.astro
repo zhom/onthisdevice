@@ -6,31 +6,17 @@ import BodyFatCalculator from '@/components/tools/health/BodyFatCalculator.tsx'
 <ToolLayout slug="body-fat-calculator">
   <BodyFatCalculator client:load />
   <Fragment slot="explainer">
-    <h2>How to measure yourself properly</h2>
-    <p>
-      The result of the US Navy method depends on the tape measurements. Five minutes of care here
-      improve the result more than any change to the equation.
-    </p>
+    <h2>How to measure</h2>
+    <p>The result depends on the tape measurements.</p>
     <ul>
+      <li>Use a flexible tape that does not stretch, on bare skin, snug but not tight.</li>
       <li>
-        Use a flexible tape that does not stretch. A cloth tailor's tape is ideal. A metal builder's
-        tape does not follow the curves of the body.
+        Measure early in the morning, before you eat or drink. Food and fluid change the waist by a centimeter
+        or more.
       </li>
-      <li>
-        Measure early in the morning, after the bathroom and before eating or drinking. Food and fluid
-        change waist circumference by a centimeter or more.
-      </li>
-      <li>
-        Measure on bare skin, with the tape snug but not compressing. If it leaves a mark, it is too
-        tight. If it sags, it is too loose.
-      </li>
-      <li>
-        Take each measurement three times and use the average. Put the tape on again between attempts;
-        do not read it twice in the same position.
-      </li>
-      <li>Stand relaxed, arms at your sides, breathing normally. Do not pull in your stomach.</li>
+      <li>Measure each site three times, put the tape on again each time, and use the average.</li>
+      <li>Stand relaxed and breathe normally. Do not pull in your stomach.</li>
     </ul>
-
     <h3>Where each measurement goes</h3>
     <div class="overflow-x-auto">
       <table>
@@ -66,11 +52,7 @@ import BodyFatCalculator from '@/components/tools/health/BodyFatCalculator.tsx'
 
     <h2>The two methods on this page</h2>
     <h3>US Navy circumference method</h3>
-    <p>
-      The Naval Health Research Center developed this method in 1984 as a practical field standard. It
-      uses the logarithm of a circumference difference, which captures how fat is distributed around
-      the trunk:
-    </p>
+    <p>It uses tape measurements and was developed at the Naval Health Research Center in 1984.</p>
     <p>
       <strong>Men:</strong> %BF = 495 ÷ (1.0324 − 0.19077 × log₁₀(waist − neck) + 0.15456 × log₁₀(height))
       − 450
@@ -79,50 +61,38 @@ import BodyFatCalculator from '@/components/tools/health/BodyFatCalculator.tsx'
       <strong>Women:</strong> %BF = 495 ÷ (1.29579 − 0.35004 × log₁₀(waist + hip − neck) + 0.22100 ×
       log₁₀(height)) − 450
     </p>
-    <p>
-      All measurements are in centimeters. Imperial entries are converted before the logarithms, so
-      both unit systems give the same results.
-    </p>
-
+    <p>All measurements are in centimeters. Imperial entries are converted first.</p>
     <h3>BMI method (Deurenberg equation)</h3>
     <p>
       <strong>%BF = (1.20 × BMI) + (0.23 × age) − (10.8 × sex) − 5.4</strong>, where sex is 1 for men
-      and 0 for women. Deurenberg and colleagues published it in 1991. It needs no tape, but it uses
-      only height, weight, age and sex, so it cannot tell muscle from fat. This page shows it as a
-      cross-check, not as the main figure.
+      and 0 for women. Deurenberg and colleagues published it in 1991. It cannot tell muscle from fat, so use it as a check.
     </p>
     <p>
-      When the two disagree, the gap tells you something. If the Navy figure is lower, you have more
-      muscle than average for your weight. If it is higher, you have more fat than your BMI suggests:
-      the "normal weight obesity" pattern.
+      If the Navy figure is lower than the BMI figure, you have more muscle than average for your weight. If it
+      is higher, you have more fat than your BMI suggests.
     </p>
 
-    <h2>How the methods compare on accuracy</h2>
+    <h2>Accuracy of each method</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
           <tr>
             <th scope="col">Method</th>
             <th scope="col">Typical error vs DEXA</th>
-            <th scope="col">Cost and practicality</th>
+            <th scope="col">Cost and use</th>
           </tr>
         </thead>
         <tbody>
           <tr><td>DEXA scan</td><td>Reference standard (±1–2%)</td><td>Clinic visit, £50–150 per scan</td></tr>
-          <tr><td>Hydrostatic weighing</td><td>±2%</td><td>Specialist lab, uncomfortable</td></tr>
+          <tr><td>Hydrostatic weighing</td><td>±2%</td><td>Specialist lab</td></tr>
           <tr><td>Air displacement plethysmography</td><td>±2–3%</td><td>Specialist lab</td></tr>
-          <tr><td>Skinfold callipers (7-site)</td><td>±3–4% with a skilled tester</td><td>Cheap, but depends on technique</td></tr>
-          <tr><td>US Navy tape method</td><td>±3–4%</td><td>Free, two minutes, repeatable at home</td></tr>
-          <tr><td>Bioimpedance scales</td><td>±4–8%, very sensitive to hydration</td><td>Cheap and instant, but drifts with fluid status</td></tr>
+          <tr><td>Skinfold calipers (7-site)</td><td>±3–4% with a skilled tester</td><td>Cheap, but depends on technique</td></tr>
+          <tr><td>US Navy tape method</td><td>±3–4%</td><td>Free and easy to repeat at home</td></tr>
+          <tr><td>Bioimpedance scales</td><td>±4–8%, very sensitive to hydration</td><td>Cheap</td></tr>
           <tr><td>BMI-based estimate</td><td>±5–8%, worse for athletes</td><td>Needs no equipment</td></tr>
         </tbody>
       </table>
     </div>
-    <p>
-      The tape method is about as accurate as equipment that costs hundreds of times more. Its main
-      strength is repeatability: measured the same way every two weeks, it tracks change accurately,
-      even if the absolute number is a few points off.
-    </p>
 
     <h2>Body fat categories</h2>
     <div class="overflow-x-auto">
@@ -144,25 +114,20 @@ import BodyFatCalculator from '@/components/tools/health/BodyFatCalculator.tsx'
       </table>
     </div>
     <p>
-      These are the bands of the American Council on Exercise. Women have more essential fat than men
-      for reproductive and hormonal function, so each threshold is about 8 to 10 points higher. Very
-      low body fat over a long time (below about 5 percent in men or 12 percent in women) disrupts
-      hormones, bone density and immune function. Do not aim for it.
+      These are the ranges of the American Council on Exercise. Body fat below about 5 percent in men or 12
+      percent in women for a long time harms hormones, bone density and immune function. Do not aim for it.
     </p>
 
-    <h2>Waist-to-height ratio: the two-second version</h2>
+    <h2>Waist-to-height ratio</h2>
     <p>
-      If you measure only one thing, measure your waist and divide it by your height. Keep it below 0.5.
-      This one ratio predicts cardiometabolic risk at least as well as BMI, works across heights and
-      populations, and needs no equations. It shows next to your body fat results above.
+      Divide your waist by your height and keep the result below 0.5. It predicts heart and metabolic risk at
+      least as well as BMI. It shows next to your body fat result.
     </p>
 
-    <h2>Tracking change over time</h2>
+    <h2>Tracking change</h2>
     <p>
-      Body fat changes slowly. A realistic rate of loss is 0.5 to 1 percentage point a month with
-      training and a modest calorie deficit. Measure every two to four weeks, always under the same
-      conditions, and compare the trend, not single readings. A tape measure, progress photos and a
-      lifting log tell you more about body composition than one scan.
+      With training and a modest calorie deficit, a realistic loss is 0.5 to 1 percentage point a month. Measure
+      every two to four weeks under the same conditions and compare the trend.
     </p>
   </Fragment>
 </ToolLayout>

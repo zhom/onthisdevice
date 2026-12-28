@@ -9,79 +9,47 @@ import RandomPicker from '@/components/tools/everyday/RandomPicker.tsx'
     <h2>How to pick a random winner</h2>
     <ol>
       <li>
-        Paste your list into the box, one entry per line. The random picker ignores blank lines and
-        removes duplicate lines unless you turn that off.
+        Paste your list, one entry per line. Blank lines are ignored, and duplicate lines are removed unless you
+        turn that off.
       </li>
-      <li>Choose how many winners you want. Winners are always distinct: nobody is drawn twice.</li>
-      <li>
-        Press <strong>Pick</strong>. Winners appear one at a time, and you can copy the full result as a
-        numbered list.
-      </li>
-      <li>
-        Switch to <strong>Shuffle</strong> to put the entire list in a random order, for example for a
-        running order, seating, review rotas or random task assignment.
-      </li>
+      <li>Choose how many winners you want. Nobody is drawn twice.</li>
+      <li>Press <strong>Pick</strong>. You can copy the result as a numbered list.</li>
+      <li>Switch to <strong>Shuffle</strong> to put the whole list in a random order.</li>
     </ol>
 
     <h2>Weighted draws</h2>
-    <p>
-      Turn on weights and add a number after a vertical bar to change an entrant's odds:
-    </p>
+    <p>Turn on weights and add a number after a vertical bar:</p>
     <pre><code>Alice | 3
 Bob | 1
 Charlie | 2</code></pre>
     <p>
-      Alice has three chances in six, Charlie two and Bob one. The odds table lists each entrant's exact
-      probability of being drawn first. Use weights for raffle tickets bought in different quantities,
-      entries earned by activity, or a rota where one person is due a larger share.
-    </p>
-    <p>
-      When you draw several winners with weights, each pick removes that entrant from the pool and the
-      remaining probabilities are recalculated. This is the standard weighted sampling-without-replacement
-      procedure.
+      Alice has three chances in six, Charlie two and Bob one. When you draw several winners, each pick leaves
+      the list and the chances are calculated again.
     </p>
 
-    <h2>How the randomness works</h2>
+    <h2>How the draw works</h2>
     <p>
-      A fair draw needs a good source of randomness and a correct algorithm.
-    </p>
-    <p>
-      The source is <code>crypto.getRandomValues</code>, the browser's cryptographically secure
-      generator, with rejection sampling so that each index is exactly equally likely. There is no modulo
-      bias.
-    </p>
-    <p>
-      The algorithm is a Fisher–Yates shuffle. It walks the list from the end and swaps each item with a
-      uniformly chosen earlier one, which gives every possible order with equal probability in linear
-      time. The common shortcut <code>array.sort(() =&gt; Math.random() - 0.5)</code> is measurably
-      biased: comparison sorts expect a consistent order, and a random comparator does not give one. Some
-      orders come up several times more often than others.
+      The random numbers come from <code>crypto.getRandomValues</code>, the secure generator of the browser,
+      with rejection sampling so that each entry is equally likely. A Fisher–Yates shuffle then gives every
+      possible order the same chance.
     </p>
 
-    <h2>Running a giveaway people will accept</h2>
+    <h2>Running a giveaway</h2>
     <ul>
+      <li>Do not edit the entry list after the deadline, and note how many entries there are.</li>
       <li>
-        Freeze the entry list first. Export it, note how many entries there are, and do not edit it after
-        the deadline.
+        Decide the rules first: how many winners, what happens if one does not reply, and if duplicates are
+        allowed.
       </li>
+      <li>Draw a few extra names as substitutes.</li>
       <li>
-        Decide the rules before you draw: how many winners, what happens if a winner does not respond,
-        and whether duplicate entries are allowed.
-      </li>
-      <li>
-        Draw substitutes at the same time. Pick five winners when you need three, and publish the order.
-      </li>
-      <li>
-        Record the draw. A screen recording with the entry count visible is a practical substitute for an
-        auditor.
-      </li>
-      <li>
-        The draw runs only in your browser, so there is no third-party log to use as an audit trail. A
-        legally regulated prize draw may need a verifiable service.
+        Record your screen, because the draw leaves no log. A prize draw regulated by law may need a service
+        that others can verify.
       </li>
     </ul>
 
-    <h2>Odds at a glance</h2>
+    <h2>Chance of winning</h2>
+    <p>With equal weights, the chance is winners ÷ entries:</p>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -102,24 +70,5 @@ Charlie | 2</code></pre>
         </tbody>
       </table>
     </div>
-    <p>
-      With equal weights and a draw without replacement, each entrant's chance of being among the winners
-      is winners ÷ entries.
-    </p>
-
-    <h2>Other uses</h2>
-    <ul>
-      <li>Picking who presents first, or the order of a stand-up</li>
-      <li>Making secret-santa pairings by shuffling twice</li>
-      <li>Choosing a random sample of records for a spot check</li>
-      <li>Splitting a class into random groups: shuffle, then deal off the top</li>
-      <li>Making a decision with more than two options</li>
-    </ul>
-
-    <h2>Privacy</h2>
-    <p>
-      Entrant names, emails and handles stay in this browser tab, which matters when the list holds
-      customer data or colleagues' names.
-    </p>
   </Fragment>
 </ToolLayout>

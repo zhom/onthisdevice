@@ -8,34 +8,20 @@ import BmrCalculator from '@/components/tools/health/BmrCalculator.tsx'
   <Fragment slot="explainer">
     <h2>How to use this BMR calculator</h2>
     <ol>
-      <li>Choose metric or imperial. All calculators on the site share this toggle.</li>
-      <li>Enter sex, height, weight and age. All equations on this page need all four.</li>
-      <li>
-        If you know your body fat percentage, turn on the toggle. This adds Katch-McArdle, which uses
-        lean mass and is usually the most accurate of the three for lean or muscular people.
-      </li>
-      <li>
-        Compare the three results, then look at the activity table below to see what each one becomes
-        over a real day.
-      </li>
+      <li>Choose metric or imperial units.</li>
+      <li>Enter sex, height, weight and age.</li>
+      <li>If you know your body fat percentage, turn on the toggle to add Katch-McArdle.</li>
+      <li>Compare the results, then see in the activity table what each becomes over a full day.</li>
     </ol>
 
-    <h2>What BMR actually measures</h2>
+    <h2>What BMR measures</h2>
     <p>
-      Basal metabolic rate is the energy your body uses to stay alive with no activity: breathing,
-      pumping blood, running the brain and kidneys, making proteins and keeping body temperature
-      steady. A true BMR measurement is done lying still in a thermoneutral room after an overnight
-      fast, awake but fully at rest, with direct measurement of gas exchange.
+      Basal metabolic rate is the energy your body uses at complete rest: breathing, blood flow, the brain and
+      organs, and body temperature. For most adults it is 60 to 70 percent of the energy they use in a day.
     </p>
     <p>
-      For most adults, BMR is 60 to 70 percent of total daily energy expenditure. The brain alone uses
-      about 20 percent of it. For this reason, a large calorie cut does not give a proportional weight
-      loss: you cannot consciously change most of your energy use.
-    </p>
-    <p>
-      Resting metabolic rate (RMR) is the same measurement under less strict conditions and is usually
-      5 to 10 percent higher. Predictive equations give values between the two, and in everyday use the
-      terms are interchangeable.
+      Resting metabolic rate (RMR) is measured under less strict conditions and is usually 5 to 10 percent
+      higher.
     </p>
 
     <h2>The three equations</h2>
@@ -70,73 +56,43 @@ import BmrCalculator from '@/components/tools/health/BmrCalculator.tsx'
         </tbody>
       </table>
     </div>
-
     <h3>Mifflin-St Jeor</h3>
     <p>
-      Published in 1990 and validated on 498 healthy adults, it is the equation that the Academy of
-      Nutrition and Dietetics recommends for both non-obese and obese adults. In validation studies, it
-      predicts measured RMR within 10 percent for about 82 percent of people, the best record of any
-      general equation. If you look at only one number on this page, use this one.
+      Validated on 498 healthy adults and recommended by the Academy of Nutrition and Dietetics. It predicts
+      measured RMR within 10 percent for about 82 percent of people. If you look at one number, use this one.
     </p>
-
     <h3>Harris-Benedict</h3>
     <p>
-      The original 1919 study by James Harris and Francis Benedict is the ancestor of all equations
-      here. Its sample was leaner and more active than a modern population, so the original
-      coefficients now over-predict by about 5 percent. Roza and Shizgal re-fitted them in 1984, and
-      this calculator uses those revised numbers. It still reads a little high for sedentary adults.
+      The 1919 original reads about 5 percent high today, because its sample was leaner and more active. This
+      calculator uses the 1984 numbers by Roza and Shizgal, which still read a little high for sedentary adults.
     </p>
-
     <h3>Katch-McArdle</h3>
     <p>
-      This equation ignores total weight and uses only lean body mass, because fat tissue uses little
-      energy and muscle and organs use much more. It is the best choice at both extremes: equations
-      based only on weight do not work well for a bodybuilder at 8 percent body fat or for a person at
-      45 percent. Its result is only as good as your body fat estimate.
+      It uses only lean body mass, so it is the best choice for very lean or very heavy people. Its result is
+      only as good as your body fat estimate.
     </p>
 
-    <h2>How accurate is any of this?</h2>
+    <h2>How accurate it is</h2>
     <p>
-      Two people of the same sex, age, height and weight can have measured BMRs 200 to 300 kcal apart.
-      Thyroid function, organ size, genetics, past dieting and brown fat activity all change the
-      number, and no equation can see them.
-    </p>
-    <p>
-      Use the output as a starting estimate. Set your intake from it, track your weight for two to three
-      weeks, and adjust. This feedback gives a personal number within about 50 kcal, which is better
-      than any laboratory equation used alone.
+      Two people of the same sex, age, height and weight can have BMRs 200 to 300 kcal apart. Use the result as
+      a starting point: set your intake from it, track your weight for two to three weeks, and adjust.
     </p>
 
-    <h2>Things that genuinely change your BMR</h2>
+    <h2>What changes your BMR</h2>
     <ul>
+      <li>Muscle: it burns about 13 kcal per kg a day at rest, so 5 kg more adds about 65 kcal a day.</li>
+      <li>Body size: BMR falls as you lose weight.</li>
+      <li>Age: BMR falls about 1 to 2 percent per decade after about age 20, mostly from lost lean mass.</li>
       <li>
-        Muscle mass: skeletal muscle burns about 13 kcal per kg per day at rest. 5 kg more muscle adds
-        about 65 kcal a day. This is real, but much less than fitness marketing suggests.
+        Long dieting: large deficits can lower BMR by 10 to 15 percent more than the weight loss alone predicts.
       </li>
-      <li>
-        Body size in general: bigger bodies of any composition use more energy. For this reason, BMR
-        falls as you lose weight, and diets get harder over time.
-      </li>
-      <li>
-        Age: BMR falls about 1 to 2 percent per decade after about age 20, mostly from lost lean mass and
-        not from a slower metabolism.
-      </li>
-      <li>
-        Prolonged dieting: long, large deficits can lower BMR by 10 to 15 percent more than weight loss
-        alone predicts (adaptive thermogenesis). Diet breaks at maintenance help.
-      </li>
-      <li>
-        Thyroid function and some medications: both can change resting metabolism substantially. Talk
-        to a doctor about an unexpectedly low number.
-      </li>
+      <li>Thyroid function and some medications: talk to a doctor about an unexpectedly low number.</li>
     </ul>
 
     <h2>BMR is not a calorie target</h2>
     <p>
-      Eating at your BMR means eating as if you were in a coma. Even a fully sedentary day costs about
-      20 percent more, from the thermic effect of food and normal movement around a house. For a target
-      you can eat to, multiply BMR by an activity factor. The TDEE calculator does this, and its result
-      goes directly into the calorie and macro calculators.
+      Even a sedentary day costs about 20 percent more than BMR. For a daily target, multiply BMR by an activity
+      factor, as the TDEE calculator does.
     </p>
   </Fragment>
 </ToolLayout>

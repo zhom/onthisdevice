@@ -9,23 +9,15 @@ import GradeCalculator from '@/components/tools/everyday/GradeCalculator.tsx'
     <h2>How to calculate your grade</h2>
     <ol>
       <li>
-        On the <strong>Weighted</strong> tab, copy the categories and weights from your syllabus
-        (homework 20%, quizzes 15%, midterm 25%, final 40%) and enter your score in each. Leave ungraded
-        categories blank.
+        On the <strong>Weighted</strong> tab, copy the categories and weights from your syllabus and enter your
+        scores. Leave categories without a grade blank.
       </li>
+      <li>On the <strong>Points</strong> tab, enter points earned and points possible for each assignment.</li>
       <li>
-        On the <strong>Points</strong> tab, for classes graded on total points, enter points earned and
-        points possible for each assignment.
-      </li>
-      <li>
-        On the <strong>Final needed</strong> tab, enter your current grade, the weight of the final exam
-        and your target grade.
+        On the <strong>Final needed</strong> tab, enter your current grade, the weight of the final exam and
+        your target grade.
       </li>
     </ol>
-    <p>
-      Each tab shows the working and a letter grade on the standard US scale. The weighted tab also
-      shows the best grade you can still get.
-    </p>
 
     <h2>The weighted grade formula</h2>
     <p><strong>grade = Σ(score × weight) ÷ Σ(weight)</strong></p>
@@ -37,24 +29,18 @@ import GradeCalculator from '@/components/tools/everyday/GradeCalculator.tsx'
       5,065 ÷ (20 + 15 + 25) = 5,065 ÷ 60 = <strong>84.4%</strong>
     </p>
     <p>
-      The calculator divides by the graded weight, not by 100. This tells you where you stand on the
-      work that has been marked, and does not count the unmarked 40% as a zero. The calculator also
-      shows that pessimistic figure, next to the best score you can still get.
+      The calculator divides by the weight graded so far, so work without a grade does not count as zero. It
+      also shows your grade if the rest is zero, and the best grade you can still get.
     </p>
 
     <h2>What do I need on the final?</h2>
-    <p>The final grade is a weighted average of two things, so solving for the exam score gives:</p>
     <p><strong>needed = (target − current × (1 − w)) ÷ w</strong></p>
     <p>
-      where <strong>w</strong> is the final's weight as a decimal. With an 84% going in, a final worth
-      30% and a 90% target:
+      Here <strong>w</strong> is the weight of the final as a decimal. With an 84%, a final worth 30% and a 90%
+      target:
     </p>
     <p>needed = (90 − 84 × 0.70) ÷ 0.30 = (90 − 58.8) ÷ 0.30 = <strong>104%</strong></p>
-    <p>
-      So an A is out of reach without extra credit: the outcome table shows that a perfect final gives
-      88.8%. Aim at a grade you can get, or talk to the instructor early.
-    </p>
-
+    <p>A perfect final gives 88.8%, so 90% is out of reach without extra credit.</p>
     <h3>How much the final can move your grade</h3>
     <div class="overflow-x-auto">
       <table>
@@ -75,20 +61,14 @@ import GradeCalculator from '@/components/tools/everyday/GradeCalculator.tsx'
         </tbody>
       </table>
     </div>
-    <p>
-      The swing always equals the weight of the final. Use this to check any answer.
-    </p>
 
-    <h2>Weighted versus points-based grading</h2>
+    <h2>Weighted and points-based grading</h2>
     <p>
-      In a weighted class, each category has a fixed share of the final grade, for any number of
-      assignments in it. Ten homework tasks worth 20% together are worth 2% each. One exam worth 25% is
-      worth twelve times one of them.
+      With weights, each category has a fixed share of the grade. Ten homework tasks worth 20% together are
+      worth 2% each.
     </p>
     <p>
-      In a points-based class, all points are added up. A 100-point exam counts five times a 20-point
-      quiz, and there are no category weights. Check the syllabus: the same 88% can be an A− in one
-      scheme and a B+ in the other.
+      With points, all points are added up, so a 100-point exam counts five times as much as a 20-point quiz.
     </p>
 
     <h2>Standard US letter grades</h2>
@@ -118,22 +98,12 @@ import GradeCalculator from '@/components/tools/everyday/GradeCalculator.tsx'
         </tbody>
       </table>
     </div>
-    <p>
-      Scales vary. Some schools use a flat 90/80/70/60 split with no plus or minus grades, some set an
-      A at 94, and a few use a 7-point scale where an A starts at 93. Set your target percentage from
-      your own syllabus.
-    </p>
+    <p>Scales differ between schools. Take the percentages from your own syllabus.</p>
 
-    <h2>Turning percentages into a GPA</h2>
+    <h2>From grades to a GPA</h2>
     <p>
-      Letter grades convert to grade points, and grade points weighted by credit hours make a GPA. When
-      the semester is finished, the <a href="/gpa-calculator">GPA calculator</a> takes your letters and
-      credits and gives the semester and cumulative GPA.
-    </p>
-
-    <h2>Privacy</h2>
-    <p>
-      Your scores stay in the browser and are not sent to a server.
+      When the semester is finished, the <a href="/gpa-calculator">GPA calculator</a> turns your letter grades
+      and credits into a semester and cumulative GPA.
     </p>
   </Fragment>
 </ToolLayout>

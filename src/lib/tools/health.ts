@@ -357,7 +357,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Which 1RM formula is best?',
-        a: 'They agree closely at low reps, and Epley and Brzycki give the same result at 10. Above 10 reps Brzycki reads higher and the gap grows quickly. The calculator shows the average.',
+        a: 'None is best for everyone. At ten reps or fewer the four are within about 7 percent of each other. Above 10 reps Brzycki reads higher and the gap grows quickly. The calculator shows the average.',
       },
       {
         q: 'Does the same formula work for every lift?',

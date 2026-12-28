@@ -8,16 +8,9 @@ import TimeDurationCalculator from '@/components/tools/datetime/TimeDurationCalc
   <Fragment slot="explainer">
     <h2>Three ways to calculate time durations</h2>
     <ul>
-      <li>
-        <strong>Add / subtract</strong> combines two durations, for example a 2:30 drive plus a 1:45 stopover, or
-        subtracts a break from a shift.
-      </li>
-      <li>
-        <strong>Sum a list</strong> totals a week of pasted timesheet entries in HH:MM:SS and in decimal hours.
-      </li>
-      <li>
-        <strong>Convert units</strong> shows one duration in hours, minutes, seconds, days and weeks.
-      </li>
+      <li><strong>Add / subtract</strong> combines two durations, such as a 2:30 drive and a 1:45 stop.</li>
+      <li><strong>Sum a list</strong> totals a pasted timesheet in HH:MM:SS and in decimal hours.</li>
+      <li><strong>Convert units</strong> shows one duration in hours, minutes, seconds, days and weeks.</li>
     </ul>
 
     <h2>Accepted input formats</h2>
@@ -74,12 +67,8 @@ import TimeDurationCalculator from '@/components/tools/datetime/TimeDurationCalc
       </table>
     </div>
 
-    <h2>Decimal hours versus HH:MM</h2>
-    <p>
-      Payroll systems, invoices and project trackers almost always use decimal hours; clocks and rosters use hours
-      and minutes. Mixing them up is a common and costly mistake: 7:15 is 7.25 hours, not 7.15. Each total on
-      this page appears in both forms.
-    </p>
+    <h2>Decimal hours</h2>
+    <p>Payroll and invoices usually use decimal hours: 7:15 is 7.25 hours. Each total shows both forms.</p>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -100,42 +89,23 @@ import TimeDurationCalculator from '@/components/tools/datetime/TimeDurationCalc
         </tbody>
       </table>
     </div>
-    <p>
-      To convert by hand, divide the minutes by 60. To go back, multiply the decimal part by 60: 6.4 hours is 6
-      hours and 0.4 × 60 = 24 minutes.
-    </p>
 
-    <h2>Totaling a timesheet</h2>
+    <h2>Summing a timesheet</h2>
     <p>
-      Paste one entry per line. You can mix ranges, plain durations and labeled lines: the time duration
-      calculator parses each line separately and lists any line it cannot read, so no line becomes zero without
-      notice. Use a negative entry such as <code>-0:30</code> to remove an unpaid break, and add a comment after a
-      hash for notes in the same block.
+      Paste one entry per line. You can mix ranges, durations and lines with a label. The tool lists any line it
+      cannot read. Use a negative entry such as <code>-0:30</code> for an unpaid break, and put a comment after
+      a hash.
     </p>
-    <p>
-      Totals continue past 24 hours, so a full week shows as 42:15, not 18:15. In a spreadsheet you need the
-      square-bracket format to stop the total from resetting at midnight.
-    </p>
+    <p>Totals continue past 24 hours, so a full week shows as 42:15.</p>
 
-    <h2>Rounding rules for billing</h2>
-    <p>
-      Many contracts round each entry before totaling. The three common conventions are:
-    </p>
+    <h2>Rounding for billing</h2>
     <ul>
       <li>Nearest 6 minutes (0.1 hour): standard in legal billing.</li>
       <li>Nearest 15 minutes (0.25 hour): common in trades and consulting.</li>
-      <li>Nearest minute: more and more the default for software-tracked time.</li>
     </ul>
     <p>
-      Rounding each entry and then summing gives a different answer from summing and then rounding; use the
-      method your contract specifies. This calculator sums exactly and leaves the rounding to you.
-    </p>
-
-    <h2>Negative results</h2>
-    <p>
-      Subtracting a longer duration gives a negative total with a leading minus; it does not wrap to a positive
-      number. This suits flexitime balances, budget overruns and "hours remaining" tracking, where the sign has
-      a meaning.
+      This calculator does not round. If your contract rounds each entry, round before you add them, because
+      rounding the total gives another answer.
     </p>
   </Fragment>
 </ToolLayout>

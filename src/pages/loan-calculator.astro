@@ -9,45 +9,28 @@ import LoanCalculator from '@/components/tools/finance/LoanCalculator.tsx'
   <Fragment slot="explainer">
     <h2>How to use the loan calculator</h2>
     <ol>
+      <li>Enter the <strong>loan amount</strong> you receive.</li>
       <li>
-        Enter the <strong>loan amount</strong>: the sum you receive, not the total you will repay.
+        Enter the <strong>annual interest rate</strong>. If your offer gives an APR that includes fees, enter
+        the interest rate here and the fee in the fee field.
       </li>
+      <li>Set the <strong>term</strong> in years and months.</li>
       <li>
-        Enter the <strong>annual interest rate</strong>. If your offer gives an APR that includes
-        fees, put the interest rate here and the fee in the fee field, so the two stay separate.
+        Optionally add an <strong>extra monthly principal payment</strong> to see the interest and time saved.
       </li>
-      <li>
-        Set the <strong>term</strong> in years, with extra months if your offer is something like 42
-        or 54 months.
-      </li>
-      <li>
-        If you want, add an <strong>extra monthly principal payment</strong> to see the interest saved
-        and the months removed.
-      </li>
-      <li>
-        Read the payment, the total interest and the cost of borrowing, then export the full
-        schedule as CSV.
-      </li>
+      <li>Read the payment, the total interest and the cost of borrowing. Export the schedule as CSV.</li>
     </ol>
 
-    <h2>What the calculator is modeling</h2>
+    <h2>How the loan works</h2>
     <p>
-      The loan calculator models a standard amortizing loan: a fixed rate, equal monthly payments, and
-      a balance that reaches zero on the final payment. That structure covers personal loans, most
-      student loans, home improvement loans, business term loans and almost all car finance.
-    </p>
-    <p>
-      Each month the lender charges interest on the balance at the start of the month. The rest of your
-      payment reduces the principal. The balance falls a little each month, so the interest charge falls
-      too, and the principal part of a fixed payment grows. That is amortization, and the schedule below
-      the calculator shows it line by line.
+      The calculator is for a fixed rate and equal monthly payments: personal loans, most student loans, home
+      improvement and business term loans, and almost all car loans. Each month the lender charges interest on
+      the balance, and the rest of your payment reduces it. As the balance falls, more of each payment goes to
+      principal.
     </p>
 
     <h2>Monthly payment per 10,000 borrowed</h2>
-    <p>
-      Multiply by your loan amount in units of ten thousand. A 25,000 loan at 10% over five years is
-      2.5 × 212.47 = 531.18 a month.
-    </p>
+    <p>A 25,000 loan at 10% over five years is 2.5 × 212.47 = 531.18 a month.</p>
     <div class="overflow-x-auto">
       <table class="w-full min-w-[520px] border-collapse text-sm">
         <thead>
@@ -74,10 +57,6 @@ import LoanCalculator from '@/components/tools/finance/LoanCalculator.tsx'
     </div>
 
     <h2>Total interest per 10,000 borrowed</h2>
-    <p>
-      The same loans, as the total interest paid. This number shows why a longer term is expensive,
-      even when the payment looks comfortable.
-    </p>
     <div class="overflow-x-auto">
       <table class="w-full min-w-[520px] border-collapse text-sm">
         <thead>
@@ -100,31 +79,22 @@ import LoanCalculator from '@/components/tools/finance/LoanCalculator.tsx'
       </table>
     </div>
     <p>
-      At 20%, a 10,000 loan over seven years instead of three has more than double the interest (8,653
-      against 3,379), but the payment is only about 40% lower. The shortest term you can comfortably
-      afford is almost always the cheapest.
+      At 20%, a loan over seven years costs more than twice the interest of one over three years (8,653 against
+      3,379), but the payment is only about 40% lower.
     </p>
 
-    <h2>Interest rate, APR and the cost of borrowing</h2>
+    <h2>Interest rate, APR and flat rate</h2>
+    <p>The APR includes the required fees, so use it to compare offers.</p>
     <p>
-      The interest rate is the price of the money. The APR also includes compulsory fees, as an annual
-      rate, so it is the better number to compare two offers with different fees. The total cost of
-      borrowing (interest plus fees, in currency, not percent) tells you what the loan costs, and this
-      calculator shows it next to the payment.
-    </p>
-    <p>
-      On each quote, check if interest is charged on the reducing balance, as modeled here, or as a
-      flat rate on the original amount for the whole term. Flat-rate quotes look cheap, but are usually
-      close to double the equivalent reducing-balance rate.
+      Check if interest is charged on the falling balance, as here, or as a flat rate on the original amount for
+      the whole term. A flat rate looks cheap, but it usually equals close to double that rate on a falling
+      balance.
     </p>
 
     <h2>Accuracy</h2>
     <p>
-      All arithmetic uses arbitrary-precision decimals and rounds to the minor currency unit exactly
-      once per payment, as servicers do. The final installment takes the rounding residue, so the
-      balance ends at zero. Results match a standard fixed-rate statement to the penny. Lenders that use
-      daily interest accrual, actual-day counts or a different rounding convention give small
-      differences.
+      Each payment is rounded to the cent, and the last one takes the difference. Lenders that charge daily
+      interest or round in another way give slightly different figures.
     </p>
   </Fragment>
 </ToolLayout>

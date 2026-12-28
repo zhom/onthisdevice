@@ -333,7 +333,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What if I added money along the way?',
-        a: 'ROI assumes one amount in and one amount out. If you added or took out money on the way, use the IRR calculator.',
+        a: 'ROI counts all the money as invested for the whole period. If you added or took out money on the way, use the IRR calculator.',
       },
     ],
     related: ['compound-interest-calculator', 'inflation-calculator', 'break-even-calculator', 'retirement-calculator'],

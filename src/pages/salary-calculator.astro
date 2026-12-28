@@ -9,35 +9,26 @@ import SalaryCalculator from '@/components/tools/finance/SalaryCalculator.tsx'
   <Fragment slot="explainer">
     <h2>How to use the salary calculator</h2>
     <ol>
+      <li>Enter the <strong>pay amount</strong> and pick its period.</li>
       <li>
-        Enter the <strong>pay amount</strong> you know and pick its period: hourly, daily, weekly,
-        bi-weekly, semi-monthly, monthly, quarterly or annual.
-      </li>
-      <li>
-        Set your <strong>hours per week</strong>, <strong>days per week</strong> and
-        <strong>weeks per year</strong>. The defaults give a standard full-time year of 2,080 hours.
+        Set your <strong>hours per week</strong>, <strong>days per week</strong> and <strong>weeks per
+        year</strong>. The defaults give 2,080 hours a year.
       </li>
       <li>
         Enter your <strong>public holidays</strong> and <strong>vacation days</strong> to see the adjusted
-        column, which treats that time as unpaid.
+        column, which counts that time as unpaid.
       </li>
-      <li>
-        Open <strong>raise mode</strong> to see what a percentage increase or a flat annual increase is
-        worth in each pay packet.
-      </li>
+      <li>Open <strong>raise mode</strong> to see what a raise adds to each paycheck.</li>
     </ol>
 
-    <h2>The salary conversions</h2>
+    <h2>How pay is converted</h2>
     <p>
-      All conversions go through the annual figure. From an hourly rate:
-      <code>annual = hourly × hours per week × weeks per year</code>. Going the other way:
-      <code>hourly = annual / (hours per week × weeks per year)</code>. A standard full-time year is
-      40 × 52 = 2,080 hours, so a salary divided by 2,080 gives a usable hourly rate.
+      <code>annual = hourly × hours per week × weeks per year</code>, and <code>hourly = annual / (hours per
+      week × weeks per year)</code>. A full-time year is 40 × 52 = 2,080 hours.
     </p>
     <p>
-      Bi-weekly and semi-monthly count pay dates, not weeks, so they do not match: 26 bi-weekly payments a
-      year against 24 semi-monthly ones. Semi-monthly payments are larger. Bi-weekly payments come more
-      often, and some calendar years have 27 of them.
+      Bi-weekly is 26 payments a year and semi-monthly is 24, so semi-monthly payments are larger. Some years
+      have 27 bi-weekly pay dates.
     </p>
 
     <h2>Hourly to annual, at 40 hours a week</h2>
@@ -96,30 +87,24 @@ import SalaryCalculator from '@/components/tools/finance/SalaryCalculator.tsx'
 
     <h2>Comparing an hourly job with a salaried one</h2>
     <p>
-      A salaried role usually includes paid public holidays and paid leave; a contract or hourly role often
-      does not. A comparison of the headline rates therefore makes the hourly job look better than it is.
-      With 10 public holidays and 15 days of leave, an hourly worker on a five-day week loses five weeks of
-      pay a year: 47 paid weeks in place of 52, or about 9.6% less income for the same weekly hours.
+      A salary usually includes paid holidays and leave. An hourly worker on a five-day week with 10 public
+      holidays and 15 days of leave loses five weeks of pay a year, about 9.6%. The adjusted column shows this.
     </p>
     <p>
-      The adjusted column in the calculator makes this comparison. Contractors often add 20–30% to an
-      equivalent salary rate to cover unpaid leave, sick days, employer pension contributions and the
-      time between contracts.
+      Contractors often add 20–30% to an equivalent salary rate for unpaid leave, sick days, employer pension
+      contributions and time between contracts.
     </p>
 
     <h2>What a raise is worth</h2>
     <p>
-      Raise mode converts a percentage into money per hour, per week and per pay packet. A raise below the
-      inflation rate is a pay cut in real terms; the inflation calculator gives the current rate. A raise
-      also compounds, because next year's increase applies to the higher base.
+      Raise mode shows the raise per hour, per week and per paycheck. A raise below the inflation rate is a pay
+      cut in real terms.
     </p>
 
-    <h2>These are gross figures</h2>
+    <h2>Before tax</h2>
     <p>
-      The calculator deducts nothing. Income tax, social security or national insurance, pension
-      contributions, health insurance premiums and student loan repayments come out of these amounts, at
-      rates that depend on where you live and your personal circumstances. Use this tool to compare offers
-      and convert between pay periods. For take-home pay, use your local tax authority's calculator.
+      All figures are before income tax, social security or national insurance, pension contributions, health
+      insurance and student loan repayments.
     </p>
   </Fragment>
 </ToolLayout>

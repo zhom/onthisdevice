@@ -10,32 +10,28 @@ import RoiCalculator from '@/components/tools/finance/RoiCalculator.tsx'
     <h2>How to use the ROI calculator</h2>
     <ol>
       <li>
-        Enter the <strong>amount invested</strong> and any <strong>additional costs</strong>: commission,
-        stamp duty, legal fees, renovation, ad spend. Costs belong in the denominator, or the ROI is too high.
+        Enter the <strong>amount invested</strong> and any <strong>additional costs</strong>: commission, stamp
+        duty, legal fees, renovation, ad spend.
       </li>
       <li>
-        Enter the <strong>final value</strong> and any <strong>income received</strong> during the period,
-        such as dividends, rent or interest.
+        Enter the <strong>final value</strong> and any <strong>income received</strong>, such as dividends, rent
+        or interest.
       </li>
+      <li>Set the <strong>holding period</strong> as a duration or as the buy and sell dates.</li>
       <li>
-        Set the <strong>holding period</strong>, as a duration or as the actual buy and sell dates.
-      </li>
-      <li>
-        Set a <strong>benchmark return</strong>: what the same money would probably have earned elsewhere. An
-        investment is good if it beats the benchmark; a profit alone does not show that.
+        Set a <strong>benchmark return</strong>: what the same money would probably have earned elsewhere.
       </li>
     </ol>
 
     <h2>ROI and annualized ROI</h2>
     <p>
-      <strong>ROI</strong> is total gain over total cost:
-      <code>ROI = (final value + income − invested − costs) / (invested + costs)</code>. It ignores how long
-      you held the investment.
+      <strong>ROI</strong> is total gain over total cost: <code>ROI = (final value + income − invested − costs)
+      / (invested + costs)</code>.
     </p>
     <p>
-      <strong>Annualized ROI</strong>, the compound annual growth rate, is the constant yearly rate that gives
-      the same result: <code>CAGR = (end / start)^(1/t) − 1</code>. It is the only figure you can compare
-      across investments of different lengths.
+      <strong>Annualized ROI</strong>, the compound annual growth rate, is the steady yearly rate that gives the
+      same result: <code>CAGR = (end / start)^(1/t) − 1</code>. Use it to compare investments of different
+      lengths.
     </p>
     <div class="overflow-x-auto">
       <table class="w-full min-w-[480px] border-collapse text-sm">
@@ -58,50 +54,28 @@ import RoiCalculator from '@/components/tools/finance/RoiCalculator.tsx'
         </tbody>
       </table>
     </div>
-    <p>
-      A "100% return" over one year is excellent. Over ten years it is 7.18% a year, below the long-run
-      average of a broad equity index. For this reason, headline ROI figures in marketing material seldom
-      give the holding period.
-    </p>
+    <p>A 100% return over ten years is only 7.18% a year.</p>
 
     <h2>Getting the inputs right</h2>
     <ul>
       <li>
-        Count every cost: purchase commission, exchange fees, spread, legal costs, survey fees, renovation,
-        storage, insurance. For a marketing campaign, count agency fees and staff time as well as media spend.
+        Count every cost: commission, exchange fees, legal costs, survey fees, renovation, storage, insurance.
+        For a marketing campaign, include agency fees and staff time.
       </li>
-      <li>
-        Enter income separately from the final value. Rent and dividends are real returns, even though they
-        never show as a price rise.
-      </li>
-      <li>
-        Use the net sale proceeds. Selling costs come out of the final value, not the starting one.
-      </li>
-      <li>
-        Enter the real holding period. Date mode uses a 365.2425-day year, so leap years do not distort short
-        holds.
-      </li>
+      <li>Enter rent and dividends as income, not in the final value.</li>
+      <li>Use the sale price after selling costs.</li>
     </ul>
 
-    <h2>When ROI is the wrong measure</h2>
+    <h2>When to use another measure</h2>
     <p>
-      ROI assumes one amount in at the start and one amount out at the end. If you added or withdrew money
-      during the period, such as monthly contributions to a fund, staged payments on a property development
-      or a second ad budget halfway through, the timing of those flows changes the true return. Only an
-      internal rate of return (IRR) or money-weighted return handles that correctly. ROI overstates the
-      result when money went in late and understates it when money came out early.
+      If you added or took out money during the period, use the IRR calculator. ROI counts all the money as invested for the whole period.
     </p>
-    <p>
-      ROI also ignores risk. A 12% annualized return from a diversified index and a 12% annualized return
-      from a single speculative holding are different results, and the arithmetic does not show it.
-    </p>
+    <p>ROI does not show risk: two investments with the same return can have very different risks.</p>
 
     <h2>Inflation and tax</h2>
     <p>
-      The figures here are nominal and before tax. For the real return, divide by cumulative inflation over
-      the same period; the inflation calculator gives the factor. For the after-tax return, apply your
-      capital gains and dividend or rental income tax rates to the relevant parts of the profit before you
-      compute ROI.
+      The figures are nominal and before tax. For the real return, divide by the inflation over the same period,
+      which the inflation calculator gives.
     </p>
   </Fragment>
 </ToolLayout>

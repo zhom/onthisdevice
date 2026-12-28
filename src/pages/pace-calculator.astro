@@ -8,38 +8,21 @@ import PaceCalculator from '@/components/tools/health/PaceCalculator.tsx'
   <Fragment slot="explainer">
     <h2>How to use the pace calculator</h2>
     <ol>
+      <li>Choose what to calculate: pace, finish time or distance.</li>
+      <li>Pick a standard distance or enter your own.</li>
+      <li>Enter the other two values.</li>
       <li>
-        Choose what you want to solve for: pace from a distance and time, a finish time from a target
-        pace, or how far you covered at a known pace.
-      </li>
-      <li>
-        Pick a standard distance or enter your own. Metric and imperial paces are shown side by side
-        either way.
-      </li>
-      <li>
-        Fill in the other two values. The results update as you type, so there is no calculate button.
-      </li>
-      <li>
-        Use the split table to plan a race, and the equivalent-times table to see what the performance
-        predicts at other distances.
+        Use the split table to plan a race, and the equivalent-times table to see your time at other distances.
       </li>
     </ol>
 
-    <h2>Pace, speed and how they relate</h2>
-    <p>
-      Pace is time per unit of distance, and speed is distance per unit of time. They are reciprocals.
-      Runners think in pace, because you can hold a target pace.
-    </p>
+    <h2>Pace and speed formulas</h2>
     <ul>
       <li><strong>Pace (min/km) = total time in minutes ÷ distance in km</strong></li>
       <li><strong>Pace (min/mile) = pace per km × 1.609344</strong></li>
       <li><strong>Speed (km/h) = 60 ÷ pace in min/km</strong></li>
       <li><strong>Speed (mph) = 60 ÷ pace in min/mile</strong></li>
     </ul>
-    <p>
-      A quick mental conversion: to go from min/km to min/mile, add about 60 percent. 5:00/km becomes
-      roughly 8:00/mile (exactly 8:03). 6:00/km becomes about 9:39/mile.
-    </p>
 
     <h2>Common pace to speed conversions</h2>
     <div class="overflow-x-auto">
@@ -93,57 +76,40 @@ import PaceCalculator from '@/components/tools/health/PaceCalculator.tsx'
         </tbody>
       </table>
     </div>
-    <p>
-      The pace for a sub-two-hour half marathon and a sub-four-hour marathon is the same: 5:41/km.
-      Sub-1:45 half and sub-3:30 marathon both need 4:58/km. Double the distance at the same pace and
-      the time exactly doubles, which is much harder than it looks.
-    </p>
+    <p>A sub-two-hour half marathon and a sub-four-hour marathon need the same pace, 5:41/km.</p>
 
-    <h2>Predicting race times across distances</h2>
-    <p>
-      Pete Riegel's 1977 formula is the standard method:
-    </p>
+    <h2>Predicting race times</h2>
+    <p>Pete Riegel's 1977 formula:</p>
     <p><strong>T₂ = T₁ × (D₂ ÷ D₁)<sup>1.06</sup></strong></p>
+    <p>With the exponent 1.06, double the distance takes about 4.2 percent more than double the time.</p>
     <p>
-      The exponent of 1.06 makes it realistic. At 1.00, double the distance would double the time. At
-      1.06, double the distance costs about 4.2 percent more than double the time, because pace must
-      drop as distance grows.
-    </p>
-    <p>
-      It works best when the two distances are within a factor of about four, and when you trained for
-      the longer one. A marathon predicted from a 5K on 5K mileage is much too fast: marathon
-      performance depends on fuelling, durability and long-run volume that a 5K cannot measure. A 10K
-      predicted from a half marathon is usually accurate to within a minute.
+      It works best when the two distances are within a factor of about four and you trained for the longer one.
+      A marathon predicted from a 5K without marathon training is much too fast.
     </p>
 
-    <h2>Even splits, negative splits and the wall</h2>
+    <h2>Pacing a race</h2>
     <p>
-      The split table on this page assumes even pacing. That is the correct default: almost all
-      distance world records were set with even or slightly negative splits, and a start that is too
-      fast is the most common reason for a bad race.
+      The split table assumes an even pace. A start that is too fast is the most common reason for a bad race.
     </p>
     <p>
-      A negative split means the second half is faster than the first. In practice, run the first two
-      or three kilometers 5 to 10 seconds per kilometer slower than target, then hold target pace, and
-      use what is left in the last quarter. It feels too slow at the start, but it almost always gives a
-      faster finish time.
+      For a negative split, run the first two or three kilometers 5 to 10 seconds per kilometer slower than
+      target, then hold target pace, and use what is left in the last quarter.
     </p>
     <p>
-      In the marathon, "the wall" at about 30–32 km is mostly glycogen depletion. Even pacing plus 30 to
-      60 g of carbohydrate per hour from the start moves it much later, and often removes it.
+      In a marathon, "the wall" at about 30–32 km comes mostly from empty glycogen stores. Even pacing and 30 to
+      60 g of carbohydrate per hour from the start move it later.
     </p>
 
-    <h2>What moves your real pace</h2>
+    <h2>What changes your pace</h2>
     <ul>
-      <li>Hills: about 12–20 seconds per kilometer slower per 1 percent of uphill gradient, and about half that back on the way down. Rolling courses are always slower than flat ones.</li>
-      <li>Heat: above about 15 °C, expect to lose 2 to 5 percent on marathon pace, more if humidity is high.</li>
-      <li>Wind: a headwind costs much more than the same tailwind gives back. Run behind someone if you can.</li>
-      <li>Altitude: above 1,500 m, endurance pace drops noticeably until you acclimatise, which takes two to three weeks.</li>
-      <li>Surface: trail and soft ground can cost 30 to 60 seconds per kilometer against tarmac at the same effort.</li>
+      <li>
+        Hills: about 12–20 seconds per kilometer slower per 1 percent of uphill, and about half of that back
+        downhill.
+      </li>
+      <li>Heat: above about 15 °C, marathon pace drops by 2 to 5 percent, and more in high humidity.</li>
+      <li>Wind: a headwind costs more than the same tailwind gives back.</li>
+      <li>Altitude: above 1,500 m, endurance pace drops until you adapt, which takes two to three weeks.</li>
+      <li>Surface: trail and soft ground can cost 30 to 60 seconds per kilometer against asphalt.</li>
     </ul>
-    <p>
-      So pace is a plan, not a promise. Run the first half on effort, compare it with the split table,
-      and adjust.
-    </p>
   </Fragment>
 </ToolLayout>

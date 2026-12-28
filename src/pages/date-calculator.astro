@@ -10,41 +10,22 @@ import DateCalculator from '@/components/tools/datetime/DateCalculator.tsx'
     <ol>
       <li>Set the start date. The default is today.</li>
       <li>Choose <strong>Add to date</strong> or <strong>Subtract from date</strong>.</li>
-      <li>
-        Fill in any mix of years, months, weeks and days, or tap a preset such as 30 days or 6 months.
-      </li>
-      <li>
-        Turn on <strong>Business days mode</strong> when the offset must skip weekends, for example for
-        "10 working days from receipt" deadlines.
-      </li>
+      <li>Enter years, months, weeks and days, or tap a preset such as 30 days or 6 months.</li>
+      <li>Turn on <strong>Business days mode</strong> to skip weekends.</li>
     </ol>
+    <p>The steps show each date on the way.</p>
+
+    <h2>The order matters</h2>
     <p>
-      The step-by-step panel shows each intermediate date, so you can see where a month-end clamp or a weekend
-      skip changed the result.
+      Years are applied first, then months, weeks and days. Near a month end, another order can give another
+      date. From 30 January, plus 1 month is 28 February, and one more day is 1 March. But plus 1 day is 31
+      January, and one more month is 28 February.
     </p>
 
-    <h2>The order of operations matters</h2>
+    <h2>Month ends</h2>
     <p>
-      Units are applied largest first: years, then months, then weeks, then days. This is the standard convention,
-      and it matters at month boundaries. From 31 January:
-    </p>
-    <ul>
-      <li>Plus 1 month, then plus 1 day, gives 1 March (28 February, then one day).</li>
-      <li>Plus 1 day, then plus 1 month, also gives 1 March, but only by coincidence.</li>
-      <li>
-        From 30 January the two orders give different results: plus 1 month gives 28 February, and one more day
-        gives 1 March; plus 1 day gives 31 January, and one more month gives 28 February.
-      </li>
-    </ul>
-    <p>
-      Date arithmetic is not associative around month ends, so always state the order. This date calculator applies
-      the standard order and shows it.
-    </p>
-
-    <h2>Month-end clamping</h2>
-    <p>
-      When the target month is too short for the day number, the result is clamped to the last day of that month.
-      Almost all date libraries, spreadsheets and contract drafting conventions do this.
+      When the target month has no such day, the result is the last day of that month. Most date libraries and
+      spreadsheets do the same.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -85,19 +66,17 @@ import DateCalculator from '@/components/tools/datetime/DateCalculator.tsx'
       </table>
     </div>
     <p>
-      The operation is not symmetric: 31 January plus one month is 28 February, but 28 February minus one month is
-      28 January, not 31 January. Clamping cannot be reversed, so calculate long chains of month arithmetic from the
-      original start date, not step by step.
+      You cannot always go back: 31 January plus one month is 28 February, but 28 February minus one month is 28
+      January. For a long chain of months, calculate each date from the original start date.
     </p>
 
     <h2>Business days mode</h2>
     <p>
-      In business-days mode, only Monday to Friday count. The start day itself never counts, so "3 business days
-      from Monday" is Thursday. If the start date is on a weekend, the count starts from the next Monday. Public
-      holidays are not applied here; the business days calculator handles them, with a holiday list you can edit.
+      Only Monday to Friday count, and the start day does not, so 3 business days from Monday is Thursday. From
+      a weekend, the count starts on the next Monday. For public holidays, use the business days calculator.
     </p>
 
-    <h2>Frequently needed offsets</h2>
+    <h2>Common offsets</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -135,8 +114,7 @@ import DateCalculator from '@/components/tools/datetime/DateCalculator.tsx'
       </table>
     </div>
     <p>
-      Rules given in days almost always exclude the start date. When a rule says "within X days of", read the
-      source carefully: some count clear days, some count business days.
+      Rules given in days usually exclude the start date. Check if a rule counts calendar days or business days.
     </p>
   </Fragment>
 </ToolLayout>
