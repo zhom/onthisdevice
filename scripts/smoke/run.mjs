@@ -126,6 +126,15 @@ const OVERRIDES = {
   'octal-to-text': ['octal.txt'],
   'decimal-to-text': ['decimal.txt'],
   'json-unescape': ['escaped.txt'],
+  'qr-code-scanner': ['code.png', 'code-2.png'],
+  'barcode-scanner': ['code.png', 'code-2.png'],
+  'unzip-files': ['sample.zip'],
+  'har-sanitizer': ['sample.har'],
+  'compare-pdf': ['sample.pdf', 'sample-2.pdf'],
+  'add-audio-to-video': ['sample.mp4', 'sample.mp3'],
+  'remove-silence-from-audio': ['pause.wav'],
+  'csv-viewer': ['sample.csv'],
+  'merge-csv-files': ['sample.csv', 'sample.tsv'],
 }
 const OVERRIDE_RULES = [
   [/^xml-(?!unescape)/, 'sample.xml'],
@@ -472,6 +481,17 @@ const SCENARIOS = {
   'annotate-pdf': (page) => placeMark(page),
   'edit-pdf': (page) => placeMark(page),
   'add-image-to-pdf': (page) => placeMark(page, { image: true }),
+  'encrypt-file': async (page) => {
+    await page.getByLabel('Password', { exact: true }).fill('correct horse battery')
+    await page.getByLabel('The same password again').fill('correct horse battery')
+  },
+  'compare-pdf': (page) => page.getByRole('button', { name: 'Make a PDF report' }).click({ timeout: 30_000 }),
+  // Two codes give a list to download.
+  'qr-code-scanner': (page) => page.locator('[data-code-kind]').nth(1).waitFor({ timeout: 20_000 }),
+  'barcode-scanner': (page) => page.locator('[data-code-kind]').nth(1).waitFor({ timeout: 20_000 }),
+  // The viewer offers a file only for a search or a sort.
+  'csv-viewer': (page) => page.locator('#tool input[type="search"]').fill('a'),
+  'shift-subtitles': (page) => page.getByRole('button', { name: '+1 s' }).click(),
 }
 
 /** Pages without a file input: a quick check that they compute something. */
@@ -518,6 +538,11 @@ const INTERACTIVE = {
 const VIEW_OUTPUT = {
   'xml-viewer': /well-formed/i,
   'bpm-counter': /\d BPM|No steady beat/,
+  // The sample video is smaller than every limit.
+  'compress-video-to-size': /already fits/,
+  'compress-video-to-8mb': /already fits/,
+  'compress-video-to-10mb': /already fits/,
+  'compress-video-to-25mb': /already fits/,
 }
 
 /** Horizontal overflow and (in --mobile) inputs that make iOS zoom. */
@@ -607,7 +632,7 @@ async function testTool(context, tool) {
       // Inputs are queried again after every feed: a dropzone often re-renders
       // (or disappears) once it has a file, which shifts the indexes.
       for (let round = 0; round < Math.min(initial, 2); round++) {
-        const input = await page.$('input[type="file"]:not([data-smoke-fed])')
+        const input = await page.$('input[type="file"]:not([data-smoke-fed]):not([webkitdirectory])')
         if (!input) break
         await input.evaluate((el) => el.setAttribute('data-smoke-fed', ''))
         const accept = (await input.getAttribute('accept')) ?? ''

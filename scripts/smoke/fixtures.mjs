@@ -396,5 +396,7 @@ ff(...TONE, '-c:a', 'wmav2', out('sample.wma'))
   }
 }
 
+await import('./fixtures-files.mjs')
+
 const files = fs.readdirSync(OUT).sort()
 console.log(`${files.length} fixtures in ${path.relative(process.cwd(), OUT)}:`, files.join(' '))
