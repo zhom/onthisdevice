@@ -1,6 +1,7 @@
 import * as React from 'react'
 import * as SliderPrimitive from '@radix-ui/react-slider'
 
+import { direction } from '@/lib/i18n/text'
 import { cn } from '@/lib/utils'
 
 function Slider({
@@ -24,7 +25,7 @@ function Slider({
   )
 
   return (
-    <SliderPrimitive.Root
+    <SliderPrimitive.Root dir={direction()}
       data-slot="slider"
       defaultValue={defaultValue}
       value={value}

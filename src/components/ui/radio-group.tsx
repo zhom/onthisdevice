@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 import { CircleIcon } from 'lucide-react'
 
+import { direction } from '@/lib/i18n/text'
 import { cn } from '@/lib/utils'
 
 function RadioGroup({
@@ -9,7 +10,7 @@ function RadioGroup({
   ...props
 }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
   return (
-    <RadioGroupPrimitive.Root
+    <RadioGroupPrimitive.Root dir={direction()}
       data-slot="radio-group"
       className={cn('grid gap-3', className)}
       {...props}

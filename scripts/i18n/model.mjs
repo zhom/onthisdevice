@@ -71,42 +71,44 @@ export function fault(source, target, locale) {
   return null
 }
 
-/**
- * One request. `items` is an array of texts; the answer has the same order, with undefined where
- * the model gave nothing usable.
- */
-export async function ask({ locale, items, where, terms, model = MODEL, effort = 'low', key = process.env.OPENROUTER_ONTHISDEVICE_KEY, signal }) {
-  const body = {
-    model,
-    messages: [
-      { role: 'system', content: systemPrompt(locale) },
-      { role: 'user', content: JSON.stringify({ in: where, ...(terms && Object.keys(terms).length ? { terms } : {}), items: Object.fromEntries(items.map((t, i) => [i, t])) }) },
-    ],
-    response_format: { type: 'json_object' },
-    reasoning: { effort },
-    temperature: 0.2,
-    provider: { data_collection: 'deny' },
-    usage: { include: true },
-  }
+/** One request that answers with a JSON object. */
+export async function complete({ model, system, user, effort = 'low', key = process.env.OPENROUTER_ONTHISDEVICE_KEY, signal }) {
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    body: JSON.stringify({
+      model,
+      messages: [
+        { role: 'system', content: system },
+        { role: 'user', content: user },
+      ],
+      response_format: { type: 'json_object' },
+      reasoning: { effort },
+      temperature: 0.2,
+      provider: { data_collection: 'deny' },
+      usage: { include: true },
+    }),
     signal,
   })
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`), { status: res.status })
   const data = await res.json()
   const text = data.choices?.[0]?.message?.content ?? ''
-  let out = {}
+  let json = {}
   try {
-    out = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
-    if (out.items && typeof out.items === 'object') out = out.items
+    json = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
+    if (json.items && typeof json.items === 'object') json = json.items
   } catch {
-    /* cut off or not JSON: every item counts as missing and is asked again */
+    /* cut off or not JSON: the caller sees an empty answer */
   }
-  return {
-    answers: items.map((_, i) => (out[i] !== null && typeof out[i] === 'object' ? JSON.stringify(out[i]) : out[i])),
-    cost: data.usage?.cost ?? 0,
-    tokens: data.usage?.completion_tokens ?? 0,
-  }
+  return { json, cost: data.usage?.cost ?? 0, tokens: data.usage?.completion_tokens ?? 0 }
+}
+
+/**
+ * Translates an array of texts. The answer has the same order, with undefined where the model
+ * gave nothing usable.
+ */
+export async function ask({ locale, items, where, terms, model = MODEL, effort, signal }) {
+  const user = JSON.stringify({ in: where, ...(terms && Object.keys(terms).length ? { terms } : {}), items: Object.fromEntries(items.map((t, i) => [i, t])) })
+  const { json, cost, tokens } = await complete({ model, system: systemPrompt(locale), user, effort, signal })
+  return { answers: items.map((_, i) => (json[i] !== null && typeof json[i] === 'object' ? JSON.stringify(json[i]) : json[i])), cost, tokens }
 }

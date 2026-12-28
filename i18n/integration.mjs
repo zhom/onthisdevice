@@ -55,7 +55,7 @@ export default function i18n() {
       const t = say(text)
       if (t !== undefined && t !== text) tools[text] = t
     }
-    const b = { say, tools, keywords: loadKeywords(locale.code, root), page: { prefix: `/${locale.code}`, intl: locale.intl, messages: tools } }
+    const b = { say, tools, keywords: loadKeywords(locale.code, root), page: { prefix: `/${locale.code}`, intl: locale.intl, dir: locale.dir, messages: tools } }
     books.set(locale.code, b)
     return b
   }

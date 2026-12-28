@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import './motion.css';
 @import './explainer.css';
+@import './languages.css';
 
 @custom-variant dark (&:is(.dark *));
 

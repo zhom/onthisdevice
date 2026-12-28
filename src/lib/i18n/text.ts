@@ -13,6 +13,8 @@ export interface PageMessages {
   prefix: string
   /** Tag for Intl. */
   intl: string
+  /** Reading direction. */
+  dir?: 'ltr' | 'rtl'
   messages: Record<string, string>
 }
 
@@ -57,6 +59,11 @@ export function d<T>(value: T): T {
 /** Locale for numbers and dates: the page's language, or what the code asked for on English pages. */
 export function l(asked?: string): string | undefined {
   return current().intl || asked
+}
+
+/** Reading direction of the page, for components that handle arrow keys and positions. */
+export function direction(): 'ltr' | 'rtl' {
+  return current().dir ?? 'ltr'
 }
 
 /** Address of another page of the site, in the page's language. */
