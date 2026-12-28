@@ -8,6 +8,7 @@
  * (`translatePage`).
  */
 import { inLocale, splitPath } from '../src/lib/i18n/locales.ts'
+import { isProse } from './ast.mjs'
 import { parseMessage } from '../src/lib/i18n/messages.ts'
 
 const LETTER = /\p{L}/u
@@ -193,6 +194,19 @@ const everyScript = (node, fn) => {
 const STAND_IN = '1,234'
 const toolCount = (html) => /aria-label="Search ([\d,]+) tools"/.exec(html)?.[1] ?? null
 
+/** Texts that a page hands to a tool, such as a hint: strings in the island's own props. */
+function handedOver(node, say) {
+  if (node.tag === 'astro-island') {
+    const visit = (v) => {
+      if (typeof v === 'string') {
+        if (isProse(v)) say(v)
+      } else if (v && typeof v === 'object') Object.values(v).forEach(visit)
+    }
+    visit(JSON.parse(getAttr(node.open, 'props') ?? '{}'))
+  }
+  for (const c of node.children ?? []) handedOver(c, say)
+}
+
 /** Messages of an English page. */
 export function collect(html) {
   const found = new Set()
@@ -205,6 +219,7 @@ export function collect(html) {
   const tree = parse(html)
   walk(tree, say)
   attributes(tree, say)
+  handedOver(tree, say)
   everyScript(tree, (s) => {
     if (s.open.includes('application/ld+json')) structured(s.children[0].raw, say, (u) => u, 'en')
   })

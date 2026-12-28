@@ -130,7 +130,7 @@ export function FileDropzone({
       : multiple
         ? 'Release to add the files'
         : 'Release to add the file'
-    : (title ?? (multiple ? 'Drop files here' : 'Drop a file here'))
+    : d(title ?? (multiple ? 'Drop files here' : 'Drop a file here'))
   const subtitle = isDragging ? 'It stays in this tab. Nothing is uploaded.' : hint && !compact ? hint : null
   // Phones cannot drop: "Drop photos here" reads "Add photos" there.
   const touchHeading = isDragging ? heading : /^Drop /.test(heading) ? heading.replace(/^Drop /, 'Add ').replace(/ here\.?$/, '') : multiple ? 'Add files' : 'Add a file'

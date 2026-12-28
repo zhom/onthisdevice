@@ -72,9 +72,10 @@ function jsxText(raw) {
 export function isProse(s) {
   if (s.length > 900 || !LETTER.test(s)) return false
   const text = s.trim()
-  if (/^(?:https?:|data:|blob:|[./#@]|--|&|<)/.test(text) || /[{}<>;]|=>|\\|^\w+\(|\$\{/.test(text)) return false
+  if (/^(?:https?:|data:|blob:|[./#@]|--|&|<)/.test(text) || /[{}<>]|;(?!\s)|=>|\\|^\w+\(|\$\{/.test(text)) return false
   if (!/\s/.test(text)) return /^\p{Lu}[\p{Ll}\p{M}]{2,}[.:!?…]?$/u.test(text) || /^\p{Lu}[\p{Ll}]+(?:-\p{L}+)+$/u.test(text)
   const words = text.split(/\s+/)
+  if (words.length > 3 && /[\p{L}\d)”][.!?]$/u.test(text)) return true
   // Class lists and CSS values: every word is lowercase and most have a dash, a colon or a digit.
   if (words.every((w) => /^[a-z0-9\-:/[\].,()%#_!*]+$/.test(w)) && words.filter((w) => /[-:[\]_#]|\d/.test(w)).length >= words.length / 2) return false
   return words.some((w) => /^[("“‘]?\p{L}[\p{L}’'-]*[)"”’.,:;!?…]*$/u.test(w) && w.length > 1)

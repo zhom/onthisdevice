@@ -44,7 +44,7 @@ eq('nothing inside code or translate="no"', texts('const A = () => <div><code>So
 eq('data under a slug belongs to that tool', transform('t.ts', "const S = [{ slug: 'merge-pdf', label: 'Merge them' }]", { slugs: new Set(['merge-pdf']) }).messages, [{ text: 'Merge them', kind: 'data', slug: 'merge-pdf' }])
 const formats = (code) => transform('t.ts', `const f = (n, d) => ${code}`).code.replace(/^import[^;]*;/, '').replace(/^const f = \(n, d\) => /, '')
 eq('numbers and dates follow the page', ["n.toLocaleString('en-US', { x: 1 })", 'n.toLocaleString()', 'n.toLocaleString(LOCALE)', "new Intl.DateTimeFormat('en-GB', {}).format(d)", "n.toLocaleString('de')", "new Intl.DateTimeFormat('en-US', {}).formatToParts(d)"].map(formats), ["n.toLocaleString(__l('en-US'), { x: 1 })", 'n.toLocaleString(__l())', 'n.toLocaleString(__l(LOCALE))', "new Intl.DateTimeFormat(__l('en-GB'), {}).format(d)", "n.toLocaleString('de')", "new Intl.DateTimeFormat('en-US', {}).formatToParts(d)"])
-for (const [text, want] of [['flex items-center gap-2', false], ['Medium', true], ['auto', false], ['image/png', false], ['Drop a file here', true], ['https://a.b/c', false], ['principal, interest and tax', true], ['0 1px 2px rgb(0 0 0)', false]]) eq(`prose: ${text}`, isProse(text), want)
+for (const [text, want] of [['flex items-center gap-2', false], ['Medium', true], ['auto', false], ['image/png', false], ['Drop a file here', true], ['https://a.b/c', false], ['principal, interest and tax', true], ['0 1px 2px rgb(0 0 0)', false], ['Fixed rates on both loans; no taxes', true], ['930, 9:30, 9.30am and 9 30 are the same time.', true], ['color:red;margin:0', false]]) eq(`prose: ${text}`, isProse(text), want)
 
 /* ── the rewritten code runs, in English and in another language ── */
 const source = `
@@ -97,6 +97,7 @@ const found = collect(page)
 eq('one message per sentence', found.includes('Merge <0>two</0> files & more, see <1>Split PDF</1>.'), true)
 eq('separate boxes are separate messages', [found.includes('Name'), found.some((m) => m.includes('42'))], [true, false])
 eq('the number of tools is a stand-in', found.includes('1,234 free tools.'), true)
+eq('texts handed to a tool are found', collect('<astro-island props="{&quot;hint&quot;:[0,&quot;WebM video or audio&quot;],&quot;slug&quot;:[0,&quot;webm-to-mp3&quot;]}"></astro-island>'), ['WebM video or audio'])
 eq('tools and code are left out', found.some((m) => /tool$|code/.test(m)), false)
 const messages = { 'Merge <0>two</0> files & more, see <1>Split PDF</1>.': 'Mira <1>Dividir PDF</1> y une <0>dos</0> archivos < 3 & más.', '1,234 free tools.': '1.234 herramientas gratis.', 'Merge PDF': 'Unir PDF' }
 const missing = []
