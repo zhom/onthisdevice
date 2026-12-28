@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import BingoCardGenerator from '@/components/tools/maker/BingoCardGenerator.tsx'
+---
+
+<ToolLayout slug="bingo-card-generator">
+  <BingoCardGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>Number bingo</h2>
+    <p>
+      The caller draws numbers from 1 to 75, and the players mark them. Five in a row wins: across, down or diagonal. The
+      middle is free. Every card has a small number in the corner, so you can note which card won and check it against
+      the called numbers.
+    </p>
+
+    <h2>Word bingo</h2>
+    <p>
+      Write words or short phrases, one per line. This works for vocabulary in school, for a baby shower or for a long
+      meeting. The text shrinks until it fits its box, so keep each entry under about 25 characters. With 30 entries on
+      5 × 5 cards, someone wins quickly. With 60 entries, a round takes about twice as long.
+    </p>
+
+    <h2>Print and cut</h2>
+    <p>
+      Two cards per page use the paper in landscape. Four cards per page are fine for adults and too small for young
+      children. Use thick paper if you want to mark the cards with coins or beans and use them again.
+    </p>
+  </Fragment>
+</ToolLayout>

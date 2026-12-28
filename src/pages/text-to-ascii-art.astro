@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import TextToAsciiArt from '@/components/tools/maker/TextToAsciiArt.tsx'
+---
+
+<ToolLayout slug="text-to-ascii-art">
+  <TextToAsciiArt client:load />
+  <Fragment slot="explainer">
+    <h2>How to make a text banner</h2>
+    <p>
+      Write a short text and pick a style. The previews show the first letters of your own text. Then copy the result or
+      save it as a file in UTF-8. For the top of a source file, choose the comment style of your language, and every
+      line gets the right sign in front.
+    </p>
+
+    <h2>Where it works</h2>
+    <ul>
+      <li>Terminals and shell scripts, for example as a message at login</li>
+      <li>README files, inside a code block</li>
+      <li>Comments that split a long file into parts</li>
+      <li>Chats that support code blocks</li>
+    </ul>
+
+    <h2>Common problems</h2>
+    <p>
+      Social networks use fonts with different letter widths and remove repeated spaces, so only the Braille style
+      has a chance there. If the art looks torn, the window is narrower than the longest line. Lower the number of columns
+      or choose a smaller style: "Half blocks" needs half the width of "Blocks", and "Braille dots" a quarter.
+    </p>
+  </Fragment>
+</ToolLayout>

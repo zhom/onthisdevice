@@ -319,6 +319,218 @@ for (const t of tools) {
   })
 }
 
+/* ── makers ─────────────────────────────────────────────────── */
+{
+  let seed = 7
+  const pick = (n) => (seed = (seed * 48271) % 2147483647) % n
+  const shuffle = (a) => {
+    const out = [...a]
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = pick(i + 1)
+      ;[out[i], out[j]] = [out[j], out[i]]
+    }
+    return out
+  }
+  const { PDFDocument } = await import('pdf-lib')
+  const pdfPages = async (b) => (await PDFDocument.load(b.bytes)).getPages()
+
+  const w = await import(`${T}/maker/wheel-math.ts`)
+  await test('wheel: stops inside the chosen slice after the full turns', () => {
+    for (const n of [1, 2, 3, 7, 100, 500])
+      for (let i = 0; i < n; i += Math.max(1, Math.floor(n / 9)))
+        for (const inside of [0, 0.5, 0.999]) {
+          const to = w.stopAt(0.37, i, n, 5, inside)
+          assert.equal(w.sliceAt(to, n), i, `${n} ${i} ${inside}`)
+          assert.ok(to - 0.37 >= 5 && to - 0.37 < 7)
+        }
+    assert.deepEqual(w.parseNames('a\n\n b \n'), ['a', 'b'])
+    assert.deepEqual(w.parseNames('a, b; c'), ['a', 'b', 'c'])
+    assert.equal(w.spinEase(1), 1)
+  })
+
+  const inv = await import(`${T}/maker/invoice.ts`)
+  const base = { items: [], currency: 'USD', inclusive: false, discount: '', discountKind: 'percent', shipping: '', paid: '' }
+  const item = (id, qty, price, tax = '0', text = 'Item') => ({ id, qty, price, tax, text })
+  await test('invoice: read amounts', () => {
+    for (const [t, v] of [['1,234.5', '1234.5'], ['1.234,50', '1234.5'], ['1234,5', '1234.5'], ['1,234', '1234'], ['12 000', '12000'], ['', '0'], ['.5', '0.5'], ["1'000.25", '1000.25'], ['-3', '-3']]) assert.equal(inv.readAmount(t).toString(), v, t)
+    for (const t of ['x', '1.2.3', '5%']) assert.equal(inv.readAmount(t), null, t)
+  })
+  await test('invoice: totals', () => {
+    const t = inv.totals({ ...base, items: [item(1, '3', '19.99', '20'), item(2, '1.5', '80', '5'), item(3, '1', '10')], discount: '10', shipping: '5', paid: '50' })
+    assert.equal(t.subtotal.toFixed(2), '189.97')
+    assert.equal(t.discount.toFixed(2), '19.00')
+    assert.deepEqual(t.taxes.map((x) => [x.rate.toString(), x.tax.toFixed(2)]), [['5', '5.40'], ['20', '10.79']])
+    assert.equal(t.total.toFixed(2), '192.16')
+    assert.equal(t.due.toFixed(2), '142.16')
+    const g = inv.totals({ ...base, inclusive: true, items: [item(1, '1', '120', '20')] })
+    assert.deepEqual([g.total.toFixed(2), g.taxes[0].tax.toFixed(2), g.taxes[0].base.toFixed(2)], ['120.00', '20.00', '100.00'])
+    const yen = inv.totals({ ...base, currency: 'JPY', items: [item(1, '3', '33.4', '10')] })
+    assert.equal(yen.total.toFixed(0), '110')
+    assert.deepEqual(inv.totals({ ...base, items: [item(4, 'x', '1')] }).bad, ['qty-4'])
+    const all = inv.totals({ ...base, discountKind: 'amount', discount: '500', items: [item(1, '1', '20', '10')] })
+    assert.equal(all.total.toFixed(2), '0.00')
+  })
+  await test('invoice: PDF over several pages keeps every line', async () => {
+    const items = Array.from({ length: 70 }, (_, i) => item(i + 1, '2', '9.95', '7', `Work package ${i + 1} with a longer description that needs more than one line in the table`))
+    const b = await inv.invoicePdf({ ...base, title: 'Invoice', number: '7', date: '2026-12-28', due: '', from: 'Me\nStreet', to: 'You', items, taxName: 'VAT', notes: 'Thanks', payment: 'IBAN', paper: 'a4' }, null)
+    const pages = await pdfPages(b)
+    assert.ok(pages.length >= 3 && pages.length <= 5, `${pages.length} pages`)
+    assert.equal(b.pictured, false)
+    near(pages[0].getWidth(), 595.28, 0.01)
+  })
+
+  const cal = await import(`${T}/maker/calendar.ts`)
+  await test('calendar: weeks and ISO week numbers', () => {
+    for (const [y, m, d, wk] of [[2026, 0, 1, 1], [2027, 0, 1, 53], [2026, 11, 31, 53], [2024, 11, 30, 1], [2021, 0, 3, 53], [2025, 5, 15, 24]]) assert.equal(cal.isoWeek(y, m, d), wk, `${y}-${m + 1}-${d}`)
+    assert.equal(cal.usWeek(2026, 0, 3), 1)
+    assert.equal(cal.usWeek(2026, 0, 4), 2)
+    for (let y = 2020; y < 2032; y++)
+      for (let m = 0; m < 12; m++)
+        for (const f of [0, 1, 6]) {
+          const weeks = cal.monthWeeks(y, m, f)
+          const days = weeks.flat().filter((d) => d.inside)
+          assert.equal(days.length, new Date(Date.UTC(y, m + 1, 0)).getUTCDate())
+          for (const wk of weeks) assert.equal(new Date(Date.UTC(wk[0].year, wk[0].month, wk[0].day)).getUTCDay(), f)
+          assert.ok(weeks.every((wk) => wk.some((d) => d.inside)))
+        }
+    const own = cal.parseDates('12-25 Christmas\n2027-03-14 Trip\n13-01 no\n02-29 Leap\nhello')
+    assert.equal(own.dates.length, 3)
+    assert.deepEqual(own.bad, ['13-01 no', 'hello'])
+    assert.deepEqual(cal.dayNames(1, 'en', 'short').slice(0, 2), ['Mon', 'Tue'])
+  })
+  await test('calendar: PDF', async () => {
+    const o = { kind: 'month', year: 2026, month: 10, months: 3, first: 1, weekNumbers: true, neighbors: true, language: 'en', paper: 'letter', landscape: true, dates: cal.parseDates('12-25 Christmas').dates }
+    const pages = await pdfPages(await cal.calendarPdf(o))
+    assert.equal(pages.length, 3)
+    assert.equal(pages[0].getWidth(), 792)
+    assert.equal((await pdfPages(await cal.calendarPdf({ ...o, kind: 'year', landscape: false, language: 'fr' }))).length, 1)
+  })
+
+  const g = await import(`${T}/maker/graphpaper.ts`)
+  await test('graph paper: every pattern stays in its box, squares have the true size', async () => {
+    for (const pattern of ['grid', 'engineering', 'dots', 'lines', 'iso', 'hex', 'music', 'polar', 'semilog', 'loglog']) {
+      const d = g.patternOf({ pattern, step: 5 }, 28, 28, 584, 764)
+      assert.ok(d.lines.length + d.dots.length > 10, pattern)
+      for (const l of d.lines) assert.ok(l[0] >= 27.9 && l[2] <= 584.1 && Math.min(l[1], l[3]) >= 27.9 && Math.max(l[1], l[3]) <= 764.1 && l.every((v) => typeof v === 'boolean' || Number.isFinite(v)), `${pattern} ${l}`)
+      for (const c of d.circles) assert.ok(c[0] - c[2] >= 27.9 && c[1] + c[2] <= 764.1, pattern)
+    }
+    const grid = g.patternOf({ pattern: 'grid', step: 5 }, 0, 0, 300, 300)
+    const xs = grid.lines.filter((l) => l[0] === l[2]).map((l) => l[0])
+    near(xs[1] - xs[0], (5 * 72) / 25.4, 1e-9)
+    const b = await g.graphPdf({ pattern: 'grid', paper: 'a4', landscape: false, step: 5, margin: 10, ink: 0.4, weight: 0.4, pages: 20 })
+    assert.equal((await pdfPages(b)).length, 20)
+    assert.ok(b.bytes.length < 40_000, `${b.bytes.length} bytes`)
+  })
+
+  const ws = await import(`${T}/maker/wordsearch.ts`)
+  await test('word search: every word is there once, also in other scripts', () => {
+    const lists = [
+      ['mountain', 'river', 'forest', 'island', 'desert', 'volcano', 'glacier', 'canyon', 'beach', 'valley', 'meadow', 'waterfall'],
+      ['ice cream', 'Müller', 'co-op', 'level', 'noon'],
+      ['Москва', 'Берлин', 'Париж', 'Лондон'],
+      ['שלום', 'תודה', 'בוקר'],
+    ]
+    for (const list of lists)
+      for (const o of [{ diagonal: true, backward: true }, { diagonal: false, backward: false }])
+        for (let i = 0; i < 12; i++) {
+          const p = ws.makePuzzle(list, { size: 0, ...o }, pick)
+          assert.deepEqual(p.left, [])
+          assert.equal(p.grid.length, p.size)
+          assert.ok(p.grid.every((r) => r.length === p.size && r.every(Boolean)))
+          for (const x of p.placed) {
+            assert.deepEqual(x.letters.map((_, k) => p.grid[x.row + x.dr * k][x.col + x.dc * k]), x.letters)
+            assert.equal(ws.countWord(p.grid, x.letters), 1, x.text)
+          }
+        }
+    assert.deepEqual(ws.parseWords('a\ncat, Cat; dog'), ['cat', 'dog'])
+    const full = ws.makePuzzle(lists[0], { size: 5, diagonal: true, backward: true }, pick)
+    assert.ok(full.left.includes('mountain') && full.left.includes('waterfall'))
+  })
+  await test('word search: 60 words in under a second, PDF with solution', async () => {
+    const words = Array.from({ length: 60 }, (_, i) => `W${String.fromCharCode(65 + (i % 26))}${String.fromCharCode(65 + ((i * 7) % 26))}${'KLMNOPQR'.slice(i % 5, (i % 5) + 4)}${i > 25 ? 'X' : ''}${i > 51 ? 'Y' : ''}`)
+    const t0 = performance.now()
+    const p = ws.makePuzzle(words, { size: 0, diagonal: true, backward: true }, pick)
+    assert.ok(performance.now() - t0 < 1000)
+    assert.deepEqual(p.left, [])
+    assert.equal((await pdfPages(await ws.wordSearchPdf(p, { title: 'T', paper: 'a4', solution: true, solutionTitle: '(solution)' }))).length, 2)
+  })
+
+  const bi = await import(`${T}/maker/bingo.ts`)
+  await test('bingo: columns, free cell, different cards', async () => {
+    const cards = bi.makeCards({ kind: 'numbers', size: 5, count: 200, free: true, words: [] }, shuffle)
+    assert.equal(new Set(cards.map((c) => c.flat().join())).size, 200)
+    for (const c of cards) {
+      assert.equal(c[2][2], null)
+      c.forEach((r) => r.forEach((v, i) => v === null || assert.ok(Number(v) > i * 15 && Number(v) <= i * 15 + 15)))
+      assert.equal(new Set(c.flat()).size, 25)
+    }
+    assert.throws(() => bi.makeCards({ kind: 'words', size: 3, count: 1, free: false, words: ['a'] }, shuffle), /at least 9/)
+    assert.throws(() => bi.makeCards({ kind: 'words', size: 3, count: 999999, free: false, words: [...'abcdefghi'].slice(0, 9) }, () => [...'abcdefghi']), /not enough words/)
+    assert.equal((await pdfPages(await bi.bingoPdf(cards.slice(0, 10), 'numbers', { title: 'Bingo', freeText: 'FREE', paper: 'letter', perPage: 4, number: 'Card' }))).length, 3)
+  })
+
+  const sa = await import(`${T}/maker/santa.ts`)
+  await test('secret santa: rules, impossible draws, fair result', () => {
+    const count = new Map()
+    for (let i = 0; i < 9000; i++) {
+      const { to } = sa.drawSanta(4, () => true, pick)
+      assert.ok(to.every((t, k) => t !== k) && new Set(to).size === 4)
+      count.set(to.join(), (count.get(to.join()) ?? 0) + 1)
+    }
+    // Four people have 9 draws without a self-match; each must come up about 1000 times.
+    assert.equal(count.size, 9)
+    for (const n of count.values()) assert.ok(n > 850 && n < 1150, String([...count.values()]))
+    assert.equal(sa.drawSanta(3, (a, b) => !(a === 0 && b === 1) && !(a === 0 && b === 2), pick), null)
+    assert.equal(sa.drawSanta(1, () => true, pick), null)
+    // Ten couples: nobody draws the partner.
+    const c = sa.drawSanta(20, (a, b) => a >> 1 !== b >> 1, pick)
+    assert.ok(c.to.every((t, k) => t >> 1 !== k >> 1))
+    // Exactly one draw is allowed, a circle of 30.
+    const one = sa.drawSanta(30, (a, b) => b === (a + 1) % 30, pick)
+    assert.ok(one.to.every((t, k) => t === (k + 1) % 30))
+    const t = { giver: 'Zoë', taker: 'Дмитрий 🎁', note: 'max $20' }
+    const code = sa.encodeTicket(t, (n) => crypto.getRandomValues(new Uint8Array(n)))
+    assert.ok(/^[\w-]+$/.test(code))
+    assert.deepEqual(sa.decodeTicket(code), t)
+    assert.equal(sa.decodeTicket(code.slice(0, -4)), null)
+  })
+
+  const iv = await import(`${T}/maker/invisible.ts`)
+  await test('hidden characters', () => {
+    const r = iv.findHidden('a\u200bb\u00a0c\u3164\n\u200b')
+    assert.equal(r.clean, 'ab c\n')
+    assert.deepEqual(r.found[0], { code: 0x200b, name: 'Zero-width space', count: 2 })
+    assert.equal(r.found.reduce((a, f) => a + f.count, 0), 4)
+    assert.equal(iv.findHidden('plain text, 日本語').found.length, 0)
+    for (const b of iv.BLANKS) assert.ok(iv.hiddenName(b.code))
+  })
+
+  const aa = await import(`${T}/maker/asciiart.ts`)
+  await test('ASCII art', () => {
+    assert.deepEqual(aa.drawable('é—ß😀'), { text: 'e-ss', missing: ['😀'] })
+    const hash = aa.asciiArt('I', 'hash').split('\n')
+    assert.equal(hash.length, 7)
+    assert.equal(hash[0], '##########')
+    assert.equal(hash[1], '    ##')
+    for (const s of aa.STYLES) {
+      const art = aa.asciiArt('Hello world, it works', s.value, 80)
+      assert.ok(Math.max(...art.split('\n').map((l) => [...l].length)) <= 86, s.value)
+      if (s.value === 'hash' || s.value === 'slant') assert.ok(/^[\x20-\x7e\n]*$/.test(art))
+    }
+    assert.equal(aa.asciiArt('.', 'outline').split('\n').at(-1).trim(), '└─────┘')
+    assert.ok(aa.asComment('a\nb', 'block').startsWith('/*\n * a'))
+  })
+  const pa = await import(`${T}/maker/paper.ts`)
+  await test('text wrap', () => {
+    const m = (t) => t.length
+    assert.deepEqual(pa.wrapText('one two three', 7, m), ['one two', 'three'])
+    assert.deepEqual(pa.wrapText('abcdefghij', 4, m), ['abcd', 'efgh', 'ij'])
+    assert.deepEqual(pa.wrapText('a\n\nb', 4, m), ['a', '', 'b'])
+    assert.equal(pa.defaultPaper('en-US'), 'letter')
+    assert.equal(pa.defaultPaper('de-DE'), 'a4')
+  })
+}
+
 /* ── more engines ───────────────────────────────────────────── */
 
 console.log(`device tools: ${passed} passed, ${failed} failed`)

@@ -1,0 +1,34 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import PrintableCalendar from '@/components/tools/maker/PrintableCalendar.tsx'
+---
+
+<ToolLayout slug="printable-calendar">
+  <PrintableCalendar client:load />
+  <Fragment slot="explainer">
+    <h2>Two layouts</h2>
+    <p>
+      "One month per page" gives large boxes to write in and shows your own dates inside them. "Year on one page" shows all
+      twelve months in small type and marks your dates with a black circle. Both fit Letter, A4 and larger paper.
+    </p>
+
+    <h2>Add your own dates</h2>
+    <p>
+      Write one date per line, first the month and then the day: <code>06-21 Anna's birthday</code>. This line repeats every
+      year. With a year in front, <code>2027-06-21 Exam</code>, it appears once. A long text breaks into several lines in
+      its box, and a text that does not fit is cut at the bottom.
+    </p>
+
+    <h2>Languages and scripts</h2>
+    <p>
+      The names of the months and days come from your browser, in 31 languages. The calendar is always the Gregorian one.
+      For languages that do not use the Latin alphabet, the text goes into the PDF as a sharp picture.
+    </p>
+
+    <h2>Paper</h2>
+    <p>
+      The first choice follows your region: Letter in North America, A4 in most other places. If the printer leaves a
+      wide white border, look for the wrong paper size in the print window.
+    </p>
+  </Fragment>
+</ToolLayout>

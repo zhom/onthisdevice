@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import WordSearchGenerator from '@/components/tools/maker/WordSearchGenerator.tsx'
+---
+
+<ToolLayout slug="word-search-generator">
+  <WordSearchGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>How to make a puzzle</h2>
+    <ol>
+      <li>Write a title and your words, one per line.</li>
+      <li>Choose the directions. Without diagonal and backward words, the puzzle suits young children.</li>
+      <li>Press "New arrangement" until you like the grid, then download the PDF.</li>
+    </ol>
+    <p>The second page shows the solution. Print only page 1 for the class.</p>
+
+    <h2>Easy or hard</h2>
+    <p>
+      The difficulty comes from the directions first, then from the size. A larger grid has more filler. Words with
+      the same letters, such as "stone" and "notes", also slow people down. The filler uses letters from your words
+      more often than others, so rare letters do not give a word away.
+    </p>
+
+    <h2>Limits</h2>
+    <p>
+      Words with one letter are left out, and a word that is there twice counts once. If you set a size that is too
+      small, the page lists the words that found no room. For Hebrew and Arabic the words can run in both
+      directions, and Arabic letters appear in their separate form.
+    </p>
+  </Fragment>
+</ToolLayout>

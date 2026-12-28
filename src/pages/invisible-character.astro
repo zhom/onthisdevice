@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import InvisibleCharacter from '@/components/tools/maker/InvisibleCharacter.tsx'
+---
+
+<ToolLayout slug="invisible-character">
+  <InvisibleCharacter client:load />
+  <Fragment slot="explainer">
+    <h2>How to use a blank character</h2>
+    <p>
+      Press "Copy character" and paste it where you want the empty text: a player name, a status, a message or a caption.
+      Some fields need more than one character, so raise the number. To test whether an app keeps it, paste it there,
+      copy it back and put it into the finder below.
+    </p>
+
+    <h2>Blank does not mean empty</h2>
+    <p>
+      To a computer each of these is a real character with its own number. A screen reader may say its name or go
+      silent, which confuses blind users, so do not use it for spacing on web pages. Forms that check for letters accept
+      the Hangul filler, because Unicode lists it as a letter.
+    </p>
+
+    <h2>Find hidden characters</h2>
+    <p>
+      Text from web pages, PDFs and chats often carries characters that nobody sees. They break searches, passwords, file
+      names and code. The finder marks each one with its number. "Copy the text without them" removes the ones without a
+      width and turns wide ones into normal spaces. Emoji families and some scripts, such as Persian, need zero-width
+      characters, so do not clean such text.
+    </p>
+  </Fragment>
+</ToolLayout>

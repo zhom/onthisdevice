@@ -1,0 +1,36 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import GraphPaperGenerator from '@/components/tools/maker/GraphPaperGenerator.tsx'
+---
+
+<ToolLayout slug="graph-paper-generator">
+  <GraphPaperGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>Which paper for which job</h2>
+    <table>
+      <thead><tr><th>Pattern</th><th>Good for</th></tr></thead>
+      <tbody>
+        <tr><td>Squares</td><td>Math, floor plans, pixel art</td></tr>
+        <tr><td>Engineering</td><td>Graphs with a heavy line at every fifth</td></tr>
+        <tr><td>Dots</td><td>Notes, sketches, bullet journals</td></tr>
+        <tr><td>Isometric</td><td>Drawings of objects in three dimensions</td></tr>
+        <tr><td>Hexagons</td><td>Game maps, chemistry</td></tr>
+        <tr><td>Polar</td><td>Angles and antenna patterns</td></tr>
+        <tr><td>Semi-log and log-log</td><td>Growth, frequency response</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Exact size</h2>
+    <p>
+      The lines are vectors, so they stay sharp at every size. The grid holds whole squares only and sits in the middle of
+      the page. So the real margin can be a little larger than the number you set. For music, the spacing is the distance
+      between two lines of a staff: 2 mm is normal, and 3 mm suits beginners.
+    </p>
+
+    <h2>Save ink</h2>
+    <p>
+      A darkness of 25 to 45 percent is easy to see and does not compete with a pencil. If your printer drops thin lines,
+      raise the line width to 0.6 points.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import OnlineNotepad from '@/components/tools/maker/OnlineNotepad.tsx'
+---
+
+<ToolLayout slug="online-notepad">
+  <OnlineNotepad client:load />
+  <Fragment slot="explainer">
+    <h2>How saving works</h2>
+    <p>
+      The page stores the text a third of a second after your last key, and once more when you leave. The first line of a
+      note becomes its name. When the same page is open in two tabs, both show the newest version of each note.
+    </p>
+
+    <h2>Good for</h2>
+    <ul>
+      <li>A draft that must survive a crash or a dead battery</li>
+      <li>Removing the formatting from copied text</li>
+      <li>Notes during a call, with the word count in view</li>
+      <li>A quick look into a text, log or CSV file</li>
+    </ul>
+
+    <h2>Not good for</h2>
+    <p>
+      Do not keep the only copy of something important here, because clearing the browser data deletes it. Download the note
+      or paste it into a document. Passwords belong in a password manager. If you need to compare two versions of a
+      text, use the <a href="/text-diff-checker">text comparison</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

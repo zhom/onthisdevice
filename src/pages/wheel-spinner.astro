@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import WheelSpinner from '@/components/tools/maker/WheelSpinner.tsx'
+---
+
+<ToolLayout slug="wheel-spinner">
+  <WheelSpinner client:load />
+  <Fragment slot="explainer">
+    <h2>How to use the wheel</h2>
+    <ol>
+      <li>Write or paste your list, one name per line.</li>
+      <li>Press the wheel, the Spin button or the space bar.</li>
+      <li>The winner appears in large letters and in the list of results.</li>
+    </ol>
+    <p>The button in the corner fills the screen, which helps with a projector or in a video call.</p>
+
+    <h2>Ideas</h2>
+    <ul>
+      <li>In a classroom, turn on "Remove each winner" so that every student has a turn before anyone has two.</li>
+      <li>For a raffle, write one line per ticket. A person with three tickets gets three lines.</li>
+      <li>For chores or dinner, put the tasks on the wheel, not the people.</li>
+    </ul>
+
+    <h2>How the winner is chosen</h2>
+    <p>
+      The page asks the cryptographic random generator of the browser for a number and throws away the few values that
+      would give some names a tiny advantage. The number picks the entry, and the wheel is turned so that it stops there,
+      away from the edges of the slice. If you spin in a tab that you then leave, the result is ready when you come back.
+    </p>
+  </Fragment>
+</ToolLayout>

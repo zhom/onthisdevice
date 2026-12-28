@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import YesNoWheel from '@/components/tools/maker/YesNoWheel.tsx'
+---
+
+<ToolLayout slug="yes-or-no-wheel">
+  <YesNoWheel client:load />
+  <Fragment slot="explainer">
+    <h2>When a coin is not enough</h2>
+    <p>
+      The wheel does the same job as a coin, but a group can watch it slow down. Write the question above the wheel, open
+      the full screen, and everyone sees what the spin is about. For small choices such as pizza or pasta, take the first
+      answer. Several spins until you like the result are the same as no spin.
+    </p>
+
+    <h2>Yes, no or maybe</h2>
+    <p>
+      With two answers each one comes up in half of the spins. With three it is a third each. The bars below the wheel show
+      your own results. After 10 spins they are often uneven, after 100 they are usually within 10 percentage points of the
+      expected share.
+    </p>
+
+    <h2>For what it is not made</h2>
+    <p>
+      The wheel knows nothing about your question, so do not use it for health, money or legal matters. To choose between
+      more than three options, write them on the <a href="/wheel-spinner">wheel spinner</a>. To decide with a coin, use
+      the <a href="/coin-flip">coin flip</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

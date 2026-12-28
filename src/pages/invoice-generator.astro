@@ -1,0 +1,33 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import InvoiceGenerator from '@/components/tools/maker/InvoiceGenerator.tsx'
+---
+
+<ToolLayout slug="invoice-generator">
+  <InvoiceGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>How to make an invoice</h2>
+    <ol>
+      <li>Write your address and the address of the customer. The first line of each is printed in bold.</li>
+      <li>Set the number and the dates. Numbers must follow each other without gaps in many countries.</li>
+      <li>Add the items with quantity, price and tax rate.</li>
+      <li>Add your bank details and download the PDF.</li>
+    </ol>
+    <p>The preview shows the finished file, so what you see is what your customer gets.</p>
+
+    <h2>Net and gross prices</h2>
+    <p>
+      By default the tax is added on top of your prices, as in invoices between companies. If you sell to private people in
+      Europe, your prices usually contain the tax. Then turn on "Prices include the tax": the total stays the same, and
+      the invoice shows how much tax is inside.
+    </p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>The same invoice number twice. With saving on, raise the number before you start the next invoice.</li>
+      <li>A due date without payment details.</li>
+      <li>Mixed tax rates in one line. Give each rate its own line, and the totals list them separately.</li>
+      <li>Corrections in an invoice that you already sent. Send a credit note and a new invoice.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>
