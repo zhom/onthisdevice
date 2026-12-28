@@ -33,7 +33,7 @@ const TEXT_ATTRS = new Set([
 const HOST_ATTRS = new Set(['alt', 'aria-description', 'aria-label', 'aria-roledescription', 'aria-valuetext', 'placeholder', 'title', 'label'])
 /** Data keys whose value is a sentence: templates under them become messages. */
 const TEXT_KEYS = new Set([
-  'a', 'aria', 'caption', 'description', 'detail', 'error', 'explain', 'heading', 'hint', 'label', 'message', 'note', 'q', 'reason', 'sub',
+  'a', 'aria', 'caption', 'description', 'detail', 'error', 'explain', 'header', 'heading', 'hint', 'label', 'message', 'note', 'q', 'reason', 'sub',
   'subtitle', 'summary', 'title', 'warning', 'why',
 ])
 /** Data keys that never hold interface text. */
@@ -91,6 +91,8 @@ function jsxText(raw) {
 export function isProse(s) {
   if (s.length > 900 || !LETTER.test(s)) return false
   const text = s.trim()
+  // A sentence can name code: "Write \n for a line break, \t for a tab."
+  if (/^\p{Lu}.*\p{L}.*[.!?]$/su.test(text) && !/[{}\n]|=>/.test(text) && (text.match(/(?<=^|\s)[\p{L}’'-]{2,},?(?=\s|\.$)/gu) ?? []).length >= 6) return true
   if (/^(?:https?:|data:|blob:|[./#@]|--|&|<)/.test(text) || /[{}<>]|;(?!\s)|=>|\\|^\w+\(|\$\{/.test(text)) return false
   if (!/\s/.test(text)) return /^\p{Lu}[\p{Ll}\p{M}]{2,}[.:!?…]?$/u.test(text) || /^\p{Lu}[\p{Ll}]+(?:-\p{L}+)+$/u.test(text)
   const words = text.split(/\s+/)
