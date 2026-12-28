@@ -1,6 +1,6 @@
 import { formatNumber } from '@/lib/utils'
 import { pluralKey } from './messages'
-import { find, l } from './text'
+import { find, isLoading, l, later } from './text'
 
 const forms = new Map<string, Partial<Record<Intl.LDMLPluralRule, string>>>()
 
@@ -10,6 +10,7 @@ const forms = new Map<string, Partial<Record<Intl.LDMLPluralRule, string>>>()
  * for each form, for example {"one":"# страница","few":"# страницы","many":"# страниц"}.
  */
 export function countOf(n: number, one: string, other: string): string {
+  if (isLoading()) return later(`${n.toLocaleString('en-US')} ${n === 1 ? one : other}`, () => countOf(n, one, other))
   const number = formatNumber(n, 0)
   const message = find(pluralKey(one, other))
   if (!message) return `${number} ${n === 1 ? one : other}`

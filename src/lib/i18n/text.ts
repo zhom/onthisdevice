@@ -43,15 +43,36 @@ function join(tokens: Token[], args: readonly unknown[]): string {
   return tokens.map((k) => (typeof k === 'string' ? k : k.inner ? join(k.inner, args) : String(d(args[k.index]) ?? ''))).join('')
 }
 
+/**
+ * Text that is built while a module loads: the build loads a module once for all languages. It
+ * stays English, and `d` finds its message and values here when it is shown.
+ */
+const built = new Map<string, () => string>()
+let loading = 0
+
+/** The build step puts this around modules that build text while they load. */
+export function load(on: boolean): void {
+  loading = Math.max(0, loading + (on ? 1 : -1))
+}
+export const isLoading = (): boolean => loading > 0
+
+/** Remembers how to say an English text, and gives the text. */
+export function later(english: string, say: () => string): string {
+  built.set(english, say)
+  return english
+}
+
 /** A sentence as a string, with values for its placeholders. */
 export function t(message: string, ...args: unknown[]): string {
+  if (loading) return args.length ? later(join(parseMessage(message), args), () => t(message, ...args)) : message
   const text = find(message) ?? message
   return args.length ? join(parseMessage(text), args) : text
 }
 
 /** Text whose English comes from data: translated when the page has a message for it. */
 export function d<T>(value: T): T {
-  return typeof value === 'string' && value ? ((find(value) ?? value) as T) : value
+  if (loading || typeof value !== 'string' || !value) return value
+  return (find(value) ?? (current() === ENGLISH ? null : built.get(value)?.()) ?? value) as T
 }
 
 /**
@@ -59,7 +80,7 @@ export function d<T>(value: T): T {
  * for, else US English, never the browser's own: the HTML from the build must match.
  */
 export function l(asked?: string): string {
-  return current().intl || asked || 'en-US'
+  return (loading ? '' : current().intl) || asked || 'en-US'
 }
 
 /** Reading direction of the page, for components that handle arrow keys and positions. */

@@ -77,6 +77,20 @@ eq('Russian plurals', [1, 3, 5, 21, 112].map((n) => countOf(n, 'page', 'pages'))
 eq('files keep their address', [runtime.h('/licenses/README.txt'), runtime.h('/all-tools?q=a.b'), runtime.h('/')], ['/licenses/README.txt', '/ru/all-tools?q=a.b', '/ru'])
 speak(null)
 
+/* ── text that a module builds while it loads ── */
+{
+  const early = transform('t.ts', "const name = (n: number) => `Class of ${n} years`\nexport const LIST = [3, 5].map((n) => ({ label: name(n) }))\nexport const show = (i: number) => name(i)")
+  const code = (await transformWithOxc(early.code, 't.ts')).code
+  const at = new URL(`./.tmp/i18n-early-${process.pid}.mjs`, import.meta.url)
+  fs.writeFileSync(at, code)
+  speak({ 'Class of {0} years': 'Clase de {0} años' })
+  const { LIST, show } = await import(at.href)
+  fs.unlinkSync(at)
+  eq('built early, said late', [LIST[0].label, runtime.d(LIST[0].label), show(7)], ['Class of 3 years', 'Clase de 3 años', 'Clase de 7 años'])
+  speak(null)
+  eq('and in English as it is', runtime.d(LIST[1].label), 'Class of 5 years')
+}
+
 /* ── page HTML ── */
 const page = `<!doctype html><html lang="en" class="a"><head><title>Merge PDF | onthisdevice</title><link rel="canonical" href="https://onthisdevice.com/merge-pdf"><meta property="og:url" content="https://onthisdevice.com/merge-pdf"><script type="application/ld+json">{"@graph":[{"@id":"https://onthisdevice.com/#website","url":"https://onthisdevice.com/","name":"onthisdevice","inLanguage":"en"},{"@id":"https://onthisdevice.com/merge-pdf#app","name":"Merge PDF"}]}</script></head><body><button aria-label="Search 1,260 tools"></button><p>Merge <strong>two</strong> files &amp; more, see <a href="/split-pdf">Split PDF</a>.</p><a href="/x" class="flex"><svg><title>Icon</title></svg><span>Name</span><span>42</span></a><p>1,260 free tools.</p><a href="/licenses/a.txt">Text</a><a hreflang="es" href="/es/merge-pdf">Español</a><astro-island props="{}"><p>Merge a tool</p></astro-island><pre>Merge code</pre></body></html>`
 const found = collect(page)

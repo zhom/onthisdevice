@@ -99,6 +99,29 @@ const unwrap = (n) => {
   return n
 }
 
+/** Calls of the module's own or imported functions, or callbacks, that run while it loads. */
+function buildsWhileLoading(body) {
+  const own = new Set()
+  for (const n of body) {
+    if (n.type === 'ImportDeclaration' && /^(?:@\/|\.)/.test(n.source.value) && !/^@\/lib\/(?:utils|i18n)/.test(n.source.value)) for (const s of n.specifiers) own.add(s.local.name)
+    const d = n.type.startsWith('Export') ? n.declaration : n
+    if (d?.type === 'FunctionDeclaration') own.add(d.id?.name)
+    if (d?.type === 'VariableDeclaration') for (const v of d.declarations) if (/Function/.test(v.init?.type ?? '')) own.add(v.id.name)
+  }
+  const runs = (n) => {
+    if (!n || typeof n !== 'object') return false
+    if (Array.isArray(n)) return n.some(runs)
+    if (/Function|^Class|^TS|^Import/.test(n.type ?? '')) return false
+    if (n.type === 'CallExpression' || n.type === 'NewExpression') {
+      if (own.has(n.callee.name)) return true
+      if (n.arguments.some((a) => /Function/.test(a.type) || own.has(a.name))) return true
+    }
+    for (const k in n) if (k !== 'parent' && typeof n[k] === 'object' && runs(n[k])) return true
+    return false
+  }
+  return body.some((n) => runs(n.type.startsWith('Export') ? n.declaration : n))
+}
+
 /**
  * @param {string} file path, for the parser and for reports
  * @param {string} source
@@ -551,6 +574,13 @@ export function transform(file, source, { slugs = new Set() } = {}) {
     }
   }
 
+  if (buildsWhileLoading(parsed.program.body)) {
+    used.add('__load')
+    const last = parsed.program.body.at(-1)
+    const first = parsed.program.body.find((n) => n.type !== 'ImportDeclaration')
+    out.appendRight(first.start, '__load(true);\n')
+    out.appendLeft(last.end, '\n;__load(false);')
+  }
   visit(parsed.program.body, { fn: false, code: false, verbatim: false, returnsText: false, slug: '' })
   if (used.size) {
     const names = [...used].map((u) => `${u.slice(2)} as ${u}`).join(', ')
