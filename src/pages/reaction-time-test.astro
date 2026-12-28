@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ReactionTimeTest from '@/components/tools/device/ReactionTimeTest.tsx'
+---
+
+<ToolLayout slug="reaction-time-test">
+  <ReactionTimeTest client:load />
+  <Fragment slot="explainer">
+    <h2>How the time is measured</h2>
+    <p>
+      After a random wait of 1.5 to 5 seconds the area changes color. The clock starts at the timestamp of the frame that
+      carries the change and stops at the timestamp of your press. Both come from the same clock in the browser. The wait is
+      random, so you cannot learn its rhythm.
+    </p>
+
+    <h2>What the result contains</h2>
+    <p>
+      Your eye and brain need about 150 ms to see the change and decide, and the hand needs the rest. The screen and the
+      mouse add their own delay. A 60 Hz display alone can add up to 17 ms, because it shows a new picture only every
+      16.7 ms. Therefore compare results from the same device only. The <a href="/refresh-rate-test">refresh rate test</a>{' '}
+      shows how often yours updates.
+    </p>
+
+    <h2>Get a stable value</h2>
+    <ul>
+      <li>Rest the finger on the button before you start.</li>
+      <li>Look at the middle of the area, not at the text.</li>
+      <li>Do one round to warm up and use the second one.</li>
+      <li>Test at the same time of day. Most people are slower right after they wake up.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

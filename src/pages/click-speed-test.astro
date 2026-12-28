@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ClickSpeedTest from '@/components/tools/device/ClickSpeedTest.tsx'
+---
+
+<ToolLayout slug="click-speed-test">
+  <ClickSpeedTest client:load />
+  <Fragment slot="explainer">
+    <h2>How the test counts</h2>
+    <p>
+      Each press counts when the button goes down. The page uses the timestamp that the browser puts on the click, so a
+      busy page does not cost you a click. The result is the number of clicks divided by the length of the test: 42 clicks
+      in 5 seconds are 8.4 clicks per second.
+    </p>
+
+    <h2>Click techniques</h2>
+    <ul>
+      <li>Normal clicking uses one finger and reaches 5 to 8 clicks per second.</li>
+      <li>Jitter clicking tenses the forearm so that the finger shakes. It is fast and tires the arm. Stop when it hurts.</li>
+      <li>Butterfly clicking uses two fingers on one button in turn.</li>
+    </ul>
+
+    <h2>When the result looks too good</h2>
+    <p>
+      A worn mouse switch can send two presses for one. If you get twice the speed that you expect, check it with the{' '}
+      <a href="/mouse-test">mouse test</a>. Some games also reject very high rates, so a faster result here does not always
+      help there.
+    </p>
+  </Fragment>
+</ToolLayout>

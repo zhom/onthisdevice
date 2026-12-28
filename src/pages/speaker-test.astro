@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import SpeakerTest from '@/components/tools/device/SpeakerTest.tsx'
+---
+
+<ToolLayout slug="speaker-test">
+  <SpeakerTest client:load />
+  <Fragment slot="explainer">
+    <h2>Which test to use</h2>
+    <ul>
+      <li>Left and Right: three notes on one side. The notes on the right are higher, so you can tell them apart.</li>
+      <li>Both: soft noise from two equal channels. It must seem to come from a point in front of you.</li>
+      <li>Phase: the same noise with one channel upside down.</li>
+      <li>Sweep: one tone from 20 Hz to 20,000 Hz in 20 seconds. Listen for buzzing, rattling and sudden drops.</li>
+    </ul>
+
+    <h2>No sound at all</h2>
+    <p>
+      If the drawing moves and you hear nothing, the page plays correctly and the fault comes later in the chain. Check the
+      output device in the system settings, the mute key, the switch on the side of an iPhone, and the volume of the browser
+      in the volume mixer. Bluetooth headphones can still be connected to another device.
+    </p>
+
+    <h2>Protect your ears and speakers</h2>
+    <p>
+      High tones are hard to judge. When you hear little at 15,000 Hz, the tone can still be loud, so do not turn the
+      volume up during the sweep. Loud low tones can damage small speakers. For one steady frequency, use the{' '}
+      <a href="/tone-generator">tone generator</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

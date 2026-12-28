@@ -1,0 +1,35 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import KeyboardTester from '@/components/tools/device/KeyboardTester.tsx'
+---
+
+<ToolLayout slug="keyboard-tester">
+  <KeyboardTester client:load />
+  <Fragment slot="explainer">
+    <h2>How to test a keyboard</h2>
+    <ol>
+      <li>Pick the layout that matches your keyboard. The page guesses it from your system. In Chrome and Edge the legends follow your real layout, for example AZERTY.</li>
+      <li>Press every key once. A key is filled while it is down and stays gray after it worked.</li>
+      <li>Hold several keys together and watch "Most at once".</li>
+      <li>Press each key that you suspect ten times and look at "Double presses".</li>
+    </ol>
+
+    <h2>Ghosting and rollover</h2>
+    <p>
+      Cheap keyboards share wires between keys. With some groups of three keys the controller cannot tell which ones are
+      down, so it drops one (blocking) or reports a key that nobody pressed (ghosting). A keyboard with 6-key rollover
+      reports six keys plus modifiers, and one with n-key rollover reports all of them.
+    </p>
+
+    <h2>What a web page cannot see</h2>
+    <p>
+      The page gets key events from the browser, and the browser gets them from the system. A key that the system uses for
+      itself, such as Fn, may never arrive. So a gray key works, but an empty key can also be one that the system keeps.
+      Check it in another program before you replace the keyboard. Remapping tools change the result as well.
+    </p>
+    <p>
+      A mechanical switch that sends double presses often recovers after you blow out the dust. To check your mouse in
+      the same way, use the <a href="/mouse-test">mouse test</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

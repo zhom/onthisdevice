@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import MouseTest from '@/components/tools/device/MouseTest.tsx'
+---
+
+<ToolLayout slug="mouse-test">
+  <MouseTest client:load />
+  <Fragment slot="explainer">
+    <h2>What the test measures</h2>
+    <ul>
+      <li>Buttons: every press of the left, right, wheel, back and forward button, with the shortest time between two presses.</li>
+      <li>Wheel: steps up, down and sideways. A wheel that jumps back while you scroll one way shows steps in both counters.</li>
+      <li>Polling rate: how many position reports per second reach the page while you move.</li>
+    </ul>
+
+    <h2>Find a double-click fault</h2>
+    <p>
+      The metal contact in a mouse switch wears out and bounces, so one press arrives as two. You notice it when files open
+      by themselves or a dragged window drops. Click slowly, one press per second. A gap under 80 ms at that pace comes
+      from the mouse, because a deliberate double click takes 100 ms or more.
+    </p>
+
+    <h2>Measure the polling rate</h2>
+    <p>
+      Move the mouse fast in circles for a few seconds. Office mice report at 125 Hz, gaming mice at 1000 Hz or more. Read
+      the highest value, because the rate drops whenever the hand slows down. A wireless mouse in battery mode also
+      reports less often. Chrome and Edge give the most exact result.
+    </p>
+  </Fragment>
+</ToolLayout>

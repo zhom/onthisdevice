@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import DeadPixelTest from '@/components/tools/device/DeadPixelTest.tsx'
+---
+
+<ToolLayout slug="dead-pixel-test">
+  <DeadPixelTest client:load />
+  <Fragment slot="explainer">
+    <h2>How to check a screen</h2>
+    <ol>
+      <li>Clean the screen and let it warm up for ten minutes.</li>
+      <li>Start with black in a dark room. Look for bright or colored dots.</li>
+      <li>Go through white, red, green and blue. Look for black dots.</li>
+      <li>Finish with the two grays, which show stains, bands and burn-in.</li>
+    </ol>
+    <p>Use one screen at a time. On a desk with two monitors, move the browser window to the other one and start again.</p>
+
+    <h2>What the colors tell you</h2>
+    <p>
+      Each pixel has a red, a green and a blue part. White needs all three, so a dot that is yellow on white has a dead blue
+      part. A dot that shows only on red, green or blue belongs to that part alone. A dot that stays black on all colors is
+      a dead pixel.
+    </p>
+
+    <h2>Before you return a screen</h2>
+    <p>
+      Take a photo of the fault with the color on the screen, and note its position. Many makers follow the ISO 9241-307
+      classes, and the common class for consumer monitors allows a few faulty subpixels per million pixels. Shops often accept a return within
+      the first weeks with no reason, which is easier than a warranty claim.
+    </p>
+  </Fragment>
+</ToolLayout>

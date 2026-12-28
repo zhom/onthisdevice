@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import TouchScreenTest from '@/components/tools/device/TouchScreenTest.tsx'
+---
+
+<ToolLayout slug="touch-screen-test">
+  <TouchScreenTest client:load />
+  <Fragment slot="explainer">
+    <h2>Two tests in one area</h2>
+    <p>
+      Every square that a finger crosses fills in, so the squares that stay empty show where the screen does not
+      respond. Each finger also gets a numbered circle. Put down more fingers one by one: when the screen reaches its limit,
+      the next finger gets no circle, or an earlier circle disappears.
+    </p>
+
+    <h2>Read the pattern</h2>
+    <ul>
+      <li>One dead row or column from edge to edge points to a broken line in the touch layer.</li>
+      <li>A dead corner after a fall points to a crack or a loose cable.</li>
+      <li>Dead spots that move are often water, grease or a loose screen protector.</li>
+      <li>Touches that nobody makes, during charging only, usually come from a cheap charger.</li>
+    </ul>
+
+    <h2>Limits</h2>
+    <p>
+      The page sees touches as the browser reports them. A trackpad or a mouse draws too, which helps to try the page, but
+      tells nothing about a touch screen. If the display itself has dark or bright dots, use the{' '}
+      <a href="/dead-pixel-test">dead pixel test</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

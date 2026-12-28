@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import GamepadTester from '@/components/tools/device/GamepadTester.tsx'
+---
+
+<ToolLayout slug="gamepad-tester">
+  <GamepadTester client:load />
+  <Fragment slot="explainer">
+    <h2>How to test a controller</h2>
+    <ol>
+      <li>Connect it by USB or Bluetooth and press any button.</li>
+      <li>Press every button once. Each one fills while it is down and stays gray after it worked.</li>
+      <li>Pull both triggers slowly. The value must rise from 0.00 to 1.00 without jumps.</li>
+      <li>Let go of the sticks and read the distance from the center.</li>
+      <li>Turn each stick along its edge to see its outer path.</li>
+    </ol>
+
+    <h2>Drift and dead zones</h2>
+    <p>
+      A stick measures its position with a sensor that wears out. When the stick rests and the value is not zero, the
+      sensor drifts. Games ignore small values near the center (the dead zone), so 5 percent goes unnoticed, and a larger
+      one makes your character walk alone. Compressed air under the cap sometimes helps. Magnetic Hall effect sticks do not
+      wear in this way.
+    </p>
+
+    <h2>Models</h2>
+    <p>
+      Xbox, PlayStation 4 and 5, Switch Pro and most PC controllers use the standard mapping, so the buttons get names.
+      Wheels, flight sticks and arcade sticks show numbers. The page reads up to four controllers and shows one at a time.
+    </p>
+  </Fragment>
+</ToolLayout>

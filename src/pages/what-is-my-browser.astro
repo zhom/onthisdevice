@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import WhatIsMyBrowser from '@/components/tools/device/WhatIsMyBrowser.tsx'
+---
+
+<ToolLayout slug="what-is-my-browser">
+  <WhatIsMyBrowser client:load />
+  <Fragment slot="explainer">
+    <h2>Where the values come from</h2>
+    <p>
+      The page asks the browser with JavaScript and shows the answers. The name comes from the user agent text and, in
+      Chrome, Edge and Opera, from a newer interface that gives the exact version. The graphics chip comes from WebGL. The
+      features list tests whether each interface exists, without starting it, so you see no permission questions.
+    </p>
+
+    <h2>When a feature is missing</h2>
+    <p>
+      A dash can have three reasons: the browser never had the feature, your version is too old, or a setting or company
+      policy turned it off. First check your version with the{' '}
+      <a href="/browser-version-checker">browser version checker</a>. On an iPhone all browsers use the engine of
+      Safari, so another browser does not add features there.
+    </p>
+
+    <h2>What stays hidden</h2>
+    <p>
+      A page cannot read your name, files, installed programs, passwords or the serial number of your device. Your IP
+      address is also not on this list, because only a server can see it. Brave, Tor Browser and private modes hide or
+      round some values, for example the graphics chip and the number of processor threads.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import RefreshRateTest from '@/components/tools/device/RefreshRateTest.tsx'
+---
+
+<ToolLayout slug="refresh-rate-test">
+  <RefreshRateTest client:load />
+  <Fragment slot="explainer">
+    <h2>How the measurement works</h2>
+    <p>
+      The page asks the browser for a callback before every refresh (<code>requestAnimationFrame</code>). It collects the
+      timestamps of the last 2 seconds and takes the median gap between them, so single late frames do not matter. The
+      average of all gaps within 25 percent of the median gives the measured rate. If a standard rate is within 2 percent,
+      the large number shows that one.
+    </p>
+
+    <h2>What can hold the rate down</h2>
+    <ul>
+      <li>The system setting. Many monitors run at 60 Hz until you change it.</li>
+      <li>The cable. HDMI 1.4 stops at 120 Hz in Full HD, and DisplayPort 1.2 at 144 Hz in QHD.</li>
+      <li>Battery saver modes on laptops and phones.</li>
+      <li>The browser. Safari often limits pages to 60 per second, and privacy modes in Firefox report a fixed rate.</li>
+    </ul>
+
+    <h2>Variable refresh rate</h2>
+    <p>
+      Displays with ProMotion, FreeSync or G-Sync change their rate while they run. Move the mouse or scroll during the
+      test, because a phone or tablet drops to a low rate when nothing moves. The comparison at the bottom of the page
+      keeps the display busy.
+    </p>
+  </Fragment>
+</ToolLayout>

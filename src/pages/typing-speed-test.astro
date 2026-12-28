@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import TypingSpeedTest from '@/components/tools/device/TypingSpeedTest.tsx'
+---
+
+<ToolLayout slug="typing-speed-test">
+  <TypingSpeedTest client:load />
+  <Fragment slot="explainer">
+    <h2>How the score works</h2>
+    <p>
+      The speed is the number of correct characters divided by five, per minute. Five characters are one standard word, so
+      long and short words count fairly. Accuracy is the share of key presses that were right the first time.
+    </p>
+
+    <h2>Which text to choose</h2>
+    <ul>
+      <li>Short stories have capitals, commas and quotes, like real writing.</li>
+      <li>Common words have no punctuation and give a higher number.</li>
+      <li>Your own text helps to train names, code or another language.</li>
+    </ul>
+    <p>The first two are in English. Results from different kinds of text are not comparable.</p>
+
+    <h2>How to get faster</h2>
+    <p>
+      Slow down until the accuracy is above 97 percent. Each mistake costs three key presses: the wrong one, Backspace and
+      the right one. Look at the list of most missed keys after a run and repeat words with those letters. Fifteen minutes
+      per day work better than two hours on Sunday. If one key misses often although you hit it, check it with the{' '}
+      <a href="/keyboard-tester">keyboard tester</a>.
+    </p>
+  </Fragment>
+</ToolLayout>
