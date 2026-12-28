@@ -402,7 +402,32 @@ async function boxOnImage(page) {
 }
 const centreBox = boxOnImage
 
+/** Ten seconds of clicks at 120 BPM: the audio fixtures are too short for a tempo. */
+function clickTrack() {
+  const rate = 8000
+  const n = rate * 10
+  const b = Buffer.alloc(44 + n * 2)
+  b.write('RIFF', 0)
+  b.writeUInt32LE(36 + n * 2, 4)
+  b.write('WAVEfmt ', 8)
+  b.writeUInt32LE(16, 16)
+  b.writeUInt16LE(1, 20)
+  b.writeUInt16LE(1, 22)
+  b.writeUInt32LE(rate, 24)
+  b.writeUInt32LE(rate * 2, 28)
+  b.writeUInt16LE(2, 32)
+  b.writeUInt16LE(16, 34)
+  b.write('data', 36)
+  b.writeUInt32LE(n * 2, 40)
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(24000 * Math.exp(-(i % (rate / 2)) / 200) * Math.sin(i * 0.6)), 44 + i * 2)
+  return b
+}
+
 const SCENARIOS = {
+  'bpm-counter': async (page) => {
+    await page.locator('#tool input[type="file"]').setInputFiles({ name: 'clicks.wav', mimeType: 'audio/wav', buffer: clickTrack() })
+    await page.waitForSelector('[data-file-bpm]', { timeout: 20_000 })
+  },
   'rotate-pdf': (page) => click(page, 'Rotate page 1 left'),
   'delete-pages-from-pdf': (page) => pickPage(page, 2, /^Delete 1 page/),
   'extract-pdf-pages': (page) => pickPage(page, 1, /^Extract 1 page/),
@@ -460,11 +485,39 @@ const INTERACTIVE = {
   'password-generator': async (page) => {
     if (!/bits of entropy/.test(await page.locator('main').innerText())) throw new Error('no password shown')
   },
+  'keyboard-tester': async (page) => {
+    await page.keyboard.press('a')
+    await page.waitForTimeout(200)
+    if ((await page.locator('[data-code="KeyA"][data-state="seen"]').count()) !== 1) throw new Error('the A key was not marked')
+  },
+  stopwatch: async (page) => {
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
+    await page.waitForTimeout(300)
+    await page.getByRole('button', { name: 'Lap', exact: true }).click()
+    if (!/Download CSV/.test(await page.locator('main').innerText())) throw new Error('no lap in the list')
+  },
+  'online-timer': async (page) => {
+    await page.fill('#timer-length', '2s')
+    await page.getByRole('button', { name: 'Start timer' }).click()
+    await page.getByRole('button', { name: 'Stop the sound' }).click({ timeout: 8000 })
+  },
+  'printable-calendar': (page) => page.waitForSelector('[data-pdf-ready]', { timeout: 20_000 }),
+  'word-search-generator': (page) => page.waitForSelector('[data-pdf-ready]', { timeout: 20_000 }),
+  'wheel-spinner': async (page) => {
+    await page.getByRole('button', { name: 'Spin', exact: true }).click()
+    await page.waitForSelector('[data-winner]:not([data-winner=""])', { timeout: 15_000 })
+  },
+  'secret-santa-generator': async (page) => {
+    await page.locator('#tool textarea').fill('Ana\nBen\nChloe')
+    await page.getByRole('button', { name: 'Draw the names' }).click()
+    if ((await page.locator('[data-person]').count()) !== 3) throw new Error('no draw for three people')
+  },
 }
 
 /** Tools whose result is a view on the page, not a file or text to copy. */
 const VIEW_OUTPUT = {
   'xml-viewer': /well-formed/i,
+  'bpm-counter': /\d BPM|No steady beat/,
 }
 
 /** Horizontal overflow and (in --mobile) inputs that make iOS zoom. */
