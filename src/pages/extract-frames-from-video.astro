@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ExtractFrames from '@/components/tools/files/video/ExtractFrames.tsx'
+---
+
+<ToolLayout slug="extract-frames-from-video">
+  <ExtractFrames client:load />
+  <Fragment slot="explainer">
+    <h2>How to save a frame as a picture</h2>
+    <p>
+      Pause the video where you want the picture, go frame by frame with the arrow buttons, and press <strong>Save this frame</strong>.
+      The picture has the full size of the video. A screenshot of a player has only the size of the window.
+    </p>
+    <h2>Save a series</h2>
+    <p>
+      Take one frame every few seconds for a contact sheet or a storyboard, a fixed number spread over the video for
+      thumbnails, or every frame for animation and measuring. The file names hold a number and the time, such as
+      <code>clip-004-00m12s480.jpg</code>, so they sort in the right order.
+    </p>
+    <h2>JPG or PNG</h2>
+    <p>
+      A frame from a normal video already lost some detail when the video was compressed. JPG at 93% keeps what is there and
+      is about ten times smaller. PNG is useful for screen recordings with text and for frames that go into another edit.
+    </p>
+    <h2>If the frame is blurred</h2>
+    <p>
+      Fast motion is blurred in the recording itself. Look at the frames around it, because one of them is often sharper. The
+      browser decodes the video, so a format it does not know, such as HEVC in some versions of Firefox, needs
+      <a href="/mov-to-mp4">MOV to MP4</a> first.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import RemoveSilence from '@/components/tools/files/audio/RemoveSilence.tsx'
+---
+
+<ToolLayout slug="remove-silence-from-audio">
+  <RemoveSilence client:load />
+  <Fragment slot="explainer">
+    <h2>How it finds the pauses</h2>
+    <p>
+      The page measures the loudness 100 times per second. It compares the quiet parts of your recording with the loud
+      ones and sets a threshold between them. Every part below the threshold that lasts longer than half a second is cut. The black
+      columns in the picture stay, and the thin grey marks go.
+    </p>
+    <h2>Settings that sound natural</h2>
+    <ul>
+      <li>Podcast or interview: cut pauses longer than 0.7 seconds and keep 0.2 seconds at each side.</li>
+      <li>Lecture or voice memo that you want to finish faster: 0.4 seconds and 0.1 seconds.</li>
+      <li>Video voice-over with a fast pace: 0.25 seconds and 0.05 seconds.</li>
+    </ul>
+    <p>
+      If the ends of words are missing, move the threshold to the left. If breaths and room noise stay, move it to the right.
+      Loud background noise, such as a fan, can be as loud as a quiet voice. Use
+      <a href="/remove-background-noise">Remove Background Noise</a> first in that case.
+    </p>
+    <h2>Good to know</h2>
+    <p>
+      Each cut gets a fade of 5 milliseconds, so there are no clicks. Music has few real pauses and is not a good fit. From a
+      video you get the sound only, because cutting the picture at the same places would make it jump.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -1,0 +1,28 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import CompressToSize from '@/components/tools/files/video/CompressToSize.tsx'
+---
+
+<ToolLayout slug="compress-video-to-10mb">
+  <CompressToSize target={10} client:load />
+  <Fragment slot="explainer">
+    <h2>How it hits the size</h2>
+    <p>
+      The page divides the space by the length of the video and gets a bitrate. It encodes the whole video, weighs the file, and
+      encodes it again with a corrected bitrate when the first result is too large or wastes space. The last file is always
+      at or below the limit. In Chrome, Edge and Safari the video chip of your device does this. In other browsers FFmpeg encodes in
+      two passes, which takes longer.
+    </p>
+    <h2>What looks good in 10 MB</h2>
+    <p>
+      A clip of 30 seconds gives 720p. One minute gives 540p, two minutes 360p, and four minutes 240p. For a game clip, cut the
+      video to the 15 or 20 seconds around the moment first. That does more for the picture than any setting.
+    </p>
+    <h2>Before you upload to Discord</h2>
+    <p>
+      Free Discord accounts can send files of up to 10 MB at the time of writing, and paid accounts more. The MP4 from this page
+      uses H.264 video and AAC sound, which play inside the chat on phones and computers. HEVC and AV1 files often show as a
+      download there.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -1,0 +1,28 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import AddAudio from '@/components/tools/files/video/AddAudio.tsx'
+---
+
+<ToolLayout slug="add-audio-to-video">
+  <AddAudio client:load />
+  <Fragment slot="explainer">
+    <h2>How to add music or a voice to a video</h2>
+    <ol>
+      <li>Drop the video and the audio file.</li>
+      <li>Replace the old sound, or keep it and set the two volumes. For music under speech, 20% to 40% is a good start.</li>
+      <li>Press <strong>Add the audio</strong>, listen to the result and download it.</li>
+    </ol>
+    <h2>The picture stays the same</h2>
+    <p>
+      The page copies the video track of MP4, MOV, MKV and WebM files without encoding it again, so nothing gets blurry and a long
+      video is ready in seconds. Only the sound is new. An AVI or WMV file with an old codec is encoded to H.264, which
+      takes longer. The result has the length of the video: longer music is cut, and shorter music repeats or ends in silence.
+    </p>
+    <h2>Fix a sound that is out of step</h2>
+    <p>
+      If the new sound comes too early, set <strong>Start in the video at</strong> to the delay in seconds, for example 0.35. If it comes too
+      late, use <strong>Skip in the audio file</strong>. Both accept fractions of a second.
+    </p>
+    <p>FFmpeg works in the memory of the browser, which holds about 2 GB for both files and the result together.</p>
+  </Fragment>
+</ToolLayout>

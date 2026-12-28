@@ -1,0 +1,28 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import CompressToSize from '@/components/tools/files/video/CompressToSize.tsx'
+---
+
+<ToolLayout slug="compress-video-to-25mb">
+  <CompressToSize target={25} client:load />
+  <Fragment slot="explainer">
+    <h2>How it hits the size</h2>
+    <p>
+      The page divides the space by the length of the video and gets a bitrate. It encodes the whole video, weighs the file, and
+      encodes it again with a corrected bitrate when the first result is too large or wastes space. The last file is always
+      at or below the limit. In Chrome, Edge and Safari the video chip of your device does this. In other browsers FFmpeg encodes in
+      two passes, which takes longer.
+    </p>
+    <h2>What looks good in 25 MB</h2>
+    <p>
+      A clip of 45 seconds keeps 1080p. One minute gives 720p, two minutes 540p, and ten minutes 240p, which is enough for a recorded
+      call but not for sports.
+    </p>
+    <h2>Email needs a smaller file</h2>
+    <p>
+      Gmail and many other mail services stop at 25 MB for the whole message. Mail encodes attachments in a way that adds about
+      a third, so a video of 25 MB can still be refused by the server of the receiver. For email, choose 16 MB in the list
+      above. Company mail servers often allow only 10 MB.
+    </p>
+  </Fragment>
+</ToolLayout>

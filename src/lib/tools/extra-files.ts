@@ -4,6 +4,8 @@ import { tools as camera } from '@/lib/files/registry/camera'
 import { tools as codes } from '@/lib/files/registry/codes'
 import { tools as crypt } from '@/lib/files/registry/crypt'
 import { tools as pdf } from '@/lib/files/registry/pdf'
+import { tools as video } from '@/lib/files/registry/video'
+import { tools as media } from '@/lib/files/registry/media'
 import type { Tool } from './types'
 
-export const tools: Tool[] = [...codes, ...archive, ...crypt, ...pdf, ...camera]
+export const tools: Tool[] = [...codes, ...archive, ...crypt, ...pdf, ...camera, ...video, ...media]

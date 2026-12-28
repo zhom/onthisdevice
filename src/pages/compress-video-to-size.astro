@@ -1,0 +1,42 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import CompressToSize from '@/components/tools/files/video/CompressToSize.tsx'
+---
+
+<ToolLayout slug="compress-video-to-size">
+  <CompressToSize client:load />
+  <Fragment slot="explainer">
+    <h2>How it hits the size</h2>
+    <p>
+      The page divides the space by the length of the video and gets a bitrate. It encodes the whole video, weighs the file, and
+      encodes it again with a corrected bitrate when the first result is too large or wastes space. The last file is always
+      at or below the limit. In Chrome, Edge and Safari the video chip of your device does this. In other browsers FFmpeg encodes in
+      two passes, which takes longer.
+    </p>
+    <h2>What fits in a file</h2>
+    <p>These are the picture sizes that the page plans for a Full HD video at 30 frames per second with sound.</p>
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th scope="col">Length</th><th scope="col">10 MB</th><th scope="col">25 MB</th><th scope="col">100 MB</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>30 seconds</td><td>720p</td><td>1080p</td><td>1080p</td></tr>
+          <tr><td>2 minutes</td><td>360p</td><td>540p</td><td>1080p</td></tr>
+          <tr><td>10 minutes</td><td>240p, blocks in motion</td><td>240p</td><td>540p</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The page picks the picture size for you, because a sharp 540p video looks better than a blocky 1080p one. You can set it
+      under <strong>More options</strong>.
+    </p>
+    <h2>Get a better picture at the same size</h2>
+    <ul>
+      <li>Cut the video to the part that matters with <a href="/trim-video">Trim Video</a>. Half the length gives twice the bitrate.</li>
+      <li>Remove the sound if nobody needs it.</li>
+      <li>Start from the original file. A video that a chat app already compressed gets worse each time.</li>
+    </ul>
+    <p>One MB is counted as 1,000,000 bytes, so the file passes a limit that counts in units of 1,048,576 bytes too.</p>
+  </Fragment>
+</ToolLayout>

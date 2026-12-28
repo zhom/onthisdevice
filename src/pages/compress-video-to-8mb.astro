@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import CompressToSize from '@/components/tools/files/video/CompressToSize.tsx'
+---
+
+<ToolLayout slug="compress-video-to-8mb">
+  <CompressToSize target={8} client:load />
+  <Fragment slot="explainer">
+    <h2>How it hits the size</h2>
+    <p>
+      The page divides the space by the length of the video and gets a bitrate. It encodes the whole video, weighs the file, and
+      encodes it again with a corrected bitrate when the first result is too large or wastes space. The last file is always
+      at or below the limit. In Chrome, Edge and Safari the video chip of your device does this. In other browsers FFmpeg encodes in
+      two passes, which takes longer.
+    </p>
+    <h2>What looks good in 8 MB</h2>
+    <p>
+      A clip of 15 seconds keeps 1080p, and 30 seconds gives 720p. One minute gives 540p, and three minutes 240p. Past 12 minutes there is not
+      enough space for picture and sound, and the page tells you the longest length that fits. Screen recordings and talking
+      heads need fewer bits than sports or games, so they look better than these numbers suggest.
+    </p>
+    <h2>Where the 8 MB limit comes from</h2>
+    <p>
+      8 MB was the limit for free Discord accounts for years, and many forums, bug trackers and forms still use it. Discord has since
+      changed its limit more than once, so look at the message that the app shows. If it says 10 MB, use
+      <a href="/compress-video-to-10mb">Compress Video to 10 MB</a> and keep a quarter more quality.
+    </p>
+  </Fragment>
+</ToolLayout>
