@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import Stopwatch from '@/components/tools/clock/Stopwatch.tsx'
+---
+
+<ToolLayout slug="stopwatch">
+  <Stopwatch client:load />
+  <Fragment slot="explainer">
+    <h2>How to use the stopwatch</h2>
+    <ol>
+      <li>Press Start, or the space bar.</li>
+      <li>Press Lap, or the L key, each time a runner passes or a step ends. The clock keeps running.</li>
+      <li>Press Pause. You can continue from the same time or reset.</li>
+      <li>Copy the laps or download them as CSV.</li>
+    </ol>
+
+    <h2>Lap time and total time</h2>
+    <p>
+      The lap time is the time since the last lap. The total is the time since the start. In a relay, the lap time belongs to
+      one runner and the total to the team. The bars compare the laps, and from the second lap on the fastest and the slowest
+      one are marked.
+    </p>
+
+    <h2>In a classroom or a gym</h2>
+    <p>
+      The button in the corner fills the screen with the clock. The row of pixels below it fills once per minute, which
+      you can see from the back of a room. For work and rest in turns, use the{' '}
+      <a href="/interval-timer">interval timer</a>. To count down, use the <a href="/online-timer">timer</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

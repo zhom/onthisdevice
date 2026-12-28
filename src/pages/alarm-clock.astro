@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import AlarmClock from '@/components/tools/clock/AlarmClock.tsx'
+---
+
+<ToolLayout slug="alarm-clock">
+  <AlarmClock client:load />
+  <Fragment slot="explainer">
+    <h2>Before you rely on it</h2>
+    <ul>
+      <li>Leave this tab open. Other tabs and programs can be in front.</li>
+      <li>Keep the computer awake: connect the charger, keep the lid open and turn off automatic sleep.</li>
+      <li>Set the volume of the device, then press the speaker button to hear the alarm.</li>
+      <li>Unplug headphones and disconnect Bluetooth speakers that you will not hear.</li>
+    </ul>
+
+    <h2>How the alarm keeps its time</h2>
+    <p>
+      The page compares the clock of your device with the alarm time several times per second. It also gives the sound to the
+      audio part of the browser about a minute early. So the alarm rings on time in a background tab, where browsers slow
+      down normal timers. If you travel or the clocks change, the alarm follows the local time of the device from the next
+      alarm that you set.
+    </p>
+
+    <h2>Alarm, timer or countdown</h2>
+    <p>
+      Use the alarm for a time of the day. For "in 20 minutes", the <a href="/online-timer">timer</a> is faster. To plan
+      when to go to bed, use the <a href="/sleep-calculator">sleep calculator</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

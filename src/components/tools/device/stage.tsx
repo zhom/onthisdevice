@@ -10,6 +10,7 @@ export interface Palette {
   fill: string
   hairline: string
   font: string
+  dark: boolean
 }
 
 export interface Frame {
@@ -45,7 +46,7 @@ export interface StageProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childr
 function readPalette(el: Element): Palette {
   const s = getComputedStyle(document.documentElement)
   const v = (name: string) => s.getPropertyValue(name).trim()
-  return { ink: v('--ink'), paper: v('--paper'), grey: v('--grey'), fill: v('--fill'), hairline: v('--hairline'), font: getComputedStyle(el).fontFamily }
+  return { ink: v('--ink'), paper: v('--paper'), grey: v('--grey'), fill: v('--fill'), hairline: v('--hairline'), font: getComputedStyle(el).fontFamily, dark: document.documentElement.classList.contains('dark') }
 }
 
 /**

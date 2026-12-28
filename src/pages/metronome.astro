@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import Metronome from '@/components/tools/clock/Metronome.tsx'
+---
+
+<ToolLayout slug="metronome">
+  <Metronome client:load />
+  <Fragment slot="explainer">
+    <h2>How to use the metronome</h2>
+    <p>
+      Set the tempo with the slider, the arrow keys or the Tap button. The number is the beats per minute (BPM): at 60 there
+      is one beat per second. Each block under the arm is one beat of the bar. Press a block to accent it, play it
+      normally or leave it silent.
+    </p>
+
+    <h2>Practice a fast passage</h2>
+    <ol>
+      <li>Find the tempo at which you can play it without a mistake.</li>
+      <li>Play it five times, then raise the tempo by 3 to 5 BPM.</li>
+      <li>When mistakes come, go back by 10 and climb again.</li>
+    </ol>
+    <p>With slow pieces, use eighth notes between the beats. Long gaps are the hardest part to keep even.</p>
+
+    <h2>Tempo names</h2>
+    <p>
+      The Italian name below the number is a rough guide. Andante lies near 76 to 108 BPM, Allegro near 120 to 156 BPM, and
+      books disagree about the limits. A number in the score counts more than the word. To find the tempo of a
+      recording, use the <a href="/bpm-counter">BPM counter</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

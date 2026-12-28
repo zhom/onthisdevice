@@ -1,0 +1,34 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import PomodoroTimer from '@/components/tools/clock/PomodoroTimer.tsx'
+---
+
+<ToolLayout slug="pomodoro-timer">
+  <PomodoroTimer client:load />
+  <Fragment slot="explainer">
+    <h2>How a session works</h2>
+    <ol>
+      <li>Choose one task and write it down.</li>
+      <li>Work until the timer rings. If something else comes to mind, note it and go on.</li>
+      <li>Take the short break away from the screen.</li>
+      <li>After four rounds, take the long break.</li>
+    </ol>
+    <p>
+      With the usual lengths, a full session takes 2 hours and 10 minutes, with 100 minutes of focus. The row of pixels
+      shows the whole session: tall columns are focus time, low ones are breaks.
+    </p>
+
+    <h2>What makes it work</h2>
+    <p>
+      A visible end makes it easier to start and to ignore messages for a while. The break is part of the method, so do not
+      skip it because you feel fresh. If a task needs more than five or six rounds, split it. If it needs less than one,
+      put it together with other small tasks.
+    </p>
+
+    <h2>Interruptions</h2>
+    <p>
+      Short questions can wait until the break. If you must stop, pause the timer. The original method is stricter and
+      starts an interrupted round again from the beginning. Use Reset for that.
+    </p>
+  </Fragment>
+</ToolLayout>

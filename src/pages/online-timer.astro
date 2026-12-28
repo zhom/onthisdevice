@@ -1,0 +1,33 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import OnlineTimer from '@/components/tools/clock/OnlineTimer.tsx'
+---
+
+<ToolLayout slug="online-timer">
+  <OnlineTimer client:load />
+  <Fragment slot="explainer">
+    <h2>How to set a timer</h2>
+    <p>
+      Press one of the lengths and the timer starts at once. For any other length, write it in the field, add a name if you
+      like, and press Enter. When you cook, start one timer per pot: each has its own alarm, and the name appears in the
+      title of the tab.
+    </p>
+
+    <h2>What happens at the end</h2>
+    <p>
+      The sound repeats until you stop it. The tab title changes to "Time is up", so you find the right tab. "+1 min" adds a
+      minute to a running timer and restarts one that has ended.
+    </p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>A closed tab, a closed laptop lid or a computer in sleep mode cannot ring.</li>
+      <li>5:00 means five minutes. For five hours write 5h or 5:00:00.</li>
+      <li>Headphones that you do not wear take the sound with them. Unplug them first.</li>
+    </ul>
+    <p>
+      To count down to a date, use the <a href="/countdown-timer">countdown</a>. To be called at a fixed time of the day, use
+      the <a href="/alarm-clock">alarm clock</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import IntervalTimer from '@/components/tools/clock/IntervalTimer.tsx'
+---
+
+<ToolLayout slug="interval-timer">
+  <IntervalTimer client:load />
+  <Fragment slot="explainer">
+    <h2>How to set up a workout</h2>
+    <ol>
+      <li>Pick a preset or set the seconds of work and rest.</li>
+      <li>Set the number of rounds, and sets if you repeat a circuit.</li>
+      <li>Open the full screen, press Start and use the time to get ready.</li>
+    </ol>
+    <p>
+      Three short beeps lead into every change, and a longer one marks it. So you do not need to look at the screen during
+      the exercise.
+    </p>
+
+    <h2>Common formats</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Work</th><th>Rest</th><th>Rounds</th></tr></thead>
+      <tbody>
+        <tr><td>Tabata</td><td>20 s</td><td>10 s</td><td>8</td></tr>
+        <tr><td>HIIT</td><td>40 s</td><td>20 s</td><td>10</td></tr>
+        <tr><td>EMOM (every minute on the minute)</td><td>60 s</td><td>0 s</td><td>10 or more</td></tr>
+        <tr><td>Boxing</td><td>3 min</td><td>1 min</td><td>up to 12</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Before you start</h2>
+    <p>
+      Warm up for five minutes. Intervals raise the pulse quickly, so talk to a doctor first if you have a heart condition
+      or have not trained for a long time.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -30,7 +30,7 @@ export interface PickOption<T extends string> {
 export function Pick<T extends string>({ label, value, options, onChange, className }: { label: string; value: T; options: readonly PickOption<T>[]; onChange: (v: T) => void; className?: string }) {
   const id = useId()
   return (
-    <div className={cn('min-w-0 space-y-1.5', className)}>
+    <div className={cn('grid min-w-0 content-start gap-1.5', className)}>
       <Label htmlFor={id}>{label}</Label>
       <Select value={value} onValueChange={(v) => onChange(v as T)}>
         <SelectTrigger id={id} className="w-full">

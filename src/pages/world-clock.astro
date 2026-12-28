@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import WorldClock from '@/components/tools/clock/WorldClock.tsx'
+---
+
+<ToolLayout slug="world-clock">
+  <WorldClock client:load />
+  <Fragment slot="explainer">
+    <h2>How to read the bands</h2>
+    <p>
+      Each band covers the same 24 hours, from midnight to midnight in your first city. A black square is night, a white
+      square is day, and a black square inside a white one is twilight. The line marks the shown moment. Because all bands use the same
+      hours, a point straight below another one is the same moment in both cities.
+    </p>
+
+    <h2>Plan a call</h2>
+    <p>
+      Between New York and Tokyo the difference is 13 or 14 hours, so one side is always early or late. Drag to a time that
+      is morning in one city and evening in the other, then copy the list and paste it into the invitation. "Back to now"
+      returns to the running clock.
+    </p>
+
+    <h2>Dates and clock changes</h2>
+    <p>
+      Look at the weekday next to each city: Sydney is often already in tomorrow. Europe and North America change their
+      clocks on different days in spring and fall, so the usual difference is wrong by one hour for some weeks each year.
+      To convert a time on another date, use the <a href="/timezone-converter">time zone converter</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

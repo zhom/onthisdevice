@@ -29,7 +29,7 @@ export function makeText(source: SourceId, seconds: number, pick: (n: number) =>
   if (source === 'words') {
     const out: string[] = []
     let n = 0
-    while (n < length) {
+    while (n <= length) {
       const w = WORDS[pick(WORDS.length)]
       if (w === out[out.length - 1]) continue
       out.push(w)
