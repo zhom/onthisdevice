@@ -39,56 +39,47 @@ const byClass = STATUS_CLASSES.map((klass) => ({
   </div>
 
   <Fragment slot="explainer">
-    <h2>How to read a status code you have never seen</h2>
-    <p>
-      The first digit of an HTTP status code tells you whose problem it is. The other digits give detail.
-    </p>
+    <h2>What the first digit means</h2>
     <ul>
-      <li>1xx is handshake traffic. A client library handles these, and you rarely see one in an application log.</li>
-      <li>2xx means it worked. The codes differ in what the body contains and whether the client should change its view.</li>
-      <li>3xx means go somewhere else. What matters is permanent or temporary, and whether the method can change.</li>
-      <li>4xx means the request was wrong. The same request sent again fails the same way, so an automatic retry does not help. The two exceptions are 408 and 429, which are about timing.</li>
-      <li>5xx means the server failed. The request may have been valid, so retry an idempotent request with exponential backoff.</li>
+      <li>1xx is handshake traffic that the client library handles.</li>
+      <li>2xx means success.</li>
+      <li>3xx means the client must go to another address or use its cached copy.</li>
+      <li>4xx means the request was wrong. The same request fails again, except for 408 and 429, which are about timing.</li>
+      <li>5xx means the server failed. The request may be valid, so you can retry an idempotent request.</li>
     </ul>
 
-    <h2>The distinctions that cause real bugs</h2>
+    <h2>Codes that are easy to confuse</h2>
     <table>
-      <thead><tr><th>Pair</th><th>The difference</th><th>If you get it wrong</th></tr></thead>
+      <thead><tr><th>Codes</th><th>Difference</th><th>Result of a mistake</th></tr></thead>
       <tbody>
-        <tr><td>401 vs 403</td><td>&ldquo;Who are you?&rdquo; versus &ldquo;I know, and no&rdquo;</td><td>A token-refresh loop that can never succeed</td></tr>
-        <tr><td>400 vs 422</td><td>Unparseable versus parsed-but-invalid</td><td>Clients cannot tell a bug from a user-input error</td></tr>
-        <tr><td>301 vs 302</td><td>Permanent versus temporary</td><td>A mistaken 301 is cached by browsers for a very long time</td></tr>
-        <tr><td>302 vs 307</td><td>Method may change versus must not</td><td>A POST silently becomes a GET and the body vanishes</td></tr>
-        <tr><td>301 vs 308</td><td>Same, for permanent redirects</td><td>Same</td></tr>
-        <tr><td>404 vs 410</td><td>Not here versus deliberately gone</td><td>Search engines keep re-crawling a 404 for months</td></tr>
-        <tr><td>500 vs 503</td><td>Unhandled failure versus temporarily unavailable</td><td>Planned maintenance gets pages de-indexed</td></tr>
-        <tr><td>502 vs 504</td><td>Bad upstream response versus upstream too slow</td><td>You debug the wrong layer</td></tr>
+        <tr><td>401 and 403</td><td>Not signed in, or signed in without permission</td><td>A token-refresh loop that never succeeds</td></tr>
+        <tr><td>400 and 422</td><td>Cannot be parsed, or parsed but not valid</td><td>Clients cannot tell a bug from a user-input error</td></tr>
+        <tr><td>301 and 302</td><td>Permanent, or temporary</td><td>Browsers cache a mistaken 301 for a very long time</td></tr>
+        <tr><td>302 and 307</td><td>The method may change, or must not</td><td>A POST becomes a GET and loses its body</td></tr>
+        <tr><td>301 and 308</td><td>The same, for permanent redirects</td><td>The same</td></tr>
+        <tr><td>404 and 410</td><td>Not found, or removed on purpose</td><td>Search engines keep crawling a 404 for months</td></tr>
+        <tr><td>500 and 503</td><td>Unhandled failure, or temporarily unavailable</td><td>Planned maintenance can remove pages from the search index</td></tr>
+        <tr><td>502 and 504</td><td>Bad upstream response, or no response in time</td><td>You debug the wrong layer</td></tr>
       </tbody>
     </table>
 
-    <h2>Retry policy in one paragraph</h2>
+    <h2>When to retry</h2>
     <p>
-      Retry 408, 429, 500, 502, 503 and 504, but only for idempotent requests (GET, HEAD, PUT, DELETE) or
-      POSTs with an idempotency key. When <code>Retry-After</code> is present, obey it exactly. Otherwise
-      back off exponentially with jitter, because synchronized retries from many clients turn a brief
-      blip into a long outage. Limit the number of attempts, and never retry a 4xx other than 408 and
-      429.
+      Retry 408, 429, 500, 502, 503 and 504, but only for idempotent requests (GET, HEAD, PUT, DELETE) or POSTs with an idempotency key. Follow <code>Retry-After</code> when it is present. Otherwise use exponential backoff with jitter, so that many clients do not retry at the same moment. Limit the number of attempts.
     </p>
 
-    <h2>Choosing status codes for your own API</h2>
+    <h2>Status codes for your own API</h2>
     <ol>
-      <li>Never return 200 with an error in the body. Generic clients, retry policies, caches and monitors all read the status line.</li>
+      <li>Do not return 200 with an error in the body. Clients, caches and monitors read the status line.</li>
       <li>Return 201 with a <code>Location</code> header when you create something.</li>
-      <li>Return 204 with no body for a successful delete. A 204 must not have a body.</li>
-      <li>Put machine-readable detail in the body, and keep the status code coarse. RFC 9457&rsquo;s <code>application/problem+json</code> is a good default.</li>
-      <li>Include <code>Retry-After</code> on each 429 and 503. Clients act on this header.</li>
+      <li>Return 204 for a successful delete. A 204 must not have a body.</li>
+      <li>Put machine-readable detail in the body. RFC 9457&rsquo;s <code>application/problem+json</code> is a good default.</li>
+      <li>Include <code>Retry-After</code> on each 429 and 503.</li>
     </ol>
 
     <h2>Sources</h2>
     <p>
-      The definitions here follow RFC 9110 (HTTP Semantics) and the extension RFCs cited on each
-      code&rsquo;s page, checked against the IANA HTTP Status Code Registry. The causes and fixes are
-      practitioner notes, not part of a specification. Vendor-specific codes are marked as vendor-specific.
+      The definitions follow RFC 9110 (HTTP Semantics) and the extension RFCs cited on each code&rsquo;s page, checked against the IANA HTTP Status Code Registry. The causes and fixes are practical notes and not part of a specification. Vendor-specific codes are marked.
     </p>
   </Fragment>
 </ToolLayout>

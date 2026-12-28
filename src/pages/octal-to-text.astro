@@ -6,12 +6,9 @@ import DevEncodeRadixText from '@/components/tools/dev/DevEncodeRadixText.tsx'
 <ToolLayout slug="octal-to-text">
   <DevEncodeRadixText client:load radix="octal" direction="decode" />
   <Fragment slot="explainer">
-    <h2>Base 8, three bits at a time</h2>
+    <h2>How octal works</h2>
     <p>
-      Octal uses the digits 0–7, and each digit is exactly three bits. That is why it survived: machines
-      with 12, 24 and 36-bit words split evenly into octal digits, and hex (four bits per digit) did
-      not. When 8-bit bytes became standard, hex was the natural fit, and octal remained in only a few
-      areas.
+      Octal uses the digits 0–7, and each digit is three bits.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -29,46 +26,35 @@ import DevEncodeRadixText from '@/components/tools/dev/DevEncodeRadixText.tsx'
       </table>
     </div>
 
-    <h2>Three digits per byte</h2>
+    <h2>Digits per byte</h2>
     <p>
-      A byte needs three octal digits, because 377 is the largest value. So for octal to text, input
-      without spaces must be a multiple of three characters: <code>101 145 154</code> is unambiguous,
-      and <code>101145154</code> parses only if each value was padded. A length error is probably an
-      unpadded small value: <code>12</code> where you meant <code>012</code>.
+      A byte needs three octal digits, up to 377. Input without spaces must therefore have a multiple of three digits, with small values padded: <code>012</code>, not <code>12</code>.
     </p>
 
-    <h2>Where octal still appears</h2>
+    <h2>Where octal is used</h2>
     <ul>
       <li>
-        Escape sequences: <code>\101</code> in C, Python and many regex flavors is the character
-        <code>A</code>. Perl, sed and printf all read the same form.
+        Escape sequences: <code>\101</code> is <code>A</code> in C, Python, Perl, sed and printf.
       </li>
       <li>
-        File permissions: <code>chmod 755</code> is octal, but it encodes permission bits, not
-        characters. Use the chmod calculator for that.
+        File permissions: <code>chmod 755</code> is octal, but it encodes permission bits. Use the <a href="/chmod-calculator">chmod calculator</a> for that.
       </li>
       <li>
-        Legacy protocols and hardware: PDP-11 lineage documentation, some industrial controllers, and
-        a few network standards use only octal.
+        Older hardware: PDP-11 documentation and some industrial controllers.
       </li>
       <li>
-        Unix tools: <code>od -c</code> and <code>od -b</code> still print octal by default, which
-        surprises people who expect hex.
+        Unix tools: <code>od</code> prints octal by default.
       </li>
     </ul>
 
-    <h2>The leading-zero trap</h2>
+    <h2>Leading zeros</h2>
     <p>
-      In old C, a leading zero meant octal, so <code>010</code> was 8, not 10. This caused so many bugs
-      that modern languages removed it: Python 3 rejects leading zeros without <code>0o</code>, and
-      JavaScript treats them as an error in strict mode. Now the explicit <code>0o</code> prefix is the
-      correct form. This tool accepts it on input and can add it on output.
+      In C, <code>010</code> is octal and means 8. Python 3 and JavaScript in strict mode reject this form and use the prefix <code>0o</code>. The tool accepts <code>0o</code> on input and can add it on output.
     </p>
 
-    <h2>Converting octal by hand</h2>
+    <h2>How to convert octal by hand</h2>
     <p>
-      The easiest way is through binary. Write each octal digit as three bits, join them, then group
-      them into bytes again:
+      Write each octal digit as three bits, drop the first bit of each group of nine, and read the bytes:
     </p>
     <pre><code>110 145 154 154 157
 = 001001000 001100101 001101100 001101100 001101111
@@ -76,6 +62,6 @@ regrouped into 8-bit bytes:
 = 01001000 01100101 01101100 01101100 01101111
 = 72 101 108 108 111
 = "Hello"</code></pre>
-    <p>Going the other way, take the bits three at a time from the right.</p>
+    <p>For the other direction, take the bits of each byte three at a time from the right.</p>
   </Fragment>
 </ToolLayout>

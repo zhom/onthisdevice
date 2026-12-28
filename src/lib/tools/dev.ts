@@ -477,7 +477,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Can I convert negative or fractional values?',
-        a: 'Negative integers work: enter a leading minus sign. Fractional values work for decimal and for power-of-two bases, up to 16 digits after the point.',
+        a: 'Negative integers work: enter a leading minus sign. Fractional values work in every base, with up to 20 digits after the point.',
       },
       {
         q: 'Why is my hex value rejected?',

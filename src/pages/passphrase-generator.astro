@@ -10,40 +10,28 @@ import PassphraseGenerator from '@/components/tools/security/PassphraseGenerator
     <h2>How to generate a passphrase</h2>
     <ol>
       <li>
-        Choose how many words. Five is a good default. Four is acceptable behind a rate-limited
-        login. Use six or more for a password manager, a laptop disk or a backup archive that an
-        attacker could copy and attack with no time limit.
+        Choose how many words. Five is a good default. Four is enough behind a login that limits attempts. Use six or more for a password manager, a disk or a backup that an attacker could copy.
       </li>
       <li>
-        Pick a separator. Hyphens keep the phrase readable and are accepted almost everywhere. Spaces
-        are more natural to type, but some login forms remove them without a warning.
+        Pick a separator. Hyphens are accepted almost everywhere. Some login forms remove spaces without a warning.
       </li>
       <li>
-        Add a digit or symbol only if a form requires it. The tool shows how many bits each option
-        adds, so you can see it is for compliance, not security.
+        Add a digit or symbol only if a form requires it. The tool shows how many bits each option adds.
       </li>
       <li>
-        Generate again until you get a phrase you can picture. This is the only step where human
-        judgment helps. Rejecting phrases you dislike does not reduce entropy much, if you do not
-        filter for a pattern.
+        Generate again if a phrase is hard to type. Rejecting one or two does not matter, but do not reject dozens until one sounds right.
       </li>
       <li>
-        Write it down while you learn it. A passphrase you forget and cannot recover is worse than a
-        slightly weaker one you can. For most people, paper in a drawer is safe enough for the first
-        week.
+        Write it down until you know it, and keep the paper in a safe place.
       </li>
     </ol>
 
-    <h2>Why passphrases work</h2>
+    <h2>How strong is a passphrase</h2>
     <p>
-      Human memory is good at words and bad at random characters. A passphrase gets its entropy from the
-      number of words, not from complex characters. But a machine must choose the words. A phrase you
-      invent (a song lyric, a saying, a sentence about your dog) has almost no entropy, because natural
-      English is very predictable and attackers have built phrase dictionaries for years.
+      A machine must choose the words. A song lyric, a saying or a sentence you invent is easy to guess, because attackers use phrase lists.
     </p>
     <p>
-      This passphrase generator draws each word independently and uniformly from a list of exactly 1,024
-      words, so each word adds exactly log2(1024) = 10 bits. The arithmetic is simple:
+      This generator draws each word at random from a list of 1,024 words, so each word adds 10 bits:
     </p>
 
     <table>
@@ -67,52 +55,33 @@ import PassphraseGenerator from '@/components/tools/security/PassphraseGenerator
     </table>
 
     <p>
-      Note the "fast hash" column. If a site stores your password as an unsalted SHA-1, as many breached
-      sites did, four words break in seconds. So use six words for anything that protects other
-      secrets.
+      If a site stored your password with a fast hash, as many breached sites did, four words break in seconds. Use six words for anything that protects other secrets.
     </p>
 
-    <h3>Diceware, and why this list has 1,024 words</h3>
+    <h3>The word list</h3>
     <p>
-      The original Diceware list, published by Arnold Reinhold in 1995, has 7,776 entries because that
-      is 6<sup>5</sup>: five throws of a physical die select a word with no arithmetic. Each word is
-      worth 12.9 bits. This tool uses no dice, so the list has 2<sup>10</sup> words. Each word is worth
-      exactly ten bits, and you can check the total entropy in your head: five words, fifty bits.
+      The original Diceware list (Arnold Reinhold, 1995) has 7,776 words, one for each result of five dice, and gives 12.9 bits per word. This list has 1,024 words, for ten bits per word.
     </p>
     <p>
-      The words are ordinary English, three to eight lowercase letters, with no apostrophes, no accents,
-      no plural-and-singular pairs, and no words that are easy to mishear when read aloud. You can
-      download the complete list from the tool above and count it yourself.
+      The words are ordinary English with three to eight lowercase letters. You can download the complete list above.
     </p>
 
     <h2>Common mistakes</h2>
     <ul>
       <li>
-        Choosing the words yourself. "Correct horse battery staple" is famous, so it is in all
-        wordlists on the internet. So is any phrase you thought of because it felt random.
+        Choosing the words yourself. "Correct horse battery staple" is in every wordlist.
       </li>
       <li>
-        Rejecting phrases until one "sounds right". If you filter for grammatical phrases, the search
-        space becomes much smaller. To reject one or two because they are hard to type is fine. To
-        reject fifty until you get a sentence is not.
+        Counting on capital letters. A capital first letter on each word is a rule that attackers try first, so the tool adds zero bits for it.
       </li>
       <li>
-        Thinking capitalization adds strength. A capital first letter on each word is a rule, and
-        attackers apply rules first. The tool reports zero extra bits for it.
-      </li>
-      <li>
-        Using the passphrase again. A 60-bit passphrase used on ten sites is only as safe as the least
-        careful of those ten.
+        Using one passphrase on several sites. If one site leaks it, all of them are open.
       </li>
     </ul>
 
-    <h2>Where a passphrase is the right choice</h2>
+    <h2>When to use a passphrase</h2>
     <p>
-      Use one wherever you have to type the secret from memory: your password manager's master
-      password, a full-disk encryption key, a laptop or phone login, an SSH key passphrase, a
-      recovery phrase for a backup archive. For all other logins (the hundreds you never type by hand),
-      let the password manager generate long random strings. Use a memorable secret only where you
-      must remember it.
+      Use one when you must type the secret from memory: the master password of a password manager, disk encryption, a laptop login or an SSH key. For all other logins, let a password manager generate long random strings.
     </p>
   </Fragment>
 </ToolLayout>

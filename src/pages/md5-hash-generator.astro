@@ -6,34 +6,26 @@ import DevEncodeHash from '@/components/tools/security/DevEncodeHash.tsx'
 <ToolLayout slug="md5-hash-generator">
   <DevEncodeHash client:load algorithm="MD5" />
   <Fragment slot="explainer">
-    <h2>What MD5 produces</h2>
+    <h2>What an MD5 hash is</h2>
     <p>
-      An MD5 hash is a 128-bit digest, written as 32 hexadecimal characters, from an input of any
-      length. The same input always gives the same digest, a one-byte change gives a completely
-      different one, and you cannot rebuild the original data from it.
+      An MD5 hash is a 128-bit digest, written as 32 hexadecimal characters. The same input always gives the same digest, and a one-byte change gives a completely different one.
     </p>
     <pre><code>""              → d41d8cd98f00b204e9800998ecf8427e
 "hello"         → 5d41402abc4b2a76b9719d911017c592
 "Hello"         → 8b1a9953c4611296a827abf8c47804d7</code></pre>
     <p>
-      Learn the first value, the digest of the empty string. If a checksum comparison keeps giving it,
-      your input is empty.
+      The first value is the digest of the empty string. If you get it, your input is empty.
     </p>
 
-    <h2>Broken for security, fine for corruption</h2>
+    <h2>When MD5 is safe to use</h2>
     <p>
-      MD5 collisions have been practical since 2004, and now take seconds to generate. An attacker who
-      controls both files can give two different documents the same digest. So never use MD5 for
-      anything an attacker can influence: passwords, signatures or deduplication of untrusted uploads.
+      MD5 collisions have been practical since 2004 and now take seconds to make: an attacker can give two different files the same digest. Do not use MD5 for passwords, signatures or untrusted files.
     </p>
     <p>
-      Accidental damage is a different problem. A truncated download, a bad disk sector or a corrupted
-      transfer does not give a matching digest by chance: the odds are 1 in 2¹²⁸. So Linux
-      distributions and vendor download pages still publish MD5 sums next to SHA-256 ones, and MD5 is
-      correct for that purpose.
+      MD5 is still good to find accidental damage, such as a truncated download, because a damaged file does not get a matching digest by chance.
     </p>
 
-    <h2>Choosing by digest length</h2>
+    <h2>Digest lengths</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -49,29 +41,19 @@ import DevEncodeHash from '@/components/tools/security/DevEncodeHash.tsx'
       </table>
     </div>
     <p>
-      When a checksum does not say which function made it, count the characters to identify it. The
-      comparison table on this page shows all five for the same input.
+      If a checksum does not say which function made it, count its characters. The comparison table shows all five for the same input.
     </p>
 
     <h2>Hashing large files</h2>
     <p>
-      The tool computes MD5 as a stream: it reads the file in 4&nbsp;MB slices and each block updates
-      the running state, so an 8&nbsp;GB disk image uses no more memory than a text file. Nothing is
-      uploaded, so there is no size cap and no queue.
+      The tool reads a file in slices, so an 8&nbsp;GB disk image uses little memory.
     </p>
 
-    <h2>Why is MD5 not in WebCrypto?</h2>
-    <p>
-      The standard excludes obsolete algorithms on purpose. Browsers provide SHA-1 through SHA-512 and
-      nothing weaker. So this page includes a compact pure-JavaScript MD5 implementation of RFC 1321: a
-      few kilobytes that run in your tab with no network dependency.
-    </p>
-
-    <h2>Why your digest might not match someone else's</h2>
+    <h2>Why your digest differs from another tool’s</h2>
     <ul>
-      <li>A trailing newline: <code>echo "x" | md5sum</code> hashes two bytes, not one. Use <code>printf</code> or <code>echo -n</code>.</li>
-      <li>Line endings: a file with CRLF has a different hash from the same file with LF. Git may have converted them on checkout.</li>
-      <li>Encoding: the same text in UTF-8 and in UTF-16 is completely different bytes.</li>
+      <li>A trailing newline: <code>echo "x" | md5sum</code> hashes two bytes. Use <code>printf</code> or <code>echo -n</code>.</li>
+      <li>Line endings: CRLF and LF give different hashes. Git can convert them on checkout.</li>
+      <li>Encoding: UTF-8 and UTF-16 give different bytes for the same text.</li>
       <li>A BOM: three invisible bytes at the start of a file change the hash.</li>
     </ul>
   </Fragment>

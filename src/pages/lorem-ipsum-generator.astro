@@ -9,26 +9,19 @@ import LoremIpsumGenerator from '@/components/tools/text/LoremIpsumGenerator.tsx
   <Fragment slot="explainer">
     <h2>How to generate placeholder text</h2>
     <ol>
-      <li>Choose what you need: paragraphs, sentences, individual words or list items.</li>
-      <li>Set the amount with the slider or type an exact figure.</li>
-      <li>Pick a style. Classic Latin is traditional. The modern styles help when a client asks what the Latin means.</li>
+      <li>Choose paragraphs, sentences, words or list items.</li>
+      <li>Set the amount.</li>
+      <li>Pick a style.</li>
       <li>Turn on HTML wrapping if the text goes into a template, and set the paragraph length to match your real content.</li>
-      <li>Copy the result, download it, or press <strong>Generate new text</strong> for different text.</li>
+      <li>Copy or download the result, or press <strong>Generate new text</strong>.</li>
     </ol>
 
     <h2>Where lorem ipsum comes from</h2>
     <p>
-      The lorem ipsum passage is corrupted Latin from <em>De Finibus Bonorum et Malorum</em>, a
-      treatise on ethics that Cicero wrote in 45 BC. The opening words come from section 1.10.32:
-      <em>“Neque porro quisquam est qui dolorem ipsum quia dolor sit amet…”</em> (“Nor is there anyone
-      who loves pain itself because it is pain.”). A Renaissance typesetter scrambled it into a
-      specimen sheet, and the printing industry has used it since. Letraset put it on dry-transfer
-      sheets in the 1960s, and desktop publishing software brought it into the digital era.
+      Lorem ipsum is altered Latin from <em>De Finibus Bonorum et Malorum</em>, a treatise on ethics that Cicero wrote in 45 BC. The opening words come from section 1.10.32: <em>“Neque porro quisquam est qui dolorem ipsum quia dolor sit amet…”</em> (“Nor is there anyone who loves pain itself because it is pain.”). Letraset put it on dry-transfer sheets in the 1960s, and desktop publishing software copied it.
     </p>
     <p>
-      It is still used because its word lengths and letter frequencies are like those of English and
-      other Latin-alphabet languages. So a block of it has the right visual texture, but it has no
-      meaning, and nobody edits the copy during a layout review.
+      Its word lengths look like those of English, but it has no meaning, so nobody edits the words during a layout review.
     </p>
 
     <h2>Choosing a style</h2>
@@ -36,21 +29,15 @@ import LoremIpsumGenerator from '@/components/tools/text/LoremIpsumGenerator.tsx
       <table>
         <thead>
           <tr>
-            <th>Style</th>
-            <th>Best for</th>
-            <th>Watch out for</th>
+            <th>Style</th> <th>Good for</th> <th>Watch out for</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Classic Latin</td>
-            <td>Print layouts, type specimens, anything a designer will review</td>
-            <td>Clients occasionally think the site is broken or in the wrong language</td>
+            <td>Classic Latin</td> <td>Print layouts, type specimens, design reviews</td> <td>Clients can think the page is in the wrong language</td>
           </tr>
           <tr>
-            <td>Plain English</td>
-            <td>Testing readability and line-breaking with real word shapes</td>
-            <td>People start reading and commenting on the words</td>
+            <td>Plain English</td> <td>Tests of readability and line breaks</td> <td>People read and comment on the words</td>
           </tr>
           <tr>
             <td>Tech &amp; startup</td>
@@ -58,14 +45,10 @@ import LoremIpsumGenerator from '@/components/tools/text/LoremIpsumGenerator.tsx
             <td>Can be mistaken for approved marketing copy</td>
           </tr>
           <tr>
-            <td>Corporate jargon</td>
-            <td>Slide decks and annual-report layouts</td>
-            <td>Same risk. Label it clearly as placeholder</td>
+            <td>Corporate jargon</td> <td>Slide decks and annual-report layouts</td> <td>Can be mistaken for real copy</td>
           </tr>
           <tr>
-            <td>Hipster</td>
-            <td>Demos where you want it to be obvious the copy is fake</td>
-            <td>Not appropriate for a formal client presentation</td>
+            <td>Hipster</td> <td>Demos where the copy must look fake</td> <td>Not for a formal client presentation</td>
           </tr>
           <tr>
             <td>Recipe &amp; food</td>
@@ -76,27 +59,15 @@ import LoremIpsumGenerator from '@/components/tools/text/LoremIpsumGenerator.tsx
       </table>
     </div>
 
-    <h2>How much text do you actually need?</h2>
+    <h2>How much text to use</h2>
     <p>
-      Match the placeholder to the real content, or the layout gives a wrong impression. A hero
-      paragraph is usually 20–40 words, a product description 40–70, a blog paragraph 50–80, and a full
-      article section 150–300. If the finished page will have three-sentence paragraphs, ten-sentence
-      ones make the design look much denser than it will be. Set the sentences-per-paragraph control to
-      what you expect.
+      Match the length of the real content. As a guide, use 20–40 words for a hero paragraph, 40–70 for a product description, 50–80 for a blog paragraph and 150–300 for an article section.
     </p>
 
-    <h2>Accessibility and SEO warnings</h2>
+    <h2>Before you publish</h2>
     <ul>
-      <li>Never publish it. A page indexed with lorem ipsum can be classed as thin or low-quality content, and real visitors lose trust when they see it.</li>
-      <li>Do not use it in alt text. Screen-reader users get nothing from “lorem ipsum dolor”. For decorative images, leave the attribute empty.</li>
-      <li>Do not use it in email templates you send. Filler in a live send is a classic mistake.</li>
-      <li>Search for it before launch. A search for “lorem” across your templates and CMS finds almost all stray blocks.</li>
+      <li>Search for “lorem” in your templates, CMS and email drafts, and replace what you find.</li>
+      <li>Do not use it in alt text. For decorative images, leave the attribute empty.</li>
     </ul>
-
-    <h2>Everything is generated on your device</h2>
-    <p>
-      The word banks and the lorem ipsum generator are part of the page, so pressing generate makes no
-      request. It works offline, makes unlimited text, and adds no “powered by” line to what you copy.
-    </p>
   </Fragment>
 </ToolLayout>
