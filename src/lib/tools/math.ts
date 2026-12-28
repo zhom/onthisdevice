@@ -22,23 +22,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I calculate a percentage of a number?',
-        a: 'Divide the percentage by 100 and multiply by the number. 15% of 240 is 0.15 × 240 = 36. The "X% of Y" tab does this and shows both lines of working.',
+        a: 'Divide the percentage by 100 and multiply by the number. 15% of 240 is 0.15 × 240 = 36.',
       },
       {
         q: 'What is the difference between percentage change and percentage difference?',
-        a: 'Percentage change compares a new value against a specific starting value, so it has a direction. Percentage difference compares two values against their average, so the order does not matter.',
+        a: 'Percentage change divides by the starting value. Percentage difference divides by the average of the two values, so the order does not matter.',
       },
       {
-        q: 'Why is a 50% rise followed by a 50% fall not back to the start?',
-        a: 'Each percentage is taken from a different base. 100 rises to 150, then 50% of 150 is 75, so the result is 75. The tool shows the base of each step, so you can see why.',
+        q: 'Why does a 50% rise and then a 50% fall not give the start value?',
+        a: 'The second percentage is taken from a different number. 100 rises to 150, and 50% of 150 is 75.',
       },
       {
         q: 'Can I use decimals and negative numbers?',
-        a: 'Yes. Any real number works. Percentage change from a negative starting value uses the absolute value of that base, which is the usual convention.',
-      },
-      {
-        q: 'Does anything I type get uploaded?',
-        a: 'No. The calculator runs in your browser tab and sends nothing. The page also works offline after it loads.',
+        a: 'Yes. For a percentage change from a negative value, the calculator divides by that value without its sign.',
       },
     ],
     related: ['fraction-calculator', 'ratio-calculator', 'average-calculator', 'discount-calculator', 'tip-calculator'],
@@ -65,19 +61,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I enter a mixed number?',
-        a: 'Type the whole part, a space, then the fraction, for example 2 3/4. The tool also accepts improper fractions like 11/4, integers like 5 and decimals like 1.25.',
+        a: 'Type the whole part, a space, then the fraction: 2 3/4. Fractions such as 11/4, whole numbers and decimals also work.',
       },
       {
         q: 'How does it find the common denominator?',
-        a: 'It uses the least common multiple of the two denominators, then rescales each fraction. The working shows the LCM, both rescaled numerators and the final reduction by the greatest common divisor.',
+        a: 'It uses the least common multiple of the two denominators. The working shows it.',
       },
       {
         q: 'Are the results exact?',
-        a: 'Yes. Each fraction is a pair of arbitrary-precision integers, so there is no floating-point error. The decimal next to the answer is that exact value, rounded.',
+        a: 'Yes. The calculator keeps whole numbers of any length and rounds only the decimal next to the answer.',
       },
       {
         q: 'Can it handle negative fractions?',
-        a: 'Yes. Put the minus sign in front of the whole expression, such as -2 1/2 or -7/8. The tool keeps the sign on the numerator and shows it in front of the answer.',
+        a: 'Yes. Put the minus sign in front of the whole value, such as -2 1/2 or -7/8.',
       },
     ],
     related: ['decimal-to-fraction-converter', 'percentage-calculator', 'gcd-lcm-calculator', 'ratio-calculator'],
@@ -102,19 +98,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I type a repeating decimal?',
-        a: 'Wrap the repeating block in brackets: 0.(3) for 0.333…, or 1.8(3) for 1.8333…. The tool also reads the ellipsis form, such as 0.333..., and overline text pasted from a document.',
+        a: 'Put the repeating block in brackets: 0.(3) for 0.333…, or 1.8(3) for 1.8333…. The tool also reads 0.333...',
       },
       {
         q: 'How is a repeating decimal turned into a fraction?',
-        a: 'Multiply the number by ten to the power of the repeating block length, subtract the original, and the repeating tails cancel. The tool shows that subtraction for your number.',
+        a: 'Multiply by a power of ten so that the repeating digits line up, then subtract. The repeating part cancels. The tool shows this for your number.',
       },
       {
-        q: 'Why does 0.999… equal exactly 1?',
-        a: 'The algebra gives 9x = 9, so x = 1. This is exact: the two notations name the same real number, and the converter reports 1/1.',
+        q: 'Why does 0.999… equal 1?',
+        a: 'If x = 0.999…, then 10x − x = 9, so 9x = 9 and x = 1. Both are names for the same number.',
       },
       {
         q: 'Can it convert a fraction back to a decimal?',
-        a: 'Yes. The reverse tab runs exact long division and finds the repeating cycle, so 5/7 gives 0.(714285). The result is not cut off at 0.714286.',
+        a: 'Yes. The second tab divides exactly and finds the repeating digits, so 5/7 gives 0.(714285).',
       },
     ],
     related: ['fraction-calculator', 'percentage-calculator', 'gcd-lcm-calculator', 'ratio-calculator', 'number-to-words-converter'],
@@ -140,19 +136,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I solve a proportion for the missing value?',
-        a: 'Leave one of the four boxes empty and the calculator cross-multiplies: A × D = B × C. The working shows the cross product and the division that isolates the unknown.',
+        a: 'Leave one of the four boxes empty. The calculator uses A × D = B × C and shows the steps.',
       },
       {
         q: 'Can it simplify a ratio with decimals?',
-        a: 'Yes. Decimal terms are scaled by a power of ten until they are whole numbers, then divided by their greatest common divisor, so 2.5 : 1.5 becomes 5 : 3.',
+        a: 'Yes. It multiplies the terms by a power of ten, then divides by their greatest common divisor, so 2.5 : 1.5 becomes 5 : 3.',
       },
       {
         q: 'How does splitting a total by a ratio work?',
-        a: 'The parts are added to get the total number of shares, one share is the amount divided by that total, and each term gets its share count. Rounding differences are shown separately.',
+        a: 'Add the terms to get the number of shares, divide the amount by it, and multiply one share by each term. 1,200 in the ratio 2 : 3 : 5 is 240, 360 and 600.',
       },
       {
         q: 'Does it handle three-part ratios?',
-        a: 'The simplify and split modes accept any number of terms separated by colons, such as 3:5:8. The proportion solver works on the classic two-by-two form.',
+        a: 'Yes, in the simplify, scale and split tabs, such as 3:5:8. The proportion tab takes two ratios of two terms.',
       },
     ],
     related: ['fraction-calculator', 'percentage-calculator', 'gcd-lcm-calculator', 'decimal-to-fraction-converter'],
@@ -177,20 +173,20 @@ export const tools: Tool[] = [
     icon: 'Sigma',
     faqs: [
       {
-        q: 'What separators can I paste?',
-        a: 'Commas, spaces, tabs, semicolons, pipes and newlines all work, so you can paste a column from a spreadsheet. The tool lists each token that is not a number.',
+        q: 'How do I separate the numbers?',
+        a: 'With commas, spaces, tabs, semicolons, pipes or new lines, so you can paste a spreadsheet column. The tool lists each entry that is not a number.',
       },
       {
         q: 'What happens when there is no mode?',
-        a: 'If every value appears once, there is no mode, and the tool says so. When several values tie for the highest count, all of them are listed.',
+        a: 'If every value appears once, there is no mode, and the tool says so. When several values tie, it lists all of them.',
       },
       {
         q: 'How is the median found for an even count?',
-        a: 'The list is sorted and the two middle values are averaged. The tool shows the sorted list with the middle position highlighted so you can check it by eye.',
+        a: 'The two middle values of the sorted list are averaged.',
       },
       {
         q: 'Which mean does it report?',
-        a: 'The arithmetic mean is the headline figure. Geometric and harmonic means are also shown when they are defined, which is useful for growth rates and averaged rates respectively.',
+        a: 'The main figure is the arithmetic mean. The tool also shows the geometric mean, for growth rates, and the harmonic mean, for rates.',
       },
     ],
     related: ['standard-deviation-calculator', 'percentage-calculator', 'gcd-lcm-calculator', 'grade-calculator', 'gpa-calculator'],
@@ -215,23 +211,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Should I use the sample or the population formula?',
-        a: 'Use the sample formula, dividing by n − 1, when your numbers are a subset drawn from a larger group. Use the population formula, dividing by n, only when you have measured every member.',
+        a: 'Use the sample formula (n − 1) when your numbers are part of a larger group. Use the population formula (n) only when you have measured every member.',
       },
       {
         q: 'Why divide by n − 1 for a sample?',
-        a: 'Deviations are measured from the sample mean, because the true mean is unknown. This makes them slightly too small. Dividing by n − 1, the Bessel correction, removes that bias.',
+        a: 'The values of a sample are closer to their own mean than to the true mean, which makes the spread look too small. Dividing by n − 1 corrects this.',
       },
       {
         q: 'What does the dot plot show?',
-        a: 'Each value as a point on a number line, with the mean marked and shaded bands at one and two standard deviations, so you can see how spread out and how symmetric the data is.',
+        a: 'Each value as a point on a number line, with the mean and bands at one and two standard deviations.',
       },
       {
         q: 'How many numbers can I paste?',
-        a: 'Tens of thousands are fine. The calculation runs in your browser in a single pass. The deviation table shows the first 200 rows so the page stays responsive.',
+        a: 'Tens of thousands. The deviation table shows the first 200 rows, and the statistics use all values.',
       },
       {
         q: 'Is the standard error included?',
-        a: 'Yes. The standard error of the mean is the sample standard deviation divided by the square root of n, and it is reported alongside variance and the coefficient of variation.',
+        a: 'Yes. It is the sample standard deviation divided by the square root of n.',
       },
     ],
     related: ['average-calculator', 'percentage-calculator', 'quadratic-equation-solver', 'scientific-calculator'],
@@ -257,19 +253,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What does the discriminant tell me?',
-        a: 'b² − 4ac decides the root type: positive gives two distinct real roots, zero gives one repeated real root, negative gives a conjugate pair of complex roots. The value is shown before the roots.',
+        a: 'If b² − 4ac is positive, there are two real roots. If it is zero, there is one repeated root. If it is negative, there are two complex roots.',
       },
       {
         q: 'Does it show complex roots?',
-        a: 'Yes. When the discriminant is negative, the roots are given in exact a ± bi form, and the graph shows that the parabola does not touch the x-axis.',
+        a: 'Yes, in the form a ± bi.',
       },
       {
         q: 'Can I see the completed-square form?',
-        a: 'Yes. Every solve includes the vertex form a(x − h)² + k with h and k derived line by line, which is also where the vertex and axis of symmetry come from.',
+        a: 'Yes. The solver shows a(x − h)² + k and how to get h and k.',
       },
       {
         q: 'What if a is zero?',
-        a: 'Then the equation is linear. The solver detects this, solves bx + c = 0 and tells you why the quadratic formula does not apply.',
+        a: 'Then the equation is linear, and the solver solves bx + c = 0.',
       },
     ],
     related: ['scientific-calculator', 'exponent-and-log-calculator', 'triangle-calculator', 'standard-deviation-calculator'],
@@ -280,7 +276,7 @@ export const tools: Tool[] = [
     title: 'Scientific Calculator',
     h1: 'Online scientific calculator',
     description:
-      'Scientific calculator with trig in degrees or radians, logs, powers, roots, factorials, memory keys, parentheses and a full history tape.',
+      'Scientific calculator with trig in degrees or radians, logs, powers, roots, factorials, memory keys, parentheses and a history of results.',
     keywords: [
       'scientific calculator online',
       'trig calculator',
@@ -296,23 +292,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Can I type instead of clicking?',
-        a: 'Yes. The expression box takes full keyboard input including function names like sin, ln and sqrt. Enter evaluates, Escape clears, and every key on the pad has a keyboard equivalent.',
+        a: 'Yes. Type expressions with function names such as sin, ln and sqrt. Enter evaluates and Escape clears.',
       },
       {
         q: 'Does it work in degrees or radians?',
-        a: 'Both. The toggle above the keypad switches the angle mode for sin, cos, tan and their inverses, and the current mode is recorded next to each entry in the history tape.',
+        a: 'Both. The key above the keypad switches the mode for sin, cos, tan and their inverses, and the history records it.',
       },
       {
         q: 'How does the memory work?',
-        a: 'MS stores the current result, MR recalls it into the expression, M+ and M− add or subtract the result from the stored value, and MC clears it. The stored value is always visible.',
-      },
-      {
-        q: 'Is the expression parser safe?',
-        a: 'It is a hand-written tokeniser and recursive-descent parser. It does not use eval or the Function constructor. A syntax error points at the character that caused it.',
+        a: 'MS stores the current result, MR puts it into the expression, M+ and M− add it to or subtract it from the stored value, and MC clears the memory.',
       },
       {
         q: 'What precision does it use?',
-        a: 'IEEE 754 double precision, which gives about 15 significant digits. Results show 12 digits to hide small floating-point errors.',
+        a: 'About 15 significant digits. Results show 12, to hide small rounding errors.',
       },
     ],
     related: ['exponent-and-log-calculator', 'quadratic-equation-solver', 'percentage-calculator', 'triangle-calculator', 'prime-number-checker'],
@@ -323,7 +315,7 @@ export const tools: Tool[] = [
     title: 'Prime Number Checker',
     h1: 'Prime number checker and generator',
     description:
-      'Prime number checker: test if a number is prime, see its prime factorisation and divisors, find the nearest primes and list the primes in a range.',
+      'Prime number checker: test if a number is prime, see its prime factorization and divisors, find the nearest primes and list the primes in a range.',
     keywords: [
       'is this number prime',
       'prime factorization',
@@ -337,19 +329,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How large a number can it test?',
-        a: 'Up to 300 digits. The Miller–Rabin test is exact below 3.3 × 10²⁴ and gives a probable prime above that. Factors come from trial division up to 10¹⁵ and from the elliptic curve method above it, in parallel.',
+        a: 'Up to 300 digits. The result is exact below 3.3 × 10²⁴ and a probable prime above that. Factors of up to about 35 digits can be found.',
       },
       {
         q: 'Why is 1 not prime?',
-        a: 'A prime has exactly two distinct positive divisors, 1 and itself. The number 1 has only one, so treating it as prime would break unique factorisation. The tool labels it as a unit.',
+        a: 'A prime has two different divisors, 1 and itself. The number 1 has only one.',
       },
       {
-        q: 'What does the range generator do?',
-        a: 'It runs a sieve of Eratosthenes in parallel, across up to a trillion numbers. It gives the count, the twin-prime pairs and the largest gap, and lists the first 5,000 primes.',
+        q: 'What does the range tab do?',
+        a: 'It counts the primes in a range of up to a trillion numbers, with the twin primes and the largest gap, and lists the first 5,000.',
       },
       {
-        q: 'How is the factorisation shown?',
-        a: 'As prime powers, for example 360 = 2³ × 3² × 5, together with the divisor count and the complete list of divisors for smaller inputs.',
+        q: 'How does it show the prime factors?',
+        a: 'As powers, for example 360 = 2³ × 3² × 5, with the number of divisors and a list of them for smaller numbers.',
       },
     ],
     related: ['gcd-lcm-calculator', 'fraction-calculator', 'scientific-calculator', 'number-base-converter'],
@@ -375,19 +367,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between GCD, GCF and HCF?',
-        a: 'They are three names for the same thing: the largest whole number that divides all your inputs. Greatest common divisor, greatest common factor and highest common factor are interchangeable.',
+        a: 'None. Greatest common divisor, greatest common factor and highest common factor are names for the largest whole number that divides all your inputs.',
       },
       {
         q: 'How does the Euclidean algorithm work?',
-        a: 'Repeatedly replace the larger number with the remainder of dividing it by the smaller one. When the remainder hits zero, the last non-zero value is the GCD. Every division is listed.',
+        a: 'Divide the larger number by the smaller and keep the remainder. Repeat with the smaller number and the remainder. When the remainder is zero, the last divisor is the GCD.',
       },
       {
         q: 'How is the LCM of more than two numbers found?',
-        a: 'Pairwise, left to right, using LCM(a, b) = a × b ÷ GCD(a, b). The tool also shows the prime-factor method, taking the highest power of each prime that appears.',
+        a: 'In pairs, with LCM(a, b) = a × b ÷ GCD(a, b). The tool also shows the method with prime factors.',
       },
       {
         q: 'Can it handle very large numbers?',
-        a: 'GCD and LCM use arbitrary-precision integers, so hundred-digit inputs are fine. Prime factorisation is only attempted for values small enough to factor quickly.',
+        a: 'Yes. GCD and LCM are exact for numbers with hundreds of digits. Prime factors are listed only for smaller numbers.',
       },
     ],
     related: ['prime-number-checker', 'fraction-calculator', 'ratio-calculator', 'decimal-to-fraction-converter'],
@@ -398,7 +390,7 @@ export const tools: Tool[] = [
     title: 'Triangle Calculator',
     h1: 'Triangle calculator: sides, angles and area',
     description:
-      'Triangle calculator that solves a triangle from SSS, SAS, ASA, AAS or SSA inputs and gives each side, angle, the area and height, with a scale drawing.',
+      'Triangle calculator that solves a triangle from SSS, SAS, ASA, AAS or SSA and gives every side, angle, height and the area, with a scale drawing.',
     keywords: [
       'triangle solver',
       'law of cosines',
@@ -413,23 +405,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which combinations of inputs can it solve?',
-        a: 'Any three values that determine a triangle: three sides, two sides and the included angle, two angles and any side, or two sides and a non-included angle. Fill in the boxes you know.',
+        a: 'Three sides, two sides and any angle, or two angles and any side. Three angles alone are not enough.',
       },
       {
         q: 'Why does SSA sometimes give two answers?',
-        a: 'Two sides and a non-included angle can describe two different triangles. This is the ambiguous case. The tool then shows both solutions, each with its own diagram values.',
+        a: 'Two sides and an angle that is not between them can fit two different triangles. The tool then shows both.',
       },
       {
         q: 'How is the area calculated?',
-        a: 'From Heron’s formula once all three sides are known, cross-checked against the ½ab·sin(C) form. Both are shown so you can see they agree.',
+        a: 'With Heron’s formula from the three sides, and with ½ab·sin(C) as a check.',
       },
       {
         q: 'Does the diagram match my numbers?',
-        a: 'Yes, it is drawn to scale from the solved coordinates, with the sides and angles labeled. A triangle that is nearly degenerate will look that way in the drawing.',
+        a: 'Yes, it is drawn to scale from the result.',
       },
       {
         q: 'What if my inputs are impossible?',
-        a: 'You get an explanation and no result, for example that two sides are shorter than the third, or that the angles add to more than 180°.',
+        a: 'The tool says which rule failed, for example that two sides together are shorter than the third.',
       },
     ],
     related: ['quadratic-equation-solver', 'scientific-calculator', 'exponent-and-log-calculator', 'area-converter', 'angle-converter'],
@@ -454,20 +446,20 @@ export const tools: Tool[] = [
     icon: 'Superscript',
     faqs: [
       {
-        q: 'How do I take a log in an unusual base?',
-        a: 'Enter the base and the number and the calculator applies the change-of-base rule, log_b(x) = ln(x) ÷ ln(b), showing both natural logs so you can verify the division yourself.',
+        q: 'How do I take a log in any base?',
+        a: 'Enter the base and the number. The calculator uses log_b(x) = ln(x) ÷ ln(b) and shows both logs.',
       },
       {
         q: 'Can it handle negative and fractional exponents?',
-        a: 'Yes. A negative exponent becomes a reciprocal and a fractional one becomes a root, and both rewrites are shown as steps before the numeric answer.',
+        a: 'Yes. A negative exponent becomes a reciprocal and a fractional one becomes a root.',
       },
       {
         q: 'Why does an even root of a negative number fail?',
-        a: 'No real number squared gives a negative result, so the even root is undefined over the reals. Odd roots of negatives are fine and the tool computes them, for example the cube root of −27 is −3.',
+        a: 'No real number squared is negative. Odd roots work: the cube root of −27 is −3.',
       },
       {
         q: 'What does the scientific notation tab do?',
-        a: 'It converts between plain decimal and a × 10ⁿ form in both directions, reports the exponent and the number of significant figures, and gives the engineering-notation variant.',
+        a: 'It converts between a plain decimal and a × 10ⁿ in both directions, and shows the engineering notation.',
       },
     ],
     related: ['scientific-calculator', 'quadratic-equation-solver', 'percentage-calculator', 'standard-deviation-calculator'],

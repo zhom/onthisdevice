@@ -6,7 +6,7 @@ export const tools: Tool[] = [
     title: 'Graphing Calculator',
     h1: 'Graphing calculator',
     description:
-      'Graphing calculator: plot up to five functions of x, drag to pan and pinch to zoom, and read the roots and y-intercepts in view. Curves morph as you type.',
+      'Graphing calculator: plot up to five functions of x, drag to pan and pinch to zoom, and read the roots and y-intercepts that are in view.',
     keywords: ['graph a function', 'plot y = f(x)', 'function plotter', 'online graph', 'graph calculator', 'plot equation'],
     category: 'math',
     icon: 'ChartSpline',
@@ -14,23 +14,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What can I type?',
-        a: 'Any expression in x: + − × ÷ and ^, brackets, |x| for absolute value, and sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, sqrt, cbrt, abs, ln, log, log2, exp, floor, ceil, round, sign, min and max, with the constants pi, e and tau. 2x, 2(x + 1) and x sin x are read as products.',
+        a: 'Any expression in x with + − × ÷ and ^, brackets and |x|. Functions: sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, sqrt, cbrt, abs, ln, log, log2, exp, floor, ceil, round, sign, min and max. Constants: pi, e and tau. You can write 2x, 2(x + 1) and x sin x.',
       },
       {
         q: 'Are angles in degrees or radians?',
-        a: 'Radians, as in mathematics. To use degrees, multiply by pi/180: sin(x pi/180).',
+        a: 'Radians. To use degrees, multiply by pi/180: sin(x pi/180).',
       },
       {
         q: 'How do I move and zoom the graph?',
-        a: 'Drag with a mouse or one finger to move it. Pinch with two fingers or use the scroll wheel to zoom about that point. The buttons under the graph zoom about the center, and Reset view goes back to x from −6 to 6.',
+        a: 'Drag to move it. Pinch or use the scroll wheel to zoom. Reset view goes back to x from −6 to 6.',
       },
       {
         q: 'How are the roots found?',
-        a: 'Each function is sampled across the visible range, every sign change is refined by bisection to about 15 digits, and jumps such as tan x at π/2 are skipped. A root where the curve only touches the axis, as for x², is found when the sample hits it exactly, so zoom in to check one.',
+        a: 'The calculator looks for sign changes in the visible range and refines each one to about 15 digits. It can miss a root where the curve only touches the axis, as for x², so zoom in to check.',
       },
       {
         q: 'Why does −2^2 give −4?',
-        a: 'Powers bind tighter than a minus sign, so −2^2 means −(2^2). Write (−2)^2 for 4. Powers also group from the right: 2^3^2 is 2^9 = 512.',
+        a: 'The power applies before the minus sign, so −2^2 means −(2^2). Write (−2)^2 for 4. Powers group from the right: 2^3^2 is 2^9 = 512.',
       },
     ],
     related: ['quadratic-equation-solver', 'scientific-calculator', 'slope-calculator', 'system-of-equations-solver', 'exponent-and-log-calculator'],
@@ -48,7 +48,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'When does a matrix have an inverse?',
-        a: 'When it is square and its determinant is not zero. A zero determinant means the matrix squashes space onto a line or a point, and that cannot be undone.',
+        a: 'When it is square and its determinant is not zero.',
       },
       {
         q: 'Why can I not multiply some matrices?',
@@ -56,15 +56,15 @@ export const tools: Tool[] = [
       },
       {
         q: 'Is A × B the same as B × A?',
-        a: 'Usually not. Matrix multiplication is not commutative. Swap the matrices and compare the results to see it.',
+        a: 'Usually not. Swap the matrices and compare the results to see it.',
       },
       {
         q: 'What does the determinant mean?',
-        a: 'For a 2×2 matrix, |det A| is the area of the shape the unit square turns into, and a negative sign means the square is flipped. The animation shows this. For 3×3 it is a volume.',
+        a: 'For a 2×2 matrix, |det A| is the area of the shape that the unit square becomes, and a negative sign means that the square is flipped. For 3×3 it is a volume.',
       },
       {
         q: 'How is the rank found?',
-        a: 'By Gauss-Jordan elimination to reduced row echelon form. The rank is the number of pivots, which is the number of rows that do not depend on the others.',
+        a: 'By Gauss-Jordan elimination to reduced row echelon form. The rank is the number of pivots.',
       },
     ],
     related: ['system-of-equations-solver', 'graphing-calculator', 'scientific-calculator', 'fraction-calculator'],
@@ -75,18 +75,18 @@ export const tools: Tool[] = [
     title: 'System of Equations Solver',
     h1: 'System of equations solver',
     description:
-      'System of equations solver for 2 or 3 unknowns by elimination, with each row operation shown. For two unknowns, both lines and where they meet are drawn.',
+      'System of equations solver for 2 or 3 unknowns by elimination. Shows each row operation, and draws both lines and their crossing for two unknowns.',
     keywords: ['simultaneous equations solver', 'linear system calculator', 'solve 3 equations', 'elimination method', 'gaussian elimination', 'two equations two unknowns'],
     category: 'math',
     icon: 'Equal',
     faqs: [
       {
         q: 'What if the system has no solution?',
-        a: 'Then the equations contradict each other. For two unknowns the two lines are parallel and never meet. The solver says so and shows the row that reduces to 0 = a number that is not zero.',
+        a: 'Then the equations contradict each other, and for two unknowns the lines are parallel. The solver shows the row that reduces to 0 = a number that is not zero.',
       },
       {
         q: 'What if there are infinitely many solutions?',
-        a: 'Then one equation is a multiple or a sum of the others, so it adds no information. For two unknowns the two lines lie on top of each other.',
+        a: 'Then one equation repeats the others. For two unknowns both equations are the same line.',
       },
       {
         q: 'Which method does the solver use?',
@@ -116,7 +116,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why is P(A or B) not P(A) + P(B)?',
-        a: 'Because the outcomes where both happen would be counted twice. P(A or B) = P(A) + P(B) − P(A and B). Only for events that cannot happen together is it the plain sum.',
+        a: 'Because the outcomes where both happen would count twice: P(A or B) = P(A) + P(B) − P(A and B). Only for events that cannot happen together is it the plain sum.',
       },
       {
         q: 'What is the chance of at least one success in n tries?',
@@ -124,7 +124,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Can I enter percentages?',
-        a: 'Yes. Pick Percent and enter 25 for a 25% chance, or pick Decimal and enter 0.25.',
+        a: 'Yes. Pick Percent and enter 25, or pick Decimal and enter 0.25.',
       },
     ],
     related: ['permutation-and-combination-calculator', 'z-score-calculator', 'dice-roller', 'coin-flip', 'percentage-calculator'],
@@ -135,26 +135,26 @@ export const tools: Tool[] = [
     title: 'Permutation and Combination Calculator',
     h1: 'Permutation and combination calculator',
     description:
-      'Permutation and combination calculator: exact nPr, nCr and both with repetition for numbers of any size, with small cases animated one by one.',
+      'Permutation and combination calculator: exact nPr and nCr, with or without repetition, for n up to 100,000. Small cases are animated one by one.',
     keywords: ['npr calculator', 'ncr calculator', 'combinations calculator', 'permutations calculator', 'n choose r', 'combinations with repetition'],
     category: 'math',
     icon: 'Shuffle',
     faqs: [
       {
         q: 'What is the difference between a permutation and a combination?',
-        a: 'In a permutation the order matters: ABC and CBA are two arrangements. In a combination it does not: they are the same selection. So nPr is always at least nCr, and nPr = nCr × r!.',
+        a: 'In a permutation the order matters: ABC and CBA are two arrangements. In a combination they are the same selection. nPr = nCr × r!.',
       },
       {
-        q: 'What does with repetition mean?',
-        a: 'That an item can be picked more than once, like digits in a PIN. Ordered with repetition there are nʳ ways; unordered, C(n + r − 1, r).',
+        q: 'What does "with repetition" mean?',
+        a: 'An item can be picked more than once, like the digits in a PIN. With order there are nʳ ways, and without order C(n + r − 1, r).',
       },
       {
         q: 'How big can n be?',
-        a: 'Up to 100,000, and r up to 10,000. The results are exact whole numbers computed with arbitrary precision, so 100C50 shows all 30 digits.',
+        a: 'Up to 100,000, and r up to 10,000. The results are exact, so 100C50 shows all 30 digits.',
       },
       {
         q: 'How many 5-card poker hands are there?',
-        a: '52C5 = 2,598,960. The order of the cards in a hand does not matter, so it is a combination.',
+        a: '52C5 = 2,598,960. The order of the cards does not matter, so it is a combination.',
       },
     ],
     related: ['probability-calculator', 'dice-roller', 'random-picker', 'scientific-calculator'],
@@ -176,15 +176,15 @@ export const tools: Tool[] = [
       },
       {
         q: 'How is the percentile found from z?',
-        a: 'From the area under the standard normal curve to the left of z, Φ(z). The calculator computes Φ to about 15 digits, so there is no table lookup and no rounding to two decimals.',
+        a: 'It is the area under the standard normal curve to the left of z, Φ(z). The calculator computes Φ to about 15 digits.',
       },
       {
         q: 'Which p-value should I use?',
-        a: 'Left-tailed tests if a value is unusually low, right-tailed if it is unusually high, and two-tailed if it is unusual in either direction. The two-tailed p is twice the smaller tail.',
+        a: 'Left-tailed to test whether a value is unusually low, right-tailed for unusually high, and two-tailed for either direction. The two-tailed p is twice the smaller tail.',
       },
       {
         q: 'Does this work for data that is not normal?',
-        a: 'The z-score itself always works. The percentile and p-values assume the data follow a normal distribution, so they can be far off for skewed data.',
+        a: 'The z-score is still correct. The percentile and p-values assume a normal distribution, so they can be far off for skewed data.',
       },
     ],
     related: ['standard-deviation-calculator', 'confidence-interval-calculator', 'sample-size-calculator', 'average-calculator', 'probability-calculator'],
@@ -202,15 +202,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What does 95% confidence mean?',
-        a: 'That the method captures the true value in 95% of samples. Any one interval either contains the true value or does not. The simulation on this page draws many samples and marks the intervals that miss.',
+        a: 'The method captures the true value in 95% of samples. The simulation on this page draws many samples and marks the intervals that miss.',
       },
       {
         q: 'When should I use t instead of z?',
-        a: 'When you only know the standard deviation of your sample, which is almost always. The t interval is wider for small samples and becomes the z interval as the sample grows.',
+        a: 'When you know only the standard deviation of your sample, which is almost always. The t interval is wider for small samples.',
       },
       {
         q: 'Wald or Wilson for a proportion?',
-        a: 'Wilson. The Wald interval is the textbook formula but it is too narrow for small samples and for proportions near 0 or 1, and it can go below 0 or above 1. Wilson does not.',
+        a: 'Wilson. The Wald interval is too narrow for small samples and for proportions near 0 or 1, and it can go below 0 or above 1.',
       },
       {
         q: 'How do I make the interval narrower?',
@@ -225,14 +225,14 @@ export const tools: Tool[] = [
     title: 'Sample Size Calculator',
     h1: 'Sample size calculator',
     description:
-      'Sample size calculator for surveys: responses needed for a confidence level and margin of error, with the finite population correction and a live curve.',
+      'Sample size calculator for surveys: the responses you need for a confidence level and a margin of error, with a correction for small populations.',
     keywords: ['survey sample size', 'how many respondents', 'margin of error sample size', 'sample size formula', 'statistical sample size', 'population sample size'],
     category: 'math',
     icon: 'Users',
     faqs: [
       {
         q: 'Why 385 for 95% and ±5%?',
-        a: 'n = z² p (1 − p) ÷ E² = 1.96² × 0.25 ÷ 0.05² = 384.2, rounded up to 385. It uses p = 0.5, the most cautious guess, which gives the largest sample.',
+        a: 'n = z² p (1 − p) ÷ E² = 1.96² × 0.25 ÷ 0.05² = 384.2, rounded up to 385. It uses p = 0.5, which gives the largest sample.',
       },
       {
         q: 'Does the population size matter?',
@@ -240,11 +240,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'What value of p should I use?',
-        a: 'Your best guess of the proportion you will measure. If you have no idea, keep 0.5: it gives the largest sample, so the margin of error is met whatever the answer.',
+        a: 'Your best guess of the proportion you will measure. If you have none, keep 0.5, which gives the largest sample.',
       },
       {
         q: 'Does this account for people who do not reply?',
-        a: 'No. It is the number of completed responses you need. If you expect 20% of invitations to be answered, invite five times as many people.',
+        a: 'No. It is the number of completed responses. If you expect 20% of people to answer, invite five times as many.',
       },
     ],
     related: ['confidence-interval-calculator', 'z-score-calculator', 'percentage-calculator', 'standard-deviation-calculator'],
@@ -266,15 +266,15 @@ export const tools: Tool[] = [
       },
       {
         q: 'Can percent error be negative?',
-        a: 'The usual definition takes the absolute value, so it is never negative. The signed error, shown as well, is negative when the measurement is below the true value.',
+        a: 'The usual definition has no sign. The calculator also shows the signed error, which is negative when the measurement is too low.',
       },
       {
         q: 'What if the true value is zero?',
-        a: 'Percent error is not defined then, because it divides by the true value. Report the absolute difference instead.',
+        a: 'Then percent error is not defined, because it divides by the true value. Report the difference instead.',
       },
       {
         q: 'Is percent error the same as percentage change?',
-        a: 'The formula is the same, but percent error compares a measurement with a known value, and percentage change compares a new value with an old one.',
+        a: 'The formula is the same. Percent error compares a measurement with a known value, and percentage change compares a new value with an old one.',
       },
     ],
     related: ['percentage-change-calculator', 'percentage-calculator', 'significant-figures-calculator', 'rounding-calculator'],
@@ -295,8 +295,8 @@ export const tools: Tool[] = [
         a: 'Subtract the old value from the new one, divide by the old value and multiply by 100. From 50 to 75 is (75 − 50) ÷ 50 × 100 = 50% up.',
       },
       {
-        q: 'Why is a 50% rise followed by a 50% fall not zero?',
-        a: 'Because the second change starts from a larger number. 100 up 50% is 150, and 150 down 50% is 75, so the total is a 25% fall.',
+        q: 'Why does a 50% rise and then a 50% fall not give the start value?',
+        a: 'The second change starts from a larger number. 100 up 50% is 150, and 150 down 50% is 75.',
       },
       {
         q: 'What is the percentage difference?',
@@ -304,7 +304,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What about a change from zero?',
-        a: 'It is not defined, because the formula divides by the old value. Any rise from zero is an infinite percentage.',
+        a: 'It is not defined, because the formula divides by the old value.',
       },
     ],
     related: ['percentage-calculator', 'percent-error-calculator', 'percentage-off-calculator', 'inflation-calculator', 'discount-calculator'],
@@ -330,11 +330,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is the rule for adding and subtracting?',
-        a: 'Round the answer to the last decimal place of the least precise number. 12.11 + 18.0 = 30.11, which becomes 30.1 because 18.0 is only known to tenths.',
+        a: 'Round the answer to the last decimal place of the least precise number. 12.11 + 18.0 = 30.11 becomes 30.1.',
       },
       {
-        q: 'And for multiplying and dividing?',
-        a: 'Keep as many significant figures as the input with the fewest. 4.56 × 1.4 = 6.384, which becomes 6.4 because 1.4 has two.',
+        q: 'What is the rule for multiplying and dividing?',
+        a: 'Keep as many significant figures as the input with the fewest. 4.56 × 1.4 = 6.384 becomes 6.4.',
       },
     ],
     related: ['scientific-notation-converter', 'rounding-calculator', 'percent-error-calculator', 'scientific-calculator'],
@@ -352,15 +352,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I write a number in scientific notation?',
-        a: 'Move the decimal point until one non-zero digit is left in front of it, and count the moves. Moving left gives a positive power of ten: 45,600 = 4.56 × 10⁴. Moving right gives a negative one: 0.0072 = 7.2 × 10⁻³.',
+        a: 'Move the decimal point until one non-zero digit is in front of it, and count the moves. To the left gives a positive power: 45,600 = 4.56 × 10⁴. To the right gives a negative one: 0.0072 = 7.2 × 10⁻³.',
       },
       {
         q: 'What is E notation?',
-        a: 'The same thing written for calculators and code: 4.56E4 means 4.56 × 10⁴, and 7.2E-3 means 7.2 × 10⁻³.',
+        a: 'A way to type it: 4.56E4 means 4.56 × 10⁴, and 7.2E-3 means 7.2 × 10⁻³.',
       },
       {
         q: 'What is engineering notation?',
-        a: 'Scientific notation with the power of ten a multiple of 3, so it matches the prefixes kilo, mega, milli and micro: 0.000047 = 47 × 10⁻⁶, which is 47 micro.',
+        a: 'The power of ten is a multiple of 3, so it matches kilo, mega, milli and micro: 0.000047 = 47 × 10⁻⁶, or 47 micro.',
       },
       {
         q: 'Are trailing zeros kept?',

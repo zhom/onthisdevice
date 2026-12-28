@@ -13,11 +13,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is prime factorization?',
-        a: 'Writing a whole number as a product of primes. Every whole number above 1 has exactly one such product, apart from the order of the factors.',
+        a: 'Writing a whole number as a product of primes. Every whole number above 1 has one such product, apart from the order of the factors.',
       },
       {
-        q: 'How does the calculator factor large numbers?',
-        a: 'Up to 10¹⁸ it uses Pollard’s rho method in the page. Above that, parallel WebAssembly workers run the elliptic curve method, whose time depends on the size of the factor and not of the number. A 39-digit number with two 20-digit prime factors usually takes under a second. Two very large prime factors can take hours, so you can stop at any time and keep what was found.',
+        q: 'How large a number can it factor?',
+        a: 'Up to 300 digits. The time depends on the size of the factors: a 39-digit number with two 20-digit prime factors usually takes under a second, and two very large prime factors can take hours. You can stop at any time and keep the factors found so far.',
       },
       {
         q: 'How do I count the divisors from the factorization?',
@@ -25,7 +25,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Is 1 a prime number?',
-        a: 'No. A prime has exactly two divisors, 1 and itself, and 1 has only one. For this reason the calculator starts at 2.',
+        a: 'No. A prime has two divisors, 1 and itself, and 1 has only one.',
       },
     ],
     related: ['prime-number-checker', 'gcd-lcm-calculator', 'square-root-calculator', 'long-division-calculator', 'fraction-calculator'],
@@ -47,11 +47,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'Can I take the root of a negative number?',
-        a: 'An odd root, yes: ∛−27 = −3. An even root of a negative number has no real value. It is an imaginary number, which this calculator does not compute.',
+        a: 'An odd root, yes: ∛−27 = −3. An even root of a negative number is an imaginary number, which this calculator does not compute.',
       },
       {
         q: 'How does the calculator find the root?',
-        a: 'With Newton’s method: start from a guess and improve it with y ← ((n − 1)y + x ÷ yⁿ⁻¹) ÷ n. Near the root, each step about doubles the number of correct digits. The steps are listed under the result.',
+        a: 'With Newton’s method: start from a guess and improve it with y ← ((n − 1)y + x ÷ yⁿ⁻¹) ÷ n. The steps are listed under the result.',
       },
       {
         q: 'Is the nth root the same as a power of 1/n?',
@@ -77,7 +77,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What do a slope of zero and an undefined slope mean?',
-        a: 'A slope of zero is a horizontal line, y = b. An undefined slope is a vertical line, x = a number: the run is zero, and division by zero has no value.',
+        a: 'A slope of zero is a horizontal line. An undefined slope is a vertical line, because the run is zero and you cannot divide by zero.',
       },
       {
         q: 'How do I turn a slope into an angle?',
@@ -96,14 +96,14 @@ export const tools: Tool[] = [
     title: 'Distance and Midpoint Calculator',
     h1: 'Distance and midpoint calculator',
     description:
-      'Distance and midpoint calculator for two points in 2D or 3D: the distance formula and the midpoint formula worked through with your coordinates.',
+      'Distance and midpoint calculator for two points in 2D or 3D. Shows the distance formula and the midpoint formula worked through with your coordinates.',
     keywords: ['distance formula', 'midpoint formula', 'distance between two points', '3d distance calculator', 'euclidean distance'],
     category: 'math',
     icon: 'MoveDiagonal2',
     faqs: [
       {
         q: 'What is the distance formula?',
-        a: 'd = √((x₂ − x₁)² + (y₂ − y₁)²). It is the Pythagorean theorem: the differences in x and y are the legs of a right triangle and the distance is its hypotenuse.',
+        a: 'd = √((x₂ − x₁)² + (y₂ − y₁)²). The differences in x and y are the legs of a right triangle, and the distance is its hypotenuse.',
       },
       {
         q: 'How does it work in 3D?',
@@ -111,11 +111,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'How do you find the midpoint?',
-        a: 'Average each coordinate: M = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). The midpoint is half the distance from each end.',
+        a: 'Average each coordinate: M = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2).',
       },
       {
         q: 'Can I use it for latitude and longitude?',
-        a: 'Only over short distances on a flat map. Latitude and longitude are angles on a sphere, so long distances need the great-circle formula.',
+        a: 'Only for short distances. Long distances on the Earth need the great-circle formula.',
       },
     ],
     related: ['slope-calculator', 'pythagorean-theorem-calculator', 'triangle-calculator', 'length-converter', 'circle-calculator'],
@@ -126,7 +126,7 @@ export const tools: Tool[] = [
     title: 'Pythagorean Theorem Calculator',
     h1: 'Pythagorean theorem calculator',
     description:
-      'Pythagorean theorem calculator: solve for the hypotenuse or a missing leg with a² + b² = c², get the angles and area, and watch the squares add up.',
+      'Pythagorean theorem calculator: find the hypotenuse or a missing leg with a² + b² = c². Also gives the angles, the area and an animated proof.',
     keywords: ['hypotenuse calculator', 'a2 + b2 = c2', 'right triangle calculator', 'missing side of a triangle', 'pythagoras'],
     category: 'math',
     icon: 'TriangleRight',
@@ -136,12 +136,12 @@ export const tools: Tool[] = [
         a: 'In a right triangle, the square on the hypotenuse equals the sum of the squares on the other two sides: a² + b² = c². The hypotenuse c is the side opposite the right angle.',
       },
       {
-        q: 'How do I find a leg instead of the hypotenuse?',
-        a: 'Rearrange the formula: a = √(c² − b²). The hypotenuse must be the longest side, so c has to be larger than b.',
+        q: 'How do I find a leg?',
+        a: 'a = √(c² − b²). The hypotenuse c must be longer than the leg b.',
       },
       {
         q: 'What are Pythagorean triples?',
-        a: 'Whole numbers that fit the formula exactly, such as 3-4-5, 5-12-13 and 8-15-17. Every multiple of a triple, such as 6-8-10, is also one.',
+        a: 'Whole numbers that fit the formula, such as 3-4-5, 5-12-13 and 8-15-17. Every multiple, such as 6-8-10, is also a triple.',
       },
       {
         q: 'Does it work for a triangle without a right angle?',
@@ -163,7 +163,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What are the circle formulas?',
-        a: 'Diameter d = 2r, circumference C = 2πr = πd, and area A = πr². From any one of r, d, C or A you can get the other three.',
+        a: 'Diameter d = 2r, circumference C = 2πr = πd, and area A = πr².',
       },
       {
         q: 'How do I get the radius from the area?',
@@ -171,11 +171,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How do I measure the diameter of a round object?',
-        a: 'Wrap a tape or a string around it to get the circumference, then divide by π. For a tree trunk or a pipe this is easier and more accurate than measuring across.',
-      },
-      {
-        q: 'How precise is the value of π?',
-        a: 'The calculator uses π to 16 significant digits, 3.141592653589793. That is far more precise than any measurement you enter.',
+        a: 'Wrap a tape around it to get the circumference, then divide by π. For a tree trunk or a pipe this is easier than measuring across.',
       },
     ],
     related: ['area-converter', 'volume-calculator', 'surface-area-calculator', 'pythagorean-theorem-calculator', 'length-converter'],
@@ -193,19 +189,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I convert a volume to liters?',
-        a: 'One liter is 1,000 cm³, or 0.001 m³. The calculator gives liters and US gallons next to every result, whatever unit you measured in.',
+        a: 'One liter is 1,000 cm³. The calculator gives liters and US gallons next to every result.',
       },
       {
         q: 'Which unit should I use?',
-        a: 'Use one unit for all the dimensions. The answer is in that unit cubed: centimeters give cm³ and feet give ft³.',
+        a: 'Use one unit for all the dimensions. The answer is in that unit cubed: cm³ for centimeters and ft³ for feet.',
       },
       {
         q: 'Why does a cone hold a third of a cylinder?',
-        a: 'A cone with the same base and height as a cylinder holds exactly one third as much, and a pyramid holds a third of the box around it. The ⅓ comes from adding up cross-sections that shrink toward the tip.',
-      },
-      {
-        q: 'Why does the liquid rise at different speeds in the animation?',
-        a: 'It fills at a steady rate by volume. The level rises fast where the shape is narrow, such as the tip of a cone, and slowly where it is wide.',
+        a: 'A cone holds one third of a cylinder with the same base and height, and a pyramid holds one third of the box around it, because the cross-section shrinks toward the tip.',
       },
     ],
     related: ['surface-area-calculator', 'volume-converter', 'circle-calculator', 'concrete-calculator', 'density-calculator'],
@@ -216,22 +208,22 @@ export const tools: Tool[] = [
     title: 'Surface Area Calculator',
     h1: 'Surface area calculator',
     description:
-      'Surface area calculator for cubes, boxes, cylinders, cones, spheres, pyramids and prisms, split into faces, with each shape unfolding into its net.',
+      'Surface area calculator for cubes, boxes, cylinders, cones, spheres, pyramids and prisms. Lists the area of each face and unfolds the shape into its net.',
     keywords: ['surface area of a cylinder', 'surface area of a cone', 'surface area of a sphere', 'net of a shape', 'lateral area', 'total surface area'],
     category: 'math',
     icon: 'PackageOpen',
     faqs: [
       {
         q: 'What is the difference between lateral and total surface area?',
-        a: 'The lateral area is the sides only; the total adds the bases. For a cylinder the lateral area is 2πrh and the total is 2πrh + 2πr². The calculator lists each part.',
+        a: 'The lateral area is only the sides, and the total adds the bases. For a cylinder the lateral area is 2πrh and the total is 2πrh + 2πr².',
       },
       {
         q: 'Why is the area of a sphere 4πr²?',
-        a: 'It equals the area of four circles with the same radius, a result Archimedes proved. A sphere has no flat net, so the animation lays out those four circles.',
+        a: 'It equals the area of four circles with the same radius, a result Archimedes proved.',
       },
       {
         q: 'How do I use this for paint or wrapping paper?',
-        a: 'Find the total area, then add 10 to 15 percent for overlaps and waste. For the walls of a room, the paint calculator also deducts doors and windows.',
+        a: 'Find the total area, then add 10 to 15 percent for overlaps and waste. For the walls of a room, use the paint calculator, which deducts doors and windows.',
       },
       {
         q: 'Which unit is the answer in?',
@@ -246,7 +238,7 @@ export const tools: Tool[] = [
     title: 'Mean, Median, Mode Calculator',
     h1: 'Mean, median and mode calculator',
     description:
-      'Mean, median and mode calculator: paste a list of numbers to get the average, middle value, most common value, range and sum on a balancing dot plot.',
+      'Mean, median and mode calculator: paste a list of numbers to get the average, the middle value, the most common value, the range and the sum.',
     keywords: ['median calculator', 'mode calculator', 'range calculator', 'average of numbers', 'central tendency', 'statistics calculator'],
     category: 'math',
     icon: 'ChartScatter',
@@ -265,7 +257,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'When is the median better than the mean?',
-        a: 'When the data is skewed or has outliers. Incomes are the usual example: a few very high values pull the mean up, but the median hardly moves.',
+        a: 'When the data is skewed or has outliers. A few very high incomes pull the mean up, but the median hardly moves.',
       },
     ],
     related: ['average-calculator', 'standard-deviation-calculator', 'z-score-calculator', 'grade-calculator', 'probability-calculator'],
@@ -283,7 +275,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How does long division work?',
-        a: 'Take the digits of the dividend from the left. At each step, find how many times the divisor fits, write that digit in the quotient, subtract, and bring down the next digit.',
+        a: 'Start with the first digits of the dividend. At each step, find how many times the divisor fits, write that digit in the quotient, subtract, and bring down the next digit.',
       },
       {
         q: 'What is the remainder?',
@@ -291,7 +283,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why do some decimals repeat?',
-        a: 'After the decimal point each step brings down a zero. A remainder is always smaller than the divisor, so either a remainder of 0 ends the division or a remainder comes back and the digits cycle: 1 ÷ 7 = 0.142857142857…',
+        a: 'A remainder is always smaller than the divisor. Either it becomes 0 and the division ends, or a remainder comes back and the digits repeat: 1 ÷ 7 = 0.142857142857…',
       },
       {
         q: 'How do I write the answer as a mixed number?',
@@ -313,15 +305,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the usual rounding rule?',
-        a: 'Round half up: look at the first digit you drop. 5 or more rounds up, 4 or less rounds down. For a negative number a half rounds away from zero, so −2.5 becomes −3.',
+        a: 'Round half up: 5 or more rounds up, and 4 or less rounds down. For a negative number a half rounds away from zero, so −2.5 becomes −3.',
       },
       {
         q: 'What is round half to even?',
-        a: 'A tie, exactly half, goes to the even neighbor: 2.5 becomes 2 and 3.5 becomes 4. It is also called banker’s rounding, and it keeps the total of many rounded values unbiased.',
+        a: 'A tie goes to the even neighbor: 2.5 becomes 2 and 3.5 becomes 4. It is also called banker’s rounding, and it keeps the total of many rounded values from drifting up.',
       },
       {
         q: 'Why does 1.005 round to 1.01 here but to 1.00 in some programs?',
-        a: 'Many programs store numbers in binary, where 1.005 is 1.00499999… This calculator rounds the decimal digits you typed, so a 5 is a 5.',
+        a: 'Many programs store 1.005 in binary as 1.00499999… This calculator rounds the decimal digits you type.',
       },
       {
         q: 'What is the difference between rounding down and truncating?',

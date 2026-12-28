@@ -14,19 +14,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which angle gives the longest range?',
-        a: 'On flat ground with no air resistance, 45°. Launched from a height, the best angle is a little below 45°, because the body already has extra time to fall.',
+        a: '45° on flat ground with no air resistance. From a height, the best angle is a little below 45°.',
       },
       {
         q: 'Does the mass of the object matter?',
-        a: 'No. Without air resistance every body falls with the same acceleration, so a bowling ball and a tennis ball launched the same way follow the same path.',
+        a: 'No. Without air resistance every body falls with the same acceleration.',
       },
       {
         q: 'Why is the real range shorter than the answer?',
-        a: 'Air resistance. It takes speed off the body during the whole flight. For a dense, slow object over a short distance the effect is small; for a fast, light ball it is large.',
+        a: 'Air resistance slows the body during the whole flight. The effect is small for a dense, slow object and large for a fast, light ball.',
       },
       {
         q: 'Is the animation in real time?',
-        a: 'Yes when the flight lasts between about 1 and 8 seconds. Shorter or longer flights play slowed down or sped up, and the label under the picture gives the factor.',
+        a: 'Yes, when the flight lasts between about 1 and 8 seconds. Other flights play slower or faster, and the label under the picture gives the factor.',
       },
     ],
     related: ['free-fall-calculator', 'kinetic-energy-calculator', 'pendulum-calculator', 'speed-converter', 'quadratic-equation-solver'],
@@ -45,7 +45,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: "What is Ohm's law?",
-        a: 'The voltage across a resistor equals the current through it times its resistance: V = I × R. With the power law P = V × I, any two of voltage, current, resistance and power give the other two.',
+        a: 'V = I × R: the voltage across a resistor is the current through it times its resistance. With P = V × I, any two of the four values give the other two.',
       },
       {
         q: 'How do I find the resistor for an LED?',
@@ -53,11 +53,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'What power rating does my resistor need?',
-        a: 'At least the power the calculator gives, and in practice about twice that. A resistor that dissipates 0.2 W should be rated at 0.5 W.',
+        a: 'About twice the power the calculator gives. A resistor that turns 0.2 W into heat should be rated at 0.5 W.',
       },
       {
         q: "Does Ohm's law work for AC?",
-        a: 'For pure resistors, yes, with RMS voltage and current. With capacitors or inductors in the circuit, the resistance becomes an impedance and the phase between voltage and current matters.',
+        a: 'For pure resistors, yes, with RMS voltage and current. With capacitors or inductors, use the impedance instead of the resistance.',
       },
     ],
     related: ['resistor-color-code-calculator', 'electricity-cost-calculator', 'power-converter', 'energy-converter', 'scientific-notation-converter'],
@@ -75,7 +75,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which end of a resistor do I read from?',
-        a: 'From the end with the bands closer to it. The tolerance band, often gold or silver, is at the other end and usually has a wider gap before it.',
+        a: 'From the end with the bands closer to it. The tolerance band, often gold or silver, is at the other end, usually after a wider gap.',
       },
       {
         q: 'What is the difference between 4, 5 and 6 band resistors?',
@@ -83,7 +83,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why does my value round on 4 bands?',
-        a: 'Four bands carry only two significant digits. A 4.75 kΩ resistor needs three digits, so it needs 5 bands; on 4 bands the nearest is 4.8 kΩ.',
+        a: 'Four bands carry only two significant digits, so 4.75 kΩ becomes 4.8 kΩ. Use 5 bands for three digits.',
       },
       {
         q: 'What do gold and silver mean as multipliers?',
@@ -105,19 +105,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does the mass of the bob change the period?',
-        a: 'No. For a simple pendulum the period depends only on the length and gravity. A heavier bob swings with the same period.',
+        a: 'No. For a simple pendulum the period depends only on the length and gravity.',
       },
       {
         q: 'Why does a wide swing take longer?',
-        a: 'The formula T = 2π√(L/g) assumes a small angle. At 30° the period is 1.7% longer, at 90° it is 18% longer. The calculator uses the exact value for the amplitude you enter.',
+        a: 'The formula T = 2π√(L/g) assumes a small angle. At 30° the period is 1.7% longer, and at 90° it is 18% longer. The calculator includes this.',
       },
       {
         q: 'How long is a pendulum that ticks once a second?',
-        a: 'A seconds pendulum has a 2 s period, one second each way. On Earth that needs a length of about 0.994 m.',
+        a: 'About 0.994 m on Earth. It takes one second each way, so its period is 2 s.',
       },
       {
         q: 'Is the animation in real time?',
-        a: 'Yes when the period is between about half a second and six seconds. Very short or very long pendulums play slowed down or sped up, and the label under the picture says by how much.',
+        a: 'Yes, for periods between about half a second and six seconds. Other pendulums play slower or faster, and the label under the picture gives the factor.',
       },
     ],
     related: ['free-fall-calculator', 'projectile-motion-calculator', 'kinetic-energy-calculator', 'square-root-calculator'],
@@ -135,19 +135,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How long does it take to fall 100 m?',
-        a: 'Without air resistance, 4.52 s, reaching 44.3 m/s (159 km/h). A real person reaches only about 53 m/s at terminal velocity, after a much longer fall.',
+        a: '4.52 s without air resistance, with an impact speed of 44.3 m/s (159 km/h).',
       },
       {
         q: 'Do heavy objects fall faster?',
-        a: 'Not in a vacuum: all bodies fall with the same acceleration. In air, a light object with a large surface, such as a feather, is slowed much more.',
+        a: 'Not in a vacuum. In air, a light object with a large surface, such as a feather, falls more slowly.',
       },
       {
-        q: 'Why are the ghost images further apart lower down?',
-        a: 'They are taken at equal time steps. The body speeds up as it falls, so it covers more distance in each step: the gaps grow as 1, 3, 5, 7.',
+        q: 'Why are the dots further apart lower down?',
+        a: 'They mark equal time steps. The body speeds up as it falls, so the gaps grow as 1, 3, 5, 7.',
       },
       {
         q: 'When is air resistance important?',
-        a: 'For falls of more than a few meters, or for light objects. A dropped ball is close to the calculated values for the first second or two.',
+        a: 'For light objects, and for falls of more than a few meters. A dropped ball is close to the calculated values for the first second or two.',
       },
     ],
     related: ['projectile-motion-calculator', 'kinetic-energy-calculator', 'pendulum-calculator', 'speed-converter'],
@@ -165,19 +165,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why does doubling the speed give four times the energy?',
-        a: 'Kinetic energy grows with the square of the speed. At 2v it is ½m(2v)² = 4 × ½mv². This is why braking distance grows so fast with speed.',
+        a: 'Kinetic energy grows with the square of the speed, and 2² is 4. Braking distance grows in the same way.',
       },
       {
         q: 'What units does the formula use?',
         a: 'Mass in kilograms and speed in meters per second give joules. The calculator converts other units first and shows the energy in J, kJ, kWh and kcal.',
       },
       {
-        q: 'How much energy does a car at motorway speed have?',
+        q: 'How much energy does a car at highway speed have?',
         a: 'A 1,500 kg car at 110 km/h (30.6 m/s) has about 700 kJ, the same as lifting it 48 m straight up.',
       },
       {
         q: 'Is this the relativistic kinetic energy?',
-        a: 'No. ½mv² is correct to better than 1% below about a tenth of the speed of light, which covers everything outside particle physics.',
+        a: 'No. ½mv² is correct to better than 1% below about a tenth of the speed of light.',
       },
     ],
     related: ['projectile-motion-calculator', 'free-fall-calculator', 'energy-converter', 'speed-converter', 'weight-converter'],
@@ -188,22 +188,22 @@ export const tools: Tool[] = [
     title: 'Half-Life Calculator',
     h1: 'Half-life calculator',
     description:
-      'Half-life calculator: remaining amount, starting amount, elapsed time or half-life of a decay, with carbon-14 presets and particles that decay live.',
+      'Half-life calculator: find the remaining amount, the starting amount, the elapsed time or the half-life of a decay. Has a carbon-14 preset.',
     keywords: ['radioactive decay calculator', 'carbon dating calculator', 'decay constant', 'exponential decay', 'half life formula', 'remaining quantity'],
     category: 'science',
     icon: 'Atom',
     faqs: [
       {
         q: 'What is a half-life?',
-        a: 'The time in which half of a radioactive substance decays. After one half-life 50% is left, after two 25%, after three 12.5%, and so on.',
+        a: 'The time in which half of a radioactive substance decays. After one half-life 50% is left, after two 25%, and after three 12.5%.',
       },
       {
         q: 'How does carbon dating use this?',
-        a: 'Living things keep a fixed level of carbon-14. After death it decays with a half-life of 5,730 years, so the fraction left gives the age: 25% left means about 11,460 years.',
+        a: 'Living things keep a fixed level of carbon-14. After death it decays with a half-life of 5,730 years, so 25% left means about 11,460 years.',
       },
       {
-        q: 'Why do the particles not decay exactly on the curve?',
-        a: 'Decay is random. Each particle has the same chance to decay in each moment, so a few hundred particles follow the curve only on average. Large samples follow it closely.',
+        q: 'Why does the simulation not follow the curve exactly?',
+        a: 'Decay is random, so a few hundred atoms follow the curve only on average.',
       },
       {
         q: 'Does the half-life work for drugs too?',
@@ -218,18 +218,18 @@ export const tools: Tool[] = [
     title: 'Ideal Gas Law Calculator',
     h1: 'Ideal gas law calculator',
     description:
-      'Ideal gas law calculator: solve PV = nRT for pressure, volume, moles or temperature in kPa, atm, psi, liters and °C, with a box of moving particles.',
+      'Ideal gas law calculator: solve PV = nRT for pressure, volume, moles or temperature in kPa, atm, psi, liters and °C, with the working shown.',
     keywords: ['pv=nrt calculator', 'gas pressure calculator', 'molar volume', 'gas constant', 'boyles law', 'charles law'],
     category: 'science',
     icon: 'Wind',
     faqs: [
       {
         q: 'What value of R does the calculator use?',
-        a: 'R = 8.314462618 J/(mol·K), the exact value since the 2019 SI. The calculator converts every unit to pascals, cubic meters and kelvin first.',
+        a: 'R = 8.314462618 J/(mol·K). The calculator converts every unit to pascals, cubic meters and kelvin first.',
       },
       {
         q: 'Why must the temperature be in kelvin?',
-        a: 'The law needs absolute temperature, which starts at absolute zero. You can enter °C or °F; the calculator adds 273.15 to Celsius before it uses the value.',
+        a: 'The law needs a temperature that starts at absolute zero. You can enter °C or °F, and the calculator converts it.',
       },
       {
         q: 'What is the volume of one mole of gas?',
@@ -237,7 +237,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'When does a real gas differ from the ideal gas law?',
-        a: 'At high pressure and low temperature, near the point where the gas would liquefy. At room conditions, air and most common gases are within about 1% of the ideal values.',
+        a: 'At high pressure and low temperature, near the point where the gas becomes liquid. At room conditions, air and most common gases are within about 1% of the ideal values.',
       },
     ],
     related: ['pressure-converter', 'temperature-converter', 'volume-converter', 'molar-mass-calculator', 'molarity-calculator'],
@@ -259,15 +259,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'What does a ratio of 3 : 1 do?',
-        a: 'The output turns three times slower and, apart from friction, with three times the torque. Power stays the same: speed goes down as torque goes up.',
+        a: 'The output turns three times slower with three times the torque, apart from friction.',
       },
       {
         q: 'What does an idler gear do?',
-        a: 'It reverses the direction of the output so it turns the same way as the input. Its own number of teeth has no effect on the ratio.',
-      },
-      {
-        q: 'Is the animation at real speed?',
-        a: 'Only when the gears turn slowly enough to see. Faster gears play slowed down by a round factor, which the label under the drawing gives.',
+        a: 'It makes the output turn the same way as the input. Its number of teeth has no effect on the ratio.',
       },
     ],
     related: ['ratio-calculator', 'tire-size-calculator', 'gcd-lcm-calculator', 'power-converter'],
@@ -285,11 +281,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the formula for density?',
-        a: 'Density is mass divided by volume: ρ = m ÷ V. Rearranged, m = ρ × V and V = m ÷ ρ.',
+        a: 'ρ = m ÷ V, mass divided by volume. Rearranged, m = ρ × V and V = m ÷ ρ.',
       },
       {
         q: 'How do I know if something floats?',
-        a: 'It floats when its average density is below the liquid’s. In fresh water at 1,000 kg/m³, ice at 917 kg/m³ floats with 91.7% under the surface; steel sinks.',
+        a: 'It floats when its average density is below that of the liquid. In fresh water at 1,000 kg/m³, ice at 917 kg/m³ floats with 91.7% under the surface, and steel sinks.',
       },
       {
         q: 'How do I convert g/cm³ to kg/m³?',
@@ -323,7 +319,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How does dilution work?',
-        a: 'Adding solvent does not change the moles of solute, so M₁V₁ = M₂V₂. To make 200 mL of 0.5 M from a 1 M stock, take 100 mL of stock and fill up to 200 mL.',
+        a: 'Adding solvent does not change the moles of solute, so M₁V₁ = M₂V₂. For 200 mL of 0.5 M from a 1 M stock, take 100 mL of stock and fill up to 200 mL.',
       },
       {
         q: 'Is the volume of the solvent or the solution?',
@@ -346,15 +342,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I type a hydrate?',
-        a: 'Join the parts with a dot, a star or a full stop: CuSO4·5H2O, CuSO4*5H2O and CuSO4.5H2O all give 249.68 g/mol.',
+        a: 'Join the parts with a dot, a star or a period: CuSO4·5H2O, CuSO4*5H2O and CuSO4.5H2O all give 249.68 g/mol.',
       },
       {
         q: 'Which atomic weights are used?',
-        a: 'The IUPAC abridged standard atomic weights. For elements that have no stable isotopes, the mass number of the longest-lived isotope is used, and the result says so.',
+        a: 'The IUPAC abridged standard atomic weights. For elements with no stable isotopes, the calculator uses the mass number of the longest-lived isotope and says so.',
       },
       {
         q: 'Are capital letters important?',
-        a: 'Yes. Co is cobalt, CO is carbon monoxide. Each element symbol starts with a capital letter and has at most one lower-case letter.',
+        a: 'Yes. Co is cobalt, and CO is carbon monoxide.',
       },
       {
         q: 'What is mass percent?',

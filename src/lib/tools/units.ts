@@ -23,23 +23,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many centimeters are in an inch?',
-        a: 'Exactly 2.54. An international agreement in 1959 defined the inch as 25.4 mm, so cm → in is a division by 2.54 with no rounding.',
+        a: 'Exactly 2.54, by an international definition of 1959.',
       },
       {
         q: 'How do I convert meters to feet in my head?',
-        a: 'Multiply by 3 and add ten percent: 10 m becomes about 33 ft, and the true value is 32.81 ft. For an exact result, use the factor 3.280839895 in the formula panel.',
+        a: 'Multiply by 3 and add ten percent: 10 m becomes about 33 ft. The exact value is 32.81 ft.',
       },
       {
         q: 'Is a nautical mile the same as a mile?',
-        a: 'No. A nautical mile is exactly 1,852 m (one minute of latitude). A statute mile is 1,609.344 m. A nautical mile is about 15% longer.',
+        a: 'No. A nautical mile is exactly 1,852 m, about 15% longer than a statute mile of 1,609.344 m.',
       },
       {
         q: 'Can I convert astronomical distances?',
-        a: 'Yes. Light-years and astronomical units are included. Results above 10¹⁸ switch to scientific notation, so no digits are cut off.',
-      },
-      {
-        q: 'Does this send my numbers anywhere?',
-        a: 'No. The conversion table and the arithmetic are part of the page and run in your browser. The tool also works with the network off.',
+        a: 'Yes. Light-years and astronomical units are in the list.',
       },
     ],
     related: ['area-converter', 'weight-converter', 'speed-converter', 'volume-converter'],
@@ -67,19 +63,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many pounds are in a kilogram?',
-        a: '2.2046226218 lb. The pound is defined as exactly 0.45359237 kg, so the reverse direction (pounds to kilograms) is the exact one.',
+        a: '2.2046226218 lb. One pound is exactly 0.45359237 kg.',
       },
       {
-        q: 'What is the difference between a US ton, a UK ton and a tonne?',
-        a: 'A short (US) ton is 2,000 lb = 907.18 kg, a long (UK) ton is 2,240 lb = 1,016.05 kg, and a metric tonne is exactly 1,000 kg. All three are in the list.',
+        q: 'What is the difference between a US ton, a UK ton and a metric ton?',
+        a: 'A US (short) ton is 2,000 lb or 907.18 kg, a UK (long) ton is 2,240 lb or 1,016.05 kg, and a metric ton (tonne) is 1,000 kg.',
       },
       {
-        q: 'Why is a troy ounce different from a normal ounce?',
-        a: 'A troy ounce (31.103 g) is used only for precious metals; the everyday avoirdupois ounce is 28.35 g. Quoting gold in the wrong one overstates it by about 10%.',
+        q: 'How is a troy ounce different from a normal ounce?',
+        a: 'A troy ounce is 31.103 g and is used for precious metals. The everyday (avoirdupois) ounce is 28.35 g.',
       },
       {
         q: 'Is weight the same as mass?',
-        a: 'Strictly, no. Mass is the amount of matter, and weight is the force of gravity on it. Everyday use treats them as the same thing. Every unit here is a mass unit.',
+        a: 'In physics, no: mass is the amount of matter, and weight is the force of gravity on it. Every unit here is a unit of mass.',
       },
     ],
     related: ['length-converter', 'cooking-converter', 'volume-converter', 'bmi-calculator'],
@@ -90,7 +86,7 @@ export const tools: Tool[] = [
     title: 'Temperature Converter',
     h1: 'Temperature converter',
     description:
-      'Temperature converter for Celsius to Fahrenheit, Kelvin, Rankine and Réaumur, with the formula shown, an absolute-zero check and a lookup chart.',
+      'Temperature converter for Celsius, Fahrenheit, Kelvin, Rankine and Réaumur, with the formula shown, an absolute-zero check and a lookup chart.',
     keywords: [
       'celsius to fahrenheit',
       'fahrenheit to celsius',
@@ -107,23 +103,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the formula for Celsius to Fahrenheit?',
-        a: '°F = °C × 1.8 + 32. The reverse is °C = (°F − 32) × 5⁄9. The tool shows both formulas with your number in them.',
+        a: '°F = °C × 1.8 + 32. The reverse is °C = (°F − 32) × 5⁄9.',
       },
       {
         q: 'At what temperature are Celsius and Fahrenheit the same?',
-        a: '−40°. It is the one point where the two scales cross, so it is a good test for any converter.',
+        a: 'At −40°.',
       },
       {
         q: 'Why can I not enter a temperature below −273.15 °C?',
-        a: 'That is absolute zero, the point where a substance has no thermal energy left. Nothing can be colder, so the tool flags the input and gives no result.',
+        a: 'That is absolute zero, and no lower temperature exists.',
       },
       {
-        q: 'Do I need Kelvin for everyday use?',
-        a: 'Rarely. It is the SI unit, so scientific work, color temperature and gas-law calculations use it. Kelvin is Celsius shifted by 273.15 with no scaling.',
+        q: 'When do I need Kelvin?',
+        a: 'For scientific work, gas laws and the color temperature of lamps. Kelvin is Celsius plus 273.15.',
       },
       {
         q: 'What is Réaumur?',
-        a: 'An 18th-century scale where water freezes at 0 °Ré and boils at 80 °Ré. It survives in a few traditional cheese, syrup and confectionery recipes.',
+        a: 'An 18th-century scale where water freezes at 0 °Ré and boils at 80 °Ré. A few traditional cheese, syrup and candy recipes use it.',
       },
     ],
     related: ['cooking-converter', 'energy-converter', 'pressure-converter', 'length-converter'],
@@ -150,19 +146,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is a US gallon the same as a UK gallon?',
-        a: 'No. A US liquid gallon is 3.785 L. An imperial gallon is 4.546 L, about 20% larger. The list shows them as separate units.',
+        a: 'No. A US liquid gallon is 3.785 L and an imperial gallon is 4.546 L, about 20% larger.',
       },
       {
         q: 'How many milliliters are in a fluid ounce?',
-        a: '29.5735 mL for a US fluid ounce and 28.4131 mL for an imperial one. The UK ounce is the smaller of the two, even though the UK pint is the bigger one.',
+        a: '29.5735 mL in the US and 28.4131 mL in the UK.',
       },
       {
-        q: 'Are liters and cubic decimeters the same?',
-        a: 'Yes, exactly. One liter is one cubic decimeter, and one milliliter is one cubic centimeter, which is why cc and mL are interchangeable on syringes and engines.',
+        q: 'Is a cc the same as a milliliter?',
+        a: 'Yes. One milliliter is one cubic centimeter, and one liter is one cubic decimeter.',
       },
       {
         q: 'Which cup should I use for recipes?',
-        a: 'A US cup is 236.6 mL. The metric cup used in the UK, Australia and New Zealand is exactly 250 mL. For ingredient weights, use the cooking converter.',
+        a: 'The US cup (236.6 mL) for American recipes and the metric cup (250 mL) for recipes from the UK, Australia and New Zealand. To get weights, use the cooking converter.',
       },
     ],
     related: ['cooking-converter', 'weight-converter', 'length-converter', 'area-converter', 'fuel-cost-calculator'],
@@ -188,19 +184,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many square feet are in a square meter?',
-        a: '10.7639 ft². The factor is the square of the linear one: 1 m = 3.28084 ft, and 3.28084² = 10.7639.',
+        a: '10.7639 ft². The factor is the square of the length factor: 3.28084² = 10.7639.',
       },
       {
         q: 'How big is an acre?',
-        a: 'Exactly 43,560 ft², or 4,046.8564224 m² (about 0.4047 hectares). It was first the area one ox team could plow in a day.',
+        a: 'Exactly 43,560 ft², or 4,046.8564224 m² (about 0.4047 hectares). It is a little more than half a soccer field.',
       },
       {
         q: 'What is a hectare?',
-        a: 'A square 100 m on each side, so 10,000 m². It is the standard land unit almost everywhere outside the US, and equals 2.4711 acres.',
+        a: 'A square 100 m on each side: 10,000 m², or 2.4711 acres.',
       },
       {
-        q: 'Why is a square mile 640 acres?',
-        a: 'The US Public Land Survey divided land into one-square-mile sections, and each section into 16 quarter-quarter sections of 40 acres.',
+        q: 'How many acres are in a square mile?',
+        a: '640.',
       },
     ],
     related: ['length-converter', 'volume-converter', 'angle-converter', 'triangle-calculator', 'weight-converter'],
@@ -226,20 +222,20 @@ export const tools: Tool[] = [
     icon: 'Gauge',
     faqs: [
       {
-        q: 'How do I convert km/h to mph quickly?',
-        a: 'Multiply by 0.621371, or halve it and add ten percent for a rough figure: 100 km/h ≈ 50 + 12 = 62 mph, against the exact 62.14 mph.',
+        q: 'How do I convert km/h to mph in my head?',
+        a: 'Halve it, then add a quarter of the half: 100 km/h is about 50 + 12.5 = 62.5 mph. The exact value is 62.14 mph.',
       },
       {
         q: 'What is a knot?',
-        a: 'One nautical mile per hour, which is exactly 1.852 km/h. It is used at sea and in aviation because a nautical mile is one minute of latitude on a chart.',
+        a: 'One nautical mile per hour, or exactly 1.852 km/h. Ships and aircraft use it.',
       },
       {
         q: 'Is Mach 1 a fixed speed?',
-        a: 'No. It is the local speed of sound, which depends on air temperature. This tool uses the sea-level standard of 340.29 m/s; at cruise altitude Mach 1 is nearer 295 m/s.',
+        a: 'No. It is the local speed of sound, which depends on the air temperature. This tool uses 340.29 m/s, the standard value at sea level. At cruise altitude it is nearer 295 m/s.',
       },
       {
         q: 'How do I convert m/s to km/h?',
-        a: 'Multiply by 3.6, because there are 3,600 seconds in an hour and 1,000 meters in a kilometer. Dividing by 3.6 goes back the other way.',
+        a: 'Multiply by 3.6. To go from km/h to m/s, divide by 3.6.',
       },
     ],
     related: ['length-converter', 'time-converter', 'fuel-economy-converter', 'pace-calculator', 'power-converter'],
@@ -265,20 +261,20 @@ export const tools: Tool[] = [
     icon: 'Clock',
     faqs: [
       {
-        q: 'How long is a "month" here?',
-        a: 'One twelfth of an average Gregorian year, which is 30.436875 days. Real calendar months are 28 to 31 days, so use the date-difference calculator when exact dates matter.',
+        q: 'How long is a month here?',
+        a: '30.436875 days, one twelfth of an average Gregorian year. Calendar months have 28 to 31 days, so use the date difference calculator for exact dates.',
       },
       {
         q: 'Why is a year 365.2425 days and not 365?',
-        a: 'Because of leap years. The Gregorian rule adds a day every four years, skips century years, but keeps every fourth century. The average is 365.2425 days.',
+        a: 'Because of leap years. The Gregorian calendar has 97 of them in 400 years, so the average is 365.2425 days.',
       },
       {
         q: 'How many seconds are in a day?',
-        a: '86,400, assuming a 24-hour day. Leap seconds make a few real days one second longer, but ordinary calculations ignore them.',
+        a: '86,400.',
       },
       {
-        q: 'Can I convert milliseconds for performance work?',
-        a: 'Yes. Nanoseconds, microseconds and milliseconds are included. Results keep up to 12 significant digits, then switch to scientific notation.',
+        q: 'Can I convert milliseconds and nanoseconds?',
+        a: 'Yes, and microseconds too.',
       },
     ],
     related: ['speed-converter', 'data-storage-converter', 'age-calculator', 'time-duration-calculator'],
@@ -305,19 +301,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is a gigabyte 1,000 or 1,024 megabytes?',
-        a: 'Both answers are in use. Drive makers, macOS and the SI standard say 1,000; Windows and RAM sizes say 1,024. The switch above changes every KB/MB/GB/TB row at once.',
+        a: 'Both are in use. Drive makers, macOS and the SI standard count 1,000. Windows and RAM sizes count 1,024. A switch above changes every KB, MB, GB and TB row.',
       },
       {
         q: 'Why does my 1 TB drive show as 931 GB?',
-        a: 'The drive has 1,000,000,000,000 bytes. Windows divides that by 1,024 three times, which gives 931.32, and labels the result GB even though it means GiB.',
+        a: 'The drive has 1,000,000,000,000 bytes. Windows divides by 1,024 three times and gets 931.32, which it labels GB although the unit is GiB.',
       },
       {
         q: 'What are KiB, MiB and GiB?',
-        a: 'The IEC binary units, always powers of 1,024 and never ambiguous. A kibibyte is 1,024 bytes, a mebibyte is 1,048,576 bytes, and so on up the scale.',
+        a: 'Units that always count in steps of 1,024. A kibibyte is 1,024 bytes and a mebibyte is 1,048,576 bytes.',
       },
       {
-        q: 'Why are internet speeds in megabits, not megabytes?',
-        a: 'Networking has always counted bits. A 100 Mbps line moves at most 12.5 MB per second, because there are 8 bits in a byte. Convert bit to byte above to check.',
+        q: 'How do I convert Mbps to MB per second?',
+        a: 'Divide by 8, because a byte has 8 bits. A 100 Mbps line moves at most 12.5 MB per second.',
       },
     ],
     related: ['number-base-converter', 'time-converter', 'compress-image', 'compress-pdf', 'base64-encoder-decoder'],
@@ -344,19 +340,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many psi are in a bar?',
-        a: '14.5038 psi. Car tires are the usual reason people ask: 2.2 bar is 32 psi, and 2.5 bar is 36 psi.',
+        a: '14.5038 psi. 2.2 bar is 32 psi, and 2.5 bar is 36 psi.',
       },
       {
         q: 'Is 1 bar the same as 1 atmosphere?',
-        a: 'Almost. A bar is exactly 100 kPa; a standard atmosphere is 101.325 kPa, so an atmosphere is 1.325% larger. Weather reports use hectopascals, which equal millibars exactly.',
+        a: 'Almost. A bar is 100 kPa and a standard atmosphere is 101.325 kPa, 1.325% more.',
       },
       {
         q: 'Why is blood pressure measured in mmHg?',
-        a: 'Because the original instrument was a column of mercury, and a reading of 120 meant the pressure raised the column 120 mm. The unit stayed even though the mercury mostly has not.',
+        a: 'The first instruments measured it with a column of mercury. A reading of 120 meant that the column rose 120 mm.',
       },
       {
         q: 'What is the difference between torr and mmHg?',
-        a: 'A torr is exactly 1⁄760 of an atmosphere, and a millimeter of mercury is 133.322387415 Pa. They differ by about one part in seven million, which matters only in metrology.',
+        a: 'A torr is exactly 1⁄760 of an atmosphere, and a millimeter of mercury is 133.322387415 Pa. They differ by about one part in seven million.',
       },
     ],
     related: ['temperature-converter', 'energy-converter', 'power-converter', 'weight-converter'],
@@ -383,19 +379,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many kilojoules are in a kilocalorie?',
-        a: '4.184 kJ exactly. That is why a 500-Calorie meal is labeled 2,092 kJ in countries that use kilojoules on nutrition panels.',
+        a: 'Exactly 4.184 kJ. A 500-Calorie meal is 2,092 kJ.',
       },
       {
         q: 'Is a food Calorie the same as a calorie?',
-        a: 'No. The capital-C Calorie on a food label is a kilocalorie, which is 1,000 small calories. Both are in the list. Pick kcal for nutrition values.',
+        a: 'No. The Calorie on a food label is a kilocalorie, or 1,000 small calories. Pick kcal for food.',
       },
       {
         q: 'How much energy is a kilowatt-hour?',
-        a: '3.6 million joules: one kilowatt drawn for one hour. It is the unit your electricity meter counts, and equals 3,412 BTU.',
+        a: '3.6 million joules, or 3,412 BTU: one kilowatt used for one hour.',
       },
       {
         q: 'What is a therm?',
-        a: '100,000 BTU (as measured at 59 °F; 99,976 in the IT BTU used here), or about 29.3 kWh. US gas bills are measured in therms, so this is the conversion to use when comparing gas and electricity prices.',
+        a: '100,000 BTU, or about 29.3 kWh. US gas bills use therms measured at 59 °F, which are 99,976 of the IT BTU in this converter.',
       },
     ],
     related: ['power-converter', 'temperature-converter', 'pressure-converter', 'calorie-calculator'],
@@ -422,19 +418,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many horsepower is a kilowatt?',
-        a: '1.341 mechanical hp, or 1.3596 metric hp (PS). Car makers in Europe quote PS, so a "150 PS" engine is 148 hp and 110 kW.',
+        a: '1.341 mechanical hp, or 1.3596 metric hp (PS). A 150 PS engine is 148 hp or 110 kW.',
       },
       {
         q: 'What is the difference between hp, PS and bhp?',
-        a: 'Mechanical hp is 745.7 W, metric hp (PS, CV, pk) is 735.5 W, and electrical hp is exactly 746 W. "bhp" is mechanical hp measured at the crankshaft. It is not a separate unit.',
+        a: 'Mechanical hp is 745.7 W, metric hp (PS, CV, pk) is 735.5 W, and electrical hp is 746 W. "bhp" is mechanical hp measured at the crankshaft.',
       },
       {
         q: 'How do I convert an air conditioner BTU rating to kW?',
-        a: 'Divide BTU/h by 3,412. A 12,000 BTU/h unit is 3.52 kW of cooling. This is also one ton of refrigeration, which is in the list.',
+        a: 'Divide BTU/h by 3,412. A 12,000 BTU/h unit is 3.52 kW of cooling, or one ton of refrigeration.',
       },
       {
         q: 'What is the difference between power and energy?',
-        a: 'Power is a rate, and energy is an amount. A 2 kW heater that runs for three hours uses 6 kWh of energy. Use the energy converter to convert the kWh.',
+        a: 'Power is a rate, and energy is an amount. A 2 kW heater that runs for three hours uses 6 kWh of energy.',
       },
     ],
     related: ['energy-converter', 'pressure-converter', 'speed-converter', 'temperature-converter', 'fuel-economy-converter'],
@@ -461,23 +457,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why does a cup of flour weigh less than a cup of sugar?',
-        a: 'Because weight per cup depends on density. A US cup holds 125 g of spooned flour, 200 g of granulated sugar and 340 g of honey. Pick the ingredient above and the tool uses its density.',
+        a: 'They have different densities. A US cup holds 125 g of spooned flour, 200 g of granulated sugar or 340 g of honey.',
       },
       {
         q: 'How many grams is one cup of flour?',
-        a: '125 g for all-purpose flour spooned into the cup and leveled off. Scooping straight from the bag compacts it to as much as 145 g, which is why bakers weigh instead.',
+        a: '125 g for all-purpose flour spooned into the cup and leveled off. Scooped from the bag, it can be 145 g.',
       },
       {
         q: 'Are US and metric cups the same?',
-        a: 'No. A US cup is 236.6 mL; the metric cup used in the UK, Australia and New Zealand is exactly 250 mL. Both are in the unit list, along with the 15 mL and 20 mL tablespoons.',
+        a: 'No. A US cup is 236.6 mL, and the metric cup used in the UK, Australia and New Zealand is 250 mL. Both are in the list.',
       },
       {
         q: 'How much is a stick of butter?',
-        a: 'A US stick is a quarter-pound: 113 g, half a cup, or 8 tablespoons. It is included as its own unit so you can convert a recipe without doing that sum first.',
+        a: 'A quarter pound: 113 g, half a cup, or 8 tablespoons. It is in the list as a unit.',
       },
       {
         q: 'Can I type fractions like ¾?',
-        a: 'Yes. The input accepts 3/4, 1 1/2 and single-character fractions such as ½ and ¼, as recipes use them.',
+        a: 'Yes. You can type 3/4, 1 1/2, ½ and ¼.',
       },
     ],
     related: ['volume-converter', 'weight-converter', 'temperature-converter', 'ratio-calculator'],
@@ -502,20 +498,20 @@ export const tools: Tool[] = [
     icon: 'Fuel',
     faqs: [
       {
-        q: 'Why can I not just multiply mpg by a number to get L/100km?',
-        a: 'Because they run in opposite directions: mpg is distance per fuel, L/100km is fuel per distance. The conversion is a division: L/100km = 235.21 ÷ mpg (US).',
+        q: 'How do I convert mpg to L/100km?',
+        a: 'Divide 235.21 by the US mpg. The two units run in opposite directions: mpg is distance per fuel, and L/100km is fuel per distance.',
       },
       {
         q: 'Why is UK mpg higher than US mpg for the same car?',
-        a: 'The imperial gallon is 4.546 L and the US gallon is 3.785 L. The imperial gallon holds 20% more fuel, so the same car gets about 20% more miles per gallon in UK figures.',
+        a: 'The imperial gallon is 4.546 L and the US gallon is 3.785 L, so UK figures are about 20% higher.',
       },
       {
         q: 'What counts as good fuel economy?',
-        a: 'Roughly: under 5 L/100km (47 US mpg) is excellent, 6–8 L/100km is typical for a modern petrol car, and over 12 L/100km (under 20 mpg) is thirsty.',
+        a: 'Under 5 L/100km (47 US mpg) is very good, 6–8 L/100km is typical for a modern gasoline car, and over 12 L/100km (under 20 mpg) is high.',
       },
       {
         q: 'Does the kWh/100 km option work for electric cars?',
-        a: 'It uses the EPA equivalence of about 8.9 kWh per liter of petrol, so it compares energy use. Use it for running costs. It does not apply to tank size.',
+        a: 'It uses the EPA equivalence of about 8.9 kWh per liter of gasoline, so it compares energy use. For running costs, compare the prices of electricity and fuel.',
       },
     ],
     related: ['speed-converter', 'volume-converter', 'length-converter', 'fuel-cost-calculator'],
@@ -542,19 +538,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I convert degrees to radians?',
-        a: 'Multiply by π/180, or divide by 57.29577951. A full turn of 360° is 2π radians, and a right angle is π/2.',
+        a: 'Multiply by π/180, or divide by 57.29577951. 360° is 2π radians, and a right angle is π/2.',
       },
       {
         q: 'What is a gradian?',
-        a: 'A hundredth of a right angle, so 400 gon make a full turn. Surveying software and some European calculators still offer it alongside degrees and radians.',
+        a: 'A hundredth of a right angle, so 400 gon make a full turn. Surveyors in parts of Europe use it.',
       },
       {
         q: 'How small is an arcsecond?',
-        a: 'One 3,600th of a degree. That is the angle of a €1 coin seen from about 5 km away. Astronomy and GPS coordinates use arcseconds.',
+        a: 'One 3,600th of a degree. That is the angle of a €1 coin seen from about 5 km away.',
       },
       {
         q: 'What is the difference between a milliradian and a NATO mil?',
-        a: 'A true milliradian is 1/1000 of a radian (0.0573°). A NATO mil divides the circle into 6,400 parts, so it is 0.05625°. The two are close but different.',
+        a: 'A milliradian is 1/1000 of a radian (0.0573°). A NATO mil is 1/6,400 of a circle (0.05625°).',
       },
     ],
     related: ['length-converter', 'area-converter', 'triangle-calculator', 'time-converter'],
