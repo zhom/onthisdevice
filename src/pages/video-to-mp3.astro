@@ -8,18 +8,16 @@ import VideoToMp3 from '@/components/tools/media/VideoToMp3.tsx'
   <Fragment slot="explainer">
     <h2>How to convert a video to MP3</h2>
     <ol>
-      <li>Drop the video in. FFmpeg reads MP4, MOV, MKV, WebM, AVI and more.</li>
-      <li>Pick a bitrate. 192 kbps is the default and sounds the same as the source for most music; 96 kbps is enough for speech.</li>
-      <li>For only part of the soundtrack, turn on <strong>Trim before extracting</strong>, then drag the handles or type exact timecodes.</li>
-      <li>Press <strong>Extract MP3</strong>. The estimated size updates as you change the settings.</li>
-      <li>Play the result in the built-in player and download it.</li>
+      <li>Drop the video in: MP4, MOV, MKV, WebM, AVI and more.</li>
+      <li>Pick a bitrate. 192 kbps suits music, and 96 kbps is enough for speech.</li>
+      <li>
+        For only a part, turn on <strong>Trim before extracting</strong> and set the start and end.
+      </li>
+      <li>Press <strong>Extract MP3</strong>.</li>
+      <li>Listen to the result and download it.</li>
     </ol>
 
     <h2>Choosing a bitrate</h2>
-    <p>
-      A higher MP3 bitrate gives better fidelity and a larger file. The figures below are for stereo audio;
-      mono halves them.
-    </p>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -43,12 +41,7 @@ import VideoToMp3 from '@/components/tools/media/VideoToMp3.tsx'
             <td>115 MB</td>
             <td>Very good; the difference from 320 is hard to hear</td>
           </tr>
-          <tr>
-            <td>192 kbps</td>
-            <td>1.4 MB</td>
-            <td>86 MB</td>
-            <td>Recommended default for music</td>
-          </tr>
+          <tr> <td>192 kbps</td> <td>1.4 MB</td> <td>86 MB</td> <td>The default</td> </tr>
           <tr>
             <td>128 kbps</td>
             <td>0.9 MB</td>
@@ -65,31 +58,21 @@ import VideoToMp3 from '@/components/tools/media/VideoToMp3.tsx'
       </table>
     </div>
 
-    <h2>Generation loss, and how to avoid it</h2>
+    <h2>Sound quality</h2>
     <p>
-      The soundtrack in an MP4 is almost always AAC, which is already lossy. Re-encoding it to MP3 is a second
-      lossy pass, so some detail is lost, mostly in cymbals, sibilance and room reverb. A higher bitrate
-      limits the loss but cannot undo the first pass.
-    </p>
-    <p>
-      To get the audio exactly as it is in the video, use
-      <a href="/extract-audio-from-video">extract audio from video</a> in stream-copy mode. It copies the AAC
-      track unchanged into an <code>.m4a</code> file. Convert to MP3 only when your workflow needs MP3.
+      The sound in a video is usually AAC, which is already compressed, and MP3 compresses it again.
+      To get the sound unchanged, use <a href="/extract-audio-from-video">extract audio from
+      video</a>.
     </p>
 
     <h2>Common uses</h2>
     <ul>
-      <li>Lectures and webinars: 96 kbps mono turns a 1 GB screen recording into a file you can listen to on a walk.</li>
-      <li>Interviews for transcription: most transcription apps accept MP3 and charge by the minute, so trim first.</li>
-      <li>Music from your own recordings: take the audio from a camera recording of a rehearsal.</li>
-      <li>Voice notes: extract, trim to the useful part, and keep the file small enough to email.</li>
+      <li>Lectures and webinars: 96 kbps mono.</li>
+      <li>
+        Interviews: trim first, because transcription apps charge by the minute. <a
+        href="/video-to-text">Video to Text</a> on this site is free.
+      </li>
+      <li>Music from a recording of a rehearsal.</li>
     </ul>
-
-    <h2>Privacy</h2>
-    <p>
-      The conversion runs in this tab with FFmpeg compiled to WebAssembly, so interviews, medical recordings and
-      unreleased material stay on your computer. To confirm, go offline after the engine has loaded once; the
-      tool still works.
-    </p>
   </Fragment>
 </ToolLayout>

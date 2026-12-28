@@ -9,21 +9,18 @@ import SvgToPng from '@/components/tools/image-convert/SvgToPng.tsx'
   <Fragment slot="explainer">
     <h2>How to convert SVG to PNG</h2>
     <ol>
-      <li>Drop your .svg files onto the box above. A batch is fine; every file uses the same size setting.</li>
-      <li>Choose how big the PNG should be. <strong>Scale factor</strong> multiplies the SVG's own dimensions (2× is the usual choice for retina assets). <strong>Fixed width</strong> or <strong>fixed height</strong> pins one dimension and derives the other from the aspect ratio.</li>
-      <li>Leave the background transparent, or switch it on and pick a colour.</li>
+      <li>Drop your .svg files onto the box above.</li>
+      <li>
+        Choose the size. <strong>Scale factor</strong> multiplies the size of the SVG, and 2× is usual
+        for high-density screens. <strong>Fixed width</strong> or <strong>fixed height</strong> sets
+        one side.
+      </li>
+      <li>Leave the background transparent, or pick a color.</li>
       <li>Save each PNG, or download the batch as a ZIP.</li>
     </ol>
-    <p>
-      Your browser's own SVG engine, the same one that draws it on a web page, renders the SVG into a canvas at the
-      size you asked for, and the tool encodes the pixels as PNG. It fetches no external resources.
-    </p>
 
-    <h2>Choosing the PNG size</h2>
-    <p>
-      An SVG has no pixels. It is a set of drawing instructions, so it renders at any resolution with the same
-      sharpness. So to convert SVG to PNG you must choose a size. The tool takes a starting size from the file:
-    </p>
+    <h2>The starting size</h2>
+    <p>An SVG has no pixels, so the tool reads the starting size from the file:</p>
     <div class="overflow-x-auto">
       <table class="w-full text-sm">
         <thead>
@@ -42,8 +39,8 @@ import SvgToPng from '@/components/tools/image-convert/SvgToPng.tsx'
       </table>
     </div>
     <p>
-      Icon sets are the common problem: a 24 × 24 viewBox rendered at 1× gives a 24-pixel PNG. To export icons
-      at a larger size, set a fixed width or a scale factor of 16 or more.
+      An icon with a 24 × 24 viewBox gives a 24-pixel PNG at 1×. For a larger icon, set a fixed width
+      or a scale factor of 16 or more.
     </p>
 
     <h2>Common export sizes</h2>
@@ -66,18 +63,16 @@ import SvgToPng from '@/components/tools/image-convert/SvgToPng.tsx'
       </table>
     </div>
 
-    <h2>What can render differently</h2>
+    <h2>If the PNG looks different</h2>
     <ul>
-      <li>Fonts: text in a font-family that is not installed on your computer falls back to a default. The tool downloads no fonts. For an exact match, convert text to outlines in your editor.</li>
-      <li>External images: an SVG that links to a remote bitmap renders that region blank. Embed the image as a data: URI first.</li>
-      <li>CSS from the surrounding page: styles outside the SVG file do not apply. Only the contents of the file are rendered.</li>
-      <li>Filters and blend modes: these render as your browser draws them, which is usually correct but can differ slightly between browsers.</li>
-      <li>Very large outputs: canvas has a hard limit of about 16384 px per side. The tool refuses a scale above it, so you do not get a blank image.</li>
+      <li>Fonts that are not on your device are replaced. Convert text to outlines in your editor.</li>
+      <li>Linked images are blank. Embed them in the SVG as data: URIs.</li>
+      <li>Styles from the website around the SVG do not apply.</li>
+      <li>Each side can be at most about 16384 px.</li>
     </ul>
     <p>
-      For other raster formats, the <a href="/image-converter">universal image converter</a> also accepts SVG
-      and writes JPG, WebP or AVIF. For a flattened photo-style export, use <a href="/png-to-jpg">PNG to JPG</a>
-      next.
+      For JPG, WebP or AVIF, use the <a href="/image-converter">image converter</a> or <a
+      href="/png-to-jpg">PNG to JPG</a>.
     </p>
   </Fragment>
 </ToolLayout>

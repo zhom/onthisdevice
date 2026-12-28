@@ -12,14 +12,11 @@ import SplitPdf from '@/components/tools/pdf/SplitPdf.tsx'
       <ol>
         <li>Drop the PDF onto the box above. The page count appears when the file is read.</li>
         <li>
-          Pick a split mode: custom ranges for chosen sections, every N pages for equal parts, or one file
-          per page.
+          Pick a split mode: custom ranges for chosen sections, every N pages for equal parts, or one
+          file per page.
         </li>
         <li>Check the preview list. It shows which pages go into each output file.</li>
-        <li>
-          Press <strong>Split</strong>. One output downloads as a PDF; several outputs download as a ZIP, and
-          the results table also has a download button for each file.
-        </li>
+        <li>Press <strong>Split</strong>. One output downloads as a PDF, and several as a ZIP.</li>
       </ol>
     </section>
 
@@ -54,31 +51,18 @@ import SplitPdf from '@/components/tools/pdf/SplitPdf.tsx'
         </table>
       </div>
       <p>
-        Ranges can overlap or repeat pages: <code class="font-mono">1-5, 4-8</code> gives two files that both
-        contain pages 4 and 5. An open range such as <code class="font-mono">10-</code> always runs to the
-        last page, so it still works when the document grows.
+        Ranges can overlap or repeat pages: <code class="font-mono">1-5, 4-8</code> gives two files
+        that both contain pages 4 and 5. An open range such as <code class="font-mono">10-</code>
+        always runs to the last page, so it still works when the document grows.
       </p>
     </section>
 
     <section>
-      <h2>Why the parts can add up to more than the whole</h2>
+      <h2>Why the parts can be larger than the original</h2>
       <p>
-        A PDF stores shared resources once: an embedded font, a logo used on every page, an ICC colour
-        profile. When you split a document, each output file needs its own copy of everything its pages use.
-        A 2 MB, 40-page report split into 40 single-page files can total 8 MB, although no page changed.
-      </p>
-      <p>
-        This is normal and causes no quality loss, because the pages are copied byte for byte. If size
-        matters, split into fewer, larger parts, or compress the outputs afterwards.
-      </p>
-    </section>
-
-    <section>
-      <h2>Runs on your device</h2>
-      <p>
-        The split runs in JavaScript and WebAssembly inside this tab, with no copy on a server. This matters
-        for a signed contract, a payslip or a medical record. After the page loads, the tool also works
-        offline.
+        Each new file needs its own copy of the fonts and logos its pages use. A 2 MB report with 40
+        pages can become 8 MB as 40 single files. The quality does not change. If size matters, split
+        into fewer parts, or use <a href="/compress-pdf">Compress PDF</a> on the results.
       </p>
     </section>
   </Fragment>

@@ -8,19 +8,14 @@ import VideoToGif from '@/components/tools/media/VideoToGif.tsx'
   <Fragment slot="explainer">
     <h2>How to turn a video into a GIF</h2>
     <ol>
-      <li>Drop a video in. The tool selects the first six seconds, a good length for most GIFs.</li>
-      <li>Drag the two handles to the exact moment you want, or play the video and press <strong>Set here</strong> to move a handle to the playhead.</li>
-      <li>Choose a frame rate and width. 12 fps at 480 px is a good balance between smoothness and file size.</li>
-      <li>Leave the two-pass palette on unless speed matters more; it improves quality more than any other setting.</li>
+      <li>Drop a video in. The tool selects the first six seconds.</li>
+      <li>Drag the two handles, or play the video and press <strong>Set here</strong>.</li>
+      <li>Choose a frame rate and width. 12 fps at 480 px suits most GIFs.</li>
+      <li>Leave the two-pass palette on for good colors.</li>
       <li>Press <strong>Create GIF</strong>, check the preview, and download.</li>
     </ol>
 
-    <h2>Why GIFs are large, and how to make them smaller</h2>
-    <p>
-      A GIF stores each frame as its own palettised image with only simple LZW compression. It has no motion
-      prediction, so unlike H.264 it cannot say "this frame is the previous one shifted slightly". So the file
-      size is roughly proportional to width × height × frames. These settings control it:
-    </p>
+    <h2>How to make the GIF smaller</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -31,45 +26,26 @@ import VideoToGif from '@/components/tools/media/VideoToGif.tsx'
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Length</td>
-            <td>10 s → 5 s</td>
-            <td>Halves it. The most effective and least visible change.</td>
-          </tr>
-          <tr>
-            <td>Width</td>
-            <td>640 → 480 px</td>
-            <td>Roughly −45%, because area scales with the square.</td>
-          </tr>
+          <tr> <td>Length</td> <td>10 s → 5 s</td> <td>Halves it.</td> </tr>
+          <tr> <td>Width</td> <td>640 → 480 px</td> <td>Roughly −45%.</td> </tr>
           <tr>
             <td>Frame rate</td>
             <td>24 → 12 fps</td>
             <td>Halves the frame count; looks fine for most screen captures.</td>
           </tr>
-          <tr>
-            <td>Dithering</td>
-            <td>Sierra2 → none</td>
-            <td>Around −20%, at the cost of visible colour banding.</td>
-          </tr>
+          <tr> <td>Dithering</td> <td>Sierra2 → none</td> <td>Around −20%, with visible color bands.</td> </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>What the two-pass palette does</h2>
+    <h2>Colors</h2>
     <p>
-      GIF allows at most 256 colours per frame. A simple converter maps your video onto a generic web palette,
-      which turns skin tones grey-green and gradients into stripes. The two-pass method used here is better:
-    </p>
-    <ol>
-      <li>Pass one, <code>palettegen</code>: FFmpeg scans each frame in your selected range and builds a 256-colour palette from the colours in the clip. It gives more weight to colours that change between frames (<code>stats_mode=diff</code>), so moving subjects keep their colours and the static background does not take over the palette.</li>
-      <li>Pass two, <code>paletteuse</code>: each frame is mapped onto that custom palette with error-diffusion dithering, which hides the remaining quantisation as fine noise in place of hard bands.</li>
-    </ol>
-    <p>
-      It takes about twice the encoding time and is worth it in almost every case. The exact filter chain is
-      <code>fps=N,scale=W:-2:flags=lanczos</code> followed by the palette filters.
+      A GIF has at most 256 colors per frame. The two-pass palette chooses them from your clip and
+      favors the parts that move. It takes about twice as long and looks much better than a standard
+      palette.
     </p>
 
-    <h2>Dithering options compared</h2>
+    <h2>Dithering options</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -88,7 +64,7 @@ import VideoToGif from '@/components/tools/media/VideoToGif.tsx'
           <tr>
             <td>Bayer</td>
             <td>Ordered cross-hatch pattern</td>
-            <td>Flat UI colours; compresses better than error diffusion</td>
+            <td>Flat UI colors; compresses better than error diffusion</td>
           </tr>
           <tr>
             <td>Floyd–Steinberg</td>
@@ -97,19 +73,19 @@ import VideoToGif from '@/components/tools/media/VideoToGif.tsx'
           </tr>
           <tr>
             <td>None</td>
-            <td>Hard colour edges</td>
+            <td>Hard color edges</td>
             <td>Screenshots, logos, line art; smallest files</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>When not to use a GIF</h2>
+    <h2>GIF or video?</h2>
     <p>
-      For clips longer than about ten seconds, an MP4 or WebM is five to twenty times smaller at better
-      quality, and chat apps, wikis and social networks now play short muted videos inline. Use GIF when the
-      destination requires it, such as email signatures, some documentation systems and old forums. For other
-      cases, use the <a href="/video-converter">video converter</a>.
+      For clips longer than about ten seconds, an MP4 or WebM is five to twenty times smaller and
+      looks better. Chat apps, wikis and social networks play short muted videos. Use the <a
+      href="/video-converter">video converter</a> for those. Use GIF for email signatures and old
+      forums.
     </p>
   </Fragment>
 </ToolLayout>

@@ -8,24 +8,20 @@ import GifAudioVoiceRecorder from '@/components/tools/media/GifAudioVoiceRecorde
   <Fragment slot="explainer">
     <h2>How to record your voice</h2>
     <ol>
-      <li>Press record and allow microphone access when the browser asks. The permission is for this site only, and the voice recorder captures nothing before you press the button.</li>
-      <li>Watch the waveform and the level bar. Speech should move the bar to between 40% and 80%. A bar that barely moves means the gain is too low; a bar at 100% means clipping.</li>
-      <li>Pause and resume as often as you like; the segments join without gaps.</li>
-      <li>Stop, listen in the player, then download the file as it is or convert it to MP3 or WAV.</li>
+      <li>Press record and allow the microphone.</li>
+      <li>
+        Watch the level bar. Speech should move it to between 40% and 80%. At 100% the sound is
+        distorted.
+      </li>
+      <li>Pause and resume as often as you like.</li>
+      <li>Stop, listen, then download the file or convert it to MP3 or WAV.</li>
     </ol>
-
-    <h2>Where the recording is kept</h2>
     <p>
-      The browser’s <code>MediaRecorder</code> gives a chunk of encoded audio once a second, and this tab keeps
-      the chunks in an array in memory. When you press stop, they are joined into one Blob for the player.
-      Nothing is written to disk until you press download, and nothing is sent: the site’s
-      Content-Security-Policy lists no third-party origin.
-    </p>
-    <p>
-      So if you reload or close the tab, the recording is lost. No draft is saved anywhere else.
+      The recording exists only in this tab. If you reload or close the tab before you download it, it
+      is lost.
     </p>
 
-    <h2>Recording format, and when to convert</h2>
+    <h2>Which format you get</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -38,19 +34,12 @@ import GifAudioVoiceRecorder from '@/components/tools/media/GifAudioVoiceRecorde
       </table>
     </div>
     <p>
-      Both are complete, playable files. Convert only when the destination needs it:
+      Convert to MP3 for older software, a car stereo or a voicemail system. Convert to WAV for an
+      audio editor.
     </p>
-    <ul>
-      <li>MP3 for older software, a car stereo, a voicemail system, or a transcription service with a limited decoder.</li>
-      <li>WAV for a DAW or sampler, where uncompressed PCM avoids repeated decoding. See <a href="/mp3-to-wav">MP3 to WAV</a> for the size cost.</li>
-      <li>Neither if you keep the file or send it to someone with a modern device. WebM and MP4 audio play in every current browser and phone.</li>
-    </ul>
 
     <h2>The three processing switches</h2>
-    <p>
-      By default, browsers apply voice-call signal processing to microphone streams. The advanced panel has a
-      switch for each of the three, because the right setting depends on what you record.
-    </p>
+    <p>Browsers process the microphone sound for voice calls by default. You can turn each step off:</p>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -78,27 +67,31 @@ import GifAudioVoiceRecorder from '@/components/tools/media/GifAudioVoiceRecorde
 
     <h2>Getting a better recording</h2>
     <ul>
-      <li>Distance matters more than equipment. A cheap headset mic 10 cm from your mouth sounds better than an expensive one across the room, because room reflections make recordings sound amateur.</li>
-      <li>Speak past the microphone, not into it. A position slightly off-axis avoids the plosive blast on p and b sounds.</li>
-      <li>Avoid reflective surfaces. A recording made facing a bookshelf or a curtain sounds much better than one facing a bare wall or a window.</li>
-      <li>Test first. The <a href="/microphone-test">microphone test</a> checks levels and playback in a few seconds, before a long take.</li>
-      <li>Record a few seconds of silence at the start. Noise-reduction tools in editors use it as a profile.</li>
+      <li>
+        Stay close. A cheap headset 10 cm from your mouth sounds better than an expensive microphone
+        across the room.
+      </li>
+      <li>Speak slightly past the microphone to avoid loud p and b sounds.</li>
+      <li>Face a bookshelf or a curtain, not a bare wall or a window.</li>
+      <li>Check the level with the <a href="/microphone-test">microphone test</a> first.</li>
+      <li>Record a few seconds of silence at the start. Audio editors use it to remove noise.</li>
     </ul>
 
-    <h2>Is there a time limit?</h2>
+    <h2>How long can you record?</h2>
     <p>
-      The tool sets no time limit. The real limit is memory: at about 30 MB an hour for Opus, a session of
-      several hours works on a desktop and less well on an older phone. For sessions over about two hours,
-      stop and start a new take from time to time, in case the browser crashes. You can join the takes later
-      with the <a href="/audio-joiner">audio joiner</a>, losslessly if they are all the same format.
+      There is no time limit. The recording takes about 30 MB of memory per hour in most browsers. For
+      more than about two hours, start a new take from time to time and join them with the <a
+      href="/audio-joiner">audio joiner</a>.
     </p>
 
     <h2>Limits</h2>
     <ul>
-      <li>No system audio: <code>getUserMedia</code> gives only microphone inputs. To capture what your computer plays, you need screen-capture permission with audio sharing, and on macOS a loopback driver.</li>
-      <li>One microphone at a time: a multitrack session needs a DAW and an audio interface.</li>
-      <li>No transcription: that needs a speech model, which means a large download or a server.</li>
-      <li>No recovery after a reload: the tool stores nothing, by design.</li>
+      <li>
+        It records the microphone only. For the sound of your computer, use the <a
+        href="/screen-recorder">screen recorder</a>.
+      </li>
+      <li>It records one microphone at a time.</li>
+      <li>For a transcript, use <a href="/speech-to-text">Speech to Text</a>.</li>
     </ul>
   </Fragment>
 </ToolLayout>
