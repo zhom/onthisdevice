@@ -141,7 +141,7 @@ const DEVICE_TESTS: Tool[] = [
       { q: 'What does the phase test show?', a: 'It plays the same noise on both sides, but upside down on the right. With correct wiring it sounds thin and has no clear place. If it sounds full and centered, and "Both" sounds thin, the plus and minus wires of one speaker are swapped.' },
       { q: 'Why does the sweep go silent at the start and the end?', a: 'Laptop speakers play very little below about 200 Hz, and small Bluetooth speakers little below 80 Hz. At the top end it is your hearing: many adults hear nothing above 14,000 to 16,000 Hz.' },
     ],
-    related: ['microphone-test', 'webcam-test', 'keyboard-tester', 'gamepad-tester'],
+    related: ['tone-generator', 'microphone-test', 'white-noise-generator', 'webcam-test'],
     updated: UPDATED,
   },
   {
@@ -266,7 +266,7 @@ const CLOCKS: Tool[] = [
       { q: 'Can the timer wait for me after a break?', a: 'Yes. Turn off "Start each part by itself". The timer then rings at the end of each part and waits until you press Start.' },
       { q: 'Does a skipped round count?', a: 'No. Only focus rounds that ran to the end count toward the totals. The totals start at zero when you open the page.' },
     ],
-    related: ['online-timer', 'interval-timer', 'stopwatch'],
+    related: ['online-timer', 'interval-timer', 'stopwatch', 'white-noise-generator'],
     updated: UPDATED,
   },
   {
@@ -317,7 +317,7 @@ const CLOCKS: Tool[] = [
       { q: 'How do I practice without leaning on the click?', a: 'Make one or two beats silent. If your next note lands together with the click after the gap, your own sense of time is steady.' },
       { q: 'Why does the arm look late with Bluetooth headphones?', a: 'Bluetooth delays sound by 0.1 to 0.3 seconds, and not every browser reports that delay. Use a cable or the built-in speaker when you want picture and sound together.' },
     ],
-    related: ['interval-timer', 'stopwatch', 'online-timer', 'pomodoro-timer'],
+    related: ['bpm-counter', 'guitar-tuner', 'tone-generator', 'interval-timer'],
     updated: UPDATED,
   },
   {
@@ -339,4 +339,78 @@ const CLOCKS: Tool[] = [
   },
 ]
 
-export const tools: Tool[] = [...DEVICE_TESTS, ...CLOCKS]
+const SOUND: Tool[] = [
+  {
+    slug: 'tone-generator',
+    title: 'Tone Generator',
+    h1: 'Online tone generator',
+    description: 'Play a sine, triangle, square or sawtooth tone from 1 Hz to 22,000 Hz. Type a frequency or a note, set the balance and save the tone as WAV.',
+    keywords: ['frequency generator', 'sine wave generator', 'hz generator', '440 hz tone', '1000 hz tone', 'test tone', 'signal generator online', 'square wave generator', 'hearing test tone', 'tone download wav'],
+    category: 'media',
+    icon: 'AudioWaveform',
+    faqs: [
+      { q: 'How high can I hear?', a: 'Children often hear up to 20,000 Hz. Most adults lose the top slowly and stop near 15,000 to 17,000 Hz at 30 years and near 12,000 Hz at 50. Your speaker also has a limit, so this is no medical test.' },
+      { q: 'Why does the square wave sound louder than the sine?', a: 'At the same peak level a square wave holds twice the power, and it adds many overtones where the ear is sensitive. Lower the volume before you change the wave.' },
+      { q: 'Why do I hear nothing at 30 Hz?', a: 'Phone and laptop speakers cannot move enough air for such low tones. Use large headphones or a subwoofer. A square wave at 30 Hz is audible on small speakers, but you hear its overtones.' },
+      { q: 'How exact is the frequency?', a: 'The tone follows the clock of your sound hardware, which is usually within 0.01 percent. At 440 Hz that is a difference of 0.04 Hz.' },
+    ],
+    related: ['white-noise-generator', 'speaker-test', 'guitar-tuner', 'metronome'],
+    updated: UPDATED,
+  },
+  {
+    slug: 'white-noise-generator',
+    title: 'White Noise Generator',
+    h1: 'White, pink and brown noise',
+    description: 'Play white, pink or brown noise to sleep, focus or cover sounds. Set the treble, let it fade out by itself, or save a loop without a gap.',
+    keywords: ['white noise', 'brown noise', 'pink noise', 'noise generator', 'sleep sounds', 'white noise for baby', 'white noise for sleeping', 'brown noise for focus', 'background noise', 'white noise 8 hours', 'static noise'],
+    category: 'media',
+    icon: 'AudioLines',
+    faqs: [
+      { q: 'What is the difference between white, pink and brown noise?', a: 'White noise has the same power at every frequency and sounds bright. Pink noise falls by 3 dB per octave and sounds like rain. Brown noise falls by 6 dB per octave and sounds deep, like a waterfall far away.' },
+      { q: 'Does it play all night?', a: 'On a computer yes, while the tab stays open. A phone can stop the sound when the screen locks. For the night on a phone, download the WAV file and loop it in a music app.' },
+      { q: 'Is it safe for a baby?', a: 'Keep it quiet, about the level of a soft shower, and put the device at least 2 meters from the bed. Doctors advise against loud noise near a baby for many hours. Use the timer to stop it after the baby sleeps.' },
+      { q: 'Can I hear where the loop starts?', a: 'No. The end of each loop fades into its start, and a loop of 24 seconds holds no pattern that the ear can follow.' },
+    ],
+    related: ['tone-generator', 'pomodoro-timer', 'online-timer', 'speaker-test'],
+    updated: UPDATED,
+  },
+  {
+    slug: 'guitar-tuner',
+    title: 'Guitar Tuner',
+    h1: 'Online guitar tuner',
+    description: 'Tune a guitar, bass, ukulele, violin or cello with your microphone. Has standard, drop D, DADGAD and open tunings, and a chromatic mode.',
+    keywords: ['online tuner', 'tune my guitar', 'guitar tuner microphone', 'bass tuner', 'ukulele tuner', 'drop d tuner', 'chromatic tuner', 'eadgbe', 'violin tuner', 'open g tuning', 'half step down tuner'],
+    category: 'media',
+    icon: 'Guitar',
+    popular: true,
+    faqs: [
+      { q: 'Which note belongs to which string?', a: 'In standard tuning, from the thickest string to the thinnest: E2, A2, D3, G3, B3 and E4. Press a string on the page to hear its note.' },
+      { q: 'The tuner picks the wrong string. What can I do?', a: 'It picks the string with the nearest note. When a string is far off, for example after you put on new ones, turn off "Find the string by itself" and press the string that you tune.' },
+      { q: 'How exact is it?', a: 'The reading is within about 1 to 2 cents for a clean note, and up to 5 cents on the lowest bass strings. The page says "In tune" within 5 cents of the note, which few people can hear.' },
+      { q: 'Can I tune an electric guitar?', a: 'Yes. Hold the microphone close to an amplifier with a clean sound, or put it next to the strings in a quiet room. With an audio interface, choose it as the microphone of your browser.' },
+      { q: 'What does the reference note change?', a: 'A4 is 440 Hz in most music. Some orchestras use 442 Hz, and baroque groups 415 Hz. All target notes move with the number that you enter.' },
+    ],
+    related: ['metronome', 'bpm-counter', 'tone-generator', 'microphone-test'],
+    updated: UPDATED,
+  },
+  {
+    slug: 'bpm-counter',
+    title: 'BPM Counter',
+    h1: 'BPM counter: tap a beat or open a song',
+    description: 'Find the tempo of a song in beats per minute. Tap along with a key or finger, or open an audio file and let the page detect the beat.',
+    keywords: ['tap bpm', 'bpm finder', 'tempo finder', 'song bpm', 'bpm detector', 'beats per minute counter', 'tap tempo', 'find bpm of mp3', 'dj bpm counter', 'music tempo'],
+    category: 'media',
+    icon: 'Activity',
+    accepts: ['mp3', 'wav', 'm4a', 'ogg', 'flac', 'aac'],
+    faqs: [
+      { q: 'How many taps do I need?', a: 'Four taps give a rough number. After 16 taps the result is usually within 1 BPM, because the page fits a line through all taps and single uneven ones matter less.' },
+      { q: 'Why does the page show half or double the tempo?', a: 'A beat at 70 also fits a pulse at 140, and both are correct ways to count. Fast styles such as drum and bass are often counted at 174 and felt at 87. Choose the value that matches how you move.' },
+      { q: 'Which files work?', a: 'Every format that your browser can play: MP3, WAV, M4A, AAC, OGG and FLAC in current browsers. Protected files from streaming services do not open.' },
+      { q: 'For which music does the detection fail?', a: 'Music without drums, music that speeds up and slows down, and live recordings with a free tempo. The page uses the two minutes in the middle of the file. Tap along when the number seems wrong.' },
+    ],
+    related: ['metronome', 'guitar-tuner', 'trim-audio', 'audio-converter'],
+    updated: UPDATED,
+  },
+]
+
+export const tools: Tool[] = [...DEVICE_TESTS, ...CLOCKS, ...SOUND]

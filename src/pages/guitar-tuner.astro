@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import GuitarTuner from '@/components/tools/device/sound/GuitarTuner.tsx'
+---
+
+<ToolLayout slug="guitar-tuner">
+  <GuitarTuner client:load />
+  <Fragment slot="explainer">
+    <h2>How to tune</h2>
+    <ol>
+      <li>Press Start and allow the microphone.</li>
+      <li>Play one string and let it ring. Keep the other strings quiet with your hand.</li>
+      <li>If the pixels go to the left, the string is too low: tighten it. If they go to the right, loosen it.</li>
+      <li>Stop when the block sits in the middle and the page says "In tune".</li>
+      <li>After all strings, check the first one again. New tension on the neck changes it.</li>
+    </ol>
+
+    <h2>Tips for a steady reading</h2>
+    <ul>
+      <li>Pluck softly near the 12th fret. A hard pluck starts too high.</li>
+      <li>Go below the note and tune up to it, so the string does not slip later.</li>
+      <li>Old strings can be in tune when open and wrong at the 12th fret. Then replace them.</li>
+    </ul>
+
+    <h2>How it works</h2>
+    <p>
+      The page compares each short piece of sound with itself, shifted in time. The shift at which it matches best is the
+      length of one vibration. This finds the right note also when an overtone is louder than the note, which is common on
+      thick strings. The microphone filters for speech are off, because they would cut a long note.
+    </p>
+  </Fragment>
+</ToolLayout>

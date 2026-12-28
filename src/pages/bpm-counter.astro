@@ -1,0 +1,35 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import BpmCounter from '@/components/tools/device/sound/BpmCounter.tsx'
+---
+
+<ToolLayout slug="bpm-counter">
+  <BpmCounter client:load />
+  <Fragment slot="explainer">
+    <h2>Tap the tempo</h2>
+    <p>
+      Start the song and tap the large area, the space bar or the T key on every beat, as you would with your foot. The
+      number settles after a few bars. A pause of two seconds starts a new count, so you can go straight on to the next song.
+    </p>
+
+    <h2>Detect the tempo of a file</h2>
+    <p>
+      The page looks for moments when the sound suddenly gets louder in the low, middle or high range. Drums and new notes
+      do that. Then it tests at which distance those moments repeat. Press "Play along" and watch the picture: the
+      light columns should fall on the drum hits.
+    </p>
+
+    <h2>Typical tempos</h2>
+    <table>
+      <thead><tr><th>Style</th><th>BPM</th></tr></thead>
+      <tbody>
+        <tr><td>Hip hop</td><td>80 to 100</td></tr>
+        <tr><td>Pop</td><td>100 to 130</td></tr>
+        <tr><td>House</td><td>118 to 130</td></tr>
+        <tr><td>Techno</td><td>125 to 145</td></tr>
+        <tr><td>Drum and bass</td><td>165 to 180</td></tr>
+      </tbody>
+    </table>
+    <p>To practice at the tempo you found, set it on the <a href="/metronome">metronome</a>.</p>
+  </Fragment>
+</ToolLayout>

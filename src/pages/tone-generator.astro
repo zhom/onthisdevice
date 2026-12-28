@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ToneGenerator from '@/components/tools/device/sound/ToneGenerator.tsx'
+---
+
+<ToolLayout slug="tone-generator">
+  <ToneGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>What you can do with a test tone</h2>
+    <ul>
+      <li>Check at which frequency a speaker starts to play or to rattle.</li>
+      <li>Compare your left and right ear with the balance control.</li>
+      <li>Give an instrument its reference note: A4 at 440 Hz.</li>
+      <li>Check the 1000 Hz level of a recording chain.</li>
+      <li>Find the hum of the power grid: 50 Hz in Europe and 60 Hz in North America, often with double that value.</li>
+    </ul>
+
+    <h2>The four waves</h2>
+    <p>
+      A sine wave holds one frequency and nothing else. The other three add overtones: weak odd ones in the triangle, strong
+      odd ones in the square, and all of them in the sawtooth. Near the top of the range the overtones pass the limit
+      of digital audio, so above about 10,000 Hz all four waves sound the same.
+    </p>
+
+    <h2>Volume and safety</h2>
+    <p>
+      Your ear is less sensitive at both ends of the range. A tone at 15,000 Hz can carry a lot of energy while you hear
+      almost nothing. Keep the volume where 1000 Hz is comfortable and leave it there. The tone starts and stops with a
+      short fade, so there is no click.
+    </p>
+  </Fragment>
+</ToolLayout>

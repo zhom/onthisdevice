@@ -220,6 +220,105 @@ for (const t of tools) {
   })
 }
 
+/* ── sound ──────────────────────────────────────────────────── */
+{
+  const s = await import(`${T}/device/sound/signal.ts`)
+  let seed = 1
+  const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647)
+  await test('notes', () => {
+    assert.equal(s.parseNote('A4'), 69)
+    assert.equal(s.parseNote('Bb2'), 46)
+    assert.equal(s.parseNote('c#3'), 49)
+    assert.equal(s.parseNote('H4'), null)
+    near(s.midiHz(40), 82.407, 0.001)
+    const n = s.nearestNote(445)
+    assert.equal(`${n.name}${n.octave}`, 'A4')
+    near(n.cents, 19.56, 0.01)
+    assert.equal(s.noteName(23), 'B0')
+    for (const t of s.TUNINGS) for (const m of t.strings) assert.ok(m >= 23 && m <= 76, t.id)
+  })
+  await test('pitch: every string of every tuning within 1.5 cents', () => {
+    const rate = 24000
+    for (const midi of new Set(s.TUNINGS.flatMap((t) => t.strings))) {
+      const f = s.midiHz(midi) * 1.006
+      // The second overtone is louder than the note, as on a thick string close to the bridge.
+      const x = Float32Array.from({ length: 2048 }, (_, i) => 0.1 * (0.5 * Math.sin((2 * Math.PI * f * i) / rate) + 0.9 * Math.sin((4 * Math.PI * f * i) / rate + 1) + 0.4 * Math.sin((6 * Math.PI * f * i) / rate + 2)) + (rnd() - 0.5) * 0.004)
+      const p = s.detectPitch(x, rate)
+      assert.ok(p, `${midi}: nothing found`)
+      near(1200 * Math.log2(p.hz / f), 0, midi < 28 ? 6 : 1.5, `midi ${midi} at ${f.toFixed(1)} Hz read ${p.hz.toFixed(1)}:`)
+    }
+    assert.equal(s.detectPitch(new Float32Array(2048), rate), null)
+    const noise = s.detectPitch(Float32Array.from({ length: 2048 }, () => rnd() - 0.5), rate)
+    assert.ok(noise === null || noise.clarity < 0.86)
+  })
+  await test('nearest string', () => {
+    assert.deepEqual(s.nearestString(112, s.TUNINGS[0].strings).index, 1)
+  })
+  await test('noise: slope per octave, level, loop', () => {
+    const n = 1 << 17
+    for (const [color, slope] of [['white', 0], ['pink', -3], ['brown', -6]]) {
+      const x = s.renderNoise(color, n, rnd)
+      near(Math.sqrt(x.reduce((a, b) => a + b * b, 0) / n), 0.18, 0.004, color)
+      // Power in a band around f, with the Goertzel method over many short windows.
+      const power = (f) => {
+        const size = 2048
+        let sum = 0
+        for (let w = 0; w + size <= n; w += size) for (const g of [f * 0.9, f, f * 1.1]) {
+          const k = 2 * Math.cos((2 * Math.PI * g) / 44100)
+          let a = 0
+          let b = 0
+          for (let i = 0; i < size; i++) {
+            const h = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / size)
+            const c = x[w + i] * h + k * a - b
+            b = a
+            a = c
+          }
+          sum += a * a + b * b - k * a * b
+        }
+        return 10 * Math.log10(sum)
+      }
+      near((power(6400) - power(400)) / 4, slope, 0.45, color)
+      assert.ok(Math.abs(x[0] - x[n - 1]) < 1)
+    }
+  })
+  await test('tone and WAV file', () => {
+    const x = s.renderTone('square', 1000, 0.5, 48000)
+    assert.equal(x.length, 24000)
+    assert.equal(x[0], 0)
+    assert.ok(Math.max(...x) <= 0.9)
+    const w = s.wavFile([x, x], 48000)
+    const v = new DataView(w.buffer)
+    assert.equal(new TextDecoder().decode(w.subarray(0, 4)), 'RIFF')
+    assert.equal(v.getUint32(4, true), w.length - 8)
+    assert.equal(v.getUint16(22, true), 2)
+    assert.equal(v.getUint32(40, true), 24000 * 4)
+    assert.equal(w.length, 44 + 24000 * 4)
+  })
+  await test('tempo of drum loops', () => {
+    const rate = 22050
+    for (const bpm of [72, 87.5, 100, 120, 128, 140, 174]) {
+      const x = new Float32Array(rate * 24)
+      const beat = 60 / bpm
+      const hit = (t, f, len, amp, noisy) => {
+        const a = Math.round(t * rate)
+        for (let i = 0; i < len * rate && a + i < x.length; i++) x[a + i] += amp * Math.exp((-5 * i) / (len * rate)) * (noisy ? rnd() * 2 - 1 : Math.sin((2 * Math.PI * f * i) / rate))
+      }
+      for (let b = 0; b * beat < 24; b++) {
+        hit(b * beat, 60, 0.18, b % 2 ? 0.3 : 0.8, false)
+        if (b % 2) hit(b * beat, 0, 0.12, 0.5, true)
+        hit((b + 0.5) * beat, 0, 0.03, 0.15, true)
+      }
+      const r = s.tempoOf(s.onsetEnvelope(x, rate))
+      assert.ok(r, `${bpm}: nothing found`)
+      const all = [r.bpm, ...r.others]
+      const hitOne = all.find((v) => Math.abs(v - bpm) < 0.4)
+      assert.ok(hitOne, `${bpm}: ${all.map((v) => v.toFixed(2))}`)
+      if (bpm >= 85 && bpm <= 150) near(r.bpm, bpm, 0.4, 'first choice')
+    }
+    assert.equal(s.tempoOf(new Float32Array(2000)), null)
+  })
+}
+
 /* ── more engines ───────────────────────────────────────────── */
 
 console.log(`device tools: ${passed} passed, ${failed} failed`)

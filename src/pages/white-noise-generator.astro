@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import WhiteNoiseGenerator from '@/components/tools/device/sound/WhiteNoiseGenerator.tsx'
+---
+
+<ToolLayout slug="white-noise-generator">
+  <WhiteNoiseGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>Which color to choose</h2>
+    <p>
+      For sleep and concentration most people prefer pink or brown noise, because white noise has a lot of sharp
+      treble. To cover voices, use pink noise: speech lives between 200 and 4,000 Hz, where brown noise is weak. The
+      Treble control cuts the highest part further, which helps with small speakers.
+    </p>
+
+    <h2>How loud</h2>
+    <p>
+      Set the volume so that the sound you want to hide becomes hard to notice, and stop there. If you must raise your
+      voice to talk over it, it is too loud for a whole night. The timer fades the noise out over the last 20 seconds, so
+      the sudden silence does not wake you.
+    </p>
+
+    <h2>How the noise is made</h2>
+    <p>
+      The page creates random numbers and filters them, separately for the left and the right side, so it sounds wide on
+      headphones. All three colors have the same average level. The picture shows the frequencies from low to high as
+      they play: white is level, pink falls slowly, and brown falls fast.
+    </p>
+  </Fragment>
+</ToolLayout>
