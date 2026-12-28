@@ -127,7 +127,7 @@ export default function SleepCalculator() {
           value={cycleLength}
           onChange={(e) => setCycleLength(e.target.value)}
         />
-        <p className="text-xs text-muted-foreground">90 minutes is the adult average; real cycles run 70–120.</p>
+        <p className="text-xs text-muted-foreground">90 minutes is the adult average. Real cycles take 70–120.</p>
       </div>
     </div>
   )
@@ -152,7 +152,7 @@ export default function SleepCalculator() {
         </TabsList>
 
         <TabsContent value="wake" className="mt-4 space-y-6">
-          <ToolPanel title="Wake-up time" description="We work backwards in whole sleep cycles so you wake between cycles, not mid-deep-sleep.">
+          <ToolPanel title="Wake-up time" description="Counts back in whole sleep cycles, so you wake between cycles.">
             <div className="space-y-1.5 sm:max-w-xs">
               <Label htmlFor="sc-wake">Wake up at</Label>
               <Input id="sc-wake" type="time" value={wakeTime} onChange={(e) => setWakeTime(e.target.value)} />
@@ -284,7 +284,7 @@ function OptionList({
                 </div>
               ) : (
                 <div className="mt-2 text-xs text-muted-foreground">
-                  {o.cycles <= 4 ? 'Short night, fine occasionally' : 'Long night, good for recovery'}
+                  {o.cycles <= 4 ? 'Short night, only occasionally' : 'Long night'}
                 </div>
               )}
             </li>
@@ -293,7 +293,7 @@ function OptionList({
       </ul>
       <p className="text-xs text-muted-foreground">
         {mode === 'bed'
-          ? `Each bedtime already allows ${latency} minutes to actually fall asleep.`
+          ? `Each bedtime includes ${latency} minutes to fall asleep.`
           : `Each wake time starts counting ${latency} minutes after you get into bed.`}
       </p>
       <CopyButton value={copyValue} label="Copy these times" />

@@ -129,11 +129,11 @@ export default function DateDifferenceCalculator() {
       `To   ${result.toLabel}`,
       `${includeEnd ? 'Including' : 'Excluding'} the end date${businessOnly ? ', business days only' : ''}`,
       '',
-      `${formatNumber(headline, 0)} days`,
-      `${result.ymd.years} years, ${result.ymd.months} months, ${result.ymd.days} days`,
-      `${formatNumber(result.weeks, 0)} weeks and ${result.weekRemainder} days`,
+      countOf(headline, 'day', 'days'),
+      `${countOf(result.ymd.years, 'year', 'years')}, ${countOf(result.ymd.months, 'month', 'months')}, ${countOf(result.ymd.days, 'day', 'days')}`,
+      `${countOf(result.weeks, 'week', 'weeks')} and ${countOf(result.weekRemainder, 'day', 'days')}`,
       `Business days (Mon–Fri): ${formatNumber(result.businessDays, 0)}`,
-      result.hours !== null ? `Elapsed: ${formatNumber(result.hours, 0)} hours` : '',
+      result.hours !== null ? `Elapsed: ${countOf(result.hours, 'hour', 'hours')}` : '',
     ]
       .filter(Boolean)
       .join('\n')
@@ -141,7 +141,7 @@ export default function DateDifferenceCalculator() {
 
   return (
     <div className="space-y-6">
-      <ToolPanel title="Two dates" description="Pick a start and an end date. The result updates as you type.">
+      <ToolPanel title="Two dates" description="Pick a start and an end date.">
         <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
           <div className="space-y-1.5">
             <Label htmlFor="dd-start">Start date</Label>
@@ -246,7 +246,7 @@ export default function DateDifferenceCalculator() {
             <p className="mt-1 text-sm text-muted-foreground">
               {includeEnd
                 ? 'Both the start and the end date are counted.'
-                : 'The end date is not counted. This is elapsed time.'}
+                : 'The end date is not counted.'}
             </p>
             <div className="mt-4">
               <CopyButton value={summary} label="Copy result" />
@@ -262,7 +262,7 @@ export default function DateDifferenceCalculator() {
             />
             <ResultStat
               label="Weeks"
-              value={`${formatNumber(result.weeks, 0)} weeks`}
+              value={countOf(result.weeks, 'week', 'weeks')}
               hint={`plus ${countOf(result.weekRemainder, 'day', 'days')}`}
             />
             <ResultStat
@@ -272,11 +272,11 @@ export default function DateDifferenceCalculator() {
             />
             <ResultStat
               label="Excluding end date"
-              value={`${formatNumber(result.exclusiveDays, 0)} days`}
+              value={countOf(result.exclusiveDays, 'day', 'days')}
             />
             <ResultStat
               label="Including end date"
-              value={`${formatNumber(result.inclusiveDays, 0)} days`}
+              value={countOf(result.inclusiveDays, 'day', 'days')}
             />
             <ResultStat
               label="Weekend days in range"
@@ -315,15 +315,14 @@ export default function DateDifferenceCalculator() {
                 Calendar days between the two dates: {formatNumber(result.calendarDaysCheck, 0)}.
               </li>
               <li>
-                Add 1 when both endpoints are counted → {formatNumber(result.inclusiveDays, 0)} days.
+                Add 1 when both endpoints are counted → {countOf(result.inclusiveDays, 'day', 'days')}.
               </li>
               <li>
                 Weekends removed: {formatNumber(result.weekendDays, 0)} →{' '}
                 {formatNumber(result.businessDays, 0)} business days.
               </li>
               <li>
-                Years/months/days is a calendar walk from {result.fromLabel}, not a division, so it
-                respects month lengths and leap years.
+                Years, months and days are counted on the calendar from {result.fromLabel}.
               </li>
             </ul>
           </div>

@@ -126,7 +126,7 @@ export default function TimezoneConverter() {
 
   return (
     <div className="space-y-6">
-      <ToolPanel title="Reference time" description="Enter one moment, then read it in every zone you care about.">
+      <ToolPanel title="Reference time" description="Enter a time in one zone to see it in the others.">
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
             <Label htmlFor="tz-date">Date</Label>
@@ -140,7 +140,7 @@ export default function TimezoneConverter() {
         </div>
       </ToolPanel>
 
-      <ToolPanel title="Compared time zones" description="Saved on this device so your usual set is here next time.">
+      <ToolPanel title="Compared time zones" description="Saved in this browser for your next visit.">
         <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
           <ZonePicker value={candidate} onChange={setCandidate} label="Add a timezone" />
           <Button type="button" onClick={addZone}>
@@ -180,7 +180,7 @@ export default function TimezoneConverter() {
         </div>
       </ToolPanel>
 
-      {invalid ? <ErrorNote message="That date isn’t valid. Check the day and month." /> : null}
+      {invalid ? <ErrorNote message="This date does not exist. Check the day and month." /> : null}
 
       {!instant || !mounted ? (
         <div className="rounded-xl bg-muted p-8 text-center">
@@ -191,7 +191,7 @@ export default function TimezoneConverter() {
         <div className="space-y-6" role="status" aria-live="polite">
           <div className="overflow-x-auto rounded-xl">
             <table className="w-full min-w-[34rem] text-start text-sm">
-              <caption className="sr-only">The same instant expressed in each selected timezone</caption>
+              <caption className="sr-only">The same moment in each time zone</caption>
               <thead className="bg-muted">
                 <tr>
                   <th scope="col" className="px-3 py-2 font-medium">Time zone</th>
@@ -280,7 +280,7 @@ export default function TimezoneConverter() {
                     <div />
                     {strip.overlapColumns.map((ok, i) => (
                       <div key={i} className="text-center">
-                        {ok ? <Check className="mx-auto size-3 text-foreground" role="img" aria-label="Everyone is inside working hours" /> : ''}
+                        {ok ? <Check className="mx-auto size-3 text-foreground" role="img" aria-label="Everyone is in working hours" /> : ''}
                       </div>
                     ))}
                   </div>
@@ -319,11 +319,11 @@ export default function TimezoneConverter() {
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block h-3 w-3 rounded-[3px] bg-primary" aria-hidden="true" />
-                  Inside working hours
+                  Working hours
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block h-3 w-3 rounded-[3px] bg-muted-foreground" aria-hidden="true" />
-                  Awake but outside working hours
+                  Outside working hours
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="inline-block h-3 w-3 rounded-[3px] bg-background" aria-hidden="true" />
@@ -331,7 +331,7 @@ export default function TimezoneConverter() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="size-3 text-foreground" aria-hidden="true" />
-                  Everyone is inside working hours
+                  Everyone is in working hours
                 </span>
               </div>
             </div>
@@ -347,7 +347,7 @@ export default function TimezoneConverter() {
             <MiniStat
               label="Overlapping hours"
               value={String(strip ? strip.overlapColumns.filter(Boolean).length : 0)}
-              hint="hours that suit every zone"
+              hint="in working hours in every zone"
             />
           </div>
         </div>

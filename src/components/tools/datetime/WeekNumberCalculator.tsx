@@ -136,7 +136,7 @@ export default function WeekNumberCalculator() {
             </div>
           </ToolPanel>
 
-          {dateValue && !parsed ? <ErrorNote message="That isn’t a real calendar date." /> : null}
+          {dateValue && !parsed ? <ErrorNote message="This date does not exist." /> : null}
 
           {info && date ? (
             <div className="space-y-4" role="status" aria-live="polite">
@@ -155,7 +155,7 @@ export default function WeekNumberCalculator() {
                 {info.differsFromCalendarYear ? (
                   <p className="mt-2 flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-sm text-foreground">
                     <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                    <span>Note: the ISO week-numbering year ({info.isoYear}) differs from the calendar year (
+                    <span>The ISO week-numbering year ({info.isoYear}) differs from the calendar year (
                     {date.getFullYear()}) because a week belongs to the year that holds its Thursday.</span>
                   </p>
                 ) : null}
@@ -175,7 +175,7 @@ export default function WeekNumberCalculator() {
         </TabsContent>
 
         <TabsContent value="week" className="mt-4 space-y-6">
-          <ToolPanel title="Look up a week" description="Enter a week number and year to see the exact dates it covers.">
+          <ToolPanel title="Look up a week" description="Enter a week number and year to see its dates.">
             <div className="grid gap-4 sm:grid-cols-2 sm:max-w-lg">
               <div className="space-y-1.5">
                 <Label htmlFor="wn-week">Week number</Label>

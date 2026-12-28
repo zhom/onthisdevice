@@ -171,14 +171,14 @@ export default function TimeDurationCalculator() {
                 <Label htmlFor="td-a">First duration</Label>
                 <Input id="td-a" value={a} spellCheck={false} onChange={(e) => setA(e.target.value)} aria-invalid={aSec === null} />
                 <p className="text-xs text-muted-foreground">
-                  {aSec === null ? 'Not understood yet' : `${formatClock(aSec)} · ${formatHuman(aSec)}`}
+                  {aSec === null ? 'Not a duration yet' : `${formatClock(aSec)} · ${formatHuman(aSec)}`}
                 </p>
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="td-b">Second duration</Label>
                 <Input id="td-b" value={b} spellCheck={false} onChange={(e) => setB(e.target.value)} aria-invalid={bSec === null} />
                 <p className="text-xs text-muted-foreground">
-                  {bSec === null ? 'Not understood yet' : `${formatClock(bSec)} · ${formatHuman(bSec)}`}
+                  {bSec === null ? 'Not a duration yet' : `${formatClock(bSec)} · ${formatHuman(bSec)}`}
                 </p>
               </div>
             </div>
@@ -229,7 +229,7 @@ export default function TimeDurationCalculator() {
         <TabsContent value="sheet" className="mt-4 space-y-6">
           <ToolPanel
             title="Timesheet"
-            description="One entry per line. Ranges, durations and labels all work. Labels before a colon are ignored."
+            description="One entry per line: a range or a duration. A label before a colon is ignored."
           >
             <div className="space-y-1.5">
               <Label htmlFor="td-sheet">Entries</Label>
@@ -251,7 +251,7 @@ export default function TimeDurationCalculator() {
           {sheetRows.length === 0 ? (
             <div className="rounded-xl bg-muted p-8 text-center">
               <Hourglass className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden="true" />
-              <p className="mt-3 text-sm text-muted-foreground">Add some entries to total them up.</p>
+              <p className="mt-3 text-sm text-muted-foreground">Add entries to see the total.</p>
             </div>
           ) : (
             <div className="space-y-4" role="status" aria-live="polite">
@@ -315,7 +315,7 @@ export default function TimeDurationCalculator() {
         </TabsContent>
 
         <TabsContent value="convert" className="mt-4 space-y-6">
-          <ToolPanel title="Convert a duration" description="Enter one duration and read it in every unit at once.">
+          <ToolPanel title="Convert a duration" description="Enter one duration to see it in every unit.">
             <div className="space-y-1.5">
               <Label htmlFor="td-convert">Duration</Label>
               <Input
@@ -332,7 +332,7 @@ export default function TimeDurationCalculator() {
           </ToolPanel>
 
           {convertSec === null ? (
-            <ErrorNote message="That duration isn’t recognized. Try 7:30, 90m, 1h 30m or 1d 2h." />
+            <ErrorNote message="This is not a duration. Try 7:30, 90m, 1h 30m or 1d 2h." />
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-live="polite">
               <ResultStat label="Clock format" value={formatClock(convertSec)} emphasis />

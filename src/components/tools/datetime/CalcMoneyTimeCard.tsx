@@ -117,7 +117,7 @@ export default function CalcMoneyTimeCard({ variant = 'week' }: { variant?: Time
           regular: 0,
           overtime: 0,
           overnight: false,
-          error: 'Use a time like 9:00, 9am, 0900 or 17:30.',
+          error: 'Type a time such as 9:00, 9am, 0900 or 17:30.',
         }
       }
 
@@ -269,12 +269,12 @@ export default function CalcMoneyTimeCard({ variant = 'week' }: { variant?: Time
       notes: [
         increment > 0
           ? `Each entry is rounded to the nearest ${increment} of an hour before totaling.`
-          : 'Hours are totaled to the exact minute with no rounding.',
+          : 'Hours are not rounded.',
         dailyOt
           ? `Daily overtime above ${toPositive(dailyThreshold, 8)} hours, paid at ${totals.mult}x.`
           : 'Daily overtime is switched off.',
         weeklyOt
-          ? `Weekly overtime above ${toPositive(weeklyThreshold, 40)} hours, counted once. Hours already paid as daily overtime are not counted twice.`
+          ? `Weekly overtime above ${toPositive(weeklyThreshold, 40)} hours, counted once. Hours already paid as daily overtime do not count again.`
           : 'Weekly overtime is switched off.',
         'Gross pay only. Tax, national insurance and other deductions are not applied.',
       ],
@@ -299,8 +299,8 @@ export default function CalcMoneyTimeCard({ variant = 'week' }: { variant?: Time
         title={isWeek ? 'Your week' : 'Your time entries'}
         description={
           isWeek
-            ? 'Type times in any common form: 9, 9:00, 0900, 9am and 09:00 all work. An out time earlier than the in time is treated as an overnight shift.'
-            : 'Add as many start and end pairs as you need. Times accept 9, 9:30, 0930, 9am or 17:45.'
+            ? 'Type 9, 9:00, 0900 or 9am. If the out time is before the in time, the shift ends the next day.'
+            : 'Type 9, 9:30, 0930, 9am or 17:45.'
         }
         footer={
           <>
@@ -481,14 +481,14 @@ export default function CalcMoneyTimeCard({ variant = 'week' }: { variant?: Time
             <CmStat
               label="Minutes total"
               value={formatNumber(Math.round(totals.worked * 60), 0)}
-              hint="useful for invoicing by the minute"
+              hint="for invoices by the minute"
             />
           </div>
         </ToolPanel>
 
         <ToolPanel
           title="Pay and rules"
-          description="Set your local overtime rules: daily, weekly, or neither."
+          description="Overtime can be daily, weekly, both or off."
         >
           <CmFieldGrid columns={2}>
             <CmField
@@ -574,7 +574,7 @@ export default function CalcMoneyTimeCard({ variant = 'week' }: { variant?: Time
 
       <ToolPanel
         title={isWeek ? 'Time card' : 'Entry summary'}
-        description="Print this straight from the browser, or export it for payroll."
+        description="Print it or export it for payroll."
         footer={<CmExportBar spec={exportSpec} />}
       >
         <CmDataTable
@@ -642,17 +642,16 @@ export default function CalcMoneyTimeCard({ variant = 'week' }: { variant?: Time
             result: money.exact(totals.grossPay),
           },
         ]}
-        note="Hours already counted as daily overtime are excluded before the weekly threshold is applied, so no hour is ever paid at the overtime rate twice."
+        note="Daily overtime is taken off before the weekly limit, so no hour is counted twice."
       />
 
       <CmAssumptions
         items={[
-          'Break minutes are treated as unpaid and deducted from the shift. Paid breaks should be left at zero.',
-          'An end time at or before the start time is read as an overnight shift and 24 hours are added. A 22:00 to 06:00 shift totals eight hours.',
-          'Daily overtime is applied per entry; weekly overtime is applied to what is left after that, so no hour is counted twice. US federal law (FLSA) requires only the weekly rule; California adds a daily one; most of Europe uses contractual rules instead.',
-          'Payroll rounding, where enabled, is applied to each entry before totaling, which is how time-clock systems behave. Rounding must be neutral to be lawful in the US: always to the nearest increment, never always down.',
-          'Pay is gross. Income tax, national insurance, pension and other deductions are not applied.',
-          'Nothing you enter is uploaded. Saving is off by default and writes only to this browser.',
+          'Break minutes are unpaid and taken off the shift. Leave paid breaks at zero.',
+          'An out time at or before the in time is on the next day.',
+          'US federal law (FLSA) requires only weekly overtime. California adds a daily rule. Most of Europe sets overtime by contract.',
+          'Rounding applies to each entry before the total. To be lawful in the US, it must go to the nearest increment, up or down.',
+          'The result is gross pay. Income tax, national insurance, pension and other deductions are not taken off.',
         ]}
       />
     </div>

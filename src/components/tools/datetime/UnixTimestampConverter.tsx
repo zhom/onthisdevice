@@ -56,10 +56,10 @@ function parseTimestamp(raw: string, unit: Unit): Parsed | { error: string } {
   const cleaned = raw.trim().replace(/[_,\s]/g, '')
   if (!cleaned) return { error: 'Enter a timestamp.' }
   if (!/^-?\d+(\.\d+)?$/.test(cleaned)) {
-    return { error: `“${raw.trim()}” is not a number. Unix timestamps are digits only.` }
+    return { error: `“${raw.trim()}” is not a number. Type digits only.` }
   }
   const n = Number(cleaned)
-  if (!Number.isFinite(n)) return { error: 'That number is too large to represent.' }
+  if (!Number.isFinite(n)) return { error: 'This number is too large.' }
 
   const digits = cleaned.replace(/^-/, '').split('.')[0]?.length ?? 0
   let resolved: Exclude<Unit, 'auto'>
@@ -78,7 +78,7 @@ function parseTimestamp(raw: string, unit: Unit): Parsed | { error: string } {
   const factor = resolved === 's' ? 1000 : resolved === 'ms' ? 1 : resolved === 'us' ? 1e-3 : 1e-6
   const ms = n * factor
   if (ms < MIN_MS || ms > MAX_MS) {
-    return { error: 'That timestamp falls outside the years 1–9999. Check the unit.' }
+    return { error: 'This timestamp is outside the years 1–9999. Check the unit.' }
   }
   return { ms, unit: resolved, detected: unit === 'auto' }
 }
@@ -325,8 +325,7 @@ export default function UnixTimestampConverter() {
                 <OutputRow label="Relative" value={relativeTime(toInstant, now)} />
               </div>
               <p className="text-xs text-muted-foreground">
-                {formatInZone(toInstant, zone, { dateStyle: 'full', timeStyle: 'long' })} in {zone} is the same
-                instant as {formatInZone(toInstant, 'UTC', { dateStyle: 'full', timeStyle: 'long' })} UTC.
+                {formatInZone(toInstant, zone, { dateStyle: 'full', timeStyle: 'long' })} in {zone} is the same moment as {formatInZone(toInstant, 'UTC', { dateStyle: 'full', timeStyle: 'long' })} UTC.
               </p>
             </div>
           ) : null}
@@ -335,7 +334,7 @@ export default function UnixTimestampConverter() {
         <TabsContent value="batch" className="mt-4 space-y-6">
           <ToolPanel
             title="Batch convert"
-            description="One timestamp per line, or separated by commas. Up to 2,000 values at a time."
+            description="One per line or separated by commas, up to 2,000 values."
           >
             <div className="space-y-1.5">
               <Label htmlFor="ts-batch">Timestamps</Label>
@@ -408,7 +407,7 @@ export default function UnixTimestampConverter() {
             <div className="rounded-xl bg-muted p-8 text-center">
               <Clock className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden="true" />
               <p className="mt-3 text-sm text-muted-foreground">
-                Paste a list of timestamps to convert them all at once.
+                Paste a list of timestamps.
               </p>
             </div>
           )}

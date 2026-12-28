@@ -91,7 +91,7 @@ export default function AgeCalculator() {
     const birthDayNum = calendarDayNumber(birth.year, birth.month, birth.day)
     const refDayNum = calendarDayNumber(ref.year, ref.month, ref.day)
     if (refDayNum < birthDayNum) {
-      return { error: 'The “age at” date is before the date of birth. Swap the two dates.' } as const
+      return { error: 'The “age at” date is before the date of birth. Change one of them.' } as const
     }
 
     // Time of birth refines the breakdown: the final day is only complete once
@@ -174,11 +174,11 @@ export default function AgeCalculator() {
     return [
       `Date of birth: ${formatInZone(result.birthInstant, zone, { dateStyle: 'full' })}`,
       `Age on ${formatInZone(zonedPartsToInstant({ ...result.ref, hour: 12, minute: 0, second: 0 }, zone), zone, { dateStyle: 'full' })}:`,
-      `  ${result.age.years} years, ${result.age.months} months, ${result.age.days} days`,
-      `  ${formatNumber(result.totalMonths, 0)} months · ${formatNumber(result.totalWeeks, 0)} weeks · ${formatNumber(result.totalDays, 0)} days`,
-      `  ${formatNumber(result.totalHours, 0)} hours · ${formatNumber(result.totalMinutes, 0)} minutes`,
+      `  ${countOf(result.age.years, 'year', 'years')}, ${countOf(result.age.months, 'month', 'months')}, ${countOf(result.age.days, 'day', 'days')}`,
+      `  ${countOf(result.totalMonths, 'month', 'months')} · ${countOf(result.totalWeeks, 'week', 'weeks')} · ${countOf(result.totalDays, 'day', 'days')}`,
+      `  ${countOf(result.totalHours, 'hour', 'hours')} · ${countOf(result.totalMinutes, 'minute', 'minutes')}`,
       `Born on a ${result.bornWeekday}`,
-      `Next birthday: ${formatInZone(result.nextInstant, zone, { dateStyle: 'full' })} (${result.daysToBirthday} days, turning ${result.turning})`,
+      `Next birthday: ${formatInZone(result.nextInstant, zone, { dateStyle: 'full' })} (${countOf(result.daysToBirthday, 'day', 'days')}, turning ${result.turning})`,
       `Timezone: ${zone}`,
     ].join('\n')
   }, [result, zone])
@@ -186,9 +186,7 @@ export default function AgeCalculator() {
   return (
     <div className="space-y-6">
       <ToolPanel
-        title="Your details"
-        description="The date of birth stays in this browser tab."
-      >
+        title="Your details">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="age-dob">Date of birth</Label>
@@ -209,7 +207,7 @@ export default function AgeCalculator() {
               max="9999-12-31"
               onChange={(e) => setAsOf(e.target.value)}
             />
-            <p className="text-xs text-muted-foreground">Defaults to today. Past or future both work.</p>
+            <p className="text-xs text-muted-foreground">Today, or any date in the past or future.</p>
           </div>
         </div>
 
@@ -236,7 +234,7 @@ export default function AgeCalculator() {
             value={zone}
             onChange={setZone}
             label="Reference timezone"
-            hint="Sets what counts as “today” and how the hours lived are measured."
+            hint="Sets what “today” is."
           />
         </div>
       </ToolPanel>
@@ -247,7 +245,7 @@ export default function AgeCalculator() {
         <div className="rounded-xl bg-muted p-8 text-center">
           <Cake className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden="true" />
           <p className="mt-3 text-sm text-muted-foreground">
-            Enter a date of birth to see the exact age, every total, and the next birthday countdown.
+            Enter a date of birth to see the age and the next birthday.
           </p>
         </div>
       ) : null}
@@ -289,7 +287,7 @@ export default function AgeCalculator() {
             />
             <ResultStat
               label="Total weeks"
-              value={`${formatNumber(result.totalWeeks, 0)} weeks`}
+              value={countOf(result.totalWeeks, 'week', 'weeks')}
               hint={`plus ${countOf(result.weekRemainderDays, 'day', 'days')}`}
             />
             <ResultStat
@@ -316,7 +314,7 @@ export default function AgeCalculator() {
             <MiniStat
               label="Days since last birthday"
               value={formatNumber(result.daysSinceBirthday, 0)}
-              hint="how far into this year of life you are"
+              hint="since your last birthday"
             />
           </div>
 
@@ -331,8 +329,7 @@ export default function AgeCalculator() {
                   ) : (
                     <>
                       <span className="font-semibold text-foreground">
-                        {formatNumber(result.daysToBirthday, 0)} day
-                        {result.daysToBirthday === 1 ? '' : 's'}
+                        {countOf(result.daysToBirthday, 'day', 'days')}
                       </span>{' '}
                       until {formatInZone(result.nextInstant, zone, { dateStyle: 'full' })}, a{' '}
                       {result.nextWeekday}, when you turn {result.turning}.
@@ -353,16 +350,14 @@ export default function AgeCalculator() {
             <ol className="mt-2 space-y-1 text-sm text-muted-foreground">
               <li>
                 1. Whole years from {result.birth.day}/{result.birth.month}/{result.birth.year} to{' '}
-                {result.ref.day}/{result.ref.month}/{result.ref.year} → {result.age.years} years.
+                {result.ref.day}/{result.ref.month}/{result.ref.year} → {countOf(result.age.years, 'year', 'years')}.
               </li>
               <li>
-                2. Whole months from that anniversary → {result.age.months} month
-                {result.age.months === 1 ? '' : 's'}.
+                2. Whole months from that anniversary → {countOf(result.age.months, 'month', 'months')}.
               </li>
               <li>3. Remaining days → {result.age.days}.</li>
               <li>
-                4. Totals are elapsed time, so they include every leap day
-                {useBirthTime ? ' and your exact time of birth' : ''}.
+                4. The totals count elapsed time, including every leap day.
               </li>
             </ol>
           </div>

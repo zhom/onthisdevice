@@ -11,6 +11,7 @@ import { formatNumber } from '@/components/tools/finance/format'
 import { MiniStat, ZonePicker, useMounted, useNow, useZoneState } from './common'
 import { breakdownMs, formatFullInZone, formatInZone, getZonedParts, inputsToInstant, pad2, relativeTime, zonedDateInput, zonedPartsToInstant, zonedTimeInput, utcMs } from './tz'
 import { upcomingHolidays } from './holidays'
+import { countOf } from '@/lib/i18n/count'
 
 interface Preset {
   label: string
@@ -178,7 +179,7 @@ export default function CountdownTimer() {
 
   return (
     <div className="space-y-6">
-      <ToolPanel title="Countdown target" description="Set any date and time. The link in your address bar updates so you can share it.">
+      <ToolPanel title="Countdown target" description="The link in your address bar holds the countdown, so you can share it.">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="cd-date">Target date</Label>
@@ -260,7 +261,7 @@ export default function CountdownTimer() {
         <div className="rounded-xl bg-muted p-8 text-center">
           <Timer className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden="true" />
           <p className="mt-3 text-sm text-muted-foreground">
-            Pick a date, or tap a preset, to start the countdown.
+            Pick a date or tap a preset.
           </p>
         </div>
       ) : (
@@ -274,7 +275,7 @@ export default function CountdownTimer() {
                 className="mt-4 grid grid-cols-4 gap-2 sm:gap-4"
                 role="timer"
                 aria-live="off"
-                aria-label={`${finished ? 'Elapsed' : 'Remaining'}: ${parts.days} days ${parts.hours} hours ${parts.minutes} minutes ${parts.seconds} seconds`}
+                aria-label={`${finished ? 'Elapsed' : 'Remaining'}: ${countOf(parts.days, 'day', 'days')} ${countOf(parts.hours, 'hour', 'hours')} ${countOf(parts.minutes, 'minute', 'minutes')} ${countOf(parts.seconds, 'second', 'seconds')}`}
               >
                 {[
                   { v: parts.days, l: parts.days === 1 ? 'day' : 'days' },
@@ -299,7 +300,7 @@ export default function CountdownTimer() {
               {finished ? (
                 <p className="mt-4 flex items-start justify-center gap-2 rounded-lg bg-muted px-4 py-3 text-sm font-medium text-foreground">
                   <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                  <span>Time’s up: {formatFullInZone(target, zone)} has passed. The clock above is now counting up.</span>
+                  <span>Time’s up: {formatFullInZone(target, zone)} has passed. The clock now counts up.</span>
                 </p>
               ) : null}
             </div>
@@ -318,8 +319,7 @@ export default function CountdownTimer() {
               Shareable link
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              The target instant is stored in the link itself, so anyone who opens it sees the same
-              countdown.
+              Everyone who opens the link sees the same countdown.
             </p>
             <div className="mt-3 overflow-x-auto rounded-md bg-background p-2">
               <code className="whitespace-nowrap text-xs text-foreground">{shareUrl}</code>

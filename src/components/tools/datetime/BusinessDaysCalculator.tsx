@@ -116,7 +116,7 @@ export default function BusinessDaysCalculator() {
     const from = Math.min(aNum, bNum)
     const to = Math.max(aNum, bNum)
     if (to - from > 200_000) {
-      return { error: 'That range is longer than 500 years. Narrow it down a little.' } as const
+      return { error: 'The range is longer than 500 years. Choose a shorter one.' } as const
     }
     const counted = countWorkingDays(from, to, { weekend: weekendMask, holidays: holidaySet })
     const perWeekday = [0, 0, 0, 0, 0, 0, 0]
@@ -193,14 +193,14 @@ export default function BusinessDaysCalculator() {
             ))}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Currently treating {describeWeekend(weekendMask)} as non-working.
+            Not working days: {describeWeekend(weekendMask)}.
           </p>
         </fieldset>
       </ToolPanel>
 
       <ToolPanel
         title="Your holiday list"
-        description="Saved in this browser only. Nothing is uploaded, and it is reused every time you come back."
+        description="Saved in this browser for your next visit."
       >
         <div className="grid gap-3 sm:grid-cols-[minmax(0,10rem)_1fr_auto] sm:items-end">
           <div className="space-y-1.5">
@@ -264,7 +264,7 @@ export default function BusinessDaysCalculator() {
 
         {sortedHolidays.length === 0 ? (
           <p className="mt-4 text-sm text-muted-foreground">
-            No holidays yet. The count removes only weekends until you add some.
+            No holidays yet. The count removes only weekends.
           </p>
         ) : (
           <div className="mt-4">
@@ -294,7 +294,7 @@ export default function BusinessDaysCalculator() {
                 Export list as CSV
               </Button>
               <Button type="button" variant="ghost" size="sm" onClick={() => setHolidays([])}>
-                Clear all {sortedHolidays.length} holidays
+                Clear all holidays
               </Button>
             </div>
           </div>
@@ -335,7 +335,7 @@ export default function BusinessDaysCalculator() {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <ResultStat label="Calendar days" value={formatNumber(result.totalDays, 0)} emphasis />
             <ResultStat label="Weekend days" value={formatNumber(result.weekendDays, 0)} hint={describeWeekend(weekendMask)} />
-            <ResultStat label="Holidays removed" value={formatNumber(result.holidayDays, 0)} hint="from your saved list" />
+            <ResultStat label="Holidays removed" value={formatNumber(result.holidayDays, 0)} hint="from your list" />
             <ResultStat
               label="Working weeks"
               value={formatNumber(result.workingDays / Math.max(1, 7 - weekendMask.filter(Boolean).length), 2)}
@@ -382,8 +382,7 @@ export default function BusinessDaysCalculator() {
                 ))}
               </ul>
               <p className="mt-3 text-xs text-muted-foreground">
-                Holidays that fall on a non-working weekday are not listed here, because they were already
-                excluded by the weekend rule.
+                Holidays on a weekend are not listed, because the weekend is already removed.
               </p>
             </div>
           ) : null}

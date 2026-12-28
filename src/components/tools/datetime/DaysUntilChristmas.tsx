@@ -9,6 +9,7 @@ import { MiniStat, ZonePicker, useMounted, useNow, useZoneState } from './common
 import { breakdownMs, formatInZone, getZonedParts, pad2, zonedPartsToInstant, utcMs } from './tz'
 import { REGION_LABELS, easterSunday, holidaysForYear, nthWeekdayOfMonth, upcomingHolidays } from './holidays'
 import type { HolidayRegion } from './holidays'
+import { countOf } from '@/lib/i18n/count'
 
 const FILTERS: { id: 'all' | HolidayRegion; label: string }[] = [
   { id: 'all', label: 'All holidays' },
@@ -98,7 +99,7 @@ export default function DaysUntilChristmas() {
               className="mt-4 grid grid-cols-4 gap-2 sm:gap-4"
               role="timer"
               aria-live="off"
-              aria-label={`${parts.days} days, ${parts.hours} hours, ${parts.minutes} minutes and ${parts.seconds} seconds until Christmas`}
+              aria-label={`${countOf(parts.days, 'day', 'days')}, ${countOf(parts.hours, 'hour', 'hours')}, ${countOf(parts.minutes, 'minute', 'minutes')} and ${countOf(parts.seconds, 'second', 'seconds')} until Christmas`}
             >
               {[
                 { v: formatNumber(parts.days, 0), l: parts.days === 1 ? 'day' : 'days' },
@@ -126,7 +127,7 @@ export default function DaysUntilChristmas() {
 
       <ToolPanel
         title="Reference timezone"
-        description="Days remaining are counted in calendar days where you are. Change the zone to count for another place."
+        description="Calendar days from today in the time zone you choose."
       >
         <div className="sm:max-w-sm">
           <ZonePicker value={zone} onChange={setZone} label="Timezone" />
@@ -198,7 +199,7 @@ export default function DaysUntilChristmas() {
             <MiniStat
               label="Next up"
               value={list[0] ? list[0].name : '–'}
-              hint={list[0] ? `${list[0].daysAway} days away` : undefined}
+              hint={list[0] ? `${countOf(list[0].daysAway, 'day', 'days')} away` : undefined}
             />
             <MiniStat
               label="Days left in the year"
@@ -215,7 +216,7 @@ export default function DaysUntilChristmas() {
           <div className="overflow-x-auto rounded-xl">
             <table className="w-full min-w-[36rem] text-start text-sm">
               <caption className="px-3 py-2 text-start text-sm text-muted-foreground">
-                Moving holiday dates for the next six years, computed from their rules
+                Holidays that move, for the next six years
               </caption>
               <thead className="bg-muted">
                 <tr>

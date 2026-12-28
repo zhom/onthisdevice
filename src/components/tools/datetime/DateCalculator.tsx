@@ -164,12 +164,12 @@ export default function DateCalculator() {
       ? `Count up to ${formatNumber(MAX_BUSINESS_DAYS, 0)} business days at a time.`
       : null
     : outOfRange(startDate, sign, toInt(years), toInt(months), toInt(weeks), toInt(days))
-      ? 'The result has to fall between the years 1 and 9999. Use a smaller offset.'
+      ? 'The result must be between the years 1 and 9999. Enter a smaller number.'
       : null
 
   return (
     <div className="space-y-6">
-      <ToolPanel title="Start date and offset" description="Add or subtract any mix of years, months, weeks and days.">
+      <ToolPanel title="Start date and offset" description="Enter any of years, months, weeks and days.">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="dc-start">Start date</Label>
@@ -209,7 +209,7 @@ export default function DateCalculator() {
               onChange={(e) => setBusinessDays(e.target.value)}
             />
             <p className="text-xs text-muted-foreground">
-              Weekends are skipped. Need public holidays too? Use the business days calculator.
+              Weekends are skipped. For public holidays, use the business days calculator.
             </p>
           </div>
         ) : (
@@ -243,7 +243,7 @@ export default function DateCalculator() {
         )}
       </ToolPanel>
 
-      {invalid ? <ErrorNote message="That start date isn’t a real calendar date. Check the day and month." /> : null}
+      {invalid ? <ErrorNote message="This start date does not exist. Check the day and month." /> : null}
       {rangeError ? <ErrorNote message={rangeError} /> : null}
 
       {!result ? (
@@ -290,18 +290,16 @@ export default function DateCalculator() {
               ))}
               {result.kind === 'calendar' ? (
                 <li className="tabular-nums">
-                  {result.steps.length + 1}. That span contains {formatNumber(result.workingDays, 0)}{' '}
-                  Monday-to-Friday days.
+                  {result.steps.length + 1}. The range has {countOf(result.workingDays, 'day', 'days')} from Monday to Friday.
                 </li>
               ) : (
                 <li className="tabular-nums">
-                  {result.steps.length + 1}. {formatNumber(result.weekendsSkipped, 0)} weekend day
-                  {result.weekendsSkipped === 1 ? '' : 's'} were skipped along the way.
+                  {result.steps.length + 1}. Skipped {countOf(result.weekendsSkipped, 'weekend day', 'weekend days')}.
                 </li>
               )}
             </ol>
             <p className="mt-3 text-xs text-muted-foreground">
-              Month arithmetic clamps to the end of the month: 31 January + 1 month = 28 or 29 February.
+              If a month has no such day, the result is its last day: 31 January + 1 month = 28 or 29 February.
             </p>
           </div>
         </div>

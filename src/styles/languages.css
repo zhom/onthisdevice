@@ -52,7 +52,7 @@ html:not([lang='en']) .nav-trigger {
   transform: scaleX(-1);
 }
 /* Code, formulas, numbers and drawings read left to right in every language. */
-[dir='rtl'] :is(pre, code, kbd, samp, .font-mono, svg, canvas, input[type='url'], input[type='email'], input[type='tel']) {
+[dir='rtl'] :is(pre, code, kbd, samp, .font-mono, svg:not(.lucide), canvas, input[type='url'], input[type='email'], input[type='tel']) {
   direction: ltr;
   unicode-bidi: isolate;
 }

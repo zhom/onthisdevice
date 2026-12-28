@@ -249,7 +249,7 @@ export default function CalcMoneyTimeConvert({
               },
             ],
             notes: [
-              'Decimal hours = hours + minutes / 60. Payroll systems bill in decimal hours; clocks show hours and minutes.',
+              'Decimal hours = hours + minutes / 60. Payroll uses decimal hours.',
               increment > 0
                 ? `Rounding to the nearest ${increment} of an hour is applied to the converted values.`
                 : 'No rounding is applied.',
@@ -296,7 +296,7 @@ export default function CalcMoneyTimeConvert({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <ToolPanel
               title="Convert in either direction"
-              description="Type into either box. The other one follows immediately."
+              description="Type into either box to change the other."
             >
               <CmFieldGrid columns={2}>
                 <CmField
@@ -318,7 +318,7 @@ export default function CalcMoneyTimeConvert({
                   value={dec}
                   onChange={setFromDec}
                   placeholder="7.75"
-                  hint="what payroll wants"
+                  hint="for payroll"
                   invalid={
                     parseDuration(dec) === null && dec.trim() !== ''
                       ? 'Enter a number such as 7.75.'
@@ -349,7 +349,7 @@ export default function CalcMoneyTimeConvert({
                 <CmStat
                   label="Total minutes"
                   value={formatNumber(duration.totalMinutes, 0)}
-                  hint="useful for invoicing"
+                  hint="for invoices"
                 />
                 <CmStat label="Total seconds" value={formatNumber(duration.totalSeconds, 0)} />
                 <CmStat
@@ -392,7 +392,7 @@ export default function CalcMoneyTimeConvert({
                 result: duration.rounded.toFixed(2),
               },
             ]}
-            note="One minute is 0.01666… hours, so a decimal figure with two places is accurate to about 36 seconds. Timesheets that must reconcile to the minute should use four places."
+            note="Two decimal places are accurate to about 36 seconds. Use four if the timesheet must match to the minute."
           />
 
           <ToolPanel
@@ -448,7 +448,7 @@ export default function CalcMoneyTimeConvert({
 
           <ToolPanel
             title="Minutes to decimal hours"
-            description="The table worth printing and taping to the monitor."
+            description="Every five minutes of an hour."
             footer={<CmExportBar spec={exportSpec} />}
           >
             <CmDataTable
@@ -462,10 +462,10 @@ export default function CalcMoneyTimeConvert({
 
           <CmAssumptions
             items={[
-              'Decimal hours are hours plus minutes divided by sixty. They are not the same as hours and minutes: 7.45 is seven hours and twenty-seven minutes, not seven hours forty-five.',
-              'Payroll rounding is applied symmetrically: always to the nearest increment. Systems that always round down are unlawful in several jurisdictions, including under the US FLSA.',
-              'Bulk mode reads each line independently and reverses the direction per line: anything containing a colon is treated as h:mm, anything else as a decimal.',
-              'Negative durations are supported for corrections; write them with a leading minus, e.g. -0:15.',
+              '7.45 is seven hours and twenty-seven minutes. Seven hours forty-five is 7.75.',
+              'Rounding goes to the nearest increment. Always rounding down is unlawful in several jurisdictions, including under the US FLSA.',
+              'In a pasted list, a line with a colon is read as h:mm and any other line as a decimal.',
+              'Write a negative duration with a minus sign, such as -0:15.',
             ]}
           />
         </>
@@ -474,7 +474,7 @@ export default function CalcMoneyTimeConvert({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <ToolPanel
               title="Convert in either direction"
-              description="Type into either box. 1430, 14:30, 2:30 pm and 2.30pm all work."
+              description="1430, 14:30, 2:30 pm and 2.30pm all work."
               footer={
                 <Button
                   type="button"
@@ -583,12 +583,12 @@ export default function CalcMoneyTimeConvert({
                 result: String(clock.minutesSinceMidnight),
               },
             ]}
-            note="The only two times people get wrong are 12 AM (0000, midnight) and 12 PM (1200, noon). Everything between 1 PM and 11 PM is simply plus twelve."
+            note="12 AM is 0000 (midnight) and 12 PM is 1200 (noon). From 1 PM to 11 PM, add twelve."
           />
 
           <ToolPanel
             title="Convert a whole list"
-            description="Paste a column of times. 24-hour entries come back as 12-hour, and 12-hour entries as 24-hour."
+            description="Paste a column of times. Each line is converted to the other format."
             footer={
               <>
                 <Button type="button" variant="ghost" size="sm" onClick={() => setBulk('')}>
@@ -650,11 +650,10 @@ export default function CalcMoneyTimeConvert({
 
           <CmAssumptions
             items={[
-              'Military time and the 24-hour clock use identical numbers. The military convention drops the colon (1430) and reads whole hours as "hundred"; NATO usage often appends a time-zone letter such as Z for UTC.',
-              'Midnight is 0000 at the start of a day. Some organisations write 2400 for midnight at the end of a day; both refer to the same instant.',
-              'Noon is 1200. There is no 1200 AM or 1200 PM in 24-hour notation, which is precisely why it is used for anything safety-critical.',
-              'Times are parsed leniently: 930, 9:30, 09:30, 9.30am and 9 30 all resolve to the same time.',
-              'This page converts notation only. It does not convert between time zones.',
+              'Military time has no colon (1430) and reads whole hours as "hundred". A letter such as Z for UTC can follow.',
+              'Midnight is 0000 at the start of a day and can be written 2400 at the end of one.',
+              '930, 9:30, 09:30, 9.30am and 9 30 are the same time.',
+              'This page does not convert between time zones.',
             ]}
           />
         </>

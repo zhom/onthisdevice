@@ -49,7 +49,7 @@ const MEDIA_TIMEOUT = Number(flag('media-timeout', 150_000))
 const MOBILE = args.includes('--mobile')
 const REPORT = flag('report', path.join(HERE, MOBILE ? 'report-mobile.json' : 'report.json'))
 
-const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist/search-index.json'), 'utf8'))
+const index = JSON.parse(fs.readFileSync(path.resolve(flag('index', path.join(ROOT, 'dist/search-index.json'))), 'utf8'))
 // search-index.json: { v, c: [id, title, slug, tagline][], t: [slug, title, categoryIndex, ...][] }
 let tools = index.t.map((row) => ({ slug: row[0], title: row[1], category: index.c[row[2]][1] }))
 if (ONLY.length) tools = tools.filter((t) => ONLY.includes(t.slug))
