@@ -10,28 +10,22 @@ import RandomStringGenerator from '@/components/tools/security/RandomStringGener
     <h2>How to generate random strings</h2>
     <ol>
       <li>
-        Choose a character set. Alphanumeric is the safe default: it passes through URLs, filenames,
-        shell arguments and spreadsheets unchanged. Pick hex if the value sits next to hashes, base64url
-        if it goes in a URL, and digits if people will read it aloud.
+        Choose a character set. Alphanumeric works in URLs, file names, shell arguments and spreadsheets. Use base64url for URLs, and digits if people will read the value aloud.
       </li>
       <li>
-        Set the length. The panel shows the bits per character for the alphabet you chose, so you can
-        work back from a target: 128 bits of base64url is 22 characters, 128 bits of hex is 32.
+        Set the length. The panel shows the bits per character: 128 bits is 22 characters of base64url or 32 of hex.
       </li>
       <li>
-        Add a prefix or suffix if you want the values to show what they are. Both are fixed text and add
-        no entropy, and the tool says so.
+        Add a prefix or suffix if you want. They are fixed text and add no entropy.
       </li>
       <li>
-        Generate in bulk: up to 500 at a time. Copy them as a block or download a plain text file with one
-        per line.
+        Generate up to 500 strings at a time, then copy them or download a text file with one per line.
       </li>
     </ol>
 
-    <h2>Bits per character, by alphabet</h2>
+    <h2>Bits per character</h2>
     <p>
-      Entropy is length multiplied by the base-2 logarithm of the alphabet size. The last two columns give
-      the length needed for the two thresholds used in practice.
+      Entropy is the length multiplied by the base-2 logarithm of the alphabet size.
     </p>
 
     <table>
@@ -54,63 +48,41 @@ import RandomStringGenerator from '@/components/tools/security/RandomStringGener
       </tbody>
     </table>
 
-    <h2>Uses for random strings</h2>
+    <h2>Common uses</h2>
     <ul>
       <li>
-        API keys and access tokens: 32 base64url characters is 192 bits, far past any brute-force risk.
-        Add a prefix (<code>sk_live_</code>, <code>pk_test_</code>) so people can recognize them in logs and
-        scanning tools can identify a leaked key.
+        API keys and access tokens: 32 base64url characters are 192 bits. With a prefix such as <code>sk_live_</code> or <code>pk_test_</code>, people and scanning tools can recognize a leaked key.
       </li>
       <li>
-        Session identifiers and CSRF tokens: OWASP asks for at least 128 bits from a cryptographically
-        secure source, which this page gives.
+        Session identifiers and CSRF tokens: use at least 128 bits.
       </li>
       <li>
-        Database seed data and test fixtures: bulk mode with a prefix gives a few hundred unique,
-        obviously fake values in one click.
+        Test data: a prefix makes the values easy to recognize as fake.
       </li>
       <li>
-        Coupon, invite and license codes: use the uppercase alphanumeric set without ambiguous characters,
-        so people can read a code over the phone without a spelling alphabet.
+        Coupon, invite and license codes: use uppercase alphanumeric without ambiguous characters.
       </li>
       <li>
-        Salts and nonces you handle by hand: hex is usually the format the other tools expect.
+        Salts and nonces: other tools usually expect hex.
       </li>
       <li>
-        Temporary filenames and cache-busting suffixes: lowercase alphanumeric avoids case-sensitivity
-        problems across operating systems.
+        Temporary file names: lowercase alphanumeric avoids problems with case.
       </li>
     </ul>
 
-    <h2>Why the randomness source matters</h2>
+    <h2>How the strings are generated</h2>
     <p>
-      Some random string pages use <code>Math.random</code>. That function is fast and predictable: a
-      modest number of consecutive outputs is enough to reconstruct its internal state, and then all
-      future values are known. That is acceptable for a dice animation and a vulnerability for an API key.
-    </p>
-    <p>
-      This page uses <code>crypto.getRandomValues</code>, which draws on the operating system's entropy
-      pool, the same source a server-side library uses. It also avoids a smaller problem: a plain
-      <code>%</code> that turns a 32-bit random number into an index makes the first characters of the
-      alphabet slightly more likely than the rest, because 2<sup>32</sup> is not divisible by 62. The tool
-      discards and redraws values that land in the last partial bucket, so each character is exactly
-      equally likely.
+      Each character comes from <code>crypto.getRandomValues</code>, the secure generator of the browser. The tool discards values that would favor some characters, so each one is equally likely.
     </p>
 
-    <h3>Custom alphabets and duplicate characters</h3>
+    <h3>Custom alphabets</h3>
     <p>
-      If you give your own character set, the tool removes duplicate characters before it generates. A
-      character listed twice would appear twice as often and reduce the real entropy below the figure on
-      the page. With duplicates removed, the alphabet size and the bits-per-character number stay correct.
+      The tool removes duplicate characters from your own set, so a character listed twice does not appear twice as often.
     </p>
 
     <h2>Choosing a length</h2>
     <p>
-      For a credential, 128 bits is the standard minimum and 256 bits is the safe margin. For values that
-      must be unique but need not be secret, such as a cache key or a filename, 64 bits makes a collision
-      very unlikely. When a person must type the value, trade length against the alphabet: 12 characters of
-      uppercase alphanumeric without ambiguous glyphs is still 60 bits, and causes fewer transcription
-      errors than a shorter dense string.
+      For a credential, 128 bits is the usual minimum. For values that must be unique but not secret, such as a cache key, 64 bits is enough. When people must type the value, 12 characters of uppercase alphanumeric without ambiguous characters give about 60 bits.
     </p>
   </Fragment>
 </ToolLayout>

@@ -9,35 +9,30 @@ import QrCodeGenerator from '@/components/tools/generators/QrCodeGenerator.tsx'
   <Fragment slot="explainer">
     <h2>How to make a QR code</h2>
     <ol>
-      <li>Type or paste what the code must contain. A URL is the usual case, and any text works.</li>
-      <li>Set the export size. The PNG has exactly that many pixels; the SVG scales to any size.</li>
-      <li>Choose the colors. Keep the dark modules dark: the contrast readout tells you when they are too light.</li>
-      <li>Raise the error-correction level if you add a logo, or if the printed code can get scuffed.</li>
-      <li>Download the PNG for screens and documents, or the SVG for print and anything that must scale.</li>
+      <li>Type or paste the content, such as a URL or any text.</li>
+      <li>Set the PNG size. The SVG scales to any size.</li>
+      <li>Choose the colors. The contrast line tells you when they are too close to scan.</li>
+      <li>Raise the error-correction level if you add a logo or if the printed code can get damaged.</li>
+      <li>Download the PNG for screens and documents, or the SVG for print.</li>
     </ol>
     <p>
-      The QR code generator makes the symbol in this tab and draws it on a canvas, so there is no rate
-      limit and no watermark. The code holds your text directly, with no redirect service in the middle,
-      so it cannot expire or start to show an advert later.
+      The code holds your text directly, with no redirect service in between, so it does not expire.
     </p>
 
-    <h2>What you can put in a QR code</h2>
+    <h2>What a QR code can do</h2>
     <p>
-      Phone cameras recognize some URI schemes and act on them. They show all other content as plain
-      text.
+      Phone cameras act on these formats and show all other content as text.
     </p>
     <div class="overflow-x-auto">
       <table>
         <thead>
           <tr>
-            <th>What you want</th>
-            <th>What to encode</th>
-            <th>What the phone does</th>
+            <th>Action</th> <th>What to encode</th> <th>What the phone does</th>
           </tr>
         </thead>
         <tbody>
           <tr><td>Open a web page</td><td><code>https://example.com/page</code></td><td>Offers to open the link</td></tr>
-          <tr><td>Call a number</td><td><code>tel:+15551234567</code></td><td>Opens the dialler with the number filled in</td></tr>
+          <tr><td>Call a number</td><td><code>tel:+15551234567</code></td><td>Opens the dialer with the number</td></tr>
           <tr><td>Send an email</td><td><code>mailto:hi@example.com?subject=Hello&amp;body=Hi</code></td><td>Opens a pre-filled draft</td></tr>
           <tr><td>Send a text</td><td><code>SMSTO:+15551234567:Message</code></td><td>Opens the messaging app</td></tr>
           <tr><td>Show a location</td><td><code>geo:48.858370,2.294481</code></td><td>Opens the map at that point</td></tr>
@@ -47,53 +42,43 @@ import QrCodeGenerator from '@/components/tools/generators/QrCodeGenerator.tsx'
       </table>
     </div>
 
-    <h2>Error correction in a QR code</h2>
+    <h2>Error correction levels</h2>
     <p>
-      A QR code stores its data with Reed–Solomon error correction, the same family of codes used on
-      compact discs and in deep-space telemetry. Redundant data spread through the symbol lets a decoder
-      rebuild the original when part of it is unreadable. You choose how much redundancy to use:
+      A QR code stores extra data, so a scanner can still read it when a part is damaged. You choose how much:
     </p>
     <div class="overflow-x-auto">
       <table>
         <thead>
           <tr>
-            <th>Level</th>
-            <th>Recoverable</th>
-            <th>Capacity cost</th>
-            <th>Use it for</th>
+            <th>Level</th> <th>Recoverable</th> <th>Size</th> <th>Use it for</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>L</td><td>~7%</td><td>Smallest symbol</td><td>Clean screens, long payloads such as vCards</td></tr>
-          <tr><td>M</td><td>~15%</td><td>Slightly larger</td><td>Default for most printing</td></tr>
-          <tr><td>Q</td><td>~25%</td><td>Noticeably denser</td><td>Labels, packaging, anything that gets handled</td></tr>
-          <tr><td>H</td><td>~30%</td><td>Densest</td><td>Codes with a center logo, industrial environments</td></tr>
+          <tr><td>L</td><td>~7%</td><td>Smallest</td><td>Clean screens, long content such as vCards</td></tr>
+          <tr><td>M</td><td>~15%</td><td>Slightly larger</td><td>Most printing</td></tr>
+          <tr><td>Q</td><td>~25%</td><td>Denser</td><td>Labels and packaging</td></tr>
+          <tr><td>H</td><td>~30%</td><td>Densest</td><td>Codes with a center logo, industrial use</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      Redundancy costs space: at level H the same text needs a physically larger symbol than at level L.
-      A dense, high-correction code printed small can scan worse than a sparse, low-correction one,
-      because the camera cannot resolve the individual modules. Pick the lowest level that survives your
-      environment.
+      At level H the same text needs a denser code than at level L. A dense code printed small can be harder to scan, so use the lowest level that fits the use.
     </p>
 
-    <h2>Adding a logo without breaking the code</h2>
+    <h2>Adding a logo</h2>
     <p>
-      A center logo works because the decoder treats it as damage and repairs it. Four rules follow:
+      The scanner treats a center logo as damage and repairs it, within limits:
     </p>
     <ul>
-      <li>At level H, cover at most about 28% of the symbol width. More than that is more than the redundancy can rebuild.</li>
-      <li>Cover the center, never a corner. The three large squares are finder patterns and the small one is an alignment pattern. If you cover one, the scanner cannot find the code.</li>
-      <li>Put a solid plate behind the logo. It gives the decoder a clean damaged region in place of a half-visible module grid.</li>
-      <li>Test on real phones, because decoders differ. Before a print run, scan the final artwork with an iPhone camera, an Android camera and one third-party scanner app.</li>
+      <li>Use level H and cover at most about 28% of the width.</li>
+      <li>Keep the logo in the center. The squares in the corners show the scanner where the code is.</li>
+      <li>Put a solid background behind the logo.</li>
+      <li>Before a print run, scan the final artwork with an iPhone, an Android phone and a scanner app.</li>
     </ul>
 
-    <h2>Choosing a QR code size for print</h2>
+    <h2>QR code size for print</h2>
     <p>
-      As a rule of thumb, a QR code must be about one tenth of the distance it is scanned from. It also
-      needs a quiet zone of four modules of blank space on each side, or the decoder cannot tell where the
-      symbol ends.
+      Make the code about one tenth of the scanning distance, and leave a blank margin of four modules on each side.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -114,21 +99,15 @@ import QrCodeGenerator from '@/components/tools/generators/QrCodeGenerator.tsx'
       </table>
     </div>
     <p>
-      Export the SVG when the code goes to print. It is a few vector paths, so the module edges stay sharp
-      at any size and do not get the soft gray halo of a bitmap scaled up in a layout program.
+      Use the SVG for print, because its edges stay sharp at any size.
     </p>
 
-    <h2>Color, contrast and materials</h2>
+    <h2>Color and surface</h2>
     <p>
-      Scanners convert the image to black and white before they decode it, so they read the luminance
-      difference and ignore hue. Pale yellow on white has plenty of color contrast and almost no luminance
-      contrast, and it will not scan. Aim for a ratio of at least 4:1, with the dark modules darker than the
-      background. Inverted codes fail on many Android devices and on nearly all laser-based scanners.
+      Scanners read light and dark, not hue. Pale yellow on white does not scan. Use a contrast of at least 4:1 with dark modules on a light background. Many scanners cannot read inverted codes.
     </p>
     <p>
-      The surface matters as much as the color. Glossy laminates reflect the camera flash, curved bottles
-      distort the module grid, and matte dark paper reduces the contrast. On a difficult surface, raise the
-      error-correction level and print the code larger.
+      Glossy laminate reflects light, curved bottles distort the code, and dark paper lowers the contrast. On these surfaces, raise the error-correction level and print the code larger.
     </p>
   </Fragment>
 </ToolLayout>

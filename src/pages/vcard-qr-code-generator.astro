@@ -9,17 +9,15 @@ import VcardQrCodeGenerator from '@/components/tools/generators/VcardQrCodeGener
   <Fragment slot="explainer">
     <h2>How to make a contact QR code</h2>
     <ol>
-      <li>Fill in the fields you want on the card. The tool leaves blank fields out of the vCard; it does not write empty properties.</li>
-      <li>Watch the byte counter under the code. Below about 300 bytes, the code scans easily from a printed business card; above 400 the symbol gets dense.</li>
-      <li>Keep the error-correction level at L or M. A vCard is already a lot of data, and extra redundancy makes the symbol larger with no benefit on a clean printed card.</li>
-      <li>Download the SVG for print, the PNG for a screen, or the <code>.vcf</code> file to email the contact.</li>
+      <li>Fill in the fields you want on the card. Blank fields are left out.</li>
+      <li>Watch the byte counter under the code. Below about 300 bytes, the code scans easily from a business card. Above 400, it gets dense.</li>
+      <li>Keep the error-correction level at L or M.</li>
+      <li>Download the SVG for print, the PNG for a screen, or the <code>.vcf</code> file for email.</li>
     </ol>
 
-    <h2>What a vCard contains</h2>
+    <h2>The vCard format</h2>
     <p>
-      vCard is a plain-text format defined by RFC 2426 (version 3.0) and RFC 6350 (version 4.0). This tool
-      writes 3.0, because iOS, Android, Outlook and Google Contacts all read it reliably from a QR code. A
-      finished card looks like this:
+      This tool writes vCard 3.0 (RFC 2426), which iOS, Android, Outlook and Google Contacts read from a QR code:
     </p>
     <pre><code>BEGIN:VCARD
 VERSION:3.0
@@ -36,42 +34,37 @@ END:VCARD</code></pre>
       <table>
         <thead>
           <tr>
-            <th>Property</th>
-            <th>Holds</th>
-            <th>Notes</th>
+            <th>Property</th> <th>Content</th> <th>Notes</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><code>N</code></td><td>Family;Given;Additional;Prefix;Suffix</td><td>Structured name; the five parts are always present, even when empty</td></tr>
-          <tr><td><code>FN</code></td><td>Formatted name</td><td>The only mandatory display field; what the phone shows</td></tr>
-          <tr><td><code>ORG</code></td><td>Organization</td><td>Sub-units are separated with semicolons</td></tr>
+          <tr><td><code>N</code></td><td>Family;Given;Additional;Prefix;Suffix</td><td>Always has all five parts, also when some are empty</td></tr>
+          <tr><td><code>FN</code></td><td>Formatted name</td><td>The name that the phone shows</td></tr>
+          <tr><td><code>ORG</code></td><td>Organization</td><td>Departments are separated with semicolons</td></tr>
           <tr><td><code>TEL</code></td><td>Phone number</td><td><code>TYPE=CELL</code>, <code>WORK</code>, <code>HOME</code>, <code>FAX</code></td></tr>
           <tr><td><code>EMAIL</code></td><td>Address</td><td><code>PREF</code> marks the preferred one</td></tr>
-          <tr><td><code>ADR</code></td><td>PO box;Extended;Street;City;Region;Postcode;Country</td><td>Seven parts, the first two normally left empty</td></tr>
-          <tr><td><code>URL</code></td><td>Website</td><td>Include the scheme or some clients will not linkify it</td></tr>
+          <tr><td><code>ADR</code></td><td>PO box;Extended;Street;City;Region;Postcode;Country</td><td>Seven parts, the first two usually empty</td></tr>
+          <tr><td><code>URL</code></td><td>Website</td><td>Include https://, or some apps do not make it a link</td></tr>
           <tr><td><code>NOTE</code></td><td>Free text</td><td>Newlines are written as <code>\n</code></td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      Inside a value, backslash, semicolon and comma are reserved, and the tool escapes them. Line breaks become
-      <code>\n</code>. So a company name such as “Smith, Jones &amp; Co.” does not split into two fields.
+      The tool escapes backslashes, semicolons and commas in your text, so “Smith, Jones &amp; Co.” stays one field.
     </p>
 
-    <h2>Keeping the vCard QR code scannable</h2>
+    <h2>How to keep the code easy to scan</h2>
     <p>
-      Density is the main problem with contact QR codes. Each character of vCard text adds modules to the grid,
-      and at some point a phone camera can no longer resolve them at business-card size. Ways to cut bytes:
+      More text makes a denser code. To make it shorter:
     </p>
     <ul>
-      <li>One phone number, not three. Mobile is almost always the one people want.</li>
-      <li>Leave out the address unless people visit you. It is usually 60–90 bytes on its own.</li>
-      <li>Leave out the note. People who scan your card seldom read it.</li>
-      <li>Shorten the URL. <code>example.com</code> works as well as <code>https://www.example.com/team/ada-lovelace</code> if the short form redirects.</li>
-      <li>Use level L or M correction. A clean, flat printed card needs little correction.</li>
+      <li>Use one phone number.</li>
+      <li>Leave out the address unless people visit you. It is usually 60–90 bytes.</li>
+      <li>Leave out the note.</li>
+      <li>Shorten the URL.</li>
     </ul>
 
-    <h2>vCard code or a link to a profile page?</h2>
+    <h2>vCard code or a link to a page</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -84,7 +77,7 @@ END:VCARD</code></pre>
         <tbody>
           <tr><td>Works offline</td><td>Yes</td><td>No</td></tr>
           <tr><td>Saves in one tap</td><td>Yes</td><td>Usually two or three</td></tr>
-          <tr><td>Details can be changed later</td><td>No: reprint required</td><td>Yes</td></tr>
+          <tr><td>Details can be changed later</td><td>No, you must print it again</td><td>Yes</td></tr>
           <tr><td>Can show a photo or logo</td><td>Not practically</td><td>Yes</td></tr>
           <tr><td>Tells you who scanned</td><td>No</td><td>Yes, if you add analytics</td></tr>
           <tr><td>Depends on a service staying online</td><td>No</td><td>Yes</td></tr>
@@ -92,15 +85,12 @@ END:VCARD</code></pre>
       </table>
     </div>
     <p>
-      On a conference badge or a printed card that will outlast a job title, many people put both: a vCard code
-      on the back for instant saving, and a short URL in text for details that change.
+      You can also put both on a card: the vCard code to save the contact, and a short URL for details that change.
     </p>
 
-    <h2>Testing before you print</h2>
+    <h2>Test before you print</h2>
     <p>
-      Print one card at final size on the real card stock, then scan it with an iPhone camera, an Android camera
-      and one third-party scanner, at arm’s length, in normal office light. Check that the name, phone and email
-      arrive correctly, most of all accented characters and long organization names. Then order the print run.
+      Print one card at final size and scan it with an iPhone and an Android phone. Check the name, phone and email, and look at accented characters and long company names.
     </p>
   </Fragment>
 </ToolLayout>

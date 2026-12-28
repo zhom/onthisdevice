@@ -6,11 +6,9 @@ import DevEncodeBinary from '@/components/tools/text/DevEncodeBinary.tsx'
 <ToolLayout slug="text-to-binary">
   <DevEncodeBinary client:load kind="text" direction="encode" />
   <Fragment slot="explainer">
-    <h2>How text to binary conversion works</h2>
+    <h2>How text converts to binary</h2>
     <p>
-      Each character has a numeric code. The code is written in base 2 (ones and zeros) and padded to a fixed
-      width, so a reader knows where one character ends and the next starts. With 8-bit groups, the letter
-      <code>A</code> (code 65) becomes <code>01000001</code>.
+      Each character has a numeric code. The tool writes it in base 2 and pads it to a fixed width, so you know where one character ends. In 8-bit groups, the letter <code>A</code> (code 65) is <code>01000001</code>.
     </p>
     <pre><code>H  →  72  →  01001000
 e  → 101  →  01100101
@@ -18,10 +16,9 @@ l  → 108  →  01101100
 l  → 108  →  01101100
 o  → 111  →  01101111</code></pre>
 
-    <h2>Reading a byte</h2>
+    <h2>How to read a byte</h2>
     <p>
-      The place values double from the right: 1, 2, 4, 8, 16, 32, 64, 128. Add the columns that hold a 1 to get
-      the character code.
+      The place values double from the right. Add the columns that hold a 1 to get the character code.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -35,21 +32,16 @@ o  → 111  →  01101111</code></pre>
       </table>
     </div>
 
-    <h2>7-bit or 8-bit?</h2>
-    <p>
-      Original ASCII was a 7-bit code with 128 characters, enough for English and little else. The eighth bit
-      of a byte was a parity bit for error checking on serial lines. When memory became cheaper, the parity
-      bit was used to extend the character set, and 8 bits became the norm.
-    </p>
+    <h2>7-bit or 8-bit</h2>
     <ul>
-      <li>Choose <strong>8-bit</strong> when the binary represents bytes as a computer stores them.</li>
-      <li>Choose <strong>7-bit</strong> for classroom exercises that follow the original ASCII table.</li>
+      <li>Choose 8-bit for bytes as a computer stores them.</li>
+      <li>Choose 7-bit for exercises that follow the original ASCII table, which has 128 characters.</li>
     </ul>
-    <p>For characters below 128 the two differ only by a leading zero, but a decoder set to the wrong width gives nonsense.</p>
+    <p>For characters below 128, the two differ only by a leading zero. A decoder with the wrong width gives nonsense.</p>
 
-    <h2>Unicode makes strings longer than they look</h2>
+    <h2>Characters with several bytes</h2>
     <p>
-      In UTF-8, only plain ASCII is one byte. Other characters take more, and the binary shows it:
+      In UTF-8, only plain ASCII characters are one byte:
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -66,22 +58,17 @@ o  → 111  →  01101111</code></pre>
       </table>
     </div>
     <p>
-      The last row is a family emoji: three people joined by two zero-width joiners. It is one
-      &ldquo;character&rdquo; on screen and eighteen bytes on disk, so character limits and byte limits are
-      different.
+      The last row is a family emoji: three people joined by two zero-width joiners.
     </p>
 
-    <h2>Binary hides nothing</h2>
+    <h2>Binary is not encryption</h2>
     <p>
-      Binary is not encryption. It is the same information in base 2, and anyone can reverse it in a second,
-      for example with the binary-to-text tool on this site. Use it to look at data, not to protect it.
+      Anyone can convert it back, for example with the <a href="/binary-to-text">binary to text</a> tool.
     </p>
 
-    <h2>Translating a file</h2>
+    <h2>Converting a file</h2>
     <p>
-      Drop a text file to convert its first 64&nbsp;KB. Binary is eight characters per byte, so a megabyte of
-      input would give eight million characters: more than a browser shows comfortably or an editor accepts
-      as a paste.
+      Drop a text file to convert its first 64&nbsp;KB. Each byte becomes eight characters.
     </p>
   </Fragment>
 </ToolLayout>
