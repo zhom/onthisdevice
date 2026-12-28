@@ -16,6 +16,8 @@
 }
 .vt-tool-title {
   view-transition-name: tool-title;
+  /* An inline block grows with a long word unless it is told to break it. */
+  max-width: 100%;
 }
 .vt-tool-icon {
   view-transition-name: tool-icon;
