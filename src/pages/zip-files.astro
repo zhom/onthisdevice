@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ZipFiles from '@/components/tools/files/archive/ZipFiles.tsx'
+---
+
+<ToolLayout slug="zip-files">
+  <ZipFiles client:load />
+  <Fragment slot="explainer">
+    <h2>How to make a ZIP file</h2>
+    <ol>
+      <li>Drop files, or whole folders. Folders inside folders keep their place.</li>
+      <li>Change the name if you want, and press <strong>Make the ZIP</strong>.</li>
+      <li>Download the file. Windows, macOS, Linux, iOS and Android open it without an extra program.</li>
+    </ol>
+    <h2>How much smaller it gets</h2>
+    <p>
+      Text, CSV files, source code and old office files often shrink to a quarter of their size. JPG, MP4, MP3, PDF and DOCX
+      files are already compressed and stay about the same. The page tests a sample of each file and stores it unchanged when
+      compression would gain less than 3%, which saves time. To send large photos or videos, reduce them first with
+      <a href="/compress-image">Compress Image</a> or <a href="/compress-video">Compress Video</a>.
+    </p>
+    <h2>Names and limits</h2>
+    <p>
+      Names in any language are stored as UTF-8. Two files with the same name become <code>report.pdf</code> and
+      <code>report (2).pdf</code>. Archives above 4 GB or 65,535 files use the ZIP64 format, which current systems open. macOS helper
+      files such as <code>.DS_Store</code> stay out. The ZIP has no password. To lock a file, use <a href="/encrypt-file">Encrypt File</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

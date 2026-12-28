@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import Unzip from '@/components/tools/files/archive/Unzip.tsx'
+---
+
+<ToolLayout slug="unzip-files">
+  <Unzip client:load />
+  <Fragment slot="explainer">
+    <h2>How to open a ZIP file in the browser</h2>
+    <p>
+      Drop the archive and the list of files appears before anything is unpacked. The page reads only the directory at the end
+      of a ZIP, so a file of several gigabytes opens in about a second. Look at a text, an image or a sound with the eye button,
+      download one file, or extract everything.
+    </p>
+    <p>
+      Chrome and Edge can write the whole folder structure to a folder you choose. Safari and Firefox do not allow that, so
+      there the files arrive as single downloads without their folders. For a TAR.GZ, use <strong>Convert to ZIP</strong> to keep the
+      folders: Windows and macOS open the result with a double-click.
+    </p>
+    <h2>Checks on unsafe archives</h2>
+    <ul>
+      <li>A name such as <code>../../startup.sh</code> or <code>C:\Windows\x.dll</code> tries to write outside the target folder. The page removes those parts.</li>
+      <li>An entry that unpacks to more than its declared size stops at once, and an archive whose entries share data does not open. Both are methods to fill a disk from a tiny file.</li>
+      <li>Every ZIP entry is compared with its check sum, so a damaged download gives an error instead of a broken file.</li>
+    </ul>
+    <p>The page does not scan for malware. A program from an unknown sender stays unsafe after it is extracted.</p>
+    <h2>What it cannot open</h2>
+    <p>RAR, 7z, XZ and BZIP2 archives, and ZIP files with a password, need a desktop program such as 7-Zip or The Unarchiver.</p>
+  </Fragment>
+</ToolLayout>
