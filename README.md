@@ -30,7 +30,7 @@ npm run smoke
 
 ## Languages
 
-English is the source, in the pages, the registry and the tools. The build adds every page in the languages of `src/lib/i18n/locales.ts`, under `/es`, `/de` and so on. `i18n/` holds the build step and the translations: `i18n/messages/<code>.json` maps a hash of the English text to its translation, so a changed text shows in English until it is translated again. To correct a translation by hand, add it to `i18n/fixed.json`.
+English is the source, in the pages, the registry and the tools. The build adds every page in the languages of `src/lib/i18n/locales.ts`, under `/es`, `/de` and so on. `i18n/` holds the build step and the translations: `i18n/messages/<code>.json` maps a hash of the English text to its translation, so a changed text shows in English until it is translated again. To correct a translation by hand, add it to `i18n/fixed.json`. If a short text means something else in one tool ("Dec" is a month on a chart and a number system in an ASCII table), give that tool its own translation in `i18n/senses.json`.
 
 ```sh
 npm run build
@@ -39,6 +39,8 @@ node scripts/i18n/review.mjs      # a second model corrects them
 node scripts/i18n/keywords.mjs    # search phrases for new tools
 npm run build && npm run smoke:languages
 ```
+
+`node scripts/smoke/shards.mjs --texts` uses every tool and lists the texts that have no translation.
 
 The scripts need `OPENROUTER_ONTHISDEVICE_KEY`. Write whole sentences in one element, use `countOf()` for a number with its noun, and put `translate="no"` on the visitor's own content.
 

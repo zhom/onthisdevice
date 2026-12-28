@@ -2,8 +2,8 @@
 /**
  * Opens tool pages of a build in other languages and checks what no text check can see:
  *  - page and hydration errors, failed requests;
- *  - English left on the page: text that is the same as on the English page although that text
- *    has a translation, or has English function words in it;
+ *  - English left on the page: text with many English function words that is not meant to stay
+ *    English (shards.mjs lists every text without a translation);
  *  - text that overflows its box or widens the page.
  *
  *   node scripts/smoke/languages.mjs [--dist dist] [--only de,ar] [--pages 40] [--shot DIR] [--paths /a,/b]
@@ -13,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { idOf, loadMessages } from '../../i18n/store.mjs'
 import { TRANSLATED } from '../../src/lib/i18n/locales.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -46,7 +47,13 @@ for (let i = 0; ; i++) {
   await new Promise((r) => setTimeout(r, 100))
 }
 
-const ENGLISH = /\b(?:the|and|with|your|this|that|from|you|are|is not|for each|into|of the)\b/i
+const ENGLISH = new Set(['the', 'and', 'with', 'your', 'this', 'that', 'from', 'you', 'are', 'is', 'not', 'each', 'into', 'of', 'for'])
+/** A foreign sentence can quote an English word, so one word in ten is not enough. */
+const isEnglish = (text) => {
+  const words = text.toLowerCase().match(/\p{L}+/gu) ?? []
+  return words.length > 1 && words.filter((w) => ENGLISH.has(w)).length / words.length >= 0.2 && words.filter((w) => /^[a-z]+$/.test(w)).length / words.length > 0.8
+}
+const messages = Object.fromEntries(locales.map((l) => [l.code, loadMessages(l.code, ROOT)]))
 const browser = await chromium.launch()
 const report = []
 const jobs = locales.flatMap((l) => paths.map((p) => ({ l, p })))
@@ -80,7 +87,8 @@ await Promise.all(
         })
         if (found.wide > 1) problems.push(`page is ${found.wide} px too wide`)
         for (const c of found.cut) problems.push(`cut off: ${c}`)
-        for (const t of new Set(found.texts)) if (ENGLISH.test(t) && !/^[\d\W]*$/.test(t)) problems.push(`English: ${t.slice(0, 110)}`)
+        // A sample or a name may stay English: then its translation is the same text.
+        for (const t of new Set(found.texts)) if (isEnglish(t) && messages[l.code][idOf(t)] !== t) problems.push(`English: ${t.slice(0, 110)}`)
         if (shot) await page.screenshot({ path: path.join(shot, `${l.code}${p.replace(/\//g, '-')}.png`) })
       } catch (e) {
         problems.push(e.message.split('\n')[0])

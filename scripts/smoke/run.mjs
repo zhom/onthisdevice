@@ -18,6 +18,9 @@
  * Tools that need a choice before they produce output (select a page, type a
  * password, draw a box) get a short scripted step from SCENARIOS below.
  *
+ * --unsaid FILE runs the tools in a pseudo language and writes the texts that have no translation
+ * (see untranslated.mjs). The pages then differ from their HTML, so expect hydration errors.
+ *
  * Writes scripts/smoke/report.json and prints a one-line tally. Exit code 1
  * when anything fails.
  */
@@ -27,6 +30,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { hydrated } from './hydrated.mjs'
+import { MARK, knownTexts, speakPseudo, untranslated } from './untranslated.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
@@ -47,6 +51,8 @@ const CONCURRENCY = Number(flag('concurrency', 6))
 const TIMEOUT = Number(flag('timeout', 45_000))
 const MEDIA_TIMEOUT = Number(flag('media-timeout', 150_000))
 const MOBILE = args.includes('--mobile')
+const UNSAID = flag('unsaid', '')
+const unsaid = {}
 const REPORT = flag('report', path.join(HERE, MOBILE ? 'report-mobile.json' : 'report.json'))
 
 const index = JSON.parse(fs.readFileSync(path.resolve(flag('index', path.join(ROOT, 'dist/search-index.json'))), 'utf8'))
@@ -730,6 +736,7 @@ async function testTool(context, tool) {
     problems.push(`harness: ${String(err.message || err).slice(0, 300)}`)
   }
   if (problems.length) status = 'fail'
+  if (UNSAID) for (const text of await page.evaluate(untranslated, MARK).catch(() => [])) (unsaid[text] ??= []).push(tool.slug)
   await page.close().catch(() => {})
   return { slug: tool.slug, category: tool.category, kind, status, ms: Date.now() - started, output, notes, problems }
 }
@@ -740,6 +747,7 @@ const context = await browser.newContext(
     ? { acceptDownloads: true, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 }
     : { acceptDownloads: true, viewport: { width: 1280, height: 900 } },
 )
+if (UNSAID) await context.addInitScript(speakPseudo, knownTexts())
 const queue = [...tools]
 const results = []
 let done = 0
@@ -761,6 +769,7 @@ await browser.close()
 
 results.sort((a, b) => a.slug.localeCompare(b.slug))
 fs.writeFileSync(REPORT, JSON.stringify(results, null, 2))
+if (UNSAID) fs.writeFileSync(UNSAID, JSON.stringify(unsaid, null, 1))
 const count = (st) => results.filter((r) => r.status === st).length
 console.log(
   `\ntally: ${count('pass')} pass, ${count('fail')} fail, ${count('no-output')} no-output of ${results.length} — report ${path.relative(ROOT, REPORT)}`,
