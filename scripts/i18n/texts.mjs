@@ -13,6 +13,8 @@ const OTHER = new Set(TRANSLATED.map((l) => l.code))
 
 /** @returns {Map<string, { kind: 'page' | 'text' | 'plural' | 'data', at: string }>} */
 export function allTexts(dist, root = process.cwd()) {
+  // Written last: without it the build stopped half way, and most page texts would be missing.
+  if (!fs.existsSync(path.join(dist, 'sitemap-index.xml'))) throw new Error(`${dist} is not a complete build`)
   const texts = new Map()
   for (const [text, { kind, files }] of readStrings(root).all()) texts.set(text, { kind, at: [...files][0] })
   const walk = (dir) => {

@@ -60,6 +60,11 @@
 /menu
   Cache-Control: public, max-age=86400
   X-Robots-Tag: noindex
+/:language/menu
+  Cache-Control: public, max-age=86400
+  X-Robots-Tag: noindex
+/:language/search-index.json
+  Cache-Control: public, max-age=3600
 
 /sitemap*
   Cache-Control: public, max-age=3600

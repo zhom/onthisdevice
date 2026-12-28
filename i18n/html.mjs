@@ -137,17 +137,15 @@ function sentence(kids, start, run, say) {
   const message = full.trim()
   const text = say(message)
   if (text === message) return
-  const lead = /^\s/.test(full) ? ' ' : ''
-  const tail = /\s$/.test(full) ? ' ' : ''
+  // The elements stay part of the tree: their links and attributes are still to be translated.
   const build = (tokens) =>
-    tokens
-      .map((t) => {
-        if (typeof t === 'string') return escapeText(t)
-        const n = nodes[t.index]
-        return t.inner ? n.open + build(t.inner) + n.close : print(n)
-      })
-      .join('')
-  kids.splice(start + a, b - a, { raw: lead + build(parseMessage(text)) + tail })
+    tokens.map((t) => {
+      if (typeof t === 'string') return { text: escapeText(t) }
+      const n = nodes[t.index]
+      return t.inner ? { ...n, children: build(t.inner) } : n
+    })
+  const space = (yes) => (yes ? [{ text: ' ' }] : [])
+  kids.splice(start + a, b - a, ...space(/^\s/.test(full)), ...build(parseMessage(text)), ...space(/\s$/.test(full)))
 }
 
 function attributes(node, say) {

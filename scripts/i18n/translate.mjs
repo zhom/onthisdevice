@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Translates every text that has no translation yet and drops the ones no page uses.
+ * Translates every text that has no translation yet. With --prune it also drops the translations
+ * that no page uses.
  *
  *   npx astro build                                       # English pages, the source of the texts
- *   acct openrouter node scripts/i18n/translate.mjs [--only es,de] [--dist dist] [--dry] [--parallel 60]
+ *   acct openrouter node scripts/i18n/translate.mjs [--only es,de] [--dist dist] [--dry] [--prune] [--parallel 60]
  *
  * Needs OPENROUTER_ONTHISDEVICE_KEY. Safe to stop and run again: finished texts are saved as it
  * goes. Tool names come first and are then given as fixed terms, so a tool has one name in all
@@ -59,13 +60,14 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const longNames = [...names].filter((n) => n.length > 5).sort((a, b) => b.length - a.length)
 const namePattern = new RegExp(`(?<![\\w-])(?:${longNames.map(escape).join('|')})(?![\\w-])`, 'g')
 
+const prune = Boolean(flag('prune', false))
 const state = new Map()
 for (const locale of locales) {
   const saved = loadMessages(locale.code)
-  const messages = Object.fromEntries(Object.entries(saved).filter(([id]) => used.has(id)))
+  const messages = prune ? Object.fromEntries(Object.entries(saved).filter(([id]) => used.has(id))) : saved
   const todo = [...texts].filter(([text]) => messages[idOf(text)] === undefined)
   state.set(locale.code, { locale, messages, todo, cost: 0, failed: [] })
-  console.log(`${locale.code}: ${todo.length} of ${texts.size} texts to translate, ${Object.keys(saved).length - Object.keys(messages).length} unused dropped`)
+  console.log(`${locale.code}: ${todo.length} of ${texts.size} texts to translate, ${Object.keys(saved).filter((id) => !used.has(id)).length} unused${prune ? ' and dropped' : ''}`)
 }
 if (flag('dry', false)) process.exit(0)
 
