@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ComparePdf from '@/components/tools/files/pdf/ComparePdf.tsx'
+---
+
+<ToolLayout slug="compare-pdf">
+  <ComparePdf client:load />
+  <Fragment slot="explainer">
+    <h2>How to compare two versions of a PDF</h2>
+    <ol>
+      <li>Drop the old version and the new version. The comparison starts by itself.</li>
+      <li>Open a changed page and move the slider between old and new. Frames mark the areas that differ.</li>
+      <li>Read the list of changed words below the page. Removed words are struck through, and added words are on black.</li>
+      <li>Make a PDF report if you need to send the result to someone.</li>
+    </ol>
+    <h2>Two checks for each page</h2>
+    <p>
+      The first check reads the text layer and lists the words that were added or removed. The second check draws both pages
+      and compares the pixels, so it also finds a changed logo, a moved table line, another font or a new signature. A change
+      that shows up in only one of the two is still counted.
+    </p>
+    <h2>What to watch for</h2>
+    <ul>
+      <li>Text that moved down marks every line below it in the picture. The word list stays short in that case.</li>
+      <li>Hidden text, comments and form scripts are not drawn, so the page does not compare them.</li>
+      <li>Small color shifts and single stray pixels are ignored. For proof that two files are byte for byte the same, use <a href="/file-integrity-comparison">File Integrity Comparison</a>.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

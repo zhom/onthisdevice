@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import PdfToPowerPoint from '@/components/tools/files/pdf/PdfToPowerPoint.tsx'
+---
+
+<ToolLayout slug="pdf-to-powerpoint">
+  <PdfToPowerPoint client:load />
+  <Fragment slot="explainer">
+    <h2>What you get on each slide</h2>
+    <p>
+      The slide has the size of the PDF page. Text from the PDF becomes text boxes at the same place, with the size, the
+      color, bold and italic. Lines of one paragraph share a box. Everything else, such as photos, charts, table lines and
+      shapes, is one picture behind the text.
+    </p>
+    <h2>What it does not rebuild</h2>
+    <ul>
+      <li>Charts and tables are not PowerPoint charts and tables. You can move the picture, but not change a bar or a row.</li>
+      <li>Logos and icons cannot be moved one by one, because they are part of the picture.</li>
+      <li>Animations, speaker notes and slide layouts are not in a PDF, so they cannot come back.</li>
+      <li>Fonts are named, but not copied into the file. When a font is missing on your computer, PowerPoint uses another one and lines can get longer or shorter.</li>
+      <li>Text with a pattern fill, and text in fonts made of pictures, stays in the picture.</li>
+    </ul>
+    <h2>Which setting to use</h2>
+    <p>
+      Choose <strong>Text you can edit</strong> to reuse or correct the content. Choose <strong>Exact picture of the page</strong> to show a PDF in
+      PowerPoint without any change to its look. The original presentation file is always the better source if someone still has it.
+    </p>
+  </Fragment>
+</ToolLayout>
