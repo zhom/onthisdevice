@@ -116,10 +116,14 @@ export default function i18n() {
       if (html.includes('</head>')) {
         const islands = [...body.matchAll(/<astro-island\b(?:"[^"]*"|[^">])*>/g)].map((m) => /"name":"(\w+)"/.exec(getAttr(m[0], 'opts') ?? '')?.[1]).filter(Boolean)
         const messages = {}
-        for (const [text, t] of shown) if (t !== text) messages[text] = t
+        // A word that stays the same ("bar") goes along too: without it, the page would look for
+        // its other forms ("Bar"), and a unit would be missing from an amount.
+        const needed = (text, t) => t !== text || text.length <= 12
+        for (const [text, t] of shown) if (needed(text, t)) messages[text] = t
         for (const text of strings.forPage(entryOf(english), islands, slug)) {
-          if (Object.hasOwn(b.tools, text)) messages[text] = b.tools[text]
-          else if (b.say(text) === undefined) note(text)
+          const t = b.say(text)
+          if (t === undefined) note(text)
+          else if (needed(text, t)) messages[text] = t
         }
         const block = JSON.stringify({ ...b.page, messages }).replace(/</g, '\\u003c')
         html = html.replace('</head>', () => `<script type="application/json" id="otd-messages">${block}</script></head>`)
