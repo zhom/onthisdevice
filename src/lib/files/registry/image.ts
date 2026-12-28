@@ -1,0 +1,80 @@
+import type { Tool } from '@/lib/tools/types'
+
+const UPDATED = '2026-12-28'
+const ACCEPTS = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'bmp', 'svg']
+
+export const tools: Tool[] = [
+  {
+    slug: 'image-splitter',
+    title: 'Image Splitter',
+    h1: 'Split an image into tiles',
+    description: 'Cut a picture into 3 × 3 tiles, a row for a carousel, or any grid. See the cuts first, then save one tile or all of them as a ZIP.',
+    keywords: ['split image into parts', 'instagram grid maker', 'photo grid splitter', 'cut image into tiles', 'image cutter', 'split photo 3x3', 'slice image online', 'image grid cutter', 'carousel splitter', 'sprite sheet cutter', 'split image for printing'],
+    category: 'image-edit',
+    icon: 'Grid3x3',
+    accepts: ACCEPTS,
+    faqs: [
+      { q: 'In which order do I post the tiles?', a: 'Turn on Number from the last tile and post number 1 first. The newest post is at the top left of a profile, so the lower right tile has to go first.' },
+      { q: 'Do the tiles lose quality?', a: 'PNG tiles have the same pixels as the picture. JPG tiles are saved again at 94% quality, which you do not see. Choose PNG under More options to avoid it.' },
+      { q: 'Can I get square tiles from a photo that is not square?', a: 'Yes. Turn on Square tiles. The page cuts a little off two edges and keeps the center.' },
+      { q: 'Can it cut a sprite sheet?', a: 'Yes. Choose Tiles of a fixed size and enter the width and the height of one sprite.' },
+    ],
+    related: ['crop-image', 'photo-collage-maker', 'resize-image', 'merge-images-side-by-side', 'images-to-pdf'],
+    updated: UPDATED,
+  },
+  {
+    slug: 'round-corners-image',
+    title: 'Round Corners',
+    h1: 'Round the corners of an image',
+    description: 'Give photos and screenshots round, transparent corners. Set the radius, choose single corners, and change many pictures at once.',
+    keywords: ['rounded corners image', 'round image corners online', 'add rounded corners to photo', 'image border radius', 'transparent rounded corners png', 'round edges of picture', 'rounded rectangle image', 'round corners screenshot', 'curve image corners'],
+    category: 'image-edit',
+    icon: 'SquareRoundCorner',
+    accepts: ACCEPTS,
+    faqs: [
+      { q: 'Why are the corners white in my JPG?', a: 'JPG cannot store transparent pixels. Save as PNG or WebP, or choose a corner color that matches your background.' },
+      { q: 'Can I round only some corners?', a: 'Yes. Open Choose the corners and turn off the ones that should stay square.' },
+      { q: 'Why did my file get larger?', a: 'A photo as PNG is several times larger than as JPG. Choose WebP, which has transparency and a small size.' },
+      { q: 'Does the picture get smaller?', a: 'No. The width and the height in pixels stay the same.' },
+    ],
+    related: ['circle-crop-image', 'crop-image', 'resize-image', 'transparent-background-maker', 'watermark-image'],
+    updated: UPDATED,
+  },
+  {
+    slug: 'dither-image',
+    title: 'Dither Image',
+    h1: 'Dither an image to black and white or a few colors',
+    description: 'Turn a photo into 1-bit dots, grays or a small palette with Floyd-Steinberg, Atkinson or Bayer dithering. For e-paper, printers and pixel art.',
+    keywords: ['image dithering', '1 bit image converter', 'floyd steinberg dithering', 'atkinson dithering', 'dither effect', 'bayer dithering', 'black and white pixel art', 'image to 1-bit', 'e-ink image converter', 'thermal printer image', 'retro image effect'],
+    category: 'image-edit',
+    icon: 'Grid2x2Check',
+    accepts: ACCEPTS,
+    faqs: [
+      { q: 'Which settings do I need for an e-paper display?', a: 'Choose the colors of the display, set Dots on the long side to its number of pixels, and set Pixels for each dot to 1.' },
+      { q: 'Why does the result look gray and soft?', a: 'A program scaled the picture after dithering. Show it at 100%, or save it with more pixels for each dot.' },
+      { q: 'Can I use my own colors?', a: 'Yes. Choose two colors of your own, or let the page take 2 to 32 colors from the picture.' },
+      { q: 'Why is the file a PNG?', a: 'JPG blurs single dots and makes such pictures larger. A PNG with 2 colors stores each pixel in one bit without any loss.' },
+    ],
+    related: ['pixelate-image', 'grayscale-image', 'image-color-palette', 'resize-image', 'image-converter'],
+    updated: UPDATED,
+  },
+  {
+    slug: 'image-color-palette',
+    title: 'Image Color Palette',
+    h1: 'Get the color palette of an image',
+    description: 'Find the main colors of a photo or logo with their share of the picture. Copy them as HEX, RGB, HSL or CSS, or save Adobe swatches.',
+    keywords: ['extract colors from image', 'color palette from image', 'image palette generator', 'get colors from picture', 'dominant color finder', 'photo color palette', 'hex colors from image', 'logo color extractor', 'color scheme from photo'],
+    category: 'image-edit',
+    icon: 'Palette',
+    popular: true,
+    accepts: ACCEPTS,
+    faqs: [
+      { q: 'What does the percentage mean?', a: 'It is the part of the picture whose pixels are closest to this color. All percentages together give 100.' },
+      { q: 'Are these colors in the picture?', a: 'Yes. The page shows a common color from each group and does not mix new ones.' },
+      { q: 'Can I open the palette in Photoshop?', a: 'Yes. Save the ASE file and load it in the Swatches panel. Illustrator, InDesign and Affinity open it too.' },
+      { q: 'How do I get the color of one point?', a: 'Use the Image Color Picker, which shows the value of the pixel under the pointer.' },
+    ],
+    related: ['image-color-picker', 'color-palette-generator', 'color-converter', 'css-gradient-generator', 'dither-image'],
+    updated: UPDATED,
+  },
+]

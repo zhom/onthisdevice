@@ -38,7 +38,7 @@ export const tools: Tool[] = [
       { q: 'Why does my webcam not read a small barcode?', a: 'Most webcams cannot focus closer than about 15 cm. Take a photo with a phone and drop the file on the page.' },
       { q: 'Does it check the check digit?', a: 'Yes for the formats that have a required one, such as EAN, UPC and Code 128. A damaged code gives no result instead of a wrong number.' },
     ],
-    related: ['barcode-generator', 'qr-code-scanner', 'qr-code-generator', 'luhn-checker', 'anonymize-csv'],
+    related: ['barcode-generator', 'qr-code-scanner', 'qr-code-generator', 'luhn-checker', 'csv-viewer'],
     updated: UPDATED,
   },
 ]

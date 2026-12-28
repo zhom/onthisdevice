@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import RoundCorners from '@/components/tools/files/image/RoundCorners.tsx'
+---
+
+<ToolLayout slug="round-corners-image">
+  <RoundCorners client:load />
+  <Fragment slot="explainer">
+    <h2>Round corners need a transparent format</h2>
+    <p>
+      A picture file is always a rectangle. Round corners are transparent pixels, and only PNG and WebP can store them. In a JPG the
+      corners must have a color, so choose the color of the page or slide where the picture will go.
+    </p>
+    <h2>Which radius to choose</h2>
+    <ul>
+      <li>2% to 4% for screenshots in documents and slides.</li>
+      <li>6% to 10% for photos and cards on a website.</li>
+      <li>About 22% for a picture that should look like an app icon.</li>
+      <li>50% turns a square into a circle and a wide picture into a pill shape. For a circle from any photo, use <a href="/circle-crop-image">Circle Crop Image</a>.</li>
+    </ul>
+    <p>
+      The radius is a part of the shorter side, so pictures of different sizes look alike. Under <strong>Choose the corners</strong> you can keep
+      some of them square, for example the lower two for the top of a card.
+    </p>
+    <p>
+      On your own website you do not need a new file. The CSS rule <code>border-radius: 12px</code> does the same and keeps the photo as a
+      small JPG.
+    </p>
+  </Fragment>
+</ToolLayout>

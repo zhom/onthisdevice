@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import DitherImage from '@/components/tools/files/image/DitherImage.tsx'
+---
+
+<ToolLayout slug="dither-image">
+  <DitherImage client:load />
+  <Fragment slot="explainer">
+    <h2>What dithering does</h2>
+    <p>
+      Dithering shows many shades with only a few colors. It mixes dots so that the eye sees a gray where there are black and
+      white pixels. Early computers, handheld games and newspapers used it, and e-paper displays, receipt printers, laser engravers and
+      screen printing need it today.
+    </p>
+    <h2>Which pattern to choose</h2>
+    <ul>
+      <li>Floyd-Steinberg gives fine dots and the most detail. It is the best start for photos.</li>
+      <li>Atkinson leaves bright and dark areas clean. It is the look of the first Macintosh.</li>
+      <li>Bayer repeats a square pattern, as in old games. It compresses well and does not flicker in animations.</li>
+    </ul>
+    <h2>Settings for real devices</h2>
+    <p>
+      For a display or a printer, set <strong>Dots on the long side</strong> to its number of pixels and <strong>Pixels for each dot</strong> to 1. A
+      receipt printer for 58 mm paper usually has 384 dots, and one for 80 mm has 576. Do not scale the file afterwards, because that
+      mixes the dots to gray.
+    </p>
+    <p>
+      The page works in linear light, so the picture keeps its brightness. The result is a PNG with a color table. In black and white it
+      needs one bit for each pixel and is often smaller than the photo.
+    </p>
+  </Fragment>
+</ToolLayout>

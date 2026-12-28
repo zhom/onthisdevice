@@ -2,7 +2,7 @@ import type { Faq, Tool } from '@/lib/tools/types'
 
 const UPDATED = '2026-12-28'
 
-const EXACT: Faq = { q: 'Is the file really below the limit?', a: 'Yes. The page weighs each result and gives you only a file that is at or below the size. One MB is counted as 1,000,000 bytes, the stricter of the two common ways.' }
+const EXACT: Faq = { q: 'Is the file below the limit?', a: 'Yes. The page weighs each result and gives you only a file that is at or below the size. One MB is counted as 1,000,000 bytes, the stricter of the two common ways.' }
 const TIME: Faq = { q: 'How long does it take?', a: 'With the video chip of a laptop, a one-minute video takes about 10 to 30 seconds for both rounds. In a browser without H.264 encoding the page uses FFmpeg, which can take several minutes.' }
 const FORMAT: Faq = { q: 'Which format do I get?', a: 'MP4 with H.264 video and AAC sound. It plays on phones, computers, TVs and inside chat apps.' }
 const LOOK: Faq = { q: 'Why is the picture smaller than before?', a: 'There are not enough bits for the full size. The page picks the largest picture that stays clear at this file size. You can choose another one under More options.' }

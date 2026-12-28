@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ImageSplitter from '@/components/tools/files/image/ImageSplitter.tsx'
+---
+
+<ToolLayout slug="image-splitter">
+  <ImageSplitter client:load />
+  <Fragment slot="explainer">
+    <h2>What you can make with a grid</h2>
+    <ul>
+      <li>A large picture over nine posts on a profile page: 3 × 3 tiles.</li>
+      <li>A panorama to swipe through: 3 side by side, or more columns for more slides.</li>
+      <li>A poster from normal paper: cut the picture into 2 × 2 or 3 × 3, and print each tile on one sheet.</li>
+      <li>Single pictures from a sprite sheet or a contact sheet: use tiles of a fixed size.</li>
+    </ul>
+    <h2>The order for a profile grid</h2>
+    <p>
+      A profile shows the newest post at the top left, so the last tile has to go first. Turn on
+      <strong>Number from the last tile</strong> and post the files in the order of their numbers. Apps change the shape of the preview from
+      time to time, so check how your profile crops a post before you publish all nine.
+    </p>
+    <h2>How the cuts are made</h2>
+    <p>
+      The cuts are on whole pixels, and no pixel is lost or used twice. When the width cannot be divided evenly, some tiles are one
+      pixel wider. PNG tiles have the same pixels as the picture. JPG tiles are saved again at 94% quality. The file names hold the number,
+      the row and the column of each tile.
+    </p>
+  </Fragment>
+</ToolLayout>

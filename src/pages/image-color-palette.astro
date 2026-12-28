@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ImagePalette from '@/components/tools/files/image/ImagePalette.tsx'
+---
+
+<ToolLayout slug="image-color-palette">
+  <ImagePalette client:load />
+  <Fragment slot="explainer">
+    <h2>How the colors are found</h2>
+    <p>
+      The page groups all pixels by how similar they look to the eye and shows one color for each group. The percentage tells how
+      much of the picture belongs to the group. Each color is one that is in the picture, and not an average that appears nowhere in
+      it. Small but strong accents, such as a red bag in a gray street, get their own group.
+    </p>
+    <h2>Use the palette</h2>
+    <ul>
+      <li>Press a color to copy it as HEX, RGB or HSL.</li>
+      <li>Copy as CSS gives variables for a stylesheet.</li>
+      <li>The ASE file opens in Photoshop, Illustrator, InDesign and Affinity as a set of swatches.</li>
+      <li>The PNG strip goes into a mood board or a slide.</li>
+    </ul>
+    <h2>Pick the right number</h2>
+    <p>
+      Three to five colors are enough for a design theme. Take eight or more for a painting or a landscape. If two colors look almost the
+      same, lower the number. Photos have their own light, so a white shirt can come out as pale yellow or blue. To read the color of one
+      exact point, use <a href="/image-color-picker">Image Color Picker</a>.
+    </p>
+  </Fragment>
+</ToolLayout>
