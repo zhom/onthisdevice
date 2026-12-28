@@ -346,8 +346,7 @@ export function FileDropzone({
           </span>
           {limits ? (
             <span className={cn('text-[0.8125rem] text-pretty', inverse ? 'text-background' : 'text-muted-foreground')}>
-              {limits}
-              <span className="hidden pointer-fine:inline">. You can also paste.</span>
+              {`${limits}.`} <span className="hidden pointer-fine:inline">You can also paste.</span>
             </span>
           ) : null}
         </span>

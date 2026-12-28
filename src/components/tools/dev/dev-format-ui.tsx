@@ -324,8 +324,6 @@ function installProbe(): NetProbe | null {
 }
 
 export interface DfProofPanelProps {
-  /** Not shown. Some callers still pass it. */
-  subject?: string
   className?: string
 }
 
