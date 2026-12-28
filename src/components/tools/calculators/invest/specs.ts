@@ -319,7 +319,7 @@ const bsSpec: Spec = {
         { label: 'Rho per 1%', value: call ? x.rhoCall : x.rhoPut, format: (v) => dec(v, 4) },
       ],
       working: [
-        `T = ${n.d} ÷ 365 = ${dec(T, 4)} years`,
+        `T (years) = ${n.d} ÷ 365 = ${dec(T, 4)}`,
         `d1 = (ln(S/K) + (r − q + σ²/2)T) ÷ (σ√T) = ${dec(x.d1, 5)}`,
         `d2 = d1 − σ√T = ${dec(x.d2, 5)}`,
         `N(d1) = ${dec(Phi(x.d1), 5)}, N(d2) = ${dec(Phi(x.d2), 5)}`,

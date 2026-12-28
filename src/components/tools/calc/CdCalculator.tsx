@@ -92,7 +92,7 @@ export default function CdCalculator() {
                 general: 'A = P × (1 + r ÷ m)^(m × t)',
                 steps: [
                   `P = ${money.exact(c.P)}, r = ${numUpTo(c.r / 100, 6)}, m = ${c.m}`,
-                  `t = ${countOf(c.n, 'month', 'months')} ÷ 12 = ${numUpTo(c.n / 12, 4)} years`,
+                  `t (years) = ${countOf(c.n, 'month', 'months')} ÷ 12 = ${numUpTo(c.n / 12, 4)}`,
                   `A = ${money.exact(c.P)} × (1 + ${numUpTo(c.r / 100, 6)} ÷ ${c.m})^(${c.m} × ${numUpTo(c.n / 12, 4)})`,
                   `A = ${money.exact(c.P)} × (1 + ${perPeriod.toFixed(8)})^${numUpTo(periods, 4)}`,
                 ],
