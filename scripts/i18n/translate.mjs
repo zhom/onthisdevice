@@ -14,7 +14,7 @@ import path from 'node:path'
 import { idOf, loadMessages, saveMessages } from '../../i18n/store.mjs'
 import { TRANSLATED } from '../../src/lib/i18n/locales.ts'
 import '../search-test/loader.mjs'
-import { ask, fault } from './model.mjs'
+import { MODEL, SECOND_MODEL, ask, fault } from './model.mjs'
 import { allTexts } from './texts.mjs'
 
 const args = process.argv.slice(2)
@@ -94,7 +94,7 @@ async function work({ s, items }) {
         }
       const where = [...new Set(group.map((t) => place(texts.get(t).at)))].slice(0, 6).join(', ')
       try {
-        const r = await ask({ locale: s.locale, items: group, where, terms, effort: round ? 'medium' : 'low', signal: AbortSignal.timeout(120_000) })
+        const r = await ask({ locale: s.locale, items: group, where, terms, model: round < 3 ? MODEL : SECOND_MODEL, effort: round ? 'medium' : 'low', signal: AbortSignal.timeout(120_000) })
         s.cost += r.cost
         group.forEach((text, i) => {
           if (fault(text, r.answers[i], s.locale)) again.push(text)

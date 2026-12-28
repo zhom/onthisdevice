@@ -2,6 +2,8 @@
 import { parseMessage } from '../../src/lib/i18n/messages.ts'
 
 export const MODEL = 'openai/gpt-6-luna'
+/** Reads the translations of the other model, and takes the texts that it cannot do. */
+export const SECOND_MODEL = 'google/gemini-3.8-flash'
 
 const VOICE = {
   es: 'Address the visitor as "tú" where an address is needed; buttons and headings use the infinitive ("Elegir archivo", "Unir PDF"). Use words that both Spain and Latin America understand.',
@@ -64,7 +66,9 @@ export function fault(source, target, locale) {
     try {
       const forms = JSON.parse(target)
       // "One page" and "two pages" may be words; the other forms need the number.
-      const want = pluralForms(locale).filter((c) => c !== 'zero')
+      // Romance languages use "many" only for round millions, and fall back to "other".
+      const spare = new Set(['zero', ...(['es', 'pt', 'fr'].includes(locale.code) ? ['many'] : [])])
+      const want = pluralForms(locale).filter((c) => !spare.has(c))
       return want.every((c) => typeof forms[c] === 'string' && (forms[c].includes('#') || c === 'one' || c === 'two')) ? null : `plural forms must be ${want.join(', ')}`
     } catch {
       return 'plural is not JSON'
@@ -74,7 +78,7 @@ export function fault(source, target, locale) {
   if (strayTags(target) && !strayTags(source)) return 'a tag without its partner'
   const s = source.length
   if (target.length > s * 4 + 40) return 'far too long'
-  if (s > 60 && target.length < s * 0.2) return 'far too short'
+  if (s > 60 && target.length < s * (['ja', 'zh'].includes(locale.code) ? 0.08 : 0.2)) return 'far too short'
   return null
 }
 

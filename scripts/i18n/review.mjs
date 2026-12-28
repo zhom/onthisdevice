@@ -11,7 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { idOf, loadMessages, saveMessages } from '../../i18n/store.mjs'
 import { TRANSLATED } from '../../src/lib/i18n/locales.ts'
-import { complete, fault, systemPrompt } from './model.mjs'
+import { SECOND_MODEL, complete, fault, systemPrompt } from './model.mjs'
 import { allTexts } from './texts.mjs'
 
 const args = process.argv.slice(2)
@@ -20,7 +20,7 @@ const flag = (name, fallback) => {
   return i < 0 ? fallback : args[i + 1]
 }
 const only = flag('only', '').split(',').filter(Boolean)
-const MODEL = flag('model', 'google/gemini-3.8-flash')
+const MODEL = flag('model', SECOND_MODEL)
 const parallel = Number(flag('parallel', 40))
 const texts = allTexts(path.resolve(flag('dist', 'dist')))
 const place = (at) => at.replace(/^src\/(?:components\/|pages\/|lib\/)?/, '').replace(/\.\w+$/, '')
