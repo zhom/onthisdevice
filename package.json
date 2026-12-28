@@ -14,7 +14,7 @@
     "deploy": "npm run build && wrangler deploy",
     "smoke": "node scripts/smoke/run.mjs",
     "smoke:pages": "node scripts/smoke/pages.mjs",
-    "test": "node scripts/registry-test.mjs && node scripts/search-test.mjs && node scripts/redact-test.mjs && node scripts/calc-test-money-body.mjs && node scripts/data/test.mjs && node scripts/calc-test-math-science-home.mjs && node scripts/engine-test.mjs && node scripts/ai-test.mjs && node scripts/calculators-test.mjs && node scripts/convert-test.mjs && node scripts/text-dev-test.mjs && node scripts/files-test.mjs",
+    "test": "node scripts/registry-test.mjs && node scripts/search-test.mjs && node scripts/redact-test.mjs && node scripts/calc-test-money-body.mjs && node scripts/data/test.mjs && node scripts/calc-test-math-science-home.mjs && node scripts/engine-test.mjs && node scripts/ai-test.mjs && node scripts/calculators-test.mjs && node scripts/convert-test.mjs && node scripts/text-dev-test.mjs && node scripts/files-test.mjs && node scripts/device-test.mjs",
     "test:semantic": "node scripts/search-semantic-test.mjs"
   },
   "dependencies": {
