@@ -24,7 +24,8 @@ function* walk(dir) {
 /** Client scripts of an .astro file, as one TypeScript source. */
 const scriptsOf = (source) => [...source.matchAll(/<script(?![^>]*(?:is:inline|type=))[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n')
 
-export function readStrings(root = process.cwd()) {
+/** `strict` is off in the dev server: a file that is half written must not stop it. */
+export function readStrings(root = process.cwd(), { strict = true } = {}) {
   const abs = (f) => path.join(root, f)
   const files = [...walk(abs('src'))].map((f) => path.relative(root, f).split(path.sep).join('/')).sort()
   const known = new Set(files)
@@ -57,7 +58,13 @@ export function readStrings(root = process.cwd()) {
       if (name && f.endsWith('.astro')) names.set(name, target)
     }
     let messages = []
-    if (!SKIP.test(f) && code.trim()) messages = transform(f.endsWith('.astro') ? `${f}.ts` : f, code, { slugs }).messages
+    if (!SKIP.test(f) && code.trim()) {
+      try {
+        messages = transform(f.endsWith('.astro') ? `${f}.ts` : f, code, { slugs }).messages
+      } catch (e) {
+        if (strict) throw e
+      }
+    }
     nodes.set(f, { imports: SKIP.test(f) ? [] : [...imports], parts: [...parts], names, messages })
   }
 

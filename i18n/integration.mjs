@@ -118,17 +118,17 @@ export default function i18n() {
     }
   }
 
-  const refresh = () => {
-    strings = readStrings(root)
+  const refresh = (strict) => {
+    strings = readStrings(root, { strict })
     books.clear()
   }
 
   return {
     name: 'otd-i18n',
     hooks: {
-      'astro:config:setup': ({ config, injectRoute, addMiddleware, updateConfig, addWatchFile }) => {
+      'astro:config:setup': ({ command, config, injectRoute, addMiddleware, updateConfig, addWatchFile }) => {
         root = path.resolve(new URL(config.root).pathname)
-        refresh()
+        refresh(command === 'build')
         routes = pageRoutes(root)
         globalThis.__otdI18n = { handle }
         addMiddleware({ order: 'pre', entrypoint: new URL('../src/i18n-middleware.ts', import.meta.url) })
