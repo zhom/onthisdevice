@@ -310,7 +310,7 @@ export const invest: FamilyData = {
         ],
         formula: 'cost = Σ cost today × (1 + college inflation)^(years until + k), k = 0 … years of college − 1\nsavings = PV(1 + i)^n + PMT × ((1 + i)^n − 1) ÷ i\nmonthly to cover all = (cost − PV(1 + i)^n) × i ÷ ((1 + i)^n − 1)',
         example: 'For a 4-year-old with $8,000 saved and $250 added a month at 6%, the plan holds about $84,000 at 18. Four years at $28,000 today, rising 4% a year, cost about $206,000.',
-        sources: [['IRS: 529 plans questions and answers', 'https://www.irs.gov/newsroom/529-plans-questions-and-answers'], ['College Board: Trends in College Pricing', 'https://research.collegeboard.org/trends/college-pricing']],
+        sources: [['IRS: 529 plans questions and answers', 'https://www.irs.gov/newsroom/529-plans-questions-and-answers'], ['26 U.S.C. § 529', 'https://www.law.cornell.edu/uscode/text/26/529'], ['College Board: Trends in College Pricing', 'https://research.collegeboard.org/trends/college-pricing']],
       },
     },
     {
