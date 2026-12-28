@@ -54,9 +54,12 @@ export function d<T>(value: T): T {
   return typeof value === 'string' && value ? ((find(value) ?? value) as T) : value
 }
 
-/** Locale for numbers and dates: the page's language, or what the code asked for on English pages. */
-export function l(asked?: string): string | undefined {
-  return current().intl || asked
+/**
+ * Locale for numbers and dates: the language of the page. English pages use what the code asked
+ * for, else US English, never the browser's own: the HTML from the build must match.
+ */
+export function l(asked?: string): string {
+  return current().intl || asked || 'en-US'
 }
 
 /** Reading direction of the page, for components that handle arrow keys and positions. */

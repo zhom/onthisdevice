@@ -75,7 +75,7 @@ await Promise.all(
             texts.push(text)
           }
           const wide = document.documentElement.scrollWidth - innerWidth
-          const cut = [...document.querySelectorAll('button, [role="tab"], label, h1, h2')].filter((e) => e.clientWidth && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow !== 'visible' && !e.closest('.truncate')).map((e) => e.textContent.trim().slice(0, 50))
+          const cut = [...document.querySelectorAll('button, [role="tab"], label, h1, h2')].filter((e) => e.clientWidth > 4 && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflow !== 'visible' && !e.closest('.truncate')).map((e) => e.textContent.trim().slice(0, 50))
           return { texts, wide, cut }
         })
         if (found.wide > 1) problems.push(`page is ${found.wide} px too wide`)

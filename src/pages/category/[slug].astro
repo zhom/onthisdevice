@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import Container from '@/components/site/Container.astro'
 import ToolCard from '@/components/site/ToolCard.astro'
 import Glyph from '@/components/site/Glyph.astro'
+import Icon from '@/components/site/Icon.tsx'
 import { fitTitle } from '@/lib/seo'
 import { hasPage } from '@/components/site/pages'
 import { CATEGORIES, categoryHref, toolsByCategory, type Category, type Tool } from '@/lib/tools'
@@ -28,6 +29,9 @@ const siblings = CATEGORIES.filter((c) => c.id !== category.id).map((c) => ({
   sameGroup: c.group === category.group,
 }))
 const rail = [...siblings.filter((s) => s.sameGroup), ...siblings.filter((s) => !s.sameGroup)].filter((s) => s.count > 0)
+
+/** Shorter lists fit on a screen or two and need no filter. */
+const FILTER_FROM = 24
 
 const SITE = Astro.site ?? new URL('https://onthisdevice.com')
 const path = categoryHref(category)
@@ -81,8 +85,37 @@ const jsonLd = [
 
   <Container class="pt-10 sm:pt-14">
     <h2 class="sr-only">Tools</h2>
-    <div class="grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-      {ordered.map((tool) => <ToolCard tool={tool} />)}
+    <div data-tool-list>
+      {
+        ordered.length > FILTER_FROM && (
+          <div class="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <label for="list-filter" class="sr-only">Filter these tools</label>
+            <div class="relative w-full sm:max-w-md">
+              <Icon name="Search" className="pointer-events-none absolute top-1/2 start-3.5 size-[1.125rem] -translate-y-1/2 text-muted-foreground" />
+              <input
+                id="list-filter"
+                type="search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Filter these tools"
+                data-list-filter
+                class="h-11 w-full rounded-lg border border-input bg-background pe-3 ps-10 text-[0.9375rem] text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+              />
+            </div>
+            <p data-list-status role="status" class="num text-[0.875rem] text-muted-foreground" />
+          </div>
+        )
+      }
+      <div class="grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          ordered.map((tool) => (
+            <div data-list-item={tool.slug.replace(/-/g, ' ')}>
+              <ToolCard tool={tool} />
+            </div>
+          ))
+        }
+      </div>
+      <a href="/all-tools" data-list-empty hidden class="link text-[1rem] font-[600]">Search all tools for this</a>
     </div>
   </Container>
 
@@ -105,3 +138,10 @@ const jsonLd = [
     </ul>
   </Container>
 </BaseLayout>
+
+<script>
+  import { initListFilter } from '@/components/site/list-filter'
+
+  const list = document.querySelector<HTMLElement>('[data-tool-list]')
+  if (list) initListFilter(list)
+</script>

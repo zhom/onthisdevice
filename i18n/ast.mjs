@@ -372,6 +372,19 @@ export function transform(file, source, { slugs = new Set() } = {}) {
     return n.type === 'NewExpression' ? `new ${name}` : name
   }
 
+  /** Gives a call that formats numbers or dates the page's locale, unless it asks for a special one. */
+  function inLanguage(call) {
+    const [asked] = call.arguments
+    const fixed = asked && ((asked.type === 'Literal' && /^en(?:-US|-GB)?$/.test(asked.value)) || (asked.type === 'Identifier' && /^(?:undefined|LOCALE)$/.test(asked.name)))
+    if (asked && !fixed) return
+    used.add('__l')
+    if (asked) {
+      out.appendRight(asked.start, '__l(')
+      out.appendLeft(asked.end, ')')
+      done.add(asked)
+    } else out.appendLeft(call.end - 1, '__l()')
+  }
+
   /** A function whose result is text: rewrites what it returns. */
   function textFunction(fn, ctx) {
     const inner = { ...ctx, fn: true, returnsText: true }
@@ -475,18 +488,9 @@ export function transform(file, source, { slugs = new Set() } = {}) {
           return visit(n.arguments.slice(1), ctx)
         }
         // Numbers and dates follow the page's language.
-        if (ctx.fn && /\.(?:toLocaleString|toLocaleDateString|toLocaleTimeString)$/.test(name)) {
-          const [asked] = n.arguments
-          const plain = asked && ((asked.type === 'Literal' && /^en(?:-US|-GB)?$/.test(asked.value)) || (asked.type === 'Identifier' && asked.name === 'undefined'))
-          if (!asked || plain) {
-            used.add('__l')
-            if (asked) {
-              out.appendRight(asked.start, '__l(')
-              out.appendLeft(asked.end, ')')
-              done.add(asked)
-            } else out.appendLeft(n.end - 1, '__l()')
-          }
-        }
+        if (ctx.fn && /\.(?:toLocaleString|toLocaleDateString|toLocaleTimeString)$/.test(name)) inLanguage(n)
+        const made = name.endsWith('.format') ? unwrap(n.callee.object) : null
+        if (ctx.fn && made?.type === 'NewExpression' && /^new Intl\.(?:NumberFormat|DateTimeFormat|RelativeTimeFormat|ListFormat)$/.test(calleeName(made))) inLanguage(made)
         return visit(n.arguments, ctx)
       }
       case 'BinaryExpression':

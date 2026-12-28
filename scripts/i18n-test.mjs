@@ -42,6 +42,8 @@ eq('data is collected, code is not', texts("const M = [{ value: 'a4', label: 'A4
 eq('a count', texts("const A = () => <p>{countOf(n, 'page', 'pages')}</p>"), ['plural: # page | # pages'])
 eq('nothing inside code or translate="no"', texts('const A = () => <div><code>Some code here</code><span translate="no">Your own file</span></div>'), [])
 eq('data under a slug belongs to that tool', transform('t.ts', "const S = [{ slug: 'merge-pdf', label: 'Merge them' }]", { slugs: new Set(['merge-pdf']) }).messages, [{ text: 'Merge them', kind: 'data', slug: 'merge-pdf' }])
+const formats = (code) => transform('t.ts', `const f = (n, d) => ${code}`).code.replace(/^import[^;]*;/, '').replace(/^const f = \(n, d\) => /, '')
+eq('numbers and dates follow the page', ["n.toLocaleString('en-US', { x: 1 })", 'n.toLocaleString()', 'n.toLocaleString(LOCALE)', "new Intl.DateTimeFormat('en-GB', {}).format(d)", "n.toLocaleString('de')", "new Intl.DateTimeFormat('en-US', {}).formatToParts(d)"].map(formats), ["n.toLocaleString(__l('en-US'), { x: 1 })", 'n.toLocaleString(__l())', 'n.toLocaleString(__l(LOCALE))', "new Intl.DateTimeFormat(__l('en-GB'), {}).format(d)", "n.toLocaleString('de')", "new Intl.DateTimeFormat('en-US', {}).formatToParts(d)"])
 for (const [text, want] of [['flex items-center gap-2', false], ['Medium', true], ['auto', false], ['image/png', false], ['Drop a file here', true], ['https://a.b/c', false], ['principal, interest and tax', true], ['0 1px 2px rgb(0 0 0)', false]]) eq(`prose: ${text}`, isProse(text), want)
 
 /* ── the rewritten code runs, in English and in another language ── */
