@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { RollingText, rolls } from './RollingText'
 
 export interface ResultStatProps {
   label: ReactNode
@@ -26,7 +27,7 @@ export function ResultStat({ label, value, hint, emphasis = false, className }: 
           emphasis ? 'text-[2rem] leading-tight font-[740] sm:text-[2.5rem]' : 'text-[1.375rem] leading-snug font-[680] sm:text-[1.5rem]',
         )}
       >
-        {value}
+        {rolls(value) ? <RollingText text={value} /> : value}
       </div>
       {hint ? <div className="mt-1 text-[0.875rem] text-pretty text-muted-foreground">{hint}</div> : null}
     </div>

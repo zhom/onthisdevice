@@ -4,6 +4,8 @@ import { stashHandoff } from '@/lib/handoff'
 import type { ToolDoc } from '@/lib/search/data'
 import { toolTakes } from '@/lib/search/files'
 import { pageInfo } from '@/lib/search/runtime'
+import { countOf } from '@/lib/i18n/count'
+import { markGap, markParts } from '@/lib/mark'
 import { formatBytes } from '@/lib/utils'
 import { ResultList, optionId } from './ResultList'
 import type { DropState } from './drop-store'
@@ -75,12 +77,7 @@ export function DropOverlay() {
       aria-modal={dragging ? undefined : true}
       aria-label={dragging ? undefined : 'Open the file with a tool'}
     >
-      {s.phase === 'drag' && <DragPrompt />}
-      {s.phase === 'reading' && (
-        <p className="grid h-full place-items-center px-6 text-[1.0625rem]" role="status">
-          Reading {s.files.length > 1 ? `${s.files.length} files` : s.files[0].name}
-        </p>
-      )}
+      {(s.phase === 'drag' || s.phase === 'reading') && <Doors files={s.phase === 'reading' ? s.files : null} />}
       {s.phase === 'pick' && <Picker state={s} />}
       {s.phase === 'error' && (
         <div className="grid h-full place-items-center px-6 text-center" role="alert">
@@ -96,13 +93,21 @@ export function DropOverlay() {
   )
 }
 
-function DragPrompt() {
+const MARK = markParts(markGap(112))
+
+/** The site mark: open while a file is over the window, closed around it once it is dropped. */
+function Doors({ files }: { files: File[] | null }) {
   const { title } = pageInfo()
   return (
     <div className="grid h-full place-items-center px-6 text-center">
       <div>
-        <p className="text-[clamp(2rem,1.3rem+3vw,3.5rem)] leading-[1.05] font-[720] text-balance">
-          {title ? `Drop to open in ${title}` : 'Drop to find a tool'}
+        <svg viewBox="2 2 20 20" className="mark-drop mx-auto size-28 overflow-visible fill-current" data-open={files ? undefined : ''} aria-hidden="true">
+          <circle className="mark-ball" cx={MARK.ball.cx} cy={MARK.ball.cy} r={MARK.ball.r} />
+          <path className="mark-door mark-left" d={MARK.left} />
+          <path className="mark-door mark-right" d={MARK.right} />
+        </svg>
+        <p className="mt-9 text-[clamp(1.75rem,1.2rem+2.4vw,3rem)] leading-[1.1] font-[720] text-balance" role={files ? 'status' : undefined}>
+          {files ? (files.length > 1 ? `Reading ${countOf(files.length, 'file', 'files')}` : `Reading ${files[0].name}`) : title ? `Drop to open in ${title}` : 'Drop to find a tool'}
         </p>
         <p className="mt-4 text-[1rem]">Your file stays on this device.</p>
       </div>
@@ -173,7 +178,7 @@ function Picker({ state }: { state: Extract<DropState, { phase: 'pick' }> }) {
     <div ref={rootRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-10 sm:pt-[14vh]">
       <p className="px-3 text-[0.875rem]">
         {kind.ext ? kind.label : 'Unknown type'}
-        {files.length > 1 ? `, ${files.length} files` : ''}, {formatBytes(total)}
+        {files.length > 1 ? `, ${countOf(files.length, 'file', 'files')}` : ''}, {formatBytes(total)}
       </p>
       <h2 className="mt-1 truncate px-3 text-[1.75rem] leading-tight font-[720] sm:text-[2.25rem]">{files[0].name}</h2>
       {notHere && (

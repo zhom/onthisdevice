@@ -22,7 +22,7 @@ export function AnimatedNumber({ value, format = (n) => n.toLocaleString(), clas
   return (
     <span className={cn('relative inline-flex tabular-nums', className)} style={{ lineHeight: 1.15 }}>
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true" className="inline-flex">
+      <span aria-hidden="true" dir="ltr" className="inline-flex">
         {chars.map((ch, i) => {
           const key = len - i
           const d = DIGITS.indexOf(ch)

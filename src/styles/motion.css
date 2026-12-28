@@ -154,6 +154,18 @@ details.faq[open] > p {
   animation: reveal 420ms var(--ease-out) backwards;
 }
 
+/* ── A changed character of a result (RollingText.tsx) ─────────── */
+@keyframes roll {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+.roll {
+  white-space: pre;
+  animation: roll 240ms var(--ease-out);
+}
+
 /* ── The mark (Wordmark.astro): the doors open on their outer edge and fall shut with a knock ── */
 .mark-door,
 .mark-ball {
@@ -175,7 +187,7 @@ details.faq[open] > p {
   }
   34%,
   46% {
-    transform: scaleX(0.42) skewY(-16deg);
+    transform: scaleX(0.42) skewY(-7deg);
   }
   72% {
     transform: none;
@@ -191,7 +203,7 @@ details.faq[open] > p {
   }
   34%,
   46% {
-    transform: scaleX(0.42) skewY(16deg);
+    transform: scaleX(0.42) skewY(7deg);
   }
   72% {
     transform: none;
@@ -212,6 +224,31 @@ details.faq[open] > p {
   }
   76% {
     transform: scale(0.94);
+  }
+}
+/* On the drop screen (DropOverlay.tsx) the doors stand open while a file is over the window and
+   close around it when it lands. */
+.mark-drop :is(.mark-door, .mark-ball) {
+  transition: transform 420ms var(--ease-out);
+}
+.mark-drop[data-open] .mark-left {
+  transform: scaleX(0.4) skewY(-7deg);
+}
+.mark-drop[data-open] .mark-right {
+  transform: scaleX(0.4) skewY(7deg);
+}
+.mark-drop[data-open] .mark-ball {
+  transform: translateY(-70%) scale(1.15);
+  animation: mark-hover 1.6s var(--ease-in-out) infinite alternate;
+}
+@keyframes mark-hover {
+  to {
+    transform: translateY(-86%) scale(1.15);
+  }
+}
+@starting-style {
+  .mark-drop[data-open] :is(.mark-door, .mark-ball) {
+    transform: none;
   }
 }
 @media (hover: hover) and (pointer: fine) {
