@@ -111,8 +111,8 @@ export function findAvatars(img: Pixels, textHeight: number, avoid: { x: number;
 function standsOut(gray: Float32Array, W: number, H: number, c: Circle): boolean {
   const ring: number[] = []
   const inner: number[] = []
-  for (let a = 0; a < 32; a++) {
-    const t = (a / 32) * Math.PI * 2
+  for (let a = 0; a < 64; a++) {
+    const t = (a / 64) * Math.PI * 2
     const ox = Math.round(c.x + Math.cos(t) * (c.r + 3))
     const oy = Math.round(c.y + Math.sin(t) * (c.r + 3))
     const ix = Math.round(c.x + Math.cos(t) * (c.r - 3))
@@ -126,10 +126,11 @@ function standsOut(gray: Float32Array, W: number, H: number, c: Circle): boolean
     const m = mean(v)
     return Math.sqrt(mean(v.map((x) => (x - m) ** 2)))
   }
-  // Outside a profile picture is mostly plain background (a neighbouring bubble may touch
-  // a few samples); inside differs from it.
+  // Outside a profile picture is plain background, except where a neighbouring bubble touches
+  // it; inside differs from it. The round end of a bubble or button has background on about
+  // 70% of the ring: on its other side the ring runs through the bubble.
   const sorted = [...ring].sort((a, b) => a - b)
   const med = sorted[sorted.length >> 1]
   const plain = ring.filter((v) => Math.abs(v - med) < 14).length / ring.length
-  return plain > 0.7 && Math.abs(mean(inner) - med) > 18 && sd(inner) >= 0
+  return plain > 0.82 && Math.abs(mean(inner) - med) > 18 && sd(inner) >= 0
 }

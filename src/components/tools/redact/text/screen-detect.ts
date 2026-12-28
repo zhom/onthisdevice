@@ -183,6 +183,8 @@ export async function findPictures(bitmap: ImageBitmap, st: ScreenText, onProgre
     /* the face model is optional; text results still stand */
   }
   onProgress?.('Looking for profile pictures')
+  // The reader takes a round picture for a very large "O"; such a word is the picture itself.
+  const words = st.words.filter((w) => w.text.length > 2 || w.h < st.textHeight * 2)
   const canvas = document.createElement('canvas')
   canvas.width = bitmap.width
   canvas.height = bitmap.height
@@ -190,18 +192,25 @@ export async function findPictures(bitmap: ImageBitmap, st: ScreenText, onProgre
   let circles: ReturnType<typeof findAvatars> = []
   if (ctx) {
     ctx.drawImage(bitmap, 0, 0)
-    circles = findAvatars(ctx.getImageData(0, 0, canvas.width, canvas.height), st.textHeight, st.words)
+    circles = findAvatars(ctx.getImageData(0, 0, canvas.width, canvas.height), st.textHeight, words)
   }
   canvas.width = 0
   const used = new Set<number>()
   for (const c of circles) {
     const r = { x: c.x - c.r, y: c.y - c.r, w: c.r * 2, h: c.r * 2 }
     // Text right before a circle on the same line means the circle is part of the text.
-    const afterText = st.words.some((w) => {
+    const afterText = words.some((w) => {
       const cy = w.y + w.h / 2
       return cy > r.y && cy < r.y + r.h && w.x + w.w > r.x - st.textHeight * 1.2 && w.x < c.x
     })
-    if (afterText) continue
+    // Initials fit inside a picture; a word that is longer or crosses the edge is message text.
+    const holdsText = words.some((w) => {
+      const cx = w.x + w.w / 2
+      const cy = w.y + w.h / 2
+      if (Math.hypot(cx - c.x, cy - c.y) > c.r) return false
+      return w.text.length > 3 || w.x < r.x || w.x + w.w > r.x + r.w
+    })
+    if (afterText || holdsText) continue
     faces.forEach((f, i) => {
       const cx = f.x + f.w / 2
       const cy = f.y + f.h / 2
