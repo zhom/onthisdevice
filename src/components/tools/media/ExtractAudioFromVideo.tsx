@@ -108,20 +108,20 @@ export default function ExtractAudioFromVideo() {
 
       if (!probe.audioCodec) {
         throw new Error(
-          'FFmpeg could not find an audio track in this file. If you are sure it has sound, switch to “Convert the audio” mode and try again.',
+          'No audio track was found in this file. If you are sure it has sound, choose “Convert the audio” and try again.',
         )
       }
 
       const target = COPY_TARGET[probe.audioCodec]
       if (!target) {
         setNote(
-          `The soundtrack is encoded with ${probe.audioCodec.toUpperCase()}, which has no standard standalone container. It was converted to ${format.toUpperCase()} instead.`,
+          `The sound uses ${probe.audioCodec.toUpperCase()}, which cannot be saved as its own file. It was converted to ${format.toUpperCase()}.`,
         )
         return buildTranscodeSpec(file)
       }
 
       setNote(
-        `Copied the original ${target.label} track without re-encoding. The samples are bit-for-bit identical to the ones in the video.`,
+        `The original ${target.label} track was copied without re-encoding.`,
       )
 
       const input = inputName(file)
@@ -146,7 +146,7 @@ export default function ExtractAudioFromVideo() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to extract its soundtrack"
-          hint="MP4, MOV, MKV, WebM or AVI. The audio can be copied out without re-encoding."
+          hint="MP4, MOV, MKV, WebM or AVI"
         />
         <EngineNotice />
       </div>
@@ -170,7 +170,7 @@ export default function ExtractAudioFromVideo() {
 
       <ToolPanel
         title="Extraction settings"
-        description="Keeping the original codec is fast and lossless. Nothing is decoded or re-encoded."
+        description="Keeping the original codec is fast and lossless."
         footer={
           <Button type="button" onClick={startJob} disabled={job.busy} className="w-full sm:w-auto">
             <FileAudio className="size-4" aria-hidden="true" />
@@ -188,8 +188,8 @@ export default function ExtractAudioFromVideo() {
           ]}
           hint={
             mode === 'copy'
-              ? `${baseName} will keep the codec the video uses: usually AAC in an .m4a file, or Opus or Vorbis in .ogg.`
-              : 'The soundtrack is decoded and re-encoded, so a little quality is lost with lossy targets.'
+              ? `${baseName} keeps the codec of the video, usually AAC in an .m4a file, or Opus or Vorbis in .ogg.`
+              : 'The sound is encoded again, so lossy formats lose a little quality.'
           }
         />
 
@@ -229,7 +229,7 @@ export default function ExtractAudioFromVideo() {
               />
               <ResultStat
                 label="Method"
-                value={mode === 'copy' && detected && COPY_TARGET[detected] ? 'Stream copy' : 'Re-encoded'}
+                value={mode === 'copy' && detected && COPY_TARGET[detected] ? 'Copied' : 'Re-encoded'}
               />
             </div>
           }

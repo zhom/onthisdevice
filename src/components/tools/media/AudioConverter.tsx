@@ -48,11 +48,11 @@ const BITRATES = [
 
 const SAMPLE_RATES = [
   { value: 'source', label: 'Keep the source sample rate' },
-  { value: '48000', label: '48 000 Hz (video, broadcast)' },
-  { value: '44100', label: '44 100 Hz (CD)' },
-  { value: '32000', label: '32 000 Hz' },
-  { value: '22050', label: '22 050 Hz (voice)' },
-  { value: '16000', label: '16 000 Hz (telephony)' },
+  { value: '48000', label: '48,000 Hz (video, broadcast)' },
+  { value: '44100', label: '44,100 Hz (CD)' },
+  { value: '32000', label: '32,000 Hz' },
+  { value: '22050', label: '22,050 Hz (voice)' },
+  { value: '16000', label: '16,000 Hz (telephone)' },
 ]
 
 const CHANNELS = [
@@ -69,7 +69,7 @@ const BIT_DEPTHS = [
 
 const FLAC_LEVELS = [
   { value: '0', label: '0 (fastest, largest)' },
-  { value: '5', label: '5 (default balance)' },
+  { value: '5', label: '5 (default)' },
   { value: '8', label: '8 (slowest, smallest)' },
 ]
 
@@ -149,7 +149,7 @@ export default function AudioConverter() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop an audio file"
-          hint="MP3, WAV, OGG, M4A, FLAC, AAC or Opus, or a video to take the audio from"
+          hint="MP3, WAV, OGG, M4A, FLAC, AAC or Opus, or a video"
         />
         <EngineNotice />
       </div>
@@ -171,7 +171,7 @@ export default function AudioConverter() {
 
       <ToolPanel
         title="Conversion settings"
-        description="Converting between two lossy formats always loses a little quality. Convert to FLAC or WAV if you plan to keep editing."
+        description="Each lossy format removes a little detail. Choose FLAC or WAV if you will edit the audio again."
         footer={
           <Button type="button" onClick={startJob} disabled={job.busy} className="w-full sm:w-auto">
             <AudioLines className="size-4" aria-hidden="true" />
@@ -201,7 +201,7 @@ export default function AudioConverter() {
               value={flacLevel}
               onChange={setFlacLevel}
               options={FLAC_LEVELS}
-              hint="Every level is lossless. A higher level uses more CPU time to save space."
+              hint="Every level is lossless. A higher level gives a smaller file and takes longer."
             />
           )}
         </div>
@@ -231,10 +231,10 @@ export default function AudioConverter() {
             />
           </div>
           <SwitchField
-            label="Normalise loudness to −16 LUFS"
+            label="Normalize loudness to −16 LUFS"
             checked={normalise}
             onChange={setNormalise}
-            hint="Applies the EBU R128 loudnorm filter. Use it for podcasts and voice recordings. Leave it off for music that is already mastered."
+            hint="For podcasts and voice recordings. Leave it off for mastered music."
           />
         </AdvancedOptions>
       </ToolPanel>
@@ -270,7 +270,7 @@ export default function AudioConverter() {
               />
               <ResultStat
                 label="Loudness"
-                value={normalise ? 'Normalised to −16 LUFS' : 'Unchanged'}
+                value={normalise ? 'Normalized to −16 LUFS' : 'Unchanged'}
               />
             </div>
           }

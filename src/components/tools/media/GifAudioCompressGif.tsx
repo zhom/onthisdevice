@@ -27,6 +27,7 @@ import {
   useTask,
 } from './_gif-audio-core'
 import type { GifMeta } from './_gif-audio-core'
+import { countOf } from '@/lib/i18n/count'
 
 export type GifMode = 'compress' | 'resize'
 
@@ -81,7 +82,7 @@ const LADDER: Step[] = [
 ]
 
 const TARGETS = [
-  { value: '0', label: 'No target (optimise only)' },
+  { value: '0', label: 'No target (optimize only)' },
   { value: '262144', label: '256 KB: forum avatars and signatures' },
   { value: '524288', label: '512 KB: most wikis and CMS uploads' },
   { value: '1048576', label: '1 MB' },
@@ -142,7 +143,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
         if (!parsed) {
           setMeta(null)
           setMetaError(
-            'That file does not look like a GIF. The header does not have the GIF signature. If the file was renamed from a PNG or WebP, convert it first.',
+            'That file is not a GIF. If it is a PNG or WebP with a .gif name, convert it first.',
           )
           return
         }
@@ -153,7 +154,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
         )
       } catch {
         setMeta(null)
-        setMetaError('This file could not be read. Try picking it again.')
+        setMetaError('This file could not be read. Choose it again.')
       }
     },
     [task],
@@ -295,7 +296,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
         // No target: a single pass with a per-clip palette is already a solid
         // win over most GIFs, which ship a generic 256-colour table.
         if (wanted <= 0) {
-          ctx.setStatus('Re-encoding with a palette built from this GIF…')
+          ctx.setStatus('Making a new palette and encoding…')
           ctx.setPercent(1)
           const blob = await encodeOnce(ffmpeg, source, stepFor(1), (fraction) =>
             ctx.setPercent(fraction * 100),
@@ -330,7 +331,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
           const step = stepFor(mid)
           const attemptNumber = done + 1
           ctx.setStatus(
-            `Attempt ${attemptNumber} of about ${budget}: trying ${step.width}×${step.height}, ${step.colors} colours`,
+            `Attempt ${attemptNumber} of about ${budget}: trying ${step.width}×${step.height}, ${step.colors} colors`,
           )
           const slot = done / budget
           ctx.setPercent(Math.min(99, slot * 100))
@@ -351,7 +352,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
         if (!best) {
           // Even the bottom rung missed. Hand back the smallest we produced so
           // the user still gets a file, and say so plainly.
-          ctx.setStatus('Target missed. Encoding the smallest option…')
+          ctx.setStatus('The target was missed. Making the smallest version…')
           const step = stepFor(LADDER.length - 1)
           const blob = await encodeOnce(ffmpeg, source, step, (fraction) =>
             ctx.setPercent(Math.min(99, 90 + fraction * 9)),
@@ -452,8 +453,8 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
         />
         <Note>
           {mode === 'compress'
-            ? 'Hitting an exact size takes several encodes. Each attempt is an FFmpeg run on your device.'
-            : 'Resizing a GIF means re-quantising every frame. This tool builds a new palette from your clip and does not reuse the source table, so small sizes stay much cleaner than with a simple scale.'}
+            ? 'The tool needs several encodes to reach a size.'
+            : 'The tool builds a new palette for the resized GIF, so small sizes stay clean.'}
         </Note>
         <EngineNotice />
       </div>
@@ -468,7 +469,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
           <p className="text-xs text-muted-foreground">
             {formatBytes(file.size)}
             {sourceSummary
-              ? ` · ${sourceSummary.dimensions} · ${sourceSummary.frames} frames · ${sourceSummary.fps.toFixed(1)} fps · ${sourceSummary.duration.toFixed(2)} s · loops ${sourceSummary.loops.toLowerCase()}`
+              ? ` · ${sourceSummary.dimensions} · ${countOf(sourceSummary.frames, 'frame', 'frames')} · ${sourceSummary.fps.toFixed(1)} fps · ${sourceSummary.duration.toFixed(2)} s · loops ${sourceSummary.loops.toLowerCase()}`
               : ''}
           </p>
         </div>
@@ -501,8 +502,8 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
           title={mode === 'compress' ? 'Target size' : 'New size'}
           description={
             mode === 'compress'
-              ? 'The tool searches a quality ladder (resolution, frame rate and palette size together) for the best-looking version that fits.'
-              : 'Width and height are kept even, so every player can play the result. The aspect ratio follows the width unless you set the height.'
+              ? 'The tool lowers resolution, frame rate and colors together until the GIF fits.'
+              : 'The height follows the width unless you set it.'
           }
           footer={
             <Button
@@ -521,7 +522,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
                 : mode === 'compress'
                   ? targetBytes > 0
                     ? `Compress to ${formatBytes(targetBytes)}`
-                    : 'Optimise this GIF'
+                    : 'Optimize this GIF'
                   : `Resize to ${outWidth || '–'} px`}
             </Button>
           }
@@ -533,7 +534,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
                 value={target}
                 onChange={setTarget}
                 options={TARGETS}
-                hint="Pick the limit that the destination enforces."
+                hint="Pick the limit of the site you will upload to."
               />
               {target === 'custom' ? (
                 <div className="space-y-1.5">
@@ -548,8 +549,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
                     onChange={(event) => setCustomKb(Number(event.target.value) || 8)}
                   />
                   <p className="text-xs text-muted-foreground">
-                    {formatBytes(Math.max(1, customKb) * 1024)}. 1 KB is 1024 bytes here, as in your file
-                    manager.
+                    {formatBytes(Math.max(1, customKb) * 1024)}. 1 KB is 1024 bytes.
                   </p>
                 </div>
               ) : (
@@ -558,7 +558,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
                   value={formatBytes(file.size)}
                   hint={
                     targetBytes > 0
-                      ? `Needs a ${Math.max(0, 100 - (targetBytes / file.size) * 100).toFixed(0)}% reduction`
+                      ? `Needs to be ${Math.max(0, 100 - (targetBytes / file.size) * 100).toFixed(0)}% smaller`
                       : 'No target set'
                   }
                 />
@@ -615,7 +615,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
                 hint={`From ${meta.width} × ${meta.height}`}
               />
               <SelectField
-                label="Colours per frame"
+                label="Colors per frame"
                 value={resizeColors}
                 onChange={setResizeColors}
                 options={[
@@ -634,7 +634,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
               value={dither}
               onChange={setDither}
               options={DITHER_OPTIONS}
-              hint="Bayer patterns compress better than error diffusion. This matters most when you aim for a byte target."
+              hint="Bayer gives a smaller file than the other patterns."
             />
             <label className="flex items-start gap-2 text-sm text-muted-foreground">
               <input
@@ -665,10 +665,10 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
         <ToolPanel
           title={
             task.result.kept
-              ? 'Already as small as it gets'
+              ? 'No smaller version found'
               : task.result.hitTarget
                 ? 'Done'
-                : 'As small as this GIF goes'
+                : 'The target was missed'
           }
         >
           {resultUrl ? (
@@ -698,33 +698,29 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
             <ResultStat
               label="Settings used"
               value={`${task.result.width}×${task.result.height}`}
-              hint={`${task.result.colors} colours${task.result.fps > 0 ? ` · ${task.result.fps.toFixed(0)} fps` : ''}`}
+              hint={`${task.result.colors} colors${task.result.fps > 0 ? ` · ${task.result.fps.toFixed(0)} fps` : ''}`}
             />
           </div>
 
           {task.result.kept ? (
             <Note>
-              Re-encoding made this GIF larger, so you get the original back, unchanged.
+              The new GIF was larger, so you get the original back.
             </Note>
           ) : null}
 
           {!task.result.hitTarget ? (
             <Note tone="warning">
-              The smallest setting on the ladder still comes out at{' '}
-              {formatBytes(task.result.blob.size)}, above your{' '}
-              {formatBytes(task.result.targetBytes)} target. A long or very detailed GIF has a
-              minimum size. Trim it shorter first, or convert it with{' '}
-              <a href="/gif-to-mp4" className="underline">
-                GIF to MP4
-              </a>
-              , which is typically five to twenty times smaller at better quality.
+              The smallest version is {formatBytes(task.result.blob.size)}, above your target of
+              {formatBytes(task.result.targetBytes)}. Trim the GIF first, or use
+              <a href="/gif-to-mp4" className="underline">GIF to MP4</a>, which is usually five to twenty times
+              smaller.
             </Note>
           ) : null}
 
           {task.result.attempts.length > 1 ? (
             <details className="rounded-lg bg-muted">
               <summary className="cursor-pointer px-3 py-2 text-sm font-medium">
-                Show the {task.result.attempts.length} encodes it tried
+                Show the attempts ({task.result.attempts.length})
               </summary>
               <div className="overflow-x-auto border-t border-border">
                 <table className="w-full text-sm">
@@ -757,7 +753,7 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
           ) : null}
 
           <p className="text-xs text-muted-foreground">
-            Finished in {formatElapsed(task.result.elapsedMs)} on this device.
+            Finished in {formatElapsed(task.result.elapsedMs)}.
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -787,5 +783,5 @@ function describe(
     step.fpsCap > 0 && source.fps > 0 && step.fpsCap < source.fps
       ? `${step.fpsCap} fps`
       : `${source.fps.toFixed(0)} fps (unchanged)`
-  return `${step.width}×${step.height} · ${step.colors} colours · ${fps}`
+  return `${step.width}×${step.height} · ${step.colors} colors · ${fps}`
 }

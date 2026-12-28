@@ -23,6 +23,7 @@ import {
   useMediaJob,
   useSourceFile,
 } from './_shared'
+import { countOf } from '@/lib/i18n/count'
 
 const ACCEPT = '.mp4,.webm,.mkv,.mov,.avi,.m4v,.mpg,.mpeg,.3gp,.ogv,video/*'
 
@@ -46,9 +47,9 @@ const WIDTHS = [
 
 const DITHERS = [
   { value: 'sierra2_4a', label: 'Sierra2 4A: good for most clips (default)' },
-  { value: 'bayer', label: 'Bayer: sharp, good for flat colours' },
+  { value: 'bayer', label: 'Bayer: sharp, good for flat colors' },
   { value: 'floyd_steinberg', label: 'Floyd–Steinberg: smooth gradients' },
-  { value: 'none', label: 'None: hard colour edges, smallest file' },
+  { value: 'none', label: 'None: hard color edges, smallest file' },
 ]
 
 const LOOPS = [
@@ -185,7 +186,7 @@ export default function VideoToGif() {
 
       <ToolPanel
         title="Choose the part to animate"
-        description="GIFs get big quickly. A few seconds at 480 px and 12 fps is a good size."
+        description="A few seconds at 480 px and 12 fps is a good size."
       >
         {duration > 0 ? (
           <TrimControls
@@ -200,8 +201,8 @@ export default function VideoToGif() {
           />
         ) : (
           <p className="text-sm text-muted-foreground">
-            The clip length is unknown, so the whole video will be converted. Read the length with
-            FFmpeg above to select a range.
+            The clip length is not known, so the whole video is converted. Read the length with FFmpeg above to
+            choose a part.
           </p>
         )}
       </ToolPanel>
@@ -221,10 +222,8 @@ export default function VideoToGif() {
         </div>
 
         <div className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
-          {frames} frames · {formatTimecode(clipLength, 2)} of animation
-          {frames > 400
-            ? '. That is a lot of frames for a GIF. Expect a file of several megabytes, or use fewer fps or a shorter clip.'
-            : '.'}
+          {countOf(frames, 'frame', 'frames')} · {formatTimecode(clipLength, 2)}
+          {frames > 400 ? '. This gives a file of several megabytes. Use fewer fps or a shorter clip.' : '.'}
         </div>
 
         <AdvancedOptions>
@@ -232,7 +231,7 @@ export default function VideoToGif() {
             label="Two-pass palette (recommended)"
             checked={twoPass}
             onChange={setTwoPass}
-            hint="Pass one builds a 256-colour palette from your clip. Pass two maps the frames onto it. The colour is much better than with the default web-safe palette, and the encode takes about twice as long."
+            hint="Builds a palette from the colors in your clip. The colors are much better, and the encode takes about twice as long."
           />
           <div className="grid gap-4 sm:grid-cols-2">
             <SelectField
@@ -241,7 +240,7 @@ export default function VideoToGif() {
               onChange={setDither}
               options={DITHERS}
               disabled={!twoPass}
-              hint={twoPass ? undefined : 'Dithering is part of the palette pass.'}
+              hint={twoPass ? undefined : 'Works only with the two-pass palette.'}
             />
             <SelectField label="Looping" value={loop} onChange={setLoop} options={LOOPS} />
           </div>

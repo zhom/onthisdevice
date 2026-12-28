@@ -8,14 +8,14 @@ import VideoRemux from '@/components/tools/media/VideoRemux.tsx'
     client:load
     from="mp4"
     target="webm"
-    hint="VP9 video and Opus audio for the web"
+    hint="VP8 video and Opus audio for the web"
   />
   <Fragment slot="explainer">
-    <h2>WebM or MP4?</h2>
+    <h2>When to use WebM</h2>
     <p>
-      WebM with VP9 is usually <strong>25–35% smaller</strong> than H.264 at the same visible quality,
-      so it suits videos on a website. VP9 takes five to ten times longer to encode, so this page
-      suits short clips.
+      Use WebM when a site or a player asks for it. This page writes VP8 video with Opus audio. The
+      file is about as large as an H.264 MP4 of the same quality, so for the smallest file keep the
+      MP4. Encoding takes about real time for 720p: a one-minute clip takes about a minute.
     </p>
 
     <h2>How to put both on a web page</h2>
@@ -34,11 +34,7 @@ import VideoRemux from '@/components/tools/media/VideoRemux.tsx'
     <div class="overflow-x-auto">
       <table>
         <thead>
-          <tr>
-            <th>Browser</th>
-            <th>VP9 in WebM</th>
-            <th>Notes</th>
-          </tr>
+          <tr> <th>Browser</th> <th>WebM</th> <th>Notes</th> </tr>
         </thead>
         <tbody>
           <tr>
@@ -68,7 +64,7 @@ import VideoRemux from '@/components/tools/media/VideoRemux.tsx'
 
     <h2>Quality and file size</h2>
     <p>
-      The three presets are VP9 CRF 26 (high), 33 (balanced) and 40 (small). The final size is not
+      The three presets are VP8 CRF 6 (high), 10 (balanced) and 20 (small). The final size is not
       known before the encode ends. To make the file smaller, <a href="/resize-video">resize the
       video</a> first: half the width and height removes about three quarters of the pixels. For an
       MP4 at a set quality, use <a href="/compress-video">compress video</a>.

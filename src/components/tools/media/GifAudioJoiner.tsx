@@ -224,12 +224,12 @@ export default function GifAudioJoiner() {
       setAddError(null)
       const room = MAX_TRACKS - tracksRef.current.length
       if (room <= 0) {
-        setAddError(`This joiner takes ${MAX_TRACKS} tracks at a time.`)
+        setAddError(`The limit is ${MAX_TRACKS} tracks.`)
         return
       }
       const accepted = files.slice(0, room)
       if (files.length > accepted.length)
-        setAddError(`Added the first ${room} files. The limit is ${MAX_TRACKS} tracks.`)
+        setAddError(`Added ${countOf(room, 'file', 'files')}. The limit is ${MAX_TRACKS} tracks.`)
 
       const next: Track[] = accepted.map((file) => ({
         id: `${file.name}-${file.size}-${Math.random().toString(36).slice(2, 8)}`,
@@ -306,7 +306,7 @@ export default function GifAudioJoiner() {
     }
     if (crossfadeSec > 0 && trimmed.some((value) => value > 0 && value <= crossfadeSec)) {
       task.fail(
-        `One of your tracks is shorter than the ${crossfadeSec} s crossfade. Shorten the crossfade or trim less.`,
+        `One track is shorter than the ${crossfadeSec} s crossfade. Choose a shorter crossfade or trim less.`,
       )
       return
     }
@@ -354,7 +354,7 @@ export default function GifAudioJoiner() {
             },
           )
         } else {
-          ctx.setStatus('Mixing and encoding…')
+          ctx.setStatus('Joining and encoding…')
           const args: string[] = []
           for (const name of names) args.push('-i', name)
 
@@ -433,8 +433,7 @@ export default function GifAudioJoiner() {
           icon={ListMusic}
         />
         <Note>
-          The browser’s Web Audio decoder draws the waveforms, so you can trim before you join.
-          FFmpeg joins up to {MAX_TRACKS} tracks in this tab, with no length limit.
+          You can join up to {MAX_TRACKS} tracks.
         </Note>
         <EngineNotice />
       </div>
@@ -445,12 +444,12 @@ export default function GifAudioJoiner() {
     <div className="space-y-4">
       <ToolPanel
         title={`${countOf(summary.count, 'track', 'tracks')} · ${formatTimecode(summary.total)} total`}
-        description="Tracks play in the order below. Use the arrows to reorder and the handles to trim each one."
+        description="Use the arrows to change the order and the handles to trim a track."
         footer={
           <div className="flex w-full flex-wrap gap-2">
             <Button type="button" onClick={join} disabled={task.busy || tracks.length < 2}>
               <Combine className="size-4" aria-hidden="true" />
-              {task.busy ? 'Joining…' : `Join ${tracks.length} tracks`}
+              {task.busy ? 'Joining…' : `Join ${countOf(tracks.length, 'track', 'tracks')}`}
             </Button>
             <Button
               type="button"
@@ -568,7 +567,7 @@ export default function GifAudioJoiner() {
             value={crossfade}
             onChange={setCrossfade}
             options={CROSSFADES}
-            hint="A crossfade overlaps neighbouring tracks, so the total gets shorter by the fade length each time."
+            hint="Tracks overlap by this time, so the total gets shorter."
             disabled={task.busy}
           />
           <SelectField
@@ -579,7 +578,7 @@ export default function GifAudioJoiner() {
             disabled={task.busy || canStreamCopy}
             hint={
               canStreamCopy
-                ? 'Your files share one format and need no trimming, so they are joined without re-encoding. The audio stays bit-identical.'
+                ? 'Your files have the same format, so they are joined without re-encoding.'
                 : undefined
             }
           />
@@ -599,8 +598,8 @@ export default function GifAudioJoiner() {
 
         <Note>
           {canStreamCopy
-            ? 'Lossless path: with identical containers, no trims and no crossfade, FFmpeg copies the audio packets as they are. Nothing is re-encoded.'
-            : 'Re-encode path: mixed formats, a trim or a crossfade need decoding, so all tracks are converted to 44.1 kHz stereo and encoded once.'}
+            ? 'The audio is copied without loss.'
+            : 'Different formats, a trim or a crossfade need a new encode, as 44.1 kHz stereo.'}
         </Note>
       </ToolPanel>
 
@@ -617,12 +616,12 @@ export default function GifAudioJoiner() {
               label="Length"
               value={formatTimecode(task.result.durationSec)}
               emphasis
-              hint={`${task.result.trackCount} tracks joined`}
+              hint={`${countOf(task.result.trackCount, 'track', 'tracks')} joined`}
             />
             <ResultStat
               label="File size"
               value={formatBytes(task.result.blob.size)}
-              hint={`Inputs totalled ${formatBytes(task.result.inputBytes)}`}
+              hint={`All input files: ${formatBytes(task.result.inputBytes)}`}
             />
             <ResultStat
               label="Method"
@@ -637,7 +636,7 @@ export default function GifAudioJoiner() {
               label="Download the joined file"
             />
             <Button type="button" variant="outline" onClick={() => task.reset()}>
-              Adjust and re-join
+              Change settings
             </Button>
           </div>
         </ToolPanel>

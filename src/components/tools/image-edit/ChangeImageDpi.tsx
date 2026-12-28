@@ -86,13 +86,13 @@ export default function ChangeImageDpi() {
       if (density.x) setDpi(density.x)
       setStatus(
         container === 'other'
-          ? `${next.name} is not a JPEG or PNG. DPI can only be written into those two containers. Convert it first.`
+          ? `${next.name} is not a JPEG or PNG. Convert it first, because other formats have no DPI value.`
           : density.x
-            ? `${next.name} declares ${density.x} DPI (${density.source}).`
-            : `${next.name} carries no DPI tag at all, so print software assumes 72 DPI.`,
+            ? `${next.name} is set to ${density.x} DPI (${density.source}).`
+            : `${next.name} has no DPI value, so print software assumes 72 DPI.`,
       )
     } catch (err) {
-      setError(photoError(err, 'That image could not be opened.'))
+      setError(photoError(err, 'That image could not be opened. Try a JPG or PNG copy.'))
     }
   }, [])
 
@@ -131,7 +131,7 @@ export default function ChangeImageDpi() {
       const container = detectContainer(bytes)
       if (container === 'other') {
         throw new Error(
-          'Only JPEG and PNG carry a DPI field. Convert this image to JPG or PNG first, then set the DPI.',
+          'Only JPEG and PNG have a DPI value. Convert this image to JPG or PNG first.',
         )
       }
       const patched =
@@ -145,13 +145,13 @@ export default function ChangeImageDpi() {
         name,
         note:
           container === 'jpeg'
-            ? 'JFIF density fields rewritten (and the EXIF resolution tags too, when present). Not one pixel was re-encoded.'
-            : 'pHYs chunk written with a fresh CRC. The image data is byte-identical to your original.',
+            ? 'Only the DPI values in the file header changed. The image data is the same.'
+            : 'Only the DPI value in the file header changed. The image data is the same.',
       })
-      setStatus(`Set to ${dpi} DPI (${formatBytes(blob.size)}). Pixels untouched.`)
+      setStatus(`Set to ${dpi} DPI (${formatBytes(blob.size)}).`)
       downloadBlob(blob, name)
     } catch (err) {
-      setError(photoError(err, 'Could not write the DPI tag.'))
+      setError(photoError(err, 'The DPI could not be set. Try a JPG or PNG copy.'))
     } finally {
       setBusy(false)
     }
@@ -161,7 +161,7 @@ export default function ChangeImageDpi() {
     if (!file) return
     setBusy(true)
     setError(null)
-    setStatus('Resampling with a Lanczos3 filter…')
+    setStatus('Resizing the image…')
     try {
       await nextFrame()
       const decoded = await decodePhoto(file)
@@ -179,12 +179,12 @@ export default function ChangeImageDpi() {
       setOutput({
         blob,
         name,
-        note: `Resampled to ${resized.width} × ${resized.height} px and tagged ${dpi} DPI, which prints at exactly ${physWidth} × ${physHeight} ${unit}.`,
+        note: `Resized to ${resized.width} × ${resized.height} px and set to ${dpi} DPI. It prints at ${physWidth} × ${physHeight} ${unit}.`,
       })
-      setStatus(`Resampled to ${resized.width}×${resized.height} px (${formatBytes(blob.size)}).`)
+      setStatus(`Resized to ${resized.width}×${resized.height} px (${formatBytes(blob.size)}).`)
       downloadBlob(blob, name)
     } catch (err) {
-      setError(photoError(err, 'Resampling failed.'))
+      setError(photoError(err, 'The image could not be resized. Try a smaller size.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -213,7 +213,7 @@ export default function ChangeImageDpi() {
           onFiles={onFiles}
           maxSizeMb={200}
           title="Drop a JPG or PNG"
-          hint="The DPI value is a field in the file header. Your browser changes those bytes"
+          hint="or click to browse"
         />
       )}
 
@@ -236,34 +236,34 @@ export default function ChangeImageDpi() {
                   <ResultStat
                     label="DPI in the file"
                     value={info?.x ? `${info.x}` : 'Not set'}
-                    hint={info?.x ? `read from ${info.source}` : 'print software will assume 72'}
+                    hint={info?.x ? `read from ${info.source}` : 'print software assumes 72'}
                   />
                   <ResultStat
-                    label={`Prints today (${unit})`}
+                    label={`Print size now (${unit})`}
                     value={printNow ? `${printNow.w.toFixed(2)} × ${printNow.h.toFixed(2)}` : '–'}
                     hint={`at ${currentDpi} DPI`}
                   />
                   <ResultStat
-                    label={`Prints at ${dpi} DPI`}
+                    label={`Print size at ${dpi} DPI`}
                     value={printNext ? `${printNext.w.toFixed(2)} × ${printNext.h.toFixed(2)}` : '–'}
-                    hint="same pixels, different label"
+                    hint="same pixels"
                     emphasis
                   />
                 </div>
               </div>
             </ToolPanel>
 
-            <ToolPanel title="Pixels ↔ physical size at the chosen DPI">
+            <ToolPanel title="Print sizes">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[24rem] text-sm">
                   <caption className="sr-only">
-                    How this image's pixel dimensions translate to print size at common resolutions
+                    Print size of this image at common resolutions
                   </caption>
                   <thead>
                     <tr className="text-start text-xs text-muted-foreground">
                       <th scope="col" className="py-1.5 pe-3">DPI</th>
                       <th scope="col" className="py-1.5 pe-3">Inches</th>
-                      <th scope="col" className="py-1.5 pe-3">Centimetres</th>
+                      <th scope="col" className="py-1.5 pe-3">Centimeters</th>
                       <th scope="col" className="py-1.5">Typical use</th>
                     </tr>
                   </thead>
@@ -334,10 +334,8 @@ export default function ChangeImageDpi() {
                 </div>
 
                 <p className="rounded-md bg-muted p-3 text-xs text-muted-foreground">
-                  <Ruler className="me-1 inline size-3.5" aria-hidden="true" />
-                  Nothing is re-encoded: we rewrite the density field in the header, so the image
-                  quality, the pixel count and even the JPEG coefficients stay byte-for-byte
-                  identical.
+                  <Ruler className="me-1 inline size-3.5" aria-hidden="true" /> Changes only the DPI value in
+                  the file header. The image data stays the same.
                 </p>
 
                 <Button size="lg" className="w-full" onClick={applyMetadataOnly} disabled={busy}>
@@ -355,8 +353,8 @@ export default function ChangeImageDpi() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="in">Inches</SelectItem>
-                      <SelectItem value="cm">Centimetres</SelectItem>
-                      <SelectItem value="mm">Millimetres</SelectItem>
+                      <SelectItem value="cm">Centimeters</SelectItem>
+                      <SelectItem value="mm">Millimeters</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -412,8 +410,8 @@ export default function ChangeImageDpi() {
                   {physWidth} {unit} × {dpi} DPI = <strong>{resampleTarget.w} px</strong> wide, and{' '}
                   {physHeight} {unit} × {dpi} DPI = <strong>{resampleTarget.h} px</strong> tall.
                   {resampleTarget.w > size.w
-                    ? ' That is larger than your original, so pixels will be invented by interpolation, and the print will look softer.'
-                    : ' That is a downscale, which is safe and usually looks sharper in print.'}
+                    ? ' This is larger than your image, so the print looks softer.'
+                    : ' This is smaller than your image, which keeps the print sharp.'}
                 </p>
 
                 <Button size="lg" className="w-full" onClick={applyResample} disabled={busy}>

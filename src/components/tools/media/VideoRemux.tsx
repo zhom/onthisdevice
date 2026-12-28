@@ -43,7 +43,7 @@ export interface VideoRemuxProps {
 }
 
 const MODE_OPTIONS = [
-  { value: 'auto', label: 'Auto: copy the streams when possible (recommended)' },
+  { value: 'auto', label: 'Auto: copy when possible (recommended)' },
   { value: 'encode', label: 'Always re-encode (H.264/VP8)' },
 ]
 
@@ -102,7 +102,7 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
       setProbe(result)
       if (!result.videoCodec && !result.audioCodec)
         setInspectError(
-          'FFmpeg could not identify any audio or video stream in this file. It may be corrupt, or not a media file at all.',
+          'No audio or video was found in this file. It may be damaged.',
         )
     } catch (error) {
       setInspectError(
@@ -127,8 +127,8 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
 
       if (!info.videoCodec && !info.audioCodec)
         throw new Error(
-          'FFmpeg found no audio or video stream in this file, so there is nothing to convert. ' +
-            'The file is most likely corrupt or incomplete.',
+          'This file has no audio or video, so there is nothing to convert. ' +
+            'It may be damaged or incomplete.',
         )
 
       const next = planConversion({
@@ -185,8 +185,8 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
         title={`Convert to ${label}`}
         description={
           mode === 'auto'
-            ? 'Auto mode inspects the streams first and copies them across untouched whenever the target container can hold them.'
-            : 'Every frame will be decoded and re-compressed, even if a straight copy was possible.'
+            ? 'Auto copies video and sound that the new format can hold, without re-encoding.'
+            : 'Every frame is encoded again.'
         }
         footer={
           <div className="flex w-full flex-wrap items-center gap-2">
@@ -202,7 +202,7 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
                 disabled={job.busy || inspecting}
               >
                 <Search className="size-4" aria-hidden="true" />
-                {inspecting ? 'Reading the streams…' : 'Check what is inside first'}
+                {inspecting ? 'Reading the file…' : 'Check what is inside first'}
               </Button>
             ) : null}
           </div>
@@ -216,16 +216,16 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
             options={MODE_OPTIONS}
             hint={
               mode === 'auto'
-                ? 'A copy is instant and lossless. Re-encoding only happens when it has to.'
-                : 'Use this if a player still refuses the copied file.'
+                ? 'A copy takes seconds and is lossless.'
+                : 'Use this if a player refuses the copied file.'
             }
           />
           <SelectField
-            label="Quality if it has to re-encode"
+            label="Quality for a re-encode"
             value={quality}
             onChange={(value) => setQuality(value as QualityKey)}
             options={QUALITY_OPTIONS}
-            hint={`CRF ${crfFor(target, quality)}. Lower means better quality and a bigger file.`}
+            hint={`CRF ${crfFor(target, quality)}. A lower value gives better quality and a larger file.`}
           />
         </div>
 
@@ -236,13 +236,12 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
               value={preset}
               onChange={setPreset}
               options={X264_SPEED_OPTIONS}
-              hint="Only used on the re-encode path. Slower presets give a smaller file at the same quality."
+              hint="Used only for a re-encode. Slower gives a smaller file."
             />
           </AdvancedOptions>
         ) : (
           <p className="text-sm text-muted-foreground">
-            WebM output is re-encoded to VP8, which runs at roughly real time for 720p here. Long
-            clips take about as long as they play.
+            WebM is encoded as VP8, at about real time for 720p.
           </p>
         )}
 
@@ -254,7 +253,7 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
 
         {inspecting ? (
           <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-            Asking FFmpeg what is inside the file…
+            Reading what is inside the file…
           </p>
         ) : null}
 
@@ -322,16 +321,14 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
           <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-foreground">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span>
-              This file is {formatBytes(file.size)}. The browser gives WebAssembly about 2 GB of
-              working memory and both the input and the output live in it, so very large files need
-              desktop Chrome or Edge with plenty of free RAM. A stream copy is far more forgiving than
-              a re-encode here.
+              This file is {formatBytes(file.size)}. The browser has about 2 GB of memory for the input and the
+              output, so use a desktop browser and close other tabs. A copy needs less memory than a re-encode.
             </span>
           </p>
         ) : null}
       </ToolPanel>
 
-      <JobStatus job={job} label={plan?.lossless ? 'Copying streams' : 'Converting'} />
+      <JobStatus job={job} label={plan?.lossless ? 'Copying without re-encoding' : 'Converting'} />
       <JobError job={job} onRetry={start} />
 
       {job.result ? (

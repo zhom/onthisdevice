@@ -54,7 +54,7 @@ const AUDIO_OPTIONS = [
   { value: '128', label: 'AAC 128 kbps (recommended)' },
   { value: '96', label: 'AAC 96 kbps' },
   { value: '64', label: 'AAC 64 kbps (speech)' },
-  { value: 'copy', label: 'Copy the original audio (only if it is AAC/MP3)' },
+  { value: 'copy', label: 'Copy the original audio (only AAC or MP3)' },
   { value: 'none', label: 'Remove the audio' },
 ]
 
@@ -148,7 +148,7 @@ export default function CompressVideo() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to compress"
-          hint="The video is re-encoded with H.264."
+          hint="MP4, MOV, MKV, WebM and more"
         />
         <EngineNotice />
       </div>
@@ -177,7 +177,7 @@ export default function CompressVideo() {
 
       <ToolPanel
         title="Compression settings"
-        description="CRF is a constant-quality target: every frame gets exactly as many bits as it needs."
+        description="A higher CRF gives a smaller file and less detail."
         footer={
           <Button type="button" onClick={startJob} disabled={job.busy} className="w-full sm:w-auto">
             <Shrink className="size-4" aria-hidden="true" />
@@ -200,7 +200,7 @@ export default function CompressVideo() {
             options={RESOLUTIONS}
             hint={
               resolution === 'source'
-                ? 'Halving the resolution saves far more than any CRF change.'
+                ? 'A lower resolution saves more than a higher CRF.'
                 : `Output ≈ ${outWidth}×${outHeight}`
             }
           />
@@ -213,7 +213,7 @@ export default function CompressVideo() {
             min={16}
             max={40}
             onChange={setCustomCrf}
-            hint="18 is visually lossless, 23 is the x264 default, above 30 gets blocky."
+            hint="18 looks the same as the source, 23 is the usual value, and above 30 you see blocks."
           />
         ) : null}
 
@@ -222,7 +222,7 @@ export default function CompressVideo() {
           <ResultStat
             label="Estimated output"
             value={estimatedBytes > 0 ? `≈ ${formatBytes(estimatedBytes)}` : '–'}
-            hint="Estimate only. The real size depends on how much motion the video has."
+            hint="The real size depends on how much moves in the video."
             emphasis
           />
           <ResultStat
@@ -238,7 +238,7 @@ export default function CompressVideo() {
               value={speed}
               onChange={setSpeed}
               options={SPEEDS.map((value) => ({ value, label: value }))}
-              hint="Slower = smaller file at the same quality, but browser encoding is already CPU-bound."
+              hint="Slower gives a smaller file at the same quality."
             />
             <SelectField label="Audio" value={audio} onChange={setAudio} options={AUDIO_OPTIONS} />
           </div>

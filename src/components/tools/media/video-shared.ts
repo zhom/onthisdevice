@@ -198,30 +198,26 @@ export function planConversion(options: PlanOptions): ConversionPlan {
   let detail: string
 
   if (video === 'copy' && audio !== 'encode') {
-    headline = `Remux: copying the streams into ${label}`
+    headline = `Copying into ${label}`
     detail =
-      `The video is already ${vName}` +
-      (hasAudio ? ` and the audio is already ${aName}` : ' and there is no audio track') +
-      `, both of which ${label} accepts. The compressed data is copied across untouched, so this ` +
-      'finishes in seconds and the picture is bit-for-bit identical to the original. Nothing is re-compressed.'
+      (hasAudio
+        ? `${label} can hold the ${vName} video and the ${aName} audio.`
+        : `${label} can hold the ${vName} video. The file has no audio.`) +
+      ' The data is copied without re-encoding, so this takes seconds and the quality is unchanged.'
   } else if (video === 'copy' && audio === 'encode') {
-    headline = `Remux the video, re-encode the audio`
+    headline = `Copying the video, encoding the audio`
     detail =
-      `The ${vName} video is copied across untouched, with no quality loss, but ${label} cannot carry ` +
-      `${aName} audio, so only the soundtrack is re-encoded (to ${target === 'webm' ? 'Opus 128 kbps' : 'AAC 160 kbps'}). ` +
-      'That is fast and inaudible in practice.'
+      `The ${vName} video is copied without loss. ${label} cannot hold ${aName} audio, so the sound is encoded as ${target === 'webm' ? 'Opus 128 kbps' : 'AAC 160 kbps'}.`
   } else if (video === 'encode') {
-    headline = `Transcode: re-encoding the video to ${target === 'webm' ? 'VP8' : 'H.264'}`
+    headline = `Encoding the video as ${target === 'webm' ? 'VP8' : 'H.264'}`
     detail = forceEncode
-      ? `You asked for a full re-encode, so every frame is decoded and re-compressed at CRF ${crf}${
+      ? `You asked for a full re-encode, so every frame is encoded again at CRF ${crf}${
           target === 'webm' ? '' : ` with the “${preset}” speed preset`
         }.`
-      : `${vName} cannot be stored in a ${label} file, so every frame has to be decoded and re-compressed ` +
-        `(CRF ${crf}${target === 'webm' ? '' : `, preset “${preset}”`}). This is the slow path: expect roughly ` +
-        'real-time on a laptop, and a small, unavoidable loss of quality.'
+      : `${label} cannot hold ${vName}, so every frame is encoded again (CRF ${crf}${target === 'webm' ? '' : `, preset “${preset}”`}). Expect about real time on a laptop and a small loss of quality.`
   } else {
     headline = 'Audio-only file'
-    detail = 'This file has no video stream, so only the audio track is written to the output.'
+    detail = 'This file has no video, so only the audio is saved.'
   }
 
   return { video, audio, args, headline, detail, lossless: video === 'copy' }
@@ -237,7 +233,7 @@ export function estimateSeconds(durationSec: number, lossless: boolean): number 
 /** "about 4 seconds" / "about 3 minutes" — deliberately vague, never a promise. */
 export function humanizeSeconds(seconds: number): string {
   if (seconds <= 0) return 'a moment'
-  if (seconds < 60) return `about ${Math.max(1, Math.round(seconds))} seconds`
+  if (seconds < 60) return `about ${countOf(Math.max(1, Math.round(seconds)), 'second', 'seconds')}`
   const minutes = Math.round(seconds / 60)
   if (minutes < 60) return `about ${countOf(minutes, 'minute', 'minutes')}`
   const hours = (minutes / 60).toFixed(1)
@@ -269,9 +265,9 @@ export function atempoChain(speed: number): number[] {
 export const VIDEO_ACCEPT = '.mp4,.mov,.m4v,.mkv,.webm,.avi,.mpg,.mpeg,.3gp,.ogv,.ts,.flv,video/*'
 
 export const X264_SPEED_OPTIONS = [
-  { value: 'ultrafast', label: 'ultrafast (quickest, biggest file)' },
+  { value: 'ultrafast', label: 'ultrafast (fastest, largest file)' },
   { value: 'superfast', label: 'superfast' },
-  { value: 'veryfast', label: 'veryfast (recommended in the browser)' },
+  { value: 'veryfast', label: 'veryfast (recommended)' },
   { value: 'faster', label: 'faster' },
   { value: 'fast', label: 'fast' },
   { value: 'medium', label: 'medium (slowest, smallest file)' },

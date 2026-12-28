@@ -48,23 +48,23 @@ export function describeCaptureError(error: unknown, kind: CaptureKind): string 
   switch (name) {
     case 'NotAllowedError':
     case 'SecurityError':
-      return `Your browser blocked access to the ${device}. Click the padlock or camera icon in the address bar, set ${device} access to “Allow”, then reload this page. The permission is granted to this site only and nothing is recorded until you press record.`
+      return `Your browser blocks the ${device}. Click the icon in the address bar, allow the ${device}, then reload this page.`
     case 'NotFoundError':
     case 'OverconstrainedError':
-      return `No ${device} was found. Check that it is plugged in and enabled. On a laptop, also check for a hardware mute switch or a privacy shutter. Then press “Try again”.`
+      return `No ${device} was found. Check that it is connected and switched on, then press “Try again”.`
     case 'NotReadableError':
     case 'AbortError':
-      return `The ${device} was found but another program is holding it. Close Zoom, Teams, Discord, OBS or any other tab using the ${device}, then try again.`
+      return `Another program uses the ${device}. Close Zoom, Teams, Discord, OBS or other tabs that use it, then try again.`
     case 'TypeError':
-      return `This page needs a secure connection (HTTPS) to use the ${device}. Open it over https:// and try again.`
+      return `The ${device} works only on a secure page. Open this page with https:// and try again.`
     default:
       break
   }
 
   if (typeof navigator !== 'undefined' && !navigator.mediaDevices)
-    return `This browser does not expose the ${device} API. Use a current version of Chrome, Edge, Firefox or Safari.`
+    return `This browser cannot use the ${device}. Use a current version of Chrome, Edge, Firefox or Safari.`
 
-  return `Could not open the ${device}. ${error instanceof Error ? error.message : 'Unknown error.'}`
+  return `The ${device} could not be opened. ${error instanceof Error ? error.message : 'Reload the page and try again.'}`
 }
 
 /* ------------------------------------------------------------------ *

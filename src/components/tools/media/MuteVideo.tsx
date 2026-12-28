@@ -95,7 +95,7 @@ export default function MuteVideo() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to remove its sound"
-          hint="The picture is copied without re-encoding, so there is no quality loss"
+          hint="MP4, MOV, MKV, WebM or AVI"
         />
         <EngineNotice />
       </div>
@@ -121,8 +121,8 @@ export default function MuteVideo() {
         title="Remove the audio track"
         description={
           canCopy
-            ? 'The video stream is copied bit for bit and only the audio track is dropped, so this finishes in seconds and the picture is identical to the original.'
-            : 'This container cannot be rewritten without re-encoding, so the video is re-encoded to MP4 (H.264, CRF 20).'
+            ? 'The video is copied without re-encoding, so the picture is unchanged.'
+            : 'This format cannot be copied, so the video is encoded again as MP4 (H.264, CRF 20).'
         }
         footer={
           <Button
@@ -141,13 +141,13 @@ export default function MuteVideo() {
             label="Also strip metadata"
             checked={stripMetadata}
             onChange={setStripMetadata}
-            hint="Drops titles, comments, creation dates and any location tags the camera wrote."
+            hint="Removes titles, comments, dates and location tags."
           />
           <SwitchField
             label="Re-encode instead of copying"
             checked={forceEncode}
             onChange={setForceEncode}
-            hint="Only needed if the copied file will not play in your target app. Slower, and the picture is re-compressed."
+            hint="Slower, with a small loss. Use it only if the copied file does not play."
           />
         </div>
         <p className="text-sm text-muted-foreground">
@@ -155,12 +155,11 @@ export default function MuteVideo() {
         </p>
       </ToolPanel>
 
-      <JobStatus job={job} label={canCopy ? 'Rewriting the container' : 'Re-encoding video'} />
+      <JobStatus job={job} label={canCopy ? 'Removing the sound' : 'Re-encoding video'} />
       <JobError job={job} onRetry={() => startJob(true)} />
       {job.phase === 'error' && canCopy ? (
         <p className="text-sm text-muted-foreground">
-          Retrying will re-encode the video to MP4, which works even when the original container
-          refuses a plain stream copy.
+          Try again to encode the video as MP4, which works with every format.
         </p>
       ) : null}
 
@@ -178,9 +177,9 @@ export default function MuteVideo() {
             <div className="grid gap-3 sm:grid-cols-2">
               <ResultStat
                 label="Method"
-                value={canCopy ? 'Stream copy (no quality loss)' : 'Re-encoded H.264'}
+                value={canCopy ? 'Copied, no quality loss' : 'Re-encoded H.264'}
               />
-              <ResultStat label="Metadata" value={stripMetadata ? 'Removed' : 'Preserved'} />
+              <ResultStat label="Metadata" value={stripMetadata ? 'Removed' : 'Kept'} />
             </div>
           }
         />

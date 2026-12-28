@@ -44,7 +44,7 @@ const TURNS: { value: Turn; label: string; transpose: string[]; degrees: number 
 const FLIPS: { value: Flip; label: string; filter: string; transform: string }[] = [
   {
     value: 'h',
-    label: 'Mirror horizontally (un-mirror a selfie or webcam clip)',
+    label: 'Mirror horizontally (fixes a mirrored selfie or webcam clip)',
     filter: 'hflip',
     transform: 'scaleX(-1)',
   },
@@ -204,8 +204,7 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
             </div>
           </div>
           <p className="text-center text-xs text-muted-foreground">
-            Live preview on the player only. Press the button below to write the change into the
-            video.
+            Preview only. Press the button below to save the change.
           </p>
         </div>
       ) : null}
@@ -214,8 +213,8 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
         title={mode === 'rotate' ? 'Rotation' : 'Mirror and flip'}
         description={
           mode === 'rotate'
-            ? 'Phones record every clip in landscape and add a rotation flag. Sometimes an app ignores that flag. There are two ways to fix it.'
-            : 'Flipping always redraws every frame, so the result is a new H.264 MP4.'
+            ? 'Changing the rotation flag is fast and lossless. If a program ignores the flag, write the rotation into the pixels.'
+            : 'The video is encoded again as an H.264 MP4.'
         }
         footer={
           <Button type="button" onClick={start} disabled={job.busy}>
@@ -256,15 +255,15 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
                 {
                   value: 'metadata',
                   label: metadataPossible
-                    ? 'Rotate the flag (fast, lossless)'
-                    : 'Rotate the flag (not supported by this container)',
+                    ? 'Change the rotation flag (fast, lossless)'
+                    : 'Change the rotation flag (not possible for this format)',
                 },
-                { value: 'bake', label: 'Bake it into the pixels (slower, works everywhere)' },
+                { value: 'bake', label: 'Write it into the pixels (slower, works everywhere)' },
               ]}
               hint={
                 usingMetadata
-                  ? 'The streams are copied bit-for-bit and only the display flag changes. Seconds, even for a 2 GB file.'
-                  : 'Every frame is decoded, turned and re-encoded as H.264.'
+                  ? 'The video is copied, and only the flag changes. This takes seconds.'
+                  : 'Every frame is turned and encoded again as H.264.'
               }
               disabled={job.busy}
             />
@@ -275,9 +274,9 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
           <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-foreground">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span>
-              A rotation flag only exists in MP4, MOV and 3GP files. This is a{' '}
-              <span className="font-mono">.{extension || 'unknown'}</span> file, so the rotation will
-              be baked into the pixels instead and the result will be an MP4.
+              Only MP4, MOV and 3GP files have a rotation flag. For this
+              <span className="font-mono">.{extension || 'unknown'}</span> file, the rotation is written into
+              the pixels, and you get an MP4.
             </span>
           </p>
         ) : null}
@@ -286,9 +285,8 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
           <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-muted-foreground">
             <Zap className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
             <span>
-              Stream copy: no frame is re-compressed, so the file is ready in seconds and the picture
-              quality does not change. Some old players and upload forms ignore the flag. If that
-              happens, switch to “bake it into the pixels”.
+              The picture quality does not change. If a player still shows the video sideways, choose “write it
+              into the pixels”.
             </span>
           </p>
         ) : null}
@@ -316,7 +314,7 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
                 value={quality}
                 onChange={(value) => setQuality(value as QualityKey)}
                 options={QUALITY_OPTIONS}
-                hint={`CRF ${crfFor('mp4', quality)}. Lower keeps more detail.`}
+                hint={`CRF ${crfFor('mp4', quality)}. A lower value keeps more detail.`}
               />
               <SelectField
                 label="Encoder speed preset"
@@ -329,7 +327,7 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
         ) : null}
       </ToolPanel>
 
-      <JobStatus job={job} label={usingMetadata ? 'Rewriting the container' : 'Re-encoding'} />
+      <JobStatus job={job} label={usingMetadata ? 'Changing the rotation flag' : 'Re-encoding'} />
       <JobError job={job} onRetry={start} />
 
       {job.result ? (
@@ -342,8 +340,8 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
           note={
             <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
               {usingMetadata
-                ? 'Only the rotation flag changed. The audio and video data are byte-for-byte the originals. If a player still shows it sideways, run it again with “bake it into the pixels”.'
-                : 'The rotation is now part of the picture itself, so every player and every upload form will show it the right way up.'}
+                ? 'Only the rotation flag changed. If a player still shows the video sideways, run it again with “write it into the pixels”.'
+                : 'The rotation is now part of the picture, so every player shows it correctly.'}
             </p>
           }
         />

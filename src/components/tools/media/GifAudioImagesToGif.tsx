@@ -71,10 +71,10 @@ const DITHER_OPTIONS = [
 ]
 
 const COLOR_OPTIONS = [
-  { value: '256', label: '256 colours (maximum quality)' },
-  { value: '128', label: '128 colours' },
-  { value: '64', label: '64 colours (much smaller)' },
-  { value: '32', label: '32 colours (poster or pixel-art look)' },
+  { value: '256', label: '256 colors (maximum quality)' },
+  { value: '128', label: '128 colors' },
+  { value: '64', label: '64 colors (much smaller)' },
+  { value: '32', label: '32 colors (poster or pixel-art look)' },
 ]
 
 const LOOP_OPTIONS = [
@@ -93,7 +93,7 @@ const FIT_OPTIONS = [
 const BACKGROUNDS = [
   { value: '#ffffff', label: 'White' },
   { value: '#000000', label: 'Black' },
-  { value: '#f1f5f9', label: 'Light grey' },
+  { value: '#f1f5f9', label: 'Light gray' },
   { value: '#1e293b', label: 'Dark slate' },
 ]
 
@@ -139,7 +139,7 @@ export default function GifAudioImagesToGif() {
       setAddError(null)
       const room = MAX_FRAMES - framesRef.current.length
       if (room <= 0) {
-        setAddError(`This tool holds ${MAX_FRAMES} frames at a time. Remove some first.`)
+        setAddError(`The limit is ${MAX_FRAMES} frames. Remove some first.`)
         return
       }
       const accepted = files.slice(0, room)
@@ -167,10 +167,10 @@ export default function GifAudioImagesToGif() {
 
       if (failed.length > 0)
         setAddError(
-          `Could not read ${failed.length === 1 ? failed[0] : `${failed.length} files`}. Animated GIFs, PNG, JPEG, WebP and BMP still images all work.`,
+          `Could not read ${failed.length === 1 ? failed[0] : countOf(failed.length, 'file', 'files')}. Use PNG, JPEG, WebP, BMP or GIF images.`,
         )
       else if (files.length > accepted.length)
-        setAddError(`Only the first ${room} images were added. The limit is ${MAX_FRAMES} frames.`)
+        setAddError(`Added ${countOf(room, 'image', 'images')}. The limit is ${MAX_FRAMES} frames.`)
 
       if (next.length === 0) return
 
@@ -274,7 +274,7 @@ export default function GifAudioImagesToGif() {
     }
     if (outWidth * outHeight > 4_000_000) {
       task.fail(
-        'That output size is over 4 megapixels per frame. GIF stores every frame in full, so a GIF this large will be very big. Use 800 px wide or less.',
+        'That size is over 4 megapixels per frame, which gives a very large GIF. Use a width of 800 px or less.',
       )
       return
     }
@@ -289,7 +289,7 @@ export default function GifAudioImagesToGif() {
       canvas.width = outWidth
       canvas.height = outHeight
       const context = canvas.getContext('2d', { alpha: false })
-      if (!context) throw new Error('This browser did not give us a 2D canvas to draw frames on.')
+      if (!context) throw new Error('Your browser blocked canvas drawing, so the frames cannot be made.')
 
       const written: string[] = []
       const temps = ['palette.png', 'list.txt', 'out.gif']
@@ -335,7 +335,7 @@ export default function GifAudioImagesToGif() {
         }
 
         ctx.throwIfCancelled()
-        ctx.setStatus('Building the colour palette…')
+        ctx.setStatus('Making the color palette…')
 
         // 2. Work out the timing. Delays are whole centiseconds, so the base
         //    tick is their GCD and every frame is an exact multiple of it.
@@ -432,12 +432,11 @@ export default function GifAudioImagesToGif() {
           onFiles={(files) => void addFiles(files)}
           maxSizeMb={200}
           title="Drop your images here"
-          hint="PNG, JPEG, WebP or BMP. Select them all at once, then drag to reorder"
+          hint="PNG, JPEG, WebP or BMP. You can change the order later."
           icon={ImagePlus}
         />
         {addError ? <ErrorNote message={addError} /> : null}
         <Note>
-          Frames are laid out and timed in this tab, then encoded by FFmpeg compiled to WebAssembly.
           You can add up to {MAX_FRAMES} images.
         </Note>
         <EngineNotice />
@@ -449,7 +448,7 @@ export default function GifAudioImagesToGif() {
     <div className="space-y-4">
       <ToolPanel
         title={`${countOf(frames.length, 'frame', 'frames')}`}
-        description="Drag a card to reorder, or use the arrow buttons. Each card holds its own delay in milliseconds."
+        description="Drag a card or use the arrow buttons. Each card has its own delay in milliseconds."
         footer={
           <div className="flex w-full flex-wrap items-center gap-2">
             <Button
@@ -586,7 +585,7 @@ export default function GifAudioImagesToGif() {
           onFiles={(files) => void addFiles(files)}
           maxSizeMb={200}
           title="Add more images"
-          hint={`${MAX_FRAMES - frames.length} more frames can be added`}
+          hint={`${countOf(MAX_FRAMES - frames.length, 'more frame', 'more frames')} can be added`}
           icon={ImagePlus}
           className="py-6"
         />
@@ -595,7 +594,7 @@ export default function GifAudioImagesToGif() {
 
       <ToolPanel
         title="Preview and settings"
-        description="The preview runs at the exact delays below, so what you see here is what the GIF will do."
+        description="The preview uses the delays you set."
         footer={
           <Button
             type="button"
@@ -710,7 +709,7 @@ export default function GifAudioImagesToGif() {
               value={fit}
               onChange={setFit}
               options={FIT_OPTIONS}
-              hint="Applies when your images are not all the same shape."
+              hint="Used when your images have different shapes."
             />
           </div>
         </div>
@@ -728,38 +727,38 @@ export default function GifAudioImagesToGif() {
           <ResultStat
             label="Output size"
             value={outWidth && outHeight ? `${outWidth} × ${outHeight}` : '–'}
-            hint={`${frames.length} frames`}
+            hint={`${countOf(frames.length, 'frame', 'frames')}`}
           />
           <ResultStat
             label="Rough file size"
             value={estimate > 0 ? `≈ ${formatBytes(estimate)}` : '–'}
-            hint="Before LZW compression. Flat colours come out well under this"
+            hint="Flat colors give a much smaller file"
           />
         </div>
 
         <AdvancedOptions>
           <div className="grid gap-4 sm:grid-cols-2">
             <SelectField
-              label="Colours per frame"
+              label="Colors per frame"
               value={colors}
               onChange={setColors}
               options={COLOR_OPTIONS}
-              hint="GIF stores at most 256 colours. Fewer means a smaller file and visible banding."
+              hint="Fewer colors give a smaller file with visible bands."
             />
             <SelectField
               label="Dithering"
               value={dither}
               onChange={setDither}
               options={DITHER_OPTIONS}
-              hint="Dithering hides colour banding as fine noise, at the cost of file size."
+              hint="Dithering hides color bands and makes the file larger."
             />
             <SelectField label="Looping" value={loop} onChange={setLoop} options={LOOP_OPTIONS} />
             <SelectField
-              label="Padding colour"
+              label="Padding color"
               value={background}
               onChange={setBackground}
               options={BACKGROUNDS}
-              hint="Fills the gaps when a portrait image sits in a landscape frame."
+              hint="Fills the space around an image with another shape."
             />
           </div>
         </AdvancedOptions>
@@ -789,7 +788,6 @@ export default function GifAudioImagesToGif() {
             <ResultStat
               label="Encoded in"
               value={formatElapsed(task.result.elapsedMs)}
-              hint="On this device"
             />
           </div>
           <div className="flex flex-wrap gap-2">
@@ -804,12 +802,8 @@ export default function GifAudioImagesToGif() {
           </div>
           {task.result.blob.size > 8 * 1024 * 1024 ? (
             <Note tone="warning">
-              At {formatBytes(task.result.blob.size)} this is too big for most chat apps. Drop the
-              width, cut the colours to 128, or convert it with{' '}
-              <a href="/compress-gif" className="underline">
-                Compress GIF
-              </a>
-              .
+              {formatBytes(task.result.blob.size)} is too large for most chat apps. Lower the width or the
+              number of colors, or use <a href="/compress-gif" className="underline">Compress GIF</a>.
             </Note>
           ) : null}
         </ToolPanel>

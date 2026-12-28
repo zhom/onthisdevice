@@ -130,7 +130,7 @@ export default function VideoSpeed() {
           onFiles={source.select}
           maxSizeMb={4096}
           title="Drop a video to speed up or slow down"
-          hint="0.25× to 4×, with no length limit"
+          hint="0.25× to 4×"
         />
         <EngineNotice />
       </div>
@@ -158,24 +158,23 @@ export default function VideoSpeed() {
             className="max-h-[420px] w-full rounded-lg bg-muted"
           />
           <p className="text-xs text-muted-foreground">
-            Press play to hear and see {speed}× before you render. The preview uses the browser’s
-            own playback rate and does not change the file.
+            Press play to see and hear {speed}×.
           </p>
         </div>
       ) : null}
 
       <ToolPanel
         title="Speed"
-        description="Below 1× the clip gets longer and slower; above 1× it gets shorter and faster."
+        description="Below 1× the video is longer and slower. Above 1× it is shorter and faster."
         footer={
           <div className="flex w-full flex-wrap items-center gap-3">
             <Button type="button" onClick={start} disabled={job.busy || speed === 1}>
               <Gauge className="size-4" aria-hidden="true" />
-              {job.busy ? 'Rendering…' : `Render at ${speed}×`}
+              {job.busy ? 'Rendering…' : `Change speed to ${speed}×`}
             </Button>
             {speed === 1 ? (
               <span className="text-sm text-muted-foreground">
-                1× is the original speed. Pick another value to enable the render.
+                1× is the original speed. Choose another value.
               </span>
             ) : null}
           </div>
@@ -224,7 +223,7 @@ export default function VideoSpeed() {
           label="Remove the audio track"
           checked={dropAudio}
           onChange={setDropAudio}
-          hint="Slowed-down speech sounds unnatural even with pitch correction. Muting is often the better choice for slow motion."
+          hint="Slow speech sounds unnatural, so slow motion is often better without sound."
           disabled={job.busy}
         />
 
@@ -235,27 +234,17 @@ export default function VideoSpeed() {
             {speed} = {newDuration > 0 ? formatTimecode(newDuration, 2) : '–'}
           </p>
           <p className="text-muted-foreground">
-            The video filter is{' '}
-            <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
-              setpts={setpts}*PTS
-            </code>
-            . Every frame’s presentation timestamp is multiplied by 1 ÷ {speed}, so no frames are
-            invented or thrown away.{' '}
-            {dropAudio
-              ? 'The audio is dropped.'
-              : `The audio runs through ${
-                  chain.length > 1 ? `${chain.length} chained atempo stages` : 'one atempo stage'
-                } (${chain
-                  .map((factor) => `atempo=${factor}`)
-                  .join(', ')}) because the filter only accepts 0.5× to 2× at a time. atempo keeps the pitch, so voices stay in tune.`}
+            The video filter is
+            <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">setpts={setpts}*PTS</code>.
+            {dropAudio ? 'The sound is removed.' : `The audio filter is ${chain.map((factor) => `atempo=${factor}`).join(', ')},
+            which keeps the pitch.`}
           </p>
         </div>
 
         {speed < 1 ? (
           <p className="text-sm text-muted-foreground">
-            Slowing footage down does not add frames, so 0.25× of a 30 fps clip plays at an
-            effective 7.5 fps and will look stuttery. Source footage shot at 60 fps or higher slows
-            down far more smoothly.
+            Slow motion adds no frames. A 30 fps clip at 0.25× shows 7.5 frames per second. Video recorded at 60
+            fps or higher looks smoother.
           </p>
         ) : null}
 
@@ -266,7 +255,7 @@ export default function VideoSpeed() {
               value={quality}
               onChange={(value) => setQuality(value as QualityKey)}
               options={QUALITY_OPTIONS}
-              hint={`CRF ${crfFor('mp4', quality)}. Changing speed always re-encodes the picture.`}
+              hint={`CRF ${crfFor('mp4', quality)}. A lower value keeps more detail.`}
             />
             <SelectField
               label="Encoder speed preset"
@@ -278,7 +267,7 @@ export default function VideoSpeed() {
         </AdvancedOptions>
       </ToolPanel>
 
-      <JobStatus job={job} label={`Rendering at ${speed}×`} />
+      <JobStatus job={job} label={`Changing the speed to ${speed}×`} />
       <JobError job={job} onRetry={start} />
 
       {job.result ? (

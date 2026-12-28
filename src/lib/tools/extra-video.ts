@@ -20,7 +20,7 @@ export const tools: Tool[] = [
     title: 'MOV to MP4',
     h1: 'Convert MOV to MP4',
     description:
-      'Convert MOV to MP4. When the QuickTime file already holds H.264 video, the streams are copied in seconds with no quality loss.',
+      'Convert MOV to MP4. When the file holds H.264 video, the tool copies it in seconds with no quality loss. Works with iPhone and camera files.',
     keywords: [
       'mov to mp4 converter',
       'quicktime to mp4',
@@ -33,24 +33,24 @@ export const tools: Tool[] = [
     accepts: ['mov', 'qt', 'm4v'],
     faqs: [
       {
-        q: 'Why is a MOV to MP4 conversion sometimes instant?',
-        a: 'Most MOV files from an iPhone, a DSLR or QuickTime already contain H.264 or HEVC video and AAC audio, which is what an MP4 holds. Only the container changes, so the compressed data is copied packet by packet and is not decoded and compressed again. A 2 GB clip can finish in a few seconds and looks the same.',
+        q: 'Why is MOV to MP4 sometimes so fast?',
+        a: 'Most MOV files from an iPhone, a camera or QuickTime hold H.264 or HEVC video, which MP4 also supports. The tool copies the video without a new encode, so a 2 GB clip takes a few seconds.',
       },
       {
         q: 'When does it have to re-encode instead?',
-        a: 'When the MOV holds something MP4 cannot carry: Apple ProRes, Animation, or uncompressed PCM audio. These are common in footage exported from an editing suite. The page tells you which of the two paths it takes before it starts, and again on the result.',
+        a: 'When MP4 cannot hold what is in the MOV: Apple ProRes, Animation or uncompressed audio. The page tells you before it starts.',
       },
       {
         q: 'Is there a file size limit?',
-        a: 'The tool sets no limit. The limit is your device: browsers give WebAssembly about 2 GB of working memory, and a stream copy needs much less of it than a re-encode.',
+        a: 'The limit is about 2 GB of browser memory. A copy needs much less of it than a re-encode.',
       },
       {
         q: 'Does the audio stay in sync?',
-        a: 'Yes. On the copy path the timestamps are copied unchanged. On the re-encode path FFmpeg keeps the original presentation timestamps, so variable-frame-rate iPhone footage does not drift out of sync.',
+        a: 'Yes. The tool keeps the original timing, also for iPhone video with a variable frame rate.',
       },
       {
         q: 'Will the MP4 play on Windows and Android?',
-        a: 'H.264 MP4 plays on almost every device made since about 2008. HEVC MOV files copied into MP4 keep HEVC, which needs a recent device. If a player does not play it, run the file again with the method set to “always re-encode”.',
+        a: 'H.264 MP4 plays on almost every device since about 2008. HEVC needs a recent device. If a player refuses the file, set the method to “always re-encode”.',
       },
     ],
     related: ['mkv-to-mp4', 'avi-to-mp4', 'mp4-to-mov', 'video-converter', 'compress-video'],
@@ -61,7 +61,7 @@ export const tools: Tool[] = [
     title: 'MKV to MP4',
     h1: 'Convert MKV to MP4',
     description:
-      'Convert MKV to MP4 for TVs, phones and editors. The Matroska streams are usually copied without re-encoding, so even a 4 GB film takes seconds.',
+      'Convert MKV to MP4 for TVs, phones and editors. The video is usually copied without re-encoding, which takes seconds and loses no quality.',
     keywords: [
       'mkv to mp4 converter',
       'matroska to mp4',
@@ -74,20 +74,20 @@ export const tools: Tool[] = [
     accepts: ['mkv', 'webm'],
     faqs: [
       {
-        q: 'Why will my TV not play MKV in the first place?',
-        a: 'MKV is a container format that most smart TVs, PlayStations and older phones never licensed. The video inside is often plain H.264, which the device can decode, but the device refuses the container. Changing the container is all that is necessary.',
+        q: 'Why does my TV not play MKV?',
+        a: 'Many TVs, consoles and phones do not support the MKV container. The video inside is often H.264, which they can play from an MP4.',
       },
       {
         q: 'What happens to subtitles and extra audio tracks?',
-        a: 'The default video and audio streams are carried over. Soft subtitles and secondary language tracks are not copied, because MP4 has no equivalent for MKV subtitle formats such as ASS or PGS. If you need those, keep the MKV and use a player that supports it, such as VLC.',
+        a: 'The tool keeps the first video and audio track. Subtitles and other tracks are dropped. To keep subtitles visible, use Burn Subtitles into Video.',
       },
       {
         q: 'Can it handle a 4 GB or 8 GB film?',
-        a: 'Usually yes, on a desktop with enough free memory. The copy path is fast because nothing is decoded. Very large files are the case where a browser tool can fail, because the whole input and output are in the memory of the tab. If it fails, the page shows an error and does not hang.',
+        a: 'Often not. The browser allows about 2 GB of memory for the input and the output. Very large files can fail, and the page then shows an error.',
       },
       {
         q: 'Does converting MKV to MP4 reduce quality?',
-        a: 'Not on the copy path. The video data is the same bit for bit. Quality is lost only when the MKV contains something MP4 cannot hold, such as VP9 video or FLAC audio, and the page warns you before that happens.',
+        a: 'Not when the video is copied. Quality is lost only when the MKV holds something MP4 cannot, such as VP9 video or FLAC audio. The page tells you first.',
       },
     ],
     related: ['mov-to-mp4', 'avi-to-mp4', 'mkv-to-mp3', 'video-converter', 'trim-video'],
@@ -98,7 +98,7 @@ export const tools: Tool[] = [
     title: 'AVI to MP4',
     h1: 'Convert AVI to MP4',
     description:
-      'Convert AVI to MP4 that plays on phones and in browsers. Old DivX and Xvid video is re-encoded to H.264 and the sound to AAC.',
+      'Convert AVI to MP4 that plays on phones and in browsers. Old DivX and Xvid video is encoded again as H.264, and the sound as AAC.',
     keywords: [
       'avi to mp4 converter',
       'divx to mp4',
@@ -112,19 +112,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Will my AVI file convert in seconds like MOV files do?',
-        a: 'Usually not. AVI files from the DivX and Xvid era hold MPEG-4 Part 2 video and MP3 audio. MP4 can carry both, so a copy is sometimes possible. But many old AVI files also have problems, such as packed bitstreams or VBR MP3 with a broken header, that only a re-encode fixes. The page checks your file and tells you which path it will take.',
+        a: 'Usually not. Old AVI files hold DivX or Xvid video and often have errors that only a re-encode fixes. The page checks your file and tells you.',
       },
       {
         q: 'Why does my AVI have no sound on a phone?',
-        a: 'AVI often carries AC-3 or an old ADPCM variant that mobile devices never decode. Converting here re-encodes the soundtrack to AAC, which every phone plays, so the sound comes back.',
+        a: 'The AVI probably has AC-3 or ADPCM sound, which phones cannot play. The MP4 gets AAC sound.',
       },
       {
         q: 'Can the tool fix interlaced video?',
-        a: 'No. Deinterlacing is a separate filter, and it makes progressive footage softer. Combing on fast motion is interlacing from an old camcorder or TV capture, and this tool does not remove it.',
+        a: 'No. Lines on fast motion come from interlaced camcorder or TV video, and this tool does not remove them.',
       },
       {
         q: 'How long does a re-encode take?',
-        a: 'About real time on a modern laptop for standard-definition AVI: a 10-minute clip takes about 10 minutes. The progress bar shows the percentage of the clip that is done, and you can cancel at any time.',
+        a: 'About real time for old standard-definition video: 10 minutes for a 10-minute clip. You can cancel at any time.',
       },
     ],
     related: ['mkv-to-mp4', 'mov-to-mp4', 'avi-to-mp3', 'compress-video', 'video-converter'],
@@ -135,7 +135,7 @@ export const tools: Tool[] = [
     title: 'MP4 to MOV',
     h1: 'Convert MP4 to MOV',
     description:
-      'Convert MP4 to MOV for Final Cut, iMovie and QuickTime Player. The streams are copied into the QuickTime container, so nothing is compressed again.',
+      'Convert MP4 to MOV for Final Cut, iMovie and QuickTime Player. The video and audio are copied into the MOV without re-encoding.',
     keywords: [
       'mp4 to mov converter',
       'mp4 to quicktime',
@@ -148,20 +148,20 @@ export const tools: Tool[] = [
     accepts: ['mp4', 'm4v'],
     faqs: [
       {
-        q: 'What is actually different between MP4 and MOV?',
-        a: 'Very little. Both use the ISO base media file format, which came from the QuickTime format of Apple. MOV allows a few extra things (ProRes, timecode tracks, PCM audio), but for normal H.264 footage the two containers hold the same data with a different four-character brand.',
+        q: 'What is the difference between MP4 and MOV?',
+        a: 'Very little. They share the same structure. MOV also allows ProRes, timecode and uncompressed audio. For normal H.264 video, both hold the same data.',
       },
       {
         q: 'Why does Final Cut or iMovie want MOV then?',
-        a: 'Apple’s editors are stricter about the brand and the audio format than a player is. A new MOV container is often enough to make an import work. If Final Cut still refuses the clip, it needs a transcode to ProRes in a desktop encoder. This tool cannot do that.',
+        a: 'The Apple editors are stricter than a player, and a new MOV file often fixes a failed import. If it does not, the clip needs a ProRes conversion in a desktop encoder.',
       },
       {
-        q: 'Does this change the video quality at all?',
-        a: 'No. On the copy path every video and audio packet is written to the new container unchanged, so the picture is byte-for-byte the source. The file size stays within a few kilobytes of the original.',
+        q: 'Does this change the video quality?',
+        a: 'No. The video and audio are copied unchanged.',
       },
       {
         q: 'Is a MOV file bigger than an MP4?',
-        a: 'No. The container overhead differs by less than one percent. When people say MOV is “higher quality”, they mean ProRes MOV files from a camera, which are different from H.264 in a MOV container.',
+        a: 'No, the difference is less than one percent. MOV files from cameras are often large because they hold ProRes.',
       },
     ],
     related: ['mov-to-mp4', 'mp4-to-webm', 'video-converter', 'resize-video', 'trim-video'],
@@ -172,7 +172,7 @@ export const tools: Tool[] = [
     title: 'WebM to MP4',
     h1: 'Convert WebM to MP4',
     description:
-      'Convert WebM to MP4 for screen recordings and Discord clips. VP8 or VP9 video is transcoded to H.264, with a progress bar and no length limit.',
+      'Convert WebM to MP4 for screen recordings, Discord clips and web videos. VP8 and VP9 video becomes H.264, which plays on phones and in editors.',
     keywords: [
       'webm to mp4 converter',
       'vp9 to h264',
@@ -186,19 +186,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why is WebM to MP4 slower than MKV to MP4?',
-        a: 'It is a full transcode. WebM holds VP8 or VP9 video, which MP4 players do not read, so every frame is decoded and encoded again as H.264. There is no shortcut: a site that converts WebM to MP4 in a second has only renamed the file.',
+        a: 'WebM holds VP8 or VP9 video, which many MP4 players cannot play, so every frame is encoded again as H.264.',
       },
       {
         q: 'How long will a 10-minute screen recording take?',
-        a: 'About 8-15 minutes on a modern laptop at the default settings, and the progress bar shows the percentage. Screen recordings compress well because most of the frame does not move, so “small file” loses little visible quality and finishes faster.',
+        a: 'About 8–15 minutes on a modern laptop at the default settings. For screen recordings, “small file” is faster and loses little quality.',
       },
       {
         q: 'Why does my WebM have no sound after converting?',
-        a: 'WebM audio is Opus or Vorbis, and both are re-encoded to AAC here. If the result is silent, the source recording had no audio track at all, which is common when a screen recorder was started without the “share audio” checkbox ticked.',
+        a: 'The WebM has no sound. The usual cause is a screen recording made without “share audio”.',
       },
       {
         q: 'Why will my browser-recorded WebM not seek?',
-        a: 'MediaRecorder writes WebM files with no duration in the header, so players cannot scrub them. Converting rebuilds the file and the timeline works again. For this reason, convert a browser recording before you share it.',
+        a: 'Browsers record WebM without a length in the file, so you cannot drag the timeline. The MP4 has a correct timeline.',
       },
     ],
     related: ['mp4-to-webm', 'screen-recorder', 'webm-to-mp3', 'compress-video', 'mkv-to-mp4'],
@@ -209,7 +209,7 @@ export const tools: Tool[] = [
     title: 'MP4 to WebM',
     h1: 'Convert MP4 to WebM',
     description:
-      'Convert MP4 to WebM with VP8 video and Opus audio for the HTML5 video element. Encoding uses constant quality (CRF) and takes about real time for 720p.',
+      'Convert MP4 to WebM with VP8 video and Opus audio for a web page or a player that needs it. Encoding takes about real time for 720p.',
     keywords: [
       'mp4 to webm converter',
       'h264 to vp8',
@@ -223,19 +223,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is WebM smaller than MP4?',
-        a: 'Not here. This page encodes WebM with VP8, which needs about the same size as H.264 for the same quality. Use WebM when a player or site asks for it. For the smallest file, use MP4.',
+        a: 'Not here. This page uses VP8, which needs about the same size as H.264 for the same quality. Use WebM when a player or site asks for it.',
       },
       {
         q: 'Why does this take so much longer than converting to MP4?',
-        a: 'Every frame is re-encoded to VP8 on your CPU, with no hardware acceleration. Expect about real time for 720p: a one-minute clip takes about a minute. Trim first if you only need part of it.',
+        a: 'Your processor encodes every frame as VP8. A one-minute 720p clip takes about a minute. Trim the video first if you need only a part.',
       },
       {
         q: 'Which browsers play WebM?',
-        a: 'Chrome, Edge, Firefox and Opera have played VP8 WebM for years, and current Safari plays it too. Older iOS devices and smart TVs are the gap, so list WebM first and MP4 second in a <video> element.',
+        a: 'Current versions of Chrome, Edge, Firefox, Opera and Safari. Older iOS devices and some TVs do not, so add an MP4 as a second source in the <video> element.',
       },
       {
         q: 'Can I control the file size directly?',
-        a: 'No. This page uses constant-quality (CRF) encoding, which sets the quality and lets the size vary. To get a specific size, use the compress-video tool, which targets a bitrate.',
+        a: 'No. You set the quality, and the size follows. A lower resolution gives the largest saving.',
       },
     ],
     related: ['webm-to-mp4', 'compress-video', 'video-converter', 'gif-to-mp4', 'resize-video'],
@@ -250,7 +250,7 @@ export const tools: Tool[] = [
     title: 'MP4 to MP3',
     h1: 'Convert MP4 to MP3',
     description:
-      'Convert MP4 to MP3: extract the soundtrack from a video at up to 320 kbps. Add many files at once and download them one by one or as a ZIP.',
+      'Convert MP4 to MP3: extract the sound of a video at up to 320 kbps. Add many files at once and download them one by one or as a ZIP.',
     keywords: [
       'mp4 to mp3 converter',
       'extract audio from mp4',
@@ -265,19 +265,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does converting to MP3 lose quality?',
-        a: 'A little. MP4 video normally carries AAC audio, and AAC to MP3 is a second lossy compression. What the first compression removed cannot come back. At 192 kbps the difference is inaudible on most material, and at 320 kbps on all of it. For no second loss, extract to M4A with the audio converter.',
+        a: 'A little, because the sound in an MP4 is already compressed. At 192 kbps you will not hear it on most material. For no loss, copy the sound with Extract Audio from Video.',
       },
       {
         q: 'Which bitrate should I choose?',
-        a: 'For music, use 192 kbps, or 320 kbps for the maximum. For a lecture, podcast or interview, 128 kbps or 96 kbps mono halves the file, because speech does not need more.',
+        a: '192 kbps for music, or 320 kbps for the best quality. For a lecture or an interview, 128 kbps, or 96 kbps mono.',
       },
       {
         q: 'Can I convert several videos at once?',
-        a: 'Yes. Drop in as many as you like. They run one after another with a progress bar each, and you download them one by one or as a single ZIP. There is no daily limit.',
+        a: 'Yes. They convert one after another, and you can download them as one ZIP.',
       },
       {
         q: 'Does it keep the artist and title tags?',
-        a: 'No. The MP3 is written with no ID3 metadata at all, which also means no stray tags from the source file travel with it. Add tags afterwards in your music player if you need them.',
+        a: 'No. The MP3 has no tags. Add them in your music player.',
       },
     ],
     related: ['mkv-to-mp3', 'webm-to-mp3', 'video-to-mp3', 'audio-converter', 'trim-audio'],
@@ -288,7 +288,7 @@ export const tools: Tool[] = [
     title: 'MKV to MP3',
     h1: 'Convert MKV to MP3',
     description:
-      'Convert MKV to MP3: extract the audio of concerts, lectures and recordings. Reads FLAC, DTS, AC-3, Opus and AAC tracks, with bitrate control.',
+      'Convert MKV to MP3: extract the audio of concerts, lectures and recordings. Reads FLAC, DTS, AC-3, Opus and AAC tracks, with a choice of bitrate.',
     keywords: [
       'mkv to mp3 converter',
       'extract audio from mkv',
@@ -302,19 +302,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which audio track is used when my MKV has several?',
-        a: 'The first audio stream, which is the default track in nearly every file. This page has no stream mapping to pick a language track. For another track, use a desktop tool.',
+        a: 'The first one, which is the default track in nearly every file. You cannot choose another track here.',
       },
       {
-        q: 'The MKV holds FLAC or DTS audio. Will that work?',
-        a: 'Yes. FFmpeg decodes FLAC, DTS, AC-3, Opus, Vorbis and AAC alike, then re-encodes to MP3. Converting lossless FLAC to MP3 does lose data by definition, so pick 320 kbps if the source was lossless and the result matters.',
+        q: 'Does it work with FLAC or DTS audio?',
+        a: 'Yes, and with AC-3, Opus, Vorbis and AAC. Choose 320 kbps if the source is lossless.',
       },
       {
         q: 'Why is the MP3 so much smaller than the MKV?',
-        a: 'The video, typically 95% of the file, is removed. A 4 GB film with a two-hour soundtrack becomes about 170 MB at 192 kbps.',
+        a: 'The video, which is usually 95% of the file, is removed. A 4 GB film of two hours becomes about 165 MB at 192 kbps.',
       },
       {
         q: 'Is anything uploaded while it works?',
-        a: 'No. The FFmpeg build that decodes the file is WebAssembly from this site and runs in the tab. After the engine loads once, conversions also work in offline mode.',
+        a: 'No. The conversion runs in this tab, and it also works offline after the first run.',
       },
     ],
     related: ['mp4-to-mp3', 'mkv-to-mp4', 'avi-to-mp3', 'audio-converter', 'extract-audio-from-video'],
@@ -325,7 +325,7 @@ export const tools: Tool[] = [
     title: 'AVI to MP3',
     h1: 'Convert AVI to MP3',
     description:
-      'Convert AVI to MP3: extract the audio from old AVI video, choose the bitrate and convert a whole folder of files into one ZIP download.',
+      'Convert AVI to MP3: extract the audio from old AVI videos, choose the bitrate, and convert a whole folder of files into one ZIP download.',
     keywords: [
       'avi to mp3 converter',
       'extract audio from avi',
@@ -339,19 +339,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is it lossless when the AVI already contains MP3 audio?',
-        a: 'No. This page decodes the audio and encodes it again with LAME, which adds a second loss. At 320 kbps the difference is too small to hear. For a lossless copy of an embedded MP3 stream, use a desktop tool.',
+        a: 'No. The audio is decoded and encoded again. At 320 kbps you will not hear the difference.',
       },
       {
-        q: 'Why does my old AVI produce a silent MP3?',
-        a: 'Some AVI files from the 2000s use audio codecs that were never standardised: proprietary ACM codecs that no modern decoder includes. If the result is silent, the page tells you.',
+        q: 'Why does my old AVI give no sound?',
+        a: 'Some AVI files from the 2000s use audio codecs that no modern program can decode. The page tells you when this happens.',
       },
       {
         q: 'Can I convert a whole folder of AVI files?',
-        a: 'Yes. Drop them all in at once. They convert one after another with a progress row each, and you get one ZIP download at the end.',
+        a: 'Yes. They convert one after another, and you get one ZIP.',
       },
       {
         q: 'How large can the AVI be?',
-        a: 'Audio extraction is one of the lighter jobs FFmpeg does, so multi-gigabyte AVI files are usually fine on a desktop. The limit is the memory of your device.',
+        a: 'Files of several gigabytes can fail, because the browser allows about 2 GB of memory. Smaller files are fast, because the video is skipped.',
       },
     ],
     related: ['avi-to-mp4', 'mp4-to-mp3', 'mkv-to-mp3', 'audio-converter', 'video-to-mp3'],
@@ -376,19 +376,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is inside a WebM audio track?',
-        a: 'Almost always Opus, sometimes Vorbis. Opus is more efficient than MP3 at every bitrate, so you convert only for compatibility. Use 192 kbps or higher so the second compression stays inaudible.',
+        a: 'Almost always Opus, sometimes Vorbis. Use 192 kbps or higher for music, so you do not hear the second compression.',
       },
       {
         q: 'Will this work on a .weba file?',
-        a: 'Yes. A .weba file is a WebM container with only an audio stream. The tool handles it the same way, with no video to remove.',
+        a: 'Yes. A .weba file is a WebM file with only sound.',
       },
       {
         q: 'Can I convert a browser voice recording?',
-        a: 'Yes. Voice notes recorded by a web app are usually WebM/Opus, and many transcription services, DAWs and phones need MP3 or WAV. Mono at 96-128 kbps is enough for speech and halves the file.',
+        a: 'Yes. Mono at 96–128 kbps is enough for speech.',
       },
       {
         q: 'Does the length of the file matter?',
-        a: 'Only for the time it takes. There is no length limit. A two-hour recording works and takes proportionally longer.',
+        a: 'Only for the time it takes.',
       },
     ],
     related: ['webm-to-mp4', 'mp4-to-mp3', 'screen-recorder', 'audio-converter', 'trim-audio'],
@@ -401,9 +401,9 @@ export const tools: Tool[] = [
   {
     slug: 'crop-video',
     title: 'Crop Video',
-    h1: 'Crop a video online',
+    h1: 'Crop a video',
     description:
-      'Crop video by dragging a box over the picture. Presets for 9:16, 1:1 and 4:5, and a button that finds and removes black bars.',
+      'Crop a video by dragging a box over the picture. Use a preset for 9:16, 1:1 or 4:5, or press one button to find and remove black bars.',
     keywords: [
       'crop video online',
       'crop mp4',
@@ -417,23 +417,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does cropping re-encode the video?',
-        a: 'Yes. Cropping changes the picture, so every frame is decoded, cut and compressed again as H.264. The quality setting controls how much detail stays. At the default CRF 23 the loss is not visible in normal viewing.',
+        a: 'Yes, as H.264. At the default CRF 23 you will not see the loss in normal viewing.',
       },
       {
         q: 'How do I crop for TikTok, Reels or Shorts?',
-        a: 'Choose the 9:16 preset. The rectangle locks to that shape, fills as much of the frame as it can and centres itself. Then drag it to frame the subject. The exported MP4 is a vertical video with no black bars.',
+        a: 'Choose the 9:16 preset and drag the rectangle to the subject. The result is a vertical MP4 without black bars.',
       },
       {
-        q: 'What does “remove black bars” actually do?',
-        a: 'It runs the FFmpeg cropdetect filter on the first few seconds of your clip. The filter measures where the picture stops being black, and the tool sets the rectangle to that area. Check the edges before you export, especially on a clip that starts with a fade from black.',
+        q: 'What does “remove black bars” do?',
+        a: 'It measures the dark edges in the first seconds of the clip and sets the rectangle to the picture. Check the edges if the clip starts with a fade from black.',
       },
       {
         q: 'Can I crop without using a mouse?',
-        a: 'Yes. The four number fields set the crop in exact source pixels, and the rectangle itself is focusable: arrow keys move it a pixel at a time, Shift plus arrow moves it ten, and Alt plus arrow resizes it.',
+        a: 'Yes. Type the crop in the four number fields, or select the rectangle and use the arrow keys. Shift moves it ten pixels, and Alt resizes it.',
       },
       {
         q: 'Why are the width and height rounded to even numbers?',
-        a: 'H.264 stores colour at half resolution (4:2:0 chroma subsampling), so an odd width or height cannot be encoded. The tool rounds down by one pixel, so FFmpeg does not fail with an error.',
+        a: 'H.264 needs even numbers, so the tool rounds down by one pixel.',
       },
     ],
     related: ['rotate-video', 'resize-video', 'trim-video', 'merge-videos', 'compress-video'],
@@ -444,7 +444,7 @@ export const tools: Tool[] = [
     title: 'Rotate Video',
     h1: 'Rotate a video',
     description:
-      'Rotate video 90° or 180° to fix sideways phone footage. One method changes the rotation flag in seconds, the other redraws every frame.',
+      'Rotate a video by 90° or 180° to fix sideways phone clips. Change only the rotation flag in seconds, or write the rotation into every frame.',
     keywords: [
       'rotate video online',
       'fix sideways video',
@@ -457,24 +457,24 @@ export const tools: Tool[] = [
     accepts: ['mp4', 'mov', 'webm', 'mkv', 'avi'],
     faqs: [
       {
-        q: 'Why is my video sideways in the first place?',
-        a: 'Phones always record landscape frames and add a rotation flag that tells players how to show them. Photo apps use the flag, but many upload forms, editors and TVs ignore it, so your portrait clip shows on its side. The footage itself is correct.',
+        q: 'Why is my video sideways?',
+        a: 'Phones record in landscape and add a rotation flag. Many upload forms, editors and TVs ignore the flag.',
       },
       {
         q: 'What is the difference between the two methods?',
-        a: 'Rewriting the flag copies the audio and video streams unchanged and changes one metadata field. It finishes in seconds, even on a 2 GB file, and loses nothing. Baking it in decodes every frame, turns it and encodes it again. This is slower and slightly lossy, but it works in every player, also old ones.',
+        a: 'Changing the flag takes seconds and loses nothing. Writing the rotation into the pixels encodes the video again, which is slower and loses a little quality, but works in every player.',
       },
       {
         q: 'Which one should I pick?',
-        a: 'Start with the flag. If the video is still sideways in the app that had the problem, bake the rotation in. That always works, because there is no flag left to ignore.',
+        a: 'Try the flag first. If the video is still sideways, write the rotation into the pixels.',
       },
       {
         q: 'Why is the flag option unavailable for my file?',
-        a: 'A rotation flag only exists in MP4, MOV and 3GP containers. WebM, MKV and AVI have no equivalent, so those files are always baked and the result comes out as an MP4.',
+        a: 'Only MP4, MOV and 3GP files have a rotation flag. Other files are encoded again, and you get an MP4.',
       },
       {
         q: 'Does rotating change the resolution?',
-        a: 'A quarter turn swaps width and height: 1920×1080 becomes 1080×1920. A 180° turn keeps the dimensions. The page shows the exact result before you press the button.',
+        a: 'A quarter turn swaps width and height: 1920×1080 becomes 1080×1920. A 180° turn keeps them.',
       },
     ],
     related: ['flip-video', 'crop-video', 'resize-video', 'trim-video', 'video-converter'],
@@ -485,7 +485,7 @@ export const tools: Tool[] = [
     title: 'Flip Video',
     h1: 'Flip or mirror a video',
     description:
-      'Flip a video horizontally or vertically, for example to un-mirror a selfie or webcam clip, and export the result as an H.264 MP4.',
+      'Flip a video horizontally or vertically, for example to fix a mirrored selfie or webcam clip, and save the result as an H.264 MP4.',
     keywords: [
       'flip video online',
       'mirror video',
@@ -499,19 +499,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between flipping and rotating?',
-        a: 'Rotating turns the picture around its centre. Flipping mirrors it, so left becomes right and text in the frame reads backwards. To fix a sideways clip, use rotation.',
+        a: 'Flipping mirrors the picture, so text reads backward. Rotating turns it. For a sideways clip, use rotation.',
       },
       {
         q: 'Why does my webcam video look mirrored?',
-        a: 'Video-call apps mirror your own preview so that moving left on screen matches moving left in real life. Some of them record the mirrored preview, so writing in the shot is backwards. A horizontal flip corrects it.',
+        a: 'Video-call apps show your own camera mirrored, and some record it that way. A horizontal flip corrects it.',
       },
       {
         q: 'Does flipping lose quality?',
-        a: 'A mirror is a lossless operation on the pixels, but it cannot be done without re-encoding, so the H.264 compression runs a second time. At the default quality the difference is not visible. Choose “high quality” if you will edit the clip again.',
+        a: 'A little, because the video is encoded again. You will not see it at the default quality. Choose “high quality” if you will edit the clip again.',
       },
       {
         q: 'Can I flip and rotate in one pass?',
-        a: 'No. This page does one transform at a time, so the preview shows the exact result. For both, run the file through the rotate tool after. The second pass adds one more re-encode.',
+        a: 'No. Flip the video here first, then use Rotate Video.',
       },
     ],
     related: ['rotate-video', 'crop-video', 'video-speed-changer', 'trim-video', 'mute-video'],
@@ -522,7 +522,7 @@ export const tools: Tool[] = [
     title: 'Video Speed Changer',
     h1: 'Change video speed',
     description:
-      'Change video speed from 0.25× to 4× with a live preview. The audio changes tempo but keeps its pitch, so voices stay in tune.',
+      'Speed up or slow down a video from 0.25× to 4× with a live preview. The sound changes speed but keeps its pitch, so voices sound natural.',
     keywords: [
       'change video speed',
       'speed up video online',
@@ -535,24 +535,20 @@ export const tools: Tool[] = [
     accepts: ['mp4', 'mov', 'webm', 'mkv', 'avi'],
     faqs: [
       {
-        q: 'Does speeding up the audio make everyone sound like a chipmunk?',
-        a: 'No. The audio goes through the FFmpeg atempo filter, which changes the tempo and keeps the pitch, as podcast apps do for 1.5× playback. Voices stay in tune and clear.',
+        q: 'Do voices get higher when I speed the video up?',
+        a: 'No. The tool changes the tempo and keeps the pitch.',
       },
       {
-        q: 'Why is slow motion stuttery?',
-        a: 'Slowing a clip down shows the same frames for a longer time. It cannot add new frames. A 30 fps clip at 0.25× plays at an effective 7.5 fps. For smooth slow motion, record at a high frame rate: 60, 120 or 240 fps.',
+        q: 'Why does slow motion look jerky?',
+        a: 'The tool adds no frames. A 30 fps clip at 0.25× shows 7.5 frames per second. For smooth slow motion, record at 60, 120 or 240 fps.',
       },
       {
         q: 'How is the new length calculated?',
-        a: 'New length = original length ÷ speed, and the page shows the calculation with your numbers. At 2× a 6-minute clip becomes 3 minutes. At 0.5× it becomes 12.',
+        a: 'Original length ÷ speed. A 6-minute clip becomes 3 minutes at 2× and 12 minutes at 0.5×.',
       },
       {
-        q: 'Why is 4× two filter stages instead of one?',
-        a: 'The atempo filter accepts only factors between 0.5 and 2.0 in one pass, so other factors use a chain: 4× is atempo=2 followed by atempo=2. The page shows the chain for your setting.',
-      },
-      {
-        q: 'Can I make a timelapse from a long video?',
-        a: 'Yes. Set 4×, and run it again if you need more. No frames are dropped, so a long clip still takes time to encode.',
+        q: 'Can I make a time lapse from a long video?',
+        a: 'Yes. Set 4×, and run the tool again on the result for 16×.',
       },
     ],
     related: ['trim-video', 'crop-video', 'mute-video', 'compress-video', 'video-to-gif'],
@@ -563,7 +559,7 @@ export const tools: Tool[] = [
     title: 'Merge Videos',
     h1: 'Merge videos into one file',
     description:
-      'Merge videos into one file and drag the clips into order. Clips with the same codec and size join without re-encoding. Others are scaled to match.',
+      'Merge videos into one file and drag the clips into order. Clips with the same format and size join without quality loss. Others are scaled to fit.',
     keywords: [
       'merge videos online',
       'combine mp4 files',
@@ -576,24 +572,24 @@ export const tools: Tool[] = [
     accepts: ['mp4', 'mov', 'webm', 'mkv', 'avi'],
     faqs: [
       {
-        q: 'Why are some merges instant and others slow?',
-        a: 'If every clip has the same codec, resolution and audio type, as is normal for clips from one camera or phone, FFmpeg joins the packets without decoding. If you mix a 4K phone clip with a 720p screen recording, all clips must be scaled to one size and encoded again.',
+        q: 'Why are some merges fast and others slow?',
+        a: 'Clips from one camera or phone usually match, and the tool joins them without re-encoding. Clips with different sizes or formats must be encoded again.',
       },
       {
         q: 'What happens to clips of different shapes?',
-        a: 'They are scaled to fit the largest frame size in the set and padded with black, so nothing is stretched. The page lists each clip with its codec and resolution before it starts.',
+        a: 'They are scaled to fit the largest frame, with black bars where needed.',
       },
       {
-        q: 'One of my clips has no sound. Does that break the merge?',
-        a: 'No. The tool adds silence of the same length as that clip, so the audio stays in sync with the picture for all the clips after it. Without this step, the soundtrack would run ahead of the video.',
+        q: 'What if one clip has no sound?',
+        a: 'The tool adds silence of the same length, so the sound of later clips stays in sync.',
       },
       {
         q: 'How many videos can I join?',
-        a: 'As many as your device can hold in memory at once. There is no file limit and no paid version. For very large sets, merge a few at a time and then merge the results, which uses less memory.',
+        a: 'As many as fit into the memory of your device. For a large set, merge a few at a time and then merge the results.',
       },
       {
         q: 'Can I reorder the clips?',
-        a: 'Yes. Drag a row into place, or use the arrow buttons on each row to reorder with the keyboard. The final video follows the order of the list, top to bottom.',
+        a: 'Yes. Drag a row, or use its arrow buttons.',
       },
     ],
     related: ['trim-video', 'crop-video', 'compress-video', 'video-converter', 'audio-converter'],
@@ -604,7 +600,7 @@ export const tools: Tool[] = [
     title: 'GIF to MP4',
     h1: 'Convert GIF to MP4',
     description:
-      'Convert GIF to MP4 for Discord, WhatsApp and Twitter. The MP4 is often 10 to 50 times smaller, and a silent audio track lets iOS autoplay it.',
+      'Convert GIF to MP4 for Discord, WhatsApp and X. The MP4 is often 10 to 50 times smaller, and a silent audio track lets iOS autoplay it.',
     keywords: [
       'gif to mp4 converter',
       'gif to video',
@@ -618,19 +614,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why is the MP4 so much smaller than the GIF?',
-        a: 'GIF, a format from 1989, stores every frame as a separate 256-colour image with no motion compression. H.264 stores the differences between frames. An MP4 ten to fifty times smaller is normal, and it usually looks better because it is not limited to 256 colours.',
+        a: 'A GIF stores every frame as an image. H.264 stores mostly the differences between frames, and it has no limit of 256 colors.',
       },
       {
         q: 'What is the silent audio track for?',
-        a: 'iOS Safari and some chat clients do not autoplay a video that has no audio stream. A silent AAC track adds a few kilobytes and makes the clip play like the GIF. It is on by default.',
+        a: 'iOS Safari and some chat apps do not autoplay a video without an audio track. The silent track adds a few kilobytes and is on by default.',
       },
       {
         q: 'Will the MP4 loop like the GIF did?',
-        a: 'The player decides, because MP4 has no loop flag. Twitter, Discord and an HTML <video loop> element loop it. Where a platform plays a video only once, use the repeat option to write the animation into the file several times.',
+        a: 'The player decides. X, Discord and an HTML <video loop> element loop it. For other platforms, use the repeat option.',
       },
       {
-        q: 'Does frame timing survive?',
-        a: 'Yes, if you keep the default “source timing”. A GIF stores a delay per frame and FFmpeg honours it, so an animation with deliberate pauses keeps them. Forcing a fixed frame rate resamples the timing and can subtly change the pacing.',
+        q: 'Does the timing of the frames stay the same?',
+        a: 'Yes, with the default “source timing”. A fixed frame rate can change the pauses.',
       },
     ],
     related: ['video-to-gif', 'mp4-to-webm', 'compress-video', 'crop-video', 'video-converter'],
@@ -639,9 +635,9 @@ export const tools: Tool[] = [
   {
     slug: 'screen-recorder',
     title: 'Screen Recorder',
-    h1: 'Record your screen online',
+    h1: 'Record your screen',
     description:
-      'Screen recorder for a screen, window or tab, with microphone and system audio. Saves WebM or MP4 with no watermark and no time limit.',
+      'Record a screen, window or tab with your microphone and the computer sound. Save the video as WebM or MP4, with no watermark or time limit.',
     keywords: [
       'screen recorder online',
       'record screen no watermark',
@@ -655,23 +651,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is my screen recording uploaded anywhere?',
-        a: 'No. The frames go from the browser capture API into memory in this tab and then into the file you save. No server is involved: open the Network panel of the developer tools while you record and nothing is sent.',
+        a: 'No. The recording stays in the memory of this tab until you save it.',
       },
       {
         q: 'Is there a time limit or a watermark?',
-        a: 'No. Only the memory of your device limits the recording, because the whole capture is kept there until you save it. Watch the size counter on long sessions. At the balanced quality preset, expect about 30 MB per minute.',
+        a: 'There is no watermark. The length is limited by the memory of your device, at about 30 MB per minute with the balanced quality.',
       },
       {
         q: 'How do I record the sound from a tab or from my computer?',
-        a: 'In Chrome and Edge, tick “Share tab audio” when you pick a tab, or “Share system audio” when you pick a whole screen on Windows. Firefox and Safari cannot capture system audio. Your microphone works in every browser that supports the recorder.',
+        a: 'In Chrome and Edge, turn on “Share tab audio” for a tab, or “Share system audio” for a screen on Windows. Firefox and Safari cannot record the computer sound.',
       },
       {
         q: 'Why is the file a WebM, and should I convert it?',
-        a: 'Browsers record WebM natively. It plays in browsers and VLC, but MediaRecorder leaves the duration out of the header, so scrubbing often does not work, and many editors and iPhones need MP4. The convert button re-encodes to H.264 MP4 with FFmpeg on this page and fixes the header. Recent Chrome versions can record MP4 directly, and then the page offers that option first.',
+        a: 'Browsers record WebM. Convert it to MP4 for editors and iPhones, or if you cannot drag the timeline. Recent Chrome versions can also record MP4 directly.',
       },
       {
         q: 'Does it work on a phone?',
-        a: 'No. Mobile browsers do not expose the screen-capture API, on iOS or on Android. Use the recorder built into your phone, then bring the file back here to crop, trim, rotate or convert it.',
+        a: 'No. Mobile browsers cannot record the screen. Use the recorder of your phone, then crop, trim or convert the file here.',
       },
     ],
     related: ['webm-to-mp4', 'crop-video', 'trim-video', 'compress-video', 'mp4-to-mp3'],

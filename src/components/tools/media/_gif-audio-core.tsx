@@ -67,10 +67,10 @@ export function EngineNotice({ className }: { className?: string }) {
   const Icon = ready ? CheckCircle2 : cached ? Cpu : HardDriveDownload
 
   const message = ready
-    ? 'FFmpeg is running in this browser tab. It decodes and encodes your file on this device.'
+    ? 'The FFmpeg engine is running.'
     : cached
-      ? 'The FFmpeg engine is already cached in this browser, so it starts quickly and works offline.'
-      : `${FFMPEG_FIRST_RUN_NOTICE} The engine is WebAssembly from onthisdevice.com (no third-party CDN). Your file is processed on your device.`
+      ? 'The FFmpeg engine is saved in this browser and works offline.'
+      : `${FFMPEG_FIRST_RUN_NOTICE}`
 
   return (
     <div
@@ -125,7 +125,7 @@ export interface Task<T> {
 }
 
 const GENERIC_FAILURE =
-  'Something went wrong while processing this file. Try again, or try a different file.'
+  'This file could not be processed. Try again, or use another file.'
 
 export function useTask<T>(): Task<T> {
   const engine = useEngineState()
@@ -320,15 +320,15 @@ function humanizeFfmpeg(lines: string[], exitCode: number | null): string {
   const text = lines.join('\n')
 
   if (/Invalid data found when processing input/i.test(text))
-    return 'FFmpeg could not read that file. It may be corrupt, truncated, or a container this build does not support.'
+    return 'This file could not be read. It may be damaged or in a format that is not supported.'
   if (/Unknown encoder|Encoder .* not found|Unrecognized option|Unknown decoder/i.test(text))
-    return 'That format or codec is not available in this FFmpeg build. Try a different output format.'
+    return 'This format is not available. Choose another output format.'
   if (/matches no streams|does not contain any stream/i.test(text))
-    return 'This file has no audio track that FFmpeg could find, so there is nothing to convert.'
+    return 'This file has no sound, so there is nothing to convert.'
   if (/No such file or directory/i.test(text))
-    return 'FFmpeg lost track of the input file. Reload the page and pick the file again.'
+    return 'The input file is gone from memory. Reload the page and choose the file again.'
   if (/memory access out of bounds|Cannot enlarge memory|out of memory|OOM/i.test(text))
-    return 'This file is too large for the browser sandbox, which is capped at roughly 2 GB of working memory. Try a shorter clip, a smaller size, or a desktop browser.'
+    return 'The browser ran out of memory (the limit is about 2 GB). Try a shorter clip, a smaller size or a desktop browser.'
 
   const last = [...lines].reverse().find((line) => line.trim().length > 0)
   return last
@@ -420,7 +420,7 @@ export async function readOutput(ffmpeg: FFmpeg, name: string, mime: string): Pr
   const data = await ffmpeg.readFile(name)
   if (typeof data === 'string' || data.byteLength === 0)
     throw new Error(
-      'FFmpeg produced an empty file. The input may not contain the track or frames this tool needs.',
+      'The result is empty. The file may not have the sound or frames this tool needs.',
     )
   const view = new Uint8Array(data.buffer as ArrayBuffer, data.byteOffset, data.byteLength)
   return new Blob([view], { type: mime })
@@ -649,7 +649,7 @@ export async function decodeImage(file: File): Promise<ImageBitmap | HTMLImageEl
       const img = new Image()
       img.onload = () => resolve(img)
       img.onerror = () =>
-        reject(new Error(`“${file.name}” is not an image this browser can decode.`))
+        reject(new Error(`“${file.name}” is not an image your browser can read.`))
       img.src = url
     })
   } finally {
@@ -666,6 +666,6 @@ export function imageSize(source: ImageBitmap | HTMLImageElement): { width: numb
 /** Canvas → PNG bytes. Used to normalise mixed image inputs before FFmpeg. */
 export async function canvasToPngBytes(canvas: HTMLCanvasElement): Promise<Uint8Array> {
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
-  if (!blob) throw new Error('This browser refused to encode a frame to PNG.')
+  if (!blob) throw new Error('Your browser could not save a frame as PNG. Try fewer or smaller images.')
   return new Uint8Array(await blob.arrayBuffer())
 }

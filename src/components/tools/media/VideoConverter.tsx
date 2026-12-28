@@ -30,7 +30,7 @@ type Resolution = 'source' | '1080' | '720' | '480' | '360'
 
 const FORMATS: { value: Format; label: string }[] = [
   { value: 'mp4', label: 'MP4: H.264 + AAC (plays everywhere)' },
-  { value: 'webm', label: 'WebM: VP8 + Opus (for the web, slower to encode)' },
+  { value: 'webm', label: 'WebM: VP8 + Opus (slower to encode)' },
   { value: 'gif', label: 'Animated GIF (no audio)' },
 ]
 
@@ -184,7 +184,7 @@ export default function VideoConverter() {
 
       <ToolPanel
         title="Conversion settings"
-        description="The defaults suit most videos. Change them only if you need to."
+        description="The defaults suit most videos."
         footer={
           <Button type="button" onClick={start} disabled={job.busy} className="w-full sm:w-auto">
             <Wand2 className="size-4" aria-hidden="true" />
@@ -217,7 +217,7 @@ export default function VideoConverter() {
               value={quality}
               onChange={(value) => setQuality(value as Quality)}
               options={QUALITIES}
-              hint={`CRF ${CRF[format][quality]}. Lower means better quality and a bigger file.`}
+              hint={`CRF ${CRF[format][quality]}. A lower value gives better quality and a larger file.`}
             />
           )}
           <SelectField
@@ -225,7 +225,7 @@ export default function VideoConverter() {
             value={resolution}
             onChange={(value) => setResolution(value as Resolution)}
             options={RESOLUTIONS}
-            hint="Videos are only ever scaled down, never up."
+            hint="Videos are only made smaller."
           />
           {format !== 'gif' ? (
             <SwitchField
@@ -244,15 +244,14 @@ export default function VideoConverter() {
               value={speed}
               onChange={(value) => setSpeed(value as Speed)}
               options={SPEEDS.map((value) => ({ value, label: value }))}
-              hint="Slower presets squeeze out a smaller file at the same quality. In the browser, 'veryfast' is the sweet spot."
+              hint="Slower gives a smaller file at the same quality. 'veryfast' suits most videos."
             />
           </AdvancedOptions>
         ) : null}
 
         {format === 'webm' ? (
           <p className="text-sm text-muted-foreground">
-            WebM is encoded to VP8, which is slower than H.264 here. For a long clip, MP4 finishes
-            sooner.
+            WebM takes longer than MP4. For a long clip, choose MP4.
           </p>
         ) : null}
       </ToolPanel>

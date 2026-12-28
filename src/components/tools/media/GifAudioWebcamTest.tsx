@@ -199,8 +199,8 @@ export default function GifAudioWebcamTest() {
   if (!supported) {
     return (
       <ErrorNote
-        title="Camera testing is not available here"
-        message="This browser does not expose getUserMedia, so no web page can open your camera. Use a current Chrome, Edge, Firefox or Safari over HTTPS."
+        title="Your browser cannot use a camera here"
+        message="Use a current version of Chrome, Edge, Firefox or Safari."
       />
     )
   }
@@ -212,15 +212,14 @@ export default function GifAudioWebcamTest() {
     <div className="space-y-4">
       <ToolPanel
         title="Webcam test"
-        description="Your browser shows the camera stream below. No recording starts, and the picture stays in this tab."
+        description="Shows the picture, the resolution and the frame rate of your camera. Nothing is recorded."
       >
         {!stream ? (
           <div className="space-y-4">
             <div className="rounded-lg bg-muted p-8 text-center">
               <Video className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
               <p className="mt-3 text-sm text-muted-foreground">
-                Your browser will ask for camera permission. The indicator light next to your camera
-                turns on while the preview is running and goes out the moment you press stop.
+                Press the button and allow the camera. The camera light stays on until you press stop.
               </p>
               <Button type="button" className="mt-4" onClick={() => void start()}>
                 <Camera className="size-4" aria-hidden="true" />
@@ -252,10 +251,9 @@ export default function GifAudioWebcamTest() {
               <div>
                 <p className="text-sm font-semibold text-foreground">Your camera is working</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {facts?.label ? `${facts.label} is ` : 'The camera is '}
-                  delivering {facts?.width ?? 0} × {facts?.height ?? 0}
-                  {fps > 0 ? ` at a measured ${fps} fps` : ''}. If a meeting app still shows a black
-                  square, that app has the wrong camera selected. The hardware is fine.
+                  {facts?.label ? `${facts.label}: ` : 'Camera: '} {facts?.width ?? 0} × {facts?.height ?? 0}
+                  {fps > 0 ? ` at ${fps} fps` : ''}. If a meeting app shows a black picture, choose this camera
+                  in its settings.
                 </p>
               </div>
             </div>
@@ -272,8 +270,8 @@ export default function GifAudioWebcamTest() {
                 value={fps > 0 ? `${fps} fps` : 'measuring…'}
                 hint={
                   facts?.requestedFps
-                    ? `Camera reports ${Math.round(facts.requestedFps)} fps`
-                    : 'Counted frame by frame in this tab'
+                    ? `The camera reports ${Math.round(facts.requestedFps)} fps`
+                    : 'Counted from the frames that arrive'
                 }
               />
               <ResultStat
@@ -325,8 +323,8 @@ export default function GifAudioWebcamTest() {
             options={deviceOptions}
             hint={
               devices.hasLabels
-                ? 'Switching restarts the preview on the new device.'
-                : 'Camera names appear once you have allowed access one time.'
+                ? 'Another device starts the preview again.'
+                : 'Camera names appear when you allow the camera.'
             }
           />
           <SelectField
@@ -337,7 +335,7 @@ export default function GifAudioWebcamTest() {
               if (streamRef.current) void start({ resolution: value })
             }}
             options={RESOLUTIONS}
-            hint="The browser asks for this as a preference. A camera that cannot supply it returns its closest match."
+            hint="If the camera does not support this size, it sends the closest one."
           />
         </div>
 
@@ -345,7 +343,7 @@ export default function GifAudioWebcamTest() {
           label="Mirror the preview"
           checked={mirror}
           onChange={setMirror}
-          hint="Video calls usually mirror your own preview. Everyone else sees the unmirrored image. Snapshots follow the setting here."
+          hint="Other people on a call see the picture without mirroring. Snapshots use this setting."
         />
       </ToolPanel>
 
@@ -360,7 +358,7 @@ export default function GifAudioWebcamTest() {
             <ResultStat
               label="Captured at"
               value={`${snapshot.width} × ${snapshot.height}`}
-              hint="Full sensor resolution the browser is delivering"
+              hint="The full resolution of the camera"
             />
             <ResultStat label="PNG size" value={formatBytes(snapshot.blob.size)} hint="Lossless" />
           </div>
@@ -370,16 +368,12 @@ export default function GifAudioWebcamTest() {
             label="Download the snapshot"
           />
           <p className="text-xs text-muted-foreground">
-            The snapshot is drawn onto a canvas in this tab. It is not saved anywhere until you press
-            download, and it carries no EXIF, no location and no device identifiers.
+            The snapshot has no EXIF data, location or device name. It is not saved until you press download.
           </p>
         </ToolPanel>
       ) : null}
 
-      <Note>
-        To check that nothing is sent, open the Network tab in your browser’s developer tools and run
-        the test, or turn off Wi-Fi first.
-      </Note>
+
     </div>
   )
 }

@@ -37,16 +37,16 @@ const BITRATES = [
 
 const SAMPLE_RATES = [
   { value: 'source', label: 'Keep the source sample rate' },
-  { value: '48000', label: '48 000 Hz (video standard)' },
-  { value: '44100', label: '44 100 Hz (CD standard)' },
-  { value: '32000', label: '32 000 Hz' },
-  { value: '22050', label: '22 050 Hz (voice only)' },
+  { value: '48000', label: '48,000 Hz (video standard)' },
+  { value: '44100', label: '44,100 Hz (CD standard)' },
+  { value: '32000', label: '32,000 Hz' },
+  { value: '22050', label: '22,050 Hz (voice only)' },
 ]
 
 const CHANNELS = [
   { value: 'source', label: 'Keep source channels' },
   { value: '2', label: 'Stereo' },
-  { value: '1', label: 'Mono (about half the size)' },
+  { value: '1', label: 'Mono' },
 ]
 
 export default function VideoToMp3() {
@@ -141,7 +141,7 @@ export default function VideoToMp3() {
 
       <ToolPanel
         title="MP3 settings"
-        description="192 kbps is transparent for most music. 96 kbps is enough for speech."
+        description="192 kbps suits most music. 96 kbps is enough for speech."
         footer={
           <Button type="button" onClick={startJob} disabled={job.busy} className="w-full sm:w-auto">
             <Music className="size-4" aria-hidden="true" />
@@ -156,7 +156,7 @@ export default function VideoToMp3() {
             <p className="text-sm text-muted-foreground">
               {estimate > 0
                 ? `≈ ${formatBytes(estimate)} for ${formatTimecode(clipLength)} of audio`
-                : 'Pick a clip length to see an estimate.'}
+                : 'The estimate shows when the clip length is known.'}
             </p>
           </div>
         </div>
@@ -168,7 +168,7 @@ export default function VideoToMp3() {
           disabled={duration <= 0}
           hint={
             duration > 0
-              ? 'Export only part of the soundtrack.'
+              ? 'Save only part of the sound.'
               : 'Available once the clip length is known.'
           }
         />

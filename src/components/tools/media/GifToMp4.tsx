@@ -148,7 +148,7 @@ export default function GifToMp4() {
           onFiles={source.select}
           maxSizeMb={2048}
           title="Drop a GIF here"
-          hint="A GIF of 200 MB or more works"
+          hint="or click to browse"
         />
         <EngineNotice />
       </div>
@@ -179,7 +179,7 @@ export default function GifToMp4() {
 
       <ToolPanel
         title="Conversion settings"
-        description="H.264 stores motion much more efficiently than a 256-colour GIF, so the MP4 is usually a fraction of the size."
+        description="The MP4 is usually much smaller than the GIF."
         footer={
           <Button type="button" onClick={start} disabled={job.busy}>
             <Film className="size-4" aria-hidden="true" />
@@ -191,7 +191,7 @@ export default function GifToMp4() {
           label="Add a silent audio track"
           checked={silentTrack}
           onChange={setSilentTrack}
-          hint="iOS Safari and several chat apps refuse to autoplay a video with no audio stream at all. A silent AAC track costs a few kilobytes and fixes it."
+          hint="iOS Safari and several chat apps do not autoplay a video without an audio track. This adds a few kilobytes."
           disabled={job.busy}
         />
 
@@ -201,7 +201,7 @@ export default function GifToMp4() {
             value={fps}
             onChange={setFps}
             options={FPS_OPTIONS}
-            hint="A GIF stores a delay for each frame. Keep the source timing to keep the original pacing."
+            hint="The GIF has its own delay for each frame."
             disabled={job.busy}
           />
           <SelectField
@@ -209,7 +209,7 @@ export default function GifToMp4() {
             value={width}
             onChange={setWidth}
             options={WIDTH_OPTIONS}
-            hint="Only ever scaled down. Odd sizes are rounded to even numbers, which H.264 requires."
+            hint="Videos are only made smaller. Odd sizes are rounded to even numbers."
             disabled={job.busy}
           />
         </div>
@@ -221,7 +221,7 @@ export default function GifToMp4() {
               value={quality}
               onChange={(value) => setQuality(value as QualityKey)}
               options={QUALITY}
-              hint={`CRF ${crfFor('mp4', quality)}. Flat-colour animation and screen recordings look good even at the small setting.`}
+              hint={`CRF ${crfFor('mp4', quality)}. Flat colors and screen recordings look good even at the small setting.`}
             />
             <SelectField
               label="Repeat the animation"
@@ -234,7 +234,7 @@ export default function GifToMp4() {
                 { value: '5', label: '5 times' },
                 { value: '10', label: '10 times' },
               ]}
-              hint="An MP4 has no loop flag as a GIF has. Repeat the animation to get a longer loop for a platform that plays a video once."
+              hint="Use this for platforms that play a video only once."
             />
           </div>
           <p className="text-sm text-muted-foreground">
@@ -266,7 +266,7 @@ export default function GifToMp4() {
                 <ResultStat
                   label="Length"
                   value={gifDuration > 0 ? formatTimecode(gifDuration * (Number(loops) || 1)) : '–'}
-                  hint={Number(loops) > 1 ? `${loops} repeats of the animation` : 'One pass of the animation'}
+                  hint={Number(loops) > 1 ? `The animation repeats ${loops} times` : 'The animation plays once'}
                 />
               </div>
             ) : null

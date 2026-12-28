@@ -100,7 +100,7 @@ export default function MergeVideos() {
       const infos: ClipInfo[] = []
       for (let i = 0; i < files.length; i += 1) {
         const file = files[i]
-        setStage(`Inspecting clip ${i + 1} of ${files.length}: ${file.name}`)
+        setStage(`Reading clip ${i + 1} of ${files.length}: ${file.name}`)
         const probe = await probeWithEngine(file)
         infos.push({ ...probe, name: file.name })
       }
@@ -110,7 +110,7 @@ export default function MergeVideos() {
       const withoutVideo = infos.findIndex((info) => info.videoCodec === null)
       if (withoutVideo >= 0)
         throw new Error(
-          `“${infos[withoutVideo].name}” has no video stream, so it cannot be joined to the other clips here. ` +
+          `“${infos[withoutVideo].name}” has no video, so it cannot be joined. ` +
             'Use the audio joiner for sound-only files.',
         )
 
@@ -140,12 +140,9 @@ export default function MergeVideos() {
       if (mode === 'auto' && identical && copyContainer) {
         const list = inputs.map((input) => `file '${input.name}'`).join('\n') + '\n'
         setPathNote({
-          headline: 'Lossless concatenation: the streams were copied',
+          headline: 'Joined without loss: the video was copied',
           detail:
-            `All ${infos.length} clips are ${codecLabel(first.videoCodec)} at ${first.width}×${first.height}` +
-            `${first.audioCodec ? ` with ${codecLabel(first.audioCodec)} audio` : ' with no audio'}, so FFmpeg joined ` +
-            'them with the concat demuxer and copied every packet across untouched. No frame was re-compressed and ' +
-            'nothing was rescaled.',
+            `All clips match (${codecLabel(first.videoCodec)}, ${first.width}×${first.height}), so they were joined without re-encoding.`,
           lossless: true,
         })
         return {
@@ -252,21 +249,18 @@ export default function MergeVideos() {
         if (new Set(infos.map((info) => info.videoCodec)).size > 1)
           reasons.push('the clips use different video codecs')
         if (new Set(infos.map((info) => `${info.width}x${info.height}`)).size > 1)
-          reasons.push('the clips are different resolutions')
+          reasons.push('the clips have different resolutions')
         if (new Set(infos.map((info) => info.audioCodec)).size > 1)
           reasons.push('the audio tracks do not match')
         if (!copyContainer && reasons.length === 0)
-          reasons.push('that video codec cannot be stored in an MP4 or WebM by stream copy')
-        if (reasons.length === 0) reasons.push('the streams were not compatible enough to copy')
+          reasons.push('this video codec cannot be copied into an MP4 or WebM')
+        if (reasons.length === 0) reasons.push('the clips could not be copied together')
       }
 
       setPathNote({
-        headline: `Normalised and re-encoded to ${width}×${height}`,
+        headline: `Encoded again at ${width}×${height}`,
         detail:
-          `Joined by re-encoding because ${reasons.join(', and ')}. Every clip was scaled to fit ` +
-          `${width}×${height} with black padding to preserve its shape, set to 30 fps and encoded as H.264` +
-          `${useAudio ? ' with a single AAC soundtrack' : ' with no audio'}. This is the slow path, but it is the ` +
-          'only way to produce one file that plays end to end.',
+          `The clips were encoded again because ${reasons.join(', and ')}. Every clip was scaled to fit ${width}×${height}, with black bars where needed, at 30 fps in H.264.`,
         lossless: false,
       })
 
@@ -290,18 +284,18 @@ export default function MergeVideos() {
         onFiles={addFiles}
         maxSizeMb={4096}
         title={files.length ? 'Add more clips' : 'Drop two or more videos here'}
-        hint="They are joined in the order shown below. Drag to change the order."
+        hint="You can change the order below."
       />
 
       {files.length > 0 ? (
         <ToolPanel
           title={`${countOf(files.length, 'clip', 'clips')} · ${formatBytes(totalBytes)}`}
-          description="Drag a row, or use the arrow buttons, to change the running order."
+          description="Drag a row or use its arrow buttons."
           footer={
             <div className="flex w-full flex-wrap items-center gap-2">
               <Button type="button" onClick={start} disabled={job.busy || files.length < 2}>
                 <Combine className="size-4" aria-hidden="true" />
-                {job.busy ? 'Merging…' : `Merge ${files.length} clips`}
+                {job.busy ? 'Merging…' : `Merge ${countOf(files.length, 'clip', 'clips')}`}
               </Button>
               {!job.busy ? (
                 <Button type="button" variant="ghost" onClick={reset}>
@@ -322,17 +316,17 @@ export default function MergeVideos() {
             value={mode}
             onChange={(value) => setMode(value as 'auto' | 'reencode')}
             options={[
-              { value: 'auto', label: 'Auto: copy the streams when the clips match (recommended)' },
-              { value: 'reencode', label: 'Always re-encode to a single H.264 MP4' },
+              { value: 'auto', label: 'Auto: copy when the clips match (recommended)' },
+              { value: 'reencode', label: 'Always re-encode to an H.264 MP4' },
             ]}
-            hint="Auto inspects every clip first and only re-encodes when the codecs, resolutions or audio tracks differ."
+            hint="Auto re-encodes only when the codecs, resolutions or audio tracks differ."
             disabled={job.busy}
           />
 
           <AdvancedOptions>
             <div className="grid gap-4 sm:grid-cols-2">
               <SelectField
-                label="Quality on the re-encode path"
+                label="Quality for a re-encode"
                 value={quality}
                 onChange={(value) => setQuality(value as QualityKey)}
                 options={QUALITY_OPTIONS}
@@ -388,7 +382,7 @@ export default function MergeVideos() {
         </ToolPanel>
       ) : null}
 
-      <JobStatus job={job} label={pathNote?.lossless ? 'Joining (copying streams)' : 'Merging'} />
+      <JobStatus job={job} label={pathNote?.lossless ? 'Joining without re-encoding' : 'Merging'} />
       <JobError job={job} onRetry={start} />
 
       {job.result ? (

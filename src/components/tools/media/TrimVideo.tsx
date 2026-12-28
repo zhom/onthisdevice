@@ -121,7 +121,7 @@ export default function TrimVideo() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to trim"
-          hint="Scrub, set the in and out points, then export"
+          hint="MP4, MOV, MKV, WebM and more"
         />
         <EngineNotice />
       </div>
@@ -149,7 +149,7 @@ export default function TrimVideo() {
 
       <ToolPanel
         title="Select the part to keep"
-        description="Play the video, park the playhead where you want the cut, then press “Set here”."
+        description="Drag the handles, or play the video and press “Set here”."
         footer={
           <Button
             type="button"
@@ -175,8 +175,7 @@ export default function TrimVideo() {
           />
         ) : (
           <p className="text-sm text-muted-foreground">
-            The clip length has to be known before you can pick a range. Use “Read length with
-            FFmpeg” above.
+            The clip length is not known yet. Press “Read length with FFmpeg” above.
           </p>
         )}
 
@@ -188,10 +187,10 @@ export default function TrimVideo() {
           disabled={!copyPossible}
           hint={
             !copyPossible
-              ? 'This container cannot be cut without re-encoding, so frame-exact mode is used.'
+              ? 'This format cannot be cut without re-encoding, so the frame-exact mode is used.'
               : useCopy
-                ? 'Nothing is re-encoded, so quality is untouched and the export takes seconds. The cut snaps to the nearest keyframe before your start point, so it can begin up to a few seconds early.'
-                : 'Re-encodes with H.264, so the cut lands exactly on the chosen frame. Output is always MP4.'
+                ? 'The quality is unchanged and the export takes seconds. The clip can start a few seconds early, at the nearest keyframe.'
+                : 'The cut is exact. The output is an MP4 (H.264).'
           }
         />
 
@@ -230,7 +229,7 @@ export default function TrimVideo() {
               <ResultStat label="Clip length" value={formatTimecode(clipLength, 2)} />
               <ResultStat
                 label="Mode"
-                value={useCopy ? 'Lossless stream copy' : 'Re-encoded H.264'}
+                value={useCopy ? 'Copied, no quality loss' : 'Re-encoded H.264'}
                 hint={`${formatTimecode(startAt, 2)} → ${formatTimecode(endAt, 2)}`}
               />
             </div>

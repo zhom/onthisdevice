@@ -83,11 +83,11 @@ const BIT_DEPTHS = [
 
 const SAMPLE_RATES = [
   { value: 'source', label: 'Keep the source sample rate' },
-  { value: '48000', label: '48 000 Hz (video and broadcast)' },
-  { value: '44100', label: '44 100 Hz (CD and music)' },
-  { value: '32000', label: '32 000 Hz' },
-  { value: '22050', label: '22 050 Hz (voice)' },
-  { value: '16000', label: '16 000 Hz (telephony and transcription)' },
+  { value: '48000', label: '48,000 Hz (video and broadcast)' },
+  { value: '44100', label: '44,100 Hz (CD and music)' },
+  { value: '32000', label: '32,000 Hz' },
+  { value: '22050', label: '22,050 Hz (voice)' },
+  { value: '16000', label: '16,000 Hz (telephone and transcription)' },
 ]
 
 const CHANNELS = [
@@ -146,12 +146,12 @@ export default function GifAudioToMp3({
       setAddError(null)
       const room = MAX_FILES - itemsRef.current.length
       if (room <= 0) {
-        setAddError(`The queue holds ${MAX_FILES} files at a time. Convert or clear these first.`)
+        setAddError(`The queue holds ${MAX_FILES} files. Convert or clear these first.`)
         return
       }
       const accepted = files.slice(0, room)
       if (files.length > accepted.length)
-        setAddError(`Added the first ${room} files. The queue holds ${MAX_FILES} at a time.`)
+        setAddError(`Added ${countOf(room, 'file', 'files')}. The queue holds ${MAX_FILES}.`)
 
       const used = new Set(itemsRef.current.map((item) => item.outName))
       const next: QueueItem[] = accepted.map((file) => ({
@@ -243,7 +243,7 @@ export default function GifAudioToMp3({
           const message =
             error instanceof Error
               ? error.message
-              : 'This file could not be converted. It may be corrupt or in a format this build cannot decode.'
+              : 'This file could not be converted. It may be damaged or use a format that is not supported.'
           patch(item.id, { status: 'error', percent: 0, error: message })
           failed += 1
         } finally {
@@ -257,8 +257,8 @@ export default function GifAudioToMp3({
         throw new Error(
           failed === 1
             ? (itemsRef.current.find((item) => item.error)?.error ??
-              'That file could not be converted.')
-            : 'None of these files could be converted. Check that they really are audio files.',
+              'That file could not be converted. Try another copy.')
+            : 'None of these files could be converted. Check that they are audio files.',
         )
 
       return {
@@ -305,8 +305,7 @@ export default function GifAudioToMp3({
           icon={FileAudio}
         />
         <Note>
-          The queue converts the files one after another, up to {MAX_FILES} at a time. There is no
-          daily limit. The size limit is your device’s memory.
+          You can add up to {MAX_FILES} files.
         </Note>
         <EngineNotice />
       </div>
@@ -319,7 +318,7 @@ export default function GifAudioToMp3({
         title={`${countOf(items.length, 'file', 'files')} queued`}
         description={
           formatNote ??
-          `Every file is decoded and re-encoded locally, then handed straight back to you as ${target.toUpperCase()}.`
+          `They become ${target.toUpperCase()} files, one after another.`
         }
         footer={
           <div className="flex w-full flex-wrap gap-2">
@@ -416,7 +415,7 @@ export default function GifAudioToMp3({
           onFiles={(files) => void add(files)}
           maxSizeMb={2048}
           title="Add more files"
-          hint={`${MAX_FILES - items.length} more can be queued`}
+          hint={`${countOf(MAX_FILES - items.length, 'more file', 'more files')} can be added`}
           className="py-6"
           disabled={task.busy}
         />
@@ -429,7 +428,7 @@ export default function GifAudioToMp3({
               value={bitrate}
               onChange={setBitrate}
               options={BITRATES}
-              hint="192 kbps is transparent for most listeners. Speech is fine at 96–128 kbps."
+              hint="192 kbps suits music. 96–128 kbps is enough for speech."
               disabled={task.busy}
             />
           ) : (
@@ -438,7 +437,7 @@ export default function GifAudioToMp3({
               value={bitDepth}
               onChange={setBitDepth}
               options={BIT_DEPTHS}
-              hint="WAV is uncompressed, so the depth and sample rate decide the file size exactly."
+              hint="A higher bit depth gives a larger file."
               disabled={task.busy}
             />
           )}
@@ -457,14 +456,14 @@ export default function GifAudioToMp3({
             value={sampleRate}
             onChange={setSampleRate}
             options={SAMPLE_RATES}
-            hint="Resampling below the source rate removes high frequencies permanently. Use it only to shrink speech recordings."
+            hint="A lower rate removes high tones. Use it only for speech."
             disabled={task.busy}
           />
           <SwitchField
-            label="Normalise loudness to −16 LUFS"
+            label="Normalize loudness to −16 LUFS"
             checked={normalise}
             onChange={setNormalise}
-            hint="Applies FFmpeg’s EBU R128 loudnorm filter. Use it for interviews and voice memos recorded at different levels. Leave it off for mastered music."
+            hint="For interviews and voice memos at different levels. Leave it off for mastered music."
             disabled={task.busy}
           />
         </AdvancedOptions>
@@ -490,13 +489,13 @@ export default function GifAudioToMp3({
               hint={
                 totals.ratio < 1
                   ? `${formatBytes(totals.input - totals.output)} smaller`
-                  : `${formatBytes(totals.output - totals.input)} larger: ${target.toUpperCase()} is the larger format here`
+                  : `${formatBytes(totals.output - totals.input)} larger, because ${target.toUpperCase()} is a larger format`
               }
             />
             <ResultStat
               label="Time taken"
               value={task.result ? formatElapsed(task.result.elapsedMs) : '–'}
-              hint={task.result ? `${task.result.converted} converted, ${task.result.failed} failed` : undefined}
+              hint={task.result ? `Converted: ${task.result.converted}. Failed: ${task.result.failed}.` : undefined}
             />
           </div>
 

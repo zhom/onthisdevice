@@ -164,7 +164,7 @@ export default function VideoToMp3Batch({ from, hint }: VideoToMp3BatchProps) {
           error:
             error instanceof Error
               ? error.message
-              : 'This file could not be converted. Try a different file.',
+              : 'This file could not be converted. Try another copy.',
         })
       }
     }
@@ -203,7 +203,7 @@ export default function VideoToMp3Batch({ from, hint }: VideoToMp3BatchProps) {
       const blob = await zip.generateAsync({ type: 'blob' })
       downloadBlob(blob, `mp3-from-${from}.zip`)
     } catch {
-      setFatal('Building the ZIP failed. Download the files one by one instead.')
+      setFatal('The ZIP could not be made. Download the files one by one.')
     } finally {
       setZipping(false)
     }
@@ -220,13 +220,13 @@ export default function VideoToMp3Batch({ from, hint }: VideoToMp3BatchProps) {
         onFiles={addFiles}
         maxSizeMb={4096}
         title={rows.length ? 'Add more files' : `Drop your .${from} files here`}
-        hint={hint ?? 'Any number of files, of any size'}
+        hint={hint ?? 'You can add several files'}
       />
 
       {rows.length > 0 ? (
         <ToolPanel
           title={`${countOf(rows.length, 'file', 'files')} queued`}
-          description="Each file is decoded and re-encoded to MP3 one at a time, in this tab."
+          description="They become MP3 files, one after another."
           footer={
             <div className="flex w-full flex-wrap items-center gap-2">
               <Button type="button" onClick={() => void start()} disabled={running}>
@@ -264,18 +264,14 @@ export default function VideoToMp3Batch({ from, hint }: VideoToMp3BatchProps) {
               value={bitrate}
               onChange={setBitrate}
               options={BITRATES}
-              hint={`Constant bitrate, LAME encoder. ${bitrate} kbps is about ${(
-                (Number(bitrate) * 60) /
-                8 /
-                1024
-              ).toFixed(1)} MB per minute of audio.`}
+              hint={`${bitrate} kbps is about ${((Number(bitrate) * 60) / 8 / 1024).toFixed(1)} MB per minute of audio.`}
               disabled={running}
             />
             <SwitchField
               label="Downmix to mono"
               checked={mono}
               onChange={setMono}
-              hint="Halves the file size. Good for lectures, interviews and voice notes; bad for music."
+              hint="Good for speech. Leave it off for music."
               disabled={running}
             />
           </div>
@@ -332,7 +328,7 @@ export default function VideoToMp3Batch({ from, hint }: VideoToMp3BatchProps) {
                   <div className="mt-2" role="status" aria-live="polite">
                     <Progress value={row.percent} className="h-1.5" />
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Extracting the soundtrack: {Math.min(99, Math.round(row.percent))}%
+                      Extracting the sound: {Math.min(99, Math.round(row.percent))}%
                     </p>
                   </div>
                 ) : null}
@@ -344,8 +340,8 @@ export default function VideoToMp3Batch({ from, hint }: VideoToMp3BatchProps) {
 
           {done.length > 0 ? (
             <p className="text-sm text-muted-foreground">
-              {done.length} of {rows.length} converted · {formatBytes(totalIn)} of video in,{' '}
-              {formatBytes(totalOut)} of audio out.
+              {done.length} of {rows.length} converted. Video in: {formatBytes(totalIn)}. Audio out:
+              {formatBytes(totalOut)}.
             </p>
           ) : null}
         </ToolPanel>
@@ -357,7 +353,7 @@ export default function VideoToMp3Batch({ from, hint }: VideoToMp3BatchProps) {
             ENGINE_TOTAL_BYTES,
           )}`}
           value={engine.percent}
-          sublabel="One time only. It is served by this site and cached afterwards, so later runs work offline."
+          sublabel="Only once. Later runs work offline."
         />
       ) : null}
 

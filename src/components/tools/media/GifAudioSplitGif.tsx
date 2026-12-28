@@ -103,7 +103,7 @@ export default function GifAudioSplitGif() {
       if (!parsed) {
         setMeta(null)
         setMetaError(
-          'This file is not a GIF: the header signature is missing. If it came from a chat app, it may be an MP4 or WebP with a .gif name.',
+          'This file is not a GIF. If it came from a chat app, it may be an MP4 or WebP with a .gif name.',
         )
         return
       }
@@ -219,7 +219,7 @@ export default function GifAudioSplitGif() {
 
         if (frames.length === 0)
           throw new Error(
-            'FFmpeg decoded no frames from this GIF. The file may be truncated. Download it again.',
+            'No frames could be read from this GIF. The file may be incomplete. Download it again.',
           )
 
         framesRef.current = frames
@@ -272,13 +272,10 @@ export default function GifAudioSplitGif() {
           onFiles={(files) => void select(files)}
           maxSizeMb={512}
           title="Drop a GIF here"
-          hint="Each frame comes out as a numbered image"
+          hint="or click to browse"
           icon={LayoutGrid}
         />
-        <Note>
-          The tool reads the frame delays from the GIF header before FFmpeg loads, so the timing
-          table below shows what the file specifies. It is not an estimate from a fixed frame rate.
-        </Note>
+
         <EngineNotice />
       </div>
     )
@@ -298,7 +295,7 @@ export default function GifAudioSplitGif() {
           <p className="text-xs text-muted-foreground">
             {formatBytes(file.size)}
             {meta
-              ? ` · ${meta.width} × ${meta.height} · ${meta.frameCount} frames · ${meta.durationSec.toFixed(2)} s`
+              ? ` · ${meta.width} × ${meta.height} · ${countOf(meta.frameCount, 'frame', 'frames')} · ${meta.durationSec.toFixed(2)} s`
               : ''}
           </p>
         </div>
@@ -344,7 +341,7 @@ export default function GifAudioSplitGif() {
               options={FORMATS}
               hint={
                 format === 'png'
-                  ? 'GIF transparency survives as a real alpha channel.'
+                  ? 'Keeps the transparency of the GIF.'
                   : 'Transparent pixels become black. Use PNG if the GIF has transparent areas.'
               }
             />
@@ -353,7 +350,7 @@ export default function GifAudioSplitGif() {
               value={every}
               onChange={setEvery}
               options={EVERY}
-              hint="Useful for long screen recordings where consecutive frames barely differ."
+              hint="Fewer frames suit long recordings in which little changes."
             />
             <div className="space-y-1.5">
               <Label htmlFor="split-scale">Scale (%)</Label>
@@ -377,8 +374,8 @@ export default function GifAudioSplitGif() {
 
           {willTruncate ? (
             <Note tone="warning">
-              This GIF has {meta.frameCount} frames. To keep your browser responsive the tool stops
-              at {MAX_FRAMES}. Choose “every 2nd frame” or higher to cover the whole animation.
+              This GIF has {countOf(meta.frameCount, 'frame', 'frames')}, and the limit is {MAX_FRAMES}. Choose
+              “every 2nd frame” or higher to cover the whole animation.
             </Note>
           ) : null}
         </ToolPanel>
@@ -390,7 +387,7 @@ export default function GifAudioSplitGif() {
       ) : null}
 
       {task.result ? (
-        <ToolPanel title={`${task.result.frames.length} frames extracted`}>
+        <ToolPanel title={`${countOf(task.result.frames.length, 'frame', 'frames')} extracted`}>
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat label="Frames" value={String(task.result.frames.length)} emphasis />
             <ResultStat
@@ -401,7 +398,6 @@ export default function GifAudioSplitGif() {
             <ResultStat
               label="Extracted in"
               value={formatElapsed(task.result.elapsedMs)}
-              hint="On this device"
             />
           </div>
 
@@ -410,19 +406,19 @@ export default function GifAudioSplitGif() {
               <Download className="size-4" aria-hidden="true" />
               {zipping
                 ? 'Building ZIP…'
-                : `Download all ${task.result.frames.length} frames (.zip)`}
+                : `Download ${countOf(task.result.frames.length, 'frame', 'frames')} (.zip)`}
             </Button>
             <Button type="button" variant="outline" onClick={() => task.reset()}>
               Change settings
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            The ZIP also contains <code className="font-mono">frame-delays.csv</code> with each
-            frame’s delay and its running timestamp, so you can rebuild the exact timing later.
+            The ZIP also has <code className="font-mono">frame-delays.csv</code> with the delay and time of each
+            frame.
           </p>
 
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-foreground">Contact sheet</h3>
+            <h3 className="mb-3 text-sm font-semibold text-foreground">All frames</h3>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
               {visible.map((frame) => (
                 <li
@@ -465,7 +461,7 @@ export default function GifAudioSplitGif() {
                 className="mt-3"
                 onClick={() => setShowAll(true)}
               >
-                Show all {task.result.frames.length} frames
+                Show all ({task.result.frames.length})
               </Button>
             ) : null}
           </div>

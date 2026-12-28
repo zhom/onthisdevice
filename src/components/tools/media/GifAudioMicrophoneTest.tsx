@@ -36,31 +36,31 @@ interface TrackFacts {
 const VERDICTS: Record<Verdict, { title: string; detail: string; tone: 'ok' | 'warn' | 'bad' }> = {
   waiting: {
     title: 'Listening…',
-    detail: 'Say something at your normal speaking volume. The meter should jump as you talk.',
+    detail: 'Speak at your normal volume. The meter should move.',
     tone: 'warn',
   },
   silent: {
-    title: 'No sound is reaching the browser',
+    title: 'No sound arrives',
     detail:
-      'The microphone is open, but every sample is silent. The cause is almost always a hardware mute, the wrong input device or an operating-system privacy setting.',
+      'The microphone is open but silent. Check the mute button, the selected device and the privacy settings of your system.',
     tone: 'bad',
   },
   quiet: {
     title: 'Your microphone works, but it is quiet',
     detail:
-      'We can hear you, though the level is low. Move closer, raise the input gain in your system sound settings, or pick a different device below.',
+      'Move closer, raise the input volume in your sound settings, or choose another device below.',
     tone: 'warn',
   },
   good: {
     title: 'Your microphone is working',
     detail:
-      'Levels are in a good range. If an app still cannot hear you, check the device selection in that app.',
+      'The level is good. If an app cannot hear you, check which microphone that app uses.',
     tone: 'ok',
   },
   loud: {
-    title: 'Your microphone is working, but it is clipping',
+    title: 'Your microphone works, but it is too loud',
     detail:
-      'The signal is hitting the ceiling, which distorts speech. Turn the input gain down or move back from the mic.',
+      'The sound is distorted. Lower the input volume or move back.',
     tone: 'warn',
   },
 }
@@ -175,7 +175,7 @@ export default function GifAudioMicrophoneTest() {
     if (!active) return
     const mime = pickAudioMimeType()
     if (!mime) {
-      setError('This browser cannot record audio, so the play-back loop is unavailable.')
+      setError('This browser cannot record audio, so you cannot play a recording back.')
       return
     }
     if (urlRef.current) {
@@ -221,8 +221,8 @@ export default function GifAudioMicrophoneTest() {
   if (!supported) {
     return (
       <ErrorNote
-        title="Microphone testing is not available here"
-        message="This browser does not expose getUserMedia, so no page can open your microphone. Use a current Chrome, Edge, Firefox or Safari over HTTPS."
+        title="Your browser cannot use a microphone here"
+        message="Use a current version of Chrome, Edge, Firefox or Safari."
       />
     )
   }
@@ -234,15 +234,15 @@ export default function GifAudioMicrophoneTest() {
     <div className="space-y-4">
       <ToolPanel
         title="Microphone test"
-        description="Your browser opens the microphone, and this page analyses the audio. The audio stays in the tab."
+        description="Checks if your microphone works and how loud it is."
       >
         {!stream ? (
           <div className="space-y-4">
             <div className="rounded-lg bg-muted p-8 text-center">
               <Mic className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
               <p className="mt-3 text-sm text-muted-foreground">
-                Press the button and allow microphone access. Echo cancellation, noise suppression
-                and automatic gain are all switched off so you see the raw signal.
+                Press the button and allow the microphone. Echo cancellation, noise suppression and automatic
+                gain are off, so you see the raw signal.
               </p>
               <Button type="button" className="mt-4" onClick={() => void startListening()}>
                 <Mic className="size-4" aria-hidden="true" />
@@ -277,7 +277,7 @@ export default function GifAudioMicrophoneTest() {
               <ResultStat
                 label="Loudest peak so far"
                 value={`${Math.round(peakSeen * 100)}%`}
-                hint={peakSeen > 0.985 ? 'Clipping: turn the gain down' : 'Aim for 40–80% on speech'}
+                hint={peakSeen > 0.985 ? 'Too loud: lower the input volume' : 'Aim for 40–80% on speech'}
               />
               <ResultStat
                 label="Sample rate"
@@ -287,7 +287,7 @@ export default function GifAudioMicrophoneTest() {
               <ResultStat
                 label="Device"
                 value={facts?.label && facts.label.length > 0 ? facts.label : 'Default input'}
-                hint="Reported by your operating system"
+                hint="The name from your system"
               />
             </div>
 
@@ -298,8 +298,7 @@ export default function GifAudioMicrophoneTest() {
                     Record {LOOP_SECONDS} seconds and play it back
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    This tests the whole chain: capture, encoding and playback through your
-                    speakers.
+                    Tests the recording and your speakers.
                   </p>
                 </div>
                 <Button
@@ -332,8 +331,7 @@ export default function GifAudioMicrophoneTest() {
                     aria-label="Your five-second test recording"
                   />
                   <p className="text-xs text-muted-foreground">
-                    Recorded as {extension.toUpperCase()} in this tab’s memory. Reloading the page
-                    deletes it.
+                    Recorded as {extension.toUpperCase()}. Reloading the page deletes it.
                   </p>
                 </div>
               ) : null}
@@ -362,16 +360,14 @@ export default function GifAudioMicrophoneTest() {
           options={deviceOptions}
           hint={
             devices.hasLabels
-              ? 'Switching device restarts the test immediately.'
-              : 'Your browser hides device names until microphone access has been allowed once.'
+              ? 'Another device starts the test again.'
+              : 'Your browser hides device names until you allow the microphone.'
           }
         />
       </ToolPanel>
 
       <Note>
-        The green light next to your webcam stays off during this test, because only the
-        microphone is open. When you finish, press “Stop and release the microphone” or close the
-        tab. Both release the stream.
+        When you finish, press “Stop and release the microphone” or close the tab.
       </Note>
     </div>
   )

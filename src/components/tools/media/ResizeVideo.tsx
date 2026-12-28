@@ -181,7 +181,7 @@ export default function ResizeVideo() {
 
       <ToolPanel
         title="Target size"
-        description="Presets keep the original aspect ratio. Custom sizes let you letterbox or crop to fit an exact frame."
+        description="Presets keep the proportions. A custom size can add bars or crop."
         footer={
           <Button type="button" onClick={startJob} disabled={job.busy} className="w-full sm:w-auto">
             <Maximize2 className="size-4" aria-hidden="true" />
@@ -198,7 +198,7 @@ export default function ResizeVideo() {
             hint={
               exactSizeKnown
                 ? `Output ${target.width}×${target.height}`
-                : 'Width is derived from the source once FFmpeg reads it.'
+                : 'The width shows when the file is read.'
             }
           />
           <SelectField
@@ -209,12 +209,12 @@ export default function ResizeVideo() {
             disabled={!exactSizeKnown || preset !== 'custom'}
             hint={
               preset !== 'custom'
-                ? 'Presets always preserve the aspect ratio, so no padding or cropping is needed.'
+                ? 'Presets keep the proportions.'
                 : effectiveFit === 'pad'
-                  ? 'The whole frame stays visible; bars fill the rest.'
+                  ? 'Shows the whole picture and adds bars.'
                   : effectiveFit === 'crop'
-                    ? 'The frame fills the output; the edges that stick out are cut off.'
-                    : 'The picture is stretched, which distorts it if the aspect ratio differs.'
+                    ? 'Fills the frame and cuts the edges.'
+                    : 'Distorts the picture if the shape is different.'
             }
           />
         </div>
@@ -258,18 +258,18 @@ export default function ResizeVideo() {
               hint={
                 knowsSize
                   ? `Source ratio ${srcWidth}:${srcHeight} (${aspect.toFixed(2)}:1)`
-                  : 'Assuming 16:9 until the source size is known.'
+                  : '16:9 is assumed until the source size is known.'
               }
             />
             {effectiveFit === 'pad' ? (
               <SelectField
-                label="Padding colour"
+                label="Padding color"
                 value={padColour}
                 onChange={setPadColour}
                 options={[
                   { value: 'black', label: 'Black' },
                   { value: 'white', label: 'White' },
-                  { value: 'gray', label: 'Grey' },
+                  { value: 'gray', label: 'Gray' },
                 ]}
               />
             ) : null}
@@ -287,8 +287,8 @@ export default function ResizeVideo() {
               value={format}
               onChange={setFormat}
               options={[
-                { value: 'mp4', label: 'MP4: H.264 (fast, universal)' },
-                { value: 'webm', label: 'WebM: VP8 (slower to encode)' },
+                { value: 'mp4', label: 'MP4: H.264 (plays everywhere)' },
+                { value: 'webm', label: 'WebM: VP8 (slower)' },
               ]}
             />
             <SelectField label="Quality" value={crf} onChange={setCrf} options={QUALITIES} />

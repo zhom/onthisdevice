@@ -240,17 +240,17 @@ export default function CropVideo() {
         setPreset('free')
         setDetectNote(
           detected.w >= natural.w && detected.h >= natural.h
-            ? 'No black bars found. This video already fills the frame, so the crop stays at full size.'
-            : `Detected content at ${detected.w}×${detected.h}, offset ${detected.x},${detected.y}. Adjust it by hand if the edges look wrong.`,
+            ? 'No black bars were found, so the crop stays at full size.'
+            : `Found the picture at ${detected.w}×${detected.h}, offset ${detected.x},${detected.y}. Check the edges before you export.`,
         )
       } else {
         setDetectNote(
-          'FFmpeg could not work out where the black bars end in this clip. Drag the rectangle by hand instead.',
+          'The black bars could not be found. Drag the rectangle by hand.',
         )
       }
     } catch {
       setDetectNote(
-        'Automatic bar detection failed on this file. You can still set the crop rectangle by hand.',
+        'The search for black bars failed. Drag the rectangle by hand.',
       )
     } finally {
       off()
@@ -325,10 +325,10 @@ export default function CropVideo() {
         setNatural({ w: probe.width, h: probe.height })
         if (probe.duration > 0) source.setDuration(probe.duration)
       } else {
-        setDetectNote('FFmpeg could not read the frame size of this file.')
+        setDetectNote('The frame size of this file could not be read. Try an MP4 copy.')
       }
     } catch {
-      setDetectNote('FFmpeg could not read this file.')
+      setDetectNote('This file could not be read. Try an MP4 copy.')
     } finally {
       setDetecting(false)
     }
@@ -342,7 +342,7 @@ export default function CropVideo() {
           onFiles={source.select}
           maxSizeMb={4096}
           title="Drop a video here to crop it"
-          hint="MP4, MOV, WebM, MKV or AVI, with no length limit"
+          hint="MP4, MOV, WebM, MKV or AVI"
         />
         <EngineNotice />
       </div>
@@ -488,8 +488,8 @@ export default function CropVideo() {
       {!natural ? (
         <div className="space-y-3 rounded-lg bg-muted p-3">
           <p className="text-sm text-muted-foreground">
-            Your browser cannot decode this container, so it cannot show the frame. FFmpeg can read
-            the dimensions. Then you can set the crop rectangle with the numbers below.
+            Your browser cannot show this format. Read the frame size with FFmpeg, then type the crop in the
+            number fields.
           </p>
           <Button type="button" variant="outline" size="sm" onClick={() => void readSizeWithEngine()} disabled={detecting}>
             {detecting ? 'Reading the file…' : 'Read the frame size with FFmpeg'}
@@ -499,7 +499,7 @@ export default function CropVideo() {
 
       <ToolPanel
         title="Crop area"
-        description="Drag the rectangle, pick a social preset, or type exact pixel values. The numbers are always in source pixels."
+        description="Drag the rectangle, choose a shape, or type the size in pixels of the source video."
         footer={
           <div className="flex w-full flex-wrap items-center gap-2">
             <Button type="button" onClick={start} disabled={job.busy || !natural}>
@@ -534,7 +534,7 @@ export default function CropVideo() {
             value={preset}
             onChange={choosePreset}
             options={PRESETS.map(({ value, label }) => ({ value, label }))}
-            hint={ratio ? 'The rectangle keeps this shape while you drag a corner.' : 'Corners drag freely.'}
+            hint={ratio ? 'The rectangle keeps this shape.' : 'You can drag any shape.'}
             disabled={job.busy}
           />
           <div className="grid grid-cols-2 gap-3">
@@ -563,11 +563,11 @@ export default function CropVideo() {
 
         {natural ? (
           <p className="text-sm text-muted-foreground">
-            Output: <span className="font-mono text-foreground">{cropArgs.w}×{cropArgs.h}</span> (
-            {(cropArgs.w / divisor).toFixed(0)}:{(cropArgs.h / divisor).toFixed(0)}) from a{' '}
-            {natural.w}×{natural.h} source, with the FFmpeg filter{' '}
-            <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">{cropArgs.filter}</code>.
-            Width and height are rounded down to even numbers because H.264 requires it.
+            Output: <span className="font-mono text-foreground">{cropArgs.w}×{cropArgs.h}</span>
+            ({(cropArgs.w / divisor).toFixed(0)}:{(cropArgs.h / divisor).toFixed(0)}) from
+            {natural.w}×{natural.h}. FFmpeg filter:
+            <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">{cropArgs.filter}</code>. H.264
+            needs even numbers, so odd sizes are rounded down.
           </p>
         ) : null}
 
@@ -584,7 +584,7 @@ export default function CropVideo() {
               value={quality}
               onChange={(value) => setQuality(value as QualityKey)}
               options={QUALITY_OPTIONS}
-              hint={`CRF ${crfFor('mp4', quality)}. Cropping always re-encodes the picture, so this controls how much detail survives.`}
+              hint={`CRF ${crfFor('mp4', quality)}. A lower value keeps more detail.`}
             />
             <SelectField
               label="Encoder speed preset"
@@ -594,8 +594,7 @@ export default function CropVideo() {
             />
           </div>
           <p className="text-sm text-muted-foreground">
-            The soundtrack is re-encoded to AAC 192 kbps so the result is a clean, universally
-            playable MP4 whatever the source was.
+            The sound is saved as AAC at 192 kbps.
           </p>
         </AdvancedOptions>
       </ToolPanel>

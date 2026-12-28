@@ -135,7 +135,7 @@ export default function TrimAudio() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop an audio file to trim"
-          hint="MP3, WAV, M4A, FLAC or OGG. Cut to the second."
+          hint="MP3, WAV, M4A, FLAC or OGG"
         />
         <EngineNotice />
       </div>
@@ -161,7 +161,7 @@ export default function TrimAudio() {
 
       <ToolPanel
         title="Select the part to keep"
-        description="Play the track, stop where you want the cut, then press “Set here” to snap the handle to the playhead."
+        description="Drag the handles, or play the track and press “Set here”."
         footer={
           <Button
             type="button"
@@ -187,7 +187,7 @@ export default function TrimAudio() {
           />
         ) : (
           <p className="text-sm text-muted-foreground">
-            The tool needs the track length first. Use “Read length with FFmpeg” above.
+            The track length is not known yet. Press “Read length with FFmpeg” above.
           </p>
         )}
 
@@ -204,8 +204,8 @@ export default function TrimAudio() {
             !copyPossible
               ? 'This format cannot be cut without re-encoding.'
               : useCopy
-                ? 'The samples are copied untouched, so there is zero generation loss. MP3 cuts land on a frame boundary (about 26 ms).'
-                : 'Re-encoding is needed for fades or a format change.'
+                ? 'The audio is copied without loss. An MP3 cut can be off by about 26 ms.'
+                : 'Needed for fades, exact cuts or another format.'
           }
         />
 
@@ -225,8 +225,7 @@ export default function TrimAudio() {
 
         <AdvancedOptions label="Fade in / fade out">
           <p className="text-sm text-muted-foreground">
-            Fades require re-encoding, so setting either one above zero switches the mode
-            automatically.
+            A fade switches to re-encoding.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <NumberField
@@ -269,7 +268,7 @@ export default function TrimAudio() {
               <ResultStat label="Clip length" value={formatTimecode(clipLength, 2)} />
               <ResultStat
                 label="Mode"
-                value={useCopy ? 'Lossless stream copy' : `Re-encoded ${outExt.toUpperCase()}`}
+                value={useCopy ? 'Copied, no quality loss' : `Re-encoded ${outExt.toUpperCase()}`}
                 hint={`${formatTimecode(startAt, 2)} → ${formatTimecode(endAt, 2)}`}
               />
             </div>

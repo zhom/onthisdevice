@@ -78,10 +78,10 @@ export function EngineNotice({ className }: { className?: string }) {
   const Icon = ready ? CheckCircle2 : cached ? Cpu : HardDriveDownload
 
   const message = ready
-    ? 'FFmpeg runs in this tab. Your file is decoded and encoded on this device and is not uploaded.'
+    ? 'The FFmpeg engine is running.'
     : cached
-      ? 'The FFmpeg engine is cached in this browser, so it starts without a download and works offline.'
-      : `${FFMPEG_FIRST_RUN_NOTICE} It is WebAssembly from onthisdevice.com (no third-party CDN). Your file is processed on your device.`
+      ? 'The FFmpeg engine is saved in this browser and works offline.'
+      : `${FFMPEG_FIRST_RUN_NOTICE}`
 
   return (
     <div
@@ -230,7 +230,7 @@ export function useMediaJob(): MediaJob {
         setError(
           err instanceof Error
             ? err.message
-            : 'Something went wrong while processing this file. Try again, or try a different file.',
+            : 'This file could not be processed. Try again, or use another file.',
         )
         setPhase('error')
       } finally {
@@ -371,8 +371,8 @@ export function MediaPreview({
       <div className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-muted-foreground">
         <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <p>
-          Your browser has no built-in player for this format, so it cannot be previewed here. The
-          file itself is fine. Download it and open it in VLC, QuickTime or another player.
+          Your browser cannot play this format, so there is no preview. Download the file and open it in VLC,
+          QuickTime or another player.
         </p>
       </div>
     )
@@ -948,9 +948,9 @@ export function DetectDurationPanel({
     try {
       const seconds = await probeDurationWithEngine(file)
       if (seconds > 0) onDuration(seconds)
-      else setError('FFmpeg could not read a duration from this file. You can still type times by hand.')
+      else setError('The length of this file could not be read. You can type the times by hand.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Reading the file failed.')
+      setError(err instanceof Error ? err.message : 'This file could not be read. Try another copy.')
     } finally {
       setBusy(false)
     }
@@ -959,8 +959,7 @@ export function DetectDurationPanel({
   return (
     <div className="space-y-3 rounded-lg bg-muted p-3">
       <p className="text-sm text-muted-foreground">
-        Your browser cannot decode this container, so it cannot show a preview or report the clip
-        length. FFmpeg can read it, and the trim controls unlock when it has.
+        Your browser cannot show this format. Read the length with FFmpeg to use the trim controls.
       </p>
       <Button type="button" variant="outline" size="sm" onClick={detect} disabled={busy}>
         {busy ? 'Reading the file…' : 'Read length with FFmpeg'}

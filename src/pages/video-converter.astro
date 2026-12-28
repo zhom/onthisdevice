@@ -9,7 +9,7 @@ import VideoConverter from '@/components/tools/media/VideoConverter.tsx'
     <h2>How to convert a video file</h2>
     <ol>
       <li>Drop your video onto the box above. MP4, MOV, MKV, WebM, AVI, MPEG and 3GP work.</li>
-      <li>Choose <strong>MP4 (H.264)</strong>, <strong>WebM (VP9)</strong> or <strong>GIF</strong>.</li>
+      <li>Choose <strong>MP4 (H.264)</strong>, <strong>WebM (VP8)</strong> or <strong>GIF</strong>.</li>
       <li>Pick a quality and, for a smaller file, a lower resolution.</li>
       <li>Press convert. The first run downloads the 10 MB video engine once.</li>
       <li>Preview the result and download it.</li>
@@ -37,10 +37,10 @@ import VideoConverter from '@/components/tools/media/VideoConverter.tsx'
           </tr>
           <tr>
             <td>WebM</td>
-            <td>VP9 + Opus</td>
+            <td>VP8 + Opus</td>
             <td>All modern browsers; poor native support on older TVs and iOS apps</td>
-            <td>5-10× slower</td>
-            <td>Web pages where bandwidth matters</td>
+            <td>Slower</td>
+            <td>A site or player that asks for WebM</td>
           </tr>
           <tr>
             <td>GIF</td>
@@ -60,17 +60,17 @@ import VideoConverter from '@/components/tools/media/VideoConverter.tsx'
           <tr>
             <th>Preset</th>
             <th>H.264 CRF</th>
-            <th>VP9 CRF</th>
+            <th>VP8 CRF</th>
             <th>Result</th>
           </tr>
         </thead>
         <tbody>
-          <tr> <td>High quality</td> <td>18</td> <td>26</td> <td>Looks the same as the source</td> </tr>
-          <tr> <td>Balanced</td> <td>23</td> <td>33</td> <td>The usual choice: small file, no obvious artifacts</td> </tr>
+          <tr> <td>High quality</td> <td>18</td> <td>6</td> <td>Looks the same as the source</td> </tr>
+          <tr> <td>Balanced</td> <td>23</td> <td>10</td> <td>The usual choice: small file, no obvious artifacts</td> </tr>
           <tr>
             <td>Small file</td>
             <td>28</td>
-            <td>40</td>
+            <td>20</td>
             <td>Visible softening in detailed or fast-moving shots</td>
           </tr>
         </tbody>

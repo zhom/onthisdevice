@@ -14,7 +14,7 @@ import { EngineNotice, JobError, JobStatus, ResultPanel, SelectField, SwitchFiel
 type Phase = 'idle' | 'starting' | 'recording' | 'paused' | 'stopped'
 
 const QUALITY_OPTIONS = [
-  { value: 'high', label: 'High: 8 Mbps, for text-heavy screens' },
+  { value: 'high', label: 'High: 8 Mbps, for screens with much text' },
   { value: 'balanced', label: 'Balanced: 4 Mbps (recommended)' },
   { value: 'small', label: 'Small: 1.5 Mbps, for long recordings' },
 ]
@@ -38,15 +38,15 @@ function pickMimeType(preferMp4: boolean): string | null {
 function humanizeCaptureError(error: unknown): string {
   const name = error instanceof DOMException ? error.name : ''
   if (name === 'NotAllowedError')
-    return 'Screen capture was cancelled or blocked. Press “Start recording” again and choose a screen, window or tab in the picker your browser shows.'
+    return 'Screen capture was canceled or blocked. Press “Start recording” again and choose a screen, window or tab.'
   if (name === 'NotFoundError')
-    return 'No screen, window or tab was available to capture. If you are inside a virtual machine or a locked-down profile, screen capture may be disabled by policy.'
+    return 'No screen, window or tab is available. Your computer may block screen capture.'
   if (name === 'NotReadableError')
-    return 'Your operating system refused to hand over the screen. On macOS, allow your browser under System Settings → Privacy & Security → Screen Recording, then restart the browser.'
-  if (name === 'AbortError') return 'The capture was interrupted before it started. Try again.'
+    return 'Your system blocked screen capture. On macOS, allow your browser under System Settings → Privacy & Security → Screen Recording, then restart the browser.'
+  if (name === 'AbortError') return 'The capture stopped before it started. Try again.'
   return error instanceof Error && error.message
     ? `Screen capture failed: ${error.message}`
-    : 'Screen capture failed for an unknown reason. Try again, or try another browser.'
+    : 'Screen capture failed. Try again, or use another browser.'
 }
 
 export default function ScreenRecorder() {
@@ -147,7 +147,7 @@ export default function ScreenRecorder() {
         streamsRef.current.push(mic)
       } catch {
         setNotice(
-          'The microphone could not be opened, so the recording will have no commentary track. Check the site’s microphone permission in the address bar.',
+          'The microphone could not be opened, so the recording has no voice. Check the microphone permission in the address bar.',
         )
       }
     }
@@ -155,7 +155,7 @@ export default function ScreenRecorder() {
     const systemTracks = display.getAudioTracks()
     if (withSystemAudio && systemTracks.length === 0)
       setNotice(
-        'Your browser did not include system audio. Chrome and Edge offer a “Share tab audio” checkbox when you pick a tab, and “Share system audio” for a whole screen on Windows; Firefox and Safari do not offer it at all.',
+        'Your browser did not share the computer sound. In Chrome and Edge, turn on “Share tab audio” for a tab, or “Share system audio” for a screen on Windows. Firefox and Safari cannot share it.',
       )
 
     // Mix whatever audio we ended up with into one track.
@@ -174,7 +174,7 @@ export default function ScreenRecorder() {
     const combined = new MediaStream(tracks)
     const mimeType = pickMimeType(preferMp4)
     if (!mimeType) {
-      setError('This browser cannot record video with MediaRecorder. Try current Chrome, Edge or Firefox.')
+      setError('This browser cannot record video. Use a current version of Chrome, Edge or Firefox.')
       teardown()
       setPhase('idle')
       return
@@ -187,7 +187,7 @@ export default function ScreenRecorder() {
         videoBitsPerSecond: BITRATES[quality] ?? BITRATES.balanced,
       })
     } catch {
-      setError('This browser refused the chosen recording settings. Try the balanced quality preset.')
+      setError('This browser refused these settings. Try the balanced quality.')
       teardown()
       setPhase('idle')
       return
@@ -207,7 +207,7 @@ export default function ScreenRecorder() {
       teardown()
     }
     recorder.onerror = () => {
-      setError('The recorder stopped unexpectedly. Whatever was captured up to that point is kept.')
+      setError('The recorder stopped. The video up to that point is kept.')
     }
 
     // The browser's own "Stop sharing" bar must end the recording too.
@@ -301,10 +301,8 @@ export default function ScreenRecorder() {
           title="Screen recording is not available in this browser"
           message={
             <>
-              This tool needs the <span className="font-mono">getDisplayMedia</span> API. Desktop
-              Chrome, Edge, Firefox, Opera and Safari 13+ have it, but mobile browsers do not. On iOS
-              and Android, use the screen recorder built into the operating system, then bring the
-              file back here to crop, trim or convert it.
+              Use a current desktop version of Chrome, Edge, Firefox, Opera or Safari. Mobile browsers cannot
+              record the screen. On a phone, use the built-in screen recorder.
             </>
           }
         />
@@ -317,11 +315,11 @@ export default function ScreenRecorder() {
       {phase === 'idle' || phase === 'starting' ? (
         <ToolPanel
           title="Recording setup"
-          description="Choose what to capture, then pick the screen, window or tab in the picker your browser shows. The frames go into memory in this tab and are not streamed anywhere."
+          description="Choose the sound and the quality. Then pick a screen, window or tab in the list your browser shows."
           footer={
             <Button type="button" onClick={() => void start()} disabled={phase === 'starting'}>
               <CircleDot className="size-4" aria-hidden="true" />
-              {phase === 'starting' ? 'Waiting for the picker…' : 'Start recording'}
+              {phase === 'starting' ? 'Waiting for your choice…' : 'Start recording'}
             </Button>
           }
         >
@@ -330,13 +328,13 @@ export default function ScreenRecorder() {
               label="Record my microphone"
               checked={withMic}
               onChange={setWithMic}
-              hint="Adds a commentary track. Your browser will ask for microphone permission."
+              hint="Your browser asks for the microphone."
             />
             <SwitchField
               label="Record system / tab audio"
               checked={withSystemAudio}
               onChange={setWithSystemAudio}
-              hint="Chrome and Edge show a “share audio” checkbox in the picker. Firefox and Safari cannot capture it."
+              hint="Turn on “share audio” in the list of Chrome or Edge. Firefox and Safari cannot record it."
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -353,14 +351,13 @@ export default function ScreenRecorder() {
               onChange={setPreferMp4}
               hint={
                 mp4Supported.current
-                  ? 'Supported here. Skips the conversion step afterwards.'
-                  : 'Not supported by this browser. It records WebM, which you can convert afterwards.'
+                  ? 'No conversion is needed afterward.'
+                  : 'This browser records WebM. You can convert it afterward.'
               }
             />
           </div>
           <p className="text-sm text-muted-foreground">
-            There is no time limit. The recording is held in memory until you save it, so for very
-            long sessions watch the size counter and save in parts.
+            There is no time limit. The recording uses memory until you save it, so save long sessions in parts.
           </p>
         </ToolPanel>
       ) : null}
@@ -379,7 +376,7 @@ export default function ScreenRecorder() {
               {phase === 'recording' ? 'Recording' : 'Paused'}
             </span>
           }
-          description="Switch to the window you are recording. This tab keeps capturing in the background."
+          description="Switch to the window you want to record. This tab continues in the background."
           footer={
             <div className="flex w-full flex-wrap items-center gap-2">
               <Button type="button" variant="destructive" onClick={stop}>
@@ -418,8 +415,7 @@ export default function ScreenRecorder() {
             className="max-h-[360px] w-full rounded-lg bg-muted"
           />
           <p className="text-xs text-muted-foreground">
-            The preview is muted on purpose. Playing your own system audio back would cause a
-            feedback loop.
+            The preview is muted to prevent feedback.
           </p>
         </ToolPanel>
       ) : null}
@@ -478,21 +474,18 @@ export default function ScreenRecorder() {
           />
           {!isMp4 ? (
             <p className="text-sm text-muted-foreground">
-              The recording is WebM, which is what browsers produce natively. It plays in every
-              browser and in VLC, but some editors and iPhones need MP4. Converting re-encodes it
-              to H.264 with FFmpeg in this tab, and also rewrites the duration header that
-              MediaRecorder leaves empty (the reason a raw WebM recording often will not seek).
+              The recording is a WebM file. It plays in every browser and in VLC. Some editors and iPhones need
+              MP4, and the conversion also fixes the timeline.
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">
-              This browser recorded H.264 in an MP4 container directly, so the file is ready for
-              any editor or phone without conversion.
+              The recording is an MP4 file and needs no conversion.
             </p>
           )}
           {withMic ? (
             <p className="flex items-start gap-2 text-sm text-muted-foreground">
-              <Mic className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              Your microphone track is mixed into this file.
+              <Mic className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> The recording includes your
+              microphone.
             </p>
           ) : null}
         </ToolPanel>

@@ -39,9 +39,9 @@ interface Recording {
 }
 
 const EXPORTS = [
-  { value: 'original', label: 'Original recording: no re-encoding, no wait' },
-  { value: 'mp3', label: 'MP3 192 kbps: plays on almost every device' },
-  { value: 'wav', label: 'WAV 16-bit: for editing in a DAW' },
+  { value: 'original', label: 'Original recording (ready at once)' },
+  { value: 'mp3', label: 'MP3 192 kbps (plays on almost every device)' },
+  { value: 'wav', label: 'WAV 16-bit (for editing)' },
 ]
 
 export default function GifAudioVoiceRecorder() {
@@ -121,7 +121,7 @@ export default function GifAudioVoiceRecorder() {
     const mime = pickAudioMimeType()
     if (!mime) {
       setError(
-        'This browser’s MediaRecorder cannot record audio in any format we can save. Try Chrome, Edge or Firefox.',
+        'This browser cannot record audio. Use a current version of Chrome, Edge, Firefox or Safari.',
       )
       return
     }
@@ -157,7 +157,7 @@ export default function GifAudioVoiceRecorder() {
       setStream(null)
     }
     recorder.onerror = () => {
-      setError('The recorder stopped unexpectedly. Anything captured before the error is still below.')
+      setError('The recorder stopped. The sound up to that point is below.')
     }
 
     recorderRef.current = recorder
@@ -245,7 +245,7 @@ export default function GifAudioVoiceRecorder() {
     return (
       <ErrorNote
         title="Recording is not available in this browser"
-        message="This tool needs getUserMedia and MediaRecorder, which this browser does not provide. A current version of Chrome, Edge, Firefox or Safari will work."
+        message="Use a current version of Chrome, Edge, Firefox or Safari."
       />
     )
   }
@@ -256,15 +256,14 @@ export default function GifAudioVoiceRecorder() {
     <div className="space-y-4">
       <ToolPanel
         title="Recorder"
-        description="Your browser records the audio and keeps it in this tab’s memory. It is not sent anywhere. Closing the tab deletes it."
+        description="Closing the tab deletes the recording, so download it first."
       >
         {phase === 'idle' ? (
           <div className="space-y-4">
             <div className="rounded-lg bg-muted p-8 text-center">
               <Mic className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
               <p className="mt-3 text-sm text-muted-foreground">
-                Your browser will ask for microphone permission. Nothing is captured until you press
-                record, and the permission applies to this site only.
+                Your browser asks for the microphone when you press record.
               </p>
               <Button type="button" className="mt-4" onClick={() => void start()}>
                 <Circle className="size-4 fill-current" aria-hidden="true" />
@@ -368,8 +367,8 @@ export default function GifAudioVoiceRecorder() {
             options={deviceOptions}
             hint={
               devices.hasLabels
-                ? 'Changing the device closes the current stream. Press record to open it again.'
-                : 'Device names appear after you allow microphone access once.'
+                ? 'Changing the device stops the microphone. Press record to start again.'
+                : 'Device names appear when you allow the microphone.'
             }
             disabled={phase === 'recording' || phase === 'paused'}
           />
@@ -377,21 +376,21 @@ export default function GifAudioVoiceRecorder() {
             label="Echo cancellation"
             checked={echoCancellation}
             onChange={setEchoCancellation}
-            hint="Removes sound coming back in from your speakers. Turn it off when recording music or an instrument."
+            hint="Removes the sound of your speakers. Turn it off for music."
             disabled={phase === 'recording' || phase === 'paused'}
           />
           <SwitchField
             label="Noise suppression"
             checked={noiseSuppression}
             onChange={setNoiseSuppression}
-            hint="Cuts steady background noise like fans and air conditioning. It can dull quiet speech and thin out singing."
+            hint="Removes steady noise such as fans. It can make quiet speech and singing thin."
             disabled={phase === 'recording' || phase === 'paused'}
           />
           <SwitchField
             label="Automatic gain control"
             checked={autoGain}
             onChange={setAutoGain}
-            hint="Keeps the volume level as you move nearer to and further from the mic. Off gives a more accurate, less processed recording."
+            hint="Keeps the volume even when you move. Turn it off for music."
             disabled={phase === 'recording' || phase === 'paused'}
           />
         </AdvancedOptions>
@@ -405,7 +404,7 @@ export default function GifAudioVoiceRecorder() {
             <ResultStat
               label="Size"
               value={formatBytes(recording.blob.size)}
-              hint={`${originalExtension.toUpperCase()} container`}
+              hint={`${originalExtension.toUpperCase()} file`}
             />
             <ResultStat
               label="Rough bitrate"
@@ -414,7 +413,7 @@ export default function GifAudioVoiceRecorder() {
                   ? `${Math.round((recording.blob.size * 8) / seconds / 1000)} kbps`
                   : '–'
               }
-              hint="Chosen by your browser’s encoder"
+              hint="Set by your browser"
             />
           </div>
 
@@ -423,7 +422,7 @@ export default function GifAudioVoiceRecorder() {
             value={exportAs}
             onChange={setExportAs}
             options={EXPORTS}
-            hint="The original is already a finished file. MP3 and WAV run one extra local FFmpeg pass."
+            hint="The original needs no conversion. MP3 and WAV are converted on this device."
           />
 
           <div className="flex flex-wrap gap-2">
@@ -456,8 +455,8 @@ export default function GifAudioVoiceRecorder() {
       ) : null}
 
       <Note>
-        There is no time limit. The limit is your device’s memory: about an hour of Opus audio
-        uses 30 MB. For very long sessions, stop and start a new take from time to time.
+        There is no time limit. An hour uses about 30 MB of memory. For long sessions, start a new take from
+        time to time.
       </Note>
     </div>
   )

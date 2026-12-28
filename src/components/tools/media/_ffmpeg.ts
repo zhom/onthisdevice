@@ -208,20 +208,16 @@ function watchdog(ms: number, message: string): Watchdog {
 }
 
 const TIMEOUT_MESSAGE =
-  'Loading the FFmpeg engine timed out. Reload the page and try again. The 10 MB engine is served by this site, ' +
-  'so a slow or interrupted connection is the usual cause.'
+  'The FFmpeg engine (10 MB) took too long to download. Reload the page and try again.'
 
 const MISSING_MESSAGE =
-  'The FFmpeg engine files are missing or incomplete on this site, so video and audio tools cannot start. ' +
-  'This is a problem with the site itself, not with your file or your browser.'
+  'The FFmpeg engine files are missing on this site, so video and audio tools cannot start. Your file and your browser are fine.'
 
 const START_MESSAGE =
-  'The FFmpeg engine downloaded but would not start in this browser. Reload the page; if it keeps happening, ' +
-  'try a current version of Chrome, Edge, Firefox or Safari.'
+  'The FFmpeg engine did not start in this browser. Reload the page. If that does not help, use a current version of Chrome, Edge, Firefox or Safari.'
 
 const DOWNLOAD_FAILED_MESSAGE =
-  'The FFmpeg engine (10 MB, served by this site) could not be downloaded. Check your connection, or any ' +
-  'content blocker or offline mode, and try again. After it is cached, it does not download again.'
+  'The FFmpeg engine (10 MB) could not be downloaded. Check your connection and any content blocker, then try again.'
 
 /** Messages that are already written for a human and must pass through as-is. */
 const KNOWN_MESSAGES = new Set([TIMEOUT_MESSAGE, MISSING_MESSAGE, START_MESSAGE])
@@ -328,7 +324,7 @@ async function loadEngine(): Promise<FFmpeg> {
     toBlobURL = utilModule.toBlobURL
   } catch {
     const message =
-      'The FFmpeg module failed to load in this browser. Reload the page; if it keeps happening, try a current version of Chrome, Edge, Firefox or Safari.'
+      'The FFmpeg engine did not load in this browser. Reload the page. If that does not help, use a current version of Chrome, Edge, Firefox or Safari.'
     setEngineState({ stage: 'error', error: message })
     throw new Error(message)
   }
@@ -655,7 +651,7 @@ export interface JobOutcome {
 /** Thrown when the user cancels a running job (the worker is torn down). */
 export class JobCancelledError extends Error {
   constructor() {
-    super('Job cancelled')
+    super('Job canceled')
     this.name = 'JobCancelledError'
   }
 }
@@ -683,25 +679,25 @@ function humanizeFfmpegError(lines: string[], exitCode: number | null): string {
   const text = lines.join('\n')
 
   if (/Invalid data found when processing input/i.test(text))
-    return 'FFmpeg could not read that file. It may be corrupt, incomplete, or a container this build does not support. Try a different source file.'
+    return 'This file could not be read. It may be damaged, incomplete or in a format that is not supported. Try another copy.'
   if (/moov atom not found/i.test(text))
-    return 'This MP4 is missing its index (the "moov atom"), which usually means the recording or download was cut short. FFmpeg cannot read it.'
+    return 'This MP4 is incomplete, usually because the recording or download stopped early. It cannot be read.'
   if (/Unknown encoder|Encoder .* not found|Unrecognized option/i.test(text))
-    return 'That combination of format and codec is not available in this FFmpeg build. Try another output format.'
+    return 'This combination of format and codec is not available. Choose another output format.'
   if (/matches no streams/i.test(text))
-    return 'This file does not contain the track you asked for. Most likely it is a video with no audio.'
+    return 'The file does not have the track you need. It may be a video without sound.'
   if (/does not contain any stream|Output file (is|does not contain any) /i.test(text))
-    return 'The result came out empty. The input may not contain the track you asked for (for example, a video with no audio).'
+    return 'The result is empty. The file may not have the track you need, for example a video without sound.'
   if (/No such file or directory/i.test(text))
-    return 'FFmpeg could not find the input file. Reload the page and pick the file again.'
+    return 'The input file is gone from memory. Reload the page and choose the file again.'
   // A wasm trap is an engine crash, not proof that the file is big.
   if (/memory access out of bounds|unreachable|RuntimeError/i.test(text))
-    return 'The FFmpeg engine crashed on this file. Try again, pick another output format, or use a shorter clip.'
+    return 'The FFmpeg engine stopped on this file. Try again, choose another output format, or use a shorter clip.'
   if (/Cannot enlarge memory|out of memory|OOM|Failed to allocate|Cannot allocate memory/i.test(text))
-    return 'The browser ran out of memory for this job (WebAssembly is capped at 2 GB). Try a shorter clip or a smaller resolution.'
+    return 'The browser ran out of memory (the limit is about 2 GB). Try a shorter clip or a smaller resolution.'
   if (/Conversion failed/i.test(text)) {
     const detail = lines.filter((l) => l.trim()).slice(-3, -1).join(' ').slice(0, 220)
-    return `FFmpeg could not finish the conversion.${detail ? ` It reported: ${detail}` : ''}`
+    return `The conversion could not be finished.${detail ? ` FFmpeg reported: ${detail}` : ''}`
   }
 
   const last = [...lines].reverse().find((l) => l.trim().length > 0)
