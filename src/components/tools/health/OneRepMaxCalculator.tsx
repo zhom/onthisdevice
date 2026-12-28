@@ -70,7 +70,7 @@ const PURPOSE: Record<number, string> = {
   95: 'Heavy singles and doubles',
   90: 'Strength triples',
   85: 'Strength work, sets of 5',
-  80: 'Strength–hypertrophy overlap',
+  80: 'Strength and hypertrophy',
   75: 'Hypertrophy, sets of 8–10',
   70: 'Volume work, sets of 10–12',
   65: 'Technique and back-off sets',

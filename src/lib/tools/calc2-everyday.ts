@@ -138,7 +138,7 @@ export const tools: Tool[] = [
       },
     ],
     related: ['screen-size-calculator', 'aspect-ratio-calculator', 'px-to-em', 'change-image-dpi', 'download-time-calculator'],
-    updated: '2026-12-28',
+    updated: '2026-11-02',
   },
   {
     slug: 'download-time-calculator',

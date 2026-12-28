@@ -344,8 +344,7 @@ export default function TipCalculator() {
                   </Table>
                 </ScrollTable>
                 <p className="text-xs text-muted-foreground">
-                  A share that will not divide evenly leaves a remainder of a cent or two. Those odd
-                  cents are handed to the first people in the list so the shares add up to exactly{' '}
+                  The first people in the list pay the cents left over, so the shares add up to{' '}
                   {money(result.total, currency)}.
                 </p>
               </div>

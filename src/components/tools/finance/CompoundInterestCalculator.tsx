@@ -273,7 +273,7 @@ export default function CompoundInterestCalculator() {
             steps:
               calc.stepRate === 0
                 ? [
-                    'i = 0, so deposits simply add up',
+                    'i = 0, so the deposits only add up',
                     `FVₚ = ${formatNumber(calc.pmt, 2)} × ${countOf(calc.c * calc.yearsN, 'deposit', 'deposits')}`,
                   ]
                 : [

@@ -66,7 +66,7 @@ export const tools: Tool[] = [
     category: 'finance',
     icon: 'Percent',
     faqs: [
-      { q: 'What is the difference between APR and the interest rate?', a: 'The interest rate sets the payment. The APR is the rate at which those payments repay only the money you actually receive after fees, so it includes the fees as a yearly cost.' },
+      { q: 'What is the difference between APR and the interest rate?', a: 'The interest rate sets the payment. The APR is the rate at which those payments repay only the money you receive after fees, so it includes the fees as a yearly cost.' },
       { q: 'Why is my APR higher than my rate?', a: 'Because fees reduce the money you receive while the payments stay the same. A 25,000 loan at 7.5% for 5 years with 1,000 of fees has an APR of about 9.24%.' },
       { q: 'Does it matter if the fees are added to the loan?', a: 'A little. When the fees are added, you pay interest on them, the payment rises and the APR is slightly different. The calculator handles both cases.' },
       { q: 'Is the APR the same as the APY?', a: 'No. APR is a nominal yearly rate (monthly rate times 12). APY includes compounding within the year.' },
@@ -104,7 +104,7 @@ export const tools: Tool[] = [
       { q: 'What is a good debt-to-income ratio?', a: '36% or less is the usual target. 43% is a common limit for a qualified US mortgage, and some government-backed loans allow about 50% with other strengths.' },
       { q: 'What counts as debt?', a: 'Required monthly payments: rent or mortgage with tax and insurance, car loans, student loans, credit card minimums, personal loans and support payments. Utilities, food and phone bills do not count.' },
       { q: 'What is the difference between front-end and back-end DTI?', a: 'Front-end counts only the housing payment. Back-end counts all debt payments. Lenders look at both.' },
-      { q: 'Should I use gross or net income?', a: 'Gross income, before tax and deductions. That is what lenders use.' },
+      { q: 'Should I use gross or net income?', a: 'Gross income, before tax and deductions, as lenders do.' },
     ],
     related: ['house-affordability-calculator', 'mortgage-calculator', 'budget-calculator', 'debt-payoff-calculator'],
     updated,
