@@ -155,7 +155,7 @@ export default function SimpleInterestCalculator() {
       <div className="grid gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Inputs"
-          description="Simple interest is charged on the original principal only. It never compounds."
+          description="Simple interest is charged on the original principal only."
         >
           <div className="space-y-5">
             <FieldGroup columns={2}>
@@ -256,7 +256,7 @@ export default function SimpleInterestCalculator() {
               </div>
               <Breakdown
                 currency={currency}
-                caption="Simple interest keeps the two parts strictly separate."
+                caption="Principal and interest."
                 items={[
                   { label: 'Principal', value: calc.solvedPrincipal, token: 'chart-1' },
                   { label: 'Interest', value: calc.interest, token: 'chart-5' },
@@ -269,7 +269,7 @@ export default function SimpleInterestCalculator() {
 
       <ToolPanel
         title="Simple vs compound"
-        description="Simple interest grows in a straight line; compound interest curves away from it. The gap is what compounding is worth."
+        description="The gap between the lines is what compounding adds."
       >
         <LineChart
           ariaLabel="Simple interest balance compared with annually compounded balance"
@@ -374,7 +374,7 @@ export default function SimpleInterestCalculator() {
                     : money.exact(calc.compoundTotal),
           },
         ]}
-        note="Rates are converted to a decimal (5% → 0.05) and time is converted to years before substitution, using a 365-day year for day counts."
+        note="Rates are decimals (5% → 0.05) and time is in years, with 365 days in a year."
       />
 
       <ToolPanel title="Year-by-year accrual">
@@ -397,17 +397,16 @@ export default function SimpleInterestCalculator() {
             rows={calc.rows}
             pageSize={12}
             ariaLabel="Simple interest accrual by year"
-            emptyMessage="Enter a principal, rate and time period to build the table."
+            emptyMessage="Enter a principal, rate and time to see the table."
           />
         </div>
       </ToolPanel>
 
       <Assumptions
         items={[
-          'Interest is calculated on the original principal for the whole period and is never added to the balance.',
-          'A year is 365 days when you enter a term in days, and exactly 1/12 of a year per month when you enter months.',
-          'Partial final years are pro-rated in the table, so a 3.5-year term shows a half-size fourth row.',
-          'Most savings accounts, credit cards and mortgages use compound interest. Simple interest is typical of short-term notes, some car loans and many private loans.',
+          'Interest is never added to the balance.',
+          'A year has 365 days, and a month is 1/12 of a year.',
+          'Most savings accounts, credit cards and mortgages use compound interest.',
         ]}
       />
     </div>

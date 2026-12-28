@@ -139,17 +139,17 @@ function BmiGauge({ bmi, band }: { bmi: number; band?: Band }) {
 
 const READING: Record<string, string> = {
   Underweight:
-    'Your weight is below the range associated with the lowest health risk for your height. That can be normal for a naturally slight build, but persistent or unexplained low weight is worth a conversation with a doctor.',
+    'Your weight is below the healthy range for your height. This can be normal for a slight build. If you lost weight without a reason, see a doctor.',
   'Healthy weight':
-    'Your weight sits inside the range associated with the lowest all-cause mortality risk for your height. Nothing here needs changing on BMI grounds alone.',
+    'Your weight is in the range with the lowest mortality risk for your height.',
   Overweight:
-    'You are above the healthy-weight band. On its own that says little, because a muscular build reads the same way. But combined with a waist over half your height it is a useful nudge to look at habits.',
+    'You are above the healthy range. A muscular build gives the same result. With a waist over half your height, it points to extra fat.',
   'Obesity class I':
-    'This band is associated with a measurably higher risk of type 2 diabetes, high blood pressure and joint problems. Losing 5 to 10 percent of body weight is enough to move most of those markers meaningfully.',
+    'This range has a higher risk of type 2 diabetes, high blood pressure and joint problems. Losing 5 to 10 percent of body weight improves most of these.',
   'Obesity class II':
-    'Health risk rises further in this band. A structured plan with a GP or dietitian tends to work far better than going it alone, and modest, sustained loss still delivers most of the benefit.',
+    'Health risk is higher in this range. A plan with a doctor or dietitian works better than going alone, and a modest loss that you keep already helps.',
   'Obesity class III':
-    'This band carries the highest statistical risk in the BMI scale. It is worth getting proper medical support. The options available today go well beyond diet advice.',
+    'This range has the highest risk on the BMI scale. Ask a doctor for support. There are treatments beyond diet advice.',
 }
 
 export default function BmiCalculator() {
@@ -184,19 +184,19 @@ export default function BmiCalculator() {
     <div className="space-y-6">
       <CalcLayout
         inputs={
-          <ToolPanel title="Your measurements" description="Everything updates as you type.">
+          <ToolPanel title="Your measurements">
             <div className="space-y-4">
               <UnitToggle units={units} onChange={setUnits} className="max-w-none" />
               <HeightField id="bmi-height" cm={cm} onChange={setCm} units={units} />
               <WeightField id="bmi-weight" kg={kg} onChange={setKg} units={units} />
               {cm > 0 && (cm < 90 || cm > 260) ? (
                 <p role="alert" className="text-sm text-destructive">
-                  That height looks out of range. Enter a value between 90 cm (3 ft) and 260
+                  Enter a height between 90 cm (3 ft) and 260
                   cm (8 ft 6 in).
                 </p>
               ) : null}
               <EstimateNote>
-                BMI is a screening number for adults aged 20 and over, not a diagnosis. It is not
+                BMI is a screening number for adults aged 20 and over. It does not diagnose anything. It is not
                 valid during pregnancy or for children, who are assessed on percentile charts.
               </EstimateNote>
             </div>
@@ -226,7 +226,7 @@ export default function BmiCalculator() {
                     <ResultStat
                       label="BMI Prime"
                       value={fmt(bmi / 25, 2)}
-                      hint="your BMI ÷ 25; above 1.00 is over the healthy band"
+                      hint="your BMI ÷ 25, above 1.00 is over the healthy range"
                     />
                     <ResultStat
                       label={delta === 0 ? 'Inside the range by' : kg < lowKg ? 'To reach 18.5' : 'To reach 24.9'}
@@ -235,12 +235,12 @@ export default function BmiCalculator() {
                           ? `${w(Math.min(kg - lowKg, highKg - kg))} of headroom`
                           : `${w(delta)} to ${kg < lowKg ? 'gain' : 'lose'}`
                       }
-                      hint="distance to the nearest healthy-weight boundary"
+                      hint="to the nearest edge of the healthy range"
                     />
                     <ResultStat
                       label="Ponderal index"
                       value={fmt(kg / (m * m * m), 1)}
-                      hint="kg/m³; scales better at very tall or short heights"
+                      hint="kg/m³, better for very tall or short people"
                     />
                   </StatGrid>
                 </div>
@@ -269,7 +269,7 @@ export default function BmiCalculator() {
                     result: `${w(lowKg)} – ${w(highKg)}`,
                   },
                 ]}
-                note="Both forms give the same answer. The 703 factor converts pounds and inches into kilograms and meters."
+                note="The factor 703 converts pounds and inches to kilograms and meters."
               />
 
               <Interpretation>
@@ -286,11 +286,7 @@ export default function BmiCalculator() {
                     : ' You are inside that range.'}
                 </p>
                 <p>
-                  BMI knows nothing about muscle, bone density or where fat is stored. A 95 kg rower
-                  and a 95 kg sedentary adult of the same height get an identical score. If you
-                  train seriously with weights, check body fat percentage or waist-to-height ratio.
-                  Keeping your waist under half your height is a better single indicator of
-                  metabolic risk than BMI is.
+                  BMI does not know your muscle or where your fat is. If you train with weights, also check your body fat percentage or waist-to-height ratio. A waist under half your height is a better sign of low metabolic risk than BMI.
                 </p>
               </Interpretation>
 
@@ -302,7 +298,7 @@ export default function BmiCalculator() {
               />
             </>
           ) : (
-            <EmptyState message="Enter a height and weight to see your BMI, your category and the healthy weight range for your height." />
+            <EmptyState message="Enter a height and weight to see your BMI." />
           )
         }
       />

@@ -210,7 +210,7 @@ export default function CalcMoneyHourlySalary() {
         calc.otPerWeek > 0
           ? `Overtime: ${calc.otPerWeek} h/week at ${calc.otMult}× = ${formatNumber(calc.otHoursYear, 0)} hours a year.`
           : 'No overtime included.',
-        'All figures are gross, before income tax, national insurance, payroll tax or pension contributions.',
+        'All figures are before tax and other deductions.',
       ],
     }),
     [calc, money, payRows, reference],
@@ -222,7 +222,7 @@ export default function CalcMoneyHourlySalary() {
         <div className="space-y-6">
           <ToolPanel
             title="Your pay"
-            description="Enter the figure you know. The tool calculates the others from it."
+            description="Enter the pay you know."
           >
             <CmFieldGrid columns={2}>
               <CmSelectField
@@ -262,7 +262,7 @@ export default function CalcMoneyHourlySalary() {
                 label="Weeks worked per year"
                 value={weeksPerYear}
                 onChange={setWeeksPerYear}
-                hint="52 if your holiday is paid"
+                hint="52 if your vacation is paid"
                 slider={{ min: 1, max: 53, step: 1 }}
               />
             </CmFieldGrid>
@@ -270,7 +270,7 @@ export default function CalcMoneyHourlySalary() {
 
           <ToolPanel
             title="Time off and overtime"
-            description="Unpaid days reduce the year; overtime hours are paid on top at a multiple."
+            description="Unpaid days lower the total. Overtime is added."
           >
             <CmFieldGrid columns={3}>
               <CmField
@@ -300,7 +300,7 @@ export default function CalcMoneyHourlySalary() {
         </div>
 
         <div className="space-y-6">
-          <ToolPanel title="Every way of expressing the same pay">
+          <ToolPanel title="Your pay">
             <ResultStat
               label="Annual gross salary"
               value={money.exact(calc.annual)}
@@ -346,11 +346,11 @@ export default function CalcMoneyHourlySalary() {
           </ToolPanel>
 
           <ToolPanel
-            title="Your pay, every way round"
+            title="Your pay by period"
             footer={<CmExportBar spec={exportSpec} />}
           >
             <CmDataTable
-              ariaLabel="The same pay expressed on every pay frequency"
+              ariaLabel="The same pay for each period"
               columns={payColumns}
               rows={payRows}
               pageSize={10}
@@ -405,7 +405,7 @@ export default function CalcMoneyHourlySalary() {
             result: `${money.exact(calc.amounts.monthly)} / ${money.exact(calc.amounts.biweekly)}`,
           },
         ]}
-        note="A monthly figure is the annual salary divided by twelve. An average month has 4.33 weeks, so “weekly × 4” always gives too little."
+        note="Monthly pay is the annual salary divided by twelve. An average month has 4.33 weeks."
       />
 
       <ToolPanel
@@ -413,7 +413,7 @@ export default function CalcMoneyHourlySalary() {
         description={`At ${calc.hpw} hours a week and ${calc.wpy} paid weeks a year.`}
       >
         <CmDataTable
-          ariaLabel="Reference table converting common hourly rates to weekly, monthly and annual pay"
+          ariaLabel="Common hourly rates as weekly, monthly and annual pay"
           columns={refColumns}
           rows={reference}
           pageSize={16}
@@ -423,11 +423,10 @@ export default function CalcMoneyHourlySalary() {
 
       <CmAssumptions
         items={[
-          'Every figure is gross: before income tax, payroll tax, national insurance, pension or health deductions. Take-home pay depends on where you live and is not modeled here.',
-          'Paid holiday is included by leaving weeks per year at 52: a salaried employee is paid for all 52 weeks whether or not they work them. Set a lower number only for genuinely unpaid weeks.',
-          'The daily rate is the hourly rate times the hours in a working day, derived from hours per week ÷ days per week.',
-          'Semi-monthly (24 pay packets) and bi-weekly (26 pay packets) are different schedules, and the amounts differ by about 8%. Both divide the same annual salary.',
-          'Overtime is treated as extra hours paid at a multiple of the base rate on top of the normal week. Rules such as the US FLSA over-40 requirement or salaried-exempt status are not applied automatically.',
+          'All figures are before income tax, payroll tax, national insurance, pension and health deductions.',
+          'Leave the weeks per year at 52 if your vacation is paid. Enter fewer only for unpaid weeks.',
+          'Semi-monthly pay is 24 payments a year and bi-weekly pay is 26.',
+          'Overtime is extra hours at a multiple of the base rate. Legal rules, such as the 40-hour limit of the US FLSA, are not applied for you.',
         ]}
       />
     </div>

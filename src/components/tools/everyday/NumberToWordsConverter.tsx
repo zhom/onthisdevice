@@ -92,7 +92,7 @@ export default function NumberToWordsConverter() {
     } catch (err) {
       return {
         ok: false as const,
-        message: err instanceof Error ? err.message : 'That number could not be converted.',
+        message: err instanceof Error ? err.message : 'This number could not be converted.',
       }
     }
   }, [chequeStyle, currencyCode, input, system, useAnd])
@@ -113,7 +113,7 @@ export default function NumberToWordsConverter() {
     } catch (err) {
       return {
         ok: false as const,
-        message: err instanceof Error ? err.message : 'Those words could not be read as a number.',
+        message: err instanceof Error ? err.message : 'These words are not a number.',
       }
     }
   }, [wordsInput])
@@ -190,8 +190,7 @@ export default function NumberToWordsConverter() {
                   British “and” (one hundred and five)
                 </Label>
                 <p className="mt-1 text-xs text-pretty text-muted-foreground">
-                  Standard in UK, Irish, Australian and Indian English. American English usually omits
-                  it.
+                  Usual in UK, Irish, Australian and Indian English, not in American English.
                 </p>
               </div>
               <Switch id="use-and" checked={useAnd} onCheckedChange={setUseAnd} aria-label="British and" />
@@ -239,7 +238,7 @@ export default function NumberToWordsConverter() {
 
               <ToolPanel
                 title="Check / currency wording"
-                description="The line you write on the “amount in words” row of a check."
+                description="The amount in words for a check."
                 footer={<CopyButton value={applyCase(forward.currencyText)} label="Copy for a check" />}
               >
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -264,7 +263,7 @@ export default function NumberToWordsConverter() {
                         Use the xx/100 form
                       </Label>
                       <p className="mt-1 text-xs text-pretty text-muted-foreground">
-                        Banks accept both. Turn it off to spell the cents out in words.
+                        Turn it off to write the cents in words. Banks accept both.
                       </p>
                     </div>
                     <Switch
@@ -286,9 +285,7 @@ export default function NumberToWordsConverter() {
                 </div>
 
                 <Note>
-                  Draw a line through the empty space after the wording so nothing can be added, and
-                  make sure the words match the figures. Where they disagree, most jurisdictions have the
-                  bank pay the amount in words.
+                  Draw a line through the space after the words, and make sure the words match the figures. If they do not match, banks in most places pay the amount in words.
                 </Note>
               </ToolPanel>
             </>
@@ -345,14 +342,14 @@ export default function NumberToWordsConverter() {
             ) : (
               <StatGrid>
                 <ResultStat label="Number" value={reverse.grouped} emphasis />
-                <ResultStat label="Plain digits" value={reverse.digits} hint="Ready to paste into a spreadsheet" />
+                <ResultStat label="Plain digits" value={reverse.digits} hint="To paste into a spreadsheet" />
               </StatGrid>
             )}
           </ToolPanel>
         </TabsContent>
       </Tabs>
 
-      <ToolPanel title="How the scale names line up" description="Short scale versus the Indian system.">
+      <ToolPanel title="Scale names" description="The short scale and the Indian system.">
         <ScrollTable>
           <Table>
             <TableHeader>

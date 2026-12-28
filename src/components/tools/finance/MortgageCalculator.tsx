@@ -31,6 +31,7 @@ import {
 } from './money'
 import { AmortizationSection } from './schedule'
 import mortgageRates from '@/data/mortgage-rates.json'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'amount' | 'percent'
 
@@ -190,10 +191,10 @@ export default function MortgageCalculator() {
     today,
   ])
 
-  const priceInvalid = toPositive(price) <= 0 ? 'Enter a home price greater than zero.' : undefined
+  const priceInvalid = toPositive(price) <= 0 ? 'Enter a home price above zero.' : undefined
   const downInvalid =
     calc.priceN > 0 && calc.down >= calc.priceN
-      ? 'The down payment covers the whole price, so there is no loan to amortize.'
+      ? 'The down payment covers the whole price, so there is no loan.'
       : undefined
 
   const balanceSeries = useMemo(() => {
@@ -251,7 +252,6 @@ export default function MortgageCalculator() {
         <div className="space-y-6">
           <ToolPanel
             title="Home and loan"
-            description="Every figure updates as you type."
           >
             <div className="space-y-5">
               <FieldGroup columns={2}>
@@ -330,7 +330,7 @@ export default function MortgageCalculator() {
 
           <ToolPanel
             title="Taxes, insurance and fees"
-            description="Escrow items are not part of the loan, but they are part of the check you write."
+            description="Costs you pay each month with the loan."
           >
             <div className="space-y-5">
               {taxMode === 'percent' ? (
@@ -428,7 +428,7 @@ export default function MortgageCalculator() {
 
               <Breakdown
                 currency={currency}
-                caption="Shares of the payment you make each month."
+                caption="The parts of your monthly payment."
                 items={[
                   {
                     label: 'Principal & interest',
@@ -488,8 +488,7 @@ export default function MortgageCalculator() {
               </div>
             ) : (
               <p className="mt-4 text-sm text-muted-foreground">
-                Add an extra monthly principal payment above to see how much interest it saves and how
-                many months it removes from the term.
+                Add an extra monthly payment to see the interest and months you save.
               </p>
             )}
           </ToolPanel>
@@ -498,7 +497,7 @@ export default function MortgageCalculator() {
 
       <ToolPanel
         title="Balance over time"
-        description="How fast the loan balance falls. Early payments are almost all interest."
+        description="The balance falls slowly at first, because early payments are mostly interest."
       >
         <LineChart
           ariaLabel="Remaining mortgage balance by payment number"
@@ -572,7 +571,7 @@ export default function MortgageCalculator() {
             label: 'Total interest paid',
             general: 'Interest = Σ (balance × i) over every payment',
             steps: [
-              `${calc.active.monthsToPayoff} payments of ${money.exact(
+              `${countOf(calc.active.monthsToPayoff, 'payment', 'payments')} of ${money.exact(
                 calc.base.monthlyPayment,
               )}${calc.extra > 0 ? ` + ${money.exact(calc.extra)} extra` : ''}`,
               `total paid ${money.exact(calc.active.totalPaid)} − principal ${money.exact(calc.loan)}`,
@@ -580,7 +579,7 @@ export default function MortgageCalculator() {
             result: money.exact(calc.active.totalInterest),
           },
         ]}
-        note="PMI is estimated as a fixed annual percentage of the original loan amount and is dropped once the balance falls below 80% of the purchase price."
+        note="PMI is a yearly percentage of the original loan. It ends when the balance falls below 80% of the purchase price."
       />
 
       <ToolPanel
@@ -597,11 +596,11 @@ export default function MortgageCalculator() {
 
       <Assumptions
         items={[
-          'A fixed interest rate for the whole term, compounded monthly, with payments made on the same day each month.',
-          'Property tax, insurance and HOA are held flat in today’s money; in reality they usually rise each year.',
-          'PMI is dropped at 80% loan-to-value based on the purchase price, the point at which you can ask a conventional US lender to cancel it; it ends automatically at 78%. Lenders may use an appraised value instead.',
+          'The interest rate is fixed for the whole term and compounded monthly.',
+          'Property tax, insurance and HOA fees stay the same here. In reality they usually rise each year.',
+          'PMI ends at 80% of the purchase price, when you can ask a conventional US lender to cancel it. It ends automatically at 78%. Lenders may use an appraised value instead.',
           'Closing costs, points, prepayment penalties and mortgage interest tax relief are not included.',
-          'Extra payments are applied to principal immediately, in the same month they are made.',
+          'Extra payments go to principal in the same month.',
         ]}
       />
     </div>

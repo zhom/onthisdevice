@@ -62,7 +62,7 @@ export default function BmrCalculator() {
             ? `(10 × ${fmt(kg, 1)}) + (6.25 × ${fmt(cm, 1)}) − (5 × ${age}) + 5`
             : `(10 × ${fmt(kg, 1)}) + (6.25 × ${fmt(cm, 1)}) − (5 × ${age}) − 161`,
         blurb:
-          'The current default in dietetics. Validated on a modern population and usually the closest of the three for people of average body composition.',
+          'Usually the closest of the three for people of average build.',
       },
       {
         id: 'hb',
@@ -74,7 +74,7 @@ export default function BmrCalculator() {
             ? `88.362 + (13.397 × ${fmt(kg, 1)}) + (4.799 × ${fmt(cm, 1)}) − (5.677 × ${age})`
             : `447.593 + (9.247 × ${fmt(kg, 1)}) + (3.098 × ${fmt(cm, 1)}) − (4.330 × ${age})`,
         blurb:
-          'The classic equation, re-fitted by Roza and Shizgal in 1984. Tends to read a few percent high for sedentary adults because the 1919 sample was leaner and more active.',
+          'The 1919 equation with new numbers from 1984. It reads a few percent high for sedentary adults.',
       },
     ]
     if (bfValid) {
@@ -86,7 +86,7 @@ export default function BmrCalculator() {
         value: katchMcArdle(kg, bodyFat),
         expr: `370 + (21.6 × ${fmt(lean, 1)} kg lean mass)`,
         blurb:
-          'Works from lean body mass instead of total weight, so it does not penalize a muscular build or over-predict at high body fat. The best choice when you have a real body-fat number.',
+          'Uses lean body mass. The best choice when you know your body fat percentage.',
       })
     }
     return list
@@ -119,7 +119,7 @@ export default function BmrCalculator() {
   return (
     <CalcLayout
       inputs={
-        <ToolPanel title="About you" description="Results recalculate on every keystroke.">
+        <ToolPanel title="About you">
           <div className="space-y-4">
             <UnitToggle units={units} onChange={setUnits} className="max-w-none" />
             <SexToggle sex={sex} onChange={setSex} />
@@ -134,7 +134,7 @@ export default function BmrCalculator() {
               min={15}
               max={100}
               dp={0}
-              hint="These equations are validated for adults aged roughly 18 to 80."
+              hint="The equations are for adults aged roughly 18 to 80."
             />
 
             <div className="rounded-lg bg-muted p-3">
@@ -145,7 +145,7 @@ export default function BmrCalculator() {
                 <Switch id="bmr-bf-toggle" checked={useBodyFat} onCheckedChange={setUseBodyFat} />
               </div>
               <p className="mt-1.5 text-xs text-muted-foreground">
-                Unlocks the Katch-McArdle equation, which uses lean mass instead of total weight.
+                Adds the Katch-McArdle equation, which uses lean mass.
               </p>
               {useBodyFat ? (
                 <div className="mt-3">
@@ -161,7 +161,7 @@ export default function BmrCalculator() {
                     hint={
                       bodyFat > 0 && !bfValid
                         ? 'Enter a value between 3% and 65%.'
-                        : 'Not sure? Estimate it with the body fat calculator first.'
+                        : 'The body fat calculator can estimate it.'
                     }
                   />
                 </div>
@@ -169,9 +169,7 @@ export default function BmrCalculator() {
             </div>
 
             <EstimateNote>
-              Predictive equations land within about 10 percent of a measured BMR for most people,
-              but individual metabolic rate varies by roughly ±200 kcal at the same height, weight
-              and age. Use the number as a starting point, not a verdict.
+              The equations are within about 10 percent of a measured BMR for most people. At the same height, weight and age, people differ by roughly ±200 kcal. Use the number as a starting point.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -181,7 +179,7 @@ export default function BmrCalculator() {
           <>
             <ToolPanel
               title="Basal metabolic rate"
-              description="Calories your body burns over 24 hours at complete rest."
+              description="Calories you burn in 24 hours at complete rest."
               footer={<CopyButton value={summary} label="Copy all results" />}
             >
               <div className="space-y-5">
@@ -235,13 +233,13 @@ export default function BmrCalculator() {
               }))}
               note={
                 bfValid
-                  ? 'Lean body mass = weight × (1 − body fat %). Katch-McArdle is the only one of the three that reacts to body composition.'
-                  : 'Add a body fat percentage to unlock Katch-McArdle, which is usually the most accurate equation for lean or very muscular people.'
+                  ? 'Lean body mass = weight × (1 − body fat %). Only Katch-McArdle uses your body fat.'
+                  : 'Add a body fat percentage for Katch-McArdle, usually the most accurate for lean or very muscular people.'
               }
             />
 
             <ToolPanel
-              title="What that becomes over a real day"
+              title="Calories over a full day"
               description={`BMR × activity multiplier, using the ${best?.name ?? ''} figure.`}
             >
               <div className="overflow-x-auto">
@@ -284,26 +282,19 @@ export default function BmrCalculator() {
             <Interpretation>
               <p>
                 <strong>
-                  Your body burns roughly {kcal(best?.value ?? NaN)} a day doing nothing at all.
-                </strong>{' '}
-                That covers breathing, circulation, brain activity, kidney and liver function and
-                keeping your temperature steady: about 60 to 70 percent of most people&rsquo;s
-                total daily burn.
+                  Your body burns roughly {kcal(best?.value ?? NaN)} a day at complete rest. </strong>{' '}
+                That is about 60 to 70 percent of what most people burn in a day.
               </p>
               <p>
-                The three equations differ by {Math.round(spread)} kcal here, which is normal. They
-                were fitted to different populations decades apart, and none of them can see your
-                thyroid function, your muscle mass or how much you fidget. Pick one, stick with it,
-                and let two weeks of real weight data tell you whether it was right.
+                The three equations differ by {Math.round(spread)} kcal here, which is normal. Pick one, and check it against two weeks of weight data.
               </p>
               <p>
-                BMR is never a calorie target. Even a completely sedentary day costs about 20 percent
-                more than BMR once you add digestion and moving around.
+                BMR is not a calorie target. Even a sedentary day costs about 20 percent more.
               </p>
             </Interpretation>
           </>
         ) : (
-          <EmptyState message="Fill in sex, height, weight and age to compare the three BMR equations side by side." />
+          <EmptyState message="Enter sex, height, weight and age to see your BMR." />
         )
       }
     />

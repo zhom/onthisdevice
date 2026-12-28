@@ -123,7 +123,7 @@ export default function DiscountCalculator() {
     const paidValue = parseNum(paid)
     const discountValue = num(paidDiscount)
     if (paidValue === null || paidValue <= 0) return null
-    if (discountValue >= 100) return { error: 'A discount of 100% or more cannot be reversed, because the original price would be undefined.' as const }
+    if (discountValue >= 100) return { error: 'A discount of 100% or more cannot be reversed.' as const }
     if (discountValue < 0) return { error: 'Enter a discount between 0 and 99.99%.' as const }
     const rate = Math.max(0, num(paidTaxRate))
     const beforeTax = paidIncludesTax ? D(paidValue).div(D(1).plus(D(rate).div(100))) : D(paidValue)
@@ -195,7 +195,7 @@ export default function DiscountCalculator() {
         <TabsContent value="apply" className="mt-6 space-y-6">
           <ToolPanel
             title="Price and discounts"
-            description="Add more than one discount to stack them. Each one is taken off what is left after the one above it."
+            description="Add more discounts to stack them. Each one comes off the price left by the one above."
             footer={
               <Button
                 type="button"
@@ -291,7 +291,7 @@ export default function DiscountCalculator() {
                 value={taxRate}
                 onChange={setTaxRate}
                 suffix="%"
-                hint="Leave at 0 if the ticket price already includes tax."
+                hint="Leave at 0 if the price includes tax."
               />
               <div className="flex items-start justify-between gap-3 rounded-lg bg-muted p-3">
                 <div className="min-w-0">
@@ -299,7 +299,7 @@ export default function DiscountCalculator() {
                     Tax charged on the discounted price
                   </Label>
                   <p className="mt-1 text-xs text-pretty text-muted-foreground">
-                    Normal for the US and most of Europe. Switch off to tax the full ticket price.
+                    Usual in the US and most of Europe. Switch off to tax the full price.
                   </p>
                 </div>
                 <Switch
@@ -334,15 +334,7 @@ export default function DiscountCalculator() {
 
                 {applied.steps.length > 1 && (
                   <Note>
-                    Stacked discounts never add up. {applied.steps.map((s) => s.label).join(' then ')}{' '}
-                    is an effective {formatNumber(applied.effective, 2)}% off, not{' '}
-                    {formatNumber(
-                      discounts
-                        .filter((d) => d.kind === 'percent')
-                        .reduce((a, d) => a + Math.max(0, num(d.value)), 0),
-                      2,
-                    )}
-                    %, because each one is taken off a smaller number than the last.
+                    {applied.steps.map((s) => s.label).join(' then ')} is {formatNumber(applied.effective, 2)}% off in total, because each discount comes off a smaller price.
                   </Note>
                 )}
 
@@ -389,7 +381,7 @@ export default function DiscountCalculator() {
                   ]}
                 />
 
-                <Formula caption="Multiply the surviving fractions, do not add the percentages.">
+                <Formula caption="Multiply the fractions that are left. Do not add the percentages.">
                   {[
                     `discounted = ${money(applied.original, currency)}${applied.steps
                       .map((s, i) =>
@@ -417,7 +409,7 @@ export default function DiscountCalculator() {
         <TabsContent value="reverse" className="mt-6 space-y-6">
           <ToolPanel
             title="I paid this much after a discount"
-            description="Work backwards from the till receipt to the pre-sale price."
+            description="Find the price before the sale from what you paid."
           >
             <div className="grid gap-4 sm:grid-cols-3">
               <NumField label="Amount paid" value={paid} onChange={setPaid} placeholder="0.00" />
@@ -431,7 +423,7 @@ export default function DiscountCalculator() {
                     The amount I paid included sales tax
                   </Label>
                   <p className="mt-1 text-xs text-pretty text-muted-foreground">
-                    Strips the tax out before reversing the discount.
+                    The tax is taken out first.
                   </p>
                 </div>
                 <Switch
@@ -454,7 +446,7 @@ export default function DiscountCalculator() {
             }
           >
             {!reverse ? (
-              <EmptyState message="Enter what you actually paid to work back to the list price." />
+              <EmptyState message="Enter what you paid to see the original price." />
             ) : reverse.error ? (
               <Note tone="warning">{reverse.error}</Note>
             ) : (
@@ -484,7 +476,7 @@ export default function DiscountCalculator() {
                     { label: 'Original price', value: money(reverse.original, currency), strong: true },
                   ]}
                 />
-                <Formula caption="Dividing by the surviving fraction is the inverse of taking a percentage off.">
+                <Formula caption="Divide by the fraction you paid.">
                   {[
                     paidIncludesTax
                       ? `before tax = ${money(reverse.paidValue, currency)} ÷ (1 + ${formatNumber(reverse.rate, 3)}%) = ${money(reverse.beforeTax, currency)}`
@@ -503,7 +495,7 @@ export default function DiscountCalculator() {
         <TabsContent value="rate" className="mt-6 space-y-6">
           <ToolPanel
             title="Was this price, now that price"
-            description="Turn two prices into the percentage on the sale sign."
+            description="Enter two prices to see the percentage off."
           >
             <div className="grid gap-4 sm:grid-cols-3">
               <NumField label="Original price" value={wasPrice} onChange={setWasPrice} />
@@ -524,7 +516,7 @@ export default function DiscountCalculator() {
                     value={pct(rateFinder.percentOff)}
                     hint={
                       rateFinder.percentOff < 0
-                        ? 'The "sale" price is higher than the original.'
+                        ? 'The sale price is higher than the original price.'
                         : `Off ${money(rateFinder.was, currency)}`
                     }
                     emphasis
@@ -535,7 +527,7 @@ export default function DiscountCalculator() {
                     hint={`Sale price is ${formatNumber(100 - rateFinder.percentOff, 2)}% of the original`}
                   />
                 </StatGrid>
-                <Formula caption="Percentage off is always measured against the original price, never the sale price.">
+                <Formula caption="The percentage off is a share of the original price.">
                   {[
                     `saved     = ${money(rateFinder.was, currency)} − ${money(rateFinder.now, currency)} = ${money(rateFinder.saved, currency)}`,
                     `% off     = ${money(rateFinder.saved, currency)} ÷ ${money(rateFinder.was, currency)} × 100 = ${formatNumber(rateFinder.percentOff, 2)}%`,
@@ -543,7 +535,7 @@ export default function DiscountCalculator() {
                   ].join('\n')}
                 </Formula>
                 <Note>
-                  Going the other way is not symmetrical: a {formatNumber(rateFinder.percentOff, 2)}%
+                  A {formatNumber(rateFinder.percentOff, 2)}%
                   discount needs a {formatNumber(rateFinder.markUpBack, 2)}% increase to get back to{' '}
                   {money(rateFinder.was, currency)}.
                 </Note>

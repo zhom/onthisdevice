@@ -133,7 +133,7 @@ export default function PercentageOffCalculator() {
                 Add sales tax to the sale price
               </Label>
               <p className="mt-1 text-xs text-pretty text-muted-foreground">
-                Tax is charged on the discounted price in almost every jurisdiction.
+                Almost everywhere, tax is charged on the discounted price.
               </p>
             </div>
             <Switch
@@ -184,13 +184,13 @@ export default function PercentageOffCalculator() {
                 ...(withTax
                   ? [
                       { label: `Sales tax (${formatNumber(result.rate, 3)}%)`, value: money(result.tax, currency) },
-                      { label: 'Total at the till', value: money(result.final, currency), strong: true },
+                      { label: 'Total with tax', value: money(result.final, currency), strong: true },
                     ]
                   : []),
               ]}
             />
 
-            <Formula caption="Two equivalent routes to the same number.">
+            <Formula caption="Two ways to calculate it.">
               {[
                 `saving   = ${money(result.original, currency)} × ${formatNumber(percentValue ?? 0, 2)} ÷ 100 = ${money(result.saved, currency)}`,
                 `sale     = ${money(result.original, currency)} − ${money(result.saved, currency)} = ${money(result.net, currency)}`,
@@ -200,7 +200,7 @@ export default function PercentageOffCalculator() {
 
             {percentValue !== null && percentValue > 100 && (
               <Note tone="warning">
-                A discount over 100% would mean the shop pays you. Check the percentage.
+                Enter a discount of 100% or less.
               </Note>
             )}
           </div>
@@ -211,7 +211,7 @@ export default function PercentageOffCalculator() {
 
       <ToolPanel
         title={`Every common discount off ${priceValue !== null ? money(D(priceValue), currency) : 'your price'}`}
-        description="The same price at each of the percentages shops actually use."
+        description="Your price at each percentage."
       >
         {priceValue !== null ? (
           <ScrollTable>
@@ -248,7 +248,7 @@ export default function PercentageOffCalculator() {
 
       <ToolPanel
         title={`${formatNumber(percentValue ?? 0, 2)}% off common price points`}
-        description="Handy when you are scanning a rail of tickets rather than one item."
+        description="Your percentage on common prices."
       >
         {percentValue !== null ? (
           <ScrollTable>

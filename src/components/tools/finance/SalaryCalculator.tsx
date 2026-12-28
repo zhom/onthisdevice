@@ -81,7 +81,7 @@ export default function SalaryCalculator() {
       hpw <= 0
         ? 'Enter the number of hours you work each week.'
         : amt <= 0
-          ? 'Enter a pay amount greater than zero.'
+          ? 'Enter a pay amount above zero.'
           : undefined
 
     const annualFrom = (weeks: number): number => {
@@ -237,7 +237,7 @@ export default function SalaryCalculator() {
       <div className="grid gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Your pay"
-          description="Enter what you know. The other figures update as you type."
+          description="Enter the pay you know."
         >
           <div className="space-y-5">
             <FieldGroup columns={2}>
@@ -297,8 +297,7 @@ export default function SalaryCalculator() {
               />
             </FieldGroup>
             <p className="text-xs text-muted-foreground">
-              {calc.offDays} days off works out at {formatNumber(calc.adjustedWeeks, 2)} paid weeks a
-              year instead of {formatNumber(calc.wpy, 0)}.
+              {calc.offDays} days off leave {formatNumber(calc.adjustedWeeks, 2)} paid weeks a year, not {formatNumber(calc.wpy, 0)}.
             </p>
           </div>
         </ToolPanel>
@@ -341,8 +340,8 @@ export default function SalaryCalculator() {
       </div>
 
       <ToolPanel
-        title="Every pay period, side by side"
-        description="The right column assumes public holidays and leave are unpaid, which is the reality for most hourly and contract work."
+        title="Your pay by period"
+        description="The right column counts public holidays and leave as unpaid."
       >
         <div className="space-y-4">
           <div className="flex justify-end">
@@ -363,7 +362,7 @@ export default function SalaryCalculator() {
 
       <ToolPanel
         title="Raise mode"
-        description="See what a percentage raise, or a flat increase, is actually worth in each pay packet."
+        description="See what a raise adds to each paycheck."
       >
         <div className="space-y-5">
           <div className="flex flex-wrap items-end gap-4">
@@ -521,15 +520,14 @@ export default function SalaryCalculator() {
             result: money.exact(calc.newAnnual),
           },
         ]}
-        note="Bi-weekly pay assumes 26 pay periods a year and semi-monthly assumes 24. These are counts of pay dates, so the two figures differ."
+        note="Bi-weekly pay assumes 26 pay periods a year and semi-monthly assumes 24. "
       />
 
       <Assumptions
         items={[
-          'These are gross figures. Income tax, national insurance, social security, pension contributions and health premiums all come out afterwards.',
-          'Overtime, bonuses, commission, shift premiums and employer pension contributions are not included.',
-          'The unadjusted column treats every week of the year as paid; the adjusted column treats public holidays and leave as unpaid days.',
-          'Bi-weekly pay lands 26 times in most years and 27 times occasionally, which is why an annual figure divided by 26 can differ slightly from your payslip.',
+          'All figures are before income tax, national insurance, social security, pension contributions and health premiums.',
+          'Overtime, bonuses, commission and employer pension contributions are not included.',
+          'Some years have 27 bi-weekly pay dates, so a payslip can differ slightly from the annual figure divided by 26.',
         ]}
       />
     </div>

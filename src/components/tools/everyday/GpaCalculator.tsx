@@ -154,7 +154,7 @@ export default function GpaCalculator() {
     <div className="space-y-6">
       <ToolPanel
         title="This semester's courses"
-        description="Credits are usually credit hours, units or Carnegie units. Use the number on your transcript."
+        description="Use the credit hours or units on your transcript."
         footer={
           <Button
             type="button"
@@ -256,7 +256,7 @@ export default function GpaCalculator() {
               Count an A+ as 4.3
             </Label>
             <p className="mt-1 text-xs text-pretty text-muted-foreground">
-              Some universities cap every A at 4.0; others award 4.3 for an A+. Match your registrar.
+              Some schools stop at 4.0, others give 4.3 for an A+.
             </p>
           </div>
           <Switch id="aplus" checked={aPlusIs43} onCheckedChange={setAPlusIs43} aria-label="Count an A+ as 4.3" />
@@ -280,7 +280,7 @@ export default function GpaCalculator() {
                 <ResultStat
                   label="Weighted GPA"
                   value={semester.weighted.toFixed(3)}
-                  hint="With honours and AP bonuses"
+                  hint="With honors and AP bonuses"
                 />
               )}
               <ResultStat
@@ -329,7 +329,7 @@ export default function GpaCalculator() {
               </Table>
             </ScrollTable>
 
-            <Formula caption="GPA is the credit-weighted mean of your grade points. A 4-credit course moves it twice as much as a 2-credit one.">
+            <Formula caption="The average of your grade points, weighted by credits.">
               {[
                 `GPA = Σ(credits × grade points) ÷ Σ(credits)`,
                 `    = ${formatNumber(semester.unweightedPoints, 2)} ÷ ${formatNumber(semester.credits, 2)}`,
@@ -344,7 +344,7 @@ export default function GpaCalculator() {
 
       <ToolPanel
         title="Cumulative GPA"
-        description="Add what is already on your transcript to fold this semester into the running total."
+        description="Enter your GPA and credits from before this semester."
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <NumField label="GPA before this semester" value={priorGpa} onChange={setPriorGpa} />
@@ -368,7 +368,7 @@ export default function GpaCalculator() {
             </StatGrid>
             <Breakdown
               rows={[
-                { label: 'Quality points carried in', value: formatNumber(cumulative.pg * cumulative.pc, 2) },
+                { label: 'Quality points before', value: formatNumber(cumulative.pg * cumulative.pc, 2) },
                 { label: 'Quality points this semester', value: formatNumber(semester ? semester.unweightedPoints : 0, 2) },
                 { label: 'Total credits', value: formatNumber(cumulative.totalCredits, 2) },
                 { label: 'Cumulative GPA', value: cumulative.gpa.toFixed(3), strong: true },
@@ -382,7 +382,7 @@ export default function GpaCalculator() {
 
       <ToolPanel
         title="Target GPA solver"
-        description="Work out the average you need in your next courses to reach a goal."
+        description="The average you need in your next courses."
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <NumField label="Cumulative GPA you want" value={targetGpa} onChange={setTargetGpa} />
@@ -407,25 +407,23 @@ export default function GpaCalculator() {
               <ResultStat
                 label="Where you start from"
                 value={target.currentGpa.toFixed(3)}
-                hint={`${formatNumber(target.currentCredits, 2)} credits banked`}
+                hint={`${formatNumber(target.currentCredits, 2)} credits so far`}
               />
             </StatGrid>
 
             {target.required > 4.0 && (
               <Note tone="warning">
-                {target.required.toFixed(3)} is above a straight-A average
-                {aPlusIs43 ? ' of 4.3' : ' of 4.0'}. Either take more credits than{' '}
-                {formatNumber(target.f, 2)}, or aim at a slightly lower cumulative GPA.
+                {target.required.toFixed(3)} is above an all-A average
+                {aPlusIs43 ? ' of 4.3' : ' of 4.0'}. Take more than {formatNumber(target.f, 2)} credits, or choose a lower target.
               </Note>
             )}
             {target.required <= 0 && (
               <Note tone="success">
-                Your banked credits already carry you past {target.t.toFixed(2)}. Any average above 0.0
-                keeps you there.
+                Your credits so far already keep you above {target.t.toFixed(2)}.
               </Note>
             )}
 
-            <Formula caption="Solve the cumulative-average equation for the unknown future GPA.">
+            <Formula caption="The cumulative GPA formula, solved for the future GPA.">
               {[
                 `needed = (target × (banked + future) − banked points) ÷ future`,
                 `       = (${target.t.toFixed(2)} × ${formatNumber(target.currentCredits + target.f, 2)} − ${formatNumber(target.currentPoints, 2)}) ÷ ${formatNumber(target.f, 2)}`,
@@ -465,9 +463,7 @@ export default function GpaCalculator() {
           </Table>
         </ScrollTable>
         <Note>
-          Weighted bonuses are the most common US convention, not a universal rule. Some districts add
-          1.0 to honours classes as well, and some cap the weighted GPA at 5.0. The unweighted number
-          is the one nearly every university recalculates for itself.
+          These bonuses are the most common in the US. Some districts add 1.0 for honors too, and some cap the weighted GPA at 5.0. Most colleges use the unweighted GPA.
         </Note>
       </ToolPanel>
     </div>

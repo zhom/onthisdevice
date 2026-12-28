@@ -102,7 +102,7 @@ export function integerToWords(digits: string, options: WordOptions = {}): strin
 
   if (groups.length > scales.length) {
     throw new Error(
-      `That number is larger than this converter names (up to ${scales.length} groups, i.e. ${scales[scales.length - 1]}).`,
+      `This number is too large. The largest scale is ${scales[scales.length - 1]}.`,
     )
   }
 
@@ -210,7 +210,7 @@ export function splitNumber(raw: string): ParsedNumber {
   if (text === '') throw new Error('Enter a number.')
   const match = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(text)
   if (!match || (match[2] === '' && (match[3] ?? '') === '')) {
-    throw new Error('That is not a plain number. Use digits, an optional minus sign and at most one decimal point.')
+    throw new Error('This is not a number. Use digits, a minus sign and one decimal point.')
   }
   return {
     negative: match[1] === '-',
@@ -275,7 +275,7 @@ export function wordsToNumber(input: string): WordsToNumberResult {
     .replace(/\s+/g, ' ')
     .trim()
 
-  if (normalised === '') throw new Error('Type some number words, for example “two thousand and forty-six”.')
+  if (normalised === '') throw new Error('Type a number in words, for example “two thousand and forty-six”.')
 
   const tokens = normalised.split(' ')
   let negative = false
@@ -302,7 +302,7 @@ export function wordsToNumber(input: string): WordsToNumberResult {
       }
       const digit = WORD_VALUES[token]
       if (digit === undefined || digit > 9n) {
-        throw new Error(`After “point” each digit is spelled out on its own. “${token}” is not a single digit.`)
+        throw new Error(`After “point”, write each digit as a word. “${token}” is not one digit.`)
       }
       fraction += digit.toString()
       continue
@@ -338,11 +338,11 @@ export function wordsToNumber(input: string): WordsToNumberResult {
       continue
     }
 
-    throw new Error(`“${tokens[index]}” is not a number word I recognize.`)
+    throw new Error(`“${tokens[index]}” is not a number word.`)
   }
 
   if (!sawNumber && fraction === '') {
-    throw new Error('I could not find a number in that text.')
+    throw new Error('There is no number in this text.')
   }
 
   total += current

@@ -22,6 +22,7 @@ import type { Column } from './common'
 import { useLocalStorage } from './hooks'
 import { csvMoney, d, toNum, toPositive } from './money'
 import { CPI_MAX_YEAR, CPI_MIN_YEAR, CPI_PROVISIONAL_FROM, CPI_U, cpiYoY } from './cpi'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'cpi' | 'rate'
 
@@ -60,7 +61,7 @@ export default function InflationCalculator() {
 
     const outOfRange =
       cpiFrom === undefined || cpiTo === undefined
-        ? `The CPI-U series runs from ${CPI_MIN_YEAR} to ${CPI_MAX_YEAR}. Pick two years inside that range, or switch to custom rate mode.`
+        ? `The CPI-U series runs from ${CPI_MIN_YEAR} to ${CPI_MAX_YEAR}. Pick two years in this range, or use a custom rate.`
         : undefined
 
     const ratio = cpiFrom && cpiTo ? d(cpiTo).div(cpiFrom) : d(1)
@@ -172,7 +173,7 @@ export default function InflationCalculator() {
       <div className="grid gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Compare purchasing power"
-          description="Uses the official CPI-U annual averages published by the US Bureau of Labor Statistics. The data is in the page, so nothing is fetched."
+          description="Uses the CPI-U annual averages of the US Bureau of Labor Statistics."
         >
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -262,7 +263,7 @@ export default function InflationCalculator() {
                       Math.abs(calc.cumulative),
                       2,
                     )}%`}
-                    hint={`over ${Math.abs(calc.span)} years`}
+                    hint={`over ${countOf(Math.abs(calc.span), 'year', 'years')}`}
                   />
                   <MiniStat
                     label="Average per year"
@@ -293,7 +294,7 @@ export default function InflationCalculator() {
             <ToolPanel title="Result">
               <div className="space-y-5">
                 <ResultStat
-                  label={`What ${money.exact(calc.amt)} of goods will cost in ${calc.nYears} years`}
+                  label={`What ${money.exact(calc.amt)} of goods will cost in ${countOf(calc.nYears, 'year', 'years')}`}
                   value={money.exact(calc.futureCost)}
                   hint={`at ${formatNumber(calc.rate * 100, 2)}% inflation a year`}
                   emphasis
@@ -302,7 +303,7 @@ export default function InflationCalculator() {
                   <MiniStat
                     label={`Buying power of ${money.round(calc.amt)}`}
                     value={money.exact(calc.futurePower)}
-                    hint={`in ${calc.nYears} years, in today’s money`}
+                    hint={`in ${countOf(calc.nYears, 'year', 'years')}, in today’s money`}
                   />
                   <MiniStat
                     label="Cumulative inflation"
@@ -325,7 +326,7 @@ export default function InflationCalculator() {
       </div>
 
       <ToolPanel
-        title={mode === 'cpi' ? 'The amount, tracked year by year' : 'Prices at your chosen rate'}
+        title={mode === 'cpi' ? 'The amount, year by year' : 'Prices at your chosen rate'}
       >
         <LineChart
           ariaLabel="Equivalent value of the amount over time"
@@ -351,8 +352,8 @@ export default function InflationCalculator() {
           ]}
           caption={
             mode === 'cpi'
-              ? 'Each point is the CPI-U annual average for that year, rebased to your starting year.'
-              : 'A constant rate compounds, so the curve steepens even though the rate never changes.'
+              ? 'Your amount at the prices of each year.'
+              : 'Prices rise faster each year, because inflation compounds.'
           }
         />
       </ToolPanel>
@@ -441,7 +442,7 @@ export default function InflationCalculator() {
               rows={calc.rows}
               pageSize={12}
               ariaLabel="CPI-U by year"
-              emptyMessage="Choose two years inside the CPI range."
+              emptyMessage="Choose two years in the CPI range."
             />
           </div>
         ) : (
@@ -471,10 +472,9 @@ export default function InflationCalculator() {
 
       <Assumptions
         items={[
-          'CPI-U measures a fixed basket of goods and services bought by urban US consumers. Your own inflation rate depends on what you buy. Housing, tuition and healthcare have risen much faster than the average.',
-          'Annual averages are used, so a comparison between two years is really a comparison between two twelve-month averages, not two specific dates.',
-          'The index is not adjusted for changes in quality or substitution between goods beyond the BLS methodology already applied.',
-          'Figures for other countries will differ. Use custom rate mode with your own national inflation figure outside the US.',
+          'CPI-U tracks what urban US consumers buy. Your own rate depends on what you buy. Housing, tuition and healthcare have risen faster than the average.',
+          'The figures are averages for each year, not for a date.',
+          'For another country, use the custom rate with its own inflation figure.',
           'Source: U.S. Bureau of Labor Statistics, CPI-U, US city average, all items, 1982-84 = 100.',
         ]}
       />

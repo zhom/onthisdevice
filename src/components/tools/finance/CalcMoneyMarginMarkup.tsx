@@ -62,7 +62,7 @@ function solve(mode: Solve, costIn: number, priceIn: number, marginIn: number, m
           marginPct: marginIn,
           markupPct: 0,
           invalid:
-            'A margin of 100% or more is impossible. Margin is a share of the selling price, so it reaches 100% only if the item costs you nothing.',
+            'Enter a margin below 100%. At 100% the item would cost you nothing.',
         }
       }
       price = cost.div(d(1).minus(d(marginIn).div(100)))
@@ -79,7 +79,7 @@ function solve(mode: Solve, costIn: number, priceIn: number, marginIn: number, m
           profit: 0,
           marginPct: marginIn,
           markupPct: 0,
-          invalid: 'Margin must be below 100%. At 100% the cost would be zero.',
+          invalid: 'Enter a margin below 100%.',
         }
       }
       cost = price.times(d(1).minus(d(marginIn).div(100)))
@@ -140,19 +140,19 @@ function parseBulk(text: string): { label: string; cost: number }[] {
 
 const HEADINGS: Record<MarginVariant, { panel: string; hero: string; heroHint: string }> = {
   both: {
-    panel: 'Margin and markup, side by side',
+    panel: 'Margin and markup',
     hero: 'Selling price',
-    heroHint: 'the number to put on the shelf',
+    heroHint: 'before sales tax',
   },
   margin: {
     panel: 'Gross profit margin',
     hero: 'Gross profit margin',
-    heroHint: 'profit as a share of the selling price',
+    heroHint: 'profit ÷ selling price',
   },
   markup: {
     panel: 'Markup on cost',
     hero: 'Markup',
-    heroHint: 'profit as a share of what you paid',
+    heroHint: 'profit ÷ cost',
   },
 }
 
@@ -304,7 +304,7 @@ export default function CalcMoneyMarginMarkup({ variant = 'both' }: { variant?: 
       ],
       notes: [
         'Margin = profit ÷ selling price. Markup = profit ÷ cost. They are never the same number above zero.',
-        'These are gross figures on the unit cost of goods. Overheads, shipping, payment-processing fees, returns and tax are not deducted.',
+        'Gross figures, before overheads, shipping, payment fees, returns and tax.',
       ],
     }),
     [bulk, conversion, money, qty, result, variant],
@@ -318,7 +318,7 @@ export default function CalcMoneyMarginMarkup({ variant = 'both' }: { variant?: 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ToolPanel
           title="What you know"
-          description="Pick the two numbers you have; the rest are solved for you."
+          description="Pick the two numbers you know."
         >
           <CmFieldGrid columns={2}>
             <CmSelectField
@@ -448,7 +448,7 @@ export default function CalcMoneyMarginMarkup({ variant = 'both' }: { variant?: 
                 { label: 'Cost of goods', value: result.cost, token: 'chart-3' },
                 { label: 'Gross profit', value: Math.max(0, result.profit), token: 'chart-1' },
               ]}
-              caption="How the selling price splits. Margin is the gross profit slice as a share of the whole bar."
+              caption="The selling price as cost and profit. Margin is the profit part."
             />
           </ToolPanel>
         </div>
@@ -497,7 +497,7 @@ export default function CalcMoneyMarginMarkup({ variant = 'both' }: { variant?: 
             result: `${result.marginPct.toFixed(2)}% margin = ${result.markupPct.toFixed(2)}% markup`,
           },
         ]}
-        note="The classic mistake: adding 30% to cost gives a 23.1% margin, not 30%. Retailers quote margin, suppliers quote markup, and the gap is real money."
+        note="A 30% markup on the cost is only a 23.1% margin."
       />
 
       <ToolPanel
@@ -555,7 +555,7 @@ export default function CalcMoneyMarginMarkup({ variant = 'both' }: { variant?: 
 
       <ToolPanel
         title="Markup to margin conversion"
-        description="The table to keep open when a supplier quotes markup and your accountant asks for margin."
+        description="Common markups and their margins."
         footer={<CmExportBar spec={exportSpec} />}
       >
         <CmDataTable
@@ -569,11 +569,9 @@ export default function CalcMoneyMarginMarkup({ variant = 'both' }: { variant?: 
 
       <CmAssumptions
         items={[
-          'These are gross figures based on the cost of goods only. Overheads, salaries, rent, marketing, shipping, payment-processing fees, returns and write-offs all come out of the gross profit before anything reaches the bottom line.',
-          'Prices are shown excluding sales tax or VAT. Add tax after pricing, because margin is calculated on the net price.',
-          'Margin is capped below 100% by definition, because profit is a share of the price. Markup has no ceiling: a 900% markup is a 90% margin.',
-          'Bulk mode reads the last numeric field on each line as the cost and the first non-numeric field as the name, so both "Widget, 4.20" and a bare column of numbers work.',
-          'Your cost prices stay in this tab.',
+          'The figures use only the cost of the goods. Overheads, salaries, rent, marketing, shipping, payment fees, returns and write-offs come out of the gross profit.',
+          'Prices are without sales tax or VAT.',
+          'In the pasted list, the last number on a line is the cost and the first text is the name.',
         ]}
       />
     </div>

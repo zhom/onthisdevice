@@ -61,7 +61,7 @@ export default function IdealWeightCalculator() {
         kg: (male ? 50 : 45.5) + 2.3 * x,
         expr: `${male ? '50.0' : '45.5'} kg + (2.3 × ${over} in over 5 ft)`,
         blurb:
-          'Written for gentamicin dosing and still the standard in clinical pharmacy. The most widely quoted of the four.',
+          'Written for drug dosing (gentamicin) and still the standard in clinical pharmacy.',
       },
       {
         id: 'robinson',
@@ -70,7 +70,7 @@ export default function IdealWeightCalculator() {
         kg: (male ? 52 : 49) + (male ? 1.9 : 1.7) * x,
         expr: `${male ? '52.0' : '49.0'} kg + (${male ? '1.9' : '1.7'} × ${over} in over 5 ft)`,
         blurb:
-          'A re-fit of the Devine data against the Metropolitan Life tables. Reads lower than Devine at tall heights.',
+          'Lower than Devine for tall people.',
       },
       {
         id: 'miller',
@@ -79,7 +79,7 @@ export default function IdealWeightCalculator() {
         kg: (male ? 56.2 : 53.1) + (male ? 1.41 : 1.36) * x,
         expr: `${male ? '56.2' : '53.1'} kg + (${male ? '1.41' : '1.36'} × ${over} in over 5 ft)`,
         blurb:
-          'The flattest gradient of the four: it adds least per inch, so it is the most generous for short people and the most conservative for tall ones.',
+          'Adds the least per inch, so it is the highest for short people and the lowest for tall people.',
       },
       {
         id: 'hamwi',
@@ -88,7 +88,7 @@ export default function IdealWeightCalculator() {
         kg: (male ? 48 : 45.5) + (male ? 2.7 : 2.2) * x,
         expr: `${male ? '48.0' : '45.5'} kg + (${male ? '2.7' : '2.2'} × ${over} in over 5 ft)`,
         blurb:
-          'The bedside rule dietitians learned: 106 lb for the first 5 ft plus 6 lb an inch for men, 100 lb plus 5 lb an inch for women. Allows ±10% for frame size.',
+          'A quick rule used by dietitians: 106 lb for the first 5 ft plus 6 lb an inch for men, 100 lb plus 5 lb an inch for women. Allows ±10% for frame size.',
       },
     ]
   }, [valid, inchesOver5ft, sex, over])
@@ -140,7 +140,7 @@ export default function IdealWeightCalculator() {
               onChange={setKg}
               units={units}
               label="Current weight (optional)"
-              hint="Only used to show how far you are from each estimate."
+              hint="To show how far you are from each estimate."
             />
             <div className="space-y-1.5">
               <span className="text-sm font-medium">Frame size</span>
@@ -155,24 +155,19 @@ export default function IdealWeightCalculator() {
                 ]}
               />
               <p className="text-xs text-muted-foreground">
-                Applies the Hamwi ±10% frame allowance. Quick check: wrap your thumb and middle
-                finger around the opposite wrist. Overlapping fingers suggest a small frame, and fingers that do not touch suggest
-                a large one.
+                Adds or subtracts the Hamwi 10%. Put your thumb and middle finger around the other wrist: if they overlap, your frame is small. If they do not touch, it is large.
               </p>
             </div>
             {cm > 0 && cm < 152.4 ? (
               <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm">
                 <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                 <span>
-                  All four formulas are anchored at 5 ft and subtract below that, so they
-                  under-predict for shorter adults. Trust the healthy BMI range more than the formula
-                  numbers here.
+                  Below 5 ft all four formulas give a result that is too low. Use the healthy BMI range.
                 </span>
               </p>
             ) : null}
             <EstimateNote>
-              These equations were designed for medication dosing and ventilator settings, not for
-              setting a personal goal weight. There is no single correct weight for a given height.
+              These formulas are for drug dosing and ventilator settings. They do not give a personal goal weight.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -205,7 +200,7 @@ export default function IdealWeightCalculator() {
                 </StatGrid>
 
                 <div>
-                  <h3 className="text-sm font-semibold">All four side by side</h3>
+                  <h3 className="text-sm font-semibold">All four formulas</h3>
                   <div className="mt-3 space-y-3">
                     {results.map((r) => (
                       <div key={r.id}>
@@ -260,7 +255,7 @@ export default function IdealWeightCalculator() {
                     ) : null}
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Gray band = the healthy BMI range. D = Devine, R = Robinson, M = Miller, H =
+                    The gray band is the healthy BMI range. D = Devine, R = Robinson, M = Miller, H =
                     Hamwi.
                   </p>
                 </div>
@@ -285,24 +280,23 @@ export default function IdealWeightCalculator() {
                   result: `${show(bmiLow)} – ${show(bmiHigh)}`,
                 },
               ]}
-              note="Every formula uses the same shape: a base weight at 5 ft, plus a fixed amount per inch above it. They differ only in the base and the gradient."
+              note="Each formula has a base weight at 5 ft and adds a fixed amount per inch."
             />
 
             <Interpretation>
               <p>
                 <strong>
-                  The four formulas cluster between {show(lo)} and {show(hi)}, averaging {show(mean)}
+                  The four formulas give {show(lo)} and {show(hi)}, averaging {show(mean)}
                   .
                 </strong>{' '}
                 The healthy BMI range for your height is wider: {show(bmiLow)} to {show(bmiHigh)}.
-                That width is the honest answer: a {show(bmiLow)} and a {show(bmiHigh)} version of
-                you can both be healthy.
+                You can be healthy at both ends.
               </p>
               {kg > 0 && Number.isFinite(diff) ? (
                 <p>
                   At {show(kg)} you are{' '}
                   {Math.abs(diff) < 0.5 ? (
-                    <strong>essentially on the average estimate</strong>
+                    <strong>at the average estimate</strong>
                   ) : (
                     <>
                       <strong>
@@ -313,20 +307,17 @@ export default function IdealWeightCalculator() {
                   )}
                   , with a BMI of {fmt(currentBmi, 1)}.
                   {currentBmi >= 18.5 && currentBmi < 25
-                    ? ' That is already inside the healthy BMI range.'
+                    ? ' That is in the healthy BMI range.'
                     : ''}
                 </p>
               ) : null}
               <p>
-                None of these formulas know anything about muscle. A lifter can sit well above every
-                line on this page and be leaner than someone sitting on it. Use the range as a
-                sanity check, then judge progress with a tape measure and how your training is
-                going.
+                The formulas do not know your muscle. A muscular person can be well above every line and still be lean.
               </p>
             </Interpretation>
           </>
         ) : (
-          <EmptyState message="Enter a height to compare the Devine, Robinson, Miller and Hamwi formulas against the healthy BMI range." />
+          <EmptyState message="Enter a height to compare the four formulas with the healthy BMI range." />
         )
       }
     />

@@ -115,7 +115,7 @@ function parseRoman(raw: string): ParseResult | null {
           return {
             ok: false,
             value: 0,
-            message: 'Overlined glyphs have to come first. The ×1000 part is always written before the rest.',
+            message: 'Letters with an overline must come first.',
           }
         }
         overGroup += ch
@@ -157,9 +157,9 @@ function parseRoman(raw: string): ParseResult | null {
   }
 
   const value = romanValue(overGroup) * 1000 + romanValue(plain)
-  if (value <= 0) return { ok: false, value: 0, message: 'That works out to zero, and Roman numerals have no zero.' }
+  if (value <= 0) return { ok: false, value: 0, message: 'This is zero, and Roman numerals have no zero.' }
   if (value > MAX) {
-    return { ok: false, value, message: `That is larger than ${formatNumber(MAX, 0)}, the practical limit of the vinculum system.` }
+    return { ok: false, value, message: `This is larger than ${formatNumber(MAX, 0)}, the limit of this converter.` }
   }
   return { ok: true, value }
 }
@@ -210,9 +210,9 @@ export default function RomanNumeralConverter() {
     if (raw === '') return null
     const value = parseNum(raw)
     if (value === null) return { error: 'Enter a whole number.' as const }
-    if (!Number.isInteger(value)) return { error: 'Roman numerals only represent whole numbers. There is no way to write a fraction.' as const }
-    if (value <= 0) return { error: 'Roman numerals start at 1. There is no symbol for zero or for negative numbers.' as const }
-    if (value > MAX) return { error: `The vinculum system tops out at ${formatNumber(MAX, 0)}. Enter a smaller number.` as const }
+    if (!Number.isInteger(value)) return { error: 'Enter a whole number. Roman numerals have no fractions here.' as const }
+    if (value <= 0) return { error: 'Enter a number from 1. Roman numerals have no zero and no negative numbers.' as const }
+    if (value > MAX) return { error: `Enter a number up to ${formatNumber(MAX, 0)}.` as const }
     const parts = toRomanParts(value)
     return {
       error: null,
@@ -276,7 +276,7 @@ export default function RomanNumeralConverter() {
             }
           >
             {!numeric ? (
-              <EmptyState message="Type a number above to convert it." />
+              <EmptyState message="Type a number to convert it." />
             ) : numeric.error ? (
               <Note tone="warning">{numeric.error}</Note>
             ) : (
@@ -326,10 +326,7 @@ export default function RomanNumeralConverter() {
 
                 {numeric.parts.thousands && (
                   <Note>
-                    The overlined block <span className="font-mono [text-decoration:overline]">{numeric.parts.thousands}</span>{' '}
-                    is a <em>vinculum</em>: a bar over a numeral multiplies it by 1,000. Because plain text
-                    often loses the bar, the same value is commonly written {numeric.parens} with
-                    parentheses instead.
+                    The bar over <span className="font-mono [text-decoration:overline]" translate="no">{numeric.parts.thousands}</span> (a vinculum) multiplies it by 1,000. In plain text you can write {numeric.parens} instead.
                   </Note>
                 )}
               </div>
@@ -341,7 +338,7 @@ export default function RomanNumeralConverter() {
         <TabsContent value="to-number" className="mt-6 space-y-6">
           <ToolPanel
             title="Convert a Roman numeral"
-            description="Overlines and the (MMM) parenthesis convention are both understood."
+            description="You can use overlines or parentheses, such as (MMM)."
           >
             <div className="space-y-1.5">
               <Label htmlFor="roman-text">Roman numeral</Label>
@@ -375,7 +372,7 @@ export default function RomanNumeralConverter() {
             footer={parsed?.ok ? <CopyButton value={String(parsed.value)} label="Copy the number" /> : undefined}
           >
             {!parsed ? (
-              <EmptyState message="Type a Roman numeral above to read its value." />
+              <EmptyState message="Type a Roman numeral to see its value." />
             ) : !parsed.ok ? (
               <Note tone="warning">{parsed.message}</Note>
             ) : (
@@ -385,10 +382,10 @@ export default function RomanNumeralConverter() {
                   <ResultStat
                     label="Standard spelling"
                     value={<span className="font-mono">{withParens(toRomanParts(parsed.value))}</span>}
-                    hint="Confirms the numeral you typed is in canonical form"
+                    hint="The standard form of your numeral"
                   />
                 </StatGrid>
-                <Formula caption="Read left to right: a smaller symbol in front of a bigger one is subtracted.">
+                <Formula caption="A smaller symbol before a larger one is subtracted.">
                   {breakdownOf(parsed.value)
                     .map((s) => `${s.glyph.padEnd(16)} = ${formatNumber(s.amount, 0)}`)
                     .concat(`${'total'.padEnd(16)} = ${formatNumber(parsed.value, 0)}`)
@@ -430,7 +427,7 @@ export default function RomanNumeralConverter() {
         />
       </ToolPanel>
 
-      <ToolPanel title="Reference chart" description="The values worth memorising.">
+      <ToolPanel title="Reference chart" description="The value of each symbol.">
         <ScrollTable className="max-h-96 overflow-y-auto">
           <Table>
             <TableHeader>

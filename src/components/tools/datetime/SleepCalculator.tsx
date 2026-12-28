@@ -10,6 +10,7 @@ import { CopyButton } from '@/components/shared/CopyButton'
 import { cn } from '@/lib/utils'
 import { useMounted, useNow } from './common'
 import { pad2, parseTimeInput } from './tz'
+import { countOf } from '@/lib/i18n/count'
 
 const CYCLES = [6, 5, 4, 3]
 const WAKE_CYCLES = [3, 4, 5, 6, 7]
@@ -249,7 +250,7 @@ function OptionList({
     title,
     ...options.map(
       (o) =>
-        `${formatClock(o.at)} (${dayLabel(o.at, reference)}): ${o.cycles} cycles, ${humanDuration(o.sleepMinutes)} of sleep`,
+        `${formatClock(o.at)} (${dayLabel(o.at, reference)}): ${countOf(o.cycles, 'cycle', 'cycles')}, ${humanDuration(o.sleepMinutes)} of sleep`,
     ),
     `Includes ${latency} minutes to fall asleep.`,
   ].join('\n')

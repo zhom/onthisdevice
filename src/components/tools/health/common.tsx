@@ -230,7 +230,7 @@ export function Field({
 export function SexToggle({
   sex,
   onChange,
-  hint = 'These equations were built from male and female reference groups. Pick the one closest to your physiology.',
+  hint = 'The equations have different numbers for men and women.',
 }: {
   sex: Sex
   onChange: (s: Sex) => void
@@ -695,9 +695,7 @@ export function EstimateNote({ children }: { children?: ReactNode }) {
       <span>
         {children ?? (
           <>
-            This is a population-average estimate, not medical advice. Real numbers vary with
-            genetics, training history, medication and health conditions. Check anything important
-            with a doctor or a registered dietitian.
+            This is an estimate from averages, not medical advice. Genetics, training, medication and health conditions change the real number. Check anything important with a doctor or a registered dietitian.
           </>
         )}
       </span>
@@ -856,27 +854,27 @@ export const ACTIVITY_LEVELS: ActivityLevel[] = [
     id: 'sedentary',
     label: 'Sedentary',
     multiplier: 1.2,
-    description: 'Desk job, mostly sitting, no deliberate exercise beyond moving around the house.',
+    description: 'Desk job, mostly sitting, no exercise.',
   },
   {
     id: 'light',
     label: 'Lightly active',
     multiplier: 1.375,
     description:
-      'Light exercise 1–3 days a week, or a job that keeps you on your feet for part of the day.',
+      'Light exercise 1–3 days a week, or a job on your feet for part of the day.',
   },
   {
     id: 'moderate',
     label: 'Moderately active',
     multiplier: 1.55,
     description:
-      'Moderate exercise 3–5 days a week: gym sessions, running, team sport, hard cycling commutes.',
+      'Moderate exercise 3–5 days a week, such as gym, running or team sport.',
   },
   {
     id: 'very',
     label: 'Very active',
     multiplier: 1.725,
-    description: 'Hard exercise 6–7 days a week, or a physical job on top of regular training.',
+    description: 'Hard exercise 6–7 days a week, or a physical job plus training.',
   },
   {
     id: 'extra',

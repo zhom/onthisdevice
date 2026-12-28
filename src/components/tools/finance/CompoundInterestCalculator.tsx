@@ -128,7 +128,6 @@ export default function CompoundInterestCalculator() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Your plan"
-          description="The projection, table and chart update as you type."
         >
           <div className="space-y-5">
             <FieldGroup columns={2}>
@@ -189,7 +188,7 @@ export default function CompoundInterestCalculator() {
               <Label htmlFor="ci-at-start" className="text-sm font-normal leading-snug">
                 Deposit at the start of each period
                 <span className="mt-0.5 block text-xs text-muted-foreground">
-                  An annuity-due. Each deposit earns one extra period of interest.
+                  Each deposit earns one more period of interest.
                 </span>
               </Label>
               <Switch id="ci-at-start" checked={atStart} onCheckedChange={setAtStart} />
@@ -225,7 +224,7 @@ export default function CompoundInterestCalculator() {
               </div>
               <Breakdown
                 currency={currency}
-                caption="What the final balance is made of."
+                caption="The parts of the final balance."
                 items={[
                   { label: 'Starting balance', value: calc.P, token: 'chart-3' },
                   { label: 'Deposits', value: calc.growth.totalContributions, token: 'chart-1' },
@@ -239,7 +238,7 @@ export default function CompoundInterestCalculator() {
 
       <ToolPanel
         title="Growth over time"
-        description="The top band is the money the account earned for you. It passes your own deposits late, then stays ahead."
+        description="The top band is interest."
       >
         <StackedGrowthChart
           points={points}
@@ -250,7 +249,7 @@ export default function CompoundInterestCalculator() {
             { label: 'Deposits', token: 'chart-1', value: money.round(calc.growth.totalContributions) },
             { label: 'Interest', token: 'chart-5', value: money.round(calc.growth.totalInterest) },
           ]}
-          caption="Bands are stacked, so the top edge is the projected balance."
+          caption="The top edge is the balance."
         />
       </ToolPanel>
 
@@ -275,11 +274,11 @@ export default function CompoundInterestCalculator() {
               calc.stepRate === 0
                 ? [
                     'i = 0, so deposits simply add up',
-                    `FVₚ = ${formatNumber(calc.pmt, 2)} × ${calc.c * calc.yearsN} deposits`,
+                    `FVₚ = ${formatNumber(calc.pmt, 2)} × ${countOf(calc.c * calc.yearsN, 'deposit', 'deposits')}`,
                   ]
                 : [
                     `i = rate per deposit period = ${calc.stepRate.toFixed(8)}`,
-                    `n = ${calc.c} × ${calc.yearsN} = ${calc.c * calc.yearsN} deposits`,
+                    `n = ${calc.c} × ${calc.yearsN} = ${countOf(calc.c * calc.yearsN, 'deposit', 'deposits')}`,
                     `FVₚ = ${formatNumber(calc.pmt, 2)} × [((1 + ${calc.stepRate.toFixed(8)})^${
                       calc.c * calc.yearsN
                     } − 1) ÷ ${calc.stepRate.toFixed(8)}]`,
@@ -306,7 +305,7 @@ export default function CompoundInterestCalculator() {
             result: `${formatNumber(calc.ear, 4)}%`,
           },
         ]}
-        note="When deposits and compounding happen at different frequencies, the deposit-period rate is derived from the nominal rate as (1 + r/m)^(m/c) − 1, which reproduces the exact compounded growth between deposits."
+        note="When deposits and compounding have different frequencies, the rate per deposit is (1 + r/m)^(m/c) − 1."
       />
 
       <ToolPanel title="Year-by-year table">
@@ -330,17 +329,16 @@ export default function CompoundInterestCalculator() {
             rows={calc.growth.years}
             pageSize={15}
             ariaLabel="Year by year compound interest growth"
-            emptyMessage="Set a term of at least one year to see the table."
+            emptyMessage="Enter at least one year to see the table."
           />
         </div>
       </ToolPanel>
 
       <Assumptions
         items={[
-          'A constant annual rate for the whole period. Real investment returns vary year to year, so treat this as an average-case projection.',
-          'Deposits are the same size every period and never missed.',
-          'No tax on interest, no account fees and no inflation adjustment. Use the inflation calculator to see the result in today’s money.',
-          'Interest is credited at the end of each compounding period and immediately starts earning interest itself.',
+          'The rate stays the same every year. Real investment returns vary.',
+          'Every deposit has the same size, and none is missed.',
+          'Tax, account fees and inflation are not included.',
         ]}
       />
     </div>

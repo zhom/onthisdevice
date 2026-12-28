@@ -42,7 +42,7 @@ const MAX_TERMS = 12
 
 export function parseNotation(input: string): Parsed {
   const text = input.replace(/\s+/g, '').toLowerCase()
-  if (text === '') return { ok: false, message: 'Type some dice notation, for example 3d6+2.' }
+  if (text === '') return { ok: false, message: 'Type dice notation, for example 3d6+2.' }
 
   const pattern = /([+-])?(?:(\d*)d(\d+)(kh|kl)?(\d+)?|(\d+))/g
   const terms: Term[] = []
@@ -65,9 +65,9 @@ export function parseNotation(input: string): Parsed {
     const keepN = match[5] === undefined ? 1 : Number(match[5])
 
     if (count < 1) return { ok: false, message: 'You need at least one die in each term.' }
-    if (count > MAX_DICE) return { ok: false, message: `${count} dice in one term is too many. The limit is ${MAX_DICE}.` }
+    if (count > MAX_DICE) return { ok: false, message: `A term can have at most ${MAX_DICE} dice.` }
     if (sides < 2) return { ok: false, message: 'A die needs at least 2 sides.' }
-    if (sides > MAX_SIDES) return { ok: false, message: `A ${sides}-sided die is beyond the ${MAX_SIDES}-side limit.` }
+    if (sides > MAX_SIDES) return { ok: false, message: `A die can have at most ${MAX_SIDES} sides.` }
     if (keepMode && (keepN < 1 || keepN > count)) {
       return { ok: false, message: `You cannot keep ${keepN} of ${count} dice. Pick a number between 1 and ${count}.` }
     }
@@ -78,12 +78,12 @@ export function parseNotation(input: string): Parsed {
   if (consumed !== text.length) {
     return {
       ok: false,
-      message: `I could not read “${input.trim()}”. Use the form 3d6+2, or 4d6kh3 to keep the highest three.`,
+      message: `“${input.trim()}” is not dice notation. Use the form 3d6+2, or 4d6kh3 to keep the highest three.`,
     }
   }
-  if (terms.length === 0) return { ok: false, message: 'Type some dice notation, for example 3d6+2.' }
-  if (terms.length > MAX_TERMS) return { ok: false, message: `That is more than ${MAX_TERMS} terms. Simplify the expression.` }
-  if (!terms.some((t) => t.kind === 'dice')) return { ok: false, message: 'That expression has no dice in it.' }
+  if (terms.length === 0) return { ok: false, message: 'Type dice notation, for example 3d6+2.' }
+  if (terms.length > MAX_TERMS) return { ok: false, message: `Use at most ${MAX_TERMS} terms.` }
+  if (!terms.some((t) => t.kind === 'dice')) return { ok: false, message: 'There are no dice in this expression.' }
 
   return { ok: true, terms }
 }
@@ -337,9 +337,7 @@ export default function DiceRoller() {
         </div>
 
         <Note>
-          Every die uses <code className="font-mono">crypto.getRandomValues</code> with rejection
-          sampling, so all faces are exactly equally likely. There is no modulo bias, and nothing comes from
-          the clock.
+          The rolls come from <code className="font-mono">crypto.getRandomValues</code>, the secure random generator of the browser. All faces are equally likely.
         </Note>
       </ToolPanel>
 
@@ -364,7 +362,7 @@ export default function DiceRoller() {
             </div>
           </div>
         ) : !current ? (
-          <EmptyState message="Press Roll (or Enter in the notation box) to throw the dice." />
+          <EmptyState message="Press Roll, or Enter in the notation box." />
         ) : (
           <div className="space-y-4">
             <div className="rounded-lg bg-muted p-6 text-center">
@@ -406,8 +404,7 @@ export default function DiceRoller() {
                 </div>
                 {d.term.keep && (
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Keeping the {d.term.keep.mode === 'kh' ? 'highest' : 'lowest'} {d.term.keep.n};
-                    struck-through dice are dropped.
+                    Keeping the {d.term.keep.mode === 'kh' ? 'highest' : 'lowest'} {d.term.keep.n}. Dropped dice are struck through.
                   </p>
                 )}
               </div>
@@ -429,7 +426,7 @@ export default function DiceRoller() {
                 <ResultStat
                   label="Average roll"
                   value={stats.mean === null ? '–' : formatNumber(stats.mean, 2)}
-                  hint={stats.mean === null ? 'Keep/drop dice have no simple closed form' : 'Expected value'}
+                  hint={stats.mean === null ? 'Roll a batch to estimate it' : 'Expected value'}
                 />
                 <ResultStat label="Highest possible" value={String(stats.max)} />
               </StatGrid>
@@ -474,7 +471,7 @@ export default function DiceRoller() {
       )}
 
       {history.length > 0 && (
-        <ToolPanel title="Roll history" description="Newest first. The last 40 rolls stay on this page only.">
+        <ToolPanel title="Roll history" description="The last 40 rolls, newest first.">
           <ul className="divide-y divide-border rounded-lg">
             {history.map((h) => (
               <li key={h.id} className="flex items-center justify-between gap-3 px-4 py-2">

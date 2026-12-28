@@ -131,7 +131,7 @@ export default function GradeCalculator() {
     const w = parseNum(finalWeight)
     const target = parseNum(targetGrade)
     if (cur === null || w === null || target === null) return null
-    if (w <= 0 || w > 100) return { error: 'The final exam weight has to be between 0 and 100%.' as const }
+    if (w <= 0 || w > 100) return { error: 'Enter a final exam weight between 0 and 100%.' as const }
     const fraction = w / 100
     const required = (target - cur * (1 - fraction)) / fraction
     return {
@@ -183,7 +183,7 @@ export default function GradeCalculator() {
         <TabsContent value="weighted" className="mt-6 space-y-6">
           <ToolPanel
             title="Categories and weights"
-            description="Copy the weights straight off the syllabus. Leave a score blank for anything not graded yet."
+            description="Copy the weights from the syllabus. Leave a score blank if it is not graded yet."
             footer={
               <Button
                 type="button"
@@ -250,9 +250,7 @@ export default function GradeCalculator() {
               <div className="space-y-4">
                 {Math.abs(weighted.totalWeightAll - 100) > 0.01 && (
                   <Note tone="warning">
-                    Your weights add up to {formatNumber(weighted.totalWeightAll, 2)}%, not 100%. The
-                    current grade below is calculated over the {formatNumber(weighted.gradedWeight, 2)}%
-                    that already has a score, so it is still correct. Check the syllabus.
+                    Your weights add up to {formatNumber(weighted.totalWeightAll, 2)}%. Check the syllabus. The current grade uses the {formatNumber(weighted.gradedWeight, 2)}% that has a score.
                   </Note>
                 )}
 
@@ -298,7 +296,7 @@ export default function GradeCalculator() {
                   </Table>
                 </ScrollTable>
 
-                <Formula caption="A weighted grade is the weighted mean of your category scores.">
+                <Formula caption="The average of your category scores, by weight.">
                   {[
                     `grade = Σ(score × weight) ÷ Σ(weight)`,
                     `      = ${formatNumber(weighted.weightedPoints, 2)} ÷ ${formatNumber(weighted.gradedWeight, 2)}`,
@@ -316,7 +314,7 @@ export default function GradeCalculator() {
         <TabsContent value="points" className="mt-6 space-y-6">
           <ToolPanel
             title="Assignments by points"
-            description="For classes graded on total points rather than category weights."
+            description="For classes graded on total points."
             footer={
               <Button
                 type="button"
@@ -415,7 +413,7 @@ export default function GradeCalculator() {
                     </TableBody>
                   </Table>
                 </ScrollTable>
-                <Formula caption="Every point counts the same in a points-based class. A 100-point exam matters five times as much as a 20-point quiz.">
+                <Formula caption="Every point counts the same.">
                   {`grade = ${formatNumber(pointsResult.earned, 2)} ÷ ${formatNumber(pointsResult.possible, 2)} × 100 = ${formatNumber(pointsResult.percent, 2)}%`}
                 </Formula>
               </div>
@@ -429,7 +427,7 @@ export default function GradeCalculator() {
         <TabsContent value="final" className="mt-6 space-y-6">
           <ToolPanel
             title="What do I need on the final?"
-            description="Solve for the exam score that gets you to the grade you want."
+            description="The exam score you need for the grade you want."
           >
             <div className="grid gap-4 sm:grid-cols-3">
               <NumField label="Current grade" value={currentGrade} onChange={setCurrentGrade} suffix="%" />
@@ -449,7 +447,7 @@ export default function GradeCalculator() {
             footer={needed && !needed.error ? <CopyButton value={summary} label="Copy the answer" /> : undefined}
           >
             {!needed ? (
-              <EmptyState message="Fill in all three fields to solve for the final exam score." />
+              <EmptyState message="Fill in all three fields to see the score you need." />
             ) : needed.error ? (
               <Note tone="warning">{needed.error}</Note>
             ) : (
@@ -462,7 +460,7 @@ export default function GradeCalculator() {
                       needed.required > 100
                         ? 'Out of reach without extra credit'
                         : needed.required <= 0
-                          ? 'Already secure: even a zero keeps your target'
+                          ? 'You reach the target even with a zero'
                           : `To finish the course at ${formatNumber(needed.target, 2)}%`
                     }
                     emphasis
@@ -476,15 +474,13 @@ export default function GradeCalculator() {
 
                 {needed.required > 100 && (
                   <Note tone="warning">
-                    {formatNumber(needed.required, 2)}% is above a perfect paper. The best you can
-                    finish with is{' '}
-                    {formatNumber(needed.cur * (1 - needed.w / 100) + needed.w, 2)}%. Aim for that,
-                    or ask about extra credit.
+                    {formatNumber(needed.required, 2)}% is more than a perfect score. The best grade you can finish with is{' '}
+                    {formatNumber(needed.cur * (1 - needed.w / 100) + needed.w, 2)}%. Ask about extra credit.
                   </Note>
                 )}
                 {needed.required <= 0 && (
                   <Note tone="success">
-                    You have already done enough. Even a zero on the final leaves you at{' '}
+                    Even with a zero on the final you finish at{' '}
                     {formatNumber(needed.cur * (1 - needed.w / 100), 2)}%.
                   </Note>
                 )}
@@ -518,7 +514,7 @@ export default function GradeCalculator() {
                   </Table>
                 </ScrollTable>
 
-                <Formula caption="Rearranged from: final grade = current × (1 − w) + exam × w.">
+                <Formula caption="From: final grade = current × (1 − w) + exam × w.">
                   {[
                     `needed = (target − current × (1 − w)) ÷ w`,
                     `       = (${formatNumber(needed.target, 2)} − ${formatNumber(needed.cur, 2)} × ${formatNumber(1 - needed.w / 100, 4)}) ÷ ${formatNumber(needed.w / 100, 4)}`,
@@ -531,7 +527,7 @@ export default function GradeCalculator() {
         </TabsContent>
       </Tabs>
 
-      <ToolPanel title="Standard US letter grade scale" description="Used for every letter shown above.">
+      <ToolPanel title="Standard US letter grade scale" description="Used for the letters above.">
         <ScrollTable>
           <Table>
             <TableHeader>
@@ -559,9 +555,7 @@ export default function GradeCalculator() {
           </Table>
         </ScrollTable>
         <Note>
-          Scales vary by school. Some drop the plus/minus grades, and some set an A at 90% flat. Change
-          the target percentage above to match your syllabus. {pct(90, 0)} is the most
-          common A cut-off outside the plus/minus system.
+          Scales differ by school. Without plus and minus grades, an A usually starts at {pct(90, 0)}. Set the target percentage from your syllabus.
         </Note>
       </ToolPanel>
     </div>

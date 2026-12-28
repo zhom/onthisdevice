@@ -192,7 +192,7 @@ export default function RandomPicker() {
     <div className="space-y-6">
       <ToolPanel
         title="Your list"
-        description="One entry per line. Paste from a spreadsheet, a chat thread or a sign-up sheet."
+        description="One entry per line."
         footer={
           <>
             <Button
@@ -264,8 +264,8 @@ export default function RandomPicker() {
               onChange={setHowMany}
               hint={
                 requested > entries.length && entries.length > 0
-                  ? `Only ${entries.length} entries available, so ${entries.length} will be drawn.`
-                  : 'Winners are always distinct. Nobody is drawn twice.'
+                  ? `The list has ${countOf(entries.length, 'entry', 'entries')}, so everyone wins.`
+                  : 'Nobody is drawn twice.'
               }
             />
           )}
@@ -278,7 +278,7 @@ export default function RandomPicker() {
                 Ignore duplicate lines
               </Label>
               <p className="mt-1 text-xs text-pretty text-muted-foreground">
-                Case-insensitive. Turn it off to let repeat entries improve someone's odds.
+                Upper and lower case count as the same. Turn it off to count repeated entries.
               </p>
             </div>
             <Switch
@@ -308,9 +308,7 @@ export default function RandomPicker() {
         </div>
 
         <Note>
-          Draws use <code className="font-mono">crypto.getRandomValues</code>, the browser's
-          cryptographic random source, with a Fisher–Yates shuffle. It uses no seed and no clock. The list stays on your device, so
-          only you can see the entrants.
+          The draw uses <code className="font-mono">crypto.getRandomValues</code>, the secure random generator of the browser, with a Fisher–Yates shuffle.
         </Note>
       </ToolPanel>
 
@@ -353,7 +351,7 @@ export default function RandomPicker() {
             </ul>
             <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
               {revealed >= winners.length
-                ? `Drawn ${countOf(winners.length, 'winner', 'winners')} from ${entries.length} entries.`
+                ? `Drawn ${countOf(winners.length, 'winner', 'winners')} from ${countOf(entries.length, 'entry', 'entries')}.`
                 : 'Drawing…'}
             </p>
             <StatGrid cols={3}>
@@ -392,15 +390,15 @@ export default function RandomPicker() {
           <EmptyState
             message={
               mode === 'pick'
-                ? 'Paste your list above, then press Pick to draw the winners.'
-                : 'Paste your list above, then press Shuffle to randomize the order.'
+                ? 'Paste your list, then press Pick.'
+                : 'Paste your list, then press Shuffle.'
             }
           />
         )}
       </ToolPanel>
 
       {useWeights && entries.length > 0 && (
-        <ToolPanel title="Odds by entry" description="Chance of being drawn first, given the weights you set.">
+        <ToolPanel title="Odds by entry" description="The chance of being drawn first, with your weights.">
           <ScrollTable className="max-h-80 overflow-y-auto">
             <Table>
               <TableHeader>

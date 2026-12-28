@@ -131,7 +131,7 @@ export default function TipCalculator() {
 
   return (
     <div className="space-y-6">
-      <ToolPanel title="The bill" description="Everything recalculates as you type.">
+      <ToolPanel title="The bill">
         <div className="grid gap-4 sm:grid-cols-2">
           <NumField
             label="Bill amount"
@@ -141,7 +141,7 @@ export default function TipCalculator() {
             placeholder="0.00"
             invalid={bill.trim() !== '' && billValue === null}
             hint={
-              bill.trim() !== '' && billValue === null ? 'That is not a number I can read.' : undefined
+              bill.trim() !== '' && billValue === null ? 'This is not a number.' : undefined
             }
           />
           <CurrencySelect value={currency} onChange={setCurrency} />
@@ -220,7 +220,7 @@ export default function TipCalculator() {
               Tip on the pre-tax subtotal
             </Label>
             <p className="mt-1 text-xs text-pretty text-muted-foreground">
-              Backs the sales tax out of the bill first, then tips on what is left.
+              Takes the sales tax out of the bill before the tip.
             </p>
           </div>
           <Switch
@@ -281,7 +281,7 @@ export default function TipCalculator() {
               <ResultStat
                 label="Tip amount"
                 value={money(result.tip, currency)}
-                hint={`${formatNumber(result.effective, 2)}% of the bill as printed`}
+                hint={`${formatNumber(result.effective, 2)}% of the bill`}
               />
             </StatGrid>
 
@@ -305,7 +305,7 @@ export default function TipCalculator() {
               ]}
             />
 
-            <Formula caption="The exact arithmetic behind the numbers above.">
+            <Formula caption="">
               {[
                 `tip base  = ${result.usePreTax ? `${money(result.billD, currency)} ÷ (1 + ${formatNumber(num(taxRate), 3)}%)` : 'bill'} = ${money(result.tipBase, currency)}`,
                 `tip       = ${money(result.tipBase, currency)} × ${formatNumber(tipPct, 2)}% = ${money(result.tip, currency)}`,
@@ -321,7 +321,7 @@ export default function TipCalculator() {
             {shares && (
               <div className="space-y-2">
                 <h3 className="text-sm font-semibold text-foreground">
-                  Cent-exact split across {people} people
+                  Share of each person
                 </h3>
                 <ScrollTable>
                   <Table>
@@ -353,8 +353,7 @@ export default function TipCalculator() {
 
             {rounding !== 'none' && (
               <Note tone="success">
-                Rounding changed the tip to {money(result.tip, currency)}, an effective{' '}
-                {formatNumber(result.effective, 2)}% of the printed bill.
+                Rounding changed the tip to {money(result.tip, currency)}, {formatNumber(result.effective, 2)}% of the bill.
               </Note>
             )}
           </div>
@@ -363,7 +362,7 @@ export default function TipCalculator() {
         )}
       </ToolPanel>
 
-      <ToolPanel title="Tip at a glance" description="Your bill at the most common percentages.">
+      <ToolPanel title="Tip at a glance" description="Your bill at common percentages.">
         {billValue !== null && billValue > 0 ? (
           <ScrollTable>
             <Table>
@@ -395,7 +394,7 @@ export default function TipCalculator() {
             </Table>
           </ScrollTable>
         ) : (
-          <EmptyState message="The comparison table fills in once there is a bill amount." />
+          <EmptyState message="Enter a bill amount to see the table." />
         )}
       </ToolPanel>
     </div>

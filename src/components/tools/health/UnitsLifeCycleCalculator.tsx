@@ -11,7 +11,7 @@ import {
   startOfMonth,
   subDays,
 } from 'date-fns'
-import { Printer, ShieldCheck, Trash2 } from 'lucide-react'
+import { Printer, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -24,6 +24,7 @@ import { CopyButton } from '@/components/shared/CopyButton'
 import { Formula } from '@/components/shared/Formula'
 import { ErrorNote } from '@/components/shared/ErrorNote'
 import { cn } from '@/lib/utils'
+import { countOf } from '@/lib/i18n/count'
 
 export type CycleMode = 'ovulation' | 'period' | 'conception'
 
@@ -240,7 +241,7 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
     problems.push('Cycle length should be between 20 and 45 days.')
   }
   if (!Number.isFinite(lutealN) || lutealN < 9 || lutealN > 17) {
-    problems.push('The luteal phase is normally 9 to 17 days. 14 is the usual assumption.')
+    problems.push('Enter a luteal phase from 9 to 17 days. 14 is usual.')
   }
   if (mode === 'period' && (!Number.isFinite(periodN) || periodN < 1 || periodN > 10)) {
     problems.push('Period length should be between 1 and 10 days.')
@@ -323,19 +324,7 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-lg bg-muted p-4 text-sm print:hidden">
-        <ShieldCheck className="mt-0.5 size-5 shrink-0 text-foreground" aria-hidden="true" />
-        <div className="text-pretty">
-          <p className="font-medium text-foreground">Nothing you type here is sent anywhere.</p>
-          <p className="mt-1 text-muted-foreground">
-            The dates are used only by JavaScript in this page, which sets no cookies and has no
-            analytics. They are discarded when you close the tab unless you switch on storage below,
-            and you can delete stored dates with one click.
-          </p>
-        </div>
-      </div>
-
-      <ToolPanel title="Your dates" description="Two numbers do all the work: when your last period started, and how long your cycle usually runs.">
+      <ToolPanel title="Your dates">
         {mode === 'conception' ? (
           <div className="space-y-1.5">
             <Label htmlFor={`${uid}-direction`}>Work it out</Label>
@@ -405,7 +394,7 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
               onChange={(e) => setLuteal(e.target.value)}
             />
             <p className="text-sm text-muted-foreground">
-              Ovulation to the next period. Far steadier than cycle length. Use 14 days if you don't know.
+              Ovulation to the next period. Use 14 days if you do not know.
             </p>
           </div>
 
@@ -474,23 +463,23 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
                 value={format(first.ovulation, 'd MMM yyyy')}
                 hint={
                   daysToOvulation === 0
-                    ? 'That is today, on these figures.'
+                    ? 'That is today.'
                     : daysToOvulation > 0
-                      ? `${daysToOvulation} days from today.`
-                      : `${Math.abs(daysToOvulation)} days ago.`
+                      ? `${countOf(daysToOvulation, 'day', 'days')} from today.`
+                      : `${countOf(Math.abs(daysToOvulation), 'day', 'days')} ago.`
                 }
                 emphasis
               />
               <ResultStat
                 label="Fertile window"
                 value={`${format(first.fertileStart, 'd MMM')} – ${format(first.fertileEnd, 'd MMM')}`}
-                hint="Six days: the five before ovulation plus the day itself. Sperm survive up to five days; an egg lasts about 24 hours."
+                hint="The five days before ovulation and the day itself."
                 emphasis
               />
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               <ResultStat label="Most fertile days" value={`${format(subDays(first.ovulation, 2), 'd MMM')} – ${format(first.ovulation, 'd MMM')}`} hint="Conception rates peak in the two days before ovulation." />
-              <ResultStat label="Next period expected" value={format(first.nextStart, 'd MMM yyyy')} hint={`${cycleN} days after the last one started.`} />
+              <ResultStat label="Next period expected" value={format(first.nextStart, 'd MMM yyyy')} hint={`${countOf(cycleN, 'day', 'days')} after the last one started.`} />
               <ResultStat label="Due date if you conceive now" value={format(first.dueDate, 'd MMM yyyy')} hint="266 days from ovulation." />
             </div>
           </>
@@ -501,18 +490,18 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
             <ResultStat
               label="Next period starts"
               value={format(first.nextStart, 'd MMM yyyy')}
-              hint={`${differenceInCalendarDays(first.nextStart, today)} days from today.`}
+              hint={`${countOf(differenceInCalendarDays(first.nextStart, today), 'day', 'days')} from today.`}
               emphasis
             />
             <ResultStat
               label="Premenstrual week"
               value={`${format(first.pmsStart, 'd MMM')} – ${format(subDays(first.nextStart, 1), 'd MMM')}`}
-              hint="The seven days before the next period, when PMS symptoms usually appear."
+              hint="The seven days before the next period, when PMS is most common."
               emphasis
             />
             <ResultStat
               label="Period length"
-              value={`${periodN} days`}
+              value={countOf(periodN, 'day', 'days')}
               hint={`So the next one runs to about ${format(addDays(first.nextStart, periodN - 1), 'd MMM')}.`}
               emphasis
             />
@@ -525,18 +514,18 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
               <ResultStat
                 label="Estimated conception date"
                 value={format(conception.conceptionDate, 'd MMM yyyy')}
-                hint="266 days before the due date. This is the day of ovulation, which is not always the day of intercourse."
+                hint="266 days before the due date. This is the day of ovulation. Sex can be up to five days earlier."
                 emphasis
               />
               <ResultStat
                 label="Likely conception window"
                 value={`${format(conception.windowStart, 'd MMM')} – ${format(conception.windowEnd, 'd MMM')}`}
-                hint="Intercourse anywhere in this six-day span could have led to this pregnancy."
+                hint="Sex on any of these six days could have led to this pregnancy."
                 emphasis
               />
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <ResultStat label="First day of last period" value={format(conception.lmp, 'd MMM yyyy')} hint="280 days before the due date, by Naegele's rule." />
+              <ResultStat label="First day of last period" value={format(conception.lmp, 'd MMM yyyy')} hint="280 days before the due date (Naegele's rule)." />
               <ResultStat label="Estimated due date" value={format(conception.due, 'd MMM yyyy')} hint="Only about 4% of babies arrive on it." />
             </div>
           </>
@@ -548,19 +537,19 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
       {(mode !== 'conception' || conceptionDirection === 'from-lmp') && cycles.length > 0 ? (
         <ToolPanel
           title="The working"
-          description="Your dates, substituted into the arithmetic. No averages from other people are used."
+          description="The calculation with your dates."
         >
-          <Formula caption="This is the calendar method. It predicts, it does not observe: basal body temperature, cervical mucus and LH test strips tell you what actually happened.">
+          <Formula caption="This is a calendar prediction. Basal body temperature, cervical mucus and LH test strips show ovulation better.">
             {[
               'ovulation = first day of last period + (cycle length − luteal phase)',
               `ovulation = ${format(cycles[0].start, 'd MMM yyyy')} + (${cycleN} − ${lutealN}) days`,
-              `ovulation = ${format(cycles[0].start, 'd MMM yyyy')} + ${cycleN - lutealN} days = ${format(cycles[0].ovulation, 'd MMM yyyy')}`,
+              `ovulation = ${format(cycles[0].start, 'd MMM yyyy')} + ${countOf(cycleN - lutealN, 'day', 'days')} = ${format(cycles[0].ovulation, 'd MMM yyyy')}`,
               '',
               'fertile window = ovulation − 5 days … ovulation day',
               `fertile window = ${format(cycles[0].fertileStart, 'd MMM')} … ${format(cycles[0].fertileEnd, 'd MMM')}`,
               '',
               'next period = first day of last period + cycle length',
-              `next period = ${format(cycles[0].start, 'd MMM yyyy')} + ${cycleN} days = ${format(cycles[0].nextStart, 'd MMM yyyy')}`,
+              `next period = ${format(cycles[0].start, 'd MMM yyyy')} + ${countOf(cycleN, 'day', 'days')} = ${format(cycles[0].nextStart, 'd MMM yyyy')}`,
             ].join('\n')}
           </Formula>
         </ToolPanel>
@@ -569,7 +558,7 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
       {cycles.length > 0 && mode !== 'conception' ? (
         <ToolPanel
           title={mode === 'period' ? 'Your next six cycles' : 'Your next three cycles'}
-          description="Every date below comes from the same two inputs. Print the page to take it with you."
+          description="You can print the page."
         >
           <div className="overflow-x-auto">
             <Table>
@@ -609,7 +598,7 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
       ) : null}
 
       {months.length > 0 && mode !== 'conception' ? (
-        <ToolPanel title="Calendar" description="Printable. Period in solid gray, fertile window outlined, ovulation solid black, premenstrual week with a dashed outline.">
+        <ToolPanel title="Calendar" description="Period in gray, fertile window outlined, ovulation black, premenstrual week with a dashed outline.">
           <div className="flex flex-wrap gap-3 text-xs">
             {(Object.keys(MARKER_LABEL) as Marker[]).map((m) => (
               <span key={m} className="inline-flex items-center gap-1.5">

@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 
@@ -298,7 +299,7 @@ export default function CalcMoneyDebtPayoff() {
     !noDebts && calc.active.neverClears
       ? `A budget of ${money.exact(
           calc.monthlyBudget,
-        )} a month does not keep up with the interest on these balances. Increase the extra payment, or check the minimums you entered.`
+        )} a month does not cover the interest on these balances. Raise the extra payment, or check the minimums.`
       : undefined
 
   const update = (id: string, patch: Partial<DebtInput>) => {
@@ -349,9 +350,7 @@ export default function CalcMoneyDebtPayoff() {
     () => ({
       filename: `debt-${strategy}-plan`,
       title: `Debt payoff plan (${strategy === 'snowball' ? 'snowball' : 'avalanche'})`,
-      subtitle: `${money.exact(calc.totalBalance)} across ${
-        calc.active.outcomes.length
-      } debts, ${money.exact(calc.monthlyBudget)} a month`,
+      subtitle: `${money.exact(calc.totalBalance)} across ${countOf(calc.active.outcomes.length, 'debt', 'debts')}, ${money.exact(calc.monthlyBudget)} a month`,
       tables: [
         {
           name: 'Payoff order',
@@ -387,8 +386,8 @@ export default function CalcMoneyDebtPayoff() {
         `Monthly budget ${csvMoney(calc.monthlyBudget)} = minimums ${csvMoney(
           calc.totalMinimums,
         )} + extra ${csvMoney(calc.extraN)}.`,
-        'Each debt keeps its minimum until it clears; the freed-up minimum rolls onto the next debt in the order.',
-        'Interest is charged monthly on the balance carried into the month and no new borrowing is assumed.',
+        'When a debt is paid off, its minimum goes to the next debt in the order.',
+        'Interest is charged monthly on the balance. No new borrowing is assumed.',
       ],
     }),
     [calc, money, strategy],
@@ -409,7 +408,7 @@ export default function CalcMoneyDebtPayoff() {
     <div className="space-y-6">
       <ToolPanel
         title="Your debts"
-        description="Add every balance you owe. Nothing is uploaded, and nothing is stored unless you switch it on below."
+        description="Add every balance you owe."
         footer={
           <>
             <Button
@@ -528,7 +527,7 @@ export default function CalcMoneyDebtPayoff() {
       {noDebts ? (
         <ErrorNote
           title="Nothing to plan yet"
-          message="Enter at least one balance greater than zero and the plan will appear here."
+          message="Enter a balance above zero to see the plan."
         />
       ) : null}
       {stalled ? <ErrorNote title="The budget is too small" message={stalled} /> : null}
@@ -563,7 +562,7 @@ export default function CalcMoneyDebtPayoff() {
 
         <ToolPanel
           title="Snowball vs avalanche"
-          description="Avalanche always costs less. Snowball clears the first debt sooner, which is why people stick to it."
+          description="Avalanche costs less. Snowball clears the first debt sooner."
         >
           <CmBars
             ariaLabel="Total interest paid under each strategy"
@@ -615,18 +614,18 @@ export default function CalcMoneyDebtPayoff() {
 
       <ToolPanel
         title="Total balance over time"
-        description="Both curves start from the same budget. Only the order in which the debts are paid differs."
+        description="The same budget in both orders."
       >
         <CmLineChart
           ariaLabel="Total debt remaining by month under each strategy"
           series={chart}
           xFormat={(x) => `${Math.round(x)}mo`}
           yFormat={(v) => money.compact(v)}
-          caption="Snowball's curve is flatter early on because it is clearing the small, cheap balances first."
+          caption="The curves differ only in which debt you pay first."
         />
       </ToolPanel>
 
-      <ToolPanel title="Payoff order" description="Pay the minimum on everything, then everything spare at row 1.">
+      <ToolPanel title="Payoff order" description="Pay the minimum on every debt, and the rest on row 1.">
         <CmDataTable
           ariaLabel="Debt payoff order under the selected strategy"
           columns={orderColumns}
@@ -668,7 +667,7 @@ export default function CalcMoneyDebtPayoff() {
               )} of other minimums`,
               'when a debt clears, its minimum payment goes to the next debt',
             ],
-            result: `${calc.active.outcomes.length} debts cleared in ${formatMonths(calc.active.months)}`,
+            result: `${countOf(calc.active.outcomes.length, 'debt', 'debts')} cleared in ${formatMonths(calc.active.months)}`,
           },
           {
             label: 'Cost of choosing snowball',
@@ -682,12 +681,12 @@ export default function CalcMoneyDebtPayoff() {
             result: money.exact(Math.max(0, calc.interestGap)),
           },
         ]}
-        note="Order is decided once, from today's balances, and then held. Re-sorting every month barely changes the total and makes the plan impossible to follow."
+        note="The order is set once, from today's balances."
       />
 
       <ToolPanel
         title="Month-by-month plan"
-        description="Every month of the plan, with the milestone months marked."
+        description="Every month of the plan. Months when a debt is paid off are marked."
         footer={<CmExportBar spec={exportSpec} />}
       >
         <CmDataTable
@@ -701,11 +700,9 @@ export default function CalcMoneyDebtPayoff() {
 
       <CmAssumptions
         items={[
-          'Interest is charged once a month on the balance carried into the month, then payments are applied. Cards that use a daily periodic rate will differ slightly.',
-          'Minimum payments are held constant at the figure you enter. Real card minimums fall as the balance falls, which makes the do-nothing case worse than modeled here. In both cases, the extra payment is what clears the debt.',
-          'No new borrowing, no fees, no promotional-rate expiry and no rate changes are modeled.',
-          'The payoff order is fixed from today’s balances and APRs; a debt is only ever paid its minimum until it becomes the target.',
-          'Everything you type stays in this browser tab. Turning on the save switch writes the list to this device’s local storage only, and the delete button removes it immediately.',
+          'Interest is charged once a month, before the payments. Cards with daily interest differ slightly.',
+          'Minimum payments stay at the amount you enter. Real card minimums fall with the balance.',
+          'New borrowing, fees, rate changes and the end of a promotional rate are not included.',
         ]}
       />
     </div>

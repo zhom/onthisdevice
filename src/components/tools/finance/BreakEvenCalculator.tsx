@@ -20,6 +20,7 @@ import {
 import type { Column } from './common'
 import { useLocalStorage } from './hooks'
 import { csvMoney, d, toPositive } from './money'
+import { countOf } from '@/lib/i18n/count'
 
 interface UnitRow {
   units: number
@@ -80,7 +81,7 @@ export default function BreakEvenCalculator() {
         ? 'Enter a selling price above zero.'
         : `Each unit sells for ${money.exact(p)} but costs ${money.exact(
             vc,
-          )} to make, so every extra sale loses money. There is no break-even point until the price rises above the variable cost.`
+          )} to make, so every sale loses money. Set a price above the variable cost.`
       : undefined
 
     return {
@@ -136,7 +137,7 @@ export default function BreakEvenCalculator() {
       <div className="grid gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Costs and price"
-          description="Fixed costs stay the same whatever you sell; variable costs scale with each unit."
+          description="Fixed costs stay the same at any volume. Variable costs grow with each unit."
         >
           <div className="space-y-5">
             <FieldGroup columns={2}>
@@ -191,11 +192,11 @@ export default function BreakEvenCalculator() {
             <div className="space-y-5">
               <ResultStat
                 label="Units to break even"
-                value={calc.viable ? `${formatNumber(Math.ceil(calc.beUnits), 0)} units` : '–'}
+                value={calc.viable ? countOf(Math.ceil(calc.beUnits), 'unit', 'units') : '–'}
                 hint={
                   calc.viable
                     ? `${money.exact(calc.beRevenue)} of revenue at ${money.exact(calc.p)} each`
-                    : 'raise the price above the variable cost'
+                    : 'set a price above the variable cost'
                 }
                 emphasis
               />
@@ -208,19 +209,19 @@ export default function BreakEvenCalculator() {
                 <MiniStat label="Break-even revenue" value={calc.viable ? money.exact(calc.beRevenue) : '–'} />
                 <MiniStat
                   label={`Units for ${money.round(calc.target)} profit`}
-                  value={calc.viable ? `${formatNumber(Math.ceil(calc.targetUnits), 0)} units` : '–'}
+                  value={calc.viable ? countOf(Math.ceil(calc.targetUnits), 'unit', 'units') : '–'}
                   hint={calc.viable ? money.exact(calc.targetRevenue) : undefined}
                 />
                 <MiniStat
                   label="Profit at expected volume"
                   value={money.exact(calc.expectedProfit)}
-                  hint={`${formatNumber(calc.expected, 0)} units → ${money.exact(calc.expectedRevenue)}`}
+                  hint={`${countOf(calc.expected, 'unit', 'units')} → ${money.exact(calc.expectedRevenue)}`}
                   tone={calc.expectedProfit >= 0 ? 'positive' : 'negative'}
                 />
                 <MiniStat
                   label="Margin of safety"
                   value={
-                    calc.viable ? `${formatNumber(Math.max(0, calc.marginOfSafetyUnits), 0)} units` : '–'
+                    calc.viable ? countOf(Math.max(0, calc.marginOfSafetyUnits), 'unit', 'units') : '–'
                   }
                   hint={
                     calc.viable
@@ -240,7 +241,7 @@ export default function BreakEvenCalculator() {
 
       <ToolPanel
         title="Cost and revenue crossover"
-        description="Revenue starts at zero and climbs faster than cost. Where the lines cross is the break-even point; the gap after it is profit."
+        description="The lines cross at the break-even point. The gap after it is profit."
       >
         <LineChart
           ariaLabel="Total revenue against total cost by units sold, showing the break-even crossover"
@@ -278,7 +279,7 @@ export default function BreakEvenCalculator() {
                   {
                     x: calc.beUnits,
                     y: calc.beRevenue,
-                    label: `Break-even · ${formatNumber(Math.ceil(calc.beUnits), 0)} units`,
+                    label: `Break-even · ${countOf(Math.ceil(calc.beUnits), 'unit', 'units')}`,
                   },
                 ]
               : []
@@ -290,7 +291,7 @@ export default function BreakEvenCalculator() {
             { label: 'Total cost', token: 'chart-3' },
             { label: 'Fixed cost', token: 'chart-3', dashed: true },
           ]}
-          caption="Horizontal axis is units sold."
+          caption="Units sold are on the horizontal axis."
         />
       </ToolPanel>
 
@@ -343,7 +344,7 @@ export default function BreakEvenCalculator() {
             result: calc.viable ? `${formatNumber(calc.marginOfSafetyPct, 2)}%` : '–',
           },
         ]}
-        note="Break-even units are usually rounded up: you cannot sell a fraction of a unit, and the fractional part still leaves a small loss."
+        note="Round break-even units up to whole units."
       />
 
       <ToolPanel title="Profit at different volumes">
@@ -372,11 +373,10 @@ export default function BreakEvenCalculator() {
 
       <Assumptions
         items={[
-          'One product at one price. If you sell a mix, run the numbers on a weighted average price and variable cost, or on each product line separately.',
-          'Fixed costs are taken as fixed across the whole volume range shown. In practice they step up when you add a shift, a machine or a warehouse.',
-          'The variable cost per unit is constant. Bulk discounts on materials lower it as volume rises, which pulls the real break-even point down.',
-          'Everything produced is sold, with no inventory build-up and no discounting.',
-          'Revenue is recognized at the point of sale, ignoring payment terms and bad debt.',
+          'One product at one price. For a mix, use a weighted average price and variable cost, or calculate each product line on its own.',
+          'Fixed costs stay the same for the whole range of units. Real ones rise when you add a shift, a machine or a warehouse.',
+          'The variable cost per unit is constant. Bulk discounts would lower the break-even point.',
+          'All units are sold at the full price and paid for at once.',
         ]}
       />
     </div>

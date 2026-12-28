@@ -29,6 +29,7 @@ import {
   summaryLines,
   useCurrency,
 } from './common'
+import { countOf } from '@/lib/i18n/count'
 
 interface Person {
   id: string
@@ -350,7 +351,7 @@ export default function BillSplitCalculator() {
                     </TableBody>
                   </Table>
                 </ScrollTable>
-                <Formula caption="An even split still has to land on whole cents. The odd cents go to the first payers.">
+                <Formula caption="The cents left over go to the first people.">
                   {[
                     `tax    = ${money(evenResult.subtotal, currency)} × ${taxMode === 'percent' ? `${formatNumber(taxRate, 3)}%` : 'fixed'} = ${money(evenResult.tax, currency)}`,
                     `tip    = ${tipBase === 'with-tax' ? 'subtotal + tax' : 'subtotal'} × ${formatNumber(tipPct, 2)}% = ${money(evenResult.tip, currency)}`,
@@ -360,7 +361,7 @@ export default function BillSplitCalculator() {
                 </Formula>
               </div>
             ) : (
-              <EmptyState message="Enter a subtotal above and the even split appears here." />
+              <EmptyState message="Enter a subtotal to see the split." />
             )}
           </ToolPanel>
         </TabsContent>
@@ -369,7 +370,7 @@ export default function BillSplitCalculator() {
         <TabsContent value="items" className="mt-6 space-y-6">
           <ToolPanel
             title="Who is at the table?"
-            description="Names are only used to label the columns."
+            description="Names label the columns."
             footer={
               <Button type="button" variant="outline" size="sm" onClick={addPerson} className="gap-2">
                 <Plus className="size-4" aria-hidden="true" />
@@ -414,7 +415,7 @@ export default function BillSplitCalculator() {
 
           <ToolPanel
             title="Items on the check"
-            description="Tap the names to say who shared each item. Anything shared is divided equally between the people you tap."
+            description="Tap the names of the people who shared each item. They split it equally."
             footer={
               <Button type="button" variant="outline" size="sm" onClick={addItem} className="gap-2">
                 <Plus className="size-4" aria-hidden="true" />
@@ -512,10 +513,7 @@ export default function BillSplitCalculator() {
               <div className="space-y-4">
                 {itemised.unassigned.length > 0 && (
                   <Note tone="warning">
-                    {itemised.unassigned.length} item
-                    {itemised.unassigned.length === 1 ? ' is' : 's are'} not assigned to anybody, so{' '}
-                    {itemised.unassigned.length === 1 ? 'its' : 'their'} cost is still in the bill
-                    total but nobody is paying for it. Tap a name on{' '}
+                    {countOf(itemised.unassigned.length, 'item', 'items')} without a name. The cost is in the bill total, but nobody pays it. Tap a name on{' '}
                     {itemised.unassigned.map((u) => u.name.trim() || 'the unnamed item').join(', ')}.
                   </Note>
                 )}
@@ -533,7 +531,7 @@ export default function BillSplitCalculator() {
                       itemised.rows.reduce((a, r) => a.plus(r.total), D(0)),
                       currency,
                     )}
-                    hint="Sum of every personal total below"
+                    hint="Sum of all the shares below"
                   />
                 </StatGrid>
 
@@ -581,7 +579,7 @@ export default function BillSplitCalculator() {
                   ))}
                 </div>
 
-                <Formula caption="Tax and tip follow the money: each person carries the same fraction of them as they do of the food.">
+                <Formula caption="Each person pays the same fraction of tax and tip as of the food.">
                   {[
                     `subtotal = ${money(itemised.subtotal, currency)}`,
                     `tax      = ${money(itemised.tax, currency)}`,

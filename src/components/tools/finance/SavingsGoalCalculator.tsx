@@ -33,6 +33,7 @@ import {
   toPositive,
 } from './money'
 import type { CompoundFrequency, GrowthYear } from './money'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'deposit' | 'time'
 
@@ -65,9 +66,9 @@ export default function SavingsGoalCalculator() {
 
     if (mode === 'deposit') {
       if (FV <= 0) {
-        error = 'Enter a savings goal greater than zero.'
+        error = 'Enter a savings goal above zero.'
       } else if (periods <= 0) {
-        error = 'Enter a target of at least one period.'
+        error = 'Enter a time of at least one period.'
       } else if (alreadyThere) {
         requiredDeposit = 0
       } else if (i.isZero()) {
@@ -81,7 +82,7 @@ export default function SavingsGoalCalculator() {
       }
     } else {
       if (FV <= 0) {
-        error = 'Enter a savings goal greater than zero.'
+        error = 'Enter a savings goal above zero.'
       } else if (alreadyThere) {
         periods = 0
       } else if (i.isZero()) {
@@ -164,7 +165,7 @@ export default function SavingsGoalCalculator() {
       <div className="grid gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Your goal"
-          description="Work out either the deposit you need, or how long the deposit you can afford will take."
+          description="Find the deposit you need, or the time it takes."
         >
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -204,7 +205,7 @@ export default function SavingsGoalCalculator() {
                 value={rate}
                 onChange={setRate}
                 suffix="%"
-                hint="0% for a jar under the bed"
+                hint="0% for cash at home"
                 slider={{ min: 0, max: 15, step: 0.1 }}
               />
               <SelectField
@@ -242,7 +243,7 @@ export default function SavingsGoalCalculator() {
         <div className="space-y-6">
           {calc.error ? <ErrorNote message={calc.error} /> : null}
           {calc.unreachable ? (
-            <ErrorNote message="With that deposit and return you never reach the goal, or it takes more than a hundred years. Increase the deposit or the expected return." />
+            <ErrorNote message="With this deposit and return it takes more than a hundred years. Enter a higher deposit or return." />
           ) : null}
           {calc.alreadyThere && !calc.error ? (
             <p
@@ -252,8 +253,7 @@ export default function SavingsGoalCalculator() {
             >
               <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                You have already saved more than the goal, so no more deposits are needed. Raise the
-                goal to plan the next one.
+                You have already saved more than the goal.
               </span>
             </p>
           ) : null}
@@ -273,7 +273,7 @@ export default function SavingsGoalCalculator() {
                 <ResultStat
                   label="Time to reach the goal"
                   value={formatMonths(Math.round((calc.periods / calc.perYear) * 12))}
-                  hint={`${calc.periods} deposits of ${money.exact(calc.requiredDeposit)}`}
+                  hint={`${countOf(calc.periods, 'deposit', 'deposits')} of ${money.exact(calc.requiredDeposit)}`}
                   emphasis
                 />
               )}
@@ -295,7 +295,7 @@ export default function SavingsGoalCalculator() {
 
               <Breakdown
                 currency={currency}
-                caption="How the goal gets funded."
+                caption="The parts of your goal."
                 items={[
                   { label: 'Already saved', value: calc.P, token: 'chart-3' },
                   {
@@ -340,7 +340,7 @@ export default function SavingsGoalCalculator() {
             { label: 'Projected balance', token: 'chart-1' },
             { label: 'Goal', token: 'chart-3', value: money.round(calc.FV), dashed: true },
           ]}
-          caption="The balance line is plotted at each year end, so it crosses the goal part-way through the final year."
+          caption="The balance is shown at the end of each year."
         />
       </ToolPanel>
 
@@ -357,14 +357,14 @@ export default function SavingsGoalCalculator() {
                   steps:
                     calc.i === 0
                       ? [
-                          `n = ${calc.periods} deposits`,
+                          `n = ${countOf(calc.periods, 'deposit', 'deposits')}`,
                           `PMT = (${formatNumber(calc.FV, 2)} − ${formatNumber(calc.P, 2)}) ÷ ${
                             calc.periods
                           }`,
                         ]
                       : [
                           `i = ${formatNumber(calc.ratePct, 4)}% ÷ ${calc.perYear} = ${calc.i.toFixed(8)}`,
-                          `n = ${calc.periods} deposits`,
+                          `n = ${countOf(calc.periods, 'deposit', 'deposits')}`,
                           `PMT = (${formatNumber(calc.FV, 2)} − ${formatNumber(calc.P, 2)} × ${(
                             1 + calc.i
                           ).toFixed(8)}^${calc.periods}) × ${calc.i.toFixed(8)} ÷ ((1 + ${calc.i.toFixed(
@@ -424,7 +424,7 @@ export default function SavingsGoalCalculator() {
                 },
               ]
         }
-        note="Deposits are treated as arriving at the end of each period (an ordinary annuity) and interest is compounded at the same frequency."
+        note="Deposits go in at the end of each period, and interest is compounded at the same frequency."
       />
 
       <ToolPanel title="Year-by-year plan">
@@ -447,17 +447,17 @@ export default function SavingsGoalCalculator() {
             rows={calc.growth.years}
             pageSize={12}
             ariaLabel="Year by year savings plan"
-            emptyMessage="Enter a goal and a timeframe to build the plan."
+            emptyMessage="Enter a goal and a time to see the plan."
           />
         </div>
       </ToolPanel>
 
       <Assumptions
         items={[
-          'Deposits are made at the end of every period and never missed.',
-          'The return is constant and compounded at the deposit frequency. A real savings account rate changes; an investment return varies far more.',
-          'Tax on interest, account fees and inflation are ignored. A goal five years out will buy less than the same amount today.',
-          'The final year is rounded up to a whole year in the table, so the last row usually overshoots the goal slightly.',
+          'Every deposit is made at the end of its period.',
+          'The return stays the same. Real savings rates change, and investment returns vary far more.',
+          'Tax on interest, account fees and inflation are not included.',
+          'The table shows whole years, so the last row can be above the goal.',
         ]}
       />
     </div>

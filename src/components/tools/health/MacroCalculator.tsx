@@ -46,7 +46,7 @@ const PRESETS: Preset[] = [
     carb: 40,
     fat: 30,
     blurb:
-      'The default for general health and mixed training. Enough carbohydrate to fuel hard sessions, enough fat for hormones and satiety.',
+      'For general health and mixed training.',
   },
   {
     id: 'low-carb',
@@ -55,7 +55,7 @@ const PRESETS: Preset[] = [
     carb: 25,
     fat: 40,
     blurb:
-      'Useful if you find carbs hard to stop eating, or if steady blood sugar suits your day better. Not inherently better for fat loss at matched calories.',
+      'For people who find carbs hard to limit. It is no better for fat loss at the same calories.',
   },
   {
     id: 'high-protein',
@@ -64,7 +64,7 @@ const PRESETS: Preset[] = [
     carb: 35,
     fat: 25,
     blurb:
-      'Best in a calorie deficit: protein is the most satiating macro and does the most to protect muscle while you lose fat.',
+      'For losing weight. Protein keeps you full and protects muscle.',
   },
   {
     id: 'keto',
@@ -73,7 +73,7 @@ const PRESETS: Preset[] = [
     carb: 5,
     fat: 75,
     blurb:
-      'Very low carbohydrate (usually under 50 g a day) to keep ketone production going. Expect a flat week or two while you adapt.',
+      'Usually under 50 g of carbohydrate a day, for ketosis. The first week or two can feel hard.',
   },
   {
     id: 'custom',
@@ -81,7 +81,7 @@ const PRESETS: Preset[] = [
     protein: 30,
     carb: 40,
     fat: 30,
-    blurb: 'Set your own split with the sliders. Carbohydrate takes whatever is left over.',
+    blurb: 'Set your own split. Carbohydrate takes the rest.',
   },
 ]
 
@@ -229,7 +229,7 @@ export default function MacroCalculator() {
                   max={8000}
                   step={50}
                   dp={0}
-                  hint="Not sure? Switch to the estimate tab, or use the TDEE calculator."
+                  hint="The estimate tab can calculate it."
                 />
               </TabsContent>
               <TabsContent value="estimate" className="mt-4 space-y-4">
@@ -370,9 +370,7 @@ export default function MacroCalculator() {
             </div>
 
             <EstimateNote>
-              Macro targets are a planning tool, not a prescription. Anyone with kidney disease,
-              diabetes, or a history of disordered eating should agree a split with a clinician
-              before following one.
+              With kidney disease, diabetes or a history of disordered eating, ask a doctor before you follow a macro split.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -426,12 +424,12 @@ export default function MacroCalculator() {
                     value={Number.isFinite(proteinPerKg) ? `${fmt(proteinPerKg, 2)} g/kg` : '–'}
                     hint={
                       !Number.isFinite(proteinPerKg)
-                        ? 'use “Estimate them” with your weight to check this'
+                        ? 'use “Estimate them” with your weight to see this'
                         : proteinPerKg < 1.2
                           ? 'below the 1.2–2.2 g/kg range most active people aim for'
                           : proteinPerKg > 2.5
-                            ? 'more than most people need; the calories may be better spent elsewhere'
-                            : 'inside the range that supports training and satiety'
+                            ? 'more than most people need'
+                            : 'in the range for training'
                     }
                   />
                   <ResultStat
@@ -445,7 +443,7 @@ export default function MacroCalculator() {
 
             <ToolPanel
               title={`Per meal across ${meals} meals`}
-              description="An even split, to use as a rough template."
+              description="An even split."
             >
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[24rem] text-sm">
@@ -512,7 +510,7 @@ export default function MacroCalculator() {
                   )} kcal`,
                 },
               ]}
-              note="The Atwater factors (4 kcal per gram of protein and carbohydrate, 9 for fat) convert a percentage split into grams you can weigh."
+              note="The Atwater factors are 4 kcal per gram of protein and carbohydrate, and 9 for fat."
             />
 
             <Interpretation>
@@ -525,20 +523,15 @@ export default function MacroCalculator() {
                 split.
               </p>
               <p>
-                In practice, treat protein as a floor and calories as a ceiling. Hitting protein
-                protects muscle and keeps you full; carbs and fat can move around each other freely
-                to fit real meals, because at matched calories and protein the ratio between them
-                has little effect on fat loss.
+                Treat protein as a minimum and calories as a maximum. Carbs and fat can vary: at the same calories and protein, their ratio has little effect on fat loss.
               </p>
               <p>
-                Fat should rarely drop below about 0.5 g per kg of body weight. It carries
-                fat-soluble vitamins and supports hormone production. Carbohydrate is the one that
-                most affects how good hard training feels.
+                Eat at least about 0.5 g of fat per kg of body weight.
               </p>
             </Interpretation>
           </>
         ) : (
-          <EmptyState message="Enter a daily calorie target between 800 and 8,000 kcal, or switch to the estimate tab, to see your macros." />
+          <EmptyState message="Enter daily calories between 800 and 8,000 kcal, or use the estimate tab." />
         )
       }
     />

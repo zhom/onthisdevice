@@ -21,6 +21,7 @@ import {
 } from '../finance/calc-money-ui'
 import type { CmColumn } from '../finance/calc-money-ui'
 import { formatTimeOfDay, hoursToHm, parseDuration, parseTimeOfDay, roundHours } from './calc-money-time'
+import { countOf } from '@/lib/i18n/count'
 
 export type TimeConvertVariant = 'decimal' | 'military'
 
@@ -431,7 +432,7 @@ export default function CalcMoneyTimeConvert({
               />
               <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
                 {bulkRows.length > 0
-                  ? `${bulkRows.filter((r) => r.ok).length} of ${bulkRows.length} lines converted.`
+                  ? `${bulkRows.filter((r) => r.ok).length} of ${countOf(bulkRows.length, 'line', 'lines')} converted.`
                   : 'Nothing pasted yet.'}
               </p>
             </div>
@@ -619,7 +620,7 @@ export default function CalcMoneyTimeConvert({
               />
               <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
                 {bulkRows.length > 0
-                  ? `${bulkRows.filter((r) => r.ok).length} of ${bulkRows.length} lines converted.`
+                  ? `${bulkRows.filter((r) => r.ok).length} of ${countOf(bulkRows.length, 'line', 'lines')} converted.`
                   : 'Nothing pasted yet.'}
               </p>
             </div>

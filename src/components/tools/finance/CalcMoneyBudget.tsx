@@ -217,7 +217,7 @@ export default function CalcMoneyBudget() {
       notes: [
         `Take-home income entered as ${csvMoney(toPositive(income))} ${frequency}, normalized to ${csvMoney(calc.monthly)} per month.`,
         'The 50/30/20 rule applies to take-home (after-tax) pay, not gross salary.',
-        'Employer pension or 401(k) contributions deducted before you are paid are outside this budget; count them separately.',
+        'Pension or 401(k) contributions taken before you are paid are not included.',
       ],
     }),
     [calc, currency, frequency, income, items, money, varianceRows],
@@ -225,7 +225,7 @@ export default function CalcMoneyBudget() {
 
   const splitWarning =
     Math.abs(calc.splitTotal - 100) > 0.5
-      ? `Your split adds up to ${calc.splitTotal.toFixed(0)}%, not 100%. Targets are still calculated from the percentages you entered.`
+      ? `Your split adds up to ${calc.splitTotal.toFixed(0)}%. The targets use the percentages you entered.`
       : undefined
 
   return (
@@ -234,7 +234,7 @@ export default function CalcMoneyBudget() {
         <div className="space-y-6">
           <ToolPanel
             title="Take-home pay"
-            description="After tax and any deductions: the amount that reaches your account."
+            description="The amount that reaches your account."
           >
             <CmFieldGrid columns={2}>
               <CmField
@@ -267,7 +267,7 @@ export default function CalcMoneyBudget() {
 
           <ToolPanel
             title="Your split"
-            description="50/30/20 is the starting point, not a law. Adjust it to your rent and your goals."
+            description="Change the split to fit your rent and goals."
           >
             <CmFieldGrid columns={3}>
               <CmField
@@ -357,7 +357,7 @@ export default function CalcMoneyBudget() {
               <CmStat
                 label={`Wants: ${calc.rawWants}%`}
                 value={money.exact(calc.targets.wants)}
-                hint="everything you would cut in a bad month"
+                hint="what you would cut in a bad month"
               />
               <CmStat
                 label={`Savings & debt: ${calc.rawSavings}%`}
@@ -383,13 +383,13 @@ export default function CalcMoneyBudget() {
                 value: calc.targets[b],
                 token: BUCKET_TOKEN[b],
               }))}
-              caption="Where every unit of take-home pay is meant to go."
+              caption="Your take-home pay by category."
             />
           </ToolPanel>
 
           <ToolPanel
             title="Target vs plan"
-            description="Fill in the line items below and this fills itself in."
+            description="Add line items below to see this."
           >
             <CmBars
               ariaLabel="Planned spending against target for each category"
@@ -423,7 +423,7 @@ export default function CalcMoneyBudget() {
 
       <ToolPanel
         title="Line items"
-        description="Optional, but this is where a budget stops being a slogan and starts being a plan."
+        description="Optional. Add what you spend to compare it with the targets."
         footer={
           <>
             <Button
@@ -522,7 +522,7 @@ export default function CalcMoneyBudget() {
             ))}
             {items.length === 0 ? (
               <p className="py-4 text-center text-sm text-muted-foreground">
-                No line items yet. Add one to compare your real spending against the targets.
+                No line items yet. Add one to compare your spending with the targets.
               </p>
             ) : null}
           </div>
@@ -551,7 +551,7 @@ export default function CalcMoneyBudget() {
 
       <ToolPanel
         title="Variance"
-        description="Positive means you have room left in that category; negative means the plan is over."
+        description="Positive means there is room left. Negative means the plan is over the target."
         footer={<CmExportBar spec={exportSpec} />}
       >
         <CmDataTable
@@ -596,16 +596,14 @@ export default function CalcMoneyBudget() {
             result: money.exact(calc.unallocated),
           },
         ]}
-        note="Percentages are applied to take-home pay. If you enter gross salary the targets will be too high by roughly your average tax rate."
+        note="The percentages apply to take-home pay. With gross pay the targets are too high."
       />
 
       <CmAssumptions
         items={[
-          'The 50/30/20 rule, popularised by Elizabeth Warren and Amelia Warren Tyagi in All Your Worth (2005), splits after-tax income into needs, wants and savings.',
-          'Minimum debt payments count as needs; anything paid above the minimum counts as savings, because it is buying down future interest.',
-          'Weekly and fortnightly pay are annualized at 52 and 26 periods and divided by twelve, so a "monthly" figure includes the two extra pay packets those schedules produce each year.',
-          'Employer pension contributions and payroll deductions taken before you are paid are outside this budget. It starts from what reaches your account.',
-          'Nothing you type is uploaded. The save switch writes only to this browser’s local storage, and the delete button clears it.',
+          'Minimum debt payments are needs. Anything above the minimum is savings, because it lowers future interest.',
+          'Weekly pay is multiplied by 52 and pay every two weeks by 26, then divided by twelve.',
+          'Pension contributions and deductions taken before you are paid are not included.',
         ]}
       />
     </div>

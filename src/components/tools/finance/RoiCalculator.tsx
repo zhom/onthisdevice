@@ -80,7 +80,7 @@ export default function RoiCalculator() {
       if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime())) {
         dateError = 'Enter a valid start and end date.'
       } else if (e <= s) {
-        dateError = 'The end date has to be after the start date.'
+        dateError = 'Enter an end date after the start date.'
       } else {
         holdingYears = (e.getTime() - s.getTime()) / (365.2425 * 24 * 3600 * 1000)
       }
@@ -113,7 +113,7 @@ export default function RoiCalculator() {
     const error =
       dateError ??
       (invested <= 0 ? 'Enter the amount you invested.' : undefined) ??
-      (holdingYears <= 0 ? 'Enter a holding period longer than zero.' : undefined)
+      (holdingYears <= 0 ? 'Enter a holding period above zero.' : undefined)
 
     return {
       invested,
@@ -162,7 +162,7 @@ export default function RoiCalculator() {
       <div className="grid gap-6 lg:grid-cols-2">
         <ToolPanel
           title="The investment"
-          description="For shares, property, a marketing campaign or anything else with money in, money out and a holding period."
+          description="For stocks, property, a marketing campaign or another investment."
         >
           <div className="space-y-5">
             <FieldGroup columns={2}>
@@ -204,7 +204,7 @@ export default function RoiCalculator() {
                 value={benchmark}
                 onChange={setBenchmark}
                 suffix="% / yr"
-                hint="what else you could have done"
+                hint="from another investment"
                 slider={{ min: 0, max: 20, step: 0.25 }}
               />
             </FieldGroup>
@@ -320,7 +320,7 @@ export default function RoiCalculator() {
               </div>
               <Breakdown
                 currency={currency}
-                caption="Everything that went in, and everything that came out."
+                caption="Money in and money out."
                 items={[
                   { label: 'Amount invested', value: calc.invested, token: 'chart-1' },
                   { label: 'Additional costs', value: calc.extraCosts, token: 'chart-4' },
@@ -335,7 +335,7 @@ export default function RoiCalculator() {
 
       <ToolPanel
         title="Your return against the benchmark"
-        description="Both lines start from the same total outlay and grow at their own compound rate."
+        description="The same total cost at each yearly rate."
       >
         <LineChart
           ariaLabel="Investment value against benchmark over the holding period"
@@ -415,7 +415,7 @@ export default function RoiCalculator() {
             result: money.exact(calc.benchmarkValue),
           },
         ]}
-        note="Annualized ROI answers a different question from plain ROI: it is the steady yearly rate that would turn the starting amount into the ending amount over the same period, which is what lets you compare a two-year deal with a ten-year one."
+        note="Annualized ROI is the steady yearly rate that gives the same result. Use it to compare investments of different lengths."
       />
 
       <ToolPanel title="Value year by year">
@@ -444,10 +444,9 @@ export default function RoiCalculator() {
 
       <Assumptions
         items={[
-          'The whole investment is made up front and the whole proceeds are received at the end. Money added or taken out along the way needs an IRR calculation instead.',
-          'Income (dividends, rent, interest) is counted at face value in the year it arrives and is not reinvested.',
-          'Tax on gains and income is excluded. Apply your own rate to the net profit.',
-          'Holding periods entered as dates use a 365.2425-day year, which accounts for leap years.',
+          'All money goes in at the start and comes out at the end. If you added or took out money on the way, use the IRR calculator.',
+          'Dividends, rent and interest are not reinvested.',
+          'Tax is not included.',
         ]}
       />
     </div>

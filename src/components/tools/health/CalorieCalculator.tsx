@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { addDays, format } from 'date-fns'
 import { AlertTriangle } from 'lucide-react'
+import { countOf } from '@/lib/i18n/count'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { ResultStat } from '@/components/shared/ResultStat'
 import { CopyButton } from '@/components/shared/CopyButton'
@@ -111,7 +112,7 @@ function TrendChart({
       viewBox={`0 0 ${W} ${H}`}
       className="w-full"
       role="img"
-      aria-label={`Projected weight from ${show(points[0]!.kg)} to ${show(points[points.length - 1]!.kg)} ${metric ? 'kilograms' : 'pounds'} over ${maxWeek} weeks.`}
+      aria-label={`Projected weight from ${show(points[0]!.kg)} to ${show(points[points.length - 1]!.kg)} ${metric ? 'kilograms' : 'pounds'} over ${countOf(maxWeek, 'week', 'weeks')}.`}
     >
       <line
         x1={PAD.l}
@@ -215,7 +216,7 @@ export default function CalorieCalculator() {
         direction === 'maintain' ? '' : `Rate: ${showRate}`,
         `Daily calorie target: ${Math.round(target)} kcal`,
         reachedWeek !== null
-          ? `Projected to reach ${showW(goalKg)} in ${reachedWeek} weeks${targetDate ? `, around ${format(targetDate, 'd MMMM yyyy')}` : ''}`
+          ? `Projected to reach ${showW(goalKg)} in ${countOf(reachedWeek ?? 0, 'week', 'weeks')}${targetDate ? `, around ${format(targetDate, 'd MMMM yyyy')}` : ''}`
           : '',
         '',
         'Calculated at onthisdevice.com/calorie-calculator',
@@ -284,16 +285,14 @@ export default function CalorieCalculator() {
                   {RATE_LABELS[rateIndex]}: {showRate}, about {fmt(pctPerWeek, 2)}% of your body
                   weight per week.
                   {pctPerWeek > 1
-                    ? ' Above 1% a week you start losing meaningful muscle alongside fat.'
+                    ? ' Above 1% a week you also lose more muscle.'
                     : ''}
                 </p>
               </div>
             ) : null}
 
             <EstimateNote>
-              Calorie targets are estimates built on population averages. If you are pregnant,
-              breastfeeding, under 18, or managing a condition like diabetes or an eating disorder,
-              set targets with a clinician rather than a calculator.
+              Calorie targets are estimates from averages. If you are pregnant, breastfeeding, under 18, or have a condition such as diabetes or an eating disorder, set your target with a doctor.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -332,10 +331,9 @@ export default function CalorieCalculator() {
                   >
                     <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                     <span>
-                      That rate would put you at {kcal(rawTarget)} a day, below the{' '}
-                      {floor.toLocaleString('en-US')} kcal floor commonly used for {sex === 'male' ? 'men' : 'women'}
-                      . The target has been held at {kcal(floor)}. Choose a slower rate, or add
-                      activity to widen the deficit instead of cutting food further.
+                      This rate gives {kcal(rawTarget)} a day, below the{' '}
+                      {floor.toLocaleString('en-US')} kcal minimum commonly used for {sex === 'male' ? 'men' : 'women'}
+                      . The target stays at {kcal(floor)}. Choose a slower rate or move more.
                     </span>
                   </p>
                 ) : null}
@@ -348,7 +346,7 @@ export default function CalorieCalculator() {
                         <p>
                           At {kcal(target)} a day you should reach{' '}
                           <strong className="font-semibold">{showW(goalKg)}</strong> in about{' '}
-                          <strong className="font-semibold">{reachedWeek} weeks</strong>
+                          <strong className="font-semibold">{countOf(reachedWeek ?? 0, 'week', 'weeks')}</strong>
                           {targetDate ? (
                             <>
                               , around{' '}
@@ -362,9 +360,7 @@ export default function CalorieCalculator() {
                       ) : (
                         <p className="text-muted-foreground">
                           At this intake your weight settles at about{' '}
-                          {showW(points[points.length - 1]!.kg)} before reaching the goal, because the
-                          deficit closes as you get lighter. Pick a slightly lower intake or a
-                          higher activity level to go further.
+                          {showW(points[points.length - 1]!.kg)} and does not reach the goal, because a lighter body burns less. Eat a little less or move more to go further.
                         </p>
                       )}
                     </div>
@@ -376,7 +372,7 @@ export default function CalorieCalculator() {
             {milestoneRows.length > 1 ? (
               <ToolPanel
                 title="Projected timeline"
-                description="Expenditure is recalculated every week, so the curve flattens the way real weight loss does."
+                description="The calories you burn are recalculated every week, so the curve gets flatter."
               >
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[24rem] text-sm">
@@ -447,7 +443,7 @@ export default function CalorieCalculator() {
                       },
                     ]),
               ]}
-              note="One kilogram of body fat stores about 7,700 kcal (3,500 kcal per pound). The timeline above re-runs the maintenance calculation at each new weight instead of assuming a straight line."
+              note="One kilogram of body fat stores about 7,700 kcal (3,500 kcal per pound). The timeline calculates your maintenance again at each new weight."
             />
 
             <Interpretation>
@@ -470,19 +466,15 @@ export default function CalorieCalculator() {
                 )}
               </p>
               <p>
-                Weight moves on a weekly average, not day to day. A single salty meal, a hard leg
-                session or a missed bathroom visit can swing the scale by a kilogram of water. Weigh
-                yourself at the same time each morning and only compare seven-day averages.
+                Water can change your weight by a kilogram from day to day. Weigh yourself at the same time each morning and compare seven-day averages.
               </p>
               <p>
-                Recalculate whenever you have lost or gained about 5 percent of your body weight.
-                By then your maintenance has moved and the old target is no longer the
-                same deficit.
+                Calculate again when your weight has changed by about 5 percent.
               </p>
             </Interpretation>
           </>
         ) : (
-          <EmptyState message="Fill in your details and a goal weight to get a daily calorie target and a projected timeline." />
+          <EmptyState message="Enter your details and a goal weight to see your daily calories and a timeline." />
         )
       }
     />

@@ -586,7 +586,7 @@ export function CmLineChart({
   if (all.length < 2) {
     return (
       <p className="py-6 text-center text-sm text-muted-foreground">
-        Not enough data to draw a curve yet.
+        Not enough data for a chart yet.
       </p>
     )
   }
@@ -906,8 +906,8 @@ export function CmExportBar({ spec, disabled }: { spec: CmExportSpec; disabled?:
     } catch {
       setError(
         kind === 'xlsx'
-          ? 'The spreadsheet writer could not start. Try the CSV download instead.'
-          : 'The PDF writer could not start. Try the CSV download instead.',
+          ? 'The Excel file could not be made. Download the CSV instead.'
+          : 'The PDF could not be made. Download the CSV instead.',
       )
     } finally {
       setBusy(null)

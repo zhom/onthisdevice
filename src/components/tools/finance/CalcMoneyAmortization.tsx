@@ -34,6 +34,7 @@ import {
   useMoney,
 } from './calc-money-ui'
 import type { CmColumn, CmSeries } from './calc-money-ui'
+import { countOf } from '@/lib/i18n/count'
 
 function monthInputValue(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
@@ -109,9 +110,9 @@ export default function CalcMoneyAmortization() {
   const yearRows = useMemo(() => aggregateByYear(calc.active.rows), [calc.active.rows])
 
   const amountError =
-    calc.principal <= 0 ? 'Enter a loan amount greater than zero to build a schedule.' : undefined
+    calc.principal <= 0 ? 'Enter a loan amount above zero.' : undefined
   const neverError = calc.active.neverAmortises
-    ? 'At this rate the payment does not cover the monthly interest, so the balance never falls. Increase the term or lower the rate.'
+    ? 'The payment does not cover the monthly interest, so the balance never falls. Change the term or the rate.'
     : undefined
 
   const monthlyColumns: CmColumn<CmScheduleRow>[] = [
@@ -210,13 +211,13 @@ export default function CalcMoneyAmortization() {
       ],
       notes: [
         `Loan ${csvMoney(calc.principal)} ${currency}, nominal annual rate ${calc.ratePct}% compounded monthly, ${calc.months} scheduled payments.`,
-        'Interest is charged on the opening balance each month and rounded to the minor unit; the final installment absorbs the rounding difference.',
+        'Interest is charged on the opening balance each month and rounded to the cent. The last installment takes the rounding difference.',
         calc.hasExtra
           ? `Overpayments included: ${csvMoney(calc.extraM)} monthly, ${csvMoney(
               calc.extraY,
             )} every twelfth payment, ${csvMoney(calc.lumpAmt)} once at payment ${calc.lumpN}.`
-          : 'No overpayments were included in this schedule.',
-        'Fees, insurance, escrow and taxes are not part of an amortization schedule and are excluded.',
+          : 'No overpayments.',
+        'Fees, insurance, escrow and taxes are not included.',
       ],
     }
   }, [calc, currency, money, yearRows])
@@ -249,7 +250,6 @@ export default function CalcMoneyAmortization() {
         <div className="space-y-6">
           <ToolPanel
             title="Loan"
-            description="Everything recalculates as you type."
           >
             <CmFieldGrid columns={2}>
               <CmField
@@ -276,7 +276,7 @@ export default function CalcMoneyAmortization() {
                 value={years}
                 onChange={setYears}
                 suffix="yrs"
-                hint={`${calc.months} payments`}
+                hint={countOf(calc.months, 'payment', 'payments')}
                 slider={{ min: 1, max: 40, step: 1 }}
               />
               <CmField
@@ -292,7 +292,7 @@ export default function CalcMoneyAmortization() {
 
           <ToolPanel
             title="Overpayments"
-            description="Optional. Every extra unit of principal cancels all the future interest it would have carried."
+            description="Optional. Extra principal cancels the future interest on it."
           >
             <CmFieldGrid columns={2}>
               <CmField
@@ -375,13 +375,12 @@ export default function CalcMoneyAmortization() {
                   label="Time saved"
                   value={formatMonths(calc.monthsSaved)}
                   tone="positive"
-                  hint={`${calc.active.monthsToPayoff} payments instead of ${calc.base.monthsToPayoff}`}
+                  hint={`${countOf(calc.active.monthsToPayoff, 'payment', 'payments')} instead of ${calc.base.monthsToPayoff}`}
                 />
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Add an overpayment on the left to see how much interest disappears and how many
-                payments come off the end of the loan.
+                Add an overpayment to see the interest and the payments you save.
               </p>
             )}
 
@@ -391,7 +390,7 @@ export default function CalcMoneyAmortization() {
                 { label: 'Principal', value: calc.principal, token: 'chart-1' },
                 { label: 'Interest', value: calc.active.totalInterest, token: 'chart-4' },
               ]}
-              caption="Split of everything you will hand over across the whole loan."
+              caption="Everything you pay over the whole loan."
             />
           </ToolPanel>
         </div>
@@ -399,7 +398,7 @@ export default function CalcMoneyAmortization() {
 
       <ToolPanel
         title="Balance over time"
-        description="Early payments are almost all interest. This curve shows it."
+        description="The balance falls slowly at first, because early payments are mostly interest."
       >
         <CmLineChart
           ariaLabel="Remaining loan balance by payment number"
@@ -454,7 +453,7 @@ export default function CalcMoneyAmortization() {
             result: money.exact(calc.active.totalInterest),
           },
         ]}
-        note="Every figure on this page is computed with 40-digit decimal arithmetic and rounded once, at the end, the way a loan servicer rounds."
+        note="Interest and payments are rounded to the cent."
       />
 
       <ToolPanel
@@ -490,11 +489,10 @@ export default function CalcMoneyAmortization() {
 
       <CmAssumptions
         items={[
-          'A fixed nominal rate compounded monthly, with equal payments made on the same day each month.',
-          'Interest accrues on the opening balance rather than daily, which is how most fixed-rate mortgages and installment loans are serviced. Loans that accrue daily will differ by a few units of currency over the term.',
-          'Overpayments are applied to principal in the month they are made, with no prepayment penalty. Check your loan agreement: some lenders hold extra money as a prepaid installment instead.',
-          'Property tax, insurance, PMI and arrangement fees are outside the amortization and are not included in the totals.',
-          'The last installment is adjusted so the balance lands exactly on zero, matching normal servicer practice.',
+          'The rate is fixed and compounded monthly, with equal payments.',
+          'Interest is charged monthly on the opening balance. Loans with daily interest differ by a few units of currency over the term.',
+          'Overpayments go to principal in the same month, without a prepayment penalty. Some lenders hold extra money as an early installment, so check your agreement.',
+          'Property tax, insurance, PMI and fees are not included.',
         ]}
       />
     </div>

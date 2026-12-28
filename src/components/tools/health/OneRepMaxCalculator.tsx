@@ -40,21 +40,21 @@ const MODELS: Model[] = [
     name: 'Brzycki',
     fn: (w, r) => (r < 37 ? (w * 36) / (37 - r) : NaN),
     formula: 'w × 36 ÷ (37 − reps)',
-    blurb: 'A little lower than Epley below 10 reps and higher above; the basis of most percentage charts.',
+    blurb: 'Lower than Epley below 10 reps and higher above. The basis of most percentage charts.',
   },
   {
     id: 'lombardi',
     name: 'Lombardi',
     fn: (w, r) => w * Math.pow(r, 0.1),
     formula: 'w × reps^0.10',
-    blurb: 'A power curve rather than a straight line; the flattest of the four.',
+    blurb: 'A power curve, the flattest of the four.',
   },
   {
     id: 'oconner',
     name: "O'Conner",
     fn: (w, r) => w * (1 + 0.025 * r),
     formula: 'w × (1 + 0.025 × reps)',
-    blurb: 'A simple 2.5% per rep rule. Very close to Epley at low reps.',
+    blurb: 'Adds 2.5% per rep.',
   },
 ]
 
@@ -69,7 +69,7 @@ const PURPOSE: Record<number, string> = {
   100: 'Max single (testing only)',
   95: 'Heavy singles and doubles',
   90: 'Strength triples',
-  85: 'Classic 5×5 / strength work',
+  85: 'Strength work, sets of 5',
   80: 'Strength–hypertrophy overlap',
   75: 'Hypertrophy, sets of 8–10',
   70: 'Volume work, sets of 10–12',
@@ -172,21 +172,19 @@ export default function OneRepMaxCalculator() {
               max={20}
               step={1}
               dp={0}
-              hint="Count only clean reps taken close to failure. Two to five is the most accurate range."
+              hint="Count clean reps close to failure. Two to five is the most accurate."
             />
             {tooManyReps ? (
               <p role="alert" className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm">
                 <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                 <span>
-                  Above about 12 reps these formulas drift high, because endurance and technique start
-                  to matter more than maximal strength. Treat the number as a ceiling, not a target.
+                  Above about 12 reps the estimate is too high, because endurance matters more than strength.
                 </span>
               </p>
             ) : null}
             {reps === 1 ? (
               <p className="text-xs text-muted-foreground">
-                A single rep <em>is</em> your one rep max, so every model returns the weight you
-                entered.
+                For one rep, the result is the weight you entered.
               </p>
             ) : null}
 
@@ -211,13 +209,12 @@ export default function OneRepMaxCalculator() {
                 }
               />
               <p className="text-xs text-muted-foreground">
-                Match this to the smallest plate pair you have, so the numbers are actually loadable.
+                Use the smallest pair of plates you have.
               </p>
             </div>
 
             <EstimateNote>
-              Estimated maxes are for programming, not for bragging. Warm up properly, use a spotter
-              or safety pins for anything heavy, and stop a set the moment form breaks down.
+              Warm up, use a spotter or safety pins for heavy sets, and stop when your form breaks.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -313,7 +310,7 @@ export default function OneRepMaxCalculator() {
 
             <ToolPanel
               title="Estimated rep maxes"
-              description="The heaviest weight you should be able to hit for each rep count."
+              description="The heaviest weight you can expect for each number of reps."
             >
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[26rem] text-sm">
@@ -383,7 +380,7 @@ export default function OneRepMaxCalculator() {
                   expr: 'reps ≈ 37 − 36 × (% of 1RM), the Brzycki equation rearranged',
                 },
               ]}
-              note="All four models are curve fits to real lifting data, not physics. They agree closely at low reps and diverge as reps climb, which is why the average is the safer number to program from."
+              note="The formulas are fitted to lifting data. They differ more as reps rise, so use the average."
             />
 
             <Interpretation>
@@ -393,22 +390,19 @@ export default function OneRepMaxCalculator() {
                   {show(roundTo(average))}.
                 </strong>{' '}
                 The four formulas span {show(lo)} to {show(hi)}, a spread of{' '}
-                {fmt(hi - lo, 1)} {unitLabel}, which is the honest margin of error.
+                {fmt(hi - lo, 1)} {unitLabel}.
               </p>
               <p>
-                For programming, most strength work lives between 75 and 90 percent of that number:{' '}
-                {fmt(roundTo(average * 0.75), 1)} to {fmt(roundTo(average * 0.9), 1)} {unitLabel} for
-                you. Hypertrophy work sits lower, around 65 to 80 percent, with more reps per set.
+                Most strength work uses 75 to 90 percent of that:{' '}
+                {fmt(roundTo(average * 0.75), 1)} to {fmt(roundTo(average * 0.9), 1)} {unitLabel} for you. For muscle growth, use around 65 to 80 percent with more reps.
               </p>
               <p>
-                Re-estimate every four to six weeks from a hard set of three to five rather than
-                testing a true single. You get the same information for a fraction of the fatigue and
-                risk.
+                Estimate again every four to six weeks from a hard set of three to five reps.
               </p>
             </Interpretation>
           </>
         ) : (
-          <EmptyState message="Enter the weight you lifted and how many reps you completed to estimate your one rep max." />
+          <EmptyState message="Enter the weight and the reps to estimate your one rep max." />
         )
       }
     />

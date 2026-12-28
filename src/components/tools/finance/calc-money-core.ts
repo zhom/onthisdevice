@@ -584,7 +584,7 @@ export async function tablePdfBlob(spec: CmExportSpec): Promise<Blob> {
 
   need(20)
   y = Math.max(y, margin)
-  text('Calculated in the browser on onthisdevice.com - nothing was uploaded.', margin, 8, {
+  text('Calculated on onthisdevice.com', margin, 8, {
     color: muted,
   })
 

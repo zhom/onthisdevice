@@ -22,6 +22,7 @@ import {
 import { useLocalStorage, useToday } from './hooks'
 import { addMonths, buildAmortization, formatLongDate, formatMonths, toPositive } from './money'
 import { AmortizationSection } from './schedule'
+import { countOf } from '@/lib/i18n/count'
 
 function monthValue(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
@@ -122,10 +123,10 @@ export default function CarLoanCalculator() {
     today,
   ])
 
-  const priceInvalid = calc.priceN <= 0 ? 'Enter a vehicle price greater than zero.' : undefined
+  const priceInvalid = calc.priceN <= 0 ? 'Enter a vehicle price above zero.' : undefined
   const nothingFinanced =
     calc.priceN > 0 && calc.amountFinanced <= 0
-      ? 'Your down payment and trade-in already cover the out-the-door price, so there is nothing to finance.'
+      ? 'Your down payment and trade-in cover the whole price, so there is nothing to finance.'
       : undefined
 
   return (
@@ -222,7 +223,7 @@ export default function CarLoanCalculator() {
                   <Label htmlFor="car-tax-credit" className="text-sm font-normal leading-snug">
                     Sales tax charged on price minus trade-in
                     <span className="mt-0.5 block text-xs text-muted-foreground">
-                      Most US states give this credit; a few tax the full price.
+                      Usual in most US states. A few tax the full price.
                     </span>
                   </Label>
                   <Switch
@@ -235,7 +236,7 @@ export default function CarLoanCalculator() {
                   <Label htmlFor="car-roll-fees" className="text-sm font-normal leading-snug">
                     Roll fees into the loan
                     <span className="mt-0.5 block text-xs text-muted-foreground">
-                      Turn off to pay title, registration and doc fees in cash at signing.
+                      Turn off to pay the fees in cash at signing.
                     </span>
                   </Label>
                   <Switch id="car-roll-fees" checked={rollFees} onCheckedChange={setRollFees} />
@@ -252,7 +253,7 @@ export default function CarLoanCalculator() {
             <ErrorNote
               message={`You owe ${money.exact(
                 calc.owed - calc.tradeIn,
-              )} more on your trade-in than it is worth. That negative equity is rolled into the new loan, so you start the new car underwater.`}
+              )} more on your trade-in than it is worth. This is added to the new loan, so you owe more than the new car is worth.`}
             />
           ) : null}
 
@@ -261,14 +262,14 @@ export default function CarLoanCalculator() {
               <ResultStat
                 label="Monthly payment"
                 value={money.exact(calc.schedule.monthlyPayment)}
-                hint={`${calc.months} payments at ${formatNumber(calc.rateN, 2)}% APR`}
+                hint={`${countOf(calc.months, 'payment', 'payments')} at ${formatNumber(calc.rateN, 2)}% APR`}
                 emphasis
               />
               <div className="grid grid-cols-2 gap-3">
                 <MiniStat
                   label="Amount financed"
                   value={money.exact(calc.amountFinanced)}
-                  hint="what the lender actually lends"
+                  hint="what the lender lends"
                 />
                 <MiniStat label="Sales tax" value={money.exact(calc.salesTax)} hint={`${calc.taxPct}% of ${money.round(calc.taxableBase)}`} />
                 <MiniStat
@@ -302,7 +303,7 @@ export default function CarLoanCalculator() {
               />
               <Breakdown
                 currency={currency}
-                caption="Total cash you will part with, from signing to the final payment."
+                caption="Everything you pay, from signing to the last payment."
                 items={[
                   { label: 'Cash at signing', value: calc.cashAtSigning, token: 'chart-2' },
                   { label: 'Principal repaid', value: calc.amountFinanced, token: 'chart-1' },
@@ -310,8 +311,7 @@ export default function CarLoanCalculator() {
                 ]}
               />
               <p className="text-sm text-muted-foreground">
-                Including the {money.exact(calc.tradeIn)} of value you gave up in the trade-in, this
-                car costs you {money.exact(calc.trueCarCost)} in total.
+                With your trade-in, worth {money.exact(calc.tradeIn)}, this car costs you {money.exact(calc.trueCarCost)} in total.
               </p>
             </div>
           </ToolPanel>
@@ -369,12 +369,12 @@ export default function CarLoanCalculator() {
             result: money.exact(calc.schedule.totalInterest),
           },
         ]}
-        note="Sales tax rules vary by state and country. The trade-in tax credit switch covers the biggest difference; check your local rate before relying on the tax figure."
+        note="Sales tax rules differ by state and country. Check your local rate."
       />
 
       <ToolPanel
         title="Payment schedule"
-        description="Interest is front-loaded, which is why a 7-year car loan can leave you underwater for years."
+        description="With a long loan you can owe more than the car is worth for years."
       >
         <AmortizationSection
           result={calc.schedule}
@@ -386,10 +386,10 @@ export default function CarLoanCalculator() {
 
       <Assumptions
         items={[
-          'A simple-interest car loan at a fixed APR with equal monthly payments. This is the standard structure in the US, Canada, the UK and Australia.',
-          'Sales tax is applied once at purchase, not to each payment (which is how some leases work).',
-          'Depreciation, insurance, fuel, maintenance and extended warranties are not included in the payment.',
-          'Dealer add-ons such as gap insurance or paint protection should be entered in the fees field if they are financed.',
+          'A simple-interest loan at a fixed APR with equal monthly payments.',
+          'Sales tax is charged once, at purchase.',
+          'Depreciation, insurance, fuel and maintenance are not included.',
+          'If you finance gap insurance, a warranty or paint protection, add them to the fees.',
         ]}
       />
     </div>

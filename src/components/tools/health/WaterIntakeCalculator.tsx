@@ -21,6 +21,7 @@ import {
   useUnitSystem,
   type Sex,
 } from './common'
+import { countOf } from '@/lib/i18n/count'
 
 interface Climate {
   id: string
@@ -30,11 +31,11 @@ interface Climate {
 }
 
 const CLIMATES: Climate[] = [
-  { id: 'cold', label: 'Cold', factor: 1.05, description: 'Below about 5 °C. Heated indoor air is very dry, and cold blunts thirst.' },
-  { id: 'temperate', label: 'Temperate', factor: 1, description: 'Roughly 15–24 °C. The baseline these figures are built on.' },
-  { id: 'warm', label: 'Warm', factor: 1.08, description: 'Roughly 25–30 °C. Noticeably more sweat over the day.' },
+  { id: 'cold', label: 'Cold', factor: 1.05, description: 'Below about 5 °C. Heated air is dry, and you feel less thirst.' },
+  { id: 'temperate', label: 'Temperate', factor: 1, description: 'Roughly 15–24 °C.' },
+  { id: 'warm', label: 'Warm', factor: 1.08, description: 'Roughly 25–30 °C.' },
   { id: 'hot', label: 'Hot', factor: 1.15, description: 'Roughly 31–37 °C, or a hot workplace such as a kitchen or a building site.' },
-  { id: 'humid', label: 'Very hot / humid', factor: 1.25, description: 'Above 37 °C or high humidity, where sweat evaporates poorly and losses climb.' },
+  { id: 'humid', label: 'Very hot / humid', factor: 1.25, description: 'Above 37 °C or high humidity.' },
 ]
 
 const LIFE: { id: string; label: string; addMl: number; note: string }[] = [
@@ -58,7 +59,7 @@ function Glasses({ count }: { count: number }) {
     <div
       className="flex flex-wrap gap-1.5"
       role="img"
-      aria-label={`About ${count} glasses of 250 milliliters each.`}
+      aria-label={`About ${countOf(count, 'glass', 'glasses')} of 250 milliliters each.`}
     >
       {Array.from({ length: shown }, (_, i) => (
         <svg key={i} viewBox="0 0 14 20" className="h-7 w-5" aria-hidden="true">
@@ -148,7 +149,7 @@ export default function WaterIntakeCalculator() {
             <SexToggle
               sex={sex}
               onChange={setSex}
-              hint="Sex only affects the life-stage options below; the baseline is driven by body weight."
+              hint="Sex changes only the life-stage options below."
             />
             <NumberField
               id="water-exercise"
@@ -160,7 +161,7 @@ export default function WaterIntakeCalculator() {
               max={480}
               step={15}
               dp={0}
-              hint="Roughly 350 ml (12 fl oz) is added for every 30 minutes of sweaty activity."
+              hint="Adds roughly 350 ml (12 fl oz) for every 30 minutes."
             />
             <div className="space-y-1.5">
               <Label htmlFor="water-climate">Climate</Label>
@@ -191,9 +192,7 @@ export default function WaterIntakeCalculator() {
               </div>
             ) : null}
             <EstimateNote>
-              Hydration needs vary a lot between people and days. If you have heart, kidney or liver
-              disease, or take diuretics, your fluid target should come from your doctor rather than
-              a formula.
+              If you have heart, kidney or liver disease, or take diuretics, ask your doctor how much to drink. The need differs a lot between people and days.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -210,7 +209,7 @@ export default function WaterIntakeCalculator() {
                   <ResultStat
                     label="From drinks"
                     value={metric ? `${fmt(drinksMl / 1000, 2)} L` : `${fmt(drinksMl / ML_PER_FLOZ, 0)} fl oz`}
-                    hint="what you actually need to drink"
+                    hint="what you need to drink"
                     emphasis
                   />
                   <ResultStat
@@ -233,13 +232,12 @@ export default function WaterIntakeCalculator() {
                 </StatGrid>
 
                 <div>
-                  <h3 className="text-sm font-semibold">What that looks like</h3>
+                  <h3 className="text-sm font-semibold">In glasses</h3>
                   <div className="mt-3">
                     <Glasses count={glasses} />
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    {glasses} glasses of 250 ml. Front-load the day: most people are mildly
-                    dehydrated on waking and then try to catch up in the evening.
+                    {countOf(glasses, 'glass', 'glasses')} of 250 ml. Drink more early in the day.
                   </p>
                 </div>
 
@@ -310,7 +308,7 @@ export default function WaterIntakeCalculator() {
                   result: `${fmt(drinksMl / ML_PER_FLOZ, 0)} fl oz`,
                 },
               ]}
-              note={`A common US rule of thumb is half your body weight in pounds as fluid ounces. For you that is about ${fmt(kgToLb(kg) / 2, 0)} fl oz, which lands close to the figure above.`}
+              note={`A common US rule of thumb is half your body weight in pounds as fluid ounces. For you that is about ${fmt(kgToLb(kg) / 2, 0)} fl oz.`}
             />
 
             <Interpretation>
@@ -319,24 +317,18 @@ export default function WaterIntakeCalculator() {
                   Aim for roughly {metric ? `${fmt(drinksMl / 1000, 2)} liters` : `${fmt(drinksMl / ML_PER_FLOZ, 0)} fluid ounces`}{' '}
                   of drinks a day
                 </strong>{' '}
-                (about {glasses} glasses), with the rest of your water coming from food. Fruit,
-                vegetables, soup, yoghurt and even bread all contribute.
+                (about {countOf(glasses, 'glass', 'glasses')}), and the rest comes from food.
               </p>
               <p>
-                Tea and coffee count. The mild diuretic effect of caffeine at normal intakes does not
-                outweigh the water in the cup. Alcohol is the exception: it suppresses vasopressin
-                and genuinely increases losses.
+                Tea and coffee count. Alcohol does not: it makes you lose fluid.
               </p>
               <p>
-                Thirst and urine color are better day-to-day guides than any number. Pale straw is
-                the target; consistently dark yellow means drink more, and completely clear all day
-                usually means you are overdoing it. If you train for more than about 90 minutes or
-                sweat heavily, add electrolytes rather than plain water alone.
+                Pale straw-colored urine is a good sign, and dark yellow means drink more. If you train for more than about 90 minutes or sweat heavily, add electrolytes.
               </p>
             </Interpretation>
           </>
         ) : (
-          <EmptyState message="Enter your body weight and age to see a daily water target." />
+          <EmptyState message="Enter your weight and age to see how much to drink." />
         )
       }
     />

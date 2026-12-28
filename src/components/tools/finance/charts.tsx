@@ -300,7 +300,7 @@ export function LineChart({
 }) {
   const all = series.flatMap((s) => s.points)
   if (all.length < 2) {
-    return <ChartPlaceholder message="Not enough data to draw a chart yet." />
+    return <ChartPlaceholder message="Not enough data for a chart yet." />
   }
   const rawMaxY = Math.max(...all.map((p) => p.y), ...markers.map((m) => m.y), 1)
   if (!Number.isFinite(rawMaxY) || rawMaxY > 1e100 || !all.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y))) {

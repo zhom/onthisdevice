@@ -159,7 +159,7 @@ export default function PaceCalculator() {
   return (
     <CalcLayout
       inputs={
-        <ToolPanel title="What do you want to work out?">
+        <ToolPanel title="What do you want to calculate?">
           <div className="space-y-4">
             <UnitToggle units={units} onChange={setUnits} className="max-w-none" />
             <Segmented
@@ -269,15 +269,13 @@ export default function PaceCalculator() {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Switching the unit toggle changes whether this pace is per kilometer or per mile.
+                  The unit switch sets if this pace is per kilometer or per mile.
                 </p>
               </fieldset>
             ) : null}
 
             <EstimateNote>
-              Split tables assume an even effort on flat ground. Hills, heat, wind and altitude all
-              move real times, and race predictions assume you have actually trained for the longer
-              distance.
+              The splits assume an even pace on flat ground. Hills, heat, wind and altitude change your time.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -323,7 +321,7 @@ export default function PaceCalculator() {
             {splits.length ? (
               <ToolPanel
                 title={`Split table: every ${unitLabel}`}
-                description="Even pacing. Aim a few seconds slower than target for the first two splits and you will almost always finish faster."
+                description="At an even pace. A start a few seconds slower than this usually gives a faster finish."
               >
                 <div className="max-h-[26rem] overflow-auto rounded-lg">
                   <table className="w-full min-w-[22rem] text-sm">
@@ -362,7 +360,7 @@ export default function PaceCalculator() {
 
             <ToolPanel
               title="Equivalent race times"
-              description="What this performance predicts at other distances, using Riegel's endurance exponent of 1.06."
+              description="Predicted times at other distances, by Riegel's formula."
             >
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[26rem] text-sm">
@@ -426,7 +424,7 @@ export default function PaceCalculator() {
                   expr: 'T₂ = T₁ × (D₂ ÷ D₁)^1.06',
                 },
               ]}
-              note="The 1.06 exponent is what makes the prediction realistic: doubling the distance costs more than double the time, because pace has to drop."
+              note="With the exponent 1.06, double the distance takes more than double the time."
             />
 
             <Interpretation>
@@ -439,19 +437,15 @@ export default function PaceCalculator() {
                 gives {hms(timeSec, true)}.
               </p>
               <p>
-                On the track that is {hms((paceSecPerKm * 400) / 1000)} per 400 m lap, which is the
-                easiest way to check whether the pace actually feels right before you commit to it in
-                a race.
+                On the track that is {hms((paceSecPerKm * 400) / 1000)} per 400 m lap.
               </p>
               <p>
-                The equivalents above assume you have trained for the distance in question. Moving up
-                from 5K to a marathon on 5K training will not deliver the predicted time. Treat the
-                longer predictions as a ceiling and the shorter ones as realistic.
+                The predictions assume that you trained for the distance. Without marathon training, a marathon predicted from a 5K is too fast.
               </p>
             </Interpretation>
           </>
         ) : (
-          <EmptyState message={error ?? 'Enter two of distance, time and pace to solve for the third.'} />
+          <EmptyState message={error ?? 'Enter two of distance, time and pace to get the third.'} />
         )
       }
     />

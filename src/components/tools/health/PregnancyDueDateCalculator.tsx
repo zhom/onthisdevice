@@ -17,6 +17,7 @@ import {
   Segmented,
   StatGrid,
 } from './common'
+import { countOf } from '@/lib/i18n/count'
 
 type Method = 'lmp' | 'conception' | 'ivf' | 'ultrasound'
 
@@ -31,21 +32,21 @@ interface Milestone {
 const MILESTONES: Milestone[] = [
   { day: 28, label: '4 weeks', note: 'A missed period. Home tests are usually positive from around now.' },
   { day: 42, label: '6 weeks', note: 'A heartbeat is often visible on an early transvaginal scan.' },
-  { day: 56, label: '8 weeks', note: 'The embryo is now called a fetus; most first midwife appointments fall between here and 10 weeks.' },
+  { day: 56, label: '8 weeks', note: 'The embryo is now called a fetus. The first midwife appointment is usually between now and 10 weeks.' },
   { day: 70, label: '10 weeks', note: 'Earliest point for non-invasive prenatal testing (NIPT) on maternal blood.' },
-  { day: 77, label: '11 weeks', note: 'Dating and nuchal translucency scan window opens (11+0 to 13+6).' },
+  { day: 77, label: '11 weeks', note: 'Dating and nuchal translucency scan, from 11+0 to 13+6.' },
   { day: 97, label: '13 weeks 6 days', note: 'End of the first trimester.' },
-  { day: 126, label: '18 weeks', note: 'Anatomy (mid-pregnancy) scan window opens; runs to about 22 weeks.' },
+  { day: 126, label: '18 weeks', note: 'The anatomy scan is from now to about 22 weeks.' },
   { day: 140, label: '20 weeks', note: 'Halfway. Movements usually become noticeable between 18 and 22 weeks.' },
-  { day: 168, label: '24 weeks', note: 'The threshold of viability in most high-income healthcare systems.' },
+  { day: 168, label: '24 weeks', note: 'From about now, a baby born early can survive with intensive care in most high-income countries.' },
   { day: 195, label: '27 weeks 6 days', note: 'End of the second trimester.' },
   { day: 196, label: '28 weeks', note: 'Third trimester begins. Glucose tolerance testing usually falls just before this.' },
   { day: 245, label: '35 weeks', note: 'Group B strep swab is commonly offered between 35 and 37 weeks.' },
-  { day: 259, label: '37 weeks', note: 'Early term: no longer classed as premature.' },
-  { day: 273, label: '39 weeks', note: 'Full term begins. Best outcomes cluster in the 39 to 40 week window.' },
-  { day: 280, label: '40 weeks (due date)', note: 'The estimated date of delivery. About 4% of babies arrive on it.' },
+  { day: 259, label: '37 weeks', note: 'Early term, no longer premature.' },
+  { day: 273, label: '39 weeks', note: 'Full term begins. Outcomes are best at 39 to 40 weeks.' },
+  { day: 280, label: '40 weeks (due date)', note: 'The due date. About 4% of babies arrive on it.' },
   { day: 287, label: '41 weeks', note: 'Late term. Induction is usually discussed around here.' },
-  { day: 294, label: '42 weeks', note: 'Post term. Very few pregnancies are allowed to continue past this point.' },
+  { day: 294, label: '42 weeks', note: 'Post term. Very few pregnancies continue past this point.' },
 ]
 
 function weeksDays(days: number): string {
@@ -139,7 +140,7 @@ function DueDateCalculator({ today }: { today: Date }) {
           { label: "Naegele's rule", expr: 'due date = first day of last period + 280 days' },
           {
             label: 'Cycle adjustment',
-            expr: `${format(d, 'd MMM yyyy')} + 280 days ${adjust >= 0 ? '+' : '−'} ${Math.abs(adjust)} days (cycle ${cycle} vs 28)`,
+            expr: `${format(d, 'd MMM yyyy')} + 280 days ${adjust >= 0 ? '+' : '−'} ${countOf(Math.abs(adjust), 'day', 'days')} (cycle ${cycle} vs 28)`,
             result: format(due, 'd MMM yyyy'),
           },
         ],
@@ -214,7 +215,7 @@ function DueDateCalculator({ today }: { today: Date }) {
     edd && startDay
       ? [
           `Estimated due date: ${format(edd, 'EEEE d MMMM yyyy')}`,
-          `Gestational age today: ${weeksDays(gaDays)} (${gaDays} days)`,
+          `Gestational age today: ${weeksDays(gaDays)} (${countOf(gaDays, 'day', 'days')})`,
           `Trimester: ${trimester}`,
           `Days to go: ${daysToGo}`,
           conceptionEstimate ? `Estimated conception: around ${format(conceptionEstimate, 'd MMMM yyyy')}` : '',
@@ -231,7 +232,7 @@ function DueDateCalculator({ today }: { today: Date }) {
   return (
     <CalcLayout
       inputs={
-        <ToolPanel title="How would you like to date the pregnancy?">
+        <ToolPanel title="How do you want to date the pregnancy?">
           <div className="space-y-4">
             <Segmented
               label="Dating method"
@@ -253,7 +254,7 @@ function DueDateCalculator({ today }: { today: Date }) {
                   value={lmp}
                   onChange={setLmp}
                   max={iso(today)}
-                  hint="The first day of bleeding, not the last."
+                  hint="The first day of bleeding."
                 />
                 <NumberField
                   id="preg-cycle"
@@ -264,7 +265,7 @@ function DueDateCalculator({ today }: { today: Date }) {
                   min={20}
                   max={45}
                   dp={0}
-                  hint="28 days is the textbook assumption. A longer cycle means later ovulation and a later due date."
+                  hint="28 days is usual. A longer cycle gives a later due date."
                 />
               </>
             ) : null}
@@ -276,7 +277,7 @@ function DueDateCalculator({ today }: { today: Date }) {
                 value={conception}
                 onChange={setConception}
                 max={iso(today)}
-                hint="Use the date of ovulation if you tracked it: an LH surge, a temperature shift or a known IUI date."
+                hint="The date of ovulation, if you tracked it, or of an IUI."
               />
             ) : null}
 
@@ -291,7 +292,7 @@ function DueDateCalculator({ today }: { today: Date }) {
                 />
                 <Field
                   label="Embryo age at transfer"
-                  hint="A day-5 blastocyst is the most common transfer. Your clinic will have this on the transfer report."
+                  hint="Day 5 is the most common. It is on the transfer report from your clinic."
                 >
                   <Segmented
                     label="Embryo age at transfer"
@@ -339,16 +340,14 @@ function DueDateCalculator({ today }: { today: Date }) {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Copy the gestational age exactly as the sonographer reported it, for example
+                  Copy the gestational age from the scan report, for example
                   &ldquo;9 weeks 2 days&rdquo;.
                 </p>
               </>
             ) : null}
 
             <EstimateNote>
-              A due date is an estimate, not an appointment. Only about 4 percent of babies arrive on
-              it. Your midwife or doctor may re-date the pregnancy after a scan, and their date is
-              the one your care will follow.
+              A due date is an estimate. If your midwife or doctor gave you another date after a scan, use theirs.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -373,7 +372,7 @@ function DueDateCalculator({ today }: { today: Date }) {
                   <ResultStat
                     label="Gestational age today"
                     value={weeksDays(gaDays)}
-                    hint={`${gaDays} days since the start of the last cycle`}
+                    hint={`${countOf(gaDays, 'day', 'days')} since the start of the last cycle`}
                   />
                   <ResultStat
                     label={daysToGo >= 0 ? 'Days to go' : 'Days past the due date'}
@@ -407,8 +406,7 @@ function DueDateCalculator({ today }: { today: Date }) {
                   <p role="alert" className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm">
                     <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                     <span>
-                      That works out to {weeksDays(gaDays)} of gestation, which is outside the normal
-                      range. Check the date you entered.
+                      This gives {weeksDays(gaDays)}, which is outside the normal range. Check the date.
                     </span>
                   </p>
                 ) : null}
@@ -440,7 +438,7 @@ function DueDateCalculator({ today }: { today: Date }) {
               </div>
             </ToolPanel>
 
-            <ToolPanel title="Key dates and milestones" description="Dates are derived from the estimated due date above.">
+            <ToolPanel title="Key dates and milestones" description="Based on the due date above.">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[30rem] text-sm">
                   <thead>
@@ -488,11 +486,11 @@ function DueDateCalculator({ today }: { today: Date }) {
                 ...working,
                 {
                   label: 'Gestational age',
-                  expr: `${format(today, 'd MMM yyyy')} − ${format(startDay, 'd MMM yyyy')} = ${gaDays} days`,
+                  expr: `${format(today, 'd MMM yyyy')} − ${format(startDay, 'd MMM yyyy')} = ${countOf(gaDays, 'day', 'days')}`,
                   result: weeksDays(gaDays),
                 },
               ]}
-              note="Gestational age is counted from the first day of the last period, which is about two weeks before conception. That is why you are already called four weeks pregnant when a test first turns positive."
+              note="Gestational age is counted from the first day of the last period, about two weeks before conception."
             />
 
             <Interpretation>
@@ -504,20 +502,16 @@ function DueDateCalculator({ today }: { today: Date }) {
                 </strong>
               </p>
               <p>
-                Roughly 80 percent of babies arrive within the two weeks either side of that date,
-                and first pregnancies commonly run a few days past it. The useful window is 37 to 42
-                weeks: {format(addDays(startDay, 259), 'd MMM')} to{' '}
+                Most babies arrive between 37 and 42 weeks: {format(addDays(startDay, 259), 'd MMM')} to{' '}
                 {format(addDays(startDay, 294), 'd MMM')} for you.
               </p>
               <p>
-                If you have had an early scan, use the ultrasound option above: measuring the embryo
-                directly beats a remembered period date, and clinical guidance is to re-date the
-                pregnancy when the two differ by more than about five to seven days.
+                If you had an early scan, use the ultrasound option. It is more accurate than a remembered period date.
               </p>
             </Interpretation>
           </>
         ) : (
-          <EmptyState message="Choose a dating method and enter a date to see your due date, gestational age and milestones." />
+          <EmptyState message="Choose a dating method and enter a date to see your due date." />
         )
       }
     />

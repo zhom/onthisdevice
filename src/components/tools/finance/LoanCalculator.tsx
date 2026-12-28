@@ -29,6 +29,7 @@ import {
   toPositive,
 } from './money'
 import { AmortizationSection } from './schedule'
+import { countOf } from '@/lib/i18n/count'
 
 function monthValue(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
@@ -106,7 +107,7 @@ export default function LoanCalculator() {
     }
   }, [amount, rate, years, extraMonths, fees, extraMonthly, firstPayment, today])
 
-  const amountInvalid = calc.principal <= 0 ? 'Enter a loan amount greater than zero.' : undefined
+  const amountInvalid = calc.principal <= 0 ? 'Enter a loan amount above zero.' : undefined
 
   const series = useMemo(() => {
     const points = [
@@ -131,7 +132,7 @@ export default function LoanCalculator() {
       <div className="grid gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Loan details"
-          description="For personal, student and business loans, and any loan repaid in equal monthly installments."
+          description="For any loan with equal monthly payments."
         >
           <div className="space-y-5">
             <FieldGroup columns={2}>
@@ -166,7 +167,7 @@ export default function LoanCalculator() {
                 value={extraMonths}
                 onChange={setExtraMonths}
                 suffix="mo"
-                hint={`total ${calc.termMonths} payments`}
+                hint={`total ${countOf(calc.termMonths, 'payment', 'payments')}`}
               />
               <Field
                 id="loan-fees"
@@ -253,7 +254,7 @@ export default function LoanCalculator() {
 
               <Breakdown
                 currency={currency}
-                caption="What you hand over in total, split between the money you borrowed and the price of borrowing it."
+                caption="Everything you pay: the loan and the cost of borrowing."
                 items={[
                   { label: 'Principal', value: calc.principal, token: 'chart-1' },
                   { label: 'Interest', value: calc.active.totalInterest, token: 'chart-4' },
@@ -275,7 +276,7 @@ export default function LoanCalculator() {
             { label: 'Scheduled balance', token: 'chart-1' },
             ...(calc.extra > 0 ? [{ label: 'With extra payments', token: 'chart-3', dashed: true }] : []),
           ]}
-          caption="Horizontal axis is the payment number."
+          caption="The payment number is on the horizontal axis."
         />
       </ToolPanel>
 
@@ -316,12 +317,12 @@ export default function LoanCalculator() {
             result: `${formatNumber(calc.ear, 3)}%`,
           },
         ]}
-        note="Each month, interest is charged on the outstanding balance only; the rest of the payment reduces the principal, which is why the interest share falls over time."
+        note="Interest is charged on the balance. The rest of each payment reduces the principal."
       />
 
       <ToolPanel
         title="Amortization schedule"
-        description="Download the full schedule as CSV to drop straight into a spreadsheet."
+        description="Every payment. Download it as CSV for a spreadsheet."
       >
         <AmortizationSection
           result={calc.active}
@@ -333,10 +334,9 @@ export default function LoanCalculator() {
 
       <Assumptions
         items={[
-          'A fixed rate for the whole term with interest compounded monthly and equal monthly payments.',
-          'Interest accrues on the outstanding balance at the start of each month; the payment is applied at the end of it.',
-          'Fees are treated as paid up front rather than added to the balance, so they do not accrue interest.',
-          'Late fees, payment holidays, insurance products and variable-rate resets are not modeled.',
+          'The rate is fixed for the whole term, compounded monthly, with equal monthly payments.',
+          'Fees are paid up front and not added to the balance.',
+          'Late fees, payment breaks, insurance and rate changes are not included.',
         ]}
       />
     </div>

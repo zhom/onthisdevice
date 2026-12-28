@@ -29,7 +29,7 @@ import {
 } from './common'
 
 const MALE_BANDS: Band[] = [
-  { label: 'Essential fat', min: 0, max: 6, tone: 'bg-chart-2', note: 'Below this is not survivable long term' },
+  { label: 'Essential fat', min: 0, max: 6, tone: 'bg-chart-2', note: 'Not survivable for long below this' },
   { label: 'Athletes', min: 6, max: 14, tone: 'bg-chart-5', note: 'Visible abdominal definition' },
   { label: 'Fitness', min: 14, max: 18, tone: 'bg-chart-5', note: 'Lean and healthy' },
   { label: 'Average', min: 18, max: 25, tone: 'bg-chart-3', note: 'Typical adult male range' },
@@ -37,7 +37,7 @@ const MALE_BANDS: Band[] = [
 ]
 
 const FEMALE_BANDS: Band[] = [
-  { label: 'Essential fat', min: 0, max: 14, tone: 'bg-chart-2', note: 'Below this menstrual function is usually affected' },
+  { label: 'Essential fat', min: 0, max: 14, tone: 'bg-chart-2', note: 'Below this, periods usually stop or change' },
   { label: 'Athletes', min: 14, max: 21, tone: 'bg-chart-5', note: 'Competitive physique range' },
   { label: 'Fitness', min: 21, max: 25, tone: 'bg-chart-5', note: 'Lean and healthy' },
   { label: 'Average', min: 25, max: 32, tone: 'bg-chart-3', note: 'Typical adult female range' },
@@ -120,7 +120,7 @@ export default function BodyFatCalculator() {
       inputs={
         <ToolPanel
           title="Measurements"
-          description="Measure first thing in the morning, before eating, tape snug but not compressing."
+          description="Measure in the morning before you eat, with the tape snug but not tight."
         >
           <div className="space-y-4">
             <UnitToggle units={units} onChange={setUnits} className="max-w-none" />
@@ -136,7 +136,7 @@ export default function BodyFatCalculator() {
               min={15}
               max={100}
               dp={0}
-              hint="Used by the BMI-based method only."
+              hint="Used only by the BMI method."
             />
             <LengthField
               id="bf-neck"
@@ -179,15 +179,13 @@ export default function BodyFatCalculator() {
             {baseValid && !navyReady ? (
               <p role="alert" className="text-sm text-destructive">
                 {sex === 'male'
-                  ? 'Waist must be larger than neck for the Navy formula to work. Check both measurements.'
-                  : 'Waist plus hip must be larger than neck for the Navy formula to work. Check the measurements.'}
+                  ? 'The waist must be larger than the neck. Check both measurements.'
+                  : 'Waist plus hip must be larger than the neck. Check the measurements.'}
               </p>
             ) : null}
 
             <EstimateNote>
-              Circumference methods estimate body fat, they do not measure it. Compared with a DEXA
-              scan they are typically within 3 to 4 percentage points. Their real value is tracking
-              change over weeks when you measure the same way each time.
+              This is an estimate, typically within 3 to 4 percentage points of a DEXA scan. If you measure the same way each time, it shows change over weeks well.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -204,7 +202,7 @@ export default function BodyFatCalculator() {
                   <ResultStat
                     label="US Navy method"
                     value={Number.isFinite(navy) ? `${fmt(navy, 1)}%` : '–'}
-                    hint={Number.isFinite(navy) ? 'circumference-based, the more reliable of the two' : 'add neck and waist measurements'}
+                    hint={Number.isFinite(navy) ? 'from tape measurements, the more reliable of the two' : 'add neck and waist measurements'}
                     emphasis
                   />
                   <ResultStat
@@ -218,7 +216,7 @@ export default function BodyFatCalculator() {
                   <ResultStat
                     label="Waist-to-height ratio"
                     value={fmt(whtr, 2)}
-                    hint={whtr < 0.5 ? 'under 0.5: the low-risk zone' : 'above 0.5: worth keeping an eye on'}
+                    hint={whtr < 0.5 ? 'under 0.5, low risk' : 'above 0.5, higher risk'}
                   />
                 </StatGrid>
 
@@ -289,7 +287,7 @@ export default function BodyFatCalculator() {
                   result: showMass(leanMass),
                 },
               ]}
-              note="The Navy equations are defined in centimeters; imperial measurements are converted before the logarithms are taken, so both unit systems give the same answer."
+              note="The Navy equations use centimeters. Imperial measurements are converted first."
             />
 
             <Interpretation>
@@ -303,21 +301,15 @@ export default function BodyFatCalculator() {
               </p>
               {Number.isFinite(navy) && Number.isFinite(deurenberg) ? (
                 <p>
-                  The two methods differ by {fmt(Math.abs(navy - deurenberg), 1)} percentage points.
-                  That gap is informative: the BMI method only sees height, weight, age and sex, so
-                  it reads muscle as fat. If the Navy figure is the lower one, you carry more muscle
-                  than average for your weight.
+                  The two methods differ by {fmt(Math.abs(navy - deurenberg), 1)} percentage points. The BMI method counts muscle as fat. If the Navy figure is lower, you have more muscle than average for your weight.
                 </p>
               ) : null}
               <p>
                 Your waist-to-height ratio is {fmt(whtr, 2)}: {showLen(waist)} of waist
-                against {showLen(cm)} of height. Keeping it under 0.5 is one of the simplest and
-                best-supported markers of metabolic health, and it works across heights and builds
-                where BMI does not.
+                against {showLen(cm)} of height. Under 0.5 is the low-risk zone.
               </p>
               <p>
-                Knowing your lean mass also unlocks the Katch-McArdle equation: it puts your basal
-                metabolic rate at about {kcal(bmrLean)} a day.
+                From your lean mass, the Katch-McArdle equation gives a basal metabolic rate of about {kcal(bmrLean)} a day.
               </p>
             </Interpretation>
 
@@ -331,7 +323,7 @@ export default function BodyFatCalculator() {
             />
           </>
         ) : (
-          <EmptyState message="Enter your height, weight and tape measurements to estimate body fat with both methods." />
+          <EmptyState message="Enter your height, weight and tape measurements to estimate your body fat." />
         )
       }
     />

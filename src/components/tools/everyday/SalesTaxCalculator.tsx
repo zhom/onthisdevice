@@ -175,8 +175,8 @@ export default function SalesTaxCalculator() {
                 suffix="%"
                 hint={
                   useLocal
-                    ? `Pre-filled with a typical add-on for ${stateRow.name}. Replace it with the rate on your receipt for an exact answer.`
-                    : 'Switched off. Only the state base rate is used.'
+                    ? `A typical local rate for ${stateRow.name}. Replace it with the rate on your receipt.`
+                    : 'Off. Only the state rate is used.'
                 }
               />
             </div>
@@ -187,8 +187,7 @@ export default function SalesTaxCalculator() {
                   Include a local rate
                 </Label>
                 <p className="mt-1 text-xs text-pretty text-muted-foreground">
-                  Most states let cities and counties stack their own sales tax on top of the state
-                  rate.
+                  Most states let cities and counties add their own sales tax.
                 </p>
               </div>
               <Switch
@@ -207,7 +206,7 @@ export default function SalesTaxCalculator() {
             value={customRate}
             onChange={setCustomRate}
             suffix="%"
-            hint="Works for VAT and GST too: enter 20 for UK VAT, 5 for GST, and so on."
+            hint="For VAT or GST, enter for example 20 for UK VAT."
           />
         )}
 
@@ -252,7 +251,7 @@ export default function SalesTaxCalculator() {
               ]}
             />
 
-            <Formula caption="Removing tax is a division. Subtracting the same percentage gives the wrong answer.">
+            <Formula caption="To remove tax, divide. Do not subtract the percentage.">
               {direction === 'add'
                 ? [
                     `tax   = ${money(result.net, currency)} × ${formatNumber(combined, 3)}% = ${money(result.tax, currency)}`,
@@ -265,13 +264,13 @@ export default function SalesTaxCalculator() {
             </Formula>
           </div>
         ) : (
-          <EmptyState message="Enter an amount to see the tax split out." />
+          <EmptyState message="Enter an amount to see the tax." />
         )}
       </ToolPanel>
 
       <ToolPanel
         title="US state sales tax rates"
-        description="State base rates only. Tap a row to load it above."
+        description="State rates only. Tap a row to use it."
       >
         <div className="space-y-1.5">
           <Label htmlFor="state-search">Find a state</Label>
@@ -348,9 +347,7 @@ export default function SalesTaxCalculator() {
         )}
 
         <Note tone="warning">
-          These are state-level base rates with a rough average of local add-ons. Actual rates depend
-          on the exact delivery address, and some goods (groceries, clothing, prescriptions) are taxed
-          differently or not at all. Check your state revenue department before filing anything.
+          State rates with a rough average of local rates. The rate depends on the delivery address, and groceries, clothing and prescriptions often have a lower rate or none. Check with your state revenue department before you file.
         </Note>
       </ToolPanel>
     </div>

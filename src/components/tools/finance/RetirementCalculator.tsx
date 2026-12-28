@@ -21,6 +21,7 @@ import {
 import type { Column } from './common'
 import { useLocalStorage } from './hooks'
 import { csvMoney, d, toPositive } from './money'
+import { countOf } from '@/lib/i18n/count'
 
 interface RetireYear {
   age: number
@@ -58,9 +59,9 @@ export default function RetirementCalculator() {
 
     const error =
       yearsToRetire <= 0
-        ? 'Your retirement age needs to be later than your current age.'
+        ? 'Enter a retirement age above your current age.'
         : yearsToRetire > 80
-          ? 'That is more than 80 years away. Narrow the age range for a useful projection.'
+          ? 'That is more than 80 years away. Enter a shorter range.'
           : undefined
 
     const years = Math.max(0, Math.min(80, yearsToRetire))
@@ -151,7 +152,7 @@ export default function RetirementCalculator() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Where you are now"
-          description="Two numbers matter more than the rest: how long you have, and how much goes in each month."
+          description="Your age, savings and contributions."
         >
           <div className="space-y-5">
             <FieldGroup columns={2}>
@@ -228,7 +229,7 @@ export default function RetirementCalculator() {
         <div className="space-y-6">
           {calc.error ? <ErrorNote message={calc.error} /> : null}
 
-          <ToolPanel title={`Your nest egg at ${calc.age1}`}>
+          <ToolPanel title={`Your savings at ${calc.age1}`}>
             <div className="space-y-5">
               <ResultStat
                 label={`Projected balance at age ${calc.age1}`}
@@ -240,7 +241,7 @@ export default function RetirementCalculator() {
                 emphasis
               />
               <div className="grid grid-cols-2 gap-3">
-                <MiniStat label="You contribute" value={money.exact(calc.totalContrib)} hint={`over ${calc.years} years`} />
+                <MiniStat label="You contribute" value={money.exact(calc.totalContrib)} hint={`over ${countOf(calc.years, 'year', 'years')}`} />
                 <MiniStat label="Investment growth" value={money.exact(calc.totalGrowth)} tone="positive" />
                 <MiniStat
                   label="Real annual return"
@@ -256,7 +257,7 @@ export default function RetirementCalculator() {
               </div>
               <Breakdown
                 currency={currency}
-                caption="Where the nest egg comes from."
+                caption="The parts of your savings."
                 items={[
                   { label: 'Savings you already have', value: calc.P, token: 'chart-3' },
                   { label: 'Future contributions', value: calc.totalContrib, token: 'chart-1' },
@@ -268,7 +269,7 @@ export default function RetirementCalculator() {
 
           <ToolPanel
             title={`Sustainable income at ${formatNumber(calc.wr * 100, 1)}%`}
-            description="The classic rule of thumb: withdraw 4% of the balance in year one, then adjust that amount for inflation each year."
+            description="The amount for the first year. After that it rises with inflation."
           >
             <div className="grid grid-cols-2 gap-3">
               <MiniStat label="Annual withdrawal" value={money.exact(calc.annualWithdrawal)} />
@@ -289,7 +290,7 @@ export default function RetirementCalculator() {
 
       <ToolPanel
         title="Projection by age"
-        description="The solid line is the balance you would see on a statement; the dashed line is what it would actually buy in today’s money."
+        description="The solid line is the balance. The dashed line is its value in today’s money."
       >
         <LineChart
           ariaLabel="Projected retirement balance in nominal and real terms by age"
@@ -316,7 +317,7 @@ export default function RetirementCalculator() {
             { label: 'Balance (nominal)', token: 'chart-1', value: money.round(calc.nominal) },
             { label: 'Balance (today’s money)', token: 'chart-3', value: money.round(calc.real), dashed: true },
           ]}
-          caption="Horizontal axis is your age."
+          caption="Your age is on the horizontal axis."
         />
       </ToolPanel>
 
@@ -348,7 +349,7 @@ export default function RetirementCalculator() {
             result: money.exact(calc.nominal - calc.P * Math.pow(1 + calc.i, calc.years * 12)),
           },
           {
-            label: 'Nest egg in today’s money',
+            label: 'Savings in today’s money',
             general: 'Real = Nominal / (1 + inflation)^t',
             steps: [
               `Real = ${formatNumber(calc.nominal, 2)} ÷ (1 + ${formatNumber(calc.inf, 4)})^${calc.years}`,
@@ -364,7 +365,7 @@ export default function RetirementCalculator() {
             result: `${money.exact(calc.annualWithdrawal)} / year`,
           },
         ]}
-        note="Contributions are made monthly at the end of each month and the return is applied monthly at one twelfth of the annual rate."
+        note="Contributions go in at the end of each month. The monthly return is one twelfth of the annual rate."
       />
 
       <ToolPanel title="Year-by-year projection">
@@ -397,18 +398,18 @@ export default function RetirementCalculator() {
             rows={calc.rows}
             pageSize={12}
             ariaLabel="Retirement projection by age"
-            emptyMessage="Set a retirement age later than your current age to build the projection."
+            emptyMessage="Enter a retirement age above your current age."
           />
         </div>
       </ToolPanel>
 
       <Assumptions
         items={[
-          'A constant average annual return, applied monthly. Real markets deliver that average through large up and down years, and the order those years arrive in matters a great deal near retirement.',
-          'Contributions continue uninterrupted until the retirement age you set, rising by the increase rate every year.',
-          'Employer matching, tax relief, contribution caps and investment fees are not modeled. To approximate fees, subtract your fund fees from the expected return.',
-          'The withdrawal rate is a planning rule of thumb from studies of historical US portfolios, not a guarantee. It says nothing about your specific portfolio or lifespan.',
-          'State or workplace pensions, social security and other income are excluded.',
+          'The return is the same every year. Real markets have good and bad years, and their order matters near retirement.',
+          'You contribute every month until retirement, and the contribution rises once a year.',
+          'Employer matching, tax relief, contribution limits and fees are not included. To allow for fees, subtract them from the return.',
+          'The withdrawal rate is a rule of thumb from historical US portfolios and not a guarantee.',
+          'State pensions, workplace pensions and social security are not included.',
         ]}
       />
     </div>

@@ -33,6 +33,7 @@ import {
   useMoney,
 } from './calc-money-ui'
 import type { CmColumn, CmSeries } from './calc-money-ui'
+import { countOf } from '@/lib/i18n/count'
 
 interface CardRow {
   n: number
@@ -205,12 +206,12 @@ export default function CalcMoneyCreditCardPayoff() {
     }
   }, [balance, apr, payment, targetMonths, mode, minPct, minFloor, today])
 
-  const balanceError = calc.bal <= 0 ? 'Enter the balance you are carrying on the card.' : undefined
+  const balanceError = calc.bal <= 0 ? 'Enter the balance on the card.' : undefined
   const paymentError =
     mode === 'payment' && calc.bal > 0 && calc.plan.neverClears
       ? `A payment of ${money.exact(calc.effectivePayment)} is less than the ${money.exact(
           calc.firstInterest,
-        )} of interest charged in the first month, so the balance would grow forever. Pay more than ${money.exact(
+        )} of interest in the first month, so the balance grows. Pay more than ${money.exact(
           calc.firstInterest,
         )} a month.`
       : undefined
@@ -274,7 +275,7 @@ export default function CalcMoneyCreditCardPayoff() {
       ],
       notes: [
         `APR ${calc.aprPct}% converted to a monthly periodic rate of ${(calc.monthlyRate * 100).toFixed(4)}%.`,
-        'No further spending on the card is assumed, and the rate is held constant for the whole plan.',
+        'The plan assumes no new spending and a constant rate.',
         'The minimum-payment comparison uses a percentage of the balance with a fixed floor, recalculated every month.',
       ],
     }),
@@ -307,7 +308,6 @@ export default function CalcMoneyCreditCardPayoff() {
         <div className="space-y-6">
           <ToolPanel
             title="Your card"
-            description="Your balance and rate stay in this tab."
           >
             <CmFieldGrid columns={2}>
               <CmField
@@ -325,7 +325,7 @@ export default function CalcMoneyCreditCardPayoff() {
                 value={apr}
                 onChange={setApr}
                 suffix="%"
-                hint="annual, as printed on the statement"
+                hint="a year, from the statement"
                 slider={{ min: 0, max: 40, step: 0.1 }}
                 className="sm:col-span-2"
               />
@@ -372,7 +372,7 @@ export default function CalcMoneyCreditCardPayoff() {
 
           <ToolPanel
             title="Minimum payment rule"
-            description="Issuers usually bill a percentage of the balance with a small fixed floor. Check your statement and match it here."
+            description="Usually a percentage of the balance with a small minimum. Check your statement."
           >
             <CmFieldGrid columns={2}>
               <CmField
@@ -397,7 +397,7 @@ export default function CalcMoneyCreditCardPayoff() {
         <div className="space-y-6">
           {balanceError || paymentError ? (
             <ErrorNote
-              title={paymentError ? 'That payment never clears the card' : 'Something is missing'}
+              title={paymentError ? 'This payment never clears the card' : 'Something is missing'}
               message={paymentError ?? balanceError ?? ''}
             />
           ) : null}
@@ -460,13 +460,13 @@ export default function CalcMoneyCreditCardPayoff() {
                 { label: 'Balance repaid', value: calc.bal, token: 'chart-1' },
                 { label: 'Interest', value: calc.plan.totalInterest, token: 'chart-4' },
               ]}
-              caption="Everything you will hand the issuer before the card is clear."
+              caption="Everything you pay until the card is clear."
             />
           </ToolPanel>
 
           <ToolPanel
             title="The minimum-payment trap"
-            description="Paying the minimum recalculates it downwards every month, which is exactly why it takes so long."
+            description="The minimum gets smaller every month, so it takes much longer."
           >
             <div className="grid grid-cols-2 gap-3">
               <CmStat
@@ -518,7 +518,7 @@ export default function CalcMoneyCreditCardPayoff() {
 
       <ToolPanel
         title="Balance curve"
-        description="A card balance falls slowly at first because the interest charge is proportional to what is still owed."
+        description="The balance falls slowly at first, because interest is charged on what you still owe."
       >
         <CmLineChart
           ariaLabel="Credit card balance by month under each payment plan"
@@ -567,9 +567,9 @@ export default function CalcMoneyCreditCardPayoff() {
                   `= −ln(1 − ${formatNumber(calc.bal, 2)} × ${calc.monthlyRate.toFixed(
                     6,
                   )} ÷ ${formatNumber(calc.effectivePayment, 2)}) ÷ ln(${(1 + calc.monthlyRate).toFixed(6)})`,
-                  'the schedule above uses the month-by-month simulation, which rounds interest to the cent each month',
+                  'the schedule above rounds interest to the cent each month',
                 ],
-                result: calc.plan.neverClears ? 'never' : `${calc.plan.months} payments`,
+                result: calc.plan.neverClears ? 'never' : countOf(calc.plan.months, 'payment', 'payments'),
               },
           {
             label: 'Total interest',
@@ -580,12 +580,12 @@ export default function CalcMoneyCreditCardPayoff() {
             result: calc.plan.neverClears ? '–' : money.exact(calc.plan.totalInterest),
           },
         ]}
-        note="Card interest is billed monthly on the carried balance. If you clear the statement in full every month, a purchase APR never applies, because the grace period covers each purchase."
+        note="Interest is charged monthly on the balance you carry. If you pay the statement in full every month, purchases have no interest."
       />
 
       <ToolPanel
         title="Month-by-month plan"
-        description="Print it, stick it on the fridge, tick off the rows."
+        description="One row for each month."
         footer={<CmExportBar spec={exportSpec} />}
       >
         <CmDataTable
@@ -594,17 +594,17 @@ export default function CalcMoneyCreditCardPayoff() {
           rows={calc.plan.rows}
           pageSize={12}
           minWidth={600}
-          emptyMessage="Enter a balance and a payment that covers at least the monthly interest."
+          emptyMessage="Enter a balance and a payment above the monthly interest."
         />
       </ToolPanel>
 
       <CmAssumptions
         items={[
-          'The APR is converted to a monthly periodic rate by dividing by twelve, which is how US and UK issuers bill a revolving balance. Some issuers use a daily periodic rate on the average daily balance, which produces a slightly higher charge.',
-          'No new spending is added to the card and the rate never changes. A promotional 0% period ending mid-plan will make the real number worse than this.',
-          'Cash advances, balance-transfer fees, annual fees and late fees are not modeled.',
-          'The minimum-payment comparison recalculates the minimum from the falling balance every month with a fixed floor, which is standard practice; some issuers instead use interest + 1% of the balance.',
-          'Payments are assumed to arrive on the statement date with no partial-month interest.',
+          'The APR is divided by twelve for the monthly rate. Issuers that charge interest on the average daily balance charge slightly more.',
+          'There is no new spending and the rate does not change. If a 0% period ends during the plan, you pay more than shown.',
+          'Cash advances, balance transfer fees, annual fees and late fees are not included.',
+          'The minimum is recalculated from the balance every month. Some issuers use interest + 1% of the balance instead.',
+          'Payments arrive on the statement date.',
         ]}
       />
     </div>

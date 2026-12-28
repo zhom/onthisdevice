@@ -23,7 +23,7 @@ export interface StateRate {
 
 export const US_STATE_RATES: StateRate[] = [
   { code: 'AL', name: 'Alabama', rate: 4.0, typicalLocal: 5.3 },
-  { code: 'AK', name: 'Alaska', rate: 0.0, typicalLocal: 1.8, note: 'No state sales tax; many boroughs and cities levy their own.' },
+  { code: 'AK', name: 'Alaska', rate: 0.0, typicalLocal: 1.8, note: 'No state sales tax. Many boroughs and cities have their own.' },
   { code: 'AZ', name: 'Arizona', rate: 5.6, typicalLocal: 2.8 },
   { code: 'AR', name: 'Arkansas', rate: 6.5, typicalLocal: 2.9 },
   { code: 'CA', name: 'California', rate: 7.25, typicalLocal: 1.6, note: 'The 7.25% state rate already includes a 1.25% mandatory local component.' },
@@ -48,12 +48,12 @@ export const US_STATE_RATES: StateRate[] = [
   { code: 'MN', name: 'Minnesota', rate: 6.875, typicalLocal: 1.2 },
   { code: 'MS', name: 'Mississippi', rate: 7.0, typicalLocal: 0.06 },
   { code: 'MO', name: 'Missouri', rate: 4.225, typicalLocal: 4.2 },
-  { code: 'MT', name: 'Montana', rate: 0.0, typicalLocal: 0, note: 'No general sales tax; some resort towns levy local option taxes.' },
+  { code: 'MT', name: 'Montana', rate: 0.0, typicalLocal: 0, note: 'No general sales tax. Some resort towns have a local one.' },
   { code: 'NE', name: 'Nebraska', rate: 5.5, typicalLocal: 1.4 },
   { code: 'NV', name: 'Nevada', rate: 6.85, typicalLocal: 1.4 },
   { code: 'NH', name: 'New Hampshire', rate: 0.0, typicalLocal: 0, note: 'No sales tax.' },
   { code: 'NJ', name: 'New Jersey', rate: 6.625, typicalLocal: 0 },
-  { code: 'NM', name: 'New Mexico', rate: 4.875, typicalLocal: 2.8, note: 'A gross receipts tax rather than a classic sales tax.' },
+  { code: 'NM', name: 'New Mexico', rate: 4.875, typicalLocal: 2.8, note: 'A gross receipts tax, usually passed on to the buyer.' },
   { code: 'NY', name: 'New York', rate: 4.0, typicalLocal: 4.5 },
   { code: 'NC', name: 'North Carolina', rate: 4.75, typicalLocal: 2.2 },
   { code: 'ND', name: 'North Dakota', rate: 5.0, typicalLocal: 2.0 },

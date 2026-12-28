@@ -41,25 +41,25 @@ const GOALS: Goal[] = [
     id: 'aggressive-cut',
     label: 'Aggressive cut',
     pct: -0.25,
-    blurb: 'Fast loss. Hard to sustain past 8–12 weeks and costs more lean mass.',
+    blurb: 'Fast loss. Hard to keep up past 8–12 weeks, and costs more muscle.',
   },
   {
     id: 'cut',
     label: 'Standard cut',
     pct: -0.2,
-    blurb: 'The usual recommendation: noticeable progress, still liveable.',
+    blurb: 'The usual recommendation.',
   },
   {
     id: 'mild-cut',
     label: 'Mild cut',
     pct: -0.1,
-    blurb: 'Slow, low-friction loss. Good alongside heavy training.',
+    blurb: 'Slow loss. Suits heavy training.',
   },
   {
     id: 'maintain',
     label: 'Maintain',
     pct: 0,
-    blurb: 'Hold current weight while you recomposition or take a diet break.',
+    blurb: 'Keep your weight.',
   },
   {
     id: 'lean-bulk',
@@ -71,7 +71,7 @@ const GOALS: Goal[] = [
     id: 'bulk',
     label: 'Bulk',
     pct: 0.2,
-    blurb: 'Fast gain for hard gainers; expect a meaningful share as fat.',
+    blurb: 'Fast gain, with more of it as fat.',
   },
 ]
 
@@ -121,7 +121,7 @@ export default function TdeeCalculator() {
   return (
     <CalcLayout
       inputs={
-        <ToolPanel title="About you" description="Results update as you type.">
+        <ToolPanel title="About you">
           <div className="space-y-4">
             <UnitToggle units={units} onChange={setUnits} className="max-w-none" />
             <SexToggle sex={sex} onChange={setSex} />
@@ -160,8 +160,7 @@ export default function TdeeCalculator() {
                 ))}
               </RadioGroup>
               <p className="text-xs text-muted-foreground">
-                Most people pick one level too high. One to three short gym sessions a week on top of
-                a desk job is &ldquo;lightly active&rdquo;.
+                Most people pick one level too high. A desk job with one to three short gym sessions a week is &ldquo;lightly active&rdquo;.
               </p>
             </fieldset>
 
@@ -190,9 +189,7 @@ export default function TdeeCalculator() {
             </div>
 
             <EstimateNote>
-              Activity multipliers are broad averages. Expect your true maintenance to sit within
-              about 10 to 15 percent of this figure. Two weeks of daily weigh-ins will pin it down
-              far better than any equation.
+              Activity multipliers are averages. Your true maintenance is usually within about 10 to 15 percent of this.
             </EstimateNote>
           </div>
         </ToolPanel>
@@ -248,7 +245,7 @@ export default function TdeeCalculator() {
 
             <ToolPanel
               title="Calorie targets by goal"
-              description="Percentages of maintenance, with the weight change each implies."
+              description="Each target as a percentage of maintenance, with its weight change."
             >
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[30rem] text-sm">
@@ -325,30 +322,25 @@ export default function TdeeCalculator() {
                   expr: `(daily surplus or deficit × 7) ÷ ${KCAL_PER_KG_FAT.toLocaleString('en-US')} kcal per kg of fat`,
                 },
               ]}
-              note="The activity multiplier already includes your workouts. Do not add a fitness-tracker exercise burn on top."
+              note="The activity multiplier already includes your workouts. Do not add the calories from a fitness tracker."
             />
 
             <Interpretation>
               <p>
-                <strong>Eat about {kcal(tdee)} a day and your weight should hold steady.</strong>{' '}
+                <strong>Eat about {kcal(tdee)} a day to keep your weight.</strong>{' '}
                 That figure is your basal rate of {kcal(bmr)} multiplied by {level.multiplier} for a{' '}
                 {level.label.toLowerCase()} lifestyle.
               </p>
               <p>
-                For fat loss, a 20 percent cut ({kcal(tdee * 0.8)}) is the sweet spot for most
-                people: fast enough to see progress in a fortnight, slow enough that training
-                quality and mood survive. For muscle gain, a 10 percent surplus is plenty; anything
-                bigger mostly adds fat, because muscle can only be built so fast.
+                For fat loss, a 20 percent cut ({kcal(tdee * 0.8)}) suits most people. For muscle gain, a 10 percent surplus is enough. More mostly adds fat.
               </p>
               <p>
-                Track it honestly for two weeks and weigh yourself every morning. If your seven-day
-                average is flat, this number was right. If it moved, adjust by 100 to 150 kcal and
-                repeat. That measured figure beats every equation on this page.
+                Log your food for two weeks and weigh yourself every morning. If your seven-day average moves, change your intake by 100 to 150 kcal and repeat.
               </p>
             </Interpretation>
           </>
         ) : (
-          <EmptyState message="Enter your details on the left to see maintenance calories plus cut, maintain and bulk targets." />
+          <EmptyState message="Enter your details to see your maintenance calories and targets." />
         )
       }
     />

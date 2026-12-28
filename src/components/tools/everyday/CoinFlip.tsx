@@ -165,7 +165,7 @@ export default function CoinFlip() {
     <div className="space-y-6">
       <ToolPanel
         title="Flip a coin"
-        description="One flip, or up to 10,000 at once. Every flip comes from the browser's cryptographic random number generator."
+        description="One flip, or up to 10,000 at once."
         footer={
           <>
             <Button type="button" onClick={flipOnce} disabled={progress !== null} className="gap-2">
@@ -222,7 +222,7 @@ export default function CoinFlip() {
         />
 
         {progress !== null && (
-          <ProgressPanel label="Flipping…" value={progress} sublabel="Chunked so the page stays responsive." />
+          <ProgressPanel label="Flipping…" value={progress} sublabel="Flipping the coins." />
         )}
       </ToolPanel>
 
@@ -238,7 +238,7 @@ export default function CoinFlip() {
               <ResultStat
                 label="Heads"
                 value={formatNumber(heads, 0)}
-                hint={`${formatNumber(headsPct, 2)}% of ${formatNumber(count, 0)} flips`}
+                hint={`${formatNumber(headsPct, 2)}% of ${countOf(count, 'flip', 'flips')}`}
                 emphasis
               />
               <ResultStat
@@ -265,10 +265,7 @@ export default function CoinFlip() {
             </div>
 
             <Note>
-              Heads is {countOf(deviation, 'flip', 'flips')} away from an exact
-              half. For a fair coin the typical gap grows like the square root of the number of flips
-              (about {formatNumber(Math.sqrt(count) / 2, 1)} at {formatNumber(count, 0)} flips), so a
-              gap of a few dozen in ten thousand throws is normal.
+              Heads is {countOf(deviation, 'flip', 'flips')} away from half. For {countOf(count, 'flip', 'flips')} of a fair coin, a gap of about {formatNumber(Math.sqrt(count) / 2, 1)} is typical.
             </Note>
 
             {recent.length > 0 && (
@@ -298,7 +295,7 @@ export default function CoinFlip() {
       {series && (
         <ToolPanel
           title="Fairness chart"
-          description="The running share of heads. A fair coin wanders early, then converges on the 50% line."
+          description="The share of heads moves toward the 50% line as you flip more."
         >
           <ScrollTable>
             <svg
@@ -306,7 +303,7 @@ export default function CoinFlip() {
               width="100%"
               height="180"
               role="img"
-              aria-label={`Running proportion of heads across ${count} flips, currently ${formatNumber(headsPct, 2)} percent`}
+              aria-label={`Running proportion of heads across ${countOf(count, 'flip', 'flips')}, currently ${formatNumber(headsPct, 2)} percent`}
               className="min-w-[320px]"
             >
               <line x1="0" y1="80" x2="560" y2="80" className="stroke-muted-foreground" strokeWidth="1" strokeDasharray="4 4" />
@@ -325,8 +322,7 @@ export default function CoinFlip() {
             </svg>
           </ScrollTable>
           <p className="text-xs text-muted-foreground">
-            Dashed line = a perfectly fair 50%. The trace is the running share of heads from the first
-            flip to the most recent.
+            The dashed line is 50%.
           </p>
           <StatGrid cols={3}>
             <ResultStat label="Current share of heads" value={`${formatNumber(headsPct, 3)}%`} />

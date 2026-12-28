@@ -96,7 +96,7 @@ export default function FuelCostCalculator() {
     if (dist === null || dist <= 0 || econ === null || unitPrice === null || unitPrice < 0) return null
 
     const l100 = toL100(econ, economyUnit)
-    if (l100 === null) return { error: 'Fuel economy has to be a number greater than zero.' as const }
+    if (l100 === null) return { error: 'Enter a fuel economy above zero.' as const }
 
     const oneWayKm = distanceUnit === 'mi' ? dist * KM_PER_MILE : dist
     const totalKm = roundTrip ? oneWayKm * 2 : oneWayKm
@@ -211,7 +211,7 @@ export default function FuelCostCalculator() {
               Round trip
             </Label>
             <p className="mt-1 text-xs text-pretty text-muted-foreground">
-              Doubles the distance so you see the there-and-back cost.
+              Doubles the distance.
             </p>
           </div>
           <Switch id="round-trip" checked={roundTrip} onCheckedChange={setRoundTrip} aria-label="Round trip" />
@@ -223,7 +223,7 @@ export default function FuelCostCalculator() {
             label="Trips like this per week"
             value={tripsPerWeek}
             onChange={setTripsPerWeek}
-            hint="Optional. Set it to see the weekly, monthly and annual cost of a commute."
+            hint="Optional, to see the weekly, monthly and yearly cost."
           />
         </div>
       </ToolPanel>
@@ -276,7 +276,7 @@ export default function FuelCostCalculator() {
               Compare a second vehicle
             </Label>
             <p className="mt-1 text-xs text-pretty text-muted-foreground">
-              Same trip, same fuel price, different economy. See which car to take.
+              The same trip and fuel price with another car.
             </p>
           </div>
           <Switch
@@ -321,7 +321,7 @@ export default function FuelCostCalculator() {
               <ResultStat
                 label={`Cost per 100 ${distanceWord}`}
                 value={money(result.costPerDistance, currency)}
-                hint="Useful for comparing routes"
+                hint="To compare routes"
               />
             </StatGrid>
 
@@ -422,7 +422,7 @@ export default function FuelCostCalculator() {
               </div>
             )}
 
-            <Formula caption="Everything is converted to liters and kilometers first, then priced.">
+            <Formula caption="All values are converted to liters and kilometers first.">
               {[
                 `distance = ${formatNumber(result.totalKm, 2)} km`,
                 `economy  = ${formatNumber(result.l100, 3)} L per 100 km`,
@@ -432,9 +432,7 @@ export default function FuelCostCalculator() {
             </Formula>
 
             <Note>
-              This is fuel only. Real trip cost also includes tires, servicing, depreciation and tolls.
-              The widely used all-in figures put those at roughly the same again as fuel for an average
-              car.
+              This is only the fuel. Tires, servicing, depreciation and tolls cost roughly the same again for an average car.
             </Note>
           </div>
         )}

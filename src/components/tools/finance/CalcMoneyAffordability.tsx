@@ -173,10 +173,10 @@ export default function CalcMoneyAffordability() {
   ])
 
   const incomeError =
-    calc.income <= 0 ? 'Enter a gross annual income to work out what you can borrow.' : undefined
+    calc.income <= 0 ? 'Enter a gross annual income.' : undefined
   const debtWarning =
     calc.monthlyIncome > 0 && calc.debts >= (calc.monthlyIncome * calc.back) / 100
-      ? 'Your existing monthly debts already use the whole back-end DTI allowance, so no housing payment fits inside these limits.'
+      ? 'Your monthly debts already use the whole back-end limit, so no housing payment fits.'
       : undefined
 
   const scenarioColumns: CmColumn<(typeof calc.scenarios)[number]>[] = [
@@ -199,7 +199,6 @@ export default function CalcMoneyAffordability() {
         <div className="space-y-6">
           <ToolPanel
             title="Income and debts"
-            description="These numbers stay in this tab. There is no lead form and no broker behind this page."
           >
             <CmFieldGrid columns={2}>
               <CmField
@@ -370,13 +369,13 @@ export default function CalcMoneyAffordability() {
                 { label: 'HOA / service charge', value: calc.piti.hoa, token: 'chart-4' },
                 { label: 'PMI', value: calc.piti.pmi, token: 'chart-5' },
               ]}
-              caption="What the monthly housing payment is actually made of at the maximum price."
+              caption="The parts of the monthly payment at the maximum price."
             />
           </ToolPanel>
 
           <ToolPanel
-            title="How different lending rules change the answer"
-            description="Same income, same deposit. Only the ratio that a lender accepts changes."
+            title="Other lending rules"
+            description="The same income and down payment with other limits."
           >
             <CmDataTable
               ariaLabel="Maximum home price under different debt-to-income rules"
@@ -447,16 +446,16 @@ export default function CalcMoneyAffordability() {
             result: money.round(calc.price),
           },
         ]}
-        note="The binding constraint is the cap that is reached first. With significant card or car debt, it is almost always the back-end ratio."
+        note="The limit you reach first sets the price. With card or car debt it is usually the back-end ratio."
       />
 
       <CmAssumptions
         items={[
-          'Front-end DTI compares the whole housing payment to gross (pre-tax) income; back-end DTI adds every other monthly debt payment. 28/36 is the conventional US benchmark; 31/43 is closer to FHA practice, and 43% back-end, the old Qualified Mortgage cap, is still a common lender limit.',
-          'Lenders count the minimum payment on revolving debt, not the balance. Utilities, groceries, childcare and insurance premiums other than home insurance are not counted in DTI even though they are real.',
-          'PMI is estimated as a flat annual percentage of the loan and only applies above 80% loan-to-value. It normally falls away once the balance drops below that threshold.',
-          'Closing costs, moving costs, maintenance, and any reserve requirement are not deducted from the down payment. Budget for them separately: 2% to 5% of the price is a common range for closing costs.',
-          'Affordability from a lender’s point of view is not the same as affordability from yours. The maximum a bank will lend is a ceiling, not a target.',
+          'The front-end ratio compares the whole housing payment with gross income. The back-end ratio adds all other debt payments. 28/36 is the usual US benchmark, 31/43 is closer to FHA practice, and 43% back-end is still a common limit.',
+          'Lenders count the minimum payment on cards. They do not count utilities, groceries, childcare or other insurance.',
+          'PMI is a flat yearly percentage of the loan, charged above 80% loan-to-value.',
+          'Closing costs (often 2% to 5% of the price), moving, maintenance and reserves are not included.',
+          'The result is the most a lender may allow, which can be more than you can comfortably pay.',
         ]}
       />
     </div>

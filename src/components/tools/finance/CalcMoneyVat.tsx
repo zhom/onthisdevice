@@ -258,8 +258,8 @@ export default function CalcMoneyVat({ variant = 'vat' }: { variant?: TaxVariant
         },
       ],
       notes: [
-        `Rates shown are the published standard and reduced rates as of ${RATES_AS_OF}. They are stored in the page, never fetched, so check the current rate with your tax authority before filing.`,
-        'Each line is rounded to two decimals independently, which is how most invoicing software behaves. Rounding the total instead can differ by a cent.',
+        `Standard and reduced rates as of ${RATES_AS_OF}. Check the current rate with your tax authority before you file.`,
+        'Each line is rounded to two decimals. Rounding only the total can differ by a cent.',
       ],
     }),
     [calc, currency, direction, labels, lineResults, totals, variant],
@@ -270,7 +270,7 @@ export default function CalcMoneyVat({ variant = 'vat' }: { variant?: TaxVariant
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ToolPanel
           title={`${labels.tax} on one amount`}
-          description={`Add ${labels.tax} to a net figure, or strip it back out of a gross one.`}
+          description={`Add ${labels.tax} to a net price, or take it out of a gross price.`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-muted-foreground">
@@ -382,12 +382,12 @@ export default function CalcMoneyVat({ variant = 'vat' }: { variant?: TaxVariant
                 },
               ]
         }
-        note={`Dividing by ${calc.factor.toFixed(2)} is the only correct way to strip ${labels.tax} out of a gross amount. Subtracting ${calc.r}% from the gross figure gives the wrong answer, because it takes ${calc.r}% of the larger number.`}
+        note={`To take ${labels.tax} out of a gross amount, divide by ${calc.factor.toFixed(2)}. If you subtract ${calc.r}%, the result is wrong.`}
       />
 
       <ToolPanel
         title="Multi-line invoice"
-        description={`Each line is rounded to the minor unit on its own, the way accounting software does it. Mixed rates on one invoice are supported.`}
+        description={`Each line can have its own rate and is rounded on its own.`}
         footer={
           <>
             <Button
@@ -474,7 +474,7 @@ export default function CalcMoneyVat({ variant = 'vat' }: { variant?: TaxVariant
       </ToolPanel>
 
       <ToolPanel
-        title={`The same amount at every ${labels.tax} rate`}
+        title={`The same amount at common ${labels.tax} rates`}
         description={`${direction === 'add' ? 'Adding to' : 'Stripping out of'} ${money.exact(
           toPositive(amount),
         )}.`}
@@ -490,13 +490,12 @@ export default function CalcMoneyVat({ variant = 'vat' }: { variant?: TaxVariant
 
       <CmAssumptions
         items={[
-          `Rate presets are static data held in the page as of ${RATES_AS_OF}. Nothing is fetched, so the rates do not change or update on their own. Confirm against your tax authority before you file anything.`,
-          'Reduced, zero and exempt categories differ by country and by product. Only the headline standard and common reduced rates are listed.',
-          'Each invoice line is rounded to two decimals independently. Some jurisdictions require rounding the invoice total instead; the difference is at most a cent per line.',
+          `The rates are from ${RATES_AS_OF}. Confirm them with your tax authority before you file.`,
+          'Only the standard and common reduced rates are listed. Reduced, zero and exempt goods differ by country.',
+          'Some countries require you to round the invoice total and not each line. The difference is at most a cent per line.',
           variant === 'gst'
-            ? 'Canadian provinces charge GST alone, GST plus a separate PST, or a combined HST. The presets cover GST and HST; a province with separate PST needs both rates entered as two lines.'
-            : 'Reverse-charge, margin-scheme and partial-exemption treatments are outside the scope of a rate calculator.',
-          'Nothing you enter is transmitted. Invoice figures stay in this browser tab.',
+            ? 'For a Canadian province with a separate PST, enter the two taxes as two lines.'
+            : 'Reverse charge, margin schemes and partial exemption are not covered.',
         ]}
       />
     </div>

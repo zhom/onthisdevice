@@ -47,13 +47,13 @@ export default function MonteCarloRetirement() {
 
   const error = useMemo(() => {
     if ([age, retire, end, savings, saving, spending, stocks, rest].includes(null)) return 'Fill in every field.'
-    if (age! < 18 || age! > 100 || !Number.isInteger(age)) return 'Use a whole age from 18 to 100.'
-    if (!Number.isInteger(retire) || retire! < age!) return 'Use a whole retirement age, at or above your age.'
-    if (!Number.isInteger(end) || end! <= retire!) return 'Plan to an age after retirement.'
-    if (end! - age! > 80) return 'Plan for at most 80 years.'
-    if (savings! < 0 || saving! < 0 || spending! < 0) return 'Use amounts of 0 or more.'
-    if (stocks! < 0 || stocks! > 100) return 'Use a stock share from 0 to 100%.'
-    if (rest! < -10 || rest! > 20) return 'Use a return from −10% to 20%.'
+    if (age! < 18 || age! > 100 || !Number.isInteger(age)) return 'Enter a whole age from 18 to 100.'
+    if (!Number.isInteger(retire) || retire! < age!) return 'Enter a whole retirement age, at or above your age.'
+    if (!Number.isInteger(end) || end! <= retire!) return 'Enter an age after retirement.'
+    if (end! - age! > 80) return 'Enter at most 80 years.'
+    if (savings! < 0 || saving! < 0 || spending! < 0) return 'Enter 0 or more.'
+    if (stocks! < 0 || stocks! > 100) return 'Enter a stock share from 0 to 100%.'
+    if (rest! < -10 || rest! > 20) return 'Enter a return from −10% to 20%.'
     return null
   }, [age, retire, end, savings, saving, spending, stocks, rest])
 
@@ -82,7 +82,7 @@ export default function MonteCarloRetirement() {
       await cells
     }
     go().catch((cause: unknown) => {
-      if (!stale()) setFailure(cause instanceof Error ? cause.message : 'The simulation could not finish.')
+      if (!stale()) setFailure(cause instanceof Error ? cause.message : 'The simulation did not finish. Reload the page and try again.')
     })
     return () => {
       generation.current++
@@ -158,7 +158,7 @@ function SuccessGrid({ ages, spends, cells, retire, spending, onPick }: { ages: 
     <section className="space-y-3">
       <h2 className="text-[1.0625rem] font-[650] text-foreground">Chance of success by retirement age and monthly spending</h2>
       <p className="max-w-2xl text-[0.875rem] text-pretty text-muted-foreground">
-        Each cell is its own simulation of {GRID_PATHS.toLocaleString('en-US')} retirements. Pick a cell to make it your plan.
+        Each cell is its own simulation of {GRID_PATHS.toLocaleString('en-US')} retirements. Pick a cell to use it as your plan.
       </p>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[38rem] table-fixed border-separate border-spacing-1 text-[0.875rem] tabular-nums">

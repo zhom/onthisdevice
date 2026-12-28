@@ -80,27 +80,27 @@ const SEEDS: Record<AreaVariant, Row[]> = {
 const TITLES: Record<AreaVariant, { rooms: string; roomsHint: string; result: string }> = {
   area: {
     rooms: 'Rooms and areas',
-    roomsHint: 'Add a row per room or section. You can mix shapes, and the total adds up all of them.',
+    roomsHint: 'Add a row for each room or section. You can mix shapes.',
     result: 'Total area',
   },
   flooring: {
     rooms: 'Rooms to floor',
-    roomsHint: 'Measure each room separately. Odd shapes are easier as two rectangles than one L.',
+    roomsHint: 'Measure each room separately. Split odd shapes into rectangles.',
     result: 'Flooring needed',
   },
   tile: {
     rooms: 'Surfaces to tile',
-    roomsHint: 'Floors and walls can be mixed in one job. Set a quantity for repeated walls.',
+    roomsHint: 'You can mix floors and walls. Set a quantity for equal walls.',
     result: 'Tiles needed',
   },
   paint: {
     rooms: 'Rooms and walls to paint',
-    roomsHint: 'A room row gives you all four walls; use a wall row for a single feature wall.',
+    roomsHint: 'A room row counts all four walls. Use a wall row for one wall.',
     result: 'Paint needed',
   },
   concrete: {
     rooms: 'Pours',
-    roomsHint: 'Slabs take a thickness in inches; round holes take a depth. Quantity multiplies identical pours.',
+    roomsHint: 'Enter the thickness of a slab or the depth of a hole in inches, and a quantity for equal pours.',
     result: 'Concrete needed',
   },
 }
@@ -347,7 +347,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
       subtitle: `${formatNumber(calc.netArea, 2)} sq ft (${formatNumber(
         calc.netSqM,
         2,
-      )} m²) across ${results.length} areas, ${calc.wastePct}% waste allowance`,
+      )} m²) across ${countOf(results.length, 'area', 'areas')}, ${calc.wastePct}% waste allowance`,
       tables: [
         {
           name: 'Areas',
@@ -416,9 +416,9 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
         },
       ],
       notes: [
-        `Dimensions entered in ${LENGTH_UNITS.find((u) => u.value === unit)?.label.toLowerCase()}; feet-and-inches notation is accepted in any field.`,
+        `Dimensions entered in ${LENGTH_UNITS.find((u) => u.value === unit)?.label.toLowerCase()}; any field also reads feet and inches.`,
         `A ${calc.wastePct}% waste allowance is applied to the net area before quantities are worked out.`,
-        'Quantities are rounded up to whole boxes, cans or bags, because you cannot buy two thirds of a tin.',
+        'Quantities are rounded up to whole boxes, cans or bags.',
       ],
     }),
     [bagSize, calc, results, unit, variant],
@@ -566,7 +566,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Allowances and materials"
-          description="Buy a little more than you measure. Off-cuts, breakages and pattern matching all eat material."
+          description="Extra material for offcuts, breakage and pattern matching."
         >
           <CmFieldGrid columns={2}>
             <CmField
@@ -701,7 +701,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
                 value={costPerUnit}
                 onChange={setCostPerUnit}
                 prefix={money.symbol}
-                hint="materials, rent, whatever you are pricing"
+                hint="of material, rent or work"
               />
             ) : null}
           </CmFieldGrid>
@@ -725,7 +725,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
               value={countOf(calc.cansNeeded, 'gallon', 'gallons')}
               hint={`${calc.gallons.toFixed(2)} gallons (${calc.litres.toFixed(
                 1,
-              )} liters) for ${calc.coatCount} coats over ${formatNumber(calc.netArea, 0)} sq ft`}
+              )} liters) for ${countOf(calc.coatCount, 'coat', 'coats')} over ${formatNumber(calc.netArea, 0)} sq ft`}
               emphasis
             />
           ) : null}
@@ -745,7 +745,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
               value={`${calc.cubicYards.toFixed(2)} cu yd`}
               hint={`${formatNumber(calc.volumeWithWaste, 2)} cu ft · ${calc.cubicMetres.toFixed(
                 3,
-              )} m³ · ${calc.bags} bags of ${bagSize} lb`}
+              )} m³ · ${countOf(calc.bags, 'bag', 'bags')} of ${bagSize} lb`}
               emphasis
             />
           ) : null}
@@ -792,7 +792,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
 
       <ToolPanel
         title="Every area, listed"
-        description="Take this to the merchant. It has the list, the math and the total on one page."
+        description="The list, the calculation and the total on one page."
         footer={<CmExportBar spec={exportSpec} />}
       >
         <CmDataTable
@@ -860,7 +860,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
                   steps: [
                     `= ${calc.netArea.toFixed(2)} × ${(1 + calc.wastePct / 100).toFixed(2)} ÷ ${calc.tileAreaSqFt.toFixed(4)}`,
                   ],
-                  result: `${calc.tilesNeeded} tiles · ${calc.tileBoxes} boxes`,
+                  result: `${countOf(calc.tilesNeeded, 'tile', 'tiles')} · ${countOf(calc.tileBoxes, 'box', 'boxes')}`,
                 },
               ]
             : []),
@@ -873,7 +873,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
                     `= ${calc.netArea.toFixed(2)} × ${(1 + calc.wastePct / 100).toFixed(2)} ÷ ${calc.boxCoverage}`,
                     `= ${(calc.areaWithWaste / calc.boxCoverage).toFixed(2)} boxes`,
                   ],
-                  result: `${calc.floorBoxes} boxes`,
+                  result: countOf(calc.floorBoxes, 'box', 'boxes'),
                 },
               ]
             : []),
@@ -892,13 +892,13 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
                   label: 'Bags',
                   general: 'bags = cubic feet ÷ yield per bag, rounded up',
                   steps: [`= ${calc.volumeWithWaste.toFixed(2)} ÷ ${calc.yieldPerBag}`],
-                  result: `${calc.bags} bags of ${bagSize} lb`,
+                  result: `${countOf(calc.bags, 'bag', 'bags')} of ${bagSize} lb`,
                 },
               ]
             : []),
           {
             label: 'Metric conversion',
-            general: '1 sq ft = 0.09290304 m² exactly (1 ft = 0.3048 m)',
+            general: '1 sq ft = 0.09290304 m² (1 ft = 0.3048 m)',
             steps: [`${calc.netArea.toFixed(2)} × 0.09290304`],
             result: `${formatNumber(calc.netSqM, 3)} m²`,
           },
@@ -913,22 +913,19 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
               ]
             : []),
         ]}
-        note={"Feet-and-inches entries such as 12′ 6″ are read exactly, and the conversion to meters uses the international foot of 0.3048 m, which is exact by definition."}
+        note="You can type feet and inches, such as 12′ 6″. One foot is 0.3048 m."
       />
 
       <CmAssumptions
         items={[
-          'Measure the longest and widest points of each space, and split awkward rooms into two rectangles rather than trying to describe them with one shape.',
+          'Measure the longest and widest points of each space, and split odd rooms into two rectangles.',
           variant === 'paint'
-            ? 'A door is deducted at 21 sq ft (3 × 7 ft) and a window at 15 sq ft (3 × 5 ft). Coverage of 350 sq ft per US gallon is typical for a smooth, previously painted wall; bare drywall, textured surfaces and deep color changes all use more.'
-            : 'Waste allowance covers off-cuts, breakages and mistakes. Ten per cent is the usual figure; go to fifteen for diagonal layouts, herringbone patterns or a room with many angles.',
-          variant === 'tile'
-            ? 'Tile counts assume a straight grid layout with the grout joint added to each tile. Diagonal, herringbone and brick-bond layouts cut more tiles and need a bigger allowance.'
-            : 'Quantities are always rounded up to whole units, because cans, boxes and bags are not sold in fractions.',
+            ? 'A door is 21 sq ft (3 × 7 ft) and a window 15 sq ft (3 × 5 ft). One US gallon covers about 350 sq ft of a smooth, painted wall. Bare drywall, texture and a big color change need more.'
+            : 'Use 10% waste for a simple layout, and 15% for diagonal or herringbone layouts or a room with many angles.',
+          ...(variant === 'tile' ? ['The tile count is for a straight grid, with the grout joint added to each tile. Other layouts need more waste.'] : []),
           variant === 'concrete'
-            ? 'Bag yields are the manufacturer-stated figures for standard ready-mix: 0.30, 0.375, 0.45 and 0.60 cubic feet for 40, 50, 60 and 80 lb bags. Ready-mix delivered by truck is ordered in cubic yards or cubic meters, usually with a quarter-yard minimum.'
-            : 'Square footage is a plan area. It does not account for skirting, thresholds, or the direction a plank or tile will run.',
-          'Nothing is uploaded. Saving is off by default and writes only to this browser, with a delete button next to the switch.',
+            ? 'Ready-mix bags of 40, 50, 60 and 80 lb yield 0.30, 0.375, 0.45 and 0.60 cubic feet. Trucks deliver in cubic yards or meters, usually with a quarter-yard minimum.'
+            : 'The area does not include baseboards or thresholds.',
         ]}
       />
     </div>
