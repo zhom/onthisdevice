@@ -91,7 +91,7 @@ export default function BrowserVersionChecker() {
   if (!found) {
     return (
       <ToolPanel>
-        <p className="text-sm text-muted-foreground">Reading your browser version. This needs JavaScript.</p>
+        <p className="text-sm text-muted-foreground">Reading your browser version. This page needs JavaScript.</p>
       </ToolPanel>
     )
   }
@@ -108,7 +108,7 @@ export default function BrowserVersionChecker() {
         ? 'is the supported Firefox ESR version'
         : 'is up to date'
       : status === 'rolling'
-        ? 'is one version behind; the update is rolling out'
+        ? 'is one version behind. The update may still be rolling out'
         : status === 'behind'
           ? safari
             ? 'is out of date'
@@ -146,7 +146,7 @@ export default function BrowserVersionChecker() {
         </div>
         {!safari && Number.isFinite(majorMine) && Number.isFinite(majorLatest) && majorLatest - majorMine < 12 ? <VersionLadder mine={majorMine} latest={majorLatest} /> : null}
         {status === 'behind' || status === 'rolling' ? <p className="text-sm text-muted-foreground">{UPDATE_HELP[found.key as BrowserKey]}</p> : null}
-        {safari && status === 'behind' ? <p className="text-sm text-muted-foreground">An older Mac or iPhone can be on the last Safari its system supports; it still gets security fixes for a time.</p> : null}
+        {safari && status === 'behind' ? <p className="text-sm text-muted-foreground">An older Mac or iPhone can be on the last Safari version its system supports. Apple still sends it security fixes for a time.</p> : null}
         <Facts rows={rows} />
         <CopyButton value={rows.map(([k, v]) => `${k}: ${v}`).join('\n')} label="Copy details" />
       </ToolPanel>

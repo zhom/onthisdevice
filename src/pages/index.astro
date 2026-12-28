@@ -28,24 +28,24 @@ const description = `Remove backgrounds, transcribe audio, upscale photos and ed
 
 const faqs: { q: string; a: string }[] = [
   {
-    q: 'Are my files really never uploaded?',
-    a: 'Yes. Each tool runs in your browser and does the work on your device. The site has no server that could receive your file, so nothing is sent anywhere.',
+    q: 'Are my files ever uploaded?',
+    a: 'No. Each tool runs in your browser and does the work on your device. The site has no server that could receive a file.',
   },
   {
     q: 'How can this be free?',
-    a: 'There is almost nothing to pay for. The site is a set of static files, and the work runs on your computer. Upload services pay for every file they process, which is why they meter you.',
+    a: 'The site is a set of static files, and your device does the work, so there is almost nothing to pay for. Upload services pay for each file they process.',
   },
   {
     q: 'Do the tools work offline?',
-    a: 'A tool keeps working after its page and its engine have loaded, also with the network off. Video tools get a 10 MB engine from this site the first time; your browser keeps it.',
+    a: 'Yes. A tool works with the network off after its page and its engine or AI model have loaded once. Video tools download a 10 MB engine from this site the first time, and your browser keeps it.',
   },
   {
     q: 'What are the limits?',
-    a: 'There is no daily quota. Each tool shows its file limit: about 200 MB for images, 300 to 800 MB for most PDF tools and 1 to 4 GB for video. Your device sets the speed.',
+    a: 'There is no daily quota. Each tool shows its file limit: about 200 MB for images, 300 to 800 MB for most PDF tools and 1 to 4 GB for video. The speed depends on your device.',
   },
   {
     q: 'Do you use cookies, analytics or ads?',
-    a: 'No. The site has no cookies, analytics, trackers or ads. Your browser keeps your theme, the tools you opened, some tool settings and cached code on your device. None of it is sent anywhere.',
+    a: 'No. Your browser keeps your theme, the tools you opened, some tool settings and cached code on your device. None of it is sent anywhere.',
   },
 ]
 
@@ -109,7 +109,7 @@ const jsonLd = [
     <section aria-labelledby="paid-title">
       <div class="grid grid-cols-1 gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
         <h2 id="paid-title" class="t-title max-w-[16ch] text-foreground">Tools that other sites charge for.</h2>
-        <p class="t-lead max-w-[34rem] lg:pt-2">Upload sites pay for each file they process, so they sell credits and plans. Here your device does the work, so there is nothing to meter.</p>
+        <p class="t-lead max-w-[34rem] lg:pt-2">Upload sites pay for each file they process, so they sell credits and plans. Here your device does the work.</p>
       </div>
       <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
         {
@@ -157,7 +157,7 @@ const jsonLd = [
       <div>
         <h2 class="t-h2 text-foreground">Questions</h2>
         <p class="mt-3 max-w-sm text-[1rem] leading-relaxed text-muted-foreground">
-          The <a href="/privacy" class="link font-[600]">privacy page</a> lists what the site stores and what it never sees.
+          The <a href="/privacy" class="link font-[600]">privacy page</a> lists what your browser stores for this site.
         </p>
       </div>
       <div class="max-w-3xl">

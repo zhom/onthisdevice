@@ -424,7 +424,7 @@ export const SECURITY_DEFS: Def[] = [
     icon: 'CheckCheck',
     family: 'security',
     faqs: [
-      { q: 'What does the Luhn check catch?', a: 'Every single mistyped digit and most swaps of two neighbouring digits. It does not protect against deliberate fakes.' },
+      { q: 'What does the Luhn check catch?', a: 'Every single mistyped digit and most swaps of two neighboring digits. It does not protect against deliberate fakes.' },
       { q: 'Where is it used?', a: 'Payment card numbers, IMEI numbers of phones, some national ID and social security numbers.' },
       { q: 'What is the check digit column?', a: 'The digit you would append to the number as typed to make it pass, useful when you build a number.' },
     ],

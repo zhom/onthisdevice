@@ -277,7 +277,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
             detail:
               look === 0
                 ? `Matches counter ${base}.`
-                : `Matches counter ${base + BigInt(look)}, ${look} step${look === 1 ? '' : 's'} ahead, inside the usual look-ahead window. Resynchronise the server counter to ${base + BigInt(look) + 1n}.`,
+                : `Matches counter ${base + BigInt(look)}, ${look} step${look === 1 ? '' : 's'} ahead, inside the usual look-ahead window. Resynchronize the server counter to ${base + BigInt(look) + 1n}.`,
           })
           return
         }
@@ -551,7 +551,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
         description={
           mode === 'totp'
             ? 'Check a code from a phone against this secret, with the ±1 step tolerance a real server allows.'
-            : 'Check a token code against a ten-step look-ahead window, the way a server resynchronises a drifted HOTP token.'
+            : 'Check a token code against a ten-step look-ahead window, the way a server resynchronizes a drifted HOTP token.'
         }
       >
         <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">

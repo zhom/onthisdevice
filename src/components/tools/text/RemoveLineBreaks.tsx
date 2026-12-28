@@ -24,7 +24,7 @@ Sam`
 const MODES = [
   { value: 'unwrap', label: 'Unwrap paragraphs' },
   { value: 'all', label: 'Remove every break' },
-  { value: 'normalise', label: 'Normalise only' },
+  { value: 'normalise', label: 'Normalize only' },
 ] as const
 
 type Mode = (typeof MODES)[number]['value']
@@ -213,7 +213,7 @@ export default function RemoveLineBreaks() {
           />
           <ToggleRow
             label="Limit blank lines to one"
-            description="Only used by “Normalise only”."
+            description="Only used by “Normalize only”."
             checked={maxBlank}
             onChange={setMaxBlank}
             disabled={mode !== 'normalise'}

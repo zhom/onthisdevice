@@ -115,7 +115,7 @@ const PRESETS: { label: string; pattern: string; flags: string; sample?: string 
     sample: 'Shipped 2026-08-16, invoiced 2026-09-01, void 2026-13-40.',
   },
   {
-    label: 'Hex colour',
+    label: 'Hex color',
     pattern: '#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})\\b',
     flags: 'gi',
     sample: 'Palette: #fff, #1A2B3C, #12345678, #xyz.',
@@ -506,7 +506,7 @@ export default function RegexTester() {
             title="Stopped after 2 seconds"
             message={
               <>
-                This pattern is backtracking catastrophically on the test string. It was cancelled
+                This pattern is backtracking catastrophically on the test string. It was canceled
                 before it could freeze the page. Nested quantifiers such as{' '}
                 <code className="font-mono">(a+)+</code> or <code className="font-mono">{'(\\s*\\w+)*'}</code>{' '}
                 are the usual cause. Rewrite the inner quantifier so it cannot match the same text two

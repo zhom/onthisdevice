@@ -209,7 +209,7 @@ export default function CryptoConverter() {
         </ul>
       </ToolPanel>
 
-      <SourceNote meta={CRYPTO.meta}>One daily price per coin, in US dollars; other currencies use the ECB reference rate of {formatDay(FX.date)}.</SourceNote>
+      <SourceNote meta={CRYPTO.meta}>One daily price per coin, in US dollars. Other currencies use the ECB reference rate of {formatDay(FX.date)}.</SourceNote>
     </div>
   )
 }

@@ -45,7 +45,7 @@ export const SYMBOLOGIES: SymbologyInfo[] = [
     charset: 'A–Z, 0–9, space and - . $ / + %',
     length: 'Any length',
     sample: 'CODE-39',
-    usedFor: 'Defence, automotive, badge and inventory systems',
+    usedFor: 'Defense, automotive, badge and inventory systems',
   },
   {
     id: 'EAN13',
@@ -216,7 +216,7 @@ export function validateBarcode(symbology: Symbology, raw: string): ValidationRe
       return {
         ok: true,
         value: upper,
-        note: upper !== value ? 'Code 39 has no lowercase letters, so the text was capitalised.' : undefined,
+        note: upper !== value ? 'Code 39 has no lowercase letters, so the text was capitalized.' : undefined,
       }
     }
 

@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useEffect, useMemo, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Input } from '@/components/ui/input'
@@ -178,9 +179,7 @@ export default function UnicodeCharacterLookup() {
             <Label htmlFor="uc-text">Text, or code points such as U+00E9 0x41 &amp;#8364;</Label>
             <Textarea id="uc-text" value={text} onChange={(e) => setText(e.target.value)} rows={2} className="text-lg" spellCheck={false} />
             <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
-              {cps.length} character{cps.length === 1 ? '' : 's'}
-              {hiddenCount ? `, ${hiddenCount} invisible or combining (grey)` : ''}
-              {codePoints(text).length > MAX ? `. Showing the first ${MAX}.` : '.'}
+              {countOf(cps.length, 'character', 'characters')} {hiddenCount ? `, ${hiddenCount} invisible or combining (gray)` : ''} {codePoints(text).length > MAX ? `. Showing the first ${MAX}.` : '.'}
             </p>
           </div>
         ) : (

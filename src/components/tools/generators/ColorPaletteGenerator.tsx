@@ -39,11 +39,11 @@ const HARMONY_OPTIONS: { value: Harmony; label: string }[] = [
 
 const HARMONY_NOTES: Record<Harmony, string> = {
   complementary:
-    'Two hues opposite each other on the wheel. The highest possible contrast between colours, which is why it is the default for a call-to-action against a brand colour. It also looks shouty if you use both at full saturation.',
+    'Two hues opposite each other on the wheel. The highest possible contrast between colors, which is why it is the default for a call-to-action against a brand color. It also looks shouty if you use both at full saturation.',
   analogous:
-    'Neighbouring hues within about 60°. Calm and cohesive, with no colour fighting another; pick one as the dominant and let the rest support it.',
+    'Neighboring hues within about 60°. Calm and cohesive, with no color fighting another; pick one as the dominant and let the rest support it.',
   triadic:
-    'Three hues evenly spaced 120° apart. Vibrant and balanced, but it needs one clear lead colour and two accents or it turns into a circus.',
+    'Three hues evenly spaced 120° apart. Vibrant and balanced, but it needs one clear lead color and two accents or it turns into a circus.',
   tetradic:
     'Two complementary pairs, 90° apart. The richest scheme and the hardest to control. Keep three of the four muted.',
   'split-complementary':
@@ -312,9 +312,9 @@ export default function ColorPaletteGenerator() {
 
   return (
     <div className="flex flex-col gap-6">
-      <ToolPanel title="Base colour and harmony">
+      <ToolPanel title="Base color and harmony">
         <div className="grid gap-4 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
-          <ColorField label="Base colour" value={baseInput} onChange={setBaseInput} />
+          <ColorField label="Base color" value={baseInput} onChange={setBaseInput} />
           <SegmentedField
             label="Harmony"
             value={harmony}
@@ -429,7 +429,7 @@ export default function ColorPaletteGenerator() {
 
       <ToolPanel
         title="Contrast pairs"
-        description="Every combination of two palette colours as text on background, graded against WCAG 2.1. 4.5:1 passes AA for body text, 3:1 for large text and interface elements."
+        description="Every combination of two palette colors as text on background, graded against WCAG 2.1. 4.5:1 passes AA for body text, 3:1 for large text and interface elements."
       >
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
@@ -466,7 +466,7 @@ export default function ColorPaletteGenerator() {
         </div>
         <p className="text-xs text-muted-foreground">
           Only pairs reaching 3:1 are listed. If nothing appears, the palette is too uniform in
-          lightness to use one colour on another. Pair the swatches with white or near-black
+          lightness to use one color on another. Pair the swatches with white or near-black
           instead.
         </p>
       </ToolPanel>

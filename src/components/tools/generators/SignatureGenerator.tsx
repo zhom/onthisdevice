@@ -348,7 +348,7 @@ export default function SignatureGenerator() {
 
         {!hasInk ? (
           <p className="text-center text-sm text-muted-foreground">
-            The area above is transparent. The chequerboard is not part of the image.
+            The area above is transparent. The checkerboard is not part of the image.
           </p>
         ) : null}
 
@@ -380,13 +380,13 @@ export default function SignatureGenerator() {
             step={0.5}
             unit="px"
           />
-          <ColorField label="Ink colour" value={color} onChange={setColor} />
+          <ColorField label="Ink color" value={color} onChange={setColor} />
           <div className="flex flex-wrap gap-1.5">
             {['#111827', '#1d4ed8', '#0f766e', '#7f1d1d', '#000000'].map((preset) => (
               <button
                 key={preset}
                 type="button"
-                aria-label={`Use ink colour ${preset}`}
+                aria-label={`Use ink color ${preset}`}
                 onClick={() => setColor(preset)}
                 className="size-8 rounded-full border border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
                 style={{ backgroundColor: preset }}

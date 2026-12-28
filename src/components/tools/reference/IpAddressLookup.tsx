@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -98,7 +99,7 @@ export default function IpAddressLookup() {
           ? ([
               ['Network (ASN)', `AS${found.asn}`],
               ['AS name', handle],
-              ...(org ? [['Organisation', org] as [string, string]] : []),
+              ...(org ? [['Organization', org] as [string, string]] : []),
               ['Registered in', countryName],
               ['Routed range', `${formatBig(found.range!.start, found.ip.v)} to ${formatBig(found.range!.end, found.ip.v)}`],
               ['As CIDR', cidrs.map((c) => `${formatBig(c.base, found.ip.v)}/${c.bits}`).slice(0, 6).join(', ') + (cidrs.length > 6 ? ', …' : '')],
@@ -153,7 +154,7 @@ export default function IpAddressLookup() {
             </p>
             <p className="text-sm text-muted-foreground">
               {found.special
-                ? 'A special-purpose address. No network announces it on the internet, so it has no ASN.'
+                ? 'A special-purpose address. It is not announced on the internet, so it has no ASN.'
                 : found.asn !== null
                   ? `AS${found.asn} · ${countryName}`
                   : 'No network announces a range that contains this address.'}
@@ -172,7 +173,7 @@ export default function IpAddressLookup() {
       ) : null}
 
       <SourceNote meta={D.meta}>
-        {D.counts.v4.toLocaleString('en-US')} IPv4 and {D.counts.v6.toLocaleString('en-US')} IPv6 ranges from {D.counts.asns.toLocaleString('en-US')} networks. The page loads only the part of the table that covers your address.
+        {countOf(D.counts.v4, 'IPv4 range', 'IPv4 ranges')} and {countOf(D.counts.v6, 'IPv6 range', 'IPv6 ranges')} from {countOf(D.counts.asns, 'network', 'networks')}. The page loads only the part of the table that covers your address.
       </SourceNote>
     </div>
   )

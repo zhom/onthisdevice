@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -72,7 +73,7 @@ export default function AirportCodeLookup() {
       ) : null}
 
       {results.length > 1 ? (
-        <ToolPanel title={`${results.length === 30 ? 'First 30' : results.length} matches`}>
+        <ToolPanel title={results.length === 30 ? 'First 30 matches' : countOf(results.length, 'match', 'matches')}>
           <ul className="space-y-1 text-sm">
             {results.map((a) => (
               <li key={a[0]}>
@@ -94,7 +95,7 @@ export default function AirportCodeLookup() {
         </ToolPanel>
       ) : null}
 
-      <SourceNote meta={AIRPORTS.meta}>{AIRPORTS.count.toLocaleString('en-US')} airports with an IATA code.</SourceNote>
+      <SourceNote meta={AIRPORTS.meta}>{countOf(AIRPORTS.count, 'airport', 'airports')} with an IATA code.</SourceNote>
     </div>
   )
 }

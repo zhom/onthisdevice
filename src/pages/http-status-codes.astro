@@ -70,7 +70,7 @@ const byClass = STATUS_CLASSES.map((klass) => ({
     <p>
       Retry 408, 429, 500, 502, 503 and 504, but only for idempotent requests (GET, HEAD, PUT, DELETE) or
       POSTs with an idempotency key. When <code>Retry-After</code> is present, obey it exactly. Otherwise
-      back off exponentially with jitter, because synchronised retries from many clients turn a brief
+      back off exponentially with jitter, because synchronized retries from many clients turn a brief
       blip into a long outage. Limit the number of attempts, and never retry a 4xx other than 408 and
       429.
     </p>

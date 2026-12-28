@@ -262,7 +262,7 @@ export default function HtmlEntityEncoder() {
           <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
             Decoding understands named entities, decimal references such as{' '}
             <code className="font-mono">&amp;#8212;</code> and hexadecimal ones such as{' '}
-            <code className="font-mono">&amp;#x2014;</code>. Anything it does not recognise is left
+            <code className="font-mono">&amp;#x2014;</code>. Anything it does not recognize is left
             exactly as you typed it.
           </p>
         )}

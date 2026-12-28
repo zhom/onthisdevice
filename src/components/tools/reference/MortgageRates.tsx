@@ -198,7 +198,7 @@ export default function MortgageRates() {
         </ToolPanel>
       ) : null}
 
-      <SourceNote meta={M.meta}>Published each Thursday. Rates are national averages for borrowers with 20% down and excellent credit.</SourceNote>
+      <SourceNote meta={M.meta}>Published each Thursday. National averages for borrowers with 20% down and excellent credit.</SourceNote>
     </div>
   )
 }

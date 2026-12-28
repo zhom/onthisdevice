@@ -20,19 +20,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Where do the exchange rates come from?',
-        a: 'From the euro foreign exchange reference rates of the European Central Bank. The ECB publishes them once each working day at about 16:00 CET. The site downloads them every day and the converter calculates every other pair from the euro rates.',
+        a: 'From the European Central Bank, which publishes euro reference rates once each working day at about 16:00 CET. The site downloads them every day and calculates every other pair from the euro rates.',
       },
       {
         q: 'Why is my bank rate different?',
-        a: 'The ECB rate is a reference rate for information. Banks, card networks and exchange offices add a margin or a fee, so the rate you get is usually a few percent worse.',
+        a: 'The ECB rate is a reference rate for information. Banks, card networks and exchange offices add a margin or a fee, so your rate is usually a few percent worse.',
       },
       {
         q: 'How far back does the history go?',
-        a: 'To 4 January 1999, the first day of the euro. Currencies that the ECB started to quote later, for example the Chinese yuan in 2005, start on their first day.',
+        a: 'To January 4, 1999, the first day of the euro. Currencies that the ECB started to quote later, such as the Chinese yuan in 2005, start on their first day.',
       },
       {
         q: 'Does the converter work offline?',
-        a: 'Yes, after the page has loaded once. The latest rates are part of the page, and the history files come from this site, not from a rate service.',
+        a: 'Yes, after the page has loaded once, with the rates of that day. A history chart that you have not opened yet needs a connection.',
       },
     ],
     related: ['crypto-converter', 'inflation-calculator', 'percentage-calculator'],
@@ -50,15 +50,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How current are the prices?',
-        a: 'They are daily prices. The site downloads one price per coin each day, so the converter shows the price of the date above the result, not a live market price.',
+        a: 'The site downloads one price per coin each day. The converter shows the price of the date next to the result, not a live market price.',
       },
       {
         q: 'How is a coin converted to euros or pounds?',
-        a: 'The coin price is in US dollars. The converter multiplies it by the ECB reference rate between the dollar and the other currency.',
+        a: 'The coin price is in US dollars. The converter multiplies it by the ECB reference rate between the dollar and your currency.',
       },
       {
         q: 'Why does the history start in March 2024?',
-        a: 'The public-domain price source has daily snapshots from 2 March 2024. A day with no snapshot, or with a price that is clearly wrong, is left out of the chart.',
+        a: 'The public-domain price source has daily snapshots from March 2, 2024. The chart leaves out days with no snapshot or a clearly wrong price.',
       },
     ],
     related: ['currency-converter', 'compound-interest-calculator', 'roi-calculator'],
@@ -76,11 +76,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What are these rates?',
-        a: 'National averages from the Freddie Mac Primary Mortgage Market Survey. They are the average rates on conventional, conforming, fully amortising home purchase loans for borrowers with a 20% down payment and excellent credit.',
+        a: 'National averages from the Freddie Mac Primary Mortgage Market Survey, for conventional, conforming, fully amortizing home purchase loans to borrowers with a 20% down payment and excellent credit.',
       },
       {
         q: 'When are they updated?',
-        a: 'Freddie Mac publishes the survey each Thursday at noon US Eastern time. The site downloads it on Thursday afternoon.',
+        a: 'Freddie Mac publishes the survey each Thursday at noon US Eastern time, and the site downloads it that afternoon.',
       },
       {
         q: 'Will my rate be the same?',
@@ -102,19 +102,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What data does the calculator use?',
-        a: 'The monthly S&P Composite index, dividends and US consumer prices compiled by economist Robert J. Shiller, from January 1871. Dividends are reinvested each month at that month’s price.',
+        a: 'The monthly S&P Composite index, dividends and US consumer prices from January 1871, compiled by economist Robert J. Shiller. Dividends are reinvested each month at that month’s price.',
       },
       {
         q: 'What is the real return?',
-        a: 'The return after inflation. The calculator divides each value by the consumer price index of its month, so the result is in money of the end month.',
+        a: 'The return after inflation. The calculator adjusts each value with the consumer price index, so the result is in money of the start month.',
       },
       {
         q: 'Are fees and taxes included?',
-        a: 'No. The figures are for the index itself, before fund fees, trading costs and taxes on dividends and gains.',
+        a: 'No. The figures are for the index, before fund fees, trading costs and taxes.',
       },
       {
         q: 'Why does the data end before this month?',
-        a: 'Total return needs the dividend of each month, and the public-domain data set has dividends only up to the month shown under the calculator.',
+        a: 'Total return needs the dividend of each month. The public-domain data set has dividends only up to the month shown under the calculator.',
       },
     ],
     related: ['compound-interest-calculator', 'inflation-calculator', 'retirement-calculator', 'roi-calculator'],
@@ -133,15 +133,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does this page see my IP address?',
-        a: 'No. A static page cannot read your address, and this one does not try. Type or paste the address you want to look up.',
+        a: 'No, a static page cannot read your address. Type or paste the address you want to look up.',
       },
       {
         q: 'What is an ASN?',
-        a: 'An autonomous system number identifies a network that routes its own IP ranges on the internet, for example an internet provider, a cloud or a large company. The lookup shows which network announces the range that contains the address.',
+        a: 'An autonomous system number identifies a network that routes its own IP ranges on the internet, such as an internet provider, a cloud or a large company.',
       },
       {
         q: 'How does the lookup work without a server?',
-        a: 'The routing table is split into small files on this site. The page loads only the file that covers your address and searches it in your browser.',
+        a: 'The routing table is split into small files on this site. Your browser loads only the file that covers your address and searches it.',
       },
       {
         q: 'Is the country the location of the user?',
@@ -163,11 +163,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which providers are included?',
-        a: 'Amazon Web Services, Microsoft Azure, Google Cloud and other Google ranges, Oracle Cloud, Cloudflare, Fastly, DigitalOcean, Akamai Cloud (Linode) and Vultr. Each publishes its ranges for firewall rules.',
+        a: 'Amazon Web Services, Microsoft Azure, Google Cloud and other Google ranges, Oracle Cloud, Cloudflare, Fastly, DigitalOcean, Akamai Cloud (Linode) and Vultr.',
       },
       {
         q: 'Why does one address show more than one service?',
-        a: 'Providers publish ranges that overlap. A block can belong to a whole region and also to one service in it, so the lookup lists each published entry that contains the address.',
+        a: 'Provider ranges overlap. A block can belong to a whole region and also to one service in it, so the lookup lists each published entry that contains the address.',
       },
       {
         q: 'Can I check a CIDR range?',
@@ -189,15 +189,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which part of the MAC address identifies the vendor?',
-        a: 'The first 24 bits (6 hex digits) for a large block (MA-L, the old OUI), the first 28 bits for a medium block (MA-M) or the first 36 bits for a small block (MA-S). The lookup tries the longest match first.',
+        a: 'The first 24 bits (6 hex digits) for a large block (MA-L, the old OUI), 28 bits for a medium block (MA-M) or 36 bits for a small block (MA-S). The lookup tries the longest match first.',
       },
       {
         q: 'Why is there no vendor for my address?',
-        a: 'If the second hex digit is 2, 6, A or E, the address is locally administered. Phones and computers make such random addresses for privacy, so no vendor owns them.',
+        a: 'If the second hex digit is 2, 6, A or E, the address is locally administered. Phones and computers use such random addresses for privacy, so they belong to no vendor.',
       },
       {
         q: 'Which formats can I paste?',
-        a: 'Any common one: 00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E or plain hex. Paste several addresses, one per line, to look them all up.',
+        a: '00:1A:2B:3C:4D:5E, 00-1A-2B-3C-4D-5E, 001A.2B3C.4D5E or plain hex. Paste several addresses, one per line, to look them all up.',
       },
     ],
     related: ['ip-address-lookup', 'port-number-lookup', 'random-string-generator'],
@@ -215,15 +215,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What are well-known, registered and dynamic ports?',
-        a: 'Ports 0 to 1023 are system or well-known ports, 1024 to 49151 are registered ports, and 49152 to 65535 are dynamic or private ports that systems use for short-lived connections.',
+        a: 'Ports 0 to 1023 are system (well-known) ports and 1024 to 49151 are registered ports. Ports 49152 to 65535 are dynamic or private ports that systems use for short-lived connections.',
       },
       {
         q: 'Is a program on this port the registered service?',
-        a: 'Not always. The registry records which service asked for a port. Any program can listen on any port, and many programs use unregistered ports.',
+        a: 'Not always. The registry records which service asked for a port, but any program can listen on any port.',
       },
       {
         q: 'Why does one port have several names?',
-        a: 'The registry can list several services, or one service under several names, for the same number and for different transport protocols.',
+        a: 'The registry can list several services, or one service under several names, for the same number. TCP and UDP can also have different entries.',
       },
     ],
     related: ['ip-address-lookup', 'mac-address-lookup', 'subnet-calculator'],
@@ -245,7 +245,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What do the TLD types mean?',
-        a: 'Generic TLDs such as .com and .app are open or brand domains. Country code TLDs are two letters (or an internationalised name) for a country or territory. Sponsored TLDs serve a community, and .arpa is for internet infrastructure.',
+        a: 'Generic TLDs such as .com and .app are open or brand domains. Country code TLDs are two letters (or an internationalized name) for a country or territory. Sponsored TLDs serve one community, and .arpa is for internet infrastructure.',
       },
       {
         q: 'What is a private public suffix?',
@@ -267,15 +267,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How does the page know my browser version?',
-        a: 'It reads the user agent and, where the browser has it, the User-Agent Client Hints API. Both are local browser features, so nothing is sent.',
+        a: 'It reads the user agent and, where the browser has it, the User-Agent Client Hints API.',
       },
       {
         q: 'Why does Chrome show a version that ends in .0.0.0?',
-        a: 'Chrome and Edge reduce the user agent string to the major version. Where the browser offers the full version through Client Hints, the page shows it.',
+        a: 'Chrome and Edge reduce the user agent string to the major version. The page shows the full version when the browser gives it through Client Hints.',
       },
       {
         q: 'How do I update my browser?',
-        a: 'Chrome, Edge and Firefox update in the background; open their About page to start an update now. Safari updates with macOS or iOS in Software Update.',
+        a: 'Chrome, Edge and Firefox update in the background. Open their About page to start an update now. Safari updates with macOS or iOS in Software Update.',
       },
     ],
     related: ['end-of-life-checker', 'screen-size-calculator'],
@@ -293,7 +293,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between active support and security support?',
-        a: 'During active support a version gets bug fixes and small improvements. After that, many projects give security fixes only, until the end-of-life date. After end of life there are no more fixes.',
+        a: 'During active support a version gets bug fixes and small improvements. After that, many projects give security fixes only, until the end-of-life date, when all fixes stop.',
       },
       {
         q: 'Where do the dates come from?',
@@ -301,7 +301,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What does LTS mean?',
-        a: 'Long-term support: a version that the project promises to support for longer than its other versions, for example even-numbered Node.js releases and Ubuntu .04 releases of even years.',
+        a: 'Long-term support: a version with a longer support period than the others, such as even-numbered Node.js releases and the Ubuntu .04 releases of even years.',
       },
     ],
     related: ['browser-version-checker', 'date-difference-calculator', 'json-formatter'],
@@ -319,7 +319,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between IATA and ICAO codes?',
-        a: 'IATA codes have three letters and appear on tickets and bag tags (LHR). ICAO codes have four letters, are used by pilots and air traffic control, and start with a region letter (EGLL).',
+        a: 'IATA codes have three letters and appear on tickets and bag tags (LHR). ICAO codes have four letters, start with a region letter and are used by pilots and air traffic control (EGLL).',
       },
       {
         q: 'Which airports are included?',
@@ -327,7 +327,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why does a city have more than one code?',
-        a: 'Cities with several airports often have a metropolitan code too (LON for London). This list has the airports themselves.',
+        a: 'Cities with several airports often have a metropolitan code too, such as LON for London. This list has only the codes of the airports themselves.',
       },
     ],
     related: ['flight-distance-calculator', 'timezone-converter', 'length-converter'],
@@ -338,22 +338,22 @@ export const tools: Tool[] = [
     title: 'Flight Distance Calculator',
     h1: 'Flight distance calculator between airports',
     description:
-      'Flight distance calculator: the great-circle distance between two airports in kilometres, miles and nautical miles, drawn as an arc on a world map.',
+      'Flight distance calculator: the great-circle distance between two airports in kilometers, miles and nautical miles, drawn as an arc on a world map.',
     keywords: ['distance between airports', 'flight miles calculator', 'great circle distance', 'how far is the flight', 'air distance calculator', 'flight time estimate'],
     category: 'reference',
     icon: 'Plane',
     faqs: [
       {
         q: 'What is great-circle distance?',
-        a: 'The shortest distance between two points on the surface of a sphere. Flights follow a route close to it, which is why a flight from Europe to the US west coast passes over Greenland.',
+        a: 'The shortest distance between two points on the surface of a sphere. Flights follow a route close to it, so a flight from Europe to the US west coast passes over Greenland.',
       },
       {
         q: 'How accurate is it?',
-        a: 'The haversine formula on a sphere with the mean Earth radius (6,371 km) is within about 0.5% of the distance on the true ellipsoid. The flown distance is longer because of air routes, winds and holding.',
+        a: 'The haversine formula with the mean Earth radius (6,371 km) is within about 0.5% of the distance on the true ellipsoid. The flown distance is longer because of air routes, winds and holding.',
       },
       {
         q: 'How is the flight time estimated?',
-        a: 'At an average speed of 800 km/h plus 30 minutes for taxi, climb and descent. Real schedules depend on the aircraft, the wind and the route.',
+        a: 'At an average speed of 800 km/h plus 30 minutes for taxi, climb and descent. Real times depend on the aircraft, the wind and the route.',
       },
     ],
     related: ['airport-code-lookup', 'length-converter', 'timezone-converter'],
@@ -371,15 +371,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Where do the names and keywords come from?',
-        a: 'Names come from the Unicode emoji data and keywords from the English annotations of the Unicode CLDR project, the same data many phone keyboards use.',
+        a: 'Names come from the Unicode emoji data. Keywords come from the English annotations of the Unicode CLDR project.',
       },
       {
         q: 'Why does an emoji look different on another device?',
-        a: 'Unicode defines the character and its meaning; each system draws it with its own font. A new emoji can show as a box on a system that has no font for it yet.',
+        a: 'Unicode defines the character, and each system draws it with its own font. A new emoji can show as a box on a system whose font does not have it yet.',
       },
       {
         q: 'Are skin tone variants included?',
-        a: 'The list shows each emoji once, in its default form. Most keyboards let you pick a skin tone after you insert it.',
+        a: 'No. The list shows each emoji once, in its default form. Most keyboards let you pick a skin tone.',
       },
     ],
     related: ['unicode-character-lookup', 'character-counter', 'ascii-table'],
@@ -401,11 +401,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why do some characters have names like CJK UNIFIED IDEOGRAPH-4E2D?',
-        a: 'Unicode names large sets of characters, such as Chinese ideographs and Korean syllables, by a rule from their code point instead of one by one.',
+        a: 'Unicode names large sets of characters, such as Chinese ideographs and Korean syllables, by a rule from their code point.',
       },
       {
         q: 'What is the difference between UTF-8 and UTF-16?',
-        a: 'Both encode the same code points. UTF-8 uses 1 to 4 bytes per character and is the web default. UTF-16 uses 2 or 4 bytes and is how JavaScript stores strings.',
+        a: 'Both encode the same code points. UTF-8 uses 1 to 4 bytes per character and is the web default. UTF-16 uses 2 or 4 bytes, and JavaScript strings use it.',
       },
     ],
     related: ['emoji-search', 'ascii-table', 'character-counter', 'url-encoder-decoder'],
@@ -423,15 +423,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is a period life table?',
-        a: 'A table of the death rates at each age in one year, here from the US Social Security Administration. Life expectancy from it assumes that those rates stay the same for the rest of your life.',
+        a: 'A table of the death rates at each age in one year, here from the US Social Security Administration. It assumes that those rates stay the same for the rest of your life.',
       },
       {
         q: 'Why is my expected age higher than the life expectancy at birth?',
-        a: 'Because you have already lived to your age. The table counts only the people who reached it, so the expected age at death goes up as you get older.',
+        a: 'The table counts only the people who reached your age, so the expected age at death goes up as you get older.',
       },
       {
         q: 'Does it account for health or lifestyle?',
-        a: 'No. The table is an average for the whole US population of one sex. Smoking, health, income and other factors change individual risk a lot.',
+        a: 'No. The table is an average for everyone of one sex in the US. Smoking, health, income and other factors change individual risk a lot.',
       },
     ],
     related: ['age-calculator', 'bmi-calculator', 'retirement-calculator'],
@@ -449,11 +449,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Where does the data come from?',
-        a: 'From the US Social Security Administration, which counts the first names on applications for Social Security cards for babies born in the US. SSA adds each year in May.',
+        a: 'From the US Social Security Administration, which counts the first names on applications for Social Security cards for babies born in the US. It adds each year in May.',
       },
       {
         q: 'Why is my name not found?',
-        a: 'The tool includes the names that reached the top 1,000 for boys or girls in at least one year since 1880. SSA itself lists only names given to at least 5 babies of one sex in a year.',
+        a: 'The tool has only names that reached the top 1,000 for boys or girls in at least one year since 1880.',
       },
       {
         q: 'Are different spellings counted together?',
@@ -475,15 +475,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What does the percentile mean?',
-        a: 'The percentage of children of the same age and sex in the reference population with a smaller measurement. At the 75th percentile, 75 of 100 children measure less.',
+        a: 'The percentage of children of the same age and sex in the reference population who measure less. At the 75th percentile, 75 of 100 children measure less.',
       },
       {
         q: 'Which charts are used?',
-        a: 'The 2000 CDC growth charts: weight, length and head circumference from birth to 36 months, and weight, stature and BMI from 2 to 20 years. The CDC recommends the WHO charts for children under 2 in the US; a doctor may use those.',
+        a: 'The 2000 CDC growth charts: weight, length and head circumference from birth to 36 months, and weight, stature and BMI from 2 to 20 years. For children under 2 in the US, the CDC recommends the WHO charts, and a doctor may use those.',
       },
       {
         q: 'Is a low or high percentile a problem?',
-        a: 'Not by itself. Doctors look at how a child follows a curve over time. A sudden change across percentile lines is a reason to ask a doctor.',
+        a: 'Not by itself. Doctors look at how a child follows a curve over time. Ask a doctor about a sudden change across percentile lines.',
       },
     ],
     related: ['bmi-calculator', 'age-calculator', 'life-expectancy-calculator'],

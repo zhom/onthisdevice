@@ -10,7 +10,7 @@ import FaviconGenerator from '@/components/tools/generators/FaviconGenerator.tsx
     <h2>How to generate a favicon pack</h2>
     <ol>
       <li>Drop in a square image. An SVG or a PNG of 512 px or more gives the best results.</li>
-      <li>Add a background colour if your logo is transparent. iOS paints transparency black on the home screen, so a solid background is usually better.</li>
+      <li>Add a background color if your logo is transparent. iOS paints transparency black on the home screen, so a solid background is usually better.</li>
       <li>Add a little padding if the mark is dense; about 10% keeps a wordmark from touching the edges.</li>
       <li>Check the real-size previews. If the 16 px version is a smudge, the mark has too much detail for a browser tab.</li>
       <li>Download the ZIP, unpack it into your site root, and paste the HTML snippet into your <code>&lt;head&gt;</code>.</li>
@@ -41,7 +41,7 @@ import FaviconGenerator from '@/components/tools/generators/FaviconGenerator.tsx
           <tr><td><code>apple-touch-icon.png</code></td><td>180</td><td>iOS and iPadOS “Add to Home Screen”</td></tr>
           <tr><td><code>android-chrome-192x192.png</code></td><td>192</td><td>Android home screen</td></tr>
           <tr><td><code>android-chrome-512x512.png</code></td><td>512</td><td>Android splash screen and PWA install dialog</td></tr>
-          <tr><td><code>site.webmanifest</code></td><td>n/a</td><td>PWA name, icons, theme colour, install behaviour</td></tr>
+          <tr><td><code>site.webmanifest</code></td><td>n/a</td><td>PWA name, icons, theme color, install behavior</td></tr>
         </tbody>
       </table>
     </div>
@@ -68,7 +68,7 @@ import FaviconGenerator from '@/components/tools/generators/FaviconGenerator.tsx
     <p>
       ICO is a container, not an image format. It starts with a six-byte ICONDIR header (two reserved bytes,
       a type field of 1 for icons, and a count), followed by one sixteen-byte directory entry per image. Each
-      entry records the width and height as single bytes (0 means 256), the colour depth, the payload length
+      entry records the width and height as single bytes (0 means 256), the color depth, the payload length
       and the byte offset where the payload starts. The payloads follow, one after another.
     </p>
     <p>
@@ -86,9 +86,9 @@ import FaviconGenerator from '@/components/tools/generators/FaviconGenerator.tsx
     <ul>
       <li>Drop the wordmark. Use the symbol, or one initial. Text of more than about four characters is illegible at 16 px.</li>
       <li>Make the strokes thicker. A hairline that looks elegant at 512 px disappears at 16.</li>
-      <li>Increase the contrast. Subtle tonal differences merge into one grey when the image is a few pixels.</li>
+      <li>Increase the contrast. Subtle tonal differences merge into one gray when the image is a few pixels.</li>
       <li>Test on both themes. A dark navy mark disappears against dark browser chrome. If yours does, add a second SVG favicon with a <code>prefers-color-scheme</code> media query in it.</li>
-      <li>Keep the silhouette distinctive. At tab size, people recognise shape and colour, never detail.</li>
+      <li>Keep the silhouette distinctive. At tab size, people recognize shape and color, never detail.</li>
     </ul>
 
     <h2>Why your new favicon is not showing</h2>

@@ -214,7 +214,7 @@ export default function BabyNamePopularity() {
       ) : null}
 
       <SourceNote meta={D.meta}>
-        Names given to at least 5 babies of one sex in a year, {D.first} to {D.last}; this tool has every name that reached the top 1,000.
+        The tool has every name that reached the top 1,000 in a year from {D.first} to {D.last}.
       </SourceNote>
     </div>
   )

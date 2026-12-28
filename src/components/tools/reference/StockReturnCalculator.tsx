@@ -182,14 +182,14 @@ export default function StockReturnCalculator() {
               formatX={(v) => formatMonth(monthToYm(calc.i0 + Math.round((v - start) * 12)))}
               xTicks={numberTicks}
               ariaLabel={`Growth of ${usd(lump)} from ${start} to ${to}`}
-              summary={`With dividends reinvested the investment ended at ${usd(calc.end)}; on price alone it would be ${usd(calc.endPrice)}. In money of ${start} the end value is ${usd(calc.endReal)}.`}
+              summary={`With dividends reinvested the investment ended at ${usd(calc.end)}. On price alone it would be ${usd(calc.endPrice)}. In money of ${start} the end value is ${usd(calc.endReal)}.`}
             />
           </ToolPanel>
         </>
       ) : null}
 
       <SourceNote meta={S.meta}>
-        Monthly data from {formatMonth(S.start)} to {formatMonth(S.end)}; prices are monthly averages of daily closes.
+        Monthly data from {formatMonth(S.start)} to {formatMonth(S.end)}. Prices are monthly averages of daily closes.
       </SourceNote>
     </div>
   )

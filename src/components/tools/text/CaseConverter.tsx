@@ -34,7 +34,7 @@ const CASES: CaseDef[] = [
   {
     id: 'upper',
     label: 'UPPER CASE',
-    description: 'Every letter capitalised.',
+    description: 'Every letter capitalized.',
     transform: (line) => line.toUpperCase(),
   },
   {
@@ -51,14 +51,14 @@ const CASES: CaseDef[] = [
   },
   {
     id: 'capitalized',
-    label: 'Capitalised Each Word',
-    description: 'Every word capitalised, with no small-word exceptions.',
+    label: 'Capitalized Each Word',
+    description: 'Every word capitalized, with no small-word exceptions.',
     transform: (line) => line.toLowerCase().replace(/(^|[\s"'([{])(\p{L})/gu, (_m, pre: string, c: string) => pre + c.toUpperCase()),
   },
   {
     id: 'sentence',
     label: 'Sentence case',
-    description: 'First letter of each sentence capitalised, the rest lowercase.',
+    description: 'First letter of each sentence capitalized, the rest lowercase.',
     transform: (line) => toSentenceCase(line),
   },
   {
@@ -70,7 +70,7 @@ const CASES: CaseDef[] = [
   {
     id: 'pascal',
     label: 'PascalCase',
-    description: 'Joined words, every one capitalised. Class names, React components.',
+    description: 'Joined words, every one capitalized. Class names, React components.',
     transform: (line) => toPascalCase(line),
   },
   {

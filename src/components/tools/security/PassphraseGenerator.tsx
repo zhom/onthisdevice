@@ -44,7 +44,7 @@ type CaseId = 'lower' | 'title' | 'upper'
 
 const CASES: { value: CaseId; label: string; title: string }[] = [
   { value: 'lower', label: 'lowercase', title: 'correct horse battery' },
-  { value: 'title', label: 'Capitalised', title: 'Correct Horse Battery' },
+  { value: 'title', label: 'Capitalized', title: 'Correct Horse Battery' },
   { value: 'upper', label: 'UPPERCASE', title: 'CORRECT HORSE BATTERY' },
 ]
 
@@ -180,7 +180,7 @@ export default function PassphraseGenerator() {
         </div>
 
         <Formula
-          caption="Every word is an independent uniform draw, so the bits add up. Capitalisation adds no bits, because it is a rule and has no random choice."
+          caption="Every word is an independent uniform draw, so the bits add up. Capitalization adds no bits, because it is a rule and has no random choice."
         >
           {`${BITS_PER_WORD.toFixed(2)} bits/word × ${wordCount} words${extras.length > 0 ? ` + ${extras.join(' + ')}` : ''} = ${bits.toFixed(2)} bits`}
         </Formula>
@@ -223,9 +223,9 @@ export default function PassphraseGenerator() {
           </div>
         </Field>
 
-        <Field label="Capitalisation">
+        <Field label="Capitalization">
           <Segmented
-            label="Capitalisation"
+            label="Capitalization"
             value={caseMode}
             options={CASES}
             onChange={setCaseMode}

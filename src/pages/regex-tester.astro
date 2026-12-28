@@ -10,15 +10,15 @@ import RegexTester from '@/components/tools/dev/RegexTester.tsx'
     <ol>
       <li>Type the pattern without slashes around it. The regex tester passes it directly to <code>new RegExp()</code>.</li>
       <li>Tick the flags you need. <code>g</code> is on by default, because without it only the first match is found.</li>
-      <li>Paste the text to match against. Matches are highlighted as you type, in alternating colours so adjacent matches stay separate.</li>
+      <li>Paste the text to match against. Matches are highlighted as you type, in alternating colors so adjacent matches stay separate.</li>
       <li>Read the match table for exact positions and each captured group, numbered and named.</li>
       <li>Turn on the replace preview to see the result of <code>String.replace</code> with your replacement string.</li>
     </ol>
 
-    <h2>Which regex flavour this is</h2>
+    <h2>Which regex flavor this is</h2>
     <p>
-      The tester uses the JavaScript (ECMAScript) engine in your browser. The behaviour you see is the
-      behaviour of your front-end code, your Node service and your JSON schema validator, including where
+      The tester uses the JavaScript (ECMAScript) engine in your browser. The behavior you see is the
+      behavior of your front-end code, your Node service and your JSON schema validator, including where
       JavaScript differs from PCRE. JavaScript has no atomic groups, no possessive quantifiers, no recursion
       and no <code>\A</code> or <code>\z</code> anchors. Its lookbehind can have variable length, which most
       other engines do not allow.
@@ -58,7 +58,7 @@ import RegexTester from '@/components/tools/dev/RegexTester.tsx'
         <tr><td><code>m</code></td><td>multiline</td><td><code>^</code> and <code>$</code> match at each line break, not only at the ends of the string</td></tr>
         <tr><td><code>s</code></td><td>dotAll</td><td><code>.</code> also matches newlines</td></tr>
         <tr><td><code>u</code></td><td>unicode</td><td>Treat the pattern as code points; required for <code>\p&#123;…&#125;</code> property escapes and correct handling of astral characters</td></tr>
-        <tr><td><code>y</code></td><td>sticky</td><td>Match only at <code>lastIndex</code>; useful for tokenisers, and finds far fewer matches than <code>g</code></td></tr>
+        <tr><td><code>y</code></td><td>sticky</td><td>Match only at <code>lastIndex</code>; useful for tokenizers, and finds far fewer matches than <code>g</code></td></tr>
       </tbody>
     </table>
     </div>

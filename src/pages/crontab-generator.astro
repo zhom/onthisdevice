@@ -27,7 +27,7 @@ import DevEncodeCrontab from '@/components/tools/dev/DevEncodeCrontab.tsx'
       Friday: about 60 times a year, not once or twice.
     </p>
     <p>
-      This is documented behaviour from Vixie cron, and it surprises almost everyone. If you need an
+      This is documented behavior from Vixie cron, and it surprises almost everyone. If you need an
       AND, schedule the broader condition and test the narrower one in the command:
       <code>0 0 13 * * [ "$(date +\%u)" = 5 ] &amp;&amp; /path/to/job</code>. The description above
       the builder shows which rule applies to your expression.

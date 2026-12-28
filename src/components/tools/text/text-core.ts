@@ -14,7 +14,7 @@ import { nextFrame } from '@/lib/utils'
 export class Cancelled extends Error {
   constructor() {
     super('cancelled')
-    this.name = 'Cancelled'
+    this.name = 'Canceled'
   }
 }
 

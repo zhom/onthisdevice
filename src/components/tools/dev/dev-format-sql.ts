@@ -890,7 +890,7 @@ export function minifySql(input: string, options: SqlMinifyOptions): SqlMinifyRe
 export const SQL_SAMPLE = `-- Quarterly revenue by account manager
 with recent as (
 select o.id, o.account_id, o.total_cents, o.created_at from orders o
-where o.created_at >= date_trunc('quarter', current_date) and o.status <> 'cancelled')
+where o.created_at >= date_trunc('quarter', current_date) and o.status <> 'canceled')
 select u.full_name as account_manager, count(distinct r.account_id) as accounts,
 sum(r.total_cents)/100.0 as revenue, case when sum(r.total_cents) > 5000000 then 'tier-1' else 'tier-2' end as tier
 from recent r inner join accounts a on a.id = r.account_id

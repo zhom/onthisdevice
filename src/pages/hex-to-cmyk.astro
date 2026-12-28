@@ -9,7 +9,7 @@ import DevFormatColor from '@/components/tools/dev/DevFormatColor.tsx'
     <h2>The HEX to CMYK formula and its limits</h2>
     <p>
       This is the naive, device-independent HEX to CMYK conversion. Design software uses the same
-      arithmetic when colour management is off.
+      arithmetic when color management is off.
     </p>
     <pre><code>#2563eb → r=0.145 g=0.388 b=0.922 (normalised)
 
@@ -20,7 +20,7 @@ Y = (1 - b - K) / (1 - K)   = 0.000 → 0%
 
 cmyk(84.4%, 57.7%, 0%, 7.8%)</code></pre>
     <p>
-      The formula does not know the paper, the ink set, the press, the dot gain or the colour profile. A
+      The formula does not know the paper, the ink set, the press, the dot gain or the color profile. A
       real conversion is a lookup through an ICC profile that encodes all of those. Use these numbers as
       a start point and an approximation, not as artwork values.
     </p>
@@ -33,19 +33,19 @@ cmyk(84.4%, 57.7%, 0%, 7.8%)</code></pre>
       &ldquo;key&rdquo;) and subtracted from the other three. That is why the formula computes K first.
     </p>
     <p>
-      For body text, use 100% K only. Four-colour black on small text shows registration fringes if the
-      plates are a fraction of a millimetre out.
+      For body text, use 100% K only. Four-color black on small text shows registration fringes if the
+      plates are a fraction of a millimeter out.
     </p>
 
-    <h2>Out-of-gamut colours</h2>
+    <h2>Out-of-gamut colors</h2>
     <p>
-      sRGB and CMYK cover different regions of visible colour. sRGB includes bright saturated cyans,
-      greens, oranges and pure blues that no ink combination can print. Those colours are &ldquo;out of
-      gamut&rdquo;: the conversion returns the closest printable colour, which is duller and often has a
+      sRGB and CMYK cover different regions of visible color. sRGB includes bright saturated cyans,
+      greens, oranges and pure blues that no ink combination can print. Those colors are &ldquo;out of
+      gamut&rdquo;: the conversion returns the closest printable color, which is duller and often has a
       different hue.
     </p>
     <table>
-      <thead><tr><th>Screen colour</th><th>What happens in print</th></tr></thead>
+      <thead><tr><th>Screen color</th><th>What happens in print</th></tr></thead>
       <tbody>
         <tr><td>Vivid RGB blue <code>#0000ff</code></td><td>Comes out noticeably purple</td></tr>
         <tr><td>Bright green <code>#00ff00</code></td><td>Loses most of its intensity</td></tr>
@@ -71,8 +71,8 @@ cmyk(84.4%, 57.7%, 0%, 7.8%)</code></pre>
       Ask the printer first, because the answer varies. Most commercial printers prefer a PDF/X file with
       a declared output intent, and do the conversion with the correct profile. That gives a better
       result than a conversion with no profile. Use these numbers to set expectations, to match a brand
-      colour approximately, and to fill in a form field that requires CMYK. For brand colours that must
-      be exact across media, use a spot colour (Pantone).
+      color approximately, and to fill in a form field that requires CMYK. For brand colors that must
+      be exact across media, use a spot color (Pantone).
     </p>
   </Fragment>
 </ToolLayout>

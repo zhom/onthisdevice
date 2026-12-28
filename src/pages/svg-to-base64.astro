@@ -54,14 +54,14 @@ import DevEncodeFileBase64 from '@/components/tools/dev/DevEncodeFileBase64.tsx'
       </li>
       <li>
         Use <code>mask-image</code> in place of <code>background-image</code>, with a solid
-        <code>background-color</code> behind it. The mask gives the shape and CSS gives the colour.
+        <code>background-color</code> behind it. The mask gives the shape and CSS gives the color.
       </li>
       <li>
-        Generate one data URI per colour at build time. This is crude but works for two or three states.
+        Generate one data URI per color at build time. This is crude but works for two or three states.
       </li>
     </ol>
 
-    <h2>Sanitise before you inline</h2>
+    <h2>Sanitize before you inline</h2>
     <p>
       An SVG is executable markup: it can contain <code>&lt;script&gt;</code>, event handlers and external
       references. A data URI in <code>background-image</code> renders in a restricted mode where scripts do

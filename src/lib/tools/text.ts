@@ -121,12 +121,12 @@ export const tools: Tool[] = [
     accepts: ['txt', 'md'],
     faqs: [
       {
-        q: 'What is the difference between Title Case and Capitalise Each Word?',
-        a: 'Title Case follows editorial style: articles, conjunctions and short prepositions such as "a", "of" and "the" stay lowercase unless they open or close the line. Capitalise Each Word capitalises everything, which is what you want for names and menu labels.',
+        q: 'What is the difference between Title Case and Capitalize Each Word?',
+        a: 'Title Case follows editorial style: articles, conjunctions and short prepositions such as "a", "of" and "the" stay lowercase unless they open or close the line. Capitalize Each Word capitalizes everything, which is what you want for names and menu labels.',
       },
       {
         q: 'Are acronyms preserved?',
-        a: 'Yes. Title Case and Capitalise Each Word leave a fully uppercase word of two or more letters, such as NASA, API or PDF, as it is. NASA does not become "Nasa".',
+        a: 'Yes. Title Case and Capitalize Each Word leave a fully uppercase word of two or more letters, such as NASA, API or PDF, as it is. NASA does not become "Nasa".',
       },
       {
         q: 'How does it handle multi-line input?',
@@ -300,7 +300,7 @@ export const tools: Tool[] = [
         a: 'Wrap part of your pattern in parentheses, then reference it in the replacement with $1, $2 and so on. For example, matching "Invoice (\\d+)" and replacing with "INV-$1" turns "Invoice 1042" into "INV-1042". Named groups work too, via $<name>.',
       },
       {
-        q: 'Which regex flavour is supported?',
+        q: 'Which regex flavor is supported?',
         a: 'JavaScript regular expressions, including lookahead, lookbehind, named groups and Unicode property escapes such as \\p{L}. Global matching is always on; case-insensitivity, multiline anchors and dot-matches-newline are toggles.',
       },
       {

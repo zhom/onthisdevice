@@ -6,6 +6,7 @@ import { ErrorNote } from '@/components/shared/ErrorNote'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import macData from '@/data/mac-vendors.json'
 import type { DataMeta } from './data'
+import { countOf } from '@/lib/i18n/count'
 import { loadJson } from './data'
 import { BitGrid } from './BitGrid'
 import { blockName, candidates, formatMac, macBits, parseMac } from './mac'
@@ -26,11 +27,12 @@ interface Row {
   country: string
   prefix: string
   note: string
+  local: boolean
 }
 
 async function lookup(line: string): Promise<Row> {
   const mac = parseMac(line)
-  if (!mac) return { input: line, hex: null, vendor: '', country: '', prefix: '', note: 'Not a MAC address' }
+  if (!mac) return { input: line, hex: null, vendor: '', country: '', prefix: '', note: 'Not a MAC address', local: false }
   const { shard, prefixes } = candidates(mac)
   let table: Record<string, [string, string]> = {}
   try {
@@ -50,6 +52,7 @@ async function lookup(line: string): Promise<Row> {
     country: hit ? table[hit][1] : '',
     prefix: hit ?? '',
     note: notes.join('. '),
+    local: mac.local,
   }
 }
 
@@ -108,7 +111,7 @@ export default function MacAddressLookup() {
           <div role="status" aria-live="polite" className="space-y-1">
             <p className="text-sm text-muted-foreground">{formatMac(first.hex)} was made by</p>
             <p key={first.prefix} className="reveal text-[1.75rem] leading-tight font-[740] break-words sm:text-[2.25rem]">
-              {first.vendor || (first.note.startsWith('Locally') ? 'No vendor (local address)' : 'Unknown vendor')}
+              {first.vendor || (first.local ? 'No vendor (local address)' : 'Unknown vendor')}
             </p>
             <p className="text-sm text-muted-foreground">
               {first.vendor ? `${first.country ? `${regions.of(first.country) ?? first.country} · ` : ''}${blockName(first.prefix.length)} ${formatMac(first.prefix)}` : first.note}
@@ -123,7 +126,7 @@ export default function MacAddressLookup() {
       ) : null}
 
       {rows.length > 1 ? (
-        <ToolPanel title={`${rows.length} addresses`}>
+        <ToolPanel title={countOf(rows.length, 'address', 'addresses')}>
           <div className="overflow-x-auto" role="status" aria-live="polite">
             <table className="w-full min-w-[520px] text-sm">
               <thead>

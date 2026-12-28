@@ -3,7 +3,7 @@ import { def } from './types'
 
 const DATA: Section = {
   h: 'The word data',
-  p: ['The words, pronunciations, meanings and quotes are open datasets stored on this site: an English word list ranked by frequency, the CMU Pronouncing Dictionary, Open English WordNet 2023 and two public quote collections. The page downloads them once and searches them on your device, so it also works offline. Sources and licences are in /licenses/data.txt.'],
+  p: ['The words, pronunciations, meanings and quotes are open datasets stored on this site: an English word list ranked by frequency, the CMU Pronouncing Dictionary, Open English WordNet 2023 and two public quote collections. The page downloads them once and searches them on your device, so it also works offline. Sources and licenses are in /licenses/data.txt.'],
 }
 
 const SOLVER: Section = {
@@ -216,7 +216,7 @@ export const WORD_DEFS: Def[] = [
     icon: 'Quote',
     family: 'words',
     faqs: [
-      { q: 'Where do the quotes come from?', a: 'From two open quote collections published on Hugging Face under the MIT and CC BY 4.0 licences.' },
+      { q: 'Where do the quotes come from?', a: 'From two open quote collections published on Hugging Face under the MIT and CC BY 4.0 licenses.' },
       { q: 'Are the attributions correct?', a: 'They are as the collections give them. Famous lines are often misattributed, so check the original source before you cite one.' },
       { q: 'Can I search by topic?', a: 'Yes. Choose Topic and type a tag such as love, life or courage.' },
     ],

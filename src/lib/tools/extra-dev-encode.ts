@@ -102,7 +102,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Can I still recolour the icon with CSS?',
-        a: 'Not when it is a data URI in background-image. It is then an image, so currentColor and fill rules do not reach it. To follow the text colour, put the SVG element inline in your HTML, or use mask-image.',
+        a: 'Not when it is a data URI in background-image. It is then an image, so currentColor and fill rules do not reach it. To follow the text color, put the SVG element inline in your HTML, or use mask-image.',
       },
       {
         q: 'Does the SVG get minified first?',
@@ -985,7 +985,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'My webhook signature will not match. What is wrong?',
-        a: 'Nearly always the message bytes. Sign the exact raw body, before any JSON parse and re-serialisation, with any trailing newline. Many providers also put a timestamp and a dot before the payload.',
+        a: 'Nearly always the message bytes. Sign the exact raw body, before any JSON parse and re-serialization, with any trailing newline. Many providers also put a timestamp and a dot before the payload.',
       },
       {
         q: 'Which key format should I pick?',
@@ -1047,7 +1047,7 @@ export const tools: Tool[] = [
     title: 'HOTP Generator',
     h1: 'HOTP counter-based code generator',
     description:
-      'HOTP generator for RFC 4226 counter-based one-time passwords. Step the counter by hand and resynchronise a token that drifted with a look-ahead check.',
+      'HOTP generator for RFC 4226 counter-based one-time passwords. Step the counter by hand and resynchronize a token that drifted with a look-ahead check.',
     keywords: ['hotp online', 'rfc 4226', 'counter otp', 'yubikey oath hotp'],
     category: 'security',
     icon: 'KeyRound',
@@ -1058,7 +1058,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is counter drift and how do I fix it?',
-        a: 'If a token generates codes that nobody submits, its counter gets ahead of the server. So servers accept a window of the next counters and resynchronise on a match. This page checks ten steps ahead and tells you the value to set.',
+        a: 'If a token generates codes that nobody submits, its counter gets ahead of the server. So servers accept a window of the next counters and resynchronize on a match. This page checks ten steps ahead and tells you the value to set.',
       },
       {
         q: 'Which is more secure?',
@@ -1183,7 +1183,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why convert an IP to binary at all?',
-        a: 'Subnetting is a bitwise operation. When you see the address and the mask as bit patterns, it is clear how the AND makes the network address, and you do not have to memorise it.',
+        a: 'Subnetting is a bitwise operation. When you see the address and the mask as bit patterns, it is clear how the AND makes the network address, and you do not have to memorize it.',
       },
       {
         q: 'What is the 32-bit integer form for?',

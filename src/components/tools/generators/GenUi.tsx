@@ -182,7 +182,7 @@ export function ColorField({ label, value, onChange, hint, className, trailing }
       </div>
       {invalid ? (
         <p className="text-xs text-destructive">
-          Not a colour this tool understands. Try a hex value such as <code>#2563eb</code>.
+          Not a color this tool understands. Try a hex value such as <code>#2563eb</code>.
         </p>
       ) : hint ? (
         <p className="text-xs text-pretty text-muted-foreground">{hint}</p>

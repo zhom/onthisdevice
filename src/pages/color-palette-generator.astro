@@ -9,9 +9,9 @@ import ColorPaletteGenerator from '@/components/tools/generators/ColorPaletteGen
   <Fragment slot="explainer">
     <h2>How to build a palette</h2>
     <ol>
-      <li>Start from a colour you must use: a brand colour, a photograph, an existing logo.</li>
+      <li>Start from a color you must use: a brand color, a photograph, an existing logo.</li>
       <li>Pick a harmony. Analogous and monochromatic are easy to get right; complementary and triadic need more care.</li>
-      <li>Lock the swatches you want to keep, then press regenerate. Locked colours stay, and the others change around them.</li>
+      <li>Lock the swatches you want to keep, then press regenerate. Locked colors stay, and the others change around them.</li>
       <li>Click a swatch to load its ten-step shade scale. You use these shades for hovers, borders and disabled states.</li>
       <li>Check the contrast table first, then export CSS variables, a Tailwind config or JSON.</li>
     </ol>
@@ -29,8 +29,8 @@ import ColorPaletteGenerator from '@/components/tools/generators/ColorPaletteGen
         </thead>
         <tbody>
           <tr><td>Monochromatic</td><td>One hue, varied lightness</td><td>Calm, cohesive, impossible to break</td><td>Product interfaces, dashboards, documentation</td></tr>
-          <tr><td>Analogous</td><td>Neighbours within ~60°</td><td>Harmonious with gentle variety</td><td>Editorial sites, illustration, nature themes</td></tr>
-          <tr><td>Complementary</td><td>Opposites, 180° apart</td><td>Maximum contrast, high energy</td><td>A call-to-action that must stand out against the brand colour</td></tr>
+          <tr><td>Analogous</td><td>Neighbors within ~60°</td><td>Harmonious with gentle variety</td><td>Editorial sites, illustration, nature themes</td></tr>
+          <tr><td>Complementary</td><td>Opposites, 180° apart</td><td>Maximum contrast, high energy</td><td>A call-to-action that must stand out against the brand color</td></tr>
           <tr><td>Split complementary</td><td>Base plus the two hues on each side of its complement</td><td>Most of the contrast, much less tension</td><td>Marketing pages that need impact without being loud</td></tr>
           <tr><td>Triadic</td><td>Three hues 120° apart</td><td>Vibrant and balanced</td><td>Playful brands, children’s products, data categories</td></tr>
           <tr><td>Tetradic</td><td>Two complementary pairs, 90° apart</td><td>Richest and hardest to control</td><td>Illustration and packaging, rarely UI</td></tr>
@@ -39,13 +39,13 @@ import ColorPaletteGenerator from '@/components/tools/generators/ColorPaletteGen
     </div>
     <p>
       For all harmonies, the 60-30-10 rule applies: about 60% of the surface in a dominant neutral or
-      light tint, 30% in a secondary colour, and 10% in the accent. Palettes fail more often because the
-      colours are used in equal amounts than because the hues are wrong.
+      light tint, 30% in a secondary color, and 10% in the accent. Palettes fail more often because the
+      colors are used in equal amounts than because the hues are wrong.
     </p>
 
     <h2>Reading the contrast table</h2>
     <p>
-      WCAG contrast is the ratio between the relative luminance of two colours, from 1:1 (identical) to
+      WCAG contrast is the ratio between the relative luminance of two colors, from 1:1 (identical) to
       21:1 (pure black on pure white). The important thresholds:
     </p>
     <div class="overflow-x-auto">
@@ -67,7 +67,7 @@ import ColorPaletteGenerator from '@/components/tools/generators/ColorPaletteGen
       </table>
     </div>
     <p>
-      The ratio does not capture two things. First, colour blindness: red and green of the same
+      The ratio does not capture two things. First, color blindness: red and green of the same
       luminance pass the check, but about 8% of men cannot tell them apart, so never show meaning with
       hue alone. Second, it is a luminance formula, not a perception model: saturated blues often
       measure worse than they look. Use the number as a minimum, not as a design decision.
@@ -75,11 +75,11 @@ import ColorPaletteGenerator from '@/components/tools/generators/ColorPaletteGen
 
     <h2>How the shade scale is built</h2>
     <p>
-      Each step keeps the hue and saturation of the base colour and moves to a fixed lightness: 96% at
+      Each step keeps the hue and saturation of the base color and moves to a fixed lightness: 96% at
       step 50, 50% at step 500, and 15% at step 900. Tailwind and most design systems use this method.
-      The steps stay recognisably the same colour, and the same step number gives a predictable contrast
+      The steps stay recognisably the same color, and the same step number gives a predictable contrast
       level for all hues in your palette. Thus <code>brand-700</code> on <code>brand-50</code> works with
-      any brand colour.
+      any brand color.
     </p>
     <p>
       You will use the extremes much more than the middle: 50 and 100 for surfaces and hover states, 600
@@ -89,7 +89,7 @@ import ColorPaletteGenerator from '@/components/tools/generators/ColorPaletteGen
 
     <h2>From palette to design tokens</h2>
     <p>
-      A palette is usable when the colours have semantic names. Export the hex values, then map them
+      A palette is usable when the colors have semantic names. Export the hex values, then map them
       once:
     </p>
     <pre><code>:root &#123;
@@ -111,7 +111,7 @@ import ColorPaletteGenerator from '@/components/tools/generators/ColorPaletteGen
     <h2>Everything is computed locally</h2>
     <p>
       Hue rotation, the shade scale, the luminance maths and all exports run in this tab. Palettes are
-      not saved on a server, and you can press regenerate as often as you like. Unreleased brand colours
+      not saved on a server, and you can press regenerate as often as you like. Unreleased brand colors
       stay on your machine.
     </p>
   </Fragment>

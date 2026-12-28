@@ -198,7 +198,7 @@ export default function CurrencyConverter() {
       </ToolPanel>
 
       <SourceNote meta={FX.meta}>
-        The ECB publishes reference rates once each working day, around 16:00 CET. They are for information; a bank or card rate adds a margin.
+        The ECB publishes these reference rates once each working day, around 16:00 CET. Banks and card networks add a margin.
       </SourceNote>
     </div>
   )

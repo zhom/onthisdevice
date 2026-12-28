@@ -52,7 +52,7 @@ export const STATUS_CLASSES: { id: StatusClass; title: string; blurb: string }[]
     id: '4xx',
     title: '4xx Client Error',
     blurb:
-      'The request was malformed, unauthorised or asked for something that is not there. Retrying the identical request will normally fail identically.',
+      'The request was malformed, unauthorized or asked for something that is not there. Retrying the identical request will normally fail identically.',
   },
   {
     id: '5xx',
@@ -104,7 +104,7 @@ export const HTTP_STATUSES: HttpStatus[] = [
     summary:
       'A WebDAV interim response telling the client the server is still working so it does not time out.',
     causes: ['A long-running WebDAV method such as PROPFIND or MOVE on a large collection.'],
-    fixes: ['Nothing. Wait for the final status. Deprecated in favour of 103 Early Hints.'],
+    fixes: ['Nothing. Wait for the final status. Deprecated in favor of 103 Early Hints.'],
     reference: 'RFC 2518 §10.1',
     standard: true,
   },
@@ -291,7 +291,7 @@ export const HTTP_STATUSES: HttpStatus[] = [
       'A framework default: most web frameworks send 302 for `redirect()`.',
     ],
     fixes: [
-      'Historically, clients rewrote POST to GET on a 302 even though the spec forbade it. Use 303 when you want that behaviour and 307 when you do not.',
+      'Historically, clients rewrote POST to GET on a 302 even though the spec forbade it. Use 303 when you want that behavior and 307 when you do not.',
     ],
     reference: 'RFC 9110 §15.4.3',
     standard: true,
@@ -378,7 +378,7 @@ export const HTTP_STATUSES: HttpStatus[] = [
       'A missing required parameter, where the API chose 400 over 422.',
     ],
     fixes: [
-      'Log the raw body server-side and validate it. Most 400s are a serialisation bug on the client.',
+      'Log the raw body server-side and validate it. Most 400s are a serialization bug on the client.',
       'If the request works with curl but not from a browser, compare the exact headers; a stray cookie or oversized `Authorization` header is a common culprit.',
       'nginx returns 400 for oversized request headers before your application ever sees them; raise `large_client_header_buffers` if that is the cause.',
     ],
@@ -409,9 +409,9 @@ export const HTTP_STATUSES: HttpStatus[] = [
     title: 'Payment Required',
     klass: '4xx',
     summary: 'Reserved for future use; in practice, a payment or quota wall.',
-    causes: ['A SaaS API signalling an expired subscription or an exhausted credit balance.'],
+    causes: ['A SaaS API signaling an expired subscription or an exhausted credit balance.'],
     fixes: [
-      'Not standardised, so read the vendor documentation. Check the response body for the specific reason.',
+      'Not standardized, so read the vendor documentation. Check the response body for the specific reason.',
     ],
     reference: 'RFC 9110 §15.5.3',
     standard: true,
@@ -834,7 +834,7 @@ export const HTTP_STATUSES: HttpStatus[] = [
     title: 'Not Implemented',
     klass: '5xx',
     summary: 'The server does not support the functionality required to fulfil the request.',
-    causes: ['An unrecognised HTTP method such as PATCH on an old server, or an unimplemented route.'],
+    causes: ['An unrecognized HTTP method such as PATCH on an old server, or an unimplemented route.'],
     fixes: [
       'Unlike 405, this means the method is unsupported by the server as a whole, not just for this URL.',
     ],

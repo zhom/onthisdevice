@@ -250,7 +250,7 @@ function dictionaryMatches(password: string): PatternMatch[] {
         const notes: string[] = []
         if (candidate.reversed) notes.push('written backwards')
         if (candidate.leet) notes.push('with leetspeak substitutions')
-        if (uppercaseVariations(token) > 1) notes.push('with capitalisation changes')
+        if (uppercaseVariations(token) > 1) notes.push('with capitalization changes')
         const suffix = notes.length > 0 ? ` (${notes.join(', ')})` : ''
 
         const match: PatternMatch =

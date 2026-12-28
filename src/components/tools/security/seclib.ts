@@ -932,7 +932,7 @@ export interface HashFileOptions {
 
 export class CancelledError extends Error {
   constructor() {
-    super('Cancelled')
+    super('Canceled')
     this.name = 'CancelledError'
   }
 }

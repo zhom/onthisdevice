@@ -202,7 +202,7 @@ export default function ChildGrowthPercentile() {
         </ToolPanel>
       ) : null}
 
-      <SourceNote meta={D.meta}>For screening only; a doctor reads growth over several visits.</SourceNote>
+      <SourceNote meta={D.meta}>For screening only. A doctor reads growth over several visits.</SourceNote>
     </div>
   )
 }

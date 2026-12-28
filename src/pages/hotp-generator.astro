@@ -8,7 +8,7 @@ import DevEncodeTotp from '@/components/tools/security/DevEncodeTotp.tsx'
   <Fragment slot="explainer">
     <h2>Counter-based, not time-based</h2>
     <p>
-      HOTP is the original one-time-password algorithm, standardised as RFC 4226 in 2005. It is the same
+      HOTP is the original one-time-password algorithm, standardized as RFC 4226 in 2005. It is the same
       as TOTP with one difference: the counter in the HMAC is a number that goes up when a code is
       generated, and does not come from the clock.
     </p>
@@ -41,7 +41,7 @@ import DevEncodeTotp from '@/components/tools/security/DevEncodeTotp.tsx'
     </p>
     <p>
       So servers accept a look-ahead window, usually the next 3 to 10 counters. When a submitted code
-      matches one of them, the server resynchronises and sets its counter past the match. The verifier
+      matches one of them, the server resynchronizes and sets its counter past the match. The verifier
       above does this: it checks ten steps ahead and shows the value to set on the server. A server
       must never accept a counter behind its own, because then an attacker can replay a captured code.
     </p>

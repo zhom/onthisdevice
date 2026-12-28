@@ -275,7 +275,7 @@ export default function DiffCheckerCode() {
       ) : (
         <ToolPanel
           title="Differences"
-          description="Line numbers are shown for both sides. Additions and deletions are marked with + and − as well as colour."
+          description="Line numbers are shown for both sides. Additions and deletions are marked with + and − as well as color."
           footer={
             patch ? (
               <>

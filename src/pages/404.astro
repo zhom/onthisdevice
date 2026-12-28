@@ -23,7 +23,7 @@ const categories = CATEGORIES.map((category) => ({ category, count: toolsByCateg
   <Container class="pt-12 pb-4 sm:pt-20">
     <h1 class="t-title enter max-w-2xl text-foreground">This page does not exist.</h1>
     <p class="t-lead enter mt-5 max-w-xl" style="--i:2">
-      Error 404. The link may be broken or the page renamed. Search the {TOOL_COUNT_TEXT} tools or start from a category.
+      Error 404. The link may be broken, or the page has a new address. Search the {TOOL_COUNT_TEXT} tools or start from a category.
     </p>
     <div class="enter mt-8 flex flex-wrap items-center gap-3" style="--i:3">
       <button
@@ -41,7 +41,7 @@ const categories = CATEGORIES.map((category) => ({ category, count: toolsByCateg
   </Container>
 
   <Container class="pt-20">
-    <h2 class="t-h2 text-foreground">Most used</h2>
+    <h2 class="t-h2 text-foreground">Common tools</h2>
     <div class="mt-6 grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
       {suggestions.map((tool) => <ToolCard tool={tool} />)}
     </div>

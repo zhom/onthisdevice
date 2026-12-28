@@ -44,7 +44,7 @@ import DevFormatJson from '@/components/tools/dev/DevFormatJson.tsx'
 
     <h2>Numbers survive, formatting does not</h2>
     <p>
-      If you will compare the minified document with the original, note that the round trip normalises
+      If you will compare the minified document with the original, note that the round trip normalizes
       number formatting. <code>1.50</code> becomes <code>1.5</code>, <code>1e3</code> becomes
       <code>1000</code>, and <code>-0</code> becomes <code>0</code>. The values are identical, but the
       text is not. If you need byte-identical numeric formatting, for example for a signature over a

@@ -38,8 +38,8 @@ import DevFormatJson from '@/components/tools/dev/DevFormatJson.tsx'
     <h2>Double-escaped text</h2>
     <p>
       If one unescape gives text that still contains <code>\"</code> and <code>\n</code>, the value was
-      escaped twice. This happens when a client serialises an object to a string and a framework then
-      serialises the whole request again, or when a log line records an already-serialised payload.
+      escaped twice. This happens when a client serializes an object to a string and a framework then
+      serializes the whole request again, or when a log line records an already-serialized payload.
       Unescape a second time to read it. Then find the layer that escapes without need, because some
       other layer will later unescape the data twice when it should not.
     </p>

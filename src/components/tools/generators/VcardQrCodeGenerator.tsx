@@ -150,7 +150,7 @@ export default function VcardQrCodeGenerator() {
                   placeholder="Lovelace"
                 />
               </Field>
-              <Field label="Organisation" htmlFor="vc-org">
+              <Field label="Organization" htmlFor="vc-org">
                 <Input
                   id="vc-org"
                   value={fields.org}
@@ -300,7 +300,7 @@ export default function VcardQrCodeGenerator() {
             light={toHex(lightRgb)}
             filename={`${filename}-vcard`}
             payloadLabel="vCard 3.0 source"
-            emptyHint="Enter at least a name or an organisation and the contact QR code appears here."
+            emptyHint="Enter at least a name or an organization and the contact QR code appears here."
           />
 
           {vcard.length > 0 ? (

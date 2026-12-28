@@ -273,7 +273,7 @@ export const tools: Tool[] = [
     icon: 'Regex',
     faqs: [
       {
-        q: 'Which regex flavour does this use?',
+        q: 'Which regex flavor does this use?',
         a: 'The JavaScript (ECMAScript) engine in your browser, so the results match your front-end or Node code. PCRE-only constructs such as atomic groups or recursion are not supported.',
       },
       {
@@ -286,7 +286,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What does the y (sticky) flag do?',
-        a: 'It anchors each attempt at lastIndex, so a match succeeds only if it starts exactly where the previous match ended. It is useful for hand-written tokenisers and gives far fewer matches than g on the same pattern.',
+        a: 'It anchors each attempt at lastIndex, so a match succeeds only if it starts exactly where the previous match ended. It is useful for hand-written tokenizers and gives far fewer matches than g on the same pattern.',
       },
       {
         q: 'Is my test data sent anywhere?',
@@ -317,7 +317,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is OKLCH and why should I care?',
-        a: 'OKLCH is a perceptually uniform colour space: equal changes in lightness or chroma look equally different to the eye. Palettes and hover states made in OKLCH are more consistent than the same maths in HSL.',
+        a: 'OKLCH is a perceptually uniform color space: equal changes in lightness or chroma look equally different to the eye. Palettes and hover states made in OKLCH are more consistent than the same maths in HSL.',
       },
       {
         q: 'How is the contrast ratio calculated?',

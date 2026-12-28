@@ -39,7 +39,7 @@ import DevFormatJsonCode from '@/components/tools/dev/DevFormatJsonCode.tsx'
       dict, use <code>field(default_factory=list)</code>.
     </p>
 
-    <h2>Dataclasses do not deserialise nested JSON</h2>
+    <h2>Dataclasses do not deserialize nested JSON</h2>
     <p>
       <code>Order(**data)</code> works for a flat object. For a nested one, <code>order.customer</code>
       is a plain <code>dict</code>, not a <code>Customer</code>: the type hint is not enforced and nothing

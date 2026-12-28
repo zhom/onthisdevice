@@ -4,9 +4,9 @@ export const tools: Tool[] = [
   {
     slug: 'qr-code-generator',
     title: 'QR Code Generator',
-    h1: 'QR code generator with logo, colours and SVG export',
+    h1: 'QR code generator with logo, colors and SVG export',
     description:
-      'QR code generator for links, text and phone numbers. Set the size, colours, quiet zone and error correction, add a logo, and save as PNG or SVG.',
+      'QR code generator for links, text and phone numbers. Set the size, colors, quiet zone and error correction, add a logo, and save as PNG or SVG.',
     keywords: [
       'qr code maker',
       'free qr code generator',
@@ -34,12 +34,12 @@ export const tools: Tool[] = [
         a: 'Not if you stay inside the error-correction budget. Level H can recover about 30% of a damaged symbol, so a logo up to about 28% of the width is usually safe. The tool warns you when the logo is larger than the current level can recover. Always test the printed result with a real phone.',
       },
       {
-        q: 'Why does my code stop working when I invert the colours?',
-        a: 'Almost every decoder expects dark modules on a light background. Light-on-dark codes fail on many Android cameras and most dedicated scanners. Keep a contrast ratio of at least 4:1, with the dark colour darker than the background. The tool shows the ratio and flags an inversion.',
+        q: 'Why does my code stop working when I invert the colors?',
+        a: 'Almost every decoder expects dark modules on a light background. Light-on-dark codes fail on many Android cameras and most dedicated scanners. Keep a contrast ratio of at least 4:1, with the dark color darker than the background. The tool shows the ratio and flags an inversion.',
       },
       {
         q: 'What size should I print it at?',
-        a: 'As a rule, the symbol should be at least a tenth of the scanning distance: 3 cm for a 30 cm read on a business card, 10 cm for a metre, and much larger for posters. Export the SVG for print so the edges stay sharp at any size.',
+        a: 'As a rule, the symbol should be at least a tenth of the scanning distance: 3 cm for a 30 cm read on a business card, 10 cm for a meter, and much larger for posters. Export the SVG for print so the edges stay sharp at any size.',
       },
     ],
     related: ['wifi-qr-code-generator', 'vcard-qr-code-generator', 'barcode-generator', 'svg-to-png', 'favicon-generator'],
@@ -201,7 +201,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why does my icon look wrong on an iPhone home screen?',
-        a: 'iOS ignores transparency in the apple-touch-icon and fills it with black, then applies its own rounded mask. Turn the background option on and give the icon a solid colour, and leave the corner radius at zero so iOS can apply its own shape.',
+        a: 'iOS ignores transparency in the apple-touch-icon and fills it with black, then applies its own rounded mask. Turn the background option on and give the icon a solid color, and leave the corner radius at zero so iOS can apply its own shape.',
       },
       {
         q: 'Where do the files go?',
@@ -216,7 +216,7 @@ export const tools: Tool[] = [
     title: 'Placeholder Image Generator',
     h1: 'Placeholder image generator',
     description:
-      'Placeholder image generator for any size, with your own colours, label and grid. Export PNG, WebP or SVG, or copy a data URI to paste into markup.',
+      'Placeholder image generator for any size, with your own colors, label and grid. Export PNG, WebP or SVG, or copy a data URI to paste into markup.',
     keywords: [
       'dummy image generator',
       'placeholder png',
@@ -254,7 +254,7 @@ export const tools: Tool[] = [
     title: 'CSS Gradient Generator',
     h1: 'CSS gradient generator: linear, radial and conic',
     description:
-      'CSS gradient generator for linear, radial and conic gradients, with draggable colour stops, an angle dial and presets. Copy the CSS or Tailwind value.',
+      'CSS gradient generator for linear, radial and conic gradients, with draggable color stops, an angle dial and presets. Copy the CSS or Tailwind value.',
     keywords: [
       'css gradient maker',
       'linear gradient generator',
@@ -273,11 +273,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'Do I still need the -webkit- prefix?',
-        a: 'No current browser needs it. Unprefixed gradients have worked since 2013. The prefixed line is a harmless fallback for old Android WebViews and legacy email clients, and the flat colour on the first line covers anything that cannot paint a gradient.',
+        a: 'No current browser needs it. Unprefixed gradients have worked since 2013. The prefixed line is a harmless fallback for old Android WebViews and legacy email clients, and the flat color on the first line covers anything that cannot paint a gradient.',
       },
       {
         q: 'Why does my gradient look muddy in the middle?',
-        a: 'sRGB interpolation passes through a grey mid-point between complementary hues. Move the two colours closer on the hue wheel, add a mid stop in a colour you like, or use an OKLCH interpolation hint in browsers that support it.',
+        a: 'sRGB interpolation passes through a gray mid-point between complementary hues. Move the two colors closer on the hue wheel, add a mid stop in a color you like, or use an OKLCH interpolation hint in browsers that support it.',
       },
       {
         q: 'How do I use this in Tailwind?',
@@ -285,7 +285,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is a conic gradient for?',
-        a: 'A conic gradient sweeps colour around a centre point. It is the simplest way to draw pie charts, progress rings, colour wheels and the “sheen” effect on a card border.',
+        a: 'A conic gradient sweeps color around a center point. It is the simplest way to draw pie charts, progress rings, color wheels and the “sheen” effect on a card border.',
       },
     ],
     related: ['box-shadow-generator', 'color-palette-generator', 'color-converter', 'placeholder-image-generator', 'meta-tag-generator'],
@@ -296,7 +296,7 @@ export const tools: Tool[] = [
     title: 'Box Shadow Generator',
     h1: 'CSS box-shadow generator',
     description:
-      'Stack multiple box-shadow layers with live x, y, blur, spread, colour and inset controls, preview them on a real card, and copy the CSS or Tailwind class.',
+      'Stack multiple box-shadow layers with live x, y, blur, spread, color and inset controls, preview them on a real card, and copy the CSS or Tailwind class.',
     keywords: [
       'css box shadow',
       'multiple box shadows',
@@ -311,7 +311,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why do professional shadows use more than one layer?',
-        a: 'Real light makes a tight contact shadow under an object and a wide, faint ambient shadow around it. One layer can only be one of those, so a single-layer shadow looks like a grey smudge. Most design systems, including Material, Tailwind and Apple’s, stack at least two.',
+        a: 'Real light makes a tight contact shadow under an object and a wide, faint ambient shadow around it. One layer can only be one of those, so a single-layer shadow looks like a gray smudge. Most design systems, including Material, Tailwind and Apple’s, stack at least two.',
       },
       {
         q: 'What does spread do?',
@@ -319,7 +319,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Should the shadow be black?',
-        a: 'Rarely. Pure black at low opacity makes everything under it look grey and flat. Use a very dark, desaturated version of the background hue, such as a dark navy on a blue-grey page. The shadow then reads as depth instead of dirt.',
+        a: 'Rarely. Pure black at low opacity makes everything under it look gray and flat. Use a very dark, desaturated version of the background hue, such as a dark navy on a blue-gray page. The shadow then reads as depth instead of dirt.',
       },
       {
         q: 'Is box-shadow expensive to render?',
@@ -336,9 +336,9 @@ export const tools: Tool[] = [
   {
     slug: 'color-palette-generator',
     title: 'Color Palette Generator',
-    h1: 'Colour palette generator with contrast checking',
+    h1: 'Color palette generator with contrast checking',
     description:
-      'Color palette generator that builds complementary, analogous, triadic and other palettes from a base colour, with shade scales and WCAG contrast pairs.',
+      'Color palette generator that builds complementary, analogous, triadic and other palettes from a base color, with shade scales and WCAG contrast pairs.',
     keywords: [
       'color scheme generator',
       'complementary colors',
@@ -355,23 +355,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which harmony should I start from?',
-        a: 'Analogous or monochromatic for a calm result that is hard to get wrong. Complementary when one colour must stand out against another, as with a call-to-action. Triadic and tetradic suit a mood board but are hard to control in a real interface. Mute all but one of the hues.',
+        a: 'Analogous or monochromatic for a calm result that is hard to get wrong. Complementary when one color must stand out against another, as with a call-to-action. Triadic and tetradic suit a mood board but are hard to control in a real interface. Mute all but one of the hues.',
       },
       {
         q: 'What does the contrast table measure?',
-        a: 'The WCAG 2.1 relative luminance ratio between two colours, from 1:1 to 21:1. Body text needs 4.5:1, text above 24 px or bold above 19 px needs 3:1, and interface components such as focus rings and icons need 3:1 against their surroundings.',
+        a: 'The WCAG 2.1 relative luminance ratio between two colors, from 1:1 to 21:1. Body text needs 4.5:1, text above 24 px or bold above 19 px needs 3:1, and interface components such as focus rings and icons need 3:1 against their surroundings.',
       },
       {
         q: 'Why does the palette change when I press regenerate?',
-        a: 'Unlocked swatches are calculated again from the harmony formula with a new random base hue and a small random variation. Lock the swatches you want to keep. A locked colour does not change, so you can fix a brand colour and shuffle everything around it.',
+        a: 'Unlocked swatches are calculated again from the harmony formula with a new random base hue and a small random variation. Lock the swatches you want to keep. A locked color does not change, so you can fix a brand color and shuffle everything around it.',
       },
       {
         q: 'How is the shade scale calculated?',
-        a: 'Each step keeps the hue and saturation and moves to a fixed lightness, from 96% for step 50 down to 15% for step 900. Tailwind and most design systems use the same approach. The steps stay recognisably the same colour and land at predictable contrast levels.',
+        a: 'Each step keeps the hue and saturation and moves to a fixed lightness, from 96% for step 50 down to 15% for step 900. Tailwind and most design systems use the same approach. The steps stay recognisably the same color and land at predictable contrast levels.',
       },
       {
         q: 'Can I export straight into my project?',
-        a: 'Yes. The export tab gives CSS custom properties, a Tailwind colour object for both v3 config and v4 @theme, and JSON with the hex, RGB, HSL and contrast values for every swatch.',
+        a: 'Yes. The export tab gives CSS custom properties, a Tailwind color object for both v3 config and v4 @theme, and JSON with the hex, RGB, HSL and contrast values for every swatch.',
       },
     ],
     related: ['color-converter', 'css-gradient-generator', 'box-shadow-generator', 'placeholder-image-generator', 'favicon-generator'],

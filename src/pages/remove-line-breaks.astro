@@ -10,7 +10,7 @@ import RemoveLineBreaks from '@/components/tools/text/RemoveLineBreaks.tsx'
     <h2>How to remove line breaks from text</h2>
     <ol>
       <li>Paste the text, usually copied from a PDF, an email or a terminal, or drop a file onto the box.</li>
-      <li>Choose the action: unwrap paragraphs, remove every break, or only normalise the line endings.</li>
+      <li>Choose the action: unwrap paragraphs, remove every break, or only normalize the line endings.</li>
       <li>Pick the separator for joined lines: a space (the usual choice), nothing, a comma, a pipe or your own string.</li>
       <li>Leave trimming and space-collapsing on to clean up the uneven spacing that hard wrapping leaves.</li>
       <li>Copy the cleaned text or download it.</li>
@@ -28,7 +28,7 @@ import RemoveLineBreaks from '@/components/tools/text/RemoveLineBreaks.tsx'
       value: a CSV cell, a JSON string, an SQL literal, or a column of values as a comma-separated list.
     </p>
     <p>
-      <strong>Normalise only</strong> keeps the structure. It converts Windows (CRLF) and classic Mac (CR)
+      <strong>Normalize only</strong> keeps the structure. It converts Windows (CRLF) and classic Mac (CR)
       endings to Unix ones, limits runs of blank lines to one, and strips trailing spaces. Run it before you
       commit a file or compare two documents.
     </p>
@@ -62,7 +62,7 @@ import RemoveLineBreaks from '@/components/tools/text/RemoveLineBreaks.tsx'
     </div>
     <p>
       Mixed endings in one file cause stray <code>^M</code> characters in an editor, a Git diff that shows
-      every line as changed, and a CSV import that makes one giant row. Run “Normalise only” before you
+      every line as changed, and a CSV import that makes one giant row. Run “Normalize only” before you
       commit or import to fix all of these.
     </p>
 
@@ -71,8 +71,8 @@ import RemoveLineBreaks from '@/components/tools/text/RemoveLineBreaks.tsx'
       <li>PDF or email to a document: unwrap paragraphs, join with a space, collapse repeated spaces.</li>
       <li>Column of values to a CSV row: remove every break, join with a comma.</li>
       <li>Text into a JSON or SQL string: remove every break, join with a space or with a literal <code>\n</code>.</li>
-      <li>Cleaning a scraped page: normalise, then limit blank lines to one.</li>
-      <li>Fixing a Windows file on Linux: normalise with LF endings selected.</li>
+      <li>Cleaning a scraped page: normalize, then limit blank lines to one.</li>
+      <li>Fixing a Windows file on Linux: normalize with LF endings selected.</li>
     </ul>
 
     <h2>Large files</h2>

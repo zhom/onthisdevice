@@ -380,7 +380,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
       <div className="space-y-5">
         <ToolPanel
           title={direction === 'encode' ? 'Text → NATO phonetic' : 'NATO phonetic → text'}
-          description="Spell out a booking reference, licence plate, postcode or password over the phone without being misheard."
+          description="Spell out a booking reference, license plate, postcode or password over the phone without being misheard."
         >
           <EncodePane
             label={direction === 'encode' ? 'Text to spell out' : 'Phonetic words'}
@@ -525,7 +525,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
           <Alert role="status" variant="warning">
             <TriangleAlert aria-hidden="true" />
             <AlertTitle>
-              {morse.decodedGaps} symbol{morse.decodedGaps === 1 ? '' : 's'} not recognised
+              {morse.decodedGaps} symbol{morse.decodedGaps === 1 ? '' : 's'} not recognized
             </AlertTitle>
             <AlertDescription>
               Each █ marks a group that is not valid Morse. The usual cause is single spaces where

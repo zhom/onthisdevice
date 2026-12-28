@@ -162,7 +162,7 @@ function StopBar({ stops, selectedId, onSelect, onMove, onAdd, previewCss }: Sto
   return (
     <div className="flex flex-col gap-2">
       <span id={labelId} className="text-sm font-medium text-foreground">
-        Colour stops
+        Color stops
       </span>
       <div
         ref={barRef}
@@ -427,7 +427,7 @@ export default function CssGradientGenerator() {
         </div>
       </ToolPanel>
 
-      <ToolPanel title="Stops and colours">
+      <ToolPanel title="Stops and colors">
         <StopBar
           stops={stops}
           selectedId={selectedId}
@@ -477,7 +477,7 @@ export default function CssGradientGenerator() {
               onFocusCapture={() => setSelectedId(stop.id)}
             >
               <ColorField
-                label="Stop colour"
+                label="Stop color"
                 value={stop.color}
                 onChange={(value) => updateStop(stop.id, { color: value })}
                 className="min-w-[12rem] flex-1"
@@ -551,8 +551,8 @@ export default function CssGradientGenerator() {
 
           {type !== 'linear' ? (
             <div className="grid gap-4 sm:grid-cols-2">
-              <NumberSlider label="Centre X" value={posX} onChange={setPosX} min={0} max={100} unit="%" />
-              <NumberSlider label="Centre Y" value={posY} onChange={setPosY} min={0} max={100} unit="%" />
+              <NumberSlider label="Center X" value={posX} onChange={setPosX} min={0} max={100} unit="%" />
+              <NumberSlider label="Center Y" value={posY} onChange={setPosY} min={0} max={100} unit="%" />
             </div>
           ) : null}
 

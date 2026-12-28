@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
@@ -130,7 +131,7 @@ export default function EmojiSearch() {
       {data.state === 'ready' ? (
         <ToolPanel title={`${results.length.toLocaleString('en-US')} emoji`}>
           <p className="sr-only" role="status" aria-live="polite">
-            {results.length} emoji found
+            {countOf(results.length, 'emoji', 'emoji')} found
           </p>
           {results.length ? (
             <ul key={`${group}-${query}`} className="grid gap-1 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-200" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(2.75rem, 1fr))' }}>
@@ -153,7 +154,7 @@ export default function EmojiSearch() {
             <p className="text-sm text-muted-foreground">No emoji matches. Try another word, such as smile or food.</p>
           )}
           {results.length > LIMIT ? <p className="text-xs text-muted-foreground">Showing the first {LIMIT}. Search to narrow the list.</p> : null}
-          <p className="text-xs text-muted-foreground">Select an emoji to see its details; double-click or tap the large one to copy it.</p>
+          <p className="text-xs text-muted-foreground">Select an emoji to see its details. Double-click it or tap the large one to copy it.</p>
         </ToolPanel>
       ) : null}
 

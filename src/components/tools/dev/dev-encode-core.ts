@@ -156,7 +156,7 @@ export class Md5 {
   private finished = false
 
   update(chunk: Uint8Array): this {
-    if (this.finished) throw new Error('This MD5 context has already been finalised.')
+    if (this.finished) throw new Error('This MD5 context has already been finalized.')
     this.totalLength += chunk.length
     let offset = 0
     if (this.blockLength > 0) {

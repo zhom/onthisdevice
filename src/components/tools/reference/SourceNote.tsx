@@ -21,7 +21,7 @@ export function SourceNote({ meta, children, className }: { meta: DataMeta; chil
           )}
         </span>
       ))}
-      . Licence:{' '}
+      . License:{' '}
       <a href="/licenses/data.txt" className="underline underline-offset-2 hover:text-foreground">
         {meta.licence.name}
       </a>

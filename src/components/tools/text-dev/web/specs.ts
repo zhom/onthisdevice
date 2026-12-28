@@ -205,7 +205,7 @@ export const WEB_SPECS: Specs = {
   'license-generator': {
     output: { label: 'LICENSE', filename: 'LICENSE', rows: 16 },
     fields: [
-      { kind: 'choice', id: 'id', label: 'Licence', default: 'MIT', choices: LICENSES.map((l) => ({ value: l.id, label: `${l.name} (${l.kind})` })) },
+      { kind: 'choice', id: 'id', label: 'License', default: 'MIT', choices: LICENSES.map((l) => ({ value: l.id, label: `${l.name} (${l.kind})` })) },
       { kind: 'text', id: 'name', label: 'Copyright holder', default: 'Your Name' },
       { kind: 'number', id: 'year', label: 'Year', default: 2026, min: 1970, max: 2100 },
       { kind: 'text', id: 'project', label: 'Project name (for the file notice)', default: 'my-project' },

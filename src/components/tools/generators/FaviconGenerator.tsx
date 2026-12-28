@@ -415,7 +415,7 @@ export default function FaviconGenerator() {
                   <td className="border-b border-border px-3 py-2 font-mono text-[13px]">site.webmanifest</td>
                   <td className="border-b border-border px-3 py-2">–</td>
                   <td className="border-b border-border px-3 py-2 text-muted-foreground">
-                    Android install prompt, PWA name, theme colour
+                    Android install prompt, PWA name, theme color
                   </td>
                 </tr>
               </tbody>
@@ -478,7 +478,7 @@ export default function FaviconGenerator() {
           </div>
 
           {useBackground ? (
-            <ColorField label="Background colour" value={background} onChange={setBackground} />
+            <ColorField label="Background color" value={background} onChange={setBackground} />
           ) : null}
 
           <NumberSlider
@@ -514,7 +514,7 @@ export default function FaviconGenerator() {
             <Input id="fav-short" value={shortName} onChange={(event) => setShortName(event.target.value)} />
           </Field>
           <ColorField
-            label="Theme colour"
+            label="Theme color"
             value={themeColor}
             onChange={setThemeColor}
             hint="Tints the Android address bar and the PWA title bar."

@@ -9,26 +9,18 @@ import FlightDistanceCalculator from '@/components/tools/reference/FlightDistanc
   <Fragment slot="explainer">
     <h2>How the flight distance calculator works</h2>
     <p>
-      The flight distance calculator gives the great-circle distance between two airports: the
-      shortest path over the surface of the Earth. It uses the haversine formula with the mean Earth
-      radius <code>R = 6,371 km</code>:
-      <code>d = 2R × asin(√(sin²(Δφ/2) + cos φ1 × cos φ2 × sin²(Δλ/2)))</code>, where φ is latitude
-      and λ is longitude.
+      The great-circle distance is the shortest path over the surface of the Earth. The calculator uses the haversine formula with the mean Earth radius <code>R = 6,371 km</code>: <code>d = 2R × asin(√(sin²(Δφ/2) + cos φ1 × cos φ2 × sin²(Δλ/2)))</code>, where φ is latitude and λ is longitude.
     </p>
     <p>
-      On the flat map the shortest route looks curved, because the map stretches the areas near the
-      poles. A flight from New York to London heads northeast first and comes in from the west.
+      The shortest route looks curved on the flat map, because the map stretches the areas near the poles. A flight from New York to London heads northeast first.
     </p>
     <h2>Distance and flight time</h2>
     <p>
-      Airlines fly a little further than the great-circle distance because of air routes, wind and
-      approach paths. The flight time estimate assumes an average 800 km/h plus 30 minutes for taxi,
-      climb and descent. Jet streams can change it by an hour on long flights.
+      Airlines fly a little further than the great-circle distance because of air routes, wind and approach paths. The time estimate assumes an average of 800 km/h plus 30 minutes for taxi, climb and descent. Jet streams can change it by an hour on long flights.
     </p>
     <h2>Miles and nautical miles</h2>
     <p>
-      One mile is 1.609344 km; one nautical mile is 1.852 km, one minute of latitude. Aviation uses
-      nautical miles; frequent-flyer programmes often count statute miles.
+      One mile is 1.609344 km. One nautical mile is 1.852 km, about one minute of latitude. Aviation uses nautical miles, and frequent-flyer programs often count statute miles.
     </p>
   </Fragment>
 </ToolLayout>

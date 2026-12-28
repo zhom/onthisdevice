@@ -174,7 +174,7 @@ export default function DevFormatColor({ from, to }: DevFormatColorProps) {
                   backgroundSize: '16px 16px',
                 }}
                 role="img"
-                aria-label={`Colour swatch for ${strings.hex}`}
+                aria-label={`Color swatch for ${strings.hex}`}
               />
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-lg bg-muted p-3">
@@ -231,7 +231,7 @@ export default function DevFormatColor({ from, to }: DevFormatColorProps) {
             <div className="overflow-x-auto rounded-lg">
               <table className="w-full min-w-[28rem] border-collapse text-sm">
                 <caption className="sr-only">
-                  Every notation for the colour you entered, each with a copy button
+                  Every notation for the color you entered, each with a copy button
                 </caption>
                 <thead>
                   <tr className="bg-muted">
@@ -321,7 +321,7 @@ export default function DevFormatColor({ from, to }: DevFormatColorProps) {
         </div>
       </ToolPanel>
 
-      <DfProofPanel subject="colour values" />
+      <DfProofPanel subject="color values" />
     </div>
   )
 }

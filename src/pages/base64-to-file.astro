@@ -16,7 +16,7 @@ import DevEncodeFileBase64 from '@/components/tools/dev/DevEncodeFileBase64.tsx'
     <h2>Identifying what you have</h2>
     <p>
       The file type comes from the decoded bytes, not from a label on the string. Some signatures to
-      recognise:
+      recognize:
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -54,7 +54,7 @@ import DevEncodeFileBase64 from '@/components/tools/dev/DevEncodeFileBase64.tsx'
       </li>
       <li>
         It was JSON-escaped. Sequences such as <code>\/</code> or <code>\n</code> in the value show
-        that it was serialised into a JSON string. Unescape it first.
+        that it was serialized into a JSON string. Unescape it first.
       </li>
       <li>
         Wrong alphabet. Values from JWTs use <code>-</code> and <code>_</code>. This tool handles them

@@ -47,7 +47,7 @@ const PRESETS: Preset[] = [
     id: 'upper-alnum',
     label: 'Uppercase alphanumeric (A–Z 0–9)',
     chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-    note: 'Licence keys and vouchers, where uppercase is easier to transcribe.',
+    note: 'License keys and vouchers, where uppercase is easier to transcribe.',
   },
   { id: 'letters', label: 'Letters only (A–Z a–z)', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', note: 'When digits would be mistaken for a quantity or an ID.' },
   { id: 'digits', label: 'Digits (0–9)', chars: '0123456789', note: 'Numeric codes. Ten symbols is only 3.32 bits per character, so use plenty of them.' },

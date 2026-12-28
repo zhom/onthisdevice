@@ -155,7 +155,7 @@ export default function BoxShadowGenerator() {
 
         <div className="grid gap-4 sm:grid-cols-3">
           <ColorField label="Page background" value={preview} onChange={setPreview} />
-          <ColorField label="Card colour" value={cardColor} onChange={setCardColor} />
+          <ColorField label="Card color" value={cardColor} onChange={setCardColor} />
           <NumberSlider label="Card radius" value={radius} onChange={setRadius} min={0} max={64} unit="px" />
         </div>
       </ToolPanel>
@@ -286,7 +286,7 @@ export default function BoxShadowGenerator() {
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <ColorField
-                  label="Shadow colour"
+                  label="Shadow color"
                   value={layer.color}
                   onChange={(color) => update(layer.id, { color })}
                   hint="Tinting the shadow with a dark version of the background reads far better than pure black."
@@ -358,7 +358,7 @@ export default function BoxShadowGenerator() {
                   <th className="border-b border-border px-2 py-2 text-end font-semibold">Y</th>
                   <th className="border-b border-border px-2 py-2 text-end font-semibold">Blur</th>
                   <th className="border-b border-border px-2 py-2 text-end font-semibold">Spread</th>
-                  <th className="border-b border-border px-2 py-2 text-start font-semibold">Colour</th>
+                  <th className="border-b border-border px-2 py-2 text-start font-semibold">Color</th>
                 </tr>
               </thead>
               <tbody>

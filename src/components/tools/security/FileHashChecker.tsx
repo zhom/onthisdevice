@@ -283,7 +283,7 @@ export default function FileHashChecker() {
             )}
             {expectedDigest && expectedAlgorithm && (
               <p className="text-xs text-muted-foreground">
-                Recognised as a {expectedAlgorithm} digest ({expectedDigest.length} hex characters).
+                Recognized as a {expectedAlgorithm} digest ({expectedDigest.length} hex characters).
               </p>
             )}
           </div>

@@ -9,11 +9,11 @@ import CssGradientGenerator from '@/components/tools/generators/CssGradientGener
   <Fragment slot="explainer">
     <h2>How to build a gradient</h2>
     <ol>
-      <li>Pick the type: linear for a straight sweep, radial for a glow, conic for a sweep around a centre.</li>
-      <li>Drag the handles on the stop bar to move colours, or click on the bar to add a new stop. Its colour is interpolated from its neighbours.</li>
+      <li>Pick the type: linear for a straight sweep, radial for a glow, conic for a sweep around a center.</li>
+      <li>Drag the handles on the stop bar to move colors, or click on the bar to add a new stop. Its color is interpolated from its neighbors.</li>
       <li>Set the angle with the dial, the number field or one of the eight quick buttons.</li>
       <li>Press the random button until you see something you like, then refine it.</li>
-      <li>Copy the CSS. It includes a flat-colour fallback, the prefixed line for old WebKit, and the standard declaration.</li>
+      <li>Copy the CSS. It includes a flat-color fallback, the prefixed line for old WebKit, and the standard declaration.</li>
     </ol>
 
     <h2>Which way the angle points</h2>
@@ -51,34 +51,34 @@ import CssGradientGenerator from '@/components/tools/generators/CssGradientGener
     <h2>The three gradient functions</h2>
     <h3>linear-gradient()</h3>
     <p>
-      Colours go along a straight line through the centre of the box. Its length is set so that the
+      Colors go along a straight line through the center of the box. Its length is set so that the
       perpendicular lines through the corners fall exactly on the 0% and 100% stops. For this reason, a
       45° gradient on a wide box has a ramp longer than the height of the box.
     </p>
     <h3>radial-gradient()</h3>
     <p>
-      Colours radiate from a point. Two settings matter: the shape (<code>circle</code> or
+      Colors radiate from a point. Two settings matter: the shape (<code>circle</code> or
       <code>ellipse</code>) and the size keyword, which sets where 100% falls.
       <code>farthest-corner</code> is the default and usually correct; <code>closest-side</code> gives a
       tight, contained glow for spotlight effects.
     </p>
     <h3>conic-gradient()</h3>
     <p>
-      Colours sweep around a centre point like a clock hand. It is the simplest way to draw a pie chart,
-      a progress ring, a colour wheel, or the rotating sheen on a card border. Stops are angles, not
+      Colors sweep around a center point like a clock hand. It is the simplest way to draw a pie chart,
+      a progress ring, a color wheel, or the rotating sheen on a card border. Stops are angles, not
       distances, and there is no <code>-webkit-</code> variant: the function shipped without a prefix in
       all browsers.
     </p>
 
     <h2>Fixing a muddy middle</h2>
     <p>
-      Blue blended into yellow in sRGB gives grey in the middle, not green. This happens because the
-      interpolation is in a non-perceptual colour space, where the path between two hues passes close to
+      Blue blended into yellow in sRGB gives gray in the middle, not green. This happens because the
+      interpolation is in a non-perceptual color space, where the path between two hues passes close to
       the neutral axis. Three fixes:
     </p>
     <ul>
-      <li>Add a mid stop in a colour you like, so the gradient does not pass through the grey zone.</li>
-      <li>Reduce the hue distance. Neighbouring hues never go muddy, so analogous gradients look clean.</li>
+      <li>Add a mid stop in a color you like, so the gradient does not pass through the gray zone.</li>
+      <li>Reduce the hue distance. Neighboring hues never go muddy, so analogous gradients look clean.</li>
       <li>Interpolate in a better space. Modern browsers accept <code>linear-gradient(in oklch, …)</code>, which keeps saturation and lightness perceptually even across the ramp. Keep the sRGB declaration above it as a fallback.</li>
     </ul>
 
@@ -97,9 +97,9 @@ import CssGradientGenerator from '@/components/tools/generators/CssGradientGener
 
     <h2>Performance and accessibility</h2>
     <ul>
-      <li>Never animate the gradient itself. Changes to stop positions or colours force a repaint of the whole painted area on each frame. Animate <code>background-position</code> on an oversized gradient, or cross-fade the opacity of two stacked layers; the compositor can handle both.</li>
+      <li>Never animate the gradient itself. Changes to stop positions or colors force a repaint of the whole painted area on each frame. Animate <code>background-position</code> on an oversized gradient, or cross-fade the opacity of two stacked layers; the compositor can handle both.</li>
       <li>Check the text on top. On a gradient background, the contrast ratio changes across the element. Test the text against the lightest and the darkest point, not the average.</li>
-      <li>Also give the element a background colour. The flat fallback line matters when a gradient fails to parse: one typo in a long stop list leaves the element transparent.</li>
+      <li>Also give the element a background color. The flat fallback line matters when a gradient fails to parse: one typo in a long stop list leaves the element transparent.</li>
       <li>Watch for banding on large, low-contrast gradients. A subtle noise texture at 2–3% opacity hides it.</li>
     </ul>
   </Fragment>

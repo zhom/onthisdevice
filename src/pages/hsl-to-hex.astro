@@ -8,7 +8,7 @@ import DevFormatColor from '@/components/tools/dev/DevFormatColor.tsx'
   <Fragment slot="explainer">
     <h2>The HSL to HEX conversion</h2>
     <p>
-      HSL to RGB first finds the chroma (how much colour there is at this lightness). Then it puts the
+      HSL to RGB first finds the chroma (how much color there is at this lightness). Then it puts the
       chroma on the correct pair of channels for the 60-degree sector of the wheel that has the hue.
     </p>
     <pre><code>hsl(221, 83%, 53%)
@@ -41,8 +41,8 @@ import DevFormatColor from '@/components/tools/dev/DevFormatColor.tsx'
     <h2>Why your hex might differ by one</h2>
     <p>
       HSL is continuous and hex is a grid of 16.7 million points, so the conversion snaps to the nearest
-      hex colour. If you round a hue to a whole degree before you convert, a channel can move by one:
-      <code>hsl(220.9, …)</code> and <code>hsl(221, …)</code> are slightly different colours. To get an
+      hex color. If you round a hue to a whole degree before you convert, a channel can move by one:
+      <code>hsl(220.9, …)</code> and <code>hsl(221, …)</code> are slightly different colors. To get an
       exact hex value, convert in the other direction and copy the full-precision HSL from the table,
       not the rounded display value.
     </p>

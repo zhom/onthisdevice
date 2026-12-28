@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -169,7 +170,7 @@ export default function CloudIpLookup() {
                   {on ? <span className="sr-only"> (match)</span> : null}
                 </span>
                 <span className={`relative shrink-0 tabular-nums transition-colors duration-300 ${on ? 'text-background' : 'text-muted-foreground'}`}>
-                  {p.ranges.toLocaleString('en-US')} ranges
+                  {countOf(p.ranges, 'range', 'ranges')}
                 </span>
               </li>
             )

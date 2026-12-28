@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -113,7 +114,7 @@ export default function DomainExtensionLookup() {
             Use private suffixes (hosting services)
           </Label>
         </div>
-        {host.trim() && !ascii ? <ErrorNote message="This is not a valid hostname. Use letters, digits and hyphens, with dots between the labels." /> : null}
+        {host.trim() && !ascii ? <ErrorNote message="This is not a valid hostname. Use letters, digits and hyphens, with a dot between labels." /> : null}
         {data.state === 'loading' ? <Loading label="Loading the root zone and the Public Suffix List" /> : null}
         {data.state === 'error' ? <ErrorNote message={data.message} /> : null}
         {match && ascii ? (
@@ -129,7 +130,7 @@ export default function DomainExtensionLookup() {
                 )
               })}
             </div>
-            <p className="text-xs text-muted-foreground">Grey: subdomain. Black: the label that is registered. Light: the public suffix.</p>
+            <p className="text-xs text-muted-foreground">Gray: subdomain. Black: the registered label. Light: the public suffix.</p>
             <Facts rows={rows} />
             <CopyButton value={rows.map(([k, v]) => `${k}: ${v}`).join('\n')} label="Copy details" />
           </div>
@@ -137,7 +138,7 @@ export default function DomainExtensionLookup() {
       </ToolPanel>
 
       {data.state === 'ready' ? (
-        <ToolPanel title={`${D.counts.tlds.toLocaleString('en-US')} top-level domains`}>
+        <ToolPanel title={countOf(D.counts.tlds, 'top-level domain', 'top-level domains')}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <div className="min-w-0 flex-1 space-y-1.5">
               <Label htmlFor="dom-q">Search by extension, country or manager</Label>
@@ -147,7 +148,7 @@ export default function DomainExtensionLookup() {
           </div>
           <TldField tlds={data.data.tlds} match={matchSet} />
           <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
-            {filtered.length.toLocaleString('en-US')} match{filtered.length === 1 ? '' : 'es'}
+            {countOf(filtered.length, 'match', 'matches')}
           </p>
           <ul className="max-h-[28rem] space-y-1.5 overflow-y-auto pe-1 text-sm">
             {filtered.slice(0, 300).map((t) => (

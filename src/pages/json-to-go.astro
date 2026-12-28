@@ -9,11 +9,11 @@ import DevFormatJsonCode from '@/components/tools/dev/DevFormatJsonCode.tsx'
     <h2>Go-specific decisions the generator makes</h2>
     <h3>Initialisms</h3>
     <p>
-      Go&rsquo;s naming convention capitalises initialisms in full, and <code>go vet</code> and the
+      Go&rsquo;s naming convention capitalizes initialisms in full, and <code>go vet</code> and the
       linters after golint enforce it. The JSON to Go generator turns <code>user_id</code> into
       <code>UserID</code>, not
       <code>UserId</code>; <code>api_url</code> becomes <code>APIURL</code>; <code>html_body</code>
-      becomes <code>HTMLBody</code>. The recognised set covers ID, URL, URI, API, HTTP, HTTPS, JSON,
+      becomes <code>HTMLBody</code>. The recognized set covers ID, URL, URI, API, HTTP, HTTPS, JSON,
       XML, HTML, SQL, UUID, IP, TLS, SSH, CPU, RAM, UTC, EOF, DB, OS and TTL.
     </p>
     <h3>Numeric types</h3>

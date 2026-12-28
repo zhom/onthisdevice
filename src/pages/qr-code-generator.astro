@@ -11,7 +11,7 @@ import QrCodeGenerator from '@/components/tools/generators/QrCodeGenerator.tsx'
     <ol>
       <li>Type or paste what the code must contain. A URL is the usual case, and any text works.</li>
       <li>Set the export size. The PNG has exactly that many pixels; the SVG scales to any size.</li>
-      <li>Choose the colours. Keep the dark modules dark: the contrast readout tells you when they are too light.</li>
+      <li>Choose the colors. Keep the dark modules dark: the contrast readout tells you when they are too light.</li>
       <li>Raise the error-correction level if you add a logo, or if the printed code can get scuffed.</li>
       <li>Download the PNG for screens and documents, or the SVG for print and anything that must scale.</li>
     </ol>
@@ -23,7 +23,7 @@ import QrCodeGenerator from '@/components/tools/generators/QrCodeGenerator.tsx'
 
     <h2>What you can put in a QR code</h2>
     <p>
-      Phone cameras recognise some URI schemes and act on them. They show all other content as plain
+      Phone cameras recognize some URI schemes and act on them. They show all other content as plain
       text.
     </p>
     <div class="overflow-x-auto">
@@ -67,7 +67,7 @@ import QrCodeGenerator from '@/components/tools/generators/QrCodeGenerator.tsx'
           <tr><td>L</td><td>~7%</td><td>Smallest symbol</td><td>Clean screens, long payloads such as vCards</td></tr>
           <tr><td>M</td><td>~15%</td><td>Slightly larger</td><td>Default for most printing</td></tr>
           <tr><td>Q</td><td>~25%</td><td>Noticeably denser</td><td>Labels, packaging, anything that gets handled</td></tr>
-          <tr><td>H</td><td>~30%</td><td>Densest</td><td>Codes with a centre logo, industrial environments</td></tr>
+          <tr><td>H</td><td>~30%</td><td>Densest</td><td>Codes with a center logo, industrial environments</td></tr>
         </tbody>
       </table>
     </div>
@@ -80,11 +80,11 @@ import QrCodeGenerator from '@/components/tools/generators/QrCodeGenerator.tsx'
 
     <h2>Adding a logo without breaking the code</h2>
     <p>
-      A centre logo works because the decoder treats it as damage and repairs it. Four rules follow:
+      A center logo works because the decoder treats it as damage and repairs it. Four rules follow:
     </p>
     <ul>
       <li>At level H, cover at most about 28% of the symbol width. More than that is more than the redundancy can rebuild.</li>
-      <li>Cover the centre, never a corner. The three large squares are finder patterns and the small one is an alignment pattern. If you cover one, the scanner cannot find the code.</li>
+      <li>Cover the center, never a corner. The three large squares are finder patterns and the small one is an alignment pattern. If you cover one, the scanner cannot find the code.</li>
       <li>Put a solid plate behind the logo. It gives the decoder a clean damaged region in place of a half-visible module grid.</li>
       <li>Test on real phones, because decoders differ. Before a print run, scan the final artwork with an iPhone camera, an Android camera and one third-party scanner app.</li>
     </ul>
@@ -115,18 +115,18 @@ import QrCodeGenerator from '@/components/tools/generators/QrCodeGenerator.tsx'
     </div>
     <p>
       Export the SVG when the code goes to print. It is a few vector paths, so the module edges stay sharp
-      at any size and do not get the soft grey halo of a bitmap scaled up in a layout program.
+      at any size and do not get the soft gray halo of a bitmap scaled up in a layout program.
     </p>
 
-    <h2>Colour, contrast and materials</h2>
+    <h2>Color, contrast and materials</h2>
     <p>
       Scanners convert the image to black and white before they decode it, so they read the luminance
-      difference and ignore hue. Pale yellow on white has plenty of colour contrast and almost no luminance
+      difference and ignore hue. Pale yellow on white has plenty of color contrast and almost no luminance
       contrast, and it will not scan. Aim for a ratio of at least 4:1, with the dark modules darker than the
       background. Inverted codes fail on many Android devices and on nearly all laser-based scanners.
     </p>
     <p>
-      The surface matters as much as the colour. Glossy laminates reflect the camera flash, curved bottles
+      The surface matters as much as the color. Glossy laminates reflect the camera flash, curved bottles
       distort the module grid, and matte dark paper reduces the contrast. On a difficult surface, raise the
       error-correction level and print the code larger.
     </p>

@@ -91,7 +91,7 @@ function numbersIn(text: string): number[] {
 /** Accepts every CSS colour syntax a person is likely to paste, plus bare digits. */
 export function parseColor(input: string): ColorParse {
   const raw = input.trim()
-  if (raw === '') return { ok: false, message: 'Enter a colour to convert.' }
+  if (raw === '') return { ok: false, message: 'Enter a color to convert.' }
   const lower = raw.toLowerCase()
 
   if (lower === 'transparent') {
@@ -109,7 +109,7 @@ export function parseColor(input: string): ColorParse {
   if (lower.startsWith('#')) {
     return {
       ok: false,
-      message: `“${raw}” is not a valid hex colour. A hex colour has 3, 4, 6 or 8 digits after the #, using 0-9 and a-f only.`,
+      message: `“${raw}” is not a valid hex color. A hex color has 3, 4, 6 or 8 digits after the #, using 0-9 and a-f only.`,
     }
   }
 
@@ -163,7 +163,7 @@ export function parseColor(input: string): ColorParse {
         format: 'cmyk()',
       }
     }
-    return { ok: false, message: `“${name}()” is not a colour function this converter understands.` }
+    return { ok: false, message: `“${name}()” is not a color function this converter understands.` }
   }
 
   // bare numbers: "37 99 235", "37, 99, 235", "221 83% 53%"
@@ -192,7 +192,7 @@ export function parseColor(input: string): ColorParse {
 
   return {
     ok: false,
-    message: `“${raw}” is not a colour this converter recognises. Try #2563eb, rgb(37 99 235), hsl(221 83% 53%) or a CSS colour name.`,
+    message: `“${raw}” is not a color this converter recognizes. Try #2563eb, rgb(37 99 235), hsl(221 83% 53%) or a CSS color name.`,
   }
 }
 

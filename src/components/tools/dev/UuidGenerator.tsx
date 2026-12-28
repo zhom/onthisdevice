@@ -195,7 +195,7 @@ function inspect(input: string): Inspection | null {
     message: 'Valid UUID.',
     canonical,
     version,
-    versionName: versionNames[version] ?? `v${version}: unrecognised version nibble`,
+    versionName: versionNames[version] ?? `v${version}: unrecognized version nibble`,
     variant,
     timestamp,
   }

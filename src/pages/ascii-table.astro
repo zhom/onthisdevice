@@ -8,7 +8,7 @@ import DevFormatReference from '@/components/tools/dev/DevFormatReference.tsx'
   <Fragment slot="explainer">
     <h2>The structure of the table</h2>
     <p>
-      ASCII is a 7-bit code with 128 positions, standardised in 1963 and almost unchanged since. It
+      ASCII is a 7-bit code with 128 positions, standardized in 1963 and almost unchanged since. It
       divides into four blocks of 32, and the boundaries make common operations single bit flips.
     </p>
     <ul>
@@ -34,7 +34,7 @@ import DevFormatReference from '@/components/tools/dev/DevFormatReference.tsx'
         <tr><td>10</td><td>LF</td><td><code>\n</code></td><td>Newline on Unix and in all internet protocols</td></tr>
         <tr><td>12</td><td>FF</td><td><code>\f</code></td><td>Page break in printed output and some source files</td></tr>
         <tr><td>13</td><td>CR</td><td><code>\r</code></td><td>Paired with LF as CRLF on Windows and in HTTP headers</td></tr>
-        <tr><td>27</td><td>ESC</td><td><code>\e</code></td><td>Starts all ANSI terminal colour and cursor sequences</td></tr>
+        <tr><td>27</td><td>ESC</td><td><code>\e</code></td><td>Starts all ANSI terminal color and cursor sequences</td></tr>
         <tr><td>4</td><td>EOT</td><td>None</td><td>What Ctrl+D sends: end of input</td></tr>
         <tr><td>3</td><td>ETX</td><td>None</td><td>What Ctrl+C sends: interrupt</td></tr>
       </tbody>
@@ -51,7 +51,7 @@ import DevFormatReference from '@/components/tools/dev/DevFormatReference.tsx'
       CRLF.
     </p>
     <p>
-      The symptoms are easy to recognise: a stray <code>^M</code> at the end of each line in a diff, a
+      The symptoms are easy to recognize: a stray <code>^M</code> at the end of each line in a diff, a
       shell script that fails with &ldquo;bad interpreter&rdquo; because the shebang line ends in CR,
       and a comparison that fails between two strings that look identical. Configure git&rsquo;s
       <code>core.autocrlf</code> or add a <code>.gitattributes</code> file to stop the problem.

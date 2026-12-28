@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -71,7 +72,7 @@ export default function PortNumberLookup() {
             </Button>
           ))}
         </div>
-        {outOfRange ? <ErrorNote message="Ports go from 0 to 65535." /> : null}
+        {outOfRange ? <ErrorNote message="Enter a port from 0 to 65535." /> : null}
         <PortBar port={outOfRange ? null : port} />
         {zone ? (
           <p className="text-sm">
@@ -84,9 +85,9 @@ export default function PortNumberLookup() {
       {data.state === 'error' ? <ErrorNote message={data.message} /> : null}
 
       {data.state === 'ready' && query.trim() && !outOfRange ? (
-        <ToolPanel title={results.length ? `${results.length > LIMIT ? `First ${LIMIT} of ${results.length}` : results.length} ${results.length === 1 ? 'entry' : 'entries'}` : 'No entries'}>
+        <ToolPanel title={results.length ? results.length > LIMIT ? `First ${LIMIT} of ${countOf(results.length, 'entry', 'entries')}` : countOf(results.length, 'entry', 'entries') : 'No entries'}>
           <div role="status" aria-live="polite" className="sr-only">
-            {results.length} registry entries found
+            {countOf(results.length, 'registry entry', 'registry entries')} found
           </div>
           {results.length ? (
             <ul className="space-y-3">
@@ -108,7 +109,7 @@ export default function PortNumberLookup() {
         </ToolPanel>
       ) : null}
 
-      <SourceNote meta={D.meta}>{D.counts.named.toLocaleString('en-US')} named entries.</SourceNote>
+      <SourceNote meta={D.meta}>{countOf(D.counts.named, 'named entry', 'named entries')}.</SourceNote>
     </div>
   )
 }

@@ -661,7 +661,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does it follow Go naming conventions?',
-        a: 'Yes. Field names are exported PascalCase, and known initialisms are fully capitalised the way `go vet` and golint expect: `user_id` becomes `UserID`, not `UserId`, and `api_url` becomes `APIURL`. The original key is preserved in the json tag, so the wire format is unaffected.',
+        a: 'Yes. Field names are exported PascalCase, and known initialisms are fully capitalized the way `go vet` and golint expect: `user_id` becomes `UserID`, not `UserId`, and `api_url` becomes `APIURL`. The original key is preserved in the json tag, so the wire format is unaffected.',
       },
       {
         q: 'Why int64 rather than int?',
@@ -669,7 +669,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'When do I get a pointer type?',
-        a: 'When a value was sometimes null and nullable modelling is on. A `*string` lets you distinguish "absent or null" from "empty string", which a plain `string` cannot. Slices and maps are already nilable, so they are never wrapped in a pointer.',
+        a: 'When a value was sometimes null and nullable modeling is on. A `*string` lets you distinguish "absent or null" from "empty string", which a plain `string` cannot. Slices and maps are already nilable, so they are never wrapped in a pointer.',
       },
       {
         q: 'What does omitempty do here?',
@@ -776,7 +776,7 @@ export const tools: Tool[] = [
         a: 'It is converted to snake_case, and a trailing underscore is added if the result collides with a Python keyword (`class` becomes `class_`). The original JSON key is preserved in a comment on the same line so you can wire up an alias.',
       },
       {
-        q: 'Will these classes deserialise JSON automatically?',
+        q: 'Will these classes deserialize JSON automatically?',
         a: 'No. `SomeClass(**data)` works for a flat object, but nested dataclasses need construction by hand or a library such as dacite, pydantic or mashumaro. The generated file gives you the shape, and you choose the parsing strategy.',
       },
       {
@@ -804,7 +804,7 @@ export const tools: Tool[] = [
     accepts: ['json'],
     faqs: [
       {
-        q: 'Which serialiser do the attributes target?',
+        q: 'Which serializer do the attributes target?',
         a: 'System.Text.Json: `[JsonPropertyName("…")]` from `System.Text.Json.Serialization`. If your project uses Newtonsoft.Json, replace the attribute with `[JsonProperty("…")]` and the using directive with `Newtonsoft.Json`. Nothing else changes.',
       },
       {
@@ -850,12 +850,12 @@ export const tools: Tool[] = [
         a: 'Nowhere, unless you turn on autosave. Then it is only in the localStorage of this browser, on this device. There is no account and no sync. The panel shows the time of the last save, and a "delete saved draft" button is always next to it.',
       },
       {
-        q: 'Which Markdown flavour does the preview use?',
+        q: 'Which Markdown flavor does the preview use?',
         a: 'GitHub Flavored Markdown: pipe tables, task lists, strikethrough, fenced code blocks and autolinks, on top of CommonMark. An option treats a single newline as a line break. This matches GitHub comments, but CommonMark paragraphs do not work this way.',
       },
       {
         q: 'Is raw HTML in my Markdown rendered?',
-        a: 'Only the safe parts. The preview goes through an allowlist sanitiser: script, style, iframe, form and similar elements are removed, each inline event handler is removed, and any URL that is not http, https, mailto, tel or a relative path is dropped. Your source does not change. The filter applies only to the preview.',
+        a: 'Only the safe parts. The preview goes through an allowlist sanitizer: script, style, iframe, form and similar elements are removed, each inline event handler is removed, and any URL that is not http, https, mailto, tel or a relative path is dropped. Your source does not change. The filter applies only to the preview.',
       },
       {
         q: 'How do the two panes stay in sync?',
@@ -901,7 +901,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How do I set column alignment?',
-        a: 'Click the alignment button above a column to cycle left, centre and right. That writes the `:---`, `:---:` and `---:` markers into the separator row, which is what GitHub, GitLab and most Markdown renderers use.',
+        a: 'Click the alignment button above a column to cycle left, center and right. That writes the `:---`, `:---:` and `---:` markers into the separator row, which is what GitHub, GitLab and most Markdown renderers use.',
       },
       {
         q: 'What if a cell contains a pipe character?',
@@ -946,7 +946,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How is the delimiter detected?',
-        a: 'The tool reads the first rows and picks the separator that gives a consistent column count. It recognises comma, tab, semicolon and pipe. This covers CSV exported in European locales (semicolon) and data copied from a spreadsheet (tab).',
+        a: 'The tool reads the first rows and picks the separator that gives a consistent column count. It recognizes comma, tab, semicolon and pipe. This covers CSV exported in European locales (semicolon) and data copied from a spreadsheet (tab).',
       },
       {
         q: 'My first row is data, not a header. What do I do?',
@@ -1056,7 +1056,7 @@ export const tools: Tool[] = [
     title: 'HEX to RGB Converter',
     h1: 'HEX to RGB converter',
     description:
-      'Convert HEX to RGB with a live swatch, alpha support and WCAG contrast ratios. Each other CSS notation for the colour is listed, ready to copy.',
+      'Convert HEX to RGB with a live swatch, alpha support and WCAG contrast ratios. Each other CSS notation for the color is listed, ready to copy.',
     keywords: ['hex to rgb', 'hex color to rgb', 'hex2rgb', 'convert hex to rgb css'],
     category: 'dev',
     icon: 'Palette',
@@ -1071,11 +1071,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why does the page show contrast ratios?',
-        a: 'You usually convert a colour because you want to put text on it. WCAG asks for 4.5:1 for body text and 3:1 for large text. The two figures show whether white or black text passes on this background.',
+        a: 'You usually convert a color because you want to put text on it. WCAG asks for 4.5:1 for body text and 3:1 for large text. The two figures show whether white or black text passes on this background.',
       },
       {
-        q: 'Can I paste a colour name?',
-        a: 'Yes. Any of the 148 CSS named colours works (`rebeccapurple`, `tomato`, `cornflowerblue`), and so do bare triples like `37 99 235`. The nearest named colour is listed at the bottom of the table for any input.',
+        q: 'Can I paste a color name?',
+        a: 'Yes. Any of the 148 CSS named colors works (`rebeccapurple`, `tomato`, `cornflowerblue`), and so do bare triples like `37 99 235`. The nearest named color is listed at the bottom of the table for any input.',
       },
     ],
     related: ['rgb-to-hex', 'hex-to-hsl', 'rgba-to-hex', 'color-converter', 'color-palette-generator'],
@@ -1123,7 +1123,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why work in HSL at all?',
-        a: 'It maps onto the things that designers change. A darker version of a colour has the same hue and saturation and a lower lightness. A muted version has the same hue and less saturation. In hex, both are guesswork.',
+        a: 'It maps onto the things that designers change. A darker version of a color has the same hue and saturation and a lower lightness. A muted version has the same hue and less saturation. In hex, both are guesswork.',
       },
       {
         q: 'How do I build a tint and shade scale?',
@@ -1131,7 +1131,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What does the hue number mean?',
-        a: 'A position on the colour wheel in degrees: 0 red, 60 yellow, 120 green, 180 cyan, 240 blue, 300 magenta. Adding 180 gives the complementary colour; ±30 gives analogous colours.',
+        a: 'A position on the color wheel in degrees: 0 red, 60 yellow, 120 green, 180 cyan, 240 blue, 300 magenta. Adding 180 gives the complementary color; ±30 gives analogous colors.',
       },
       {
         q: 'Is HSL the same as HSB or HSV?',
@@ -1157,14 +1157,14 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why does my hex look slightly different from the HSL I typed?',
-        a: 'Rounding. HSL is continuous and hex is a 24-bit grid, so the conversion snaps to the nearest colour on the grid. A round trip hex → HSL → hex always returns the original byte. A round trip in the other direction can shift a hue by a fraction of a degree.',
+        a: 'Rounding. HSL is continuous and hex is a 24-bit grid, so the conversion snaps to the nearest color on the grid. A round trip hex → HSL → hex always returns the original byte. A round trip in the other direction can shift a hue by a fraction of a degree.',
       },
       {
         q: 'Should I ship HSL or hex in my CSS?',
         a: 'Either. Browsers treat them the same. HSL is easier to maintain in a design-token file, because one hue can give a whole scale. Hex is easier to paste between tools. Many teams store HSL channel values in a custom property and compose them where needed.',
       },
       {
-        q: 'What about oklch and other modern colour spaces?',
+        q: 'What about oklch and other modern color spaces?',
         a: 'They are better for perceptual uniformity. This converter does not output them, because a correct sRGB-to-Oklab conversion needs more care than this page can show. Convert to hex here and use a dedicated tool for wide-gamut work.',
       },
     ],
@@ -1176,7 +1176,7 @@ export const tools: Tool[] = [
     title: 'RGBA to HEX Converter',
     h1: 'RGBA to HEX converter',
     description:
-      'RGBA to HEX converter that keeps the alpha channel in an 8-digit hex code. It also shows the flat hex of the colour composited onto a background.',
+      'RGBA to HEX converter that keeps the alpha channel in an 8-digit hex code. It also shows the flat hex of the color composited onto a background.',
     keywords: [
       'rgba to hex',
       'rgba to hex with alpha',
@@ -1188,15 +1188,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How is alpha written in hex?',
-        a: 'As a fourth pair of digits appended to the six: `#RRGGBBAA`. An alpha of 1 is `ff`, 0.5 is `80`, 0 is `00`. Four-digit shorthand `#RGBA` works the same way as three-digit shorthand does for opaque colours.',
+        a: 'As a fourth pair of digits appended to the six: `#RRGGBBAA`. An alpha of 1 is `ff`, 0.5 is `80`, 0 is `00`. Four-digit shorthand `#RGBA` works the same way as three-digit shorthand does for opaque colors.',
       },
       {
         q: 'Is 8-digit hex safe to use?',
-        a: 'Yes in every current browser. If you need to support something very old, use `rgba()`, which has been supported far longer and expresses exactly the same colour.',
+        a: 'Yes in every current browser. If you need to support something very old, use `rgba()`, which has been supported far longer and expresses exactly the same color.',
       },
       {
-        q: 'Why does my semi-transparent colour look different over a dark background?',
-        a: 'Alpha is a blend instruction. `rgba(0, 0, 0, 0.5)` is grey on white and near-black on dark grey. For one fixed colour that looks the same everywhere, composite it against your real background and use the opaque hex that results.',
+        q: 'Why does my semi-transparent color look different over a dark background?',
+        a: 'Alpha is a blend instruction. `rgba(0, 0, 0, 0.5)` is gray on white and near-black on dark gray. For one fixed color that looks the same everywhere, composite it against your real background and use the opaque hex that results.',
       },
       {
         q: 'How do I convert a percentage opacity?',
@@ -1218,11 +1218,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How accurate is this conversion?',
-        a: 'It is the naive, device-independent formula, the same one that design software uses when colour management is off. It is a reasonable starting point. It is not a press-ready separation. A real conversion depends on an ICC profile for the specific paper, ink and press.',
+        a: 'It is the naive, device-independent formula, the same one that design software uses when color management is off. It is a reasonable starting point. It is not a press-ready separation. A real conversion depends on an ICC profile for the specific paper, ink and press.',
       },
       {
-        q: 'Why does my bright screen colour look dull in print?',
-        a: 'sRGB can display colours that CMYK ink cannot reproduce, especially saturated cyans, greens and oranges. These are "out of gamut": the conversion picks the closest printable colour, which is duller. No formula can fix this. It is a physical limit of ink on paper.',
+        q: 'Why does my bright screen color look dull in print?',
+        a: 'sRGB can display colors that CMYK ink cannot reproduce, especially saturated cyans, greens and oranges. These are "out of gamut": the conversion picks the closest printable color, which is duller. No formula can fix this. It is a physical limit of ink on paper.',
       },
       {
         q: 'What is the K channel for?',
@@ -1230,7 +1230,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What should I give my printer?',
-        a: 'Ask them. Most commercial printers want a PDF with a specific output intent, or they run the conversion themselves from your RGB file with the right profile. Use these numbers to set expectations and to match a brand colour approximately. Do not use them as final artwork values.',
+        a: 'Ask them. Most commercial printers want a PDF with a specific output intent, or they run the conversion themselves from your RGB file with the right profile. Use these numbers to set expectations and to match a brand color approximately. Do not use them as final artwork values.',
       },
     ],
     related: ['hex-to-rgb-converter', 'hex-to-hsl', 'color-converter', 'color-palette-generator'],
@@ -1475,7 +1475,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Is 401 or 403 the right choice?',
-        a: '401 means "I do not know who you are" and must include a `WWW-Authenticate` header. 403 means "I know who you are and you still may not". Sending 401 for an authorisation failure sends clients into a token-refresh loop that can never succeed.',
+        a: '401 means "I do not know who you are" and must include a `WWW-Authenticate` header. 403 means "I know who you are and you still may not". Sending 401 for an authorization failure sends clients into a token-refresh loop that can never succeed.',
       },
       {
         q: 'Where does this data come from?',
@@ -1538,7 +1538,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What are the control characters for?',
-        a: 'They come from teletypes, and most are obsolete, but a few are still everywhere: 9 is tab, 10 is line feed (the newline on Unix and in every internet protocol), 13 is carriage return (paired with LF on Windows), 27 is escape, which begins every ANSI terminal colour sequence, and 0 terminates a C string.',
+        a: 'They come from teletypes, and most are obsolete, but a few are still everywhere: 9 is tab, 10 is line feed (the newline on Unix and in every internet protocol), 13 is carriage return (paired with LF on Windows), 27 is escape, which begins every ANSI terminal color sequence, and 0 terminates a C string.',
       },
       {
         q: 'Why do codes 128–159 show as unassigned?',

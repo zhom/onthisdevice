@@ -17,7 +17,7 @@ const ECC_OPTIONS: { value: EccLevel; label: string; title: string }[] = [
   { value: 'L', label: 'L', title: 'Low: about 7% of the symbol can be damaged' },
   { value: 'M', label: 'M', title: 'Medium: about 15% recoverable (the usual default)' },
   { value: 'Q', label: 'Q', title: 'Quartile: about 25% recoverable' },
-  { value: 'H', label: 'H', title: 'High: about 30% recoverable, needed for a centre logo' },
+  { value: 'H', label: 'H', title: 'High: about 30% recoverable, needed for a center logo' },
 ]
 
 const EXAMPLES: { label: string; value: string }[] = [
@@ -163,12 +163,12 @@ export default function QrCodeGenerator() {
               <Alert role="status" variant="warning">
                 <TriangleAlert aria-hidden="true" />
                 <AlertTitle>
-                  {inverted ? 'The colours are inverted' : 'Not enough contrast to scan reliably'}
+                  {inverted ? 'The colors are inverted' : 'Not enough contrast to scan reliably'}
                 </AlertTitle>
                 <AlertDescription>
                   {inverted
-                    ? 'The dark modules are lighter than the background. Most scanners assume dark-on-light and will refuse to read this. Swap the two colours.'
-                    : `The two colours have a contrast ratio of ${ratio.toFixed(2)}:1. Aim for 4:1 or better. Cheap phone cameras and printed codes need the margin.`}
+                    ? 'The dark modules are lighter than the background. Most scanners assume dark-on-light and will refuse to read this. Swap the two colors.'
+                    : `The two colors have a contrast ratio of ${ratio.toFixed(2)}:1. Aim for 4:1 or better. Cheap phone cameras and printed codes need the margin.`}
                 </AlertDescription>
               </Alert>
             ) : (
@@ -181,7 +181,7 @@ export default function QrCodeGenerator() {
           </ToolPanel>
 
           <ToolPanel
-            title="Centre logo (optional)"
+            title="Center logo (optional)"
             description="A logo covers part of the symbol. Error correction is what makes that survivable, so raise the level when the logo grows."
           >
             {logo ? (
@@ -225,7 +225,7 @@ export default function QrCodeGenerator() {
                       Clear a plate behind the logo
                     </Label>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      Draws the background colour under the logo so it does not sit on top of modules.
+                      Draws the background color under the logo so it does not sit on top of modules.
                     </p>
                   </div>
                   <Switch id="qr-logo-pad" checked={logoPadded} onCheckedChange={setLogoPadded} />

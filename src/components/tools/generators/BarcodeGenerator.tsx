@@ -292,7 +292,7 @@ export default function BarcodeGenerator() {
             unit="px"
             hint="Blank space around the symbol. EAN and UPC need at least ten narrow bars’ worth on the left and right or the scan fails."
           />
-          <ColorField label="Bar colour" value={lineColor} onChange={setLineColor} />
+          <ColorField label="Bar color" value={lineColor} onChange={setLineColor} />
           <ColorField
             label="Background"
             value={background}

@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { CircleCheck, Info, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -132,7 +133,7 @@ export default function EndOfLifeChecker() {
       ? state === 'eol'
         ? `${product.label} ${pick[1] || pick[0]} reached end of life${typeof pick[4] === 'string' ? ` on ${formatDay(pick[4])}` : ''}. It gets no more fixes.`
         : state === 'security'
-          ? `${product.label} ${pick[1] || pick[0]} gets security fixes only${typeof pick[4] === 'string' ? `, until ${formatDay(pick[4])} (${daysBetween(today, pick[4])} days)` : ''}.`
+          ? `${product.label} ${pick[1] || pick[0]} gets security fixes only${typeof pick[4] === 'string' ? `, until ${formatDay(pick[4])} (${countOf(daysBetween(today, pick[4]), 'day', 'days')})` : ''}.`
           : state === 'active'
             ? `${product.label} ${pick[1] || pick[0]} is supported${typeof pick[3] === 'string' ? `, with full support until ${formatDay(pick[3])}` : ''}${typeof pick[4] === 'string' ? ` and security fixes until ${formatDay(pick[4])}` : ''}.`
             : `endoflife.date has no support dates for ${product.label} ${pick[0]}.`
@@ -250,7 +251,7 @@ export default function EndOfLifeChecker() {
         </ToolPanel>
       ) : null}
 
-      <SourceNote meta={D.meta}>{D.products.length} products.</SourceNote>
+      <SourceNote meta={D.meta}>{countOf(D.products.length, 'product', 'products')}.</SourceNote>
     </div>
   )
 }

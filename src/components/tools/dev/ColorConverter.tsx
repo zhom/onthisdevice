@@ -145,11 +145,11 @@ export default function ColorConverter() {
   return (
     <div className="flex flex-col gap-4">
       <ToolPanel
-        title="Colour input"
-        description="Type or paste any of: #hex, rgb(), rgba(), hsl(), hsv(), oklch(), cmyk(), or a CSS colour name."
+        title="Color input"
+        description="Type or paste any of: #hex, rgb(), rgba(), hsl(), hsv(), oklch(), cmyk(), or a CSS color name."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-          <Field label="Colour value" htmlFor="color-input" className="flex-1">
+          <Field label="Color value" htmlFor="color-input" className="flex-1">
             <Input
               id="color-input"
               value={input}
@@ -175,7 +175,7 @@ export default function ColorConverter() {
 
         {invalid ? (
           <ErrorNote
-            title="Not a colour I recognise"
+            title="Not a color I recognize"
             message="Try a form like #1a2b3c, rgb(26 43 60), hsl(210 40% 17%), oklch(30% 0.05 250), cmyk(57%, 28%, 0%, 76%) or a name such as rebeccapurple."
           />
         ) : null}
@@ -303,7 +303,7 @@ export default function ColorConverter() {
                 hint="Space-separated syntax"
               />
               <FormatRow label="HSL" value={toHslString(color)} />
-              <FormatRow label="HSV / HSB" value={toHsvString(color)} hint="Used by most colour pickers" />
+              <FormatRow label="HSV / HSB" value={toHsvString(color)} hint="Used by most color pickers" />
               <FormatRow
                 label="OKLCH"
                 value={toOklchString(color)}
@@ -324,7 +324,7 @@ export default function ColorConverter() {
         description="Contrast is measured between the flattened foreground and the background you choose here."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-          <Field label="Background colour" htmlFor="contrast-bg" className="flex-1">
+          <Field label="Background color" htmlFor="contrast-bg" className="flex-1">
             <Input
               id="contrast-bg"
               value={background}
@@ -401,7 +401,7 @@ export default function ColorConverter() {
 
       <ToolPanel
         title="Tints and shades"
-        description="Ten steps toward white and ten toward black. Click any swatch to make it the current colour."
+        description="Ten steps toward white and ten toward black. Click any swatch to make it the current color."
       >
         <div className="flex flex-col gap-4">
           <div>
