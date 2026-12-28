@@ -1,6 +1,8 @@
 // onthisdevice.com on Cloudflare Workers, static assets only (no Worker code).
 // Headers come from public/_headers, path redirects from public/_redirects.
 // www.onthisdevice.com is redirected to the apex by a Cloudflare redirect rule.
+// A Cloudflare response header rule sends every 404 with no-store: public/_headers would let a
+// browser keep a file that is seconds from going live as missing for a year.
 // Deploys: .github/workflows/ci.yml, after the tests of each push to main and each data refresh.
 // By hand: npm run deploy.
 {
