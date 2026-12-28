@@ -81,7 +81,7 @@ export const physics: FamilyData = {
       icon: 'MoveRight',
       faqs: [
         { q: 'What is momentum?', a: 'Mass times velocity. It has a direction, and in a collision with no outside forces the total momentum stays the same.' },
-        { q: 'What is impulse?', a: 'Force times the time it acts. It equals the change in momentum, which is why airbags lengthen the stop to lower the force.' },
+        { q: 'What is impulse?', a: 'Force times the time it acts. It equals the change in momentum, so an airbag lowers the force by making the stop longer.' },
         { q: 'How is momentum related to kinetic energy?', a: 'KE = p² ÷ 2m. Two objects with the same momentum: the lighter one has more kinetic energy.' },
       ],
       related: ['kinetic-energy-calculator', 'force-calculator', 'centripetal-force-calculator', 'work-calculator'],
@@ -146,7 +146,7 @@ export const physics: FamilyData = {
       faqs: [
         { q: 'What is G?', a: 'The gravitational constant, 6.6743 × 10⁻¹¹ N·m²/kg² (CODATA 2018). It is one of the least precisely known constants.' },
         { q: 'Which distance should I use?', a: 'The distance between the centers of the two masses, not between their surfaces.' },
-        { q: 'Why does the heavier body barely move?', a: 'Both feel the same force, but acceleration is force divided by mass, so the larger mass accelerates less.' },
+        { q: 'Why does the heavier body move less?', a: 'Both feel the same force, but acceleration is force divided by mass, so the larger mass accelerates less.' },
       ],
       related: ['escape-velocity-calculator', 'orbital-period-calculator', 'force-calculator', 'free-fall-calculator'],
       explain: {
@@ -167,7 +167,7 @@ export const physics: FamilyData = {
       faqs: [
         { q: 'What is the escape velocity of Earth?', a: 'About 11.2 km/s, or 40,300 km/h, from the surface, ignoring air resistance.' },
         { q: 'Does it depend on the mass of the rocket?', a: 'No. The mass cancels out, so a pebble and a spacecraft need the same speed.' },
-        { q: 'Do rockets really reach escape velocity?', a: 'Not at launch. They keep firing their engines, so they can climb slower. Escape velocity is for a coasting object.' },
+        { q: 'Do rockets reach escape velocity?', a: 'Not at launch. They keep firing their engines, so they can climb slower. Escape velocity is for a coasting object.' },
       ],
       related: ['orbital-period-calculator', 'gravitational-force-calculator', 'kinetic-energy-calculator', 'projectile-motion-calculator'],
       explain: {
@@ -315,7 +315,7 @@ export const physics: FamilyData = {
       icon: 'Hourglass',
       faqs: [
         { q: 'What is the Lorentz factor?', a: 'γ = 1 ÷ √(1 − v²/c²). It is how many times slower a moving clock runs as seen by a stationary observer.' },
-        { q: 'Is time dilation measurable at everyday speeds?', a: 'Yes, with atomic clocks. On a jet airliner the effect is a few billionths of a second per day.' },
+        { q: 'Is time dilation measurable at everyday speeds?', a: 'Yes, with atomic clocks. On a jet airliner the effect is about 30 billionths of a second per day.' },
         { q: 'Why can nothing reach the speed of light?', a: 'γ grows without limit as v approaches c, and so does the energy needed to go faster.' },
       ],
       related: ['mass-energy-equivalence-calculator', 'doppler-effect-calculator', 'speed-distance-time-calculator', 'escape-velocity-calculator'],

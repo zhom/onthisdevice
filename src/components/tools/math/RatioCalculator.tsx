@@ -254,7 +254,6 @@ function ScaleRatio() {
         {
           label: 'Multiply every term by that same factor.',
           expr: parse.terms.map((t, i) => `${fmtNum(t)} × ${fmtNum(factor, 6)} = ${fmtNum(scaled[i], 6)}`).join('\n'),
-          note: '',
         },
         {
           label: 'Scaled ratio.',

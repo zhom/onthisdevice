@@ -61,7 +61,7 @@ const ledSpec: Spec = {
   compute: ({ n, s }) => {
     const vf = s.c === 'custom' ? n.vf : Number(s.c)
     const drop = n.vs - n.n * vf
-    if (drop <= 0) fail(`${n.n} LED${n.n > 1 ? 's' : ''} need${n.n > 1 ? '' : 's'} ${fmt(n.n * vf, 4)} V, more than the ${n.vs} V supply.`)
+    if (drop <= 0) fail(`The LEDs need ${fmt(n.n * vf, 4)} V in total, more than the ${n.vs} V supply. Use fewer LEDs or a higher voltage.`)
     const r = drop / (n.i / 1000)
     const std = standardAbove(r, E24)
     const iStd = (drop / std) * 1000
@@ -76,8 +76,8 @@ const ledSpec: Spec = {
         { label: 'Use a resistor rated', value: rating },
       ],
       working: [`R = (Vs − n × Vf) ÷ I = (${n.vs} − ${n.n} × ${vf}) ÷ ${n.i / 1000} A = ${fmt(r, 6)} Ω`, `next E24 value up: ${eng(std, 'Ω', 3)}, giving I = ${fmt(drop, 4)} ÷ ${std} = ${fmt(iStd, 4)} mA`, `P = (Vs − n × Vf) × I = ${eng(p, 'W')}; pick a rating of at least twice that`],
-      note: 'Check the forward voltage and the maximum current on the LED’s datasheet; they vary by part and color.',
-      chart: { kind: 'split', parts: [...Array.from({ length: Math.min(n.n, 8) }, (_, k) => ({ label: `LED ${k + 1}`, value: vf, paint: 'ink' as const })), { label: 'Resistor', value: drop, paint: 'hatch' }], formatValue: (v) => `${fmt(v, 3)} V`, summary: `Of the ${n.vs} V supply, the LED${n.n > 1 ? 's take' : ' takes'} ${fmt(n.n * vf, 3)} V and the resistor drops the other ${fmt(drop, 3)} V.`, table: true },
+      note: 'Check the forward voltage and the maximum current on the datasheet of the LED.',
+      chart: { kind: 'split', parts: [...Array.from({ length: Math.min(n.n, 8) }, (_, k) => ({ label: `LED ${k + 1}`, value: vf, paint: 'ink' as const })), { label: 'Resistor', value: drop, paint: 'hatch' }], formatValue: (v) => `${fmt(v, 3)} V`, summary: `Of the ${n.vs} V supply, ${fmt(n.n * vf, 3)} V is across ${n.n > 1 ? 'the LEDs' : 'the LED'} and ${fmt(drop, 3)} V across the resistor.`, table: true },
     }
   },
 }
@@ -137,7 +137,7 @@ const capSpec: Spec = {
         { label: 'Energy stored', value: hasV ? eng(0.5 * total * n.v * n.v, 'J') : 'Add a voltage' },
       ],
       working: series ? [`1/C = ${values.map((v) => `1/${fmt(v, 5)}`).join(' + ')} (${CU.find((u) => u[0] === s.u)?.[1]})`, `C = ${eng(total, 'F', 7)}`] : [`C = ${values.map((v) => fmt(v, 5)).join(' + ')} = ${eng(total, 'F', 7)}`],
-      note: series ? 'Capacitors combine the opposite way to resistors: in series the total is below the smallest one.' : 'In parallel the capacitances add, and each gets the full voltage.',
+      note: series ? 'In series the total is below the smallest capacitor.' : 'In parallel the capacitances add, and each gets the full voltage.',
       chart: { kind: 'bars', items: values.map((v, i) => ({ label: `C${i + 1} = ${fmt(v, 4)} ${CU.find((u) => u[0] === s.u)?.[1]}`, value: series ? total / (v * k) : (v * k) / total })), formatValue: (v) => pct(v * 100, 1), summary: series ? 'In series every capacitor holds the same charge, and the smallest one takes the largest share of the voltage.' : 'In parallel each capacitor’s share of the charge matches its share of the capacitance.', table: true, columns: ['Capacitor', series ? 'Share of the voltage' : 'Share of the charge'] },
     }
   },

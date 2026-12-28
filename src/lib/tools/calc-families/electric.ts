@@ -17,7 +17,7 @@ export const electric: FamilyData = {
       icon: 'SplitSquareVertical',
       faqs: [
         { q: 'What is the voltage divider formula?', a: 'Vout = Vin × R2 ÷ (R1 + R2), where R2 is the resistor between the output and ground.' },
-        { q: 'Why does my output drop when I connect something?', a: 'The load sits in parallel with R2 and lowers its resistance. Enter the load to see the real output.' },
+        { q: 'Why does my output drop when I connect something?', a: 'The load is in parallel with R2 and lowers the resistance there. Enter the load to see the real output.' },
         { q: 'Can a divider power a circuit?', a: 'Only a very light load. For more current, use a voltage regulator.' },
       ],
       related: ['ohms-law-calculator', 'resistors-in-parallel-calculator', 'led-resistor-calculator', 'resistor-color-code-calculator'],
@@ -191,7 +191,7 @@ export const electric: FamilyData = {
       category: 'science',
       icon: 'BatteryMedium',
       faqs: [
-        { q: 'Why derate the capacity?', a: 'Voltage converters lose energy, cold weather and age cut capacity, and devices shut off before the battery is truly empty. 80% to 90% is a common figure.' },
+        { q: 'Why derate the capacity?', a: 'Voltage converters lose energy, cold weather and age cut capacity, and devices shut off before the battery is empty. 80% to 90% is a common figure.' },
         { q: 'How do I find the load current?', a: 'From the device’s specification, a USB meter or a multimeter in series. Or enter the power in watts.' },
         { q: 'Does a higher current shorten life more than expected?', a: 'Often yes. Batteries deliver less of their rated capacity at high discharge rates.' },
       ],

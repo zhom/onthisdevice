@@ -255,7 +255,6 @@ export default function UnitsLifeOvenTemp() {
 
       <ToolPanel
         title="Full oven temperature chart"
-        description=""
       >
         <div className="overflow-x-auto">
           <Table>

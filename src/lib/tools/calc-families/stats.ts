@@ -143,7 +143,7 @@ export const stats: FamilyData = {
       faqs: [
         { q: 'What does least squares mean?', a: 'The line is chosen to make the sum of the squared vertical distances from the points to the line as small as possible.' },
         { q: 'What is r²?', a: 'The share of the variation in y that the line explains. 0.9 means 90%.' },
-        { q: 'Can I predict outside my data?', a: 'You can, but extrapolation is risky: the relationship may not stay straight beyond the data.' },
+        { q: 'Can I predict outside my data?', a: 'You can, but the relationship may not stay straight beyond the data.' },
       ],
       related: ['correlation-coefficient-calculator', 'slope-calculator', 'graphing-calculator', 'standard-error-calculator'],
       explain: {
@@ -168,9 +168,9 @@ export const stats: FamilyData = {
       ],
       related: ['iqr-calculator', 'mean-median-mode-calculator', 'z-score-calculator', 'average-calculator'],
       explain: {
-        how: ['Sort the data. The pth percentile sits at position h = (n − 1) × p counting from 0; between two values, interpolate.'],
+        how: ['Sort the data. The pth percentile is at position h = (n − 1) × p counting from 0; between two values, interpolate.'],
         formula: 'h = (n − 1) × p\nvalue = x[⌊h⌋] + (h − ⌊h⌋) × (x[⌈h⌉] − x[⌊h⌋])\npercentile rank of v = (count below v + ½ count equal to v) ÷ n',
-        example: 'For 13 values, the 75th percentile sits at h = 9, the 10th value: 34.',
+        example: 'For 13 values, the 75th percentile is at h = 9, the 10th value: 34.',
         sources: [nist('Percentiles', 'prc/section2/prc262.htm'), ['Hyndman, R. J. and Fan, Y. (1996). Sample quantiles in statistical packages. The American Statistician 50(4), 361–365.']],
       },
     },
@@ -185,12 +185,12 @@ export const stats: FamilyData = {
       faqs: [
         { q: 'What is the IQR?', a: 'The range of the middle half of the data: the third quartile minus the first.' },
         { q: 'How are outliers found?', a: 'Tukey’s rule: values more than 1.5 × IQR below Q1 or above Q3.' },
-        { q: 'Why is the IQR robust?', a: 'It ignores the top and bottom quarters, so extreme values do not change it.' },
+        { q: 'Do outliers change the IQR?', a: 'Hardly. It ignores the top and bottom quarters of the data.' },
       ],
       related: ['percentile-calculator', 'mean-median-mode-calculator', 'standard-deviation-calculator', 'average-calculator'],
       explain: {
         name: 'IQR calculator',
-        how: ['Q1 and Q3 are the 25th and 75th percentiles. The fences sit 1.5 IQR beyond them. The box plot draws the quartiles as a box, the median as a line, whiskers to the last values inside the fences, and outliers as dots.'],
+        how: ['Q1 and Q3 are the 25th and 75th percentiles. The fences are 1.5 IQR beyond them. The box plot draws the quartiles as a box, the median as a line, whiskers to the last values inside the fences, and outliers as dots.'],
         formula: 'IQR = Q3 − Q1\nlower fence = Q1 − 1.5 × IQR\nupper fence = Q3 + 1.5 × IQR',
         example: 'For the sample data Q1 = 20, Q3 = 34, IQR = 14; the fences are −1 and 55, so 58 is an outlier.',
         sources: [nist('Box plot', 'eda/section3/boxplot.htm'), ['Tukey, J. W. (1977). Exploratory Data Analysis. Addison-Wesley.']],
@@ -312,7 +312,7 @@ export const stats: FamilyData = {
       faqs: [
         { q: 'What is the mean absolute deviation?', a: 'The average of how far each value is from the mean, ignoring direction.' },
         { q: 'How is it different from the standard deviation?', a: 'The standard deviation squares the distances, so large deviations count more. MAD is easier to read and less sensitive to outliers.' },
-        { q: 'What is the median absolute deviation?', a: 'The median of the distances from the median. It is very robust to outliers.' },
+        { q: 'What is the median absolute deviation?', a: 'The median of the distances from the median. Outliers barely change it.' },
       ],
       related: ['standard-deviation-calculator', 'coefficient-of-variation-calculator', 'mean-median-mode-calculator', 'iqr-calculator'],
       explain: {

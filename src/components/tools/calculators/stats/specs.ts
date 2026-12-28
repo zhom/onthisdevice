@@ -5,6 +5,7 @@ import { boxShape, densityShape, fmtTick, scatterShape } from '../engine/plots'
 import { Phi, binomPmf, chi2Cdf, chi2Pdf, fCdf, fPdf, invPhi, mean, phi, poissonPmf, quantile, readList, readRows, tCdf, tInv, tPdf, variance } from '../engine/stats'
 import { fail } from '../engine/types'
 import type { Chart, Spec } from '../engine/types'
+import { countOf } from '@/lib/i18n/count'
 
 const p4 = (v: number) => (v < 0.0001 && v > 0 ? v.toExponential(3).replace('-', '−') : dec(v, 6))
 const LIST_HINT = 'Separate the numbers with spaces, commas or new lines.'
@@ -74,7 +75,7 @@ const binomSpec: Spec = {
         `P(X ≤ ${n.k}) = Σ P(X = x) for x = 0 … ${n.k} = ${p4(x.le)}`,
         `mean = np = ${dec(x.mean, 4)}, sd = √(np(1 − p)) = ${dec(x.sd, 4)}`,
       ],
-      chart: pmfChart((v) => binomPmf(v, n.n, n.p), lo, hi, n.k, s.c, `In ${n.n} trials with p = ${n.p}, the chance of ${s.c === 'le' ? `at most ${n.k}` : s.c === 'ge' ? `at least ${n.k}` : `exactly ${n.k}`} successes is ${p4(val)}.`),
+      chart: pmfChart((v) => binomPmf(v, n.n, n.p), lo, hi, n.k, s.c, `In ${countOf(n.n, 'trial', 'trials')} with p = ${n.p}, P(X ${s.c === 'le' ? '≤' : s.c === 'ge' ? '≥' : '='} ${n.k}) is ${p4(val)}.`),
     }
   },
 }
@@ -105,7 +106,7 @@ const poissonSpec: Spec = {
         { label: 'Mean and variance', value: n.l, format: (v) => dec(v, 4) },
       ],
       working: [`P(X = k) = λ^k × e^−λ ÷ k!`, `P(X = ${n.k}) = ${n.l}^${n.k} × e^−${n.l} ÷ ${n.k}! = ${p4(x.eq)}`, `P(X ≤ ${n.k}) = Σ P(X = x) for x = 0 … ${n.k} = ${p4(x.le)}`],
-      chart: pmfChart((v) => poissonPmf(v, n.l), Math.min(lo, n.k), Math.max(hi, n.k), n.k, s.c, `With ${n.l} events on average, the chance of ${s.c === 'le' ? `at most ${n.k}` : s.c === 'ge' ? `at least ${n.k}` : `exactly ${n.k}`} is ${p4(val)}.`),
+      chart: pmfChart((v) => poissonPmf(v, n.l), Math.min(lo, n.k), Math.max(hi, n.k), n.k, s.c, `With an average of ${n.l}, P(X ${s.c === 'le' ? '≤' : s.c === 'ge' ? '≥' : '='} ${n.k}) is ${p4(val)}.`),
     }
   },
 }
@@ -461,7 +462,7 @@ const iqrSpec: Spec = {
       ],
       working: [`Q1 = 25th percentile = ${fmt(q.q1, 7)}, Q3 = 75th percentile = ${fmt(q.q3, 7)}`, `IQR = Q3 − Q1 = ${fmt(q.iqr, 7)}`, `fences = Q1 − 1.5 × IQR = ${fmt(q.lf, 6)} and Q3 + 1.5 × IQR = ${fmt(q.uf, 6)}`, `outliers: values outside the fences`],
       note: 'Quartiles by linear interpolation (PERCENTILE.INC). Textbooks that split the data into halves can give slightly different quartiles.',
-      chart: { kind: 'shape', ...boxShape(q.lo, q.q1, q.med, q.q3, q.hi, q.outliers, sorted[0]!, sorted[sorted.length - 1]!, `The middle half of the data spans ${fmt(q.q1, 5)} to ${fmt(q.q3, 5)}. ${q.outliers.length ? `${q.outliers.length} outlier${q.outliers.length > 1 ? 's' : ''} beyond the fences.` : 'No outliers.'}`) },
+      chart: { kind: 'shape', ...boxShape(q.lo, q.q1, q.med, q.q3, q.hi, q.outliers, sorted[0]!, sorted[sorted.length - 1]!, `The middle half of the data spans ${fmt(q.q1, 5)} to ${fmt(q.q3, 5)}. ${q.outliers.length ? `${countOf(q.outliers.length, 'outlier', 'outliers')} beyond the fences.` : 'No outliers.'}`) },
     }
   },
 }
@@ -533,7 +534,7 @@ const pSpec: Spec = {
         { label: 'Significant at 0.01', value: p < 0.01 ? 'Yes' : 'No' },
       ],
       working: [`distribution: ${name}`, tail === 'two' ? `p = 2 × min(P(X ≤ ${n.x}), P(X ≥ ${n.x})) = ${p4(p)}` : tail === 'right' ? `p = P(X ≥ ${n.x}) = 1 − CDF(${n.x}) = ${p4(p)}` : `p = P(X ≤ ${n.x}) = CDF(${n.x}) = ${p4(p)}`],
-      note: 'The CDFs use the regularized incomplete beta and gamma functions, accurate to about 12 digits.',
+      note: 'The results are accurate to about 12 digits.',
       chart: { kind: 'shape', ...densityShape(pdf, lo, hi, shade, tail === 'two' ? [{ x: -a, text: fmtTick(-a) }, { x: a, text: fmtTick(a) }] : [{ x: n.x, text: fmtTick(n.x) }], `For ${name} = ${n.x}, the shaded ${tail === 'two' ? 'tails cover' : 'tail covers'} ${pct(p * 100, 3)} of the distribution.`) },
     }
   },
@@ -562,7 +563,7 @@ const seSpec: Spec = {
         { label: 'Sample size to halve it', value: n.n * 4, format: int },
       ],
       working: prop ? [`SE = √(p(1 − p) ÷ n) = √(${n.p} × ${dec(1 - n.p, 6)} ÷ ${n.n}) = ${fmt(se, 6)}`, `margin = 1.96 × SE = ${fmt(crit * se, 5)}`] : [`SE = s ÷ √n = ${n.sd} ÷ √${n.n} = ${fmt(se, 6)}`, `margin = t(0.975, ${n.n - 1}) × SE = ${dec(crit, 4)} × ${fmt(se, 6)} = ${fmt(crit * se, 5)}`],
-      chart: { kind: 'line', x: [...new Set(xs)], series: [{ id: 'se', label: 'Standard error', values: [...new Set(xs)].map(f) }], xLabel: 'n', formatX: String, formatValue: (v) => fmt(v, 4), markers: [{ x: n.n, label: 'Your n' }], summary: `The standard error falls with the square root of the sample size: 4 times the data halves it.`, table: true },
+      chart: { kind: 'line', x: [...new Set(xs)], series: [{ id: 'se', label: 'Standard error', values: [...new Set(xs)].map(f) }], xLabel: 'n', formatX: String, formatValue: (v) => fmt(v, 4), markers: [{ x: n.n, label: 'Your n' }], summary: `A sample 4 times as large halves the standard error.`, table: true },
     }
   },
 }
@@ -584,7 +585,7 @@ const cvSpec: Spec = {
         { label: 'Values', value: values.length, format: int },
       ],
       working: [`mean = ${fmt(m, 7)}`, `SD = √(Σ(x − mean)² ÷ ${s.k === 'pop' ? 'n' : '(n − 1)'}) = ${fmt(sd, 6)}`, `CV = SD ÷ |mean| = ${fmt(sd, 6)} ÷ ${fmt(Math.abs(m), 6)} = ${pct(cv, 4)}`],
-      note: 'CV compares spread between data sets with different units or means. It only makes sense for data on a ratio scale, with a true zero.',
+      note: 'CV compares spread between data sets with different units or means. Use it only for data with a true zero.',
       chart: { kind: 'gauge', variant: 'bar', value: Math.min(60, cv), min: 0, max: 60, bands: [{ to: 10, label: 'Low' }, { to: 20, label: 'Moderate' }, { to: 30, label: 'High' }, { to: 60, label: 'Very high' }], center: pct(cv, 2), formatValue: (v) => `${v}%`, summary: `The standard deviation is ${pct(cv, 1)} of the mean.` },
     }
   },

@@ -216,7 +216,7 @@ const workSpec: Spec = {
       ],
       working: [`W = F × d × cos θ = ${n.F} × ${n.d} × cos ${n.a}° = ${fmt(clean, 7)} J`, ...(Number.isFinite(n.t) ? [`P = W ÷ t = ${fmt(clean / n.t, 6)} W`] : [])],
       note: 'Work is positive when the force has a part along the motion, zero at 90° and negative when it opposes the motion.',
-      chart: curve(0, 180, (x) => n.F * n.d * Math.cos((x * Math.PI) / 180), n.a, { xLabel: 'Angle (°)', label: 'Work', yFmt: (y) => `${fmt(y, 5)} J`, summary: `Pulling with ${n.F} N at ${n.a}° over ${n.d} m does ${fmt(clean, 5)} J of work. At 90° the force does no work at all.` }),
+      chart: curve(0, 180, (x) => n.F * n.d * Math.cos((x * Math.PI) / 180), n.a, { xLabel: 'Angle (°)', label: 'Work', yFmt: (y) => `${fmt(y, 5)} J`, summary: `Pulling with ${n.F} N at ${n.a}° over ${n.d} m does ${fmt(clean, 5)} J of work. At 90° the force does no work.` }),
     }
   },
 }
@@ -532,8 +532,8 @@ const dilationSpec: Spec = {
         { label: 'Speed', value: `${fmt(beta, 6)} c` },
       ],
       working: [`γ = 1 ÷ √(1 − v²/c²) = 1 ÷ √(1 − ${fmt(beta, 6)}²) = ${fmt(g, 8)}`, `Δt = γ × Δt₀ = ${fmt(g, 8)} × ${n.t} = ${fmt(n.t * g, 8)} years`],
-      note: 'Special relativity only; gravity adds its own time dilation, as GPS satellites must correct for.',
-      chart: curve(0, 0.99, (x) => gamma(x), Math.min(0.99, beta), { xLabel: 'Speed (fraction of c)', label: 'γ', yFmt: (y) => fmt(y, 5), summary: `At ${fmt(beta, 4)}c a clock runs ${fmt(g, 4)} times slow. γ stays near 1 until about half the speed of light, then climbs steeply.` }),
+      note: 'This covers speed only. Gravity adds its own time dilation.',
+      chart: curve(0, 0.99, (x) => gamma(x), Math.min(0.99, beta), { xLabel: 'Speed (fraction of c)', label: 'γ', yFmt: (y) => fmt(y, 5), summary: `At ${fmt(beta, 4)}c a clock runs ${fmt(g, 4)} times slower. γ stays near 1 until about half the speed of light, then rises steeply.` }),
     }
   },
 }

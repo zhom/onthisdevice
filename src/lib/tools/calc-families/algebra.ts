@@ -15,12 +15,12 @@ export const algebra: FamilyData = {
       icon: 'Sigma',
       faqs: [
         { q: 'What is a factorial?', a: 'The factorial of n, written n followed by an exclamation mark, is the product of the whole numbers from 1 to n. The factorial of 5 is 5 × 4 × 3 × 2 × 1 = 120.' },
-        { q: 'Why is the factorial of 0 equal to 1?', a: 'There is exactly one way to arrange nothing. The rule that each factorial is n times the one before also needs the factorial of 0 to be 1.' },
-        { q: 'How are the trailing zeros counted?', a: 'Each zero comes from a factor 10 = 2 × 5, and fives are scarcer than twos, so count the fives: ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + …' },
+        { q: 'Why is the factorial of 0 equal to 1?', a: 'Each factorial is n times the one before, and 1 = 1 × the factorial of 0. So the factorial of 0 must be 1.' },
+        { q: 'How are the trailing zeros counted?', a: 'Each zero comes from a factor 10 = 2 × 5, and there are fewer fives than twos, so count the fives: ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + …' },
       ],
       related: ['permutation-and-combination-calculator', 'fibonacci-calculator', 'scientific-notation-converter', 'binomial-distribution-calculator'],
       explain: {
-        how: ['The calculator multiplies the numbers exactly with big integers, splitting the product in halves so the multiplications stay balanced. For very large n it uses the log-gamma function: the base-10 log of the factorial is lnΓ(n + 1) ÷ ln 10.'],
+        how: ['Up to 3,000 the calculator multiplies the whole numbers and keeps every digit. Above that it uses the log-gamma function: the base-10 log of the factorial is lnΓ(n + 1) ÷ ln 10.'],
         formula: 'n! = n × (n − 1) × … × 2 × 1, 0! = 1\ndigits = ⌊log₁₀(n!)⌋ + 1\ntrailing zeros = Σ ⌊n ÷ 5^k⌋\nStirling: n! ≈ √(2πn) (n/e)^n',
         example: 'The factorial of 20 is 2,432,902,008,176,640,000: 19 digits and 4 trailing zeros.',
         sources: [DLMF('5.2 Gamma function', '5.2'), DLMF('5.11 Stirling’s series', '5.11')],
@@ -41,7 +41,7 @@ export const algebra: FamilyData = {
       ],
       related: ['golden-ratio-calculator', 'factorial-calculator', 'exponential-growth-calculator', 'number-base-converter'],
       explain: {
-        how: ['The calculator adds terms exactly with big integers from F(0) = 0 and F(1) = 1. The chart shows the ratio of neighboring terms settling on the golden ratio.'],
+        how: ['The calculator starts from F(0) = 0 and F(1) = 1 and adds terms, with every digit kept. The chart shows the ratio of neighboring terms.'],
         formula: 'F(0) = 0, F(1) = 1\nF(n) = F(n − 1) + F(n − 2)\nBinet: F(n) = (φⁿ − (−φ)⁻ⁿ) ÷ √5, φ = (1 + √5) ÷ 2',
         example: 'F(30) = 832,040, and F(30) ÷ F(29) = 1.6180339887.',
         sources: [['OEIS A000045: Fibonacci numbers', 'https://oeis.org/A000045'], ['Knuth, D. E. The Art of Computer Programming, Vol. 1, section 1.2.8. Addison-Wesley.']],
@@ -57,12 +57,12 @@ export const algebra: FamilyData = {
       icon: 'Percent',
       faqs: [
         { q: 'What does a mod n mean?', a: 'The remainder after dividing a by n. 100 mod 7 = 2, because 100 = 7 × 14 + 2.' },
-        { q: 'Why do languages give different answers for negatives?', a: 'They round the quotient differently. C, Java and JavaScript truncate toward zero, so −7% 3 = −1. Python floors, so −7% 3 = 2.' },
-        { q: 'How large can the numbers be?', a: 'There is no fixed limit. The calculator uses exact big integers.' },
+        { q: 'Why do languages give different answers for negatives?', a: 'They round the quotient differently. C, Java and JavaScript truncate toward zero, so −7 % 3 = −1. Python floors, so −7 % 3 = 2.' },
+        { q: 'How large can the numbers be?', a: 'There is no fixed limit, and the result is exact.' },
       ],
       related: ['long-division-calculator', 'gcf-calculator', 'number-base-converter', 'prime-factorization-calculator'],
       explain: {
-        how: ['Every whole number a can be written as n × q + r. The rule for rounding q decides r when a or n is negative. The clock shows the remainder as a position among n.'],
+        how: ['Every whole number a can be written as n × q + r. The rule for rounding q decides r when a or n is negative.'],
         formula: 'a = n × q + r\nEuclidean: 0 ≤ r < |n|\nfloored: q = ⌊a ÷ n⌋, r has the sign of n\ntruncated: q rounds toward 0, r has the sign of a',
         example: '−7 mod 3: Euclidean and floored give 2 (q = −3); truncated gives −1 (q = −2).',
         sources: [['Knuth, D. E. The Art of Computer Programming, Vol. 1, section 1.2.4. Addison-Wesley.'], ['Boute, R. T. (1992). The Euclidean definition of the functions div and mod. ACM TOPLAS 14(2), 127–144.']],
@@ -77,7 +77,7 @@ export const algebra: FamilyData = {
       category: 'math',
       icon: 'ChartSpline',
       faqs: [
-        { q: 'How many roots does a polynomial have?', a: 'Exactly as many as its degree, counting complex roots and repeats: a cubic has three.' },
+        { q: 'How many roots does a polynomial have?', a: 'As many as its degree, counting complex roots and repeats: a cubic has three.' },
         { q: 'How are the roots found?', a: 'With the Durand–Kerner method, which improves guesses for all roots at once until none moves more than 10⁻¹⁵.' },
         { q: 'How do I enter x³ − 2x + 1?', a: 'Give every power from the highest down, with 0 for missing ones: 1 0 −2 1.' },
       ],
@@ -187,11 +187,11 @@ export const algebra: FamilyData = {
       faqs: [
         { q: 'What is the golden ratio?', a: 'The number φ = (1 + √5) ÷ 2 ≈ 1.6180339887. Two lengths are in the golden ratio when the whole is to the longer as the longer is to the shorter.' },
         { q: 'How do I split a length in the golden ratio?', a: 'Divide it by φ for the longer part; the rest is the shorter part, about 38.2% of the whole.' },
-        { q: 'Is the golden ratio really everywhere in nature and art?', a: 'Less often than claimed. It appears in some plant growth patterns; many claims about art and buildings do not hold up to measurement.' },
+        { q: 'Is the golden ratio common in nature and art?', a: 'It appears in some plant growth patterns. Many claims about art and buildings do not hold up when measured.' },
       ],
       related: ['fibonacci-calculator', 'ratio-calculator', 'aspect-ratio-calculator', 'regular-polygon-calculator'],
       explain: {
-        how: ['Given one length, the others follow from a ÷ b = φ and (a + b) ÷ a = φ. The drawing cuts squares from a golden rectangle; each leftover is golden again, and quarter circles in the squares make the spiral.'],
+        how: ['Given one length, the others follow from a ÷ b = φ and (a + b) ÷ a = φ. The drawing cuts squares from a golden rectangle. Each remaining rectangle is golden too, and quarter circles in the squares make the spiral.'],
         formula: 'φ = (1 + √5) ÷ 2 ≈ 1.6180339887\na = b × φ, b = a ÷ φ\na = total ÷ φ, b = total ÷ φ²\nφ² = φ + 1',
         example: 'A longer part of 10 needs a shorter part of 10 ÷ φ = 6.18, a total of 16.18.',
         sources: [['OEIS A001622: Decimal expansion of the golden ratio', 'https://oeis.org/A001622'], ['Euclid, Elements, Book VI, Definition 3.']],
@@ -207,12 +207,12 @@ export const algebra: FamilyData = {
       icon: 'Triangle',
       faqs: [
         { q: 'Degrees or radians?', a: 'Pick the unit of your angle. A full turn is 360° or 2π radians, so 1 rad ≈ 57.2958°.' },
-        { q: 'Why is tan 90° undefined?', a: 'tan = sin ÷ cos, and cos 90° = 0. The calculator shows exact values at multiples of 90°.' },
+        { q: 'Why is tan 90° undefined?', a: 'tan = sin ÷ cos, and cos 90° = 0, so it would be a division by zero.' },
         { q: 'What do the functions mean on the unit circle?', a: 'For angle θ from the positive x-axis, the point on the circle is (cos θ, sin θ). tan θ is the slope of that radius.' },
       ],
       related: ['inverse-trig-calculator', 'triangle-calculator', 'angle-converter', 'pythagorean-theorem-calculator'],
       explain: {
-        how: ['The angle is turned into radians and the functions are evaluated in double precision. At multiples of 90° the calculator uses the exact values 0, 1 and −1, so tan 90° shows as undefined.'],
+        how: ['The calculator turns the angle into radians and evaluates the functions to about 15 digits. At multiples of 90° the calculator uses the exact values 0, 1 and −1, so tan 90° shows as undefined.'],
         formula: 'radians = degrees × π ÷ 180\ntan θ = sin θ ÷ cos θ\ncsc θ = 1 ÷ sin θ, sec θ = 1 ÷ cos θ, cot θ = cos θ ÷ sin θ',
         example: 'sin 30° = 0.5, cos 30° = 0.8660254038, tan 30° = 0.5773502692.',
         table: { title: 'Exact values', head: ['Angle', 'sin', 'cos', 'tan'], rows: [['0°', '0', '1', '0'], ['30°', '1/2', '√3/2', '√3/3'], ['45°', '√2/2', '√2/2', '1'], ['60°', '√3/2', '1/2', '√3'], ['90°', '1', '0', 'undefined']] },
@@ -229,7 +229,7 @@ export const algebra: FamilyData = {
       icon: 'Triangle',
       faqs: [
         { q: 'Why does arcsin give only one angle?', a: 'Many angles share a sine, so the inverse returns a principal value: −90° to 90° for arcsin and arctan, 0° to 180° for arccos. The calculator also lists the other angle in a full turn.' },
-        { q: 'Why is arcsin(2) an error?', a: 'Sine and cosine never leave −1 to 1, so no real angle has a sine of 2.' },
+        { q: 'Why is arcsin(2) an error?', a: 'Sine and cosine are always between −1 and 1, so no real angle has a sine of 2.' },
         { q: 'How do I get all solutions?', a: 'Add any multiple of 360° to each angle in the list.' },
       ],
       related: ['trigonometry-calculator', 'triangle-calculator', 'angle-converter', 'slope-calculator'],

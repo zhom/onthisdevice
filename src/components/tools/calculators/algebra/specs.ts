@@ -7,6 +7,7 @@ import { fmtTick } from '../engine/plots'
 import { lgamma, readList } from '../engine/stats'
 import { fail } from '../engine/types'
 import type { ShapeLabel, ShapePath, Spec } from '../engine/types'
+import { countOf } from '@/lib/i18n/count'
 
 const big = (v: bigint) => {
   const s = v.toString()
@@ -49,11 +50,11 @@ const factorialSpec: Spec = {
       ],
       working: [
         n.n <= 12 ? `${n.n}! = ${Array.from({ length: n.n }, (_, k) => n.n - k).join(' × ') || '1'} = ${exact}` : `${n.n}! = ${n.n} × ${n.n - 1} × … × 2 × 1`,
-        `log₁₀(${n.n}!) = ${dec(log10, 6)}, so ${digits} digits`,
+        `log₁₀(${n.n}!) = ${dec(log10, 6)}, so digits = ${int(digits)}`,
         `trailing zeros = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + … = ${trailingZeros(n.n)}`,
         ...(exact && exact.toString().length > 24 ? [`exact value: copy it below`] : []),
       ],
-      note: exact ? `The exact value has ${digits} digits. 0! = 1 by definition.` : 'Above 3,000! only the logarithm and the leading digits are shown.',
+      note: exact ? `Number of digits in the exact value: ${int(digits)}.` : 'Above 3,000! only the logarithm and the leading digits are shown.',
       chart: {
         kind: 'line',
         x: xs,
@@ -61,7 +62,7 @@ const factorialSpec: Spec = {
         xLabel: 'k',
         formatX: String,
         formatValue: (v) => `${int(v)} digits`,
-        summary: `${n.n}! has ${int(digits)} digits. Factorials grow faster than any power: the digit count itself grows faster than k.`,
+        summary: `${n.n}! has ${countOf(digits, 'digit', 'digits')}. The number of digits grows faster than k.`,
         table: true,
       },
       csv: exact && exact.toString().length > 24 ? { filename: `factorial-${n.n}.csv`, columns: ['n', 'n!'], rows: [[n.n, exact.toString()]] } : undefined,
@@ -103,7 +104,7 @@ const fibSpec: Spec = {
         formatValue: (v) => dec(v, 6),
         zero: false,
         guides: [{ y: PHI, label: 'φ' }],
-        summary: `F(${n.n}) has ${f.toString().length} digits. The ratio of neighbors swings above and below φ = 1.618… and settles on it.`,
+        summary: `F(${n.n}) has ${countOf(f.toString().length, 'digit', 'digits')}. The ratio of neighbors is above and below φ = 1.618… in turn and gets closer to it.`,
         table: true,
       },
     }
@@ -155,8 +156,8 @@ const modSpec: Spec = {
         { label: 'Divides evenly', value: r === 0n ? 'Yes' : 'No' },
       ],
       working: [`a = n × q + r`, `${a} = ${b} × ${q} + ${r}`, s.k === 'trunc' ? 'truncated: q rounds toward zero' : s.k === 'floor' ? 'floored: q rounds down' : 'Euclidean: 0 ≤ r < |n|'],
-      note: 'For positive numbers the three conventions agree. With negatives, programming languages differ: % in JavaScript, C and Java truncates; Python’s % floors.',
-      chart: { kind: 'shape', paths, labels, summary: `On a clock with ${b < 0n ? -b : b} positions, ${a} lands on ${rr}.`, height: 240 },
+      note: 'For positive numbers the three rules agree. With negative numbers, programming languages differ: % in JavaScript, C and Java truncates; Python’s % floors.',
+      chart: { kind: 'shape', paths, labels, summary: `On a circle of ${b < 0n ? -b : b} steps, ${a} lands on ${rr}.`, height: 240 },
     }
   },
 }
@@ -222,7 +223,7 @@ const polySpec: Spec = {
         { label: 'Largest residual |p(root)|', value: Math.max(...roots.map((r) => { let acc: C = [0, 0]; for (const c of coef) acc = [cmul(acc, r)[0] + c, cmul(acc, r)[1]]; return Math.hypot(acc[0], acc[1]) })), format: (v) => (v === 0 ? '0' : v.toExponential(1).replace('-', '−')) },
       ],
       working: [`p(x) = ${terms}`, 'Durand–Kerner: zᵢ ← zᵢ − p(zᵢ) ÷ Π(zᵢ − zⱼ), repeated until no root moves more than 10⁻¹⁵', ...roots.map((r, i) => `x${i + 1} = ${cText(r)}`)],
-      note: 'Repeated roots converge more slowly and may show tiny imaginary parts.',
+      note: 'Repeated roots may show tiny imaginary parts.',
       chart: {
         kind: 'line',
         x: xs,
@@ -232,7 +233,7 @@ const polySpec: Spec = {
         formatValue: (v) => fmt(v, 5),
         guides: [{ y: 0, label: 'y = 0' }],
         markers: real.slice(0, 6).map((r) => ({ x: Number(r.toPrecision(6)), label: fmt(r, 4) })),
-        summary: `p(x) = ${terms} has ${real.length} real root${real.length === 1 ? '' : 's'}, where the curve crosses zero${roots.length > real.length ? `, and ${roots.length - real.length} complex roots` : ''}.`,
+        summary: `p(x) = ${terms} has ${countOf(real.length, 'real root', 'real roots')}${roots.length > real.length ? ` and ${countOf(roots.length - real.length, 'complex root', 'complex roots')}` : ''}. The curve meets zero at each real root.`,
         table: true,
       },
     }
@@ -323,7 +324,7 @@ const complexSpec: Spec = {
           { at: [4.4, 0], text: 'Re', dy: 14, anchor: 'end' },
           { at: [0, 4.4], text: 'Im', dx: 10, anchor: 'start' },
         ],
-        summary: `On the complex plane the result ${cText(res)} lies at distance ${fmt(mod, 4)} from 0, at ${dec(arg, 1)}°.`,
+        summary: `On the complex plane the result ${cText(res)} is at distance ${fmt(mod, 4)} from 0, at ${dec(arg, 1)}°.`,
         height: 260,
       },
     }

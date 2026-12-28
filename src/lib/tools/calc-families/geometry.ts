@@ -42,7 +42,7 @@ export const geometry: FamilyData = {
       ],
       related: ['circle-calculator', 'area-calculator', 'angle-converter', 'circle-equation-calculator'],
       explain: {
-        how: ['The arc is the same share of the circumference as the angle is of a full turn. In radians that share becomes simply s = rθ.'],
+        how: ['The arc is the same share of the circumference as the angle is of a full turn. In radians this gives s = rθ.'],
         formula: 's = rθ (θ in radians)\nchord = 2r sin(θ ÷ 2)\nsector area = r²θ ÷ 2\nsegment area = r²(θ − sin θ) ÷ 2',
         example: 'A 60° angle on a circle of radius 10: θ = 1.0472 rad, arc 10.472, chord 10, sector 52.36, segment 9.06.',
         sources: [CRC, EUCLID],
@@ -101,7 +101,7 @@ export const geometry: FamilyData = {
       icon: 'ChartSpline',
       faqs: [
         { q: 'How is the vertex found?', a: 'At x = −b ÷ 2a. Put that x into the equation for the y of the vertex.' },
-        { q: 'What are the focus and directrix?', a: 'Every point on a parabola is as far from the focus as from the directrix line. They sit 1 ÷ 4a above and below the vertex.' },
+        { q: 'What are the focus and directrix?', a: 'Every point on a parabola is as far from the focus as from the directrix line. They are 1 ÷ 4a above and below the vertex.' },
         { q: 'What if a is negative?', a: 'The parabola opens downward and the vertex is the highest point.' },
       ],
       related: ['quadratic-equation-solver', 'graphing-calculator', 'polynomial-root-calculator', 'slope-calculator'],
@@ -127,7 +127,7 @@ export const geometry: FamilyData = {
       ],
       related: ['circle-calculator', 'distance-and-midpoint-calculator', 'arc-length-calculator', 'parabola-calculator'],
       explain: {
-        how: ['Every form describes the same thing: the points at distance r from the center. Expanding the standard form gives the general form; completing the square goes back.'],
+        how: ['A circle is all points at distance r from the center. Expanding the standard form gives the general form, and completing the square goes back.'],
         formula: 'standard: (x − h)² + (y − k)² = r²\ngeneral: x² + y² + Dx + Ey + F = 0, D = −2h, E = −2k, F = h² + k² − r²\nfrom the general form: h = −D/2, k = −E/2, r = √(h² + k² − F)',
         example: 'Center (2, −1) and radius 3 give (x − 2)² + (y + 1)² = 9, or x² + y² − 4x + 2y − 4 = 0.',
         sources: [CRC, EUCLID],

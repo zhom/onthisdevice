@@ -73,7 +73,7 @@ export function Calculator({ spec }: { spec: Spec }) {
     try {
       out = spec.compute({ n, s: raw, today: now ?? new Date(2026, 0, 1) })
     } catch (e) {
-      problem = e instanceof CalcError ? e.message : 'These values do not give a result. Check each field.'
+      problem = e instanceof CalcError ? e.message : 'These values do not give a result. Try other values.'
     }
   }
   // Keep the last good chart on screen while a field is being edited.
@@ -109,7 +109,7 @@ export function Calculator({ spec }: { spec: Spec }) {
       result={
         waiting ? (
           <section role="status" aria-live="polite" className="px-1 text-[0.9375rem] text-muted-foreground">
-            Reading today’s date on this device.
+            Loading today’s date.
           </section>
         ) : (
           <Result

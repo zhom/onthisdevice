@@ -1,6 +1,7 @@
 /** Distribution functions for the stats and finance specs. Pure; the Node tests import it. */
 import { Phi, betaInc, invPhi, lgamma, phi, tCdf, tInv } from '@/components/tools/calc2/normal'
 import { parseList } from '@/components/tools/calc2/central'
+import { countOf } from '@/lib/i18n/count'
 
 export { Phi, betaInc, invPhi, lgamma, phi, tCdf, tInv, parseList }
 
@@ -94,7 +95,7 @@ export function quantile(sorted: number[], p: number): number {
 export function readList(raw: string, min = 1): { values: number[]; error: string | null } {
   const { values, bad } = parseList(raw)
   if (bad.length) return { values, error: `“${bad[0]}” is not a number.` }
-  if (values.length < min) return { values, error: `Enter at least ${min} number${min === 1 ? '' : 's'}.` }
+  if (values.length < min) return { values, error: `Enter at least ${countOf(min, 'number', 'numbers')}.` }
   return { values, error: null }
 }
 
@@ -120,7 +121,7 @@ export function readRows(raw: string, cols: number): { rows: number[][]; error: 
     if (!line.trim()) continue
     const { values, bad } = parseList(line)
     if (bad.length) return { rows, error: `“${bad[0]}” is not a number.` }
-    if (values.length !== cols) return { rows, error: `Each line needs ${cols} numbers: “${line.trim()}” has ${values.length}.` }
+    if (values.length !== cols) return { rows, error: `Each line needs ${countOf(cols, 'number', 'numbers')}. “${line.trim()}” has ${values.length}.` }
     rows.push(values)
   }
   if (!rows.length) return { rows, error: 'Enter at least one line.' }
