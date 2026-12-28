@@ -8,18 +8,20 @@ import CompressVideo from '@/components/tools/media/CompressVideo.tsx'
   <Fragment slot="explainer">
     <h2>How to compress a video</h2>
     <ol>
-      <li>Drop the video in. The tool reads its length and resolution immediately.</li>
-      <li>Pick a quality target. <strong>Balanced (CRF 24)</strong> usually removes 60-80% of the size of a phone recording with no visible difference.</li>
-      <li>If the file must be smaller, lower the resolution. This saves much more than a higher CRF.</li>
-      <li>Check the estimated output size, then press <strong>Compress video</strong>.</li>
-      <li>Compare the before and after figures, preview the result, and download it.</li>
+      <li>Drop the video in. The tool reads its length and resolution.</li>
+      <li>
+        Pick a quality target. <strong>Balanced (CRF 24)</strong> usually removes 60–80% of the size
+        of a phone recording with no visible difference.
+      </li>
+      <li>For a smaller file, lower the resolution. This saves much more than a higher CRF.</li>
+      <li>Check the estimated size, then press <strong>Compress video</strong>.</li>
+      <li>Preview the result and download it.</li>
     </ol>
 
-    <h2>CRF: the setting that actually matters</h2>
+    <h2>What CRF means</h2>
     <p>
-      The constant rate factor of H.264 sets a quality target and lets the bitrate change to reach it.
-      The scale goes from 0 (lossless, very large) to 51 (unwatchable). Each increase of about 6 halves
-      the bitrate; each decrease of 6 doubles it.
+      CRF sets the quality of H.264 video, from 0 (lossless, very large) to 51 (unwatchable). Six
+      steps up halve the bitrate, and six steps down double it.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -65,40 +67,39 @@ import CompressVideo from '@/components/tools/media/CompressVideo.tsx'
         </tbody>
       </table>
     </div>
-    <p class="text-sm">
-      These bitrates assume ordinary handheld motion. A static talking head can need half of them;
-      drone footage over trees can need twice as much. For this reason the tool labels its size as an
-      estimate.
+    <p>
+      These bitrates assume ordinary handheld video. A person talking in front of a still camera can
+      need half, and drone footage over trees twice as much.
     </p>
 
-    <h2>Hitting a specific size limit</h2>
-    <p>
-      Common limits: 25 MB for a Gmail attachment, 8 MB on many chat platforms, 512 MB for a Discord
-      upload without Nitro. Calculate back from the limit:
-    </p>
+    <h2>Hitting a size limit</h2>
+    <p>Common limits: 25 MB for a Gmail attachment and 10 MB for Discord without Nitro.</p>
     <ol>
       <li>Total bitrate (kbps) = target size (MB) × 8192 ÷ duration (seconds).</li>
       <li>Subtract the audio bitrate (128 kbps unless you changed it) to get the video budget.</li>
-      <li>Find that budget in the table above. If it needs a CRF above 30, halve the resolution and try again at CRF 24.</li>
+      <li>
+        Find that budget in the table above. If it needs a CRF above 30, halve the resolution and try
+        again at CRF 24.
+      </li>
     </ol>
     <p>
-      Example: a 3-minute clip for a 25 MB inbox limit gives 25 × 8192 ÷ 180 ≈ 1138 kbps total, so about
-      1000 kbps of video. At 1080p that looks poor; at 720p it is reasonable.
+      Example: a 3-minute clip for a 25 MB limit gives 25 × 8192 ÷ 180 ≈ 1138 kbps, so about 1000 kbps
+      of video. At 1080p that looks poor. At 720p it is acceptable.
     </p>
 
-    <h2>What the speed preset changes</h2>
+    <h2>The speed preset</h2>
     <p>
-      The x264 preset controls how hard the encoder searches for redundancy. Slower presets give a
-      smaller file at the same CRF: the quality target stays the same, and the efficiency changes. From
-      <code>veryfast</code> to <code>medium</code> saves about 15% of the size and takes about three
-      times longer to encode. In a browser, where encoding uses one thread, <code>veryfast</code> is
-      usually the best compromise.
+      A slower preset gives a smaller file at the same CRF. From <code>veryfast</code> to
+      <code>medium</code> saves about 15% and takes about three times longer.
     </p>
 
-    <h2>Things that will not help</h2>
+    <h2>What does not help</h2>
     <ul>
-      <li>Compressing a compressed file again. Each pass removes detail permanently; two passes at CRF 28 look worse than one pass at CRF 24 and are only a little smaller.</li>
-      <li>Changing the container. An MP4 rewrapped as MKV has the same streams in a different box, so the size does not change.</li>
+      <li>
+        Compressing the same file twice. Two passes at CRF 28 look worse than one at CRF 24 and are
+        only a little smaller.
+      </li>
+      <li>Changing the container. An MP4 rewrapped as MKV has the same size.</li>
       <li>Lowering the audio bitrate. Audio is usually less than 5% of a video file.</li>
     </ul>
   </Fragment>

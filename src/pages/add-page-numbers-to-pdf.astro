@@ -10,13 +10,13 @@ import AddPageNumbers from '@/components/tools/pdf/AddPageNumbers.tsx'
     <section>
       <h2>How to add page numbers to a PDF</h2>
       <ol>
-        <li>Drop the PDF onto the box above. Page one appears in the live preview.</li>
-        <li>Pick one of the six positions. The three bottom positions are usual for reports.</li>
+        <li>Drop the PDF onto the box above. Page one appears in the preview.</li>
+        <li>Pick one of the six positions.</li>
         <li>
-          Set the format, the first number, the pages to number, and the type settings: font, size,
-          weight, colour and margin.
+          Set the format, the first number, the pages to number, and the font, size, weight, color and
+          margin.
         </li>
-        <li>Step through a few pages in the preview to make sure the number does not overlap your content.</li>
+        <li>Step through a few pages to check that the number does not cover your content.</li>
         <li>Press <strong>Add numbers</strong> and download.</li>
       </ol>
     </section>
@@ -24,8 +24,8 @@ import AddPageNumbers from '@/components/tools/pdf/AddPageNumbers.tsx'
     <section>
       <h2>Numbering a document with a cover page</h2>
       <p>
-        The two important fields are <strong>Pages to number</strong> and
-        <strong>First number</strong>. They are independent of each other.
+        <strong>Pages to number</strong> and <strong>First number</strong> work independently of each
+        other.
       </p>
       <div class="overflow-x-auto">
         <table class="min-w-[620px]">
@@ -70,34 +70,30 @@ import AddPageNumbers from '@/components/tools/pdf/AddPageNumbers.tsx'
     <section>
       <h2>Formats and the custom pattern</h2>
       <p>
-        There are three presets: <code class="font-mono">7</code>,
-        <code class="font-mono">7/24</code> and <code class="font-mono">Page 7 of 24</code>. The
-        custom pattern accepts any text plus three placeholders:
+        Three presets: <code class="font-mono">7</code>, <code class="font-mono">7/24</code> and <code
+        class="font-mono">Page 7 of 24</code>. The custom pattern accepts any text plus three
+        placeholders:
       </p>
       <ul>
-        <li><code class="font-mono">{'{n}'}</code>: the printed number, counting from your first number</li>
+        <li>
+          <code class="font-mono">{'{n}'}</code>: the printed number, counting from your first number
+        </li>
         <li><code class="font-mono">{'{total}'}</code>: the last number that will be printed</li>
         <li><code class="font-mono">{'{p}'}</code>: the physical page number in the file</li>
       </ul>
       <p>
-        For example, <code class="font-mono">Exhibit A, {'{n}'} of {'{total}'}</code> and
-        <code class="font-mono">ACME-2026-{'{n}'}</code> both work. This is enough for simple
-        Bates-style numbering on an exhibit bundle.
+        Example: <code class="font-mono">Exhibit A, {'{n}'} of {'{total}'}</code>. For legal
+        productions across several files, use <a href="/bates-numbering-pdf">Bates numbering</a>.
       </p>
     </section>
 
     <section>
-      <h2>Choosing size and margin</h2>
+      <h2>Size and margin</h2>
       <p>
-        PDF measurements are in points: 72 points to an inch, about 28.35 to a centimetre. The default
-        of 11 pt text at 28 pt from the edge puts the number about one centimetre inside the trim,
-        like most word-processor footers. Increase the margin if your document already has a footer
-        rule. The position is measured from the edges of each page, so documents with mixed page sizes
-        stay tidy; check the preview on a landscape or A3 page.
-      </p>
-      <p>
-        The tool reads the rotation flag of each page and places the number relative to the page as the
-        reader sees it. A sideways scan gets an upright number in the correct corner.
+        PDF sizes are in points: 72 points are one inch, and about 28.35 are one centimeter. The
+        default is 11 pt text, 28 pt (about one centimeter) from the edge. Increase the margin if the
+        document already has a footer. The position is measured from the edges of each page, so mixed
+        page sizes work. Rotated pages get an upright number in the corner you see.
       </p>
     </section>
   </Fragment>

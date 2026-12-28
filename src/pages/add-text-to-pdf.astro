@@ -8,31 +8,20 @@ import PdfEditOverlayEditor from '@/components/tools/pdf/PdfEditOverlayEditor.ts
 
   <Fragment slot="explainer">
     <section>
-      <h2>Typing onto a PDF that has no form fields</h2>
-      <p>
-        Many forms are pictures of paper: a scan, a fax, or an export from a design tool that had no
-        interactive fields. There is nothing to click into, so the usual advice is to print the form,
-        fill it by hand and scan it back. That takes a printer and gives a worse result.
-      </p>
-      <p>
-        With this tool, you click where a value goes, type it, position it, and download a PDF with
-        real, selectable text on the printed line.
-      </p>
-    </section>
-
-    <section>
-      <h2>Getting text onto the line, exactly</h2>
+      <h2>How to type on a PDF without form fields</h2>
       <ol>
-        <li>Zoom to 200% with the plus button so you can see the printed rule clearly.</li>
-        <li>Click just above the line, near where the first letter goes.</li>
+        <li>Zoom to 200% with the plus button so you can see the printed line.</li>
+        <li>Click just above the line, where the first letter goes.</li>
         <li>Type into the text box in the panel below. Press Enter for a second line.</li>
         <li>
-          With the object focused, tap the arrow keys. Each press moves it one point (1/72 inch), and
-          Shift with an arrow moves ten. Two or three presses usually move text from "floating" to
-          "written on the line".
+          Move the text with the arrow keys: one point (1/72 inch) for each press, ten with Shift.
         </li>
-        <li>Match the size to the surrounding print: 10 pt for most forms, 11–12 pt for large-print forms, 8–9 pt for dense tables.</li>
+        <li>
+          Match the size to the print around it: 10 pt for most forms, 11–12 pt for large print, 8–9
+          pt for dense tables.
+        </li>
       </ol>
+      <p>The text in the downloaded PDF is real text that you can select and search.</p>
     </section>
 
     <section>
@@ -47,11 +36,7 @@ import PdfEditOverlayEditor from '@/components/tools/pdf/PdfEditOverlayEditor.ts
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Arial or Helvetica</td>
-              <td>Helvetica</td>
-              <td>Metrically near-identical to Arial; the default for government forms</td>
-            </tr>
+            <tr> <td>Arial or Helvetica</td> <td>Helvetica</td> <td>Nearly the same widths as Arial</td> </tr>
             <tr>
               <td>Times New Roman or a book face</td>
               <td>Times Roman</td>
@@ -62,53 +47,45 @@ import PdfEditOverlayEditor from '@/components/tools/pdf/PdfEditOverlayEditor.ts
               <td>Courier</td>
               <td>Fixed pitch, lines up in boxed character grids</td>
             </tr>
-            <tr>
-              <td>Handwritten original</td>
-              <td>Times Italic</td>
-              <td>Softer than a sans face; or draw it with <a href="/edit-pdf">Edit PDF</a></td>
-            </tr>
+            <tr> <td>Handwritten original</td> <td>Times Italic</td> <td>Closest to handwriting; or draw it with <a href="/edit-pdf">Edit PDF</a></td> </tr>
           </tbody>
         </table>
       </div>
       <p>
-        All eight faces are among the fourteen fonts that each PDF reader must have built in. Nothing
-        is embedded, the file grows only by the bytes of your text, and it renders the same on all
-        devices.
+        All eight faces are among the fourteen fonts that every PDF reader has built in, so no font is
+        embedded and the file grows only by your text.
       </p>
     </section>
 
     <section>
-      <h2>The character-set limit, stated plainly</h2>
+      <h2>Supported characters</h2>
       <p>
-        The built-in fonts cover WinAnsi, the Western European set: A–Z, digits, punctuation, and
-        accented Latin letters such as é, ñ, ü, ç and å. It does not include Polish ł, Turkish ğ, Greek,
-        Cyrillic, Hebrew, Arabic, Devanagari, Chinese, Japanese or Korean, or the curly quotes that
-        some word processors insert automatically.
+        The built-in fonts cover Western European text: A–Z, digits, punctuation and accented letters
+        such as é, ñ, ü, ç and å. They do not have Polish ł, Turkish ğ, Greek, Cyrillic, Hebrew,
+        Arabic, Devanagari, Chinese, Japanese or Korean, or the curly quotes that some word processors
+        insert.
       </p>
       <p>
-        The tool does not write a file in which those characters become blanks. It names the
-        unsupported character and stops. As a workaround, render the text as a transparent PNG in an
-        image editor and place it with <a href="/add-image-to-pdf">Add Image to PDF</a>.
-      </p>
-    </section>
-
-    <section>
-      <h2>Filling a boxed character grid</h2>
-      <p>
-        Forms with one small box per character (common on visa, bank and tax forms) need Courier and
-        some arithmetic. To measure the pitch of the boxes, place a character in the first and last box
-        of a run and read the coordinates in the panel. Divide the distance by the number of boxes to
-        get the spacing. Then place each character as its own text object at that spacing. This takes
-        time, but a scanner can read the result, which is often not true of handwriting.
+        If you type an unsupported character, the tool names it and stops. You can write that text in
+        an image editor, save it as a transparent PNG and place it with <a
+        href="/add-image-to-pdf">Add Image to PDF</a>.
       </p>
     </section>
 
     <section>
-      <h2>If the PDF does have fields</h2>
+      <h2>Filling a grid with one box per character</h2>
       <p>
-        Try <a href="/fill-pdf-form">Fill Out PDF Forms</a> first. It detects AcroForm fields, shows an
-        input on each one, and saves an editable or a flattened copy. This is faster and more reliable
-        than free text on a real form. Come back here when that tool reports no fields.
+        Use Courier. Place a character in the first and in the last box and read both positions in the
+        panel. Divide the distance by the number of steps between them to get the spacing, then place
+        each character as its own text object.
+      </p>
+    </section>
+
+    <section>
+      <h2>If the PDF has form fields</h2>
+      <p>
+        Use <a href="/fill-pdf-form">Fill Out PDF Forms</a>. It detects the fields, shows an input on
+        each one, and saves an editable or a flattened copy.
       </p>
     </section>
   </Fragment>

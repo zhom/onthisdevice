@@ -10,20 +10,19 @@ import CsvToExcel from '@/components/tools/data/CsvToExcel.tsx'
     <h2>How to convert CSV to an Excel workbook</h2>
     <ol>
       <li>Paste the CSV or drop a <code>.csv</code> / <code>.tsv</code> file onto the left pane.</li>
-      <li>Confirm the delimiter. Auto-detect handles commas, semicolons, tabs and pipes, and the preview shows the grid immediately.</li>
+      <li>Confirm the delimiter. Auto-detect handles commas, semicolons, tabs and pipes.</li>
       <li>Name the sheet and choose if the first row is a header.</li>
-      <li>Click <strong>Download .xlsx</strong>. Your browser writes the workbook and saves it to your downloads folder.</li>
+      <li>Click <strong>Download .xlsx</strong>.</li>
     </ol>
 
-    <h2>Why not just rename the file to .xlsx?</h2>
+    <h2>Why renaming a CSV to .xlsx does not work</h2>
     <p>
-      <code>.xlsx</code> is not a text format. It is a ZIP archive with XML parts that describe sheets,
-      shared strings, styles and relationships. A renamed CSV does not open in Excel, or opens with a
-      “the file format and extension don’t match” warning. This tool writes a real workbook with
-      SheetJS, so Excel, LibreOffice Calc, Numbers and Google Sheets open it without warnings.
+      An <code>.xlsx</code> file is a ZIP archive with XML parts. Excel refuses a renamed CSV or shows
+      a &ldquo;the file format and extension don’t match&rdquo; warning. This tool writes a real
+      workbook that opens in Excel, LibreOffice Calc, Numbers and Google Sheets.
     </p>
 
-    <h2>Problems this solves that a raw CSV does not</h2>
+    <h2>What the workbook fixes</h2>
     <div class="overflow-x-auto">
       <table class="w-full min-w-max border-collapse text-sm">
         <thead>
@@ -57,35 +56,24 @@ import CsvToExcel from '@/components/tools/data/CsvToExcel.tsx'
       </table>
     </div>
 
-    <h2>Keeping leading zeros and long identifiers</h2>
+    <h2>Leading zeros and long numbers</h2>
     <p>
-      This is the classic spreadsheet data loss: postcodes such as <code>01234</code> become
-      <code>1234</code>, and a 16-digit account number becomes <code>4.91634E+15</code>. Turn off
-      <strong>Convert numbers and booleans</strong> to write each cell as text, so those values stay
-      exactly as typed. With the option on, the converter still does not convert values with a leading
-      zero or more than fifteen digits to numbers, because those are almost always identifiers, not
-      quantities.
+      Excel turns the postcode <code>01234</code> into <code>1234</code>, and a 16-digit account
+      number into <code>4.91634E+15</code>. The converter keeps values with a leading zero or more
+      than fifteen digits as text. To keep every cell as text, turn off <strong>Convert numbers and
+      booleans</strong>.
     </p>
 
-    <h2>Sheet naming rules</h2>
+    <h2>Sheet names</h2>
     <p>
-      Excel allows at most 31 characters in a sheet name and forbids the characters
-      <code>: \ / ? * [ ]</code>. The tool replaces invalid characters with a space and truncates the
-      name before it writes the file, so Excel always opens the workbook.
+      Excel allows 31 characters and forbids <code>: \ / ? * [ ]</code>. The tool replaces those
+      characters with a space and shortens the name.
     </p>
 
-    <h2>Delimiters and quoting</h2>
+    <h2>Quoted fields</h2>
     <p>
-      Parsing follows RFC 4180: a quoted field can contain the delimiter, line breaks and doubled quotes.
-      Multi-line addresses in quotes thus stay in one cell and do not spill onto new rows, a common
-      failure of simple CSV splitters.
-    </p>
-
-    <h2>Nothing leaves your device</h2>
-    <p>
-      The CSV is parsed and the workbook is built in this browser tab, then passed to the browser as an
-      in-memory blob. There is no upload, so contact lists, invoices and export dumps stay on your
-      device.
+      Parsing follows RFC 4180: a quoted field can contain the delimiter, line breaks and doubled
+      quotes. A multi-line address stays in one cell.
     </p>
   </Fragment>
 </ToolLayout>

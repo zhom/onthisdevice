@@ -9,17 +9,20 @@ import CropImage from '@/components/tools/image-edit/CropImage.tsx'
   <Fragment slot="explainer">
     <h2>How to crop an image</h2>
     <ol>
-      <li>Drop a photo onto the box above. Your browser decodes it, and it stays on your device.</li>
-      <li>Drag inside the highlighted rectangle to move the crop, or drag one of the eight handles to resize it. The dimmed area is discarded.</li>
-      <li>Pick an aspect ratio if you need a fixed shape. With a ratio locked, all handles keep the proportions.</li>
-      <li>For an exact result, type the numbers into <strong>X</strong>, <strong>Y</strong>, <strong>Width</strong> and <strong>Height</strong>. They are in original image pixels and stay in sync with the box.</li>
-      <li>Check the live preview on the right, then press <strong>Crop image</strong> and download.</li>
+      <li>Drop a photo onto the box above.</li>
+      <li>
+        Drag inside the rectangle to move the crop, or drag one of the eight handles to resize it.
+      </li>
+      <li>Pick an aspect ratio if you need a fixed shape.</li>
+      <li>
+        For an exact result, type <strong>X</strong>, <strong>Y</strong>, <strong>Width</strong> and
+        <strong>Height</strong> in pixels of the original image.
+      </li>
+      <li>Check the preview, then press <strong>Crop image</strong> and download.</li>
     </ol>
 
-    <h2>Cropping with the keyboard</h2>
-    <p>
-      Press Tab until the crop box has focus, then:
-    </p>
+    <h2>Keyboard control</h2>
+    <p>Press Tab until the crop box has focus, then:</p>
     <div class="overflow-x-auto">
       <table>
         <thead><tr><th>Keys</th><th>Action</th></tr></thead>
@@ -34,10 +37,9 @@ import CropImage from '@/components/tools/image-edit/CropImage.tsx'
 
     <h2>Does cropping lose quality?</h2>
     <p>
-      The pixels you keep are copied exactly, with no scaling, interpolation or resampling, so the
-      cropped region is bit-identical to the same region of the original. Quality can change only in
-      the final encode. If the source is a JPEG and you export a JPEG, the image is compressed a second
-      time. At quality 90 or more, that loss is invisible; PNG export avoids it but gives a larger file.
+      The pixels you keep are copied without scaling. If you save a JPEG as JPEG, it is compressed a
+      second time, which you cannot see at quality 90 or more. PNG avoids that loss and gives a larger
+      file.
     </p>
 
     <h2>Which aspect ratio to use</h2>
@@ -56,17 +58,22 @@ import CropImage from '@/components/tools/image-edit/CropImage.tsx'
       </table>
     </div>
 
-    <h2>Composition tips that actually help</h2>
+    <h2>Cropping tips</h2>
     <ul>
-      <li>The grid in the crop box marks the rule-of-thirds lines. A horizon or the eyes of a subject near one of them usually looks better than in the centre.</li>
-      <li>Crop for the smallest place the image will appear. A detail that is clear on a laptop can disappear in a 48 px avatar.</li>
-      <li>Leave a little space above faces, and do not crop through joints (wrists, ankles and elbows), which looks abrupt.</li>
-      <li>If you need a square and a wide version, crop the wide one first, then crop the square from the original, not from the cropped file.</li>
+      <li>
+        The grid marks the rule-of-thirds lines. A horizon or the eyes of a person usually look better
+        on one of them than in the center.
+      </li>
+      <li>
+        Check the crop at the smallest size the image will have. A detail can disappear in a 48 px
+        avatar.
+      </li>
+      <li>Leave a little space above faces, and do not crop through wrists, ankles or elbows.</li>
+      <li>If you need two shapes, crop both from the original.</li>
     </ul>
-
     <p>
-      For a round profile picture, use <a href="/circle-crop-image">circle crop</a>. To change the pixel
-      dimensions and not the framing, use <a href="/resize-image">resize image</a>.
+      For a round profile picture, use <a href="/circle-crop-image">circle crop</a>. To change the
+      pixel dimensions and not the framing, use <a href="/resize-image">resize image</a>.
     </p>
   </Fragment>
 </ToolLayout>

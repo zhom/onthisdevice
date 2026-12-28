@@ -8,20 +8,15 @@ import PdfSecureCompressToSize from '@/components/tools/pdf/PdfSecureCompressToS
 
   <Fragment slot="explainer">
     <section>
-      <h2>Half a megabyte, and why it is a good default</h2>
+      <h2>What 500 KB is enough for</h2>
       <p>
-        Forms seldom require 500 KB. People usually choose it after an attachment bounces, and it is a
-        good choice: well under all mail gateways, quick to open on a phone over mobile data, and large
-        enough for a ten-page document to look like a document and not like a fax.
-      </p>
-      <p>
-        Where it is a rule, it usually comes from a content management system, a helpdesk ticketing
-        tool, or a supplier portal that keeps its own storage predictable.
+        A ten-page document stays readable at 500 KB, passes all common mail limits and opens fast on
+        a phone. Content management systems, helpdesk tools and supplier portals also use this limit.
       </p>
     </section>
 
     <section>
-      <h2>Email attachment limits, for reference</h2>
+      <h2>Email attachment limits</h2>
       <div class="overflow-x-auto">
         <table>
           <thead>
@@ -55,31 +50,23 @@ import PdfSecureCompressToSize from '@/components/tools/pdf/PdfSecureCompressToS
         </table>
       </div>
       <p>
-        The published limit is not the only factor. Attachments are base64-encoded in transit, which
-        adds about 33 per cent, and the strictest server in the chain decides: your outbound limit does
-        not help if the gateway of the recipient is tighter. At 500 KB, none of these limits apply.
+        Email encoding adds about 33 percent to attachments, and the lowest limit on the way to the
+        recipient decides.
       </p>
     </section>
 
     <section>
-      <h2>Photo-heavy documents behave differently</h2>
-      <p>
-        Text scans and photographs compress very differently. A page of black text on white is mostly
-        flat area, which JPEG encodes almost free; a photograph has continuous tone in each block, which
-        JPEG cannot encode cheaply.
-      </p>
+      <h2>Documents with photos</h2>
       <ul>
+        <li>A twelve-page text scan at 500 KB usually gets quality 60–75 and looks clean.</li>
         <li>
-          A twelve-page text scan at 500 KB usually ends at quality 60–75 and looks clean.
-        </li>
-        <li>
-          A twelve-page brochure with full-bleed photography goes down into the thirties and shows
-          banding in skies and gradients.
+          A twelve-page brochure with full-page photos goes down into the thirties and shows bands in
+          skies and gradients.
         </li>
       </ul>
       <p>
-        For a portfolio, a property listing or a product catalogue, start at
-        <a href="/compress-pdf-to-1mb">1 MB</a> or <a href="/compress-pdf-to-2mb">2 MB</a>, and go lower
+        For a portfolio, a property listing or a product catalog, start at <a
+        href="/compress-pdf-to-1mb">1 MB</a> or <a href="/compress-pdf-to-2mb">2 MB</a>, and go lower
         only if a limit requires it.
       </p>
     </section>
@@ -87,40 +74,33 @@ import PdfSecureCompressToSize from '@/components/tools/pdf/PdfSecureCompressToS
     <section>
       <h2>Choosing the resolution yourself</h2>
       <p>
-        The automatic setting divides your target by the page count and picks a DPI from that. It is a
-        good default, but in two cases a manual setting is better:
+        The automatic setting picks the DPI from the target and the number of pages. Change it in two
+        cases:
       </p>
       <ol>
         <li>
-          Small print matters more than smoothness. A contract with 6-point footnotes reads better at
-          150 DPI and quality 40 than at 96 DPI and quality 75, though the second looks "cleaner" at a
-          glance. Force the higher DPI.
+          Small print. A contract with 6-point footnotes reads better at 150 DPI and quality 40 than
+          at 96 DPI and quality 75.
         </li>
         <li>
-          The page is a photograph. Then the opposite applies: go down to 96 or 72 DPI so the encoder
-          has quality to spend, because banding in a picture looks worse than softness.
+          Photographs. Go down to 96 or 72 DPI to leave more quality, because bands in a picture look
+          worse than softness.
         </li>
       </ol>
     </section>
 
     <section>
-      <h2>What is lost, stated once</h2>
-      <p>
-        To reach a byte target, the tool renders pages again as images. You lose three things, and no
-        setting brings them back:
-      </p>
+      <h2>What is lost</h2>
+      <p>The tool renders the pages again as images, so these are gone from the new file:</p>
       <ul>
-        <li>the text layer: the output is no longer searchable or selectable;</li>
-        <li>vector sharpness: a line drawing becomes pixels and does not stay sharp when zoomed;</li>
-        <li>
-          document metadata, bookmarks and links: the file is rebuilt from scratch, so they are not
-          carried over.
-        </li>
+        <li>the text layer: you cannot search or select text</li>
+        <li>vector sharpness: line drawings become pixels</li>
+        <li>document metadata, bookmarks and links</li>
       </ul>
       <p>
-        If you must keep these, use the lossless clean-up mode in <a href="/compress-pdf">Compress PDF</a>.
-        It rebuilds the file structure without changes to page content. It usually saves much less, but
-        it keeps everything.
+        To keep them, use the lossless clean-up mode in <a href="/compress-pdf">Compress PDF</a>. It
+        usually saves much less. To make the text searchable again, use <a href="/ocr-pdf">OCR
+        PDF</a>, which makes the file larger.
       </p>
     </section>
   </Fragment>

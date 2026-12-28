@@ -8,23 +8,17 @@ import VideoRemux from '@/components/tools/media/VideoRemux.tsx'
     client:load
     from="avi"
     target="mp4"
-    hint="Old camcorder captures, DivX rips and Windows-era clips, converted on your own machine"
+    hint="Camcorder captures, DivX files and other AVI videos"
   />
   <Fragment slot="explainer">
-    <h2>Bringing a 2003 file into 2026</h2>
+    <h2>How AVI to MP4 conversion works</h2>
     <p>
-      AVI is a Microsoft container from 1992. It is older than most of what modern video expects: it has
-      no reliable way to store variable frame rates, no standard place for aspect-ratio metadata, and no
-      support for the B-frames that modern codecs use. Many home videos, camcorder captures and
-      DivX-era downloads are still AVI, and people need to open them on phones that do not support it.
-    </p>
-    <p>
-      AVI to MP4 is almost always a full re-encode, not a re-wrap. The video is usually MPEG-4 Part 2
-      (DivX, Xvid) or an older MJPEG or Cinepak stream, and modern devices decode H.264 and little else,
-      so the frames must be rebuilt. This page inspects the file first and tells you which path it takes.
+      AVI is a Microsoft container from 1992. Its video is usually MPEG-4 Part 2 (DivX, Xvid), MJPEG
+      or Cinepak, which phones and browsers do not play, so almost every file must be re-encoded to
+      H.264. The page inspects the file first and tells you if it can copy the video instead.
     </p>
 
-    <h2>Common AVI problems and what fixes them</h2>
+    <h2>Common AVI problems</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -69,31 +63,25 @@ import VideoRemux from '@/components/tools/media/VideoRemux.tsx'
       </table>
     </div>
 
-    <h2>What to expect from the quality</h2>
+    <h2>Quality settings</h2>
+    <p>Re-encoding always loses some quality.</p>
+    <ul>
+      <li>
+        <strong>High quality</strong> (CRF 18) keeps almost all detail of an old video. The file can
+        be a little larger than the original.
+      </li>
+      <li><strong>Balanced</strong> (CRF 23) is the default.</li>
+      <li><strong>Small file</strong> (CRF 28) is for clips you email.</li>
+    </ul>
     <p>
-      Re-encoding always loses some quality. The AVI was already compressed once, and a second
-      compression of the decoded result removes more. You control how much. The
-      <strong>high quality</strong> preset (CRF 18) keeps almost all detail of an old standard-definition
-      source and gives a file a little larger than the original. <strong>Balanced</strong> (CRF 23) is
-      the default. <strong>Small file</strong> (CRF 28) is for clips you email, where the content
-      matters more than the grain.
-    </p>
-    <p>
-      Old footage is low resolution, usually 640×480 or 720×576, so encoding runs at about real time or
-      faster on a modern laptop. The MP4 is usually much smaller than the AVI, because H.264 is a much
-      better codec than those of 2003.
+      Old video is usually 640×480 or 720×576, so encoding runs at about real time or faster on a
+      modern laptop. At the balanced setting, the MP4 is usually much smaller than the AVI.
     </p>
 
-    <h2>Archiving a shelf of old files</h2>
+    <h2>Archiving old family videos</h2>
     <p>
-      For a folder of family videos, convert at the high-quality setting and keep the originals.
-      Storage is cheap, and a re-encode cannot be undone. Convert once, to a format you can still open
-      in twenty years. H.264 in MP4 is currently the safest choice, and all phones, browsers, TVs and
-      editors support it.
-    </p>
-    <p>
-      The conversion runs on your machine, so your family footage is not uploaded, kept on a server or
-      linked to an account.
+      Convert at the high-quality setting and keep the originals, because a re-encode cannot be
+      undone.
     </p>
   </Fragment>
 </ToolLayout>

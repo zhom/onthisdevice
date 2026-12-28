@@ -8,50 +8,31 @@ import PdfEditOverlayEditor from '@/components/tools/pdf/PdfEditOverlayEditor.ts
 
   <Fragment slot="explainer">
     <section>
-      <h2>Marking up a document without a review server</h2>
-      <p>
-        Commenting on a PDF usually needs a review platform with accounts for everyone and a shared
-        workspace, or it is unreliable: a comment made in one reader may not appear in another and
-        often does not print. Both problems have one cause. PDF comments are annotations, objects that
-        sit on top of the page and not in it, and each reader treats them differently.
-      </p>
-      <p>
-        This tool does not use annotations. Your highlighter strokes, pen marks, boxes and notes are
-        drawn into the page content. There is no comment pane to enable, no author identity attached,
-        and nothing that can be toggled off or that fails to print. The marked-up PDF behaves like a
-        marked-up sheet of paper.
-      </p>
-    </section>
-
-    <section>
-      <h2>A workflow for reviewing a draft</h2>
+      <h2>How to annotate a PDF</h2>
       <ol>
         <li>
-          Read first, mark second. Go through once and highlight the passages you will comment on,
-          then go back and write.
+          Read the document once and highlight the passages you want to comment on. Then go back and
+          write.
         </li>
         <li>
-          Use colour as a code: yellow for "look at this", red for "this is wrong", green for "agreed,
-          no action". Explain the code in a note on the first page, because the file does not record
-          it.
+          Use color as a code, for example yellow for "look at this", red for "this is wrong" and
+          green for "agreed". Explain the code in a note on the first page.
         </li>
         <li>
-          Put the note in the margin, not over the text. Click in the white space and type. If the
-          connection is not clear, drag a line from the note to the passage.
+          Click in the margin and type the note. If the connection is not clear, drag a line from the
+          note to the passage.
         </li>
-        <li>
-          Box figures and tables; do not highlight them. A highlight makes a chart darker, and an
-          outline box next to it prints clearly.
-        </li>
-        <li>
-          Number your points. Write "1", "2", "3" in the margin and put the detail in a covering email
-          to keep a dense page legible.
-        </li>
+        <li>Put an outline box around figures and tables. A highlight makes a chart darker.</li>
+        <li>On a dense page, write only a number in the margin and put the detail in your email.</li>
       </ol>
     </section>
 
     <section>
-      <h2>Drawn marks versus PDF annotations</h2>
+      <h2>Drawn marks and PDF annotations</h2>
+      <p>
+        This tool draws highlights, pen marks, boxes and notes into the page itself. Most PDF readers
+        store comments as annotation objects on top of the page.
+      </p>
       <div class="overflow-x-auto">
         <table class="min-w-[620px]">
           <thead>
@@ -96,34 +77,22 @@ import PdfEditOverlayEditor from '@/components/tools/pdf/PdfEditOverlayEditor.ts
         </table>
       </div>
       <p>
-        If you received a PDF with annotations from another reader and want to make them permanent,
-        <a href="/flatten-pdf">Flatten PDF</a> draws each one into the page from its stored appearance.
+        To make annotations from another reader permanent, use <a href="/flatten-pdf">Flatten PDF</a>.
       </p>
     </section>
 
     <section>
-      <h2>Drawing well with a stylus</h2>
+      <h2>Drawing with a stylus</h2>
       <p>
-        The freehand pen uses pointer events, so an Apple Pencil, an S Pen, a Wacom tablet and a Surface
-        Pen all work. For a steady result, zoom in before you draw and set the stroke a little thicker
-        than you think: 2 to 3 points looks like a firm pen mark, and 1 point looks like a scratch when
-        the page is scaled down for print.
-      </p>
-      <p>
-        Strokes are simplified on release: points closer than 0.8 points to each other are removed.
-        This keeps a page of dense annotation from making the file large, with no visible change to the
-        line.
+        An Apple Pencil, an S Pen, a Wacom tablet and a Surface Pen all work. Zoom in before you draw,
+        and set the stroke to 2 to 3 points: 1 point looks thin in print. When you lift the pen,
+        points closer than 0.8 points to each other are removed to keep the file small.
       </p>
     </section>
 
     <section>
-      <h2>Privacy when the document is confidential</h2>
-      <p>
-        Contracts in negotiation, embargoed manuscripts, patient records and internal audits often need
-        annotation and should not go to a web server. Nothing here is transmitted: the file is parsed,
-        marked up and written in your tab. The tool adds no author name, device identifier or timestamp
-        to the file unless you type one.
-      </p>
+      <h2>What the file says about you</h2>
+      <p>The tool adds no author name, device identifier or time to the file.</p>
     </section>
   </Fragment>
 </ToolLayout>

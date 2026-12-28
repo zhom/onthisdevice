@@ -16,13 +16,16 @@ import CompressPdf from '@/components/tools/pdf/CompressPdf.tsx'
           resolution, which gives the large savings. <strong>Lossless clean-up</strong> rebuilds the
           file structure and does not change the page content.
         </li>
-        <li>Press <strong>Compress PDF</strong> and watch the per-page progress.</li>
-        <li>Compare the before and after sizes, then download. If the file is not small enough, lower the DPI and run it again.</li>
+        <li>Press <strong>Compress PDF</strong>.</li>
+        <li>
+          Compare the before and after sizes, then download. If the file is not small enough, lower
+          the DPI and run it again.
+        </li>
       </ol>
     </section>
 
     <section>
-      <h2>What each preset actually does</h2>
+      <h2>Presets</h2>
       <div class="overflow-x-auto">
         <table class="min-w-[620px]">
           <thead>
@@ -62,39 +65,32 @@ import CompressPdf from '@/components/tools/pdf/CompressPdf.tsx'
         </table>
       </div>
       <p>
-        An A4 page at 110 DPI is about 900 × 1270 pixels, enough for body text to stay sharp on a laptop
-        screen and on a phone. At 72 DPI it is 595 × 842 pixels, which looks fine at normal zoom but
-        softens small print. Custom mode shows both settings, so you can aim at a specific size.
+        An A4 page at 110 DPI is about 900 × 1270 pixels, and body text stays sharp on a laptop and a
+        phone. At 72 DPI, small print goes soft. Custom mode lets you set both values.
       </p>
     </section>
 
     <section>
-      <h2>Why some PDFs barely shrink</h2>
-      <p>
-        Images take up most of the size of almost all PDFs. A 40-page report exported from a word
-        processor can be 300 KB in total, because text is stored as a few kilobytes of font references
-        and drawing operators per page, and there is nothing left to remove. One scanned page from a
-        phone camera can be 3 MB alone.
-      </p>
+      <h2>How much smaller will it get?</h2>
+      <p>Images take up most of the size of a large PDF:</p>
       <ul>
-        <li>Scans and photos: expect 70-95% smaller with the Recommended preset.</li>
-        <li>Slide decks with photos: usually 50-80% smaller.</li>
-        <li>Text-only documents: a few percent at best, and rasterising them makes the file bigger. Use lossless clean-up.</li>
-        <li>Already-compressed scans: if a scanner already saved JPEGs at 100 DPI, re-encoding gains little and costs quality.</li>
+        <li>Scans and photos: 70–95% smaller with the Recommended preset.</li>
+        <li>Slide decks with photos: usually 50–80% smaller.</li>
+        <li>
+          Text-only documents: a few percent. The presets can make them bigger, so use lossless
+          clean-up.
+        </li>
+        <li>Scans that are already compressed at 100 DPI: almost nothing.</li>
       </ul>
-      <p>
-        Try greyscale on colour scans of black-and-white originals: removing the chroma channels usually
-        saves another 20-30% with no change to readability.
-      </p>
+      <p>For color scans of black-and-white originals, grayscale usually saves another 20–30%.</p>
     </section>
 
     <section>
-      <h2>The trade-off, stated plainly</h2>
+      <h2>What you lose with a preset</h2>
       <p>
-        Rasterising cannot be undone. After it, the page is a picture: you cannot select or search the
-        text, links stop working, form fields are flattened, and screen readers cannot read the content.
-        All "extreme compression" options work this way. If any of this matters, keep the original, and
-        use the lossless mode when the document must stay accessible.
+        The presets turn each page into a picture. You cannot select or search the text, links and
+        form fields stop working, and screen readers cannot read the page. Keep the original, or use
+        lossless clean-up when the document must stay accessible.
       </p>
     </section>
   </Fragment>

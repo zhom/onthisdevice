@@ -10,32 +10,36 @@ import PdfEditOverlayEditor from '@/components/tools/pdf/PdfEditOverlayEditor.ts
     <section>
       <h2>How to edit a PDF</h2>
       <ol>
-        <li>Drop the PDF onto the box above. This browser tab opens it, with no upload and no queue.</li>
-        <li>Pick a tool: <strong>Text</strong>, <strong>Image</strong>, <strong>Draw</strong>, <strong>Highlight</strong>, <strong>White-out</strong>, <strong>Box</strong> or <strong>Line</strong>.</li>
-        <li>Click or drag on the page. Text objects appear where you click; for the other tools, drag out a shape.</li>
-        <li>Switch to <strong>Select</strong> to move objects, drag the corner handle to resize, and use the arrow keys for small moves.</li>
-        <li>Press <strong>Apply</strong>, then download. Your original file on disk does not change.</li>
+        <li>Drop the PDF onto the box above.</li>
+        <li>
+          Pick a tool: <strong>Text</strong>, <strong>Image</strong>, <strong>Draw</strong>,
+          <strong>Highlight</strong>, <strong>White-out</strong>, <strong>Box</strong> or
+          <strong>Line</strong>.
+        </li>
+        <li>
+          Click or drag on the page. Text objects appear where you click; for the other tools, drag
+          out a shape.
+        </li>
+        <li>
+          Switch to <strong>Select</strong> to move objects, drag the corner handle to resize, and use
+          the arrow keys for small moves.
+        </li>
+        <li>
+          Press <strong>Apply</strong>, then download. Your original file on disk does not change.
+        </li>
       </ol>
     </section>
 
     <section>
-      <h2>What "editing a PDF" actually means</h2>
+      <h2>Changing text that is already on the page</h2>
       <p>
-        A PDF does not contain paragraphs. It contains a content stream that says "put this glyph at
-        these coordinates in this font at this size", thousands of times per page, often out of reading
-        order, and often with one word split across several instructions because of kerning. There is no
-        sentence to click into and no line to reflow.
+        A PDF stores letters at fixed positions and has no paragraphs, so this tool does not change
+        existing text. Cover it with a white-out box and type the replacement on top. The rest of the
+        page stays as it was.
       </p>
       <p>
-        Editors that offer "edit existing text" guess the paragraph structure, let you type into the
-        guess, and then lay out the region again. When the guess is right, this works well. When it is
-        wrong (different fonts on one line, a two-column layout, a table, a form made of underscores), it
-        moves everything on the page, and you cannot undo the damage after you save.
-      </p>
-      <p>
-        This tool never corrupts a document, because it adds a layer on top. Cover the error with a
-        white-out box and type the replacement. The result looks and prints correctly, and the rest of the
-        page does not change by a single byte. A print shop uses the same method with a correction slip.
+        White-out only covers the old text, and it stays in the file. To remove confidential text, use
+        <a href="/redact-pdf">Redact PDF</a>.
       </p>
     </section>
 
@@ -54,7 +58,7 @@ import PdfEditOverlayEditor from '@/components/tools/pdf/PdfEditOverlayEditor.ts
             <tr>
               <td>Text</td>
               <td>Click, then type in the panel below</td>
-              <td>Real text in a built-in font, selectable and searchable afterwards</td>
+              <td>Real text in a built-in font, selectable and searchable afterward</td>
             </tr>
             <tr>
               <td>Image</td>
@@ -94,42 +98,17 @@ import PdfEditOverlayEditor from '@/components/tools/pdf/PdfEditOverlayEditor.ts
     <section>
       <h2>Rotated and cropped pages</h2>
       <p>
-        Scanned documents often have a <code>/Rotate 90</code> or <code>/Rotate 270</code> entry, and many
-        press-ready PDFs have a crop box smaller than their media box. Both break simple editors: your
-        text is sideways, or ninety points from where you put it.
-      </p>
-      <p>
-        This tool stores each object in the displayed coordinate space of the page and converts it at
-        export with the rotation and crop box of that page. Each object is exactly where the preview
-        showed it, and text on a rotated page is upright.
+        The tool reads the rotation and the crop box of each page. Objects are saved where the preview
+        showed them, and text on a rotated page is upright.
       </p>
     </section>
 
     <section>
-      <h2>Keyboard and accessibility</h2>
+      <h2>Keyboard control</h2>
       <p>
-        Each object you add can take focus. Press Tab to reach it, then use the arrow keys to move it one
-        point at a time, Shift and an arrow key for ten points, and Delete or Backspace to remove it. The
-        toolbar buttons are ordinary buttons, the colour swatches announce their state, and the progress
-        region is announced politely while a long document is written.
-      </p>
-      <p>
-        One point is 1/72 inch, the smallest useful adjustment in a PDF. On a touchscreen, zoom in first
-        (the plus button goes to 300%); the same drag gestures work with a finger or stylus.
-      </p>
-    </section>
-
-    <section>
-      <h2>Why nothing is uploaded</h2>
-      <p>
-        Server-based PDF editors upload your document, process it and send back a download link. For this
-        reason they limit file sizes and daily tasks, and their privacy policies say how long your file
-        stays on their disk.
-      </p>
-      <p>
-        This page has no server. WebAssembly in your tab parses the PDF, and the edited copy is built in
-        the memory of your device. To verify, open the network tab of your browser before you start, or
-        turn off Wi-Fi: the tool continues to work.
+        Press Tab to reach an object. The arrow keys move it one point (1/72 inch), Shift with an
+        arrow moves it ten, and Delete or Backspace removes it. On a touchscreen, zoom in first. The
+        plus button goes to 300%.
       </p>
     </section>
   </Fragment>

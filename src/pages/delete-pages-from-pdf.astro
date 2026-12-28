@@ -12,17 +12,16 @@ import DeletePdfPages from '@/components/tools/pdf/DeletePdfPages.tsx'
       <ol>
         <li>Drop the PDF onto the box above and wait for the thumbnails.</li>
         <li>
-          Click each page you want to remove. Marked pages are dimmed, struck through and outlined in
-          red. You can also type the pages in the range box, for example
+          Click each page you want to remove, or type the pages in the range box, for example
           <code class="font-mono">2, 5-9, 20-</code>.
         </li>
-        <li>The counter shows how many pages remain. It never lets you delete all pages.</li>
-        <li>Press <strong>Delete</strong> and download the trimmed document.</li>
+        <li>Check the counter, which shows how many pages remain. At least one page must stay.</li>
+        <li>Press <strong>Delete</strong> and download the document.</li>
       </ol>
     </section>
 
     <section>
-      <h2>Quick selections that save time</h2>
+      <h2>Quick selections</h2>
       <div class="overflow-x-auto">
         <table class="min-w-[520px]">
           <thead>
@@ -54,30 +53,23 @@ import DeletePdfPages from '@/components/tools/pdf/DeletePdfPages.tsx'
     </section>
 
     <section>
-      <h2>Does deleting a page really remove the content?</h2>
+      <h2>Is the deleted content really gone?</h2>
       <p>
-        Yes. The remaining pages are copied into a new document; the deleted pages are not only hidden.
-        Their text and images are not in the output, so nobody can recover them by scrolling, searching or
-        examining the file. A redaction box drawn over content is different: it leaves the text below it in
-        place, which is a well-known way to leak information.
-      </p>
-      <p>
-        Resources shared with the remaining pages, such as an embedded font, are still copied. This is
-        expected, because fonts are not private content.
+        Yes. The remaining pages are copied into a new document, so the text and images of the deleted
+        pages are not in the file. Shared resources, such as an embedded font, can still be there.
       </p>
     </section>
 
     <section>
       <h2>Delete, extract or split?</h2>
       <ul>
-        <li>Delete pages when most of the document stays and a few pages go.</li>
-        <li>Extract pages when only a few pages stay, or when their order matters.</li>
-        <li>Split when you want several documents from one, not one trimmed file.</li>
+        <li>Delete pages when most of the document stays.</li>
+        <li>
+          <a href="/extract-pdf-pages">Extract pages</a> when only a few pages stay, or when their
+          order matters.
+        </li>
+        <li><a href="/split-pdf">Split</a> when you want several documents from one.</li>
       </ul>
-      <p>
-        All three run in your browser, and none of them changes the file you dropped in. Each gives you a
-        new document to download.
-      </p>
     </section>
   </Fragment>
 </ToolLayout>

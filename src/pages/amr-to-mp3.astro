@@ -8,79 +8,55 @@ import GifAudioToMp3 from '@/components/tools/media/GifAudioToMp3.tsx'
     client:load
     accept=".amr,.3ga,.3gp,.awb,audio/amr,audio/3gpp"
     sourceLabel="AMR"
-    sourceHint="Call recordings, voicemail and old phone memos: .amr, .3ga and .3gp all work"
+    sourceHint="Call recordings, voicemail and old phone memos: .amr, .3ga and .3gp"
     target="mp3"
     defaultBitrate="96"
-    formatNote="AMR is a narrowband speech codec: everything it recorded fits comfortably into a 64–96 kbps MP3. A higher setting adds bytes, not clarity."
+    formatNote="AMR holds only telephone-quality speech, and 64–96 kbps is enough for it. A higher setting makes the file bigger without making it clearer."
   />
   <Fragment slot="explainer">
-    <h2>What AMR is, and why nothing plays it</h2>
+    <h2>What an AMR file is</h2>
     <p>
-      Adaptive Multi-Rate is the speech codec that GSM networks used for voice calls. It encodes a
-      narrowband signal (about 300 Hz to 3.4 kHz, the telephone band) at eight rates between 4.75 and
-      12.2 kbps, and changes rate as network conditions change. It is very efficient for speech and
-      unsuitable for anything else.
-    </p>
-    <p>
-      AMR came from mobile telephony, and most desktop software ignored it. Windows and macOS do not
-      open a bare <code>.amr</code> without extra codecs, most editors refuse it, and transcription
-      services often reject it on upload. Android call recorders, Samsung and Nokia voice memo apps,
-      dashcams and many voicemail systems still produce it.
+      AMR (Adaptive Multi-Rate) is the speech codec of GSM phone calls. It stores about 300 Hz to 3.4
+      kHz at 4.75 to 12.2 kbps. Android call recorders, older Samsung and Nokia voice memo apps,
+      dashcams and voicemail systems save it. Windows and macOS do not open a bare <code>.amr</code>
+      file without extra codecs, and many editors and transcription services reject it.
     </p>
 
-    <h2>The four extensions you will encounter</h2>
+    <h2>The four extensions</h2>
     <ul>
-      <li>.amr is a bare AMR stream with a six-byte magic header. This is the usual case.</li>
-      <li>.3ga is the Samsung name for AMR (or sometimes AAC) in a 3GP container. The audio is the same; the wrapper is different.</li>
-      <li>.3gp is the general 3GPP container, which can also hold video. Only the audio track is converted.</li>
-      <li>.awb is AMR-Wideband, a later 16 kHz variant used for HD Voice. It is clearer, and this tool handles it the same way.</li>
+      <li>.amr is a bare AMR stream, the usual case.</li>
+      <li>.3ga is the Samsung name for AMR (or sometimes AAC) in a 3GP container.</li>
+      <li>
+        .3gp is the general 3GPP container and can also hold video. Only the audio track is converted.
+      </li>
+      <li>.awb is AMR-Wideband, a clearer 16 kHz variant used for HD Voice.</li>
     </ul>
 
-    <h2>Converting will not make it sound better</h2>
+    <h2>Bitrate and sound quality</h2>
     <p>
-      AMR discarded all audio outside the telephone band at the time of recording. Those frequencies
-      are not in the file. A 320 kbps encode gives a large MP3 with the same narrowband audio: only
-      the wrapper changes.
+      Converting does not make the recording sound better, because the frequencies outside the
+      telephone band were never recorded. Use 64–96 kbps mono. A one-hour call then stays under 45 MB.
     </p>
-    <p>
-      Conversion gives you a file that opens everywhere and that you can edit, send to a
-      transcription service or join to other recordings. It does not improve quality. A product that
-      advertises AMR enhancement sells a noise gate.
-    </p>
-    <p>
-      Use 64–96 kbps mono. This is more than the source contains, and it keeps a one-hour call
-      recording under 45 MB.
-    </p>
-
-    <h2>Getting the most out of a poor recording</h2>
-    <p>
-      If the recording is hard to hear, these steps help more than the format:
-    </p>
+    <p>These steps help with a recording that is hard to hear:</p>
     <ul>
-      <li>Force mono. The source has one channel, and stereo only duplicates it at twice the size.</li>
-      <li>Normalise the loudness with the option in the advanced panel. AMR recordings are often very quiet, and at −16 LUFS they are easier to hear and to transcribe.</li>
-      <li>Do the real cleanup in an audio editor. A high-pass filter at 200 Hz and gentle compression help more than any converter setting. Convert to <a href="/mp3-to-wav">WAV</a> first if the editor prefers it.</li>
+      <li>Force mono. The source has one channel, and stereo doubles the size.</li>
+      <li>
+        Normalize the loudness in the advanced panel. AMR recordings are often very quiet, and −16
+        LUFS is easier to hear and to transcribe.
+      </li>
+      <li>
+        Clean it up in an audio editor: a high-pass filter at 200 Hz and gentle compression. Convert
+        to <a href="/mp3-to-wav">WAV</a> first if the editor prefers it.
+      </li>
     </ul>
-
-    <h2>Why these files in particular should never be uploaded</h2>
-    <p>
-      AMR files are call recordings, voicemail, dictated notes, interviews and evidence for disputes.
-      This is some of the most sensitive audio people own. An online converter sends it to an unknown
-      server under a policy you cannot audit.
-    </p>
-    <p>
-      Nothing is uploaded here. The AMR decoder is part of a WebAssembly build of FFmpeg served from
-      this site, and it runs in your browser tab. The Content-Security-Policy of the site permits no
-      third-party origin. To verify, open the Network tab or turn off Wi-Fi, then convert.
-    </p>
+    <p>To get the words as text, use <a href="/audio-to-text">Audio to Text</a>.</p>
 
     <h2>If a file will not decode</h2>
     <p>
-      There are two usual causes. The file is truncated (call recorders often stop mid-write when a
-      call ends or the phone runs out of storage), or it is not AMR, because a file manager renamed it
-      during a transfer. A valid AMR file starts with the ASCII bytes <code>#!AMR</code>; a 3GP file
-      has <code>ftyp3gp</code> near the start. For other files, use the
-      <a href="/audio-converter">general audio converter</a>, which detects the container itself.
+      Call recorders sometimes stop mid-write when the phone runs out of storage, and the file is then
+      incomplete. Other files are not AMR, because someone renamed them. A valid AMR file starts with
+      <code>#!AMR</code>. A 3GP file has <code>ftyp3gp</code> near the start. For other files, use the
+      <a href="/audio-converter">audio converter</a>, which detects the format itself.
     </p>
   </Fragment>
 </ToolLayout>
