@@ -411,7 +411,6 @@ export default function DevEncodeRadixText({
           onFiles={handleFile}
           icon={FileUp}
           title="Drop a file here"
-          hint="or click to browse"
           maxSizeMb={64}
         />
         <div className="flex flex-wrap items-center gap-2">

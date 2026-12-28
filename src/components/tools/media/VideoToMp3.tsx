@@ -113,7 +113,7 @@ export default function VideoToMp3() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to pull the audio out of it"
-          hint="MP4, MOV, MKV, WebM or AVI"
+          hint="MP4, MOV, MKV, WebM or AVI."
         />
         <EngineNotice />
       </div>

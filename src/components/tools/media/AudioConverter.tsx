@@ -149,7 +149,7 @@ export default function AudioConverter() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop an audio file"
-          hint="MP3, WAV, OGG, M4A, FLAC, AAC or Opus, or a video"
+          hint="MP3, WAV, OGG, M4A, FLAC, AAC or Opus, or a video."
         />
         <EngineNotice />
       </div>

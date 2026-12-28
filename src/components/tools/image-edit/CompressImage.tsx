@@ -408,7 +408,7 @@ export default function CompressImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop images here to compress"
-        hint="JPG, PNG, WebP or AVIF"
+        hint="JPG, PNG, WebP or AVIF."
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}

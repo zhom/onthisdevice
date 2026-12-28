@@ -6,7 +6,6 @@ export default function JpgToPng() {
       accept=".jpg,.jpeg,.jfif,.pjpeg,image/jpeg"
       fixedTarget="png"
       dropTitle="Drop JPG files here"
-      dropHint="or click to browse"
       zipName="jpg-to-png"
     />
   )

@@ -310,7 +310,7 @@ export default function VideoFaceBlur() {
             onFiles={onFiles}
             maxSizeMb={4000}
             title="Drop a video with faces"
-            hint="MP4, MOV, WebM or MKV"
+            hint="MP4, MOV, WebM or MKV."
           />
           {!cached && (
             <p className="text-sm text-muted-foreground">

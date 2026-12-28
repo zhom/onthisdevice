@@ -124,7 +124,6 @@ export default function PdfSecureToMarkdown() {
           void convert(next)
         }}
         title={file ? 'Choose a different PDF' : 'Drop a PDF here'}
-        hint="or click to browse"
         icon={FileCode2}
       />
 

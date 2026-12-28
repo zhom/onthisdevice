@@ -289,7 +289,7 @@ export default function ResizeImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop images here to resize"
-        hint="JPG, PNG, WebP, AVIF, GIF or BMP"
+        hint="JPG, PNG, WebP, AVIF, GIF or BMP."
       />
 
       {files.length > 0 && (

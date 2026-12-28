@@ -131,15 +131,7 @@ export function FileDropzone({
         ? 'Release to add the files'
         : 'Release to add the file'
     : (title ?? (multiple ? 'Drop files here' : 'Drop a file here'))
-  // Hints written for the old box often start "or click to browse, …"; the
-  // button says that now, so keep only the part after the dash.
-  const tidy = (h: string) => {
-    const rest = h.replace(/^or (click|tap) to (browse|choose)[^a-z0-9]*/i, '').trim()
-    if (!rest) return null
-    const sentence = rest.charAt(0).toUpperCase() + rest.slice(1)
-    return /[.!?]$/.test(sentence) ? sentence : `${sentence}.`
-  }
-  const subtitle = isDragging ? 'It stays in this tab. Nothing is uploaded.' : hint && !compact ? tidy(hint) : null
+  const subtitle = isDragging ? 'It stays in this tab. Nothing is uploaded.' : hint && !compact ? hint : null
   // Phones cannot drop: "Drop photos here" reads "Add photos" there.
   const touchHeading = isDragging ? heading : /^Drop /.test(heading) ? heading.replace(/^Drop /, 'Add ').replace(/ here\.?$/, '') : multiple ? 'Add files' : 'Add a file'
 

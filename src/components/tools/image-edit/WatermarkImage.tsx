@@ -355,7 +355,7 @@ export default function WatermarkImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop images to watermark"
-        hint="or click to browse. You can add several."
+        hint="You can add several."
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}
@@ -465,7 +465,7 @@ export default function WatermarkImage() {
                     onFiles={onWatermarkFile}
                     maxSizeMb={50}
                     title="Drop your logo"
-                    hint="A transparent PNG looks best"
+                    hint="A transparent PNG looks best."
                   />
                 ) : (
                   <div className="flex items-center justify-between gap-2 rounded-md bg-muted p-3">

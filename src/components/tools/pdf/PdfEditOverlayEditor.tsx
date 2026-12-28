@@ -107,7 +107,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     panelDescription:
       'Add text, images, drawings, highlights and white-out boxes. The original content of the page does not change.',
     dropTitle: 'Drop a PDF to start editing',
-    dropHint: 'or click to browse',
+    dropHint: '',
     suffix: '-edited',
     emptyHint: 'Pick a tool, then click or drag on the page.',
   },
@@ -119,7 +119,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     panelDescription:
       'Highlight passages, draw, box a figure or add a note in the margin.',
     dropTitle: 'Drop the PDF you want to mark up',
-    dropHint: 'or click to browse',
+    dropHint: '',
     suffix: '-annotated',
     emptyHint: 'Choose highlighter, pen or note, then drag across the page.',
   },
@@ -131,7 +131,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     panelDescription:
       'Click anywhere on the page and type. This also works on scanned forms.',
     dropTitle: 'Drop the PDF you want to type on',
-    dropHint: 'or click to browse',
+    dropHint: '',
     suffix: '-text',
     emptyHint: 'Click the spot on the page where the text should start.',
   },
@@ -143,7 +143,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     panelDescription:
       'Draw, type or upload a signature and drag it into place. Add the date and your initials as text.',
     dropTitle: 'Drop the PDF you need to sign',
-    dropHint: 'or click to browse',
+    dropHint: '',
     suffix: '-signed',
     emptyHint: 'Create a signature, then drag it onto the signature line.',
   },
@@ -155,7 +155,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     panelDescription:
       'Drag a white box over the text, then type the replacement on top. The old text stays in the file.',
     dropTitle: 'Drop the PDF you want to correct',
-    dropHint: 'or click to browse',
+    dropHint: '',
     suffix: '-whiteout',
     emptyHint: 'Drag a box over the text you want to cover.',
   },
@@ -167,7 +167,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     panelDescription:
       'Drag across a passage to highlight it. You can still read and search the words.',
     dropTitle: 'Drop the PDF you want to highlight',
-    dropHint: 'or click to browse',
+    dropHint: '',
     suffix: '-highlighted',
     emptyHint: 'Drag across a line of text to highlight it.',
   },
@@ -179,7 +179,7 @@ const MODES: Record<EditorMode, ModeConfig> = {
     panelDescription:
       'Put a logo, stamp, photo or chart on any page. Transparent PNGs work.',
     dropTitle: 'Drop the PDF that needs an image',
-    dropHint: 'or click to browse',
+    dropHint: '',
     suffix: '-image',
     emptyHint: 'Use “Add image” above, then drag it where it belongs.',
   },

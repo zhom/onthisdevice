@@ -378,7 +378,7 @@ export default function DevEncodeBinary({
             onFiles={handleFile}
             icon={FileUp}
             title="Drop a text file here"
-            hint="First 64 KB are loaded"
+            hint="First 64 KB are loaded."
             maxSizeMb={16}
           />
           {fileNote ? <p className="text-sm text-muted-foreground">{fileNote}</p> : null}

@@ -121,7 +121,7 @@ export function RemoveMetadata() {
         onFiles={(files) => void run(files)}
         maxSizeMb={4000}
         title="Drop photos, PDFs, Office files or videos"
-        hint="or click to browse. You can add several."
+        hint="You can add several."
         disabled={Boolean(progress)}
       />
 

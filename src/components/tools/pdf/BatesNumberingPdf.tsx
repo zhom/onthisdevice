@@ -289,7 +289,6 @@ export default function BatesNumberingPdf() {
           multiple
           onFiles={addFiles}
           title="Drop PDFs here"
-          hint="or click to browse"
         />
         <FileChips files={files} onRemove={removeFile} onReorder={reorder} />
       </ToolPanel>

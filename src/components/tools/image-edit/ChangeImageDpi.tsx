@@ -213,7 +213,6 @@ export default function ChangeImageDpi() {
           onFiles={onFiles}
           maxSizeMb={200}
           title="Drop a JPG or PNG"
-          hint="or click to browse"
         />
       )}
 

@@ -176,7 +176,6 @@ export default function OrganizePdf() {
         maxSizeMb={300}
         onFiles={onFiles}
         title={file ? 'Choose a different PDF' : 'Drop a PDF here'}
-        hint="or click to browse"
       />
 
       {error && <ErrorNote message={error} />}

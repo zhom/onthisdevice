@@ -166,7 +166,6 @@ export default function WordToPdf() {
           onFiles={handleFiles}
           maxSizeMb={100}
           title="Drop a .docx file here"
-          hint="or click to browse"
         />
       )}
 

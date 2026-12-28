@@ -158,7 +158,7 @@ export default function VideoToGif() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to turn into a GIF"
-          hint="MP4, MOV, WebM, MKV or AVI"
+          hint="MP4, MOV, WebM, MKV or AVI."
         />
         <EngineNotice />
       </div>

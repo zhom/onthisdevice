@@ -135,7 +135,7 @@ export default function TrimAudio() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop an audio file to trim"
-          hint="MP3, WAV, M4A, FLAC or OGG"
+          hint="MP3, WAV, M4A, FLAC or OGG."
         />
         <EngineNotice />
       </div>

@@ -87,7 +87,7 @@ export default function AudioEffect({ effect }: { effect: Effect }) {
   if (!file) {
     return (
       <div className="space-y-4">
-        <FileDropzone accept={ACCEPT} onFiles={source.select} maxSizeMb={1024} title="Drop an audio file" hint="MP3, WAV, M4A, OGG, FLAC and more, or a video" />
+        <FileDropzone accept={ACCEPT} onFiles={source.select} maxSizeMb={1024} title="Drop an audio file" hint="MP3, WAV, M4A, OGG, FLAC and more, or a video." />
         <EngineNotice />
       </div>
     )

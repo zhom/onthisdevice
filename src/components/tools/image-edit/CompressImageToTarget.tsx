@@ -292,7 +292,7 @@ export default function CompressImageToTarget({
         onFiles={onFiles}
         maxSizeMb={200}
         title={inputLabel ?? 'Drop the photos that must fit the limit'}
-        hint="or click to browse. You can add several."
+        hint="You can add several."
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} />}

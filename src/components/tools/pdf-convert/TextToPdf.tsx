@@ -170,7 +170,7 @@ export default function TextToPdf() {
             onFiles={handleFiles}
             maxSizeMb={50}
             title="Or drop a .txt file"
-            hint="it replaces the text above"
+            hint="It replaces the text above."
           />
         </div>
       </ToolPanel>

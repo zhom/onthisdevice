@@ -253,7 +253,6 @@ export default function PdfSecurePasswordProtect() {
         maxSizeMb={800}
         onFiles={(files) => void onFiles(files)}
         title={file ? 'Choose a different PDF' : 'Drop a PDF here to encrypt it'}
-        hint="or click to browse"
         icon={Lock}
       />
 

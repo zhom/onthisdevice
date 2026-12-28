@@ -342,7 +342,7 @@ export default function CropVideo() {
           onFiles={source.select}
           maxSizeMb={4096}
           title="Drop a video here to crop it"
-          hint="MP4, MOV, WebM, MKV or AVI"
+          hint="MP4, MOV, WebM, MKV or AVI."
         />
         <EngineNotice />
       </div>

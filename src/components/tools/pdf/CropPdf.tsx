@@ -367,7 +367,6 @@ export default function CropPdf() {
           accept=".pdf,application/pdf"
           onFiles={onFiles}
           title="Drop a PDF here to crop it"
-          hint="or click to browse"
         />
       </div>
     )

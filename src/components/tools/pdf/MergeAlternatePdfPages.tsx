@@ -185,7 +185,7 @@ export default function MergeAlternatePdfPages() {
               accept=".pdf,application/pdf"
               onFiles={(files) => void accept('a')(files)}
               title="Drop the odd-page scan"
-              hint="the first scan"
+              hint="The first scan."
             />
           )}
         </ToolPanel>
@@ -211,7 +211,7 @@ export default function MergeAlternatePdfPages() {
               accept=".pdf,application/pdf"
               onFiles={(files) => void accept('b')(files)}
               title="Drop the even-page scan"
-              hint="the second scan, usually in reverse order"
+              hint="The second scan, usually in reverse order."
             />
           )}
         </ToolPanel>

@@ -184,7 +184,6 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
           void extract(next, tolerance)
         }}
         title={file ? 'Choose a different PDF' : 'Drop a PDF here'}
-        hint="or click to browse"
         icon={format === 'xlsx' ? Sheet : Table2}
       />
 

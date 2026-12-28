@@ -448,7 +448,6 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
           onFiles={(files) => void select(files)}
           maxSizeMb={512}
           title="Drop a GIF here"
-          hint="or click to browse"
           icon={mode === 'compress' ? Gauge : Scaling}
         />
         <Note>

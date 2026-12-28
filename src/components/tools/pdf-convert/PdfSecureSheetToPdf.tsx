@@ -195,7 +195,6 @@ export default function PdfSecureSheetToPdf({ source }: PdfSecureSheetToPdfProps
               ? 'Drop a spreadsheet here'
               : 'Drop a CSV here'
         }
-        hint="or click to browse"
         icon={source === 'excel' ? FileSpreadsheet : FileType2}
       />
 

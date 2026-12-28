@@ -7,7 +7,7 @@ export default function AvifToJpg() {
       fixedTarget="jpeg"
       defaultQuality={88}
       dropTitle="Drop AVIF files here"
-      dropHint="or click to browse. This works even if your browser cannot show AVIF."
+      dropHint="This works even if your browser cannot show AVIF."
       zipName="avif-to-jpg"
     />
   )

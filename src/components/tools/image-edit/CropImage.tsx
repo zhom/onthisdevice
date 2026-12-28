@@ -409,7 +409,6 @@ export default function CropImage() {
           onFiles={onFiles}
           maxSizeMb={200}
           title="Drop an image to crop"
-          hint="or click to browse"
         />
       )}
 

@@ -319,7 +319,7 @@ export function ScreenshotRedactor({ chat = false }: { chat?: boolean }) {
           onFiles={(files) => files[0] && void open(files[0], files[0].name)}
           maxSizeMb={60}
           title={chat ? 'Drop a chat screenshot' : 'Drop a screenshot'}
-          hint="Or paste one with Ctrl+V or Cmd+V"
+          hint="Or paste one with Ctrl+V or Cmd+V."
         />
         <p className="text-sm text-pretty text-muted-foreground">
           {ocrCached

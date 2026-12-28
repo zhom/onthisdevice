@@ -163,7 +163,6 @@ export function PdfEditFlattenPdf() {
           onFiles={(files) => void onFiles(files)}
           maxSizeMb={800}
           title="Drop the PDF you want to flatten"
-          hint="or click to browse"
           disabled={loading}
         />
         {loading ? <ProgressPanel label="Reading fields and annotations…" /> : null}

@@ -176,7 +176,7 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
           onFiles={source.select}
           maxSizeMb={4096}
           title={mode === 'rotate' ? 'Drop a sideways video here' : 'Drop a video to flip'}
-          hint="MP4, MOV, WebM, MKV or AVI"
+          hint="MP4, MOV, WebM, MKV or AVI."
         />
         <EngineNotice />
       </div>

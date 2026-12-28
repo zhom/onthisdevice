@@ -293,7 +293,6 @@ export default function CircleCropImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop a photo to make a round avatar"
-        hint="or click to browse"
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}

@@ -301,7 +301,6 @@ export default function SplitPdfPagesInHalf() {
           accept=".pdf,application/pdf"
           onFiles={onFiles}
           title="Drop a scanned book or two-up PDF"
-          hint="or click to browse"
         />
       </div>
     )

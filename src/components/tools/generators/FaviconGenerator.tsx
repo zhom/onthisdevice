@@ -383,7 +383,7 @@ export default function FaviconGenerator() {
           maxSizeMb={25}
           icon={ImagePlus}
           title="Drop your logo or icon"
-          hint="PNG, SVG, JPG, WebP or GIF, square, 512 px or larger"
+          hint="PNG, SVG, JPG, WebP or GIF, square, 512 px or larger."
         />
         {error ? <ErrorNote message={error} /> : null}
         <ToolPanel title="What you get">

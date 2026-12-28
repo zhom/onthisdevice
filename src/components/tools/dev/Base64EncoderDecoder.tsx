@@ -362,7 +362,6 @@ export default function Base64EncoderDecoder() {
               onFiles={onFiles}
               maxSizeMb={200}
               title="Drop a file here"
-              hint="or click to browse"
             />
           )}
 

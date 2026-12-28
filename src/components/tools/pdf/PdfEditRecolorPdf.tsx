@@ -231,7 +231,6 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
           onFiles={(files) => void onFiles(files)}
           maxSizeMb={500}
           title={isGray ? 'Drop a PDF to convert to grayscale' : 'Drop a PDF to invert'}
-          hint="or click to browse"
           disabled={loading}
         />
         {loading ? <ProgressPanel label="Opening the document…" /> : null}

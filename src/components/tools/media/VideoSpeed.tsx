@@ -130,7 +130,7 @@ export default function VideoSpeed() {
           onFiles={source.select}
           maxSizeMb={4096}
           title="Drop a video to speed up or slow down"
-          hint="0.25× to 4×"
+          hint="0.25× to 4×."
         />
         <EngineNotice />
       </div>

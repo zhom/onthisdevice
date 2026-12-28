@@ -121,7 +121,7 @@ export default function TrimVideo() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to trim"
-          hint="MP4, MOV, MKV, WebM and more"
+          hint="MP4, MOV, MKV, WebM and more."
         />
         <EngineNotice />
       </div>

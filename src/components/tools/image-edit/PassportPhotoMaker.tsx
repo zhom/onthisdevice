@@ -506,7 +506,7 @@ export default function PassportPhotoMaker() {
           onFiles={onFiles}
           maxSizeMb={100}
           title="Drop a head-and-shoulders photo"
-          hint="Face the camera, in front of a plain wall without shadows"
+          hint="Face the camera, in front of a plain wall without shadows."
         />
       )}
 

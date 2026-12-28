@@ -310,7 +310,6 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
         onFiles={onFiles}
         maxSizeMb={150}
         title={collage ? 'Drop the photos for your collage' : 'Drop two or more images'}
-        hint="or click to browse"
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorder} />}

@@ -306,7 +306,7 @@ export default function ScreencastRedactor() {
     <div className="space-y-6">
       {!file && (
         <div className="space-y-3">
-          <FileDropzone accept={ACCEPT} onFiles={(f) => void onFiles(f)} maxSizeMb={2000} title="Drop a screen recording" hint="MP4, MOV or WebM" />
+          <FileDropzone accept={ACCEPT} onFiles={(f) => void onFiles(f)} maxSizeMb={2000} title="Drop a screen recording" hint="MP4, MOV or WebM." />
           {!cached && <p className="text-sm text-muted-foreground">The first scan downloads the text reader and two small models ({mb(downloadBytes())}) once.</p>}
         </div>
       )}

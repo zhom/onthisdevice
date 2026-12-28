@@ -272,7 +272,6 @@ export default function GifAudioSplitGif() {
           onFiles={(files) => void select(files)}
           maxSizeMb={512}
           title="Drop a GIF here"
-          hint="or click to browse"
           icon={LayoutGrid}
         />
 

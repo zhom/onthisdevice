@@ -96,7 +96,7 @@ export default function ImageMetadataViewer() {
           onFiles={onFiles}
           maxSizeMb={200}
           title="Drop a photo to read its metadata"
-          hint="Shows EXIF, IPTC, XMP and GPS data"
+          hint="Shows EXIF, IPTC, XMP and GPS data."
         />
       )}
 

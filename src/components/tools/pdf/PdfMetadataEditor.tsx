@@ -191,7 +191,6 @@ export default function PdfMetadataEditor() {
           accept=".pdf,application/pdf"
           onFiles={(files) => void onFiles(files)}
           title="Drop a PDF to read and edit its metadata"
-          hint="or click to browse"
         />
       </div>
     )

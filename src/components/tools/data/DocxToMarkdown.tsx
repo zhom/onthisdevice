@@ -136,7 +136,7 @@ export default function DocxToMarkdown() {
           onFiles={(picked) => setFiles(picked)}
           maxSizeMb={100}
           title="Drop Word documents here"
-          hint="or click to browse. Headings, lists, links, tables and emphasis are kept."
+          hint="Headings, lists, links, tables and emphasis are kept."
         />
         <ToolPanel title="Before you convert">
           <ToggleRow

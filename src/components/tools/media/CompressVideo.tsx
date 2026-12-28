@@ -148,7 +148,7 @@ export default function CompressVideo() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to compress"
-          hint="MP4, MOV, MKV, WebM and more"
+          hint="MP4, MOV, MKV, WebM and more."
         />
         <EngineNotice />
       </div>

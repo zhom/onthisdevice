@@ -160,7 +160,7 @@ export default function MediaPair({ from, to, fromLabel, toLabel, accept, fromKi
           }}
           maxSizeMb={2048}
           title={`Drop your ${fromLabel} file`}
-          hint={`or click to browse`}
+          hint={``}
         />
         <EngineNotice />
       </div>

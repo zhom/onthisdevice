@@ -173,7 +173,7 @@ export default function PdfSecureMarkdownToWord({ source }: PdfSecureMarkdownToW
           if (next) void readFile(next)
         }}
         title={copy.dropTitle}
-        hint="or paste into the box below"
+        hint="Or paste into the box below."
         icon={FileText}
       />
 

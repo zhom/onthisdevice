@@ -304,7 +304,6 @@ export default function ResizePdfPages({ mode = 'resize' }: { mode?: ResizeMode 
           accept=".pdf,application/pdf"
           onFiles={onFiles}
           title={copy.dropTitle}
-          hint="or click to browse"
         />
       </div>
     )

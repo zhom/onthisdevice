@@ -127,7 +127,6 @@ export default function ExtractImagesFromPdf() {
           accept=".pdf,application/pdf"
           onFiles={onFiles}
           title="Drop a PDF to pull out its images"
-          hint="or click to browse"
         />
       </div>
     )

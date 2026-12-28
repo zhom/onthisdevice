@@ -180,7 +180,6 @@ export function AnonymizeCsv() {
           onFiles={(files) => files[0] && void open(files[0])}
           maxSizeMb={300}
           title="Drop a CSV, TSV, XLSX or JSON file"
-          hint="or click to browse"
           disabled={loading}
         />
         {loading ? <ProgressPanel label="Reading the table" /> : null}

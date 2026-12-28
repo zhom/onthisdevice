@@ -132,7 +132,7 @@ export default function ImageConverter({
   fixedTarget,
   targetChoices = ALL_TARGETS,
   dropTitle,
-  dropHint = 'or click to browse',
+  dropHint = '',
   defaultQuality,
   avifControls = false,
   svgControls = false,

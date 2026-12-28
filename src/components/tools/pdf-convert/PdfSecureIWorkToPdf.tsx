@@ -225,7 +225,6 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
           void extract(picked)
         }}
         title={`Drop ${meta.extension} files here`}
-        hint="or click to browse"
         icon={Icon}
       />
 

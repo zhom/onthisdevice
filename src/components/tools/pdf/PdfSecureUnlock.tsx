@@ -286,7 +286,6 @@ export default function PdfSecureUnlock() {
           if (next) void inspect(next)
         }}
         title={file ? 'Choose a different PDF' : 'Drop a locked PDF here'}
-        hint="or click to browse"
         icon={LockOpen}
       />
 

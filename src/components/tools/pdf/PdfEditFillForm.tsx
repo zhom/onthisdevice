@@ -409,7 +409,6 @@ export function PdfEditFillForm() {
           onFiles={(files) => void onFiles(files)}
           maxSizeMb={500}
           title="Drop a PDF form"
-          hint="or click to browse"
           disabled={loading}
         />
         {loading ? <ProgressPanel label="Reading the form fields…" /> : null}

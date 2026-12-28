@@ -71,7 +71,6 @@ export function PdfRedactionChecker() {
           onFiles={(files) => files[0] && void run(files[0])}
           maxSizeMb={500}
           title="Drop a redacted PDF to check"
-          hint="or click to browse"
         />
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
       </div>

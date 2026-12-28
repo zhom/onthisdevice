@@ -169,7 +169,6 @@ export default function MergePdf() {
         maxSizeMb={500}
         onFiles={(files) => void addFiles(files)}
         title={items.length ? 'Add more PDFs' : 'Drop your PDF files here'}
-        hint="or click to browse"
       />
 
       {reading && <ProgressPanel label="Reading files…" />}

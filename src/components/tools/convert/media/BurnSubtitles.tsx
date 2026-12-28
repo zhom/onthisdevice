@@ -111,7 +111,7 @@ export default function BurnSubtitles() {
       {file ? (
         <SourceSummary file={file} duration={video.info?.duration} width={video.info?.width} height={video.info?.height} onClear={reset} />
       ) : (
-        <FileDropzone accept={VIDEO_ACCEPT} onFiles={video.select} maxSizeMb={2048} title="1. Drop the video" hint="MP4, MOV, MKV, WebM and more" />
+        <FileDropzone accept={VIDEO_ACCEPT} onFiles={video.select} maxSizeMb={2048} title="1. Drop the video" hint="MP4, MOV, MKV, WebM and more." />
       )}
       {subs ? (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-card p-3">
@@ -121,7 +121,7 @@ export default function BurnSubtitles() {
           </Button>
         </div>
       ) : (
-        <FileDropzone accept=".srt,.vtt,.ass,.ssa" onFiles={(f) => setSubs(f[0] ?? null)} title="2. Drop the subtitle file" hint="SRT, VTT or ASS" />
+        <FileDropzone accept=".srt,.vtt,.ass,.ssa" onFiles={(f) => setSubs(f[0] ?? null)} title="2. Drop the subtitle file" hint="SRT, VTT or ASS." />
       )}
 
       <ToolPanel

@@ -158,7 +158,6 @@ export default function PdfToImageTool({ format }: Props) {
           onFiles={handleFiles}
           maxSizeMb={500}
           title="Drop a PDF here"
-          hint="or click to browse"
         />
       )}
 

@@ -8,7 +8,7 @@ export default function ImageToAvif() {
       defaultQuality={55}
       avifControls
       dropTitle="Drop JPG, PNG or WebP files here"
-      dropHint="or click to browse. GIF and BMP work too."
+      dropHint="GIF and BMP work too."
       zipName="avif-images"
     />
   )

@@ -162,7 +162,7 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
           onFiles={source.select}
           maxSizeMb={4096}
           title={`Drop a .${from} file here`}
-          hint={hint ?? 'or click to browse'}
+          hint={hint ?? ''}
         />
         <EngineNotice />
       </div>

@@ -190,7 +190,7 @@ export default function MarkdownToPdf() {
             onFiles={handleFiles}
             maxSizeMb={20}
             title="Or drop a .md file"
-            hint="it replaces the text above"
+            hint="It replaces the text above."
           />
         </TabsContent>
 

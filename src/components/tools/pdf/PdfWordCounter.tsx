@@ -197,7 +197,6 @@ export default function PdfWordCounter() {
           accept=".pdf,application/pdf"
           onFiles={onFiles}
           title="Drop a PDF to count its words"
-          hint="or click to browse"
         />
       </div>
     )

@@ -160,7 +160,7 @@ export default function VideoConverter() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video here"
-          hint="MP4, WebM, MKV, MOV, AVI and more"
+          hint="MP4, WebM, MKV, MOV, AVI and more."
         />
         <EngineNotice />
       </div>

@@ -142,7 +142,6 @@ export default function ReversePdfPageOrder() {
           accept=".pdf,application/pdf"
           onFiles={(files) => void onFiles(files)}
           title="Drop a PDF to flip its page order"
-          hint="or click to browse"
         />
       </div>
     )

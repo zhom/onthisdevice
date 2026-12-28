@@ -248,7 +248,7 @@ export default function QrCodeGenerator() {
                 maxSizeMb={10}
                 icon={ImagePlus}
                 title="Drop a logo image"
-                hint="A PNG with a transparent background works best"
+                hint="A PNG with a transparent background works best."
               />
             )}
 

@@ -95,7 +95,7 @@ export default function MuteVideo() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to remove its sound"
-          hint="MP4, MOV, MKV, WebM or AVI"
+          hint="MP4, MOV, MKV, WebM or AVI."
         />
         <EngineNotice />
       </div>

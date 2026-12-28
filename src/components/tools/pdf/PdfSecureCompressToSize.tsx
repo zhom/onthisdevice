@@ -328,7 +328,6 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
         maxSizeMb={800}
         onFiles={(files) => void onFiles(files)}
         title={file ? 'Choose a different PDF' : 'Drop a PDF here'}
-        hint="or click to browse"
         icon={Shrink}
       />
 

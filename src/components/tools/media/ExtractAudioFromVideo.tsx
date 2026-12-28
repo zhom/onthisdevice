@@ -146,7 +146,7 @@ export default function ExtractAudioFromVideo() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to extract its soundtrack"
-          hint="MP4, MOV, MKV, WebM or AVI"
+          hint="MP4, MOV, MKV, WebM or AVI."
         />
         <EngineNotice />
       </div>

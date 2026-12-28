@@ -7,7 +7,7 @@ export default function WebpToJpg() {
       fixedTarget="jpeg"
       defaultQuality={85}
       dropTitle="Drop WebP files here"
-      dropHint="or click to browse. Transparent areas get the background color you pick."
+      dropHint="Transparent areas get the background color you pick."
       zipName="webp-to-jpg"
     />
   )

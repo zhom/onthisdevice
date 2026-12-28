@@ -239,7 +239,7 @@ export function DocRedactor({ finder, boxesOf, onEdit, onReset, names, dropTitle
     <div className="space-y-6">
       {pages.length === 0 && (
         <div className="space-y-3">
-          <FileDropzone accept={ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={300} title={dropTitle} hint="PDF, JPG or PNG" disabled={opening} />
+          <FileDropzone accept={ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={300} title={dropTitle} hint="PDF, JPG or PNG." disabled={opening} />
           {!cached && finder.downloadBytes() > 0 && (
             <p className="text-sm text-muted-foreground">The first file downloads {mb(finder.downloadBytes())} once. After that it works offline.</p>
           )}
@@ -326,7 +326,7 @@ export function DocRedactor({ finder, boxesOf, onEdit, onReset, names, dropTitle
         </div>
       )}
 
-      {pages.length > 0 && <FileDropzone accept={ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={300} title="Add more files" hint="PDF, JPG or PNG" disabled={opening} />}
+      {pages.length > 0 && <FileDropzone accept={ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={300} title="Add more files" hint="PDF, JPG or PNG." disabled={opening} />}
 
       <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
         {status}

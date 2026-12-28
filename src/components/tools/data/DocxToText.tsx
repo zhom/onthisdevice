@@ -142,7 +142,6 @@ export default function DocxToText() {
           onFiles={(files) => void handleFiles(files)}
           maxSizeMb={100}
           title="Drop Word documents here"
-          hint="or click to browse"
         />
         {progress !== null ? <ProgressPanel label="Extracting text…" value={progress} /> : null}
         {error ? <ErrorNote message={error} onRetry={reset} /> : null}

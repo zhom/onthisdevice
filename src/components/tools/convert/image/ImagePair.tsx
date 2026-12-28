@@ -195,7 +195,7 @@ export default function ImagePair({ from, to, fromLabel, toLabel, accept }: Imag
   return (
     <div className="space-y-6">
       {files.length === 0 ? (
-        <FileDropzone accept={accept} multiple onFiles={onFiles} maxSizeMb={300} title={`Drop ${fromLabel} files here`} hint="or click to browse. You can add several at once." />
+        <FileDropzone accept={accept} multiple onFiles={onFiles} maxSizeMb={300} title={`Drop ${fromLabel} files here`} hint="You can add several at once." />
       ) : null}
 
       {to === 'ico' && opts.icoSizes.length === 0 ? <ErrorNote title="No sizes" message="Pick at least one icon size." /> : null}

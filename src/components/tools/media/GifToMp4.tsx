@@ -148,7 +148,6 @@ export default function GifToMp4() {
           onFiles={source.select}
           maxSizeMb={2048}
           title="Drop a GIF here"
-          hint="or click to browse"
         />
         <EngineNotice />
       </div>

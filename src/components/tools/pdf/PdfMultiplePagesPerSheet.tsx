@@ -263,7 +263,6 @@ export default function PdfMultiplePagesPerSheet() {
           accept=".pdf,application/pdf"
           onFiles={onFiles}
           title="Drop a PDF to print several pages per sheet"
-          hint="or click to browse"
         />
       </div>
     )

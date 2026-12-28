@@ -437,7 +437,6 @@ export function RedactPdf() {
           onFiles={(files) => void onFiles(files)}
           maxSizeMb={500}
           title="Drop the PDF to redact"
-          hint="or click to browse"
           disabled={Boolean(opening)}
         />
         {opening ? <ProgressPanel label={opening.label} value={opening.value} /> : null}

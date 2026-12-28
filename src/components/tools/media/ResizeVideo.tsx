@@ -157,7 +157,7 @@ export default function ResizeVideo() {
           onFiles={source.select}
           maxSizeMb={1024}
           title="Drop a video to resize"
-          hint="Scale to 1080p, 720p, 480p or any custom size"
+          hint="Scale to 1080p, 720p, 480p or any custom size."
         />
         <EngineNotice />
       </div>

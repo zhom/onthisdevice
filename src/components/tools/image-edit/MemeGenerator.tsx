@@ -489,7 +489,7 @@ export default function MemeGenerator({ variant = 'meme' }: MemeGeneratorProps) 
           onFiles={onFiles}
           maxSizeMb={100}
           title={isMeme ? 'Drop a meme template or photo' : 'Drop the image you want to caption'}
-          hint="JPG, PNG, WebP, AVIF or GIF"
+          hint="JPG, PNG, WebP, AVIF or GIF."
         />
       )}
 

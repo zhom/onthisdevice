@@ -262,7 +262,6 @@ export default function PdfPageCounter() {
         maxSizeMb={500}
         onFiles={(incoming) => void analyse(incoming)}
         title={reports.length ? 'Add more PDFs' : 'Drop one or many PDFs here'}
-        hint="or click to browse"
       />
 
       {error && <ErrorNote message={error} />}

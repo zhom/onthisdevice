@@ -186,7 +186,6 @@ export default function ImagesToPdfTool({ mode }: Props) {
         onFiles={addFiles}
         maxSizeMb={200}
         title={images.length === 0 ? DROP_TITLE[mode] : 'Add more images'}
-        hint="or click to browse"
       />
 
       {error && <ErrorNote message={error} onRetry={() => setError(null)} />}

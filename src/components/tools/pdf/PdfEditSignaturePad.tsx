@@ -355,7 +355,7 @@ export function PdfEditSignaturePad({ onCreate, noun = 'signature' }: Props) {
             onFiles={(files) => setUploadFile(files[0] ?? null)}
             maxSizeMb={40}
             title="Drop a photo or scan of your signature"
-            hint="PNG, JPG, WebP or GIF"
+            hint="PNG, JPG, WebP or GIF."
           />
           {uploadFile ? (
             <p className="text-sm text-muted-foreground">Selected: {uploadFile.name}</p>

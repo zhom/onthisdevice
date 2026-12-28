@@ -162,7 +162,6 @@ export default function SplitPdf() {
         maxSizeMb={500}
         onFiles={(files) => void onFiles(files)}
         title={file ? 'Choose a different PDF' : 'Drop a PDF here'}
-        hint="or click to browse"
       />
 
       {error && <ErrorNote message={error} />}

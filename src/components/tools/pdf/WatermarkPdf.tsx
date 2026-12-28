@@ -410,7 +410,6 @@ export default function WatermarkPdf() {
         maxSizeMb={300}
         onFiles={onFiles}
         title={file ? 'Choose a different PDF' : 'Drop a PDF here'}
-        hint="or click to browse"
       />
 
       {error && <ErrorNote message={error} />}
@@ -540,7 +539,7 @@ export default function WatermarkPdf() {
                     maxSizeMb={20}
                     onFiles={onImageFiles}
                     title="Drop a PNG or JPEG logo"
-                    hint="Transparent PNGs work"
+                    hint="Transparent PNGs work."
                   />
                 )}
 

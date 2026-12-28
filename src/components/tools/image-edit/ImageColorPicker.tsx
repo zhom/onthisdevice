@@ -294,7 +294,7 @@ export default function ImageColorPicker() {
           onFiles={onFiles}
           maxSizeMb={100}
           title="Drop an image to pick colors from"
-          hint="A screenshot, photo or logo"
+          hint="A screenshot, photo or logo."
         />
       )}
 

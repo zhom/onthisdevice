@@ -168,7 +168,7 @@ export default function ExcelToCsv() {
           onFiles={(files) => void openFile(files)}
           maxSizeMb={200}
           title="Drop an Excel workbook here"
-          hint="or click to browse: .xlsx, .xls, .xlsm, .xlsb or .ods"
+          hint="Xlsx, .xls, .xlsm, .xlsb or .ods."
         />
         {reading ? <ProgressPanel label="Reading the workbook…" /> : null}
         {error ? <ErrorNote message={error} onRetry={reset} /> : null}

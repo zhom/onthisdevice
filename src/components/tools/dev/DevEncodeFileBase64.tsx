@@ -148,7 +148,7 @@ const MODE_COPY: Record<
     tab: 'encode',
     accept: '.svg,image/svg+xml',
     dropTitle: 'Drop an SVG file here',
-    dropHint: 'or click to browse',
+    dropHint: '',
   },
   file: {
     tab: 'encode',

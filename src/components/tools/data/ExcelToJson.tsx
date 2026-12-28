@@ -232,7 +232,6 @@ export default function ExcelToJson() {
           onFiles={(files) => void openFile(files)}
           maxSizeMb={200}
           title="Drop an Excel workbook here"
-          hint="or click to browse"
         />
         {reading ? <ProgressPanel label="Reading the workbook…" /> : null}
         {error ? <ErrorNote message={error} onRetry={reset} /> : null}

@@ -281,7 +281,6 @@ export default function HashGenerator() {
                 onFiles={onFiles}
                 maxSizeMb={4096}
                 title="Drop a file here"
-                hint="or click to browse"
               />
             )}
 

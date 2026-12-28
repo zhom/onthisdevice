@@ -166,7 +166,7 @@ export default function FileHashChecker() {
           onFiles={onFiles}
           icon={FileCheck2}
           title="Drop a file to hash"
-          hint="or click to browse. Any size and type."
+          hint="Any size and type."
         />
       ) : (
         <ToolPanel

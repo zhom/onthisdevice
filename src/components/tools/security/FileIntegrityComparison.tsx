@@ -36,7 +36,7 @@ function FileSlot({
         icon={Files}
         disabled={disabled}
         title={`Drop ${label}`}
-        hint="any size, any type"
+        hint="Any size, any type."
       />
     )
   }

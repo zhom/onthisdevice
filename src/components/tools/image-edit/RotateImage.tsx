@@ -220,7 +220,6 @@ export default function RotateImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop images here to rotate"
-        hint="or click to browse"
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}
