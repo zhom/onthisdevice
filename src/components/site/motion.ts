@@ -3,6 +3,8 @@
  * - the theme switch, revealed in a circle from the switch that was pressed;
  * - category glyphs, which run only while on screen and in a visible tab.
  */
+import { t } from '@/lib/i18n/text'
+
 const root = document.documentElement
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -10,7 +12,7 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
 const label = () => {
   const dark = root.classList.contains('dark')
   for (const b of document.querySelectorAll('[data-theme-toggle]'))
-    b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme')
+    b.setAttribute('aria-label', dark ? t('Switch to light theme') : t('Switch to dark theme'))
   for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) m.content = dark ? '#000000' : '#ffffff'
 }
 const apply = (dark: boolean) => {
@@ -40,8 +42,8 @@ function switchTheme(button: Element): void {
   const y = r.top + r.height / 2
   const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
   root.classList.add('vt-theme')
-  const t = document.startViewTransition(() => apply(dark))
-  t.ready
+  const change = document.startViewTransition(() => apply(dark))
+  change.ready
     .then(() => {
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
@@ -49,7 +51,7 @@ function switchTheme(button: Element): void {
       )
     })
     .catch(() => {})
-  t.finished.finally(() => root.classList.remove('vt-theme'))
+  change.finished.finally(() => root.classList.remove('vt-theme'))
 }
 
 /* Glyphs: live only on screen. */

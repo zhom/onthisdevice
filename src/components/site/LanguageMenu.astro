@@ -1,0 +1,98 @@
+---
+/**
+ * The languages of this page: a small menu in the header, and one quiet offer at the bottom of
+ * the window when the visitor's browser uses another language of the site. The offer comes once.
+ */
+import Icon from './Icon.tsx'
+import { LOCALES, inLocale } from '@/lib/i18n/locales'
+import type { Locale } from '@/lib/i18n/locales'
+
+interface Props {
+  path: string
+  locale: Locale
+}
+const { path, locale } = Astro.props
+---
+
+<button
+  type="button"
+  popovertarget="languages"
+  aria-label="Language"
+  class="grid size-10 place-items-center rounded-lg text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
+>
+  <Icon name="Languages" className="size-[1.125rem]" />
+</button>
+<div id="languages" popover class="language-menu" translate="no">
+  <ul class="grid grid-cols-2 gap-x-2">
+    {
+      LOCALES.map((l) => (
+        <li>
+          <a
+            href={inLocale(path, l)}
+            hreflang={l.tag}
+            lang={l.tag}
+            dir={l.dir}
+            data-language={l.code}
+            aria-current={l.code === locale.code ? 'true' : undefined}
+            class="block rounded-md px-3 py-2 text-[0.9375rem] text-start text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-0 aria-[current=true]:font-[680] aria-[current=true]:text-foreground"
+          >
+            {l.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<div class="language-offer" data-language-offer hidden translate="no">
+  <a href="#" class="font-[620] underline decoration-1 underline-offset-[0.22em]"></a>
+  <button type="button" aria-label="Close" class="grid size-9 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-0">
+    <Icon name="X" className="size-4" />
+  </button>
+</div>
+
+<script>
+  import { LOCALES } from '@/lib/i18n/locales'
+
+  const KEY = 'otd:language'
+  const remember = (code: string) => {
+    try {
+      localStorage.setItem(KEY, code)
+    } catch {
+      /* storage blocked: the offer can come again */
+    }
+  }
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#languages [data-language]')]
+  const current = links.find((a) => a.ariaCurrent === 'true')?.dataset.language ?? 'en'
+  for (const a of links) {
+    // The same place on the page in the other language: keep what the address says after "?" and "#".
+    a.addEventListener('click', () => {
+      remember(a.dataset.language!)
+      a.href = a.pathname + location.search + location.hash
+    })
+  }
+
+  const box = document.querySelector<HTMLElement>('[data-language-offer]')
+  let answered: string | null = 'blocked'
+  try {
+    answered = localStorage.getItem(KEY)
+  } catch {
+    /* storage blocked: no offer, as it would come on every page */
+  }
+  const wanted = navigator.languages.map((tag) => tag.toLowerCase().split('-')[0]).find((code) => links.some((a) => a.dataset.language === code))
+  const target = links.find((a) => a.dataset.language === wanted)
+  if (box && target && !answered && wanted !== current) {
+    const locale = LOCALES.find((l) => l.code === wanted)!
+    const link = box.querySelector('a')!
+    link.textContent = locale.offer
+    link.href = target.pathname + location.search
+    link.lang = locale.tag
+    box.dir = locale.dir
+    link.addEventListener('click', () => remember(locale.code))
+    box.querySelector('button')!.addEventListener('click', () => {
+      remember(current)
+      box.hidden = true
+    })
+    box.hidden = false
+  }
+</script>

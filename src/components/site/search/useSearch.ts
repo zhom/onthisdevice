@@ -1,3 +1,4 @@
+import { h } from '@/lib/i18n/text'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CategoryDoc, ToolDoc } from '@/lib/search/data'
 import type { Range, SearchResult, Searcher } from '@/lib/search/engine'
@@ -155,7 +156,7 @@ export function useSearch(query: string, config: Config): SearchView {
     if (result?.tools.length) {
       const options = result.tools.map((h) => toolOption(h.tool, 't', h.ranges))
       if (result.total > result.tools.length) {
-        options.push({ kind: 'all', key: 'all', href: `/all-tools?q=${encodeURIComponent(trimmed)}`, count: result.total })
+        options.push({ kind: 'all', key: 'all', href: h(`/all-tools?q=${encodeURIComponent(trimmed)}`), count: result.total })
       }
       out.push({ id: 'tools', label: 'Tools', options })
     }

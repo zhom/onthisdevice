@@ -2,6 +2,8 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, DragEvent, KeyboardEvent, ReactNode } from 'react'
 import { TriangleAlert, type LucideIcon } from 'lucide-react'
 import { consumeHandoff } from '@/lib/handoff'
+import { countOf } from '@/lib/i18n/count'
+import { d, t } from '@/lib/i18n/text'
 import { cn, formatBytes } from '@/lib/utils'
 
 export interface FileDropzoneProps {
@@ -55,10 +57,10 @@ function describeAccept(tokens: string[], max = Infinity): string {
   const names = exts.filter((e) => !SAME_AS[e] || !exts.includes(SAME_AS[e]))
   if (names.length === 0) {
     const kinds = [...new Set(tokens.map((t) => KINDS[t.split('/')[0]] ?? (t === '*' || t === '*/*' ? 'Any file' : null)).filter(Boolean))]
-    return kinds.length ? kinds.join(', ') : 'Any file'
+    return kinds.length ? kinds.map(d).join(', ') : t('Any file')
   }
   if (names.length <= max) return names.join(', ')
-  return `${names.slice(0, max - 1).join(', ')} and ${names.length - max + 1} more`
+  return t('{0} and {1} more', names.slice(0, max - 1).join(', '), names.length - max + 1)
 }
 
 /** True when the hint already names one of the formats. */
@@ -124,7 +126,7 @@ export function FileDropzone({
 
   const heading = isDragging
     ? dragCount > 1
-      ? `Release to add ${dragCount} files`
+      ? t('Release to add {0}', countOf(dragCount, 'file', 'files'))
       : multiple
         ? 'Release to add the files'
         : 'Release to add the file'
@@ -139,7 +141,7 @@ export function FileDropzone({
   }
   const subtitle = isDragging ? 'It stays in this tab. Nothing is uploaded.' : hint && !compact ? tidy(hint) : null
   // Phones cannot drop: "Drop photos here" reads "Add photos" there.
-  const touchHeading = isDragging ? heading : heading.replace(/^Drop /, 'Add ').replace(/ here\.?$/, '')
+  const touchHeading = isDragging ? heading : /^Drop /.test(heading) ? heading.replace(/^Drop /, 'Add ').replace(/ here\.?$/, '') : multiple ? 'Add files' : 'Add a file'
 
   useEffect(() => () => window.clearTimeout(feedTimer.current), [])
 
@@ -152,18 +154,18 @@ export function FileDropzone({
 
       for (const file of incoming) {
         if (!matchesAccept(file, tokens)) {
-          rejected.push({ name: file.name, reason: `this tool takes ${describeAccept(tokens, 6)}` })
+          rejected.push({ name: file.name, reason: t('this tool takes {0}', describeAccept(tokens, 6)) })
           continue
         }
         if (maxBytes !== null && file.size > maxBytes) {
           rejected.push({
             name: file.name,
-            reason: `${formatBytes(file.size)} exceeds the ${maxSizeMb} MB limit`,
+            reason: t('{0} is over the limit of {1} MB', formatBytes(file.size), maxSizeMb),
           })
           continue
         }
         if (file.size === 0) {
-          rejected.push({ name: file.name, reason: 'the file is empty' })
+          rejected.push({ name: file.name, reason: t('the file is empty') })
           continue
         }
         kept.push(file)
@@ -288,7 +290,7 @@ export function FileDropzone({
   const tokens = parseAccept(accept)
   const accepts = describeAccept(tokens)
   // The line under the button: formats (unless the hint names them), size limit, paste.
-  const limits = [hint && namesFormat(hint, tokens) ? null : describeAccept(tokens, 6), typeof maxSizeMb === 'number' ? `up to ${maxSizeMb} MB${multiple ? ' each' : ''}` : null]
+  const limits = [hint && namesFormat(hint, tokens) ? null : describeAccept(tokens, 6), typeof maxSizeMb !== 'number' ? null : multiple ? t('up to {0} MB each', maxSizeMb) : t('up to {0} MB', maxSizeMb)]
     .filter(Boolean)
     .join(', ')
   const state = isDragging && !disabled ? 'over' : fed ? 'fed' : 'idle'

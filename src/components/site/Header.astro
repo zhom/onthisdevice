@@ -10,6 +10,15 @@ import Icon from './Icon.tsx'
 import { NAV_GROUPS } from './nav'
 import { siteIndex } from '@/lib/search/build'
 import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
+import LanguageMenu from './LanguageMenu.astro'
+import type { Locale } from '@/lib/i18n/locales'
+
+interface Props {
+  /** English address of the page. */
+  path: string
+  locale: Locale
+}
+const { path, locale } = Astro.props
 ---
 
 <header class="site-header sticky top-0 z-50 bg-background pt-[env(safe-area-inset-top)]" data-header data-menus={`/menu?v=${siteIndex().version}`}>
@@ -47,11 +56,13 @@ import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
         <kbd class="ms-auto hidden h-6 min-w-6 items-center justify-center rounded-md bg-background px-1.5 font-sans text-[0.75rem] font-[600] text-muted-foreground md:inline-flex lg:hidden xl:inline-flex">/</kbd>
       </button>
 
+      <LanguageMenu path={path} locale={locale} />
+
       <button
         type="button"
         data-theme-toggle
         aria-label="Switch to dark theme"
-        class="theme-toggle grid size-10 place-items-center rounded-lg text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
+        class="theme-toggle hidden sm:grid size-10 place-items-center rounded-lg text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
       >
         <Icon name="Moon" className="col-start-1 row-start-1 size-[1.125rem] dark:hidden" />
         <Icon name="Sun" className="col-start-1 row-start-1 hidden size-[1.125rem] dark:block" />
@@ -73,6 +84,8 @@ import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
 </header>
 
 <script>
+  import { t } from '@/lib/i18n/text'
+
   const header = document.querySelector<HTMLElement>('[data-header]')
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
@@ -134,7 +147,7 @@ import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
       const was = open
       if (was === id) return
       open = id
-      for (const t of triggers) t.setAttribute('aria-expanded', String(t.dataset.menuTrigger === id))
+      for (const trigger of triggers) trigger.setAttribute('aria-expanded', String(trigger.dataset.menuTrigger === id))
       const old = was === null ? null : panelOf(was)
       if (old) {
         if (id === null) leave(old)
@@ -154,18 +167,18 @@ import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
       window.clearTimeout(openTimer)
       window.clearTimeout(closeTimer)
     }
-    for (const t of triggers) {
-      const id = t.dataset.menuTrigger!
-      t.addEventListener('click', () => {
+    for (const trigger of triggers) {
+      const id = trigger.dataset.menuTrigger!
+      trigger.addEventListener('click', () => {
         clear()
         setOpen(open === id ? null : id)
       })
-      t.addEventListener('pointerenter', (e) => {
+      trigger.addEventListener('pointerenter', (e) => {
         if ((e as PointerEvent).pointerType !== 'mouse') return
         clear()
         openTimer = window.setTimeout(() => setOpen(id), open ? 0 : 120)
       })
-      t.addEventListener('keydown', (e) => {
+      trigger.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown') {
           e.preventDefault()
           setOpen(id)
@@ -185,9 +198,9 @@ import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
     keepOpenOver(header.querySelector('[data-menubar]'))
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape' || !open) return
-      const t = triggers.find((x) => x.dataset.menuTrigger === open)
+      const from = triggers.find((x) => x.dataset.menuTrigger === open)
       setOpen(null)
-      t?.focus()
+      from?.focus()
     })
     document.addEventListener('pointerdown', (e) => {
       if (open && !header.contains(e.target as Node)) setOpen(null)
@@ -203,7 +216,7 @@ import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
       if (!toggle || on === sheetOpen) return
       sheetOpen = on
       toggle.setAttribute('aria-expanded', String(on))
-      toggle.setAttribute('aria-label', on ? 'Close menu' : 'Open menu')
+      toggle.setAttribute('aria-label', on ? t('Close menu') : t('Open menu'))
       document.documentElement.style.overflow = on ? 'hidden' : ''
       void loadMenus().then(() => moveSheet(on))
     }
@@ -244,8 +257,8 @@ import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
     // Leaving the page: close menus so the snapshot shows a plain header.
     window.addEventListener('pageswap', () => {
       setOpen(null)
-      for (const t of triggers) {
-        const p = panelOf(t.dataset.menuTrigger!)
+      for (const trigger of triggers) {
+        const p = panelOf(trigger.dataset.menuTrigger!)
         if (p) p.hidden = true
       }
     })

@@ -7,6 +7,7 @@
  * on top stays readable. The change of tone is dithered over --scene-blend.
  * Reduced motion: each scene is a still frame, and the bars choose the scene.
  */
+import { d, h as address, t as say } from '@/lib/i18n/text'
 import { SCENES, SCENE_MS } from './scenes'
 import { FILL, GREY, INK, PAINTERS, STILL, hash, type Colors, type Grid, type Painter, type Tone } from './paint'
 
@@ -151,12 +152,12 @@ export function mountReel(root: HTMLElement, phrase: HTMLElement | null) {
     shown = index
     const scene = SCENES[index]
     const step = steps[index]
-    if (link) link.href = `/${scene.slug}`
-    if (title) title.textContent = step.dataset.title ?? scene.phrase
-    if (note) note.textContent = scene.note
+    if (link) link.href = address(`/${scene.slug}`)
+    if (title) title.textContent = step.dataset.title ?? d(scene.phrase)
+    if (note) note.textContent = d(scene.note)
     steps.forEach((b, i) => b.setAttribute('aria-current', String(i === index)))
     if (!reduce.matches) caption?.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
-    if (phrase) swapPhrase(phrase, scene.phrase, reduce.matches)
+    if (phrase) swapPhrase(phrase, d(scene.phrase), reduce.matches)
   }
 
   const position = () => {
@@ -206,7 +207,7 @@ export function mountReel(root: HTMLElement, phrase: HTMLElement | null) {
   pause?.addEventListener('click', () => {
     paused = !paused
     pause.setAttribute('aria-pressed', String(paused))
-    pause.setAttribute('aria-label', paused ? 'Play the animation' : 'Pause the animation')
+    pause.setAttribute('aria-label', paused ? say('Play the animation') : say('Pause the animation'))
     pause.dataset.paused = String(paused)
     if (paused) render()
     else wake()

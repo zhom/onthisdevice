@@ -1,3 +1,5 @@
+import { h } from '@/lib/i18n/text'
+
 /**
  * Wire format of /search-index.json and its decoded form. Rows are arrays, not objects, so the
  * file stays small; `decodeIndex` turns them into named fields once, on load.
@@ -55,7 +57,7 @@ export function decodeIndex(index: SearchIndex): Catalog {
     title,
     slug,
     tagline,
-    href: `/category/${slug}`,
+    href: h(`/category/${slug}`),
     count: 0,
   }))
   const tools: ToolDoc[] = index.t.map(([slug, title, cat, keywords, extra, accepts, rank, related], i) => {
@@ -65,7 +67,7 @@ export function decodeIndex(index: SearchIndex): Catalog {
       index: i,
       slug,
       title,
-      href: `/${slug}`,
+      href: h(`/${slug}`),
       category,
       keywords: keywords ? keywords.split('|') : [],
       extra,

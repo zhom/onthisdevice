@@ -14,9 +14,28 @@ export function normalize(input: string): string {
     .replace(/(\d)\s+(kb|mb|gb|k|m)\b/g, '$1$2')
 }
 
-/** Words of a normalized string: runs of letters and digits. */
+const RUN = /[\p{L}\p{N}\p{M}]+/gu
+const PARTS = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3099\u309aー]+|[^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3099\u309aー]+/gu
+const IDEOGRAPHIC = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u
+
+/**
+ * Words of a normalized string: runs of letters and digits, in any script. Chinese and Japanese
+ * have no spaces, so each pair of neighbouring characters counts as a word.
+ */
 export function words(text: string): string[] {
-  return text.match(/[a-z0-9]+/g) ?? []
+  const out: string[] = []
+  for (const run of text.match(RUN) ?? []) {
+    if (/^[a-z0-9]+$/.test(run)) {
+      out.push(run)
+      continue
+    }
+    for (const part of run.match(PARTS) ?? []) {
+      const chars = [...part]
+      if (!IDEOGRAPHIC.test(part) || chars.length < 3) out.push(part)
+      else for (let i = 0; i + 1 < chars.length; i++) out.push(chars[i] + chars[i + 1])
+    }
+  }
+  return out
 }
 
 /** Words with their character offsets, for highlighting. */
@@ -43,12 +62,24 @@ export const STOPWORDS = new Set([
   'para', 'pour', 'mit', 'con', 'avec', 'zu', 'mon', 'mi', 'mein', 'ma', 'em', 'um', 'uma', 'een', 'het',
 ])
 
+const RUSSIAN_ENDING = /(?:ами|ями|ого|его|ому|ему|ыми|ими|ов|ев|ам|ям|ах|ях|ом|ем|[аеиоуыэюяйь]{1,2})$/
+
+/** Russian case endings and the Arabic article; other scripts stay as they are. */
+function stemOther(word: string): string {
+  if (/^[\u0400-\u04ff]+$/.test(word)) {
+    const root = word.replace(RUSSIAN_ENDING, '')
+    return root.length >= 3 ? root : word
+  }
+  return word.length > 4 && word.startsWith('\u0627\u0644') ? word.slice(2) : word
+}
+
 /**
  * A light suffix stripper. It only has to be consistent: the index and the query go through
  * the same function, so "merging", "merged" and "merge" meet at "merg".
  */
 export function stem(word: string): string {
   if (word.length <= 3 || /\d/.test(word)) return word
+  if (word > '\u0400') return stemOther(word)
   let w = word
   if (w.endsWith('ies') && w.length > 4) w = `${w.slice(0, -3)}y`
   else if (w.endsWith('sses')) w = w.slice(0, -2)

@@ -6,6 +6,7 @@ import SearchRuntime from '@/components/site/search/SearchRuntime.astro'
 import { TOOL_COUNT_TEXT } from '@/lib/tools'
 import { ogImagePath } from '@/lib/seo'
 import { CONTACT_EMAIL, REPO_URL } from '@/lib/site'
+import { LOCALES, inLocale, splitPath } from '@/lib/i18n/locales'
 
 interface Props {
   title: string
@@ -41,7 +42,9 @@ const {
 } = Astro.props
 
 const SITE = Astro.site ?? new URL('https://onthisdevice.com')
-const path = canonicalPath ?? Astro.url.pathname.replace(/\/$/, '') ?? '/'
+const here = splitPath(Astro.url.pathname.replace(/(?<=.)\/$/, ''))
+// The English address; a page in another language gets its own in i18n/html.mjs.
+const path = canonicalPath ?? here.path
 const canonical = new URL(path || '/', SITE)
 const image = new URL(ogImage ?? ogImagePath(path || '/'), SITE)
 const imageAlt = ogImageAlt ?? title
@@ -93,6 +96,17 @@ const graphJson = JSON.stringify(graph).replace(/</g, '\\u003c')
         <meta name="robots" content="noindex, follow" />
       ) : (
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      )
+    }
+
+    {
+      !noindex && (
+        <Fragment>
+          {LOCALES.map((l) => (
+            <link rel="alternate" hreflang={l.tag} href={new URL(inLocale(path || '/', l), SITE).href} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={canonical.href} />
+        </Fragment>
       )
     }
 
@@ -236,13 +250,13 @@ const graphJson = JSON.stringify(graph).replace(/</g, '\\u003c')
       Skip to content
     </a>
 
-    <Header />
+    <Header path={path || '/'} locale={here.locale} />
 
     <main id="main" tabindex="-1" class="min-h-[60svh] focus:outline-none">
       <slot />
     </main>
 
-    <Footer />
+    <Footer path={path || '/'} locale={here.locale} />
 
     {/* Search hotkeys and [data-search-open] delegation; the dialog itself loads on first use. */}
     <script is:inline>

@@ -60,3 +60,6 @@ rust/target/
 
 # Internal planning notes (not published)
 docs/plans/
+
+# Trial builds
+dist-*/

@@ -7,8 +7,9 @@
 import { TOOL_BY_SLUG } from '@/lib/tools'
 import { siteIndex, siteVectors } from '@/lib/search/build'
 import { RUNTIME_ID } from '@/lib/search/runtime'
+import { splitPath } from '@/lib/i18n/locales'
 
-const slug = Astro.url.pathname.replace(/^\/+|\/+$/g, '')
+const slug = splitPath(Astro.url.pathname).path.replace(/^\/+|\/+$/g, '')
 const tool = TOOL_BY_SLUG.get(slug)
 ---
 

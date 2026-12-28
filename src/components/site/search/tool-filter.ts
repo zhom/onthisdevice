@@ -3,6 +3,7 @@
  * type, ranks what is left (CSS `order`, so no node moves), filters by category, keeps ?q= and
  * ?c= in the URL, and animates rows to their new places.
  */
+import { t } from '@/lib/i18n/text'
 import type { Searcher } from '@/lib/search/engine'
 import type { Similarity } from '@/lib/search/load'
 import { loadMeaning, loadSearcher, meaningEagerly } from '@/lib/search/load'
@@ -65,7 +66,7 @@ export function initToolFilter(): void {
       },
       () => {
         loading = null
-        counter.textContent = 'Search did not load. Reload the page to try again.'
+        counter.textContent = t('Search did not load. Reload the page to try again.')
       },
     ))
 
@@ -107,7 +108,7 @@ export function initToolFilter(): void {
   function apply(animate: boolean): void {
     const q = state.q.trim()
     if (q && !searcher) {
-      counter!.textContent = 'Loading'
+      counter!.textContent = t('Loading')
       void load()
       return
     }
@@ -143,7 +144,7 @@ export function initToolFilter(): void {
       shown += n
     }
     empty!.hidden = shown > 0
-    counter!.textContent = q || state.c ? `${shown} of ${total} tools` : `${total} tools`
+    counter!.textContent = q || state.c ? t('{0} of {1} tools', shown, total) : t('{0} tools', total)
     for (const a of catLinks) a.setAttribute('aria-current', String((a.dataset.cat ?? '') === state.c))
 
     const url = new URL(location.href)
