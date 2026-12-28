@@ -13,6 +13,8 @@ const OTHER = new Set(TRANSLATED.map((l) => l.code))
 
 /** @returns {Map<string, { kind: 'page' | 'text' | 'plural' | 'data', at: string }>} */
 export function allTexts(dist, root = process.cwd()) {
+  // A list that another machine made from its own build (see the end of this file).
+  if (dist.endsWith('.json')) return new Map(JSON.parse(fs.readFileSync(dist, 'utf8')))
   // Written last: without it the build stopped half way, and most page texts would be missing.
   if (!fs.existsSync(path.join(dist, 'sitemap-index.xml'))) throw new Error(`${dist} is not a complete build`)
   const texts = new Map()
@@ -33,6 +35,12 @@ export function allTexts(dist, root = process.cwd()) {
     }
   }
   walk(dist)
-  // Category names and taglines appear in the search index only.
   return texts
+}
+
+// node scripts/i18n/texts.mjs DIST FILE.json: writes the list, for `--dist FILE.json` elsewhere.
+if (process.argv[1] === import.meta.filename) {
+  const texts = allTexts(path.resolve(process.argv[2]))
+  fs.writeFileSync(process.argv[3], JSON.stringify([...texts]))
+  console.log(`${texts.size} texts`)
 }
