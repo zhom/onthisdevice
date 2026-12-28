@@ -448,7 +448,7 @@ export function PdfEditFillForm() {
           <AlertTriangle className="size-4" aria-hidden="true" />
           <AlertTitle>No form fields in this PDF</AlertTitle>
           <AlertDescription>
-            This file is probably a scan or was already flattened. Use
+            This file is probably a scan or was already flattened. Use{' '}
             <a href="/add-text-to-pdf" className="underline">Add Text to PDF</a> to type onto it.
           </AlertDescription>
         </Alert>
@@ -729,7 +729,7 @@ export function PdfEditFillForm() {
 
                   {field.type === 'signature' ? (
                     <p className="text-sm text-muted-foreground">
-                      This field is for a digital signature and stays empty. To place a visible signature, use
+                      This field is for a digital signature and stays empty. To place a visible signature, use{' '}
                       <a href="/sign-pdf" className="text-primary underline">Sign PDF</a>.
                     </p>
                   ) : null}

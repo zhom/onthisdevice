@@ -13,7 +13,7 @@ import { ErrorNote } from '@/components/shared/ErrorNote'
 import { FileDropzone } from '@/components/shared/FileDropzone'
 import { ProgressPanel } from '@/components/shared/ProgressPanel'
 import { ToolPanel } from '@/components/shared/ToolPanel'
-import { formatBytes, formatNumber, nextFrame, stripExtension } from '@/lib/utils'
+import { formatBytes, nextFrame, stripExtension } from '@/lib/utils'
 import { PAGE_SIZES, mmToPt, pageSizeById } from './pdf-common'
 import type { FontFamily } from './pdf-layout'
 import { countOf } from '@/lib/i18n/count'
@@ -306,7 +306,7 @@ export default function TextToPdf() {
           <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
             {dropped > 0 ? (
               <>
-                <strong className="font-medium text-foreground">Replaced with “?”:
+                <strong className="font-medium text-foreground">Replaced with “?”:{' '}
                 {countOf(dropped, 'character', 'characters')}.</strong> The PDF fonts cover only Western
                 European alphabets, not Cyrillic, Greek, Chinese, Japanese, Korean or emoji.
               </>
@@ -319,15 +319,6 @@ export default function TextToPdf() {
         </ToolPanel>
       )}
 
-      {text === '' && (
-        <p className="flex items-start gap-2 text-sm text-muted-foreground">
-          <Type className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <span>
-            Nothing you type here is transmitted. The PDF is assembled by pdf-lib in this tab, which is why the tool
-            keeps working offline.
-          </span>
-        </p>
-      )}
     </div>
   )
 }

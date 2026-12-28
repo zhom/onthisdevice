@@ -430,7 +430,7 @@ export default function CompressPdf() {
             <p role="status" className="flex items-start gap-2 mt-4 rounded-lg bg-muted p-3 text-sm">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                This file had little to remove.
+                This file had little to remove.{' '}
                 {result.mode === 'lossless' ? 'If it has mostly scanned pages, try a quality preset.' : 'Only a lower DPI or grayscale can make it smaller.'}
               </span>
             </p>

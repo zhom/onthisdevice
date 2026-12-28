@@ -322,7 +322,7 @@ export function PdfEditFlattenPdf() {
               </li>
               {outcome.skipped > 0 ? (
                 <li>
-                  Not flattened, because the file has no picture of them:
+                  Not flattened, because the file has no picture of them:{' '}
                   {countOf(outcome.skipped, 'annotation', 'annotations')}.
                 </li>
               ) : null}

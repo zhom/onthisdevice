@@ -157,7 +157,7 @@ export function TextRedactor({ chat = false }: { chat?: boolean }) {
               {chatInfo && chatInfo.format !== 'none' ? (
                 <>
                   <p>
-                    {CHAT_FORMAT_NAMES[chatInfo.format]}: {countOf(chatInfo.messages, 'message', 'messages')}
+                    {CHAT_FORMAT_NAMES[chatInfo.format]}: {countOf(chatInfo.messages, 'message', 'messages')}{' '}
                     from {countOf(senders.length, 'person', 'people')}.
                   </p>
                   <p className="mt-1 text-muted-foreground">{senders.slice(0, 12).map(([name]) => name).join(', ')}{senders.length > 12 ? ', and more' : ''}</p>

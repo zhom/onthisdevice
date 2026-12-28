@@ -24,7 +24,7 @@ import { ToolPanel } from '@/components/shared/ToolPanel'
 import { CopyButton } from '@/components/shared/CopyButton'
 import { DownloadButton } from '@/components/shared/DownloadButton'
 import { ErrorNote } from '@/components/shared/ErrorNote'
-import { DfProofPanel, DfSegmented, DfStatChips, readTextFile } from '../dev/dev-format-ui'
+import { DfSegmented, DfStatChips, readTextFile } from '../dev/dev-format-ui'
 import { countOf } from '@/lib/i18n/count'
 
 const STORAGE_KEY = 'otd:markdown-editor:v1'
@@ -464,8 +464,8 @@ export default function DevFormatMarkdownEditor() {
           >
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span className="min-w-0">
-              Removed from the preview:
-              {countOf(rendered.removed, 'unsafe element or attribute', 'unsafe elements or attributes')}
+              Removed from the preview:{' '}
+              {countOf(rendered.removed, 'unsafe element or attribute', 'unsafe elements or attributes')}{' '}
               (scripts, event handlers or <code className="font-mono">javascript:</code> links). Your Markdown
               text did not change.
             </span>
@@ -484,8 +484,6 @@ export default function DevFormatMarkdownEditor() {
           />
         </div>
       </ToolPanel>
-
-      <DfProofPanel />
 
       <style>{`
         .markdown-preview h1 { font-size: 1.75rem; font-weight: 700; margin: 1.25rem 0 0.75rem; line-height: 1.2; }

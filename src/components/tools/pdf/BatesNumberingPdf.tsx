@@ -546,7 +546,7 @@ export default function BatesNumberingPdf() {
           </div>
 
           <p className="text-sm text-muted-foreground text-pretty">
-            You can search and copy the stamps. Total size:
+            You can search and copy the stamps. Total size:{' '}
             {formatBytes(outcome.files.reduce((a, f) => a + f.blob.size, 0))}.
           </p>
         </ToolPanel>

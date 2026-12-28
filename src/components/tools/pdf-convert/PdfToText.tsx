@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { AlertTriangle, FileDown, RotateCcw, ScanText } from 'lucide-react'
+import { AlertTriangle, FileDown, RotateCcw } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -212,21 +212,12 @@ export default function PdfToText() {
         </>
       )}
 
-      {!file && !error && (
-        <p className="flex items-start gap-2 text-sm text-muted-foreground">
-          <ScanText className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <span>
-            Text is read from the PDF’s own text layer, so it comes out exactly as the document stores it. There is no OCR,
-            and nothing is sent to a server.
-          </span>
-        </p>
-      )}
 
       {pages.length > 0 && !busy && !scanned && (
         <p className="flex items-start gap-2 text-sm text-muted-foreground">
           <FileDown className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>
-            For an editable document, use
+            For an editable document, use{' '}
             <a className="underline underline-offset-2 hover:text-foreground" href="/pdf-to-word">PDF to
             Word</a>.
           </span>

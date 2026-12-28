@@ -92,7 +92,7 @@ export function EngineNotice({ className }: { className?: string }) {
 /** Thrown internally when the user cancels; never surfaced as an error. */
 export class TaskCancelled extends Error {
   constructor() {
-    super('Cancelled')
+    super('Canceled')
     this.name = 'TaskCancelled'
   }
 }

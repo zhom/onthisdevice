@@ -57,7 +57,7 @@ export async function burnRedactions(
   const rasterPages: number[] = []
   try {
     for (let n = 1; n <= total; n++) {
-      if (cancel?.cancelled) throw new DOMException('Cancelled', 'AbortError')
+      if (cancel?.cancelled) throw new DOMException('Canceled', 'AbortError')
       const vector = copiedByIndex.get(n - 1)
       if (vector) {
         for (const key of PAGE_KEYS_TO_DROP) vector.node.delete(PDFName.of(key))

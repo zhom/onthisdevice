@@ -710,8 +710,8 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
 
           {!task.result.hitTarget ? (
             <Note tone="warning">
-              The smallest version is {formatBytes(task.result.blob.size)}, above your target of
-              {formatBytes(task.result.targetBytes)}. Trim the GIF first, or use
+              The smallest version is {formatBytes(task.result.blob.size)}, above your target of{' '}
+              {formatBytes(task.result.targetBytes)}. Trim the GIF first, or use{' '}
               <a href="/gif-to-mp4" className="underline">GIF to MP4</a>, which is usually five to twenty times
               smaller.
             </Note>

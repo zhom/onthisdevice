@@ -311,7 +311,7 @@ export default function ImagePair({ from, to, fromLabel, toLabel, accept }: Imag
                 <Label htmlFor={`${uid}-gc`}>Colors</Label>
                 <span className="num text-sm text-muted-foreground">{opts.gifColors}</span>
               </div>
-              <Slider id={`${uid}-gc`} min={2} max={256} step={1} value={[opts.gifColors]} onValueChange={(v) => set('gifColors', v[0] ?? 256)} aria-label="Colours" />
+              <Slider id={`${uid}-gc`} min={2} max={256} step={1} value={[opts.gifColors]} onValueChange={(v) => set('gifColors', v[0] ?? 256)} aria-label="Colors" />
               <p className="text-sm text-muted-foreground">GIF holds at most 256 colors. Fewer colors give a smaller file.</p>
             </div>
           ) : null}

@@ -81,7 +81,7 @@ export function serve(handlers: Handlers): void {
       const result = await (handler as (args: unknown, ctx: Ctx<unknown>) => Promise<unknown>)('args' in req ? req.args : undefined, ctx)
       post({ id: req.id, kind: 'done', result }, ctx.transfer)
     } catch (err) {
-      post({ id: req.id, kind: 'error', message: isAbort(err) ? 'Cancelled' : errorMessage(err), cancelled: isAbort(err) })
+      post({ id: req.id, kind: 'error', message: isAbort(err) ? 'Canceled' : errorMessage(err), cancelled: isAbort(err) })
     } finally {
       cancelled.delete(req.id)
     }

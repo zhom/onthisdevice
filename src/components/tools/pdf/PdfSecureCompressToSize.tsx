@@ -572,7 +572,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
               <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-pretty">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  The smallest version is {formatBytes(result.after)}. Each of the
+                  The smallest version is {formatBytes(result.after)}. Each of the{' '}
                   {formatNumber(result.pages, 0)} pages needs a few hundred bytes. Split the document, or choose
                   a lower resolution above.
                 </span>

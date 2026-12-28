@@ -65,7 +65,7 @@ function createClient(): SpeechClient {
           return
         case 'error':
           pending.delete(msg.id)
-          p.reject(msg.cancelled ? new DOMException('Cancelled', 'AbortError') : new Error(msg.message))
+          p.reject(msg.cancelled ? new DOMException('Canceled', 'AbortError') : new Error(msg.message))
           return
         default:
           pending.delete(msg.id)
@@ -122,7 +122,7 @@ function createClient(): SpeechClient {
     terminate() {
       worker?.terminate()
       worker = null
-      failAll(new DOMException('Cancelled', 'AbortError'))
+      failAll(new DOMException('Canceled', 'AbortError'))
     },
   }
 }

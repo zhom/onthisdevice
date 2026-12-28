@@ -341,7 +341,7 @@ export default function MergePdf() {
         <div className="flex items-start gap-3 rounded-lg bg-muted p-4 text-sm text-muted-foreground">
           <FileText className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <p>
-            Add two or more PDFs. To use only a part of a file, type a page range such as
+            Add two or more PDFs. To use only a part of a file, type a page range such as{' '}
             <code className="font-mono">1-3, 8, 12-</code> next to it.
           </p>
         </div>

@@ -146,7 +146,7 @@ export function PdfRedactionChecker() {
         <Section title="Scripts" items={report.scripts ? [countOf(report.scripts, 'script action', 'script actions')] : []} empty="None." />
         {problems > 0 ? (
           <p className="text-sm text-pretty text-muted-foreground">
-            To fix the file, open the original in
+            To fix the file, open the original in{' '}
             <a className="font-[600] text-foreground underline underline-offset-4" href="/redact-pdf">Redact
             PDF</a>. It removes the covered text and this data.
           </p>

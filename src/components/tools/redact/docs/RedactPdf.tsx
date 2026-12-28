@@ -680,7 +680,7 @@ export function RedactPdf() {
             <h3 className="text-sm font-[600] text-foreground">Check of the result</h3>
             <p className="text-sm text-pretty text-foreground" role="status">
               {result.leaks.length === 0
-                ? `None of the ${countOf(hiddenValues, 'hidden value', 'hidden values')} is in the text of the new file. ${countOf(result.rasterPages.length, 'page', 'pages')} became ${result.rasterPages.length === 1 ? 'an image' : 'images'}.`
+                ? `The hidden values are not in the text of the new file. Pages saved as images: ${result.rasterPages.length}.`
                 : `Still in the text of the new file: ${result.leaks.slice(0, 8).map((v) => `"${v}"`).join(', ')}. Use Find a word to add a box over every match, then apply again.`}
             </p>
             <p className="text-xs text-muted-foreground">Page {pageNo} of the new file:</p>

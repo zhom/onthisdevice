@@ -352,7 +352,7 @@ export default function MarkdownToPdf() {
           <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
             {dropped > 0 ? (
               <>
-                <strong className="font-medium text-foreground">Replaced with “?”:
+                <strong className="font-medium text-foreground">Replaced with “?”:{' '}
                 {countOf(dropped, 'character', 'characters')}.</strong> The PDF fonts cover only Western
                 European alphabets.
               </>

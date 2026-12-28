@@ -369,7 +369,7 @@ export default function PdfMetadataEditor() {
       {result && (
         <ToolPanel title="Saved">
           <p className="text-sm text-muted-foreground text-pretty">
-            The pages are unchanged.
+            The pages are unchanged.{' '}
             {stripXmp ? 'The properties and the XMP data were removed.' : 'Only the document properties changed.'}
           </p>
           <div className="flex items-center gap-2">

@@ -7,7 +7,7 @@ import { FileChips } from '@/components/shared/FileChips'
 import { FileDropzone } from '@/components/shared/FileDropzone'
 import { ProgressPanel } from '@/components/shared/ProgressPanel'
 import { ToolPanel } from '@/components/shared/ToolPanel'
-import { formatBytes, formatNumber, nextFrame } from '@/lib/utils'
+import { formatBytes, nextFrame } from '@/lib/utils'
 import { humanFileError, outputName } from '@/components/tools/pdf/pdf-secure-shared'
 import { countOf } from '@/lib/i18n/count'
 

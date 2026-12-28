@@ -105,7 +105,7 @@ async function transcribe(id: number, audio: Float32Array, language: string) {
   const pieces = splitAtPauses(audio, RATE)
   const total = audio.length / RATE
   for (const piece of pieces) {
-    if (cancelled.has(id)) throw new DOMException('Cancelled', 'AbortError')
+    if (cancelled.has(id)) throw new DOMException('Canceled', 'AbortError')
     let words: Word[] = []
     if (piece.rms >= SILENT_RMS) {
       const out = await asr(piece.audio, { return_timestamps: 'word', language, task: 'transcribe' })
@@ -143,7 +143,7 @@ scope.onmessage = async (event: MessageEvent<SpeechRequest>) => {
     }
   } catch (err) {
     const isCancel = err instanceof DOMException && err.name === 'AbortError'
-    post({ id: req.id, type: 'error', message: isCancel ? 'Cancelled' : message(err), cancelled: isCancel })
+    post({ id: req.id, type: 'error', message: isCancel ? 'Canceled' : message(err), cancelled: isCancel })
   } finally {
     cancelled.delete(req.id)
   }

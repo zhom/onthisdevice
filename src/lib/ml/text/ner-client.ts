@@ -65,7 +65,7 @@ function createClient(): NerClient {
       pending.delete(msg.id)
       if (msg.type === 'loaded') p.resolve(null)
       else if (msg.type === 'result') p.resolve(msg.spans)
-      else p.reject(msg.cancelled ? new DOMException('Cancelled', 'AbortError') : new Error(msg.message))
+      else p.reject(msg.cancelled ? new DOMException('Canceled', 'AbortError') : new Error(msg.message))
     }
     w.onerror = (event) => {
       event.preventDefault()
@@ -100,7 +100,7 @@ function createClient(): NerClient {
     terminate() {
       worker?.terminate()
       worker = null
-      for (const p of pending.values()) p.reject(new DOMException('Cancelled', 'AbortError'))
+      for (const p of pending.values()) p.reject(new DOMException('Canceled', 'AbortError'))
       pending.clear()
     },
   }

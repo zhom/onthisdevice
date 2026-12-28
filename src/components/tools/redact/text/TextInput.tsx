@@ -4,7 +4,7 @@ import { Eraser, FileUp, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { cn, formatBytes, formatNumber } from '@/lib/utils'
+import { cn, formatBytes } from '@/lib/utils'
 import { countOf } from '@/lib/i18n/count'
 
 interface Props {

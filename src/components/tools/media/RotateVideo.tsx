@@ -274,7 +274,7 @@ export default function RotateVideo({ mode }: RotateVideoProps) {
           <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-foreground">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span>
-              Only MP4, MOV and 3GP files have a rotation flag. For this
+              Only MP4, MOV and 3GP files have a rotation flag. For this{' '}
               <span className="font-mono">.{extension || 'unknown'}</span> file, the rotation is written into
               the pixels, and you get an MP4.
             </span>

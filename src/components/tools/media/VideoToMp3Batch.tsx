@@ -340,7 +340,7 @@ export default function VideoToMp3Batch({ from, hint }: VideoToMp3BatchProps) {
 
           {done.length > 0 ? (
             <p className="text-sm text-muted-foreground">
-              {done.length} of {rows.length} converted. Video in: {formatBytes(totalIn)}. Audio out:
+              {done.length} of {rows.length} converted. Video in: {formatBytes(totalIn)}. Audio out:{' '}
               {formatBytes(totalOut)}.
             </p>
           ) : null}

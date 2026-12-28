@@ -18,7 +18,7 @@ import { Switch } from '@/components/ui/switch'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { CopyButton } from '@/components/shared/CopyButton'
 import { DownloadButton } from '@/components/shared/DownloadButton'
-import { DfCodePane, DfProofPanel, DfSegmented, DfStatChips, DfStatus } from '../dev/dev-format-ui'
+import { DfCodePane, DfSegmented, DfStatChips, DfStatus } from '../dev/dev-format-ui'
 import {
   CSV_SAMPLE,
   DEFAULT_TABLE_OPTIONS,
@@ -304,7 +304,7 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
                 aria-live="polite"
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground"
               >
-                <CircleCheck className="size-3.5 shrink-0" aria-hidden="true" /> Detected {detected}:
+                <CircleCheck className="size-3.5 shrink-0" aria-hidden="true" /> Detected {detected}:{' '}
                 {countOf(grid.rows.length, 'row', 'rows')} × {countOf(grid.aligns.length, 'column', 'columns')}
               </span>
             ) : null}
@@ -528,7 +528,6 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
         </div>
       </ToolPanel>
 
-      <DfProofPanel />
     </div>
   )
 }

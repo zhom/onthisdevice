@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button'
 import { formatBytes } from '@/lib/utils'
 
 import { SelectField, SwitchField } from './_shared'
-import { Note } from './_gif-audio-core'
 import { describeCaptureError, useCaptureSupport, useDeviceList } from './_gif-audio-capture'
 
 interface VideoFacts {

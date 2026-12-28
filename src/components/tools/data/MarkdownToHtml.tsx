@@ -13,7 +13,7 @@ import { countOf } from '@/lib/i18n/count'
 
 const SAMPLE = `# Release notes
 
-A short, **GitHub-flavoured** example with everything the converter handles.
+A short, **GitHub** example with everything the converter handles.
 
 ## What changed
 
@@ -34,7 +34,7 @@ A short, **GitHub-flavoured** example with everything the converter handles.
 | JSON   |  Yes |   Yes |
 | YAML   |  Yes |   Yes |
 
-> Everything runs on your device. Nothing is uploaded.
+> Quotes start with a greater-than sign.
 
 \`\`\`js
 const rows = parseCsv(text, { header: true })

@@ -57,7 +57,7 @@ export const tools: Tool[] = [
     slug: 'remove-text-from-image',
     title: 'Remove Text from Image',
     h1: 'Remove text from an image',
-    description: 'Remove captions, dates, labels and other text from an image: the text is found and marked for you, and an AI model fills the background. Runs on your device.',
+    description: 'Remove captions, dates, labels and other text from an image. The tool finds and marks the text, and an AI model fills the background. Runs on your device.',
     keywords: ['erase text from image', 'remove words from picture', 'remove date stamp from photo', 'remove caption from image', 'text remover'],
     category: 'ai',
     icon: 'Type',

@@ -563,9 +563,9 @@ export default function CropVideo() {
 
         {natural ? (
           <p className="text-sm text-muted-foreground">
-            Output: <span className="font-mono text-foreground">{cropArgs.w}×{cropArgs.h}</span>
-            ({(cropArgs.w / divisor).toFixed(0)}:{(cropArgs.h / divisor).toFixed(0)}) from
-            {natural.w}×{natural.h}. FFmpeg filter:
+            Output: <span className="font-mono text-foreground">{cropArgs.w}×{cropArgs.h}</span>{' '}
+            ({(cropArgs.w / divisor).toFixed(0)}:{(cropArgs.h / divisor).toFixed(0)}) from{' '}
+            {natural.w}×{natural.h}. FFmpeg filter:{' '}
             <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">{cropArgs.filter}</code>. H.264
             needs even numbers, so odd sizes are rounded down.
           </p>

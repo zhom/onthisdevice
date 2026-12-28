@@ -87,7 +87,7 @@ function createClient(): SignatureClient {
     terminate() {
       worker?.terminate()
       worker = null
-      for (const p of pending.values()) p.reject(new DOMException('Cancelled', 'AbortError'))
+      for (const p of pending.values()) p.reject(new DOMException('Canceled', 'AbortError'))
       pending.clear()
     },
   }

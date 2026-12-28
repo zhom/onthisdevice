@@ -234,8 +234,8 @@ export default function VideoSpeed() {
             {speed} = {newDuration > 0 ? formatTimecode(newDuration, 2) : '–'}
           </p>
           <p className="text-muted-foreground">
-            The video filter is
-            <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">setpts={setpts}*PTS</code>.
+            The video filter is{' '}
+            <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">setpts={setpts}*PTS</code>.{' '}
             {dropAudio ? 'The sound is removed.' : `The audio filter is ${chain.map((factor) => `atempo=${factor}`).join(', ')},
             which keeps the pitch.`}
           </p>

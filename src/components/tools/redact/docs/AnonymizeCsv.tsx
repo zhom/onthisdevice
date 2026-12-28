@@ -24,7 +24,7 @@ import {
 import type { ColumnAction, ColumnKind } from '@/lib/ml/text/columns'
 import { nerOnTexts } from '@/lib/ml/text/ner-client'
 import { Replacer, loadFaker } from '@/lib/ml/text/placeholders'
-import { formatBytes, formatNumber, stripExtension } from '@/lib/utils'
+import { formatBytes, stripExtension } from '@/lib/utils'
 import { ModelNote } from '../text/ModelNote'
 import { useNer } from '../text/useNer'
 import { transformColumn } from './anonymize-table'
@@ -193,7 +193,7 @@ export function AnonymizeCsv() {
     <div className="space-y-4">
       <ToolPanel
         title={file.name}
-        description={`${formatNumber(table.rows.length)} rows, ${table.header.length} columns, ${formatBytes(file.size)}. ${countOf(personalCols, 'column looks', 'columns look')} personal.`}
+        description={`${countOf(table.rows.length, 'row', 'rows')}, ${countOf(table.header.length, 'column', 'columns')}, ${formatBytes(file.size)}. ${countOf(personalCols, 'column looks', 'columns look')} personal.`}
         footer={
           <Button
             type="button"
@@ -355,7 +355,7 @@ export function AnonymizeCsv() {
       </ToolPanel>
 
       {preview ? (
-        <ToolPanel title="Preview" description={`The first ${Math.min(PREVIEW_ROWS, table.rows.length)} rows of the result.`}>
+        <ToolPanel title="Preview" description={`The first ${countOf(Math.min(PREVIEW_ROWS, table.rows.length), 'row', 'rows')} of the result.`}>
           <div className="overflow-x-auto rounded-lg bg-background">
             <table className="w-max min-w-full border-collapse text-start text-[0.8125rem]">
               <thead>
@@ -388,14 +388,14 @@ export function AnonymizeCsv() {
         footer={
           <>
             <Button type="button" onClick={() => void run()} disabled={busy || Boolean(keyError)}>
-              {busy ? 'Working…' : `Anonymize ${formatNumber(table.rows.length)} rows`}
+              {busy ? 'Working…' : `Anonymize ${countOf(table.rows.length, 'row', 'rows')}`}
             </Button>
             <DownloadButton blob={result} filename={outName} label={`Download .${ext}`} variant={result ? 'default' : 'outline'} />
           </>
         }
       >
         <p className="text-sm text-muted-foreground">
-          The download has the same format as your file:
+          The download has the same format as your file:{' '}
           {ext.toUpperCase()}{table.format === 'csv' ? `, separated by "${table.delimiter === '\t' ? 'tab' : table.delimiter}"` : ''}.
           Dropped columns are left out.
         </p>

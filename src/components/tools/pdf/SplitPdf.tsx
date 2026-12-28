@@ -218,7 +218,7 @@ export default function SplitPdf() {
                     className="max-w-xs font-mono"
                   />
                   <p className="text-xs text-muted-foreground">
-                    Each range becomes its own PDF. An open range such as <code className="font-mono">10-</code>
+                    Each range becomes its own PDF. An open range such as <code className="font-mono">10-</code>{' '}
                     goes to the last page.
                   </p>
                 </div>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Download, FileImage, Images, RotateCcw, Sparkles } from 'lucide-react'
+import { Download, FileImage, Images, RotateCcw } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -201,7 +201,7 @@ export default function PdfToImageTool({ format }: Props) {
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                {DPI_OPTIONS.find((o) => o.value === dpi)?.hint} · an A4 page has about
+                {DPI_OPTIONS.find((o) => o.value === dpi)?.hint} · an A4 page has about{' '}
                 {estimatePixels(Number(dpi))}
               </p>
             </div>
@@ -310,15 +310,6 @@ export default function PdfToImageTool({ format }: Props) {
         </ToolPanel>
       )}
 
-      {!file && !error && (
-        <p className="flex items-start gap-2 text-sm text-muted-foreground">
-          <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <span>
-            Every page is rendered by pdf.js on this device. Nothing is uploaded, so the tool keeps working with
-            your network switched off.
-          </span>
-        </p>
-      )}
     </div>
   )
 }
