@@ -1,0 +1,59 @@
+/* Header, menus and phone sheet (Header.astro, MenuPanels.astro). */
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  z-index: 50;
+  /* The header is sticky: a taller panel would hang below the screen out of reach. */
+  max-height: calc(100dvh - 4rem - env(safe-area-inset-top));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--popover);
+  box-shadow: var(--elev-pop);
+  clip-path: inset(0 0 -64px 0);
+}
+.mobile-sheet {
+  position: fixed;
+  inset-inline: 0;
+  top: calc(4rem + env(safe-area-inset-top));
+  bottom: 0;
+  z-index: 50;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--background);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* Two bars that turn into a cross. */
+.burger {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 12px;
+}
+.burger > span {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 280ms var(--ease-out);
+}
+.burger > span:first-child {
+  top: 2px;
+}
+.burger > span:last-child {
+  bottom: 2px;
+}
+[aria-expanded='true'] > .burger > span:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+[aria-expanded='true'] > .burger > span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+.theme-toggle svg {
+  transition: transform 420ms var(--ease-out);
+}
+.theme-toggle:active svg {
+  transform: rotate(-30deg) scale(0.9);
+}

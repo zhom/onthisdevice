@@ -21,7 +21,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !/\/(404|lab)(\/|$)/.test(new URL(page).pathname),
+      filter: (page) => !/\/(404|lab|menu)(\/|$)/.test(new URL(page).pathname),
     }),
   ],
   devToolbar: { enabled: false },

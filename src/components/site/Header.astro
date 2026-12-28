@@ -1,40 +1,18 @@
 ---
 /**
- * Site header, rendered on the server. Menus and the phone sheet run on a few
- * lines of plain script; the theme switch lives in BaseLayout.
+ * Site header, rendered on the server. The menus and the phone sheet are the same on every page
+ * and large, so they are one small page of their own (src/pages/menu.astro): the script below
+ * loads it when the browser is idle, or at once when someone reaches for a menu.
  */
+import '@/styles/header.css'
 import Wordmark from './Wordmark.astro'
-import Glyph from './Glyph.astro'
 import Icon from './Icon.tsx'
-
-export interface NavTool {
-  slug: string
-  title: string
-}
-export interface NavCategory {
-  id: string
-  title: string
-  href: string
-  tagline: string
-  icon: string
-  count: number
-  tools: NavTool[]
-}
-export interface NavGroup {
-  id: string
-  title: string
-  categories: NavCategory[]
-}
-
-interface Props {
-  groups: NavGroup[]
-  toolCount: string
-}
-const { groups, toolCount } = Astro.props
-const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : n === 3 ? 'grid-cols-3' : 'grid-cols-3 2xl:grid-cols-6')
+import { NAV_GROUPS } from './nav'
+import { siteIndex } from '@/lib/search/build'
+import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
 ---
 
-<header class="site-header sticky top-0 z-50 bg-background pt-[env(safe-area-inset-top)]" data-header>
+<header class="site-header sticky top-0 z-50 bg-background pt-[env(safe-area-inset-top)]" data-header data-menus={`/menu?v=${siteIndex().version}`}>
   <div class="relative mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-[max(1rem,env(safe-area-inset-left))] sm:px-6 lg:px-8">
     <a href="/" aria-label="onthisdevice, home" class="me-2 shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4">
       <Wordmark />
@@ -42,7 +20,7 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
 
     <nav aria-label="Main" class="hidden items-center lg:flex" data-menubar>
       {
-        groups.map((group) => (
+        NAV_GROUPS.map((group) => (
           <button
             type="button"
             class="nav-trigger h-10 rounded-md px-3 text-[0.875rem] font-[560] whitespace-nowrap text-muted-foreground transition-colors duration-150 hover:text-foreground aria-expanded:text-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
@@ -92,146 +70,7 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
     </div>
 
   </div>
-
-  {
-    groups.map((group) => (
-      <div id={`menu-${group.id}`} role="region" aria-label={group.title} hidden data-menu-panel={group.id} class="menu-panel">
-        <div class={`mx-auto grid max-w-7xl gap-x-10 gap-y-8 px-8 pt-5 pb-9 ${cols(group.categories.length)}`}>
-          {group.categories.map((cat, i) => (
-            <div class="menu-col min-w-0" style={`--i:${i}`}>
-              <a href={cat.href} class="group/cat flex items-center gap-2.5 rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-2">
-                <Glyph id={cat.id} class="size-4" />
-                <span class="text-[0.9375rem] font-[680] text-foreground group-hover/cat:underline group-hover/cat:underline-offset-4">{cat.title}</span>
-                <span class="num text-[0.8125rem] text-muted-foreground">{cat.count}</span>
-              </a>
-              <ul class={group.categories.length === 1 ? 'mt-2.5 columns-3 gap-x-10 xl:columns-4' : 'mt-2.5'}>
-                {cat.tools.map((tool) => (
-                  <li class="break-inside-avoid">
-                    <a href={`/${tool.slug}`} class="link-quiet block truncate py-1 text-[0.875rem]">
-                      {tool.title}
-                    </a>
-                  </li>
-                ))}
-                {cat.count > cat.tools.length && (
-                  <li>
-                    <a href={cat.href} class="mt-1 inline-flex items-center gap-1 py-1 text-[0.875rem] font-[600] text-foreground hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
-                      All {cat.count}
-                      <Icon name="ArrowRight" className="size-3.5" />
-                    </a>
-                  </li>
-                )}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    ))
-  }
-
-  <div id="mobile-nav" hidden data-mobile-panel class="mobile-sheet lg:hidden">
-    <nav aria-label="All categories" class="mx-auto max-w-xl px-4 pt-2 pb-16 sm:px-6">
-      {
-        groups.map((group, gi) => (
-          <section class="sheet-group pt-6" style={`--i:${gi}`}>
-            <h2 class="text-[0.8125rem] font-[600] text-muted-foreground">{group.title}</h2>
-            <ul class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
-              {group.categories.map((cat) => (
-                <li>
-                  <a href={cat.href} class="flex items-center gap-3 rounded-md py-2.5 text-[1rem] font-[620] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2">
-                    <Glyph id={cat.id} still class="size-4" />
-                    <span class="min-w-0 flex-1 truncate">{cat.title}</span>
-                    <span class="num text-[0.875rem] font-normal text-muted-foreground">{cat.count}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      }
-      <div class="sheet-group mt-8 flex flex-wrap items-center gap-2" style={`--i:${groups.length}`}>
-        <a
-          href="/all-tools"
-          class="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-[0.9375rem] font-[620] text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          All {toolCount} tools
-          <Icon name="ArrowRight" className="size-4" />
-        </a>
-        <button
-          type="button"
-          data-theme-toggle
-          aria-label="Switch to dark theme"
-          class="inline-flex h-11 items-center gap-2 rounded-lg bg-muted px-4 text-[0.9375rem] font-[560] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          <Icon name="Moon" className="size-4 dark:hidden" />
-          <Icon name="Sun" className="hidden size-4 dark:block" />
-          <span class="dark:hidden">Dark theme</span>
-          <span class="hidden dark:inline">Light theme</span>
-        </button>
-      </div>
-    </nav>
-  </div>
 </header>
-
-<style>
-  .menu-panel {
-    position: absolute;
-    top: 100%;
-    inset-inline: 0;
-    z-index: 50;
-    /* The header is sticky: a taller panel would hang below the screen out of reach. */
-    max-height: calc(100dvh - 4rem - env(safe-area-inset-top));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--popover);
-    box-shadow: var(--elev-pop);
-    clip-path: inset(0 0 -64px 0);
-  }
-  .mobile-sheet {
-    position: fixed;
-    inset-inline: 0;
-    top: calc(4rem + env(safe-area-inset-top));
-    bottom: 0;
-    z-index: 50;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: var(--background);
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  /* Two bars that turn into a cross. */
-  .burger {
-    position: relative;
-    display: block;
-    width: 18px;
-    height: 12px;
-  }
-  .burger > span {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    border-radius: 1px;
-    background: currentColor;
-    transition: transform 280ms var(--ease-out);
-  }
-  .burger > span:first-child {
-    top: 2px;
-  }
-  .burger > span:last-child {
-    bottom: 2px;
-  }
-  [aria-expanded='true'] > .burger > span:first-child {
-    transform: translateY(3px) rotate(45deg);
-  }
-  [aria-expanded='true'] > .burger > span:last-child {
-    transform: translateY(-3px) rotate(-45deg);
-  }
-  .theme-toggle :global(svg) {
-    transition: transform 420ms var(--ease-out);
-  }
-  .theme-toggle:active :global(svg) {
-    transform: rotate(-30deg) scale(0.9);
-  }
-</style>
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]')
@@ -241,9 +80,29 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
   if (header) {
     const triggers = [...header.querySelectorAll<HTMLButtonElement>('[data-menu-trigger]')]
     const panelOf = (id: string) => header.querySelector<HTMLElement>(`[data-menu-panel="${id}"]`)
+    const sheetOf = () => header.querySelector<HTMLElement>('[data-mobile-panel]')
     let open: string | null = null
     let openTimer = 0
     let closeTimer = 0
+
+    let menus: Promise<void> | null = null
+    const loadMenus = (): Promise<void> =>
+      (menus ??= fetch(header.dataset.menus!)
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`menu: ${r.status}`))))
+        .then((html) => {
+          const box = document.createElement('template')
+          box.innerHTML = html
+          header.append(box.content)
+          for (const p of header.querySelectorAll('[data-menu-panel]')) keepOpenOver(p)
+          window.dispatchEvent(new Event('otd:menu'))
+        })
+        .catch(() => {
+          menus = null // offline before the first load: the next press tries again
+        }))
+    const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 400))
+    const warm = () => idle(() => void loadMenus())
+    if (document.readyState === 'complete') warm()
+    else window.addEventListener('load', warm, { once: true })
 
     const enter = (panel: HTMLElement, fresh: boolean) => {
       if (reduce.matches) return
@@ -275,20 +134,21 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
       const was = open
       if (was === id) return
       open = id
-      for (const t of triggers) {
-        const tid = t.dataset.menuTrigger!
-        const on = tid === id
-        t.setAttribute('aria-expanded', String(on))
-        const p = panelOf(tid)
-        if (!p) continue
-        if (on) {
-          p.hidden = false
-          enter(p, was === null)
-        } else if (tid === was) {
-          if (id === null) leave(p)
-          else p.hidden = true
-        }
+      for (const t of triggers) t.setAttribute('aria-expanded', String(t.dataset.menuTrigger === id))
+      const old = was === null ? null : panelOf(was)
+      if (old) {
+        if (id === null) leave(old)
+        else old.hidden = true
       }
+      if (id === null) return
+      const show = (fresh: boolean) => {
+        const p = panelOf(id)
+        if (!p || open !== id) return
+        p.hidden = false
+        enter(p, fresh)
+      }
+      if (panelOf(id)) show(was === null)
+      else void loadMenus().then(() => show(true))
     }
     const clear = () => {
       window.clearTimeout(openTimer)
@@ -309,12 +169,12 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
         if (e.key === 'ArrowDown') {
           e.preventDefault()
           setOpen(id)
-          panelOf(id)?.querySelector<HTMLElement>('a')?.focus()
+          void loadMenus().then(() => panelOf(id)?.querySelector<HTMLElement>('a')?.focus())
         }
       })
     }
-    const zone = [header.querySelector('[data-menubar]'), ...header.querySelectorAll('[data-menu-panel]')]
-    for (const el of zone) {
+    /** The open menu stays while the pointer is over the menu bar or a panel. */
+    function keepOpenOver(el: Element | null) {
       el?.addEventListener('pointerleave', (e) => {
         if ((e as PointerEvent).pointerType !== 'mouse') return
         clear()
@@ -322,6 +182,7 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
       })
       el?.addEventListener('pointerenter', () => window.clearTimeout(closeTimer))
     }
+    keepOpenOver(header.querySelector('[data-menubar]'))
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape' || !open) return
       const t = triggers.find((x) => x.dataset.menuTrigger === open)
@@ -337,14 +198,18 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
 
     // Phone sheet
     const toggle = header.querySelector<HTMLButtonElement>('[data-mobile-toggle]')
-    const sheet = header.querySelector<HTMLElement>('[data-mobile-panel]')
     let sheetOpen = false
     const setSheet = (on: boolean) => {
-      if (!toggle || !sheet || on === sheetOpen) return
+      if (!toggle || on === sheetOpen) return
       sheetOpen = on
       toggle.setAttribute('aria-expanded', String(on))
       toggle.setAttribute('aria-label', on ? 'Close menu' : 'Open menu')
       document.documentElement.style.overflow = on ? 'hidden' : ''
+      void loadMenus().then(() => moveSheet(on))
+    }
+    const moveSheet = (on: boolean) => {
+      const sheet = sheetOf()
+      if (!sheet || on !== sheetOpen || on === !sheet.hidden) return
       if (on) {
         sheet.hidden = false
         if (reduce.matches) return
@@ -368,6 +233,7 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
           .catch(() => {})
       }
     }
+    toggle?.addEventListener('pointerdown', () => void loadMenus())
     toggle?.addEventListener('click', () => setSheet(!sheetOpen))
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && sheetOpen) {
@@ -386,6 +252,7 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
     window.addEventListener('pageshow', (e) => {
       if ((e as PageTransitionEvent).persisted) {
         setSheet(false)
+        const sheet = sheetOf()
         if (sheet) sheet.hidden = true
       }
     })

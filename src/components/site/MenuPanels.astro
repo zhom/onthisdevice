@@ -1,0 +1,87 @@
+---
+/** The header menus and the phone sheet, for src/pages/menu.astro. Styles: src/styles/header.css. */
+import Glyph from './Glyph.astro'
+import Icon from './Icon.tsx'
+import { NAV_GROUPS } from './nav'
+import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
+
+const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : n === 3 ? 'grid-cols-3' : 'grid-cols-3 2xl:grid-cols-6')
+---
+
+{
+  NAV_GROUPS.map((group) => (
+    <div id={`menu-${group.id}`} role="region" aria-label={group.title} hidden data-menu-panel={group.id} class="menu-panel">
+      <div class={`mx-auto grid max-w-7xl gap-x-10 gap-y-8 px-8 pt-5 pb-9 ${cols(group.categories.length)}`}>
+        {group.categories.map((cat, i) => (
+          <div class="menu-col min-w-0" style={`--i:${i}`}>
+            <a href={cat.href} class="group/cat flex items-center gap-2.5 rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-2">
+              <Glyph id={cat.id} class="size-4" />
+              <span class="text-[0.9375rem] font-[680] text-foreground group-hover/cat:underline group-hover/cat:underline-offset-4">{cat.title}</span>
+              <span class="num text-[0.8125rem] text-muted-foreground">{cat.count}</span>
+            </a>
+            <ul class={group.categories.length === 1 ? 'mt-2.5 columns-3 gap-x-10 xl:columns-4' : 'mt-2.5'}>
+              {cat.tools.map((tool) => (
+                <li class="break-inside-avoid">
+                  <a href={`/${tool.slug}`} class="link-quiet block truncate py-1 text-[0.875rem]">
+                    {tool.title}
+                  </a>
+                </li>
+              ))}
+              {cat.count > cat.tools.length && (
+                <li>
+                  <a href={cat.href} class="mt-1 inline-flex items-center gap-1 py-1 text-[0.875rem] font-[600] text-foreground hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
+                    All {cat.count}
+                    <Icon name="ArrowRight" className="size-3.5" />
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))
+}
+
+<div id="mobile-nav" hidden data-mobile-panel class="mobile-sheet lg:hidden">
+  <nav aria-label="All categories" class="mx-auto max-w-xl px-4 pt-2 pb-16 sm:px-6">
+    {
+      NAV_GROUPS.map((group, gi) => (
+        <section class="sheet-group pt-6" style={`--i:${gi}`}>
+          <h2 class="text-[0.8125rem] font-[600] text-muted-foreground">{group.title}</h2>
+          <ul class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
+            {group.categories.map((cat) => (
+              <li>
+                <a href={cat.href} class="flex items-center gap-3 rounded-md py-2.5 text-[1rem] font-[620] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2">
+                  <Glyph id={cat.id} still class="size-4" />
+                  <span class="min-w-0 flex-1 truncate">{cat.title}</span>
+                  <span class="num text-[0.875rem] font-normal text-muted-foreground">{cat.count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <div class="sheet-group mt-8 flex flex-wrap items-center gap-2" style={`--i:${NAV_GROUPS.length}`}>
+      <a
+        href="/all-tools"
+        class="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-[0.9375rem] font-[620] text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        All {toolCount} tools
+        <Icon name="ArrowRight" className="size-4" />
+      </a>
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Switch to dark theme"
+        class="inline-flex h-11 items-center gap-2 rounded-lg bg-muted px-4 text-[0.9375rem] font-[560] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        <Icon name="Moon" className="size-4 dark:hidden" />
+        <Icon name="Sun" className="hidden size-4 dark:block" />
+        <span class="dark:hidden">Dark theme</span>
+        <span class="hidden dark:inline">Light theme</span>
+      </button>
+    </div>
+  </nav>
+</div>

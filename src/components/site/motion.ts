@@ -24,29 +24,32 @@ const apply = (dark: boolean) => {
   label()
 }
 label()
-for (const button of document.querySelectorAll<HTMLElement>('[data-theme-toggle]')) {
-  button.addEventListener('click', () => {
-    const dark = !root.classList.contains('dark')
-    if (!document.startViewTransition || reduce.matches) {
-      apply(dark)
-      return
-    }
-    const r = button.getBoundingClientRect()
-    const x = r.left + r.width / 2
-    const y = r.top + r.height / 2
-    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-    root.classList.add('vt-theme')
-    const t = document.startViewTransition(() => apply(dark))
-    t.ready
-      .then(() => {
-        root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-          { duration: 620, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' },
-        )
-      })
-      .catch(() => {})
-    t.finished.finally(() => root.classList.remove('vt-theme'))
-  })
+// Delegated: the phone sheet, with its own switch, arrives after this script (Header.astro).
+document.addEventListener('click', (e) => {
+  const button = e.target instanceof Element ? e.target.closest('[data-theme-toggle]') : null
+  if (button) switchTheme(button)
+})
+function switchTheme(button: Element): void {
+  const dark = !root.classList.contains('dark')
+  if (!document.startViewTransition || reduce.matches) {
+    apply(dark)
+    return
+  }
+  const r = button.getBoundingClientRect()
+  const x = r.left + r.width / 2
+  const y = r.top + r.height / 2
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  root.classList.add('vt-theme')
+  const t = document.startViewTransition(() => apply(dark))
+  t.ready
+    .then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 620, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' },
+      )
+    })
+    .catch(() => {})
+  t.finished.finally(() => root.classList.remove('vt-theme'))
 }
 
 /* Glyphs: live only on screen. */
@@ -56,7 +59,12 @@ const io = new IntersectionObserver(
   },
   { rootMargin: '48px' },
 )
-for (const g of document.querySelectorAll('.glyph[data-glyph]')) io.observe(g)
+const watchGlyphs = (within: ParentNode) => within.querySelectorAll('.glyph[data-glyph]').forEach((g) => io.observe(g))
+watchGlyphs(document)
+window.addEventListener('otd:menu', () => {
+  label()
+  watchGlyphs(document.querySelector('[data-header]')!)
+})
 const syncHidden = () => root.classList.toggle('is-hidden', document.hidden)
 document.addEventListener('visibilitychange', syncHidden)
 syncHidden()

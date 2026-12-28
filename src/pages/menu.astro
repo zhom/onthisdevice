@@ -1,0 +1,12 @@
+---
+/**
+ * The header menus as a fragment of HTML. Header.astro loads it into each page once, so 190 KB of
+ * links do not travel with every page. Not a page for visitors: public/_headers keeps it out of
+ * search engines and astro.config.mjs keeps it out of the sitemap.
+ */
+import MenuPanels from '@/components/site/MenuPanels.astro'
+
+export const partial = true
+---
+
+<MenuPanels />

@@ -56,6 +56,11 @@
 /search-index.json
   Cache-Control: public, max-age=3600
 
+# The header menus, a fragment that each page loads (src/pages/menu.astro).
+/menu
+  Cache-Control: public, max-age=86400
+  X-Robots-Tag: noindex
+
 /sitemap*
   Cache-Control: public, max-age=3600
 
