@@ -10,7 +10,7 @@ function pairFaq(p: ImagePairSpec): Faq | null {
   if (p.from === 'heic' || p.from === 'heif')
     return {
       q: `Why can't my computer open ${A} files?`,
-      a: `${A} images are compressed with HEVC, a video codec that most browsers and many Windows programs do not include. This page carries its own HEIF decoder, compiled to WebAssembly, so it reads ${A} in any current browser.`,
+      a: `${A} images use HEVC compression, which most browsers and many Windows programs do not support. This page has its own decoder, so it reads ${A} in any current browser.`,
     }
   if (p.from === 'tiff')
     return {
@@ -20,27 +20,27 @@ function pairFaq(p: ImagePairSpec): Faq | null {
   if (p.to === 'svg')
     return {
       q: 'How does the tracing work?',
-      a: 'The image is reduced to a few colours, the edge of each colour area is followed, and the edges become straight lines and curves in an SVG. Fewer colours and lower detail give simpler shapes and a smaller file. Photos keep their look only with many colours, which makes large files.',
+      a: 'The image is reduced to a few colors, and the edge of each color area becomes lines and curves in an SVG. Fewer colors and lower detail give simpler shapes and a smaller file. Photos need many colors, which makes large files.',
     }
   if (p.from === 'gif' || p.to === 'gif' || p.from === 'webp')
     return {
       q: 'Is the animation kept?',
       a:
         (p.to === 'gif' || p.to === 'webp') && (p.from === 'gif' || p.from === 'webp')
-          ? 'Yes, in browsers that can read the frames of an animation, which most current desktop browsers can. Each frame keeps its timing. Where the browser cannot, the first frame is converted.'
+          ? 'Yes, in most current desktop browsers, with the timing of each frame. In other browsers, only the first frame is converted.'
           : p.from === 'gif'
-            ? `No. ${FORMATS[p.to].label} holds a single image, so the first frame of an animated GIF is converted. Use Split GIF for every frame.`
+            ? `No. ${FORMATS[p.to].label} holds a single image, so the first frame is converted. Use Split GIF to get every frame.`
             : 'A still image becomes a single-frame GIF.',
     }
   if (p.to === 'ico')
     return {
       q: 'Which sizes should an icon have?',
-      a: 'For a favicon, 16, 32 and 48 pixels cover browser tabs and shortcuts. Desktop icons also use 64, 128 and 256 pixels. Each size is stored once in the ICO file, so the operating system picks the best one.',
+      a: 'For a favicon, 16, 32 and 48 pixels. Desktop icons also use 64, 128 and 256 pixels. One ICO file holds all the sizes.',
     }
   if (p.from === 'jfif')
     return {
       q: 'What is the difference between JFIF and JPG?',
-      a: 'None in the image data. JFIF is the standard file layout of JPEG images, and .jfif is only an extension. Renaming the file to .jpg is enough, and that is what this page does unless you ask it to re-encode.',
+      a: 'The image data is the same. Renaming the file to .jpg is enough, and this page does that unless you ask it to re-encode.',
     }
   if (p.to === 'bmp' || p.from === 'bmp')
     return {
@@ -55,7 +55,7 @@ function pairFaq(p: ImagePairSpec): Faq | null {
   if (p.from === 'svg')
     return {
       q: 'What resolution does the result have?',
-      a: 'An SVG has no fixed resolution, so you choose the width in pixels and the height follows the drawing proportions. The vectors are drawn fresh at that size, so edges stay sharp.',
+      a: 'An SVG has no fixed resolution. Choose the width in pixels, and the height follows. The drawing is sharp at any size.',
     }
   return null
 }
@@ -72,11 +72,11 @@ function faqs(p: ImagePairSpec): Faq[] {
       p.from === 'jfif' && p.to === 'jpg'
         ? 'No. By default the JPEG data is copied unchanged.'
         : LOSSY.has(p.to)
-          ? `${B} compresses with some loss. At quality 85 most photos look the same as the original, and you can raise the quality for a larger, closer file.`
+          ? `Yes, a little. At quality 85 most photos look the same as the original. A higher quality gives a larger, closer file.`
           : p.to === 'gif'
-            ? 'GIF keeps at most 256 colours, so photos and gradients lose colour detail. Flat graphics with few colours keep their look.'
+            ? 'Yes. GIF keeps at most 256 colors, so photos and gradients lose color detail. Flat graphics keep their look.'
             : p.to === 'svg'
-              ? 'Tracing approximates the image with shapes, so fine detail and gradients are simplified.'
+              ? 'Yes. Tracing copies the image with shapes, so fine detail and gradients are simplified.'
               : `No. ${B} stores the decoded pixels without loss.`,
   })
   out.push({
@@ -85,7 +85,7 @@ function faqs(p: ImagePairSpec): Faq[] {
   })
   out.push({
     q: 'Are my images uploaded?',
-    a: 'No. The decoders and encoders run in this browser tab, and the page has no server to send files to. It works with the network switched off once it has loaded.',
+    a: 'No. The conversion runs in this browser tab.',
   })
   return out
 }
@@ -94,10 +94,10 @@ function description(p: ImagePairSpec): string {
   const A = FORMATS[p.from].label
   const B = FORMATS[p.to].label
   return fitDescription([
-    `Convert ${A} to ${B} in your browser. ${p.note} Batch input, ZIP download, no upload.`,
-    `Convert ${A} to ${B} on your device. ${p.note} No upload.`,
-    `Convert ${A} images to ${B} in your browser, one file or many at once, with a ZIP download. Nothing is uploaded.`,
+    `Convert ${A} to ${B} in your browser. ${p.note} Convert many files at once.`,
     `Convert ${A} to ${B} in your browser. ${p.note}`,
+    `Convert ${A} to ${B}. ${p.note}`,
+    `Convert ${A} images to ${B} in your browser, one file or many at once, and download the results one by one or as a ZIP.`,
   ])
 }
 

@@ -14,6 +14,7 @@ import {
   type PlainObject,
 } from './datautil'
 import { Field, TextConverter, ToggleRow, type ConversionResult } from './ui'
+import { countOf } from '@/lib/i18n/count'
 
 const SAMPLE = `id,name,email,role,active,joined,profile.city,profile.country
 1,Ada Lovelace,ada@example.com,engineer,true,1843-01-05,London,UK
@@ -87,7 +88,7 @@ export default function CsvToJson() {
 
       const rows = parsed.data.filter((r) => Array.isArray(r))
       if (rows.length === 0) {
-        return { output: '', issue: { message: 'No rows found. The input looks empty.' } }
+        return { output: '', issue: { message: 'No rows found. Paste a CSV with at least one row.' } }
       }
 
       const clean = trimValues ? rows.map((r) => r.map((c) => (typeof c === 'string' ? c.trim() : c))) : rows
@@ -101,7 +102,7 @@ export default function CsvToJson() {
       if (warnings.length > 4) {
         const extra = warnings.length - 4
         warnings.length = 4
-        warnings.push(`…and ${extra} more rows with a different column count.`)
+        warnings.push(`…and ${countOf(extra, 'more row', 'more rows')} with a different column count.`)
       }
 
       const headerRow = hasHeader ? uniqueHeaders(clean[0]!.map(String)) : []
@@ -172,7 +173,7 @@ export default function CsvToJson() {
           description="Everything runs on this device."
         >
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <Field id="c2j-delimiter" label="Delimiter" hint="Auto-detect inspects the first few rows.">
+            <Field id="c2j-delimiter" label="Delimiter" hint="Auto-detect reads the first rows.">
               <Select value={delimiter} onValueChange={setDelimiter}>
                 <SelectTrigger id="c2j-delimiter">
                   <SelectValue placeholder="Auto-detect" />
@@ -235,7 +236,7 @@ export default function CsvToJson() {
             <ToggleRow
               id="c2j-trim"
               label="Trim whitespace"
-              hint="Strip spaces around every value before converting."
+              hint="Removes spaces around every value."
               checked={trimValues}
               onCheckedChange={setTrimValues}
             />

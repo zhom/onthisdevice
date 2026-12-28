@@ -13,6 +13,7 @@
  * the two actually happened.
  */
 import type { EngineProbe } from './_ffmpeg'
+import { countOf } from '@/lib/i18n/count'
 
 export type ContainerTarget = 'mp4' | 'mov' | 'webm'
 
@@ -238,7 +239,7 @@ export function humanizeSeconds(seconds: number): string {
   if (seconds <= 0) return 'a moment'
   if (seconds < 60) return `about ${Math.max(1, Math.round(seconds))} seconds`
   const minutes = Math.round(seconds / 60)
-  if (minutes < 60) return `about ${minutes} minute${minutes === 1 ? '' : 's'}`
+  if (minutes < 60) return `about ${countOf(minutes, 'minute', 'minutes')}`
   const hours = (minutes / 60).toFixed(1)
   return `about ${hours} hours`
 }

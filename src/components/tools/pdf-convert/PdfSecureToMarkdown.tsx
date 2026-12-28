@@ -18,6 +18,7 @@ import {
   outputName,
   readFileBytes,
 } from '@/components/tools/pdf/pdf-secure-shared'
+import { countOf } from '@/lib/i18n/count'
 
 interface Result {
   markdown: string
@@ -249,9 +250,7 @@ export default function PdfSecureToMarkdown() {
             <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-pretty">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                {result.emptyPages} page{result.emptyPages === 1 ? ' has' : 's have'} no text layer.
-                Those are scans or images, and nothing could be extracted from them. The rest
-                converted normally.
+                {countOf(result.emptyPages, 'page has', 'pages have')} no text. Run OCR PDF first to read scanned pages.
               </span>
             </p>
           )}

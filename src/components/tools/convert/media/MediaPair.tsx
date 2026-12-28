@@ -160,7 +160,7 @@ export default function MediaPair({ from, to, fromLabel, toLabel, accept, fromKi
           }}
           maxSizeMb={2048}
           title={`Drop your ${fromLabel} file`}
-          hint={`or click to browse. It becomes ${toLabel} on this device.`}
+          hint={`or click to browse`}
         />
         <EngineNotice />
       </div>
@@ -231,7 +231,7 @@ export default function MediaPair({ from, to, fromLabel, toLabel, accept, fromKi
                 options={[240, 320, 480, 640, 800].map((v) => ({ value: String(v), label: `${v} px` })).concat([{ value: '0', label: 'Source width' }])}
               />
               <NumberField label="Start (seconds)" value={s.start} min={0} step={0.5} onChange={(v) => set('start', v === '' ? 0 : v)} />
-              <NumberField label="Length (seconds)" value={s.length} min={0} step={0.5} onChange={(v) => set('length', v === '' ? 0 : v)} hint="0 converts to the end. Long GIFs get very large." />
+              <NumberField label="Length (seconds)" value={s.length} min={0} step={0.5} onChange={(v) => set('length', v === '' ? 0 : v)} hint="0 converts to the end. Long GIFs are very large." />
             </>
           ) : null}
         </div>
@@ -245,13 +245,13 @@ export default function MediaPair({ from, to, fromLabel, toLabel, accept, fromKi
             ) : null}
             <div className="grid gap-4 sm:grid-cols-2">
               <NumberField label="Start (seconds)" value={s.start} min={0} step={1} onChange={(v) => set('start', v === '' ? 0 : v)} />
-              <NumberField label="Length (seconds)" value={s.length} min={0} step={1} onChange={(v) => set('length', v === '' ? 0 : v)} hint="0 keeps everything to the end." />
+              <NumberField label="Length (seconds)" value={s.length} min={0} step={1} onChange={(v) => set('length', v === '' ? 0 : v)} hint="0 converts to the end." />
             </div>
             <SwitchField
               label="Always re-encode"
               checked={s.forceEncode}
               onChange={(v) => set('forceEncode', v)}
-              hint="By default, streams that the new format can hold are copied as they are, which is fast and lossless."
+              hint="By default, video and sound that the new format can hold are copied without loss."
             />
           </AdvancedOptions>
         ) : null}
@@ -259,7 +259,7 @@ export default function MediaPair({ from, to, fromLabel, toLabel, accept, fromKi
 
       {fast ? (
         <div role="status" aria-live="polite" className="space-y-2">
-          <ProgressPanel label="Converting with the browser's media engine" value={fast.percent} />
+          <ProgressPanel label="Converting with your browser's encoders" value={fast.percent} />
           <Button type="button" variant="ghost" size="sm" onClick={() => abortRef.current?.abort()}>
             Cancel
           </Button>
@@ -278,7 +278,7 @@ export default function MediaPair({ from, to, fromLabel, toLabel, accept, fromKi
           stats={
             <div className="grid gap-3 sm:grid-cols-2">
               <ResultStat label="Format" value={`${toLabel} (.${ext})`} hint={OUT_MIME[ext]} />
-              <ResultStat label="How" value={fastResult ? 'Browser media engine' : 'FFmpeg'} hint={fastResult?.summary ?? summary} />
+              <ResultStat label="How" value={fastResult ? 'Browser encoders' : 'FFmpeg'} hint={fastResult?.summary ?? summary} />
             </div>
           }
           note={result.blob.size > 0 && file.size > 0 ? <p className="text-sm text-muted-foreground">{formatBytes(file.size)} in, {formatBytes(result.blob.size)} out.</p> : null}

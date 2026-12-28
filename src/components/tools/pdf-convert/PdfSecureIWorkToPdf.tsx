@@ -9,6 +9,7 @@ import { ProgressPanel } from '@/components/shared/ProgressPanel'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { formatBytes, formatNumber, nextFrame } from '@/lib/utils'
 import { humanFileError, outputName } from '@/components/tools/pdf/pdf-secure-shared'
+import { countOf } from '@/lib/i18n/count'
 
 export type IWorkKind = 'pages' | 'keynote' | 'numbers'
 
@@ -248,7 +249,7 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
 
       {results.length > 0 && (
         <ToolPanel
-          title={`${formatNumber(results.length, 0)} PDF${results.length === 1 ? '' : 's'} extracted`}
+          title={`${countOf(results.length, 'PDF', 'PDFs')} extracted`}
           description={
             results.some((item) => item.note)
               ? `${formatBytes(totalBytes)} total · built from the preview stored inside the file`
@@ -285,7 +286,7 @@ export default function PdfSecureIWorkToPdf({ kind }: PdfSecureIWorkToPdfProps) 
                   <span className="block text-xs tabular-nums text-muted-foreground">
                     {formatBytes(item.bytes)}
                     {item.pages
-                      ? ` · ${formatNumber(item.pages, 0)} ${item.pages === 1 ? 'page' : 'pages'}`
+                      ? ` · ${countOf(item.pages, 'page', 'pages')}`
                       : ''}
                   </span>
                   {item.note ? (

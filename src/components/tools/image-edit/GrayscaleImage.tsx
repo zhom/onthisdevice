@@ -30,6 +30,7 @@ import {
   type OutputFormat,
   type ProcessedItem,
 } from './image-utils'
+import { countOf } from '@/lib/i18n/count'
 
 const PRESETS: { id: string; label: string; values: Adjustments }[] = [
   { id: 'original', label: 'Original', values: { ...NEUTRAL_ADJUSTMENTS } },
@@ -53,7 +54,7 @@ const PRESETS: { id: string; label: string; values: Adjustments }[] = [
   { id: 'invert', label: 'Invert (negative)', values: { ...NEUTRAL_ADJUSTMENTS, invert: 100 } },
   {
     id: 'punch',
-    label: 'Punchy colour',
+    label: 'Punchy color',
     values: { ...NEUTRAL_ADJUSTMENTS, saturate: 135, contrast: 115 },
   },
 ]
@@ -111,7 +112,7 @@ export default function GrayscaleImage() {
         bitmap.close()
         setPreviewData(ctx.getImageData(0, 0, canvas.width, canvas.height))
       } catch (err) {
-        setError(errorMessage(err, 'That image could not be read.'))
+        setError(errorMessage(err, 'That image could not be read. Try a JPG or PNG copy.'))
       }
     },
     [files, clearResults],
@@ -179,7 +180,7 @@ export default function GrayscaleImage() {
     try {
       for (let i = 0; i < files.length; i++) {
         const file = files[i] as File
-        setStatus(`Applying filters to ${file.name} (${i + 1} of ${files.length})…`)
+        setStatus(`Changing ${file.name} (${i + 1} of ${files.length})…`)
         setProgress(Math.round((i / files.length) * 100))
         await nextFrame()
 
@@ -217,10 +218,10 @@ export default function GrayscaleImage() {
       }
       setProgress(100)
       setResults(out)
-      setStatus(`Processed ${out.length} ${out.length === 1 ? 'image' : 'images'}.`)
+      setStatus(`Changed ${countOf(out.length, 'image', 'images')}.`)
     } catch (err) {
       revokeAll(out)
-      setError(errorMessage(err, 'The filter could not be applied. Try a different image.'))
+      setError(errorMessage(err, 'The filter could not be applied. Try another image.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -237,14 +238,14 @@ export default function GrayscaleImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop images here"
-        hint="Grayscale, sepia, invert and tone adjustments"
+        hint="or click to browse"
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}
 
       {files.length > 0 && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <ToolPanel title="Preview" description="Live preview of the first image at reduced size.">
+          <ToolPanel title="Preview" description="The first image, at a smaller size">
             <div
               className="flex min-h-64 items-center justify-center overflow-hidden rounded-lg bg-muted p-3"
               style={CHECKER_STYLE}
@@ -262,7 +263,7 @@ export default function GrayscaleImage() {
             footer={
               <Button size="lg" onClick={run} disabled={busy} className="w-full">
                 <Contrast className="size-4" aria-hidden="true" />
-                {busy ? 'Applying…' : `Apply to ${files.length} ${files.length === 1 ? 'image' : 'images'}`}
+                {busy ? 'Applying…' : `Apply to ${countOf(files.length, 'image', 'images')}`}
               </Button>
             }
           >

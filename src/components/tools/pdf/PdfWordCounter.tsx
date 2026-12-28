@@ -28,6 +28,7 @@ import {
   readFileBytes,
 } from './pdf-pages-core'
 import { NumberField, ProofPanel } from './pdf-pages-ui'
+import { countOf } from '@/lib/i18n/count'
 
 interface TextLike {
   str: string
@@ -238,7 +239,7 @@ export default function PdfWordCounter() {
 
             {!scanned && report.emptyPages > 0 && (
               <p className="text-sm text-muted-foreground text-pretty">
-                {report.emptyPages} page{report.emptyPages === 1 ? '' : 's'} contained no selectable
+                {countOf(report.emptyPages, 'page', 'pages')} contained no selectable
                 text. These are usually full-page images, plates or separators.
               </p>
             )}

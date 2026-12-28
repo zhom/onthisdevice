@@ -149,9 +149,9 @@ export default function ImageColorPicker() {
       setPick(null)
       setHistory([])
       setCursor({ x: Math.floor(data.width / 2), y: Math.floor(data.height / 2) })
-      setStatus(`Loaded ${file.name} (${data.width}×${data.height} px). Hover or use the arrow keys to sample.`)
+      setStatus(`Loaded ${file.name} (${data.width}×${data.height} px).`)
     } catch (err) {
-      setError(photoError(err, 'That image could not be opened.'))
+      setError(photoError(err, 'That image could not be opened. Try a JPG or PNG copy.'))
     }
   }, [paletteSize])
 
@@ -293,8 +293,8 @@ export default function ImageColorPicker() {
           accept={PHOTO_ACCEPT}
           onFiles={onFiles}
           maxSizeMb={100}
-          title="Drop an image to pick colours from"
-          hint="Screenshots, photos or logos. The pixels are read with getImageData in your browser"
+          title="Drop an image to pick colors from"
+          hint="A screenshot, photo or logo"
         />
       )}
 
@@ -303,7 +303,7 @@ export default function ImageColorPicker() {
       <div className={bitmapSize ? 'grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]' : 'hidden'}>
         <ToolPanel
           title="Image"
-          description="Move the pointer to preview a colour, click to keep it. The canvas is focusable: use the arrow keys for pixel-perfect sampling and Enter to pick."
+          description="Click a color to pick it. With the keyboard, use the arrow keys to move and Enter to pick."
         >
           <div
             className="relative flex items-center justify-center overflow-hidden rounded-lg bg-muted p-2"
@@ -313,7 +313,7 @@ export default function ImageColorPicker() {
               ref={displayRef}
               tabIndex={0}
               role="img"
-              aria-label="Image to sample colours from. Use the arrow keys to move the sample point and Enter to pick."
+              aria-label="Image to pick colors from. Use the arrow keys to move the sample point and Enter to pick."
               className="max-h-[60dvh] max-w-full cursor-crosshair touch-none rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onPointerMove={onMove}
               onPointerDown={onClick}
@@ -345,7 +345,7 @@ export default function ImageColorPicker() {
         </ToolPanel>
 
         <div className="space-y-6">
-          <ToolPanel title="Picked colour">
+          <ToolPanel title="Picked color">
             {pick ? (
               <div className="space-y-3">
                 <div
@@ -372,8 +372,7 @@ export default function ImageColorPicker() {
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                <Pipette className="me-1 inline size-4" aria-hidden="true" />
-                Hover the image, then click to lock a colour in.
+                <Pipette className="me-1 inline size-4" aria-hidden="true" /> Click the image to pick a color.
               </p>
             )}
           </ToolPanel>
@@ -381,7 +380,7 @@ export default function ImageColorPicker() {
           <ToolPanel
             title={
               <span className="flex items-center gap-2">
-                <Palette className="size-4" aria-hidden="true" /> Dominant palette
+                <Palette className="size-4" aria-hidden="true" /> Main colors
               </span>
             }
           >
@@ -418,7 +417,7 @@ export default function ImageColorPicker() {
           </ToolPanel>
 
           {history.length > 0 && (
-            <ToolPanel title="Eyedropper history">
+            <ToolPanel title="Picked colors">
               <ul className="space-y-1.5">
                 {history.map((h) => (
                   <li key={`${h.hex}-${h.x}-${h.y}`} className="flex items-center gap-2">

@@ -28,6 +28,7 @@ import {
   type ProcessedItem,
 } from './image-utils'
 import { readMetadata, toDms, type MetaReport } from './exif-utils'
+import { countOf } from '@/lib/i18n/count'
 
 interface Scan {
   file: File
@@ -75,7 +76,7 @@ export default function RemoveExifData() {
         }
         setScans((prev) => [...prev, ...added])
       } catch (err) {
-        setError(errorMessage(err, 'Could not read the metadata in that file.'))
+        setError(errorMessage(err, 'The metadata in that file could not be read.'))
       } finally {
         setScanning(false)
       }
@@ -111,7 +112,7 @@ export default function RemoveExifData() {
     try {
       for (let i = 0; i < files.length; i++) {
         const file = files[i]
-        setStatus(`Stripping metadata from ${file.name} (${i + 1} of ${files.length})…`)
+        setStatus(`Removing metadata from ${file.name} (${i + 1} of ${files.length})…`)
         setProgress(Math.round((i / files.length) * 100))
         await nextFrame()
 
@@ -148,11 +149,11 @@ export default function RemoveExifData() {
       setResults(out)
       setScans((prev) => prev.map((s, i) => ({ ...s, remaining: verified[i] })))
       setStatus(
-        `Cleaned ${out.length} ${out.length === 1 ? 'image' : 'images'}. Pixels are identical; every metadata block was dropped.`,
+        `Cleaned ${countOf(out.length, 'image', 'images')}.`,
       )
     } catch (err) {
       revokeAll(out)
-      setError(errorMessage(err, 'Metadata could not be removed from that file.'))
+      setError(errorMessage(err, 'The metadata could not be removed from that file. Try another copy.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -171,7 +172,7 @@ export default function RemoveExifData() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop images to strip metadata"
-        hint="See what is hidden in the file, then remove it. Nothing is uploaded"
+        hint="or click to browse"
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}
@@ -184,12 +185,11 @@ export default function RemoveExifData() {
             <TriangleAlert className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
             <div className="min-w-0 space-y-2">
               <h3 className="font-semibold text-foreground">
-                GPS coordinates found in {withGps.length}{' '}
-                {withGps.length === 1 ? 'image' : 'images'}
+                GPS coordinates found in {countOf(withGps.length, 'image', 'images')}
               </h3>
               <p className="text-sm">
-                These files record where the photo was taken, accurate to a few metres. Anyone you
-                send the original to, and any site you upload it to, can read it.
+                These files show where the photo was taken, to within a few meters. Anyone who gets the original
+                can read it.
               </p>
               <ul className="space-y-2">
                 {withGps.map((s) => {
@@ -219,20 +219,20 @@ export default function RemoveExifData() {
 
       {scans.length > 0 && (
         <ToolPanel
-          title="What we found"
+          title="Metadata in your files"
           description={
             totalTags > 0
-              ? `${totalTags} metadata ${totalTags === 1 ? 'tag' : 'tags'} across ${scans.length} ${scans.length === 1 ? 'file' : 'files'}.`
-              : 'No embedded metadata was found. These files are already clean.'
+              ? `${countOf(totalTags, 'metadata tag', 'metadata tags')} in ${countOf(scans.length, 'file', 'files')}.`
+              : 'No metadata was found. These files are clean.'
           }
           footer={
             <div className="flex flex-wrap items-center gap-3">
               <Button size="lg" onClick={run} disabled={busy}>
                 <Eraser className="size-4" aria-hidden="true" />
-                {busy ? 'Cleaning…' : `Remove metadata from ${files.length} ${files.length === 1 ? 'image' : 'images'}`}
+                {busy ? 'Cleaning…' : `Remove metadata from ${countOf(files.length, 'image', 'images')}`}
               </Button>
               <p className="text-sm text-muted-foreground">
-                The image is re-encoded from raw pixels, so nothing but the picture survives.
+                The image is saved again from its pixels only.
               </p>
             </div>
           }
@@ -256,15 +256,15 @@ export default function RemoveExifData() {
                   ) : (
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground">
                       <TriangleAlert className="size-3.5" aria-hidden="true" />
-                      {scan.report.count} tags
-                      {scan.report.segments.length > 0 ? ` · ${scan.report.segments.join(', ')}` : ''}
+                      {countOf(scan.report.count, 'tag', 'tags')} {scan.report.segments.length > 0 ? ` ·
+                      ${scan.report.segments.join(', ')}` : ''}
                     </span>
                   )}
                 </summary>
                 <div className="space-y-4 border-t border-border p-3">
                   {scan.report.groups.length === 0 && (
                     <p className="text-sm text-muted-foreground">
-                      Nothing to remove. This file has no EXIF, IPTC or XMP data.
+                      This file has no EXIF, IPTC or XMP data.
                     </p>
                   )}
                   {scan.report.groups.map((group) => (
@@ -323,8 +323,8 @@ export default function RemoveExifData() {
                   onValueChange={(v) => setQuality(v[0] ?? 95)}
                 />
                 <p className="text-xs text-muted-foreground">
-                  Stripping EXIF from a JPEG requires re-compressing it. Keep this at 95 or above to
-                  make the loss invisible, or switch the output to PNG for a pixel-perfect copy.
+                  A JPEG is compressed again. At 95 or above you cannot see it. For an identical copy, choose
+                  PNG.
                 </p>
               </div>
             )}
@@ -344,8 +344,7 @@ export default function RemoveExifData() {
         <div className="flex items-start gap-3 rounded-lg bg-muted p-4">
           <ShieldCheck className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
           <p className="text-sm">
-            Each cleaned file was re-parsed after encoding to confirm the result: no EXIF, no GPS, no
-            IPTC, no XMP, no colour-profile comments. Only the pixels remain.
+            The tool read each new file again and found no EXIF, GPS, IPTC or XMP data.
           </p>
         </div>
       )}

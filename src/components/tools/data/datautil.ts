@@ -50,16 +50,16 @@ function scanJsonProblem(text: string): Guess | null {
       return { index: i, message: 'JSON strings must use double quotes, not single quotes.' }
     }
     if (c === '/' && (text[i + 1] === '/' || text[i + 1] === '*')) {
-      return { index: i, message: 'JSON does not allow comments. Remove this one, or use YAML instead.' }
+      return { index: i, message: 'JSON does not allow comments. Remove this one, or use YAML.' }
     }
     if (c === 'N' && text.startsWith('NaN', i)) {
-      return { index: i, message: 'NaN is not valid JSON. Use null, or quote it as a string.' }
+      return { index: i, message: 'NaN is not valid JSON. Use null or a quoted string.' }
     }
     if (c === 'I' && text.startsWith('Infinity', i)) {
-      return { index: i, message: 'Infinity is not valid JSON. Use null, or quote it as a string.' }
+      return { index: i, message: 'Infinity is not valid JSON. Use null or a quoted string.' }
     }
     if (c === 'u' && text.startsWith('undefined', i)) {
-      return { index: i, message: 'undefined is not valid JSON. Use null, or leave the key out.' }
+      return { index: i, message: 'undefined is not valid JSON. Use null, or leave out the key.' }
     }
     if (c === ',') {
       let j = i + 1
@@ -128,14 +128,14 @@ export function locateJsonError(error: unknown, text: string): Issue {
     .trim()
 
   if (/unexpected end of (json )?input/i.test(raw)) {
-    message = 'The JSON ends too early: a bracket, brace or quote was never closed.'
+    message = 'The JSON ends too early. A bracket, brace or quote is not closed.'
     if (line === undefined) {
       const lines = text.split('\n')
       line = lines.length
       column = (lines[lines.length - 1] ?? '').length + 1
     }
   } else if (/^Unexpected token/i.test(message)) {
-    message = message + '. Check for a stray comma, a missing quote, or a single-quoted string.'
+    message = message + '. Check for an extra comma, a missing quote or a string in single quotes.'
   }
   if (message === '') message = 'This is not valid JSON.'
 
@@ -146,7 +146,7 @@ export function locateJsonError(error: unknown, text: string): Issue {
 /** `JSON.parse` with a friendly, located error. */
 export function parseJsonStrict(text: string): { value: unknown } | { issue: Issue } {
   const trimmed = text.trim()
-  if (trimmed === '') return { issue: { message: 'Paste or drop some JSON to get started.' } }
+  if (trimmed === '') return { issue: { message: 'Paste or drop some JSON.' } }
   try {
     return { value: JSON.parse(trimmed) as unknown }
   } catch (error) {
@@ -457,7 +457,7 @@ export function escapeHtml(text: string): string {
 export function readFileAsText(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
-    reader.onerror = () => reject(new Error(`Could not read “${file.name}”.`))
+    reader.onerror = () => reject(new Error(`Could not read “${file.name}”. Try a plain text file.`))
     reader.onload = () => resolve(String(reader.result ?? ''))
     reader.readAsText(file)
   })

@@ -20,6 +20,7 @@ import {
   pdfBlob,
   readFileBytes,
 } from './pdf-shared'
+import { countOf } from '@/lib/i18n/count'
 
 type SplitMode = 'fixed' | 'ranges' | 'each'
 
@@ -174,7 +175,7 @@ export default function SplitPdf() {
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void split()} disabled={busy || plan.groups.length === 0}>
                 <Scissors className="me-2 size-4" aria-hidden="true" />
-                Split into {plan.groups.length || 0} file{plan.groups.length === 1 ? '' : 's'}
+                Split into {countOf(plan.groups.length, 'file', 'files')}
               </Button>
               {plan.error && (
                 <span className="text-sm text-destructive" role="alert">
@@ -291,7 +292,7 @@ export default function SplitPdf() {
 
       {parts.length > 0 && !busy && (
         <ToolPanel
-          title={`${parts.length} file${parts.length === 1 ? '' : 's'} ready`}
+          title={`${countOf(parts.length, 'file', 'files')} ready`}
           description="Download them all at once, or grab individual files below."
         >
           <div className="grid gap-3 sm:grid-cols-3">

@@ -37,6 +37,7 @@ import { useNer } from '../text/useNer'
 import { burnRedactions } from './pdf-burn'
 import { rangeRects, readPageText, searchPage } from './pdf-text'
 import type { PageText, Rect } from './pdf-text'
+import { countOf } from '@/lib/i18n/count'
 
 type PdfjsModule = Awaited<ReturnType<typeof loadPdfJs>>
 type PdfJsDoc = Awaited<ReturnType<PdfjsModule['getDocument']>['promise']>
@@ -68,9 +69,6 @@ const PAGE_SEPARATOR = '\n\n'
 let counter = 0
 const boxId = () => `box-${++counter}`
 
-function plural(n: number, one: string, many = `${one}s`) {
-  return `${n} ${n === 1 ? one : many}`
-}
 
 export function RedactPdf() {
   const ids = useId()
@@ -383,8 +381,8 @@ export function RedactPdf() {
     const pagesHit = new Set(added.map((b) => b.page)).size
     setSearchNote(
       added.length === 0
-        ? `"${needle}" is not in the text layer. If the document is a scan, it has no text layer: draw the boxes by hand.`
-        : `Added ${plural(added.length, 'box', 'boxes')} for "${needle}" on ${plural(pagesHit, 'page')}. Check each page before you apply.`,
+        ? `"${needle}" is not in the text of this PDF. If the document is a scan, draw the boxes by hand.`
+        : `Added ${countOf(added.length, 'box', 'boxes')} for "${needle}" on ${countOf(pagesHit, 'page', 'pages')}. Check each page before you apply.`,
     )
   }
 
@@ -422,7 +420,7 @@ export function RedactPdf() {
       setResult({ blob: pdfBlob(out.bytes), bytes: out.bytes, rasterPages: out.rasterPages, leaks })
       setProgress({ value: 100, label: 'Done' })
     } catch (err) {
-      setError(err instanceof DOMException && err.name === 'AbortError' ? 'Cancelled. Nothing was written.' : humanPdfError(err, file.name))
+      setError(err instanceof DOMException && err.name === 'AbortError' ? 'Canceled. Nothing was saved.' : humanPdfError(err, file.name))
     } finally {
       setBusy(false)
       window.setTimeout(() => setProgress(null), 600)
@@ -439,7 +437,7 @@ export function RedactPdf() {
           onFiles={(files) => void onFiles(files)}
           maxSizeMb={500}
           title="Drop the PDF to redact"
-          hint="The document is opened in this tab and never sent anywhere"
+          hint="or click to browse"
           disabled={Boolean(opening)}
         />
         {opening ? <ProgressPanel label={opening.label} value={opening.value} /> : null}
@@ -458,7 +456,8 @@ export function RedactPdf() {
       {opening ? <ProgressPanel label={opening.label} value={opening.value} /> : null}
       {textless ? (
         <p className="rounded-xl bg-muted p-4 text-sm text-pretty text-foreground">
-          This PDF has no text layer, so nothing can be found automatically. It is probably a scan. Draw boxes by hand, or use the scanned document redactor, which reads the pages with OCR.
+          This PDF has no text, so the tool cannot find anything automatically. It is probably a scan. Draw
+          boxes by hand, or use Redact Scanned Document, which reads the pages with OCR.
         </p>
       ) : (
         <ModelNote ner={ner} />
@@ -468,7 +467,7 @@ export function RedactPdf() {
         <ToolPanel
           className="min-w-0"
           title="Pages"
-          description="Black boxes are burned in. Press a found item to keep it (it shows as an outline). Drag on the page to add a box."
+          description="Press a found item to keep it (it shows as an outline). Drag on the page to add a box."
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1">
@@ -483,7 +482,7 @@ export function RedactPdf() {
               </Button>
             </div>
             <p className="num text-sm text-muted-foreground" role="status" aria-live="polite">
-              {plural(totalBoxes, 'box', 'boxes')} on {plural(boxMap.size, 'page')}
+              {countOf(totalBoxes, 'box', 'boxes')} on {countOf(boxMap.size, 'page', 'pages')}
             </p>
           </div>
 
@@ -552,7 +551,7 @@ export function RedactPdf() {
         </ToolPanel>
 
         <div className="min-w-0 space-y-4">
-          <ToolPanel title="Found" description={groups.length ? `${plural(hiddenValues, 'value')} hidden. Uncheck a value to keep it.` : 'Nothing found in the text layer yet.'}>
+          <ToolPanel title="Found" description={groups.length ? `${countOf(hiddenValues, 'value', 'values')} hidden. Uncheck a value to keep it.` : 'Nothing found yet.'}>
             {groups.length > 0 ? (
               <ul className="max-h-80 space-y-1.5 overflow-auto">
                 {groups.map((g) => (
@@ -617,11 +616,11 @@ export function RedactPdf() {
         </div>
       </div>
 
-      <ToolPanel title="Apply" description={`${file.name}, ${formatBytes(file.size)}, ${plural(geos.length, 'page')}`}>
+      <ToolPanel title="Apply" description={`${file.name}, ${formatBytes(file.size)}, ${countOf(geos.length, 'page', 'pages')}`}>
         <p className="text-sm text-pretty text-foreground">
           {rasterCount === 0
             ? 'Add at least one box.'
-            : `${plural(rasterCount, 'page')} with boxes ${rasterCount === 1 ? 'becomes an image' : 'become images'}: the text on ${rasterCount === 1 ? 'it' : 'them'} can no longer be selected, searched or copied. Other pages stay as they are. Document properties, XMP metadata, bookmarks, comments, form data and attachments are removed from the whole file.`}
+            : `${countOf(rasterCount, 'page with boxes becomes an image', 'pages with boxes become images')}, and you cannot select or search the text there. Other pages stay as they are. Document properties, XMP metadata, bookmarks, comments, form data and attachments are removed from the whole file.`}
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -666,7 +665,7 @@ export function RedactPdf() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" onClick={() => void apply()} disabled={busy || totalBoxes === 0}>
-            {busy ? 'Redacting…' : `Redact ${plural(totalBoxes, 'box', 'boxes')}`}
+            {busy ? 'Redacting…' : `Redact ${countOf(totalBoxes, 'box', 'boxes')}`}
           </Button>
           {busy ? (
             <Button type="button" variant="outline" onClick={() => (cancelRef.current.cancelled = true)}>
@@ -681,8 +680,8 @@ export function RedactPdf() {
             <h3 className="text-sm font-[600] text-foreground">Check of the result</h3>
             <p className="text-sm text-pretty text-foreground" role="status">
               {result.leaks.length === 0
-                ? `None of the ${plural(hiddenValues, 'hidden value')} is in the text of the new file. ${plural(result.rasterPages.length, 'page')} became ${result.rasterPages.length === 1 ? 'an image' : 'images'}.`
-                : `Still in the text of the new file: ${result.leaks.slice(0, 8).map((v) => `"${v}"`).join(', ')}. It is probably on a page or in a place without a box. Use Find a word to box every match, then apply again.`}
+                ? `None of the ${countOf(hiddenValues, 'hidden value', 'hidden values')} is in the text of the new file. ${countOf(result.rasterPages.length, 'page', 'pages')} became ${result.rasterPages.length === 1 ? 'an image' : 'images'}.`
+                : `Still in the text of the new file: ${result.leaks.slice(0, 8).map((v) => `"${v}"`).join(', ')}. Use Find a word to add a box over every match, then apply again.`}
             </p>
             <p className="text-xs text-muted-foreground">Page {pageNo} of the new file:</p>
             <canvas ref={verifyRef} className="mx-auto block h-auto max-w-full" style={{ backgroundColor: '#ffffff' }} aria-label={`Page ${pageNo} of the redacted file`} />

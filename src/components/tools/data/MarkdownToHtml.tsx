@@ -9,6 +9,7 @@ import { formatBytes, slugify } from '@/lib/utils'
 
 import { escapeHtml, sanitizeHtml } from './datautil'
 import { EditorPane, Field, OutputPane, Pane, ToggleRow, WarningList, useDebounced } from './ui'
+import { countOf } from '@/lib/i18n/count'
 
 const SAMPLE = `# Release notes
 
@@ -155,7 +156,7 @@ export default function MarkdownToHtml() {
     try {
       html = marked.parse(debounced, { gfm, breaks, async: false })
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'The Markdown could not be parsed.'
+      const message = error instanceof Error ? error.message : 'The Markdown could not be converted.'
       return { fragment: `<p>${escapeHtml(message)}</p>`, output: '', warnings: [message] }
     }
     if (headingIds) html = addHeadingIds(html)
@@ -163,12 +164,12 @@ export default function MarkdownToHtml() {
     const notes: string[] = []
     if (clean.removedElements > 0) {
       notes.push(
-        `${clean.removedElements} unsafe element${clean.removedElements === 1 ? '' : 's'} (script, style, iframe or similar) were removed from the output.`,
+        `Removed ${countOf(clean.removedElements, 'unsafe element', 'unsafe elements')} (script, style, iframe or similar).`,
       )
     }
     if (clean.removedAttributes > 0) {
       notes.push(
-        `${clean.removedAttributes} attribute${clean.removedAttributes === 1 ? '' : 's'} were removed. Event handlers and javascript: URLs are never kept.`,
+        `Removed ${countOf(clean.removedAttributes, 'unsafe attribute', 'unsafe attributes')}, such as event handlers and javascript: links.`,
       )
     }
     const body = indentOutput ? prettyPrintHtml(clean.html) : clean.html
@@ -184,9 +185,9 @@ export default function MarkdownToHtml() {
 
   return (
     <div className="space-y-4">
-      <ToolPanel title="Rendering options" description="marked with a strict allowlist sanitiser.">
+      <ToolPanel title="Rendering options">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Field id="m2h-title" label="Document title" hint="Used for the <title> tag in full-document mode.">
+          <Field id="m2h-title" label="Document title" hint="The <title> of the full document.">
             <Input
               id="m2h-title"
               value={docTitle}
@@ -211,7 +212,7 @@ export default function MarkdownToHtml() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="raw">As marked emits it</SelectItem>
+                <SelectItem value="raw">Compact</SelectItem>
                 <SelectItem value="pretty">Indent block elements</SelectItem>
               </SelectContent>
             </Select>
@@ -220,29 +221,29 @@ export default function MarkdownToHtml() {
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           <ToggleRow
             id="m2h-gfm"
-            label="GitHub-flavoured Markdown"
-            hint="Tables, task lists, strikethrough and autolinks."
+            label="GitHub Markdown"
+            hint="Tables, task lists, strikethrough and automatic links."
             checked={gfm}
             onCheckedChange={setGfm}
           />
           <ToggleRow
             id="m2h-breaks"
             label="Single newline = <br>"
-            hint="Matches how comments render on GitHub and Slack."
+            hint="GitHub comments and Slack do the same."
             checked={breaks}
             onCheckedChange={setBreaks}
           />
           <ToggleRow
             id="m2h-ids"
             label="Add id anchors to headings"
-            hint="Lets you deep-link to #each-section."
+            hint="Lets you link to a heading, for example #section-name."
             checked={headingIds}
             onCheckedChange={setHeadingIds}
           />
           <ToggleRow
             id="m2h-full"
             label="Full HTML document"
-            hint="Wraps the output with doctype, meta tags and embedded styles."
+            hint="Adds a doctype, meta tags and styles."
             checked={fullDocument}
             onCheckedChange={setFullDocument}
           />
@@ -283,7 +284,7 @@ export default function MarkdownToHtml() {
               value={output}
               filename={`${base}.html`}
               mime="text/html"
-              emptyHint="Your HTML will appear here."
+              emptyHint="The HTML shows here."
               rows={22}
               downloadLabel="Download .html"
               stats={
@@ -298,10 +299,10 @@ export default function MarkdownToHtml() {
             />
           </TabsContent>
           <TabsContent value="preview" className="mt-2">
-            <Pane title="Rendered preview" subtitle="sanitised: scripts and inline handlers are removed">
+            <Pane title="Rendered preview" subtitle="scripts and event handlers are removed">
               {fragment === '' ? (
                 <p className="grid min-h-[18rem] place-items-center rounded-lg bg-muted p-6 text-center text-sm text-muted-foreground">
-                  The rendered page appears here as you type.
+                  The page shows here when you type.
                 </p>
               ) : (
                 <div

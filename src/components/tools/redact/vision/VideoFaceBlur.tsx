@@ -24,6 +24,7 @@ import { padded } from '../shared/pad'
 import { paintRedactions } from '../shared/paint'
 import type { RedactLook } from '../shared/paint'
 import type { FaceVideoRequest, FaceVideoResponse, ScanDetail } from './face-video.worker'
+import { countOf } from '@/lib/i18n/count'
 
 const SCAN_FPS = 8
 /** Boxes stay this long before the first and after the last scan of a face. */
@@ -170,7 +171,7 @@ export default function VideoFaceBlur() {
       setResult(null)
       setPhase('ready')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'This video could not be opened.')
+      setError(err instanceof Error ? err.message : 'This video could not be opened. Try an MP4 copy.')
     }
   }
 
@@ -196,7 +197,7 @@ export default function VideoFaceBlur() {
     if (phase !== 'rendering') return
     const timer = window.setTimeout(() => {
       cancel()
-      setError('The video encoder stopped responding. Try the export again, or close other tabs that play video.')
+      setError('The video encoder stopped. Try the export again, or close other tabs that play video.')
     }, 30_000)
     return () => window.clearTimeout(timer)
   }, [phase, lastFrame])
@@ -309,7 +310,7 @@ export default function VideoFaceBlur() {
             onFiles={onFiles}
             maxSizeMb={4000}
             title="Drop a video with faces"
-            hint="MP4, MOV, WebM or MKV. It stays on your device."
+            hint="MP4, MOV, WebM or MKV"
           />
           {!cached && (
             <p className="text-sm text-muted-foreground">
@@ -324,7 +325,7 @@ export default function VideoFaceBlur() {
       {url && phase !== 'empty' && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <ToolPanel
-            title={phase === 'review' || phase === 'rendering' || phase === 'done' ? `${tracks.length} ${tracks.length === 1 ? 'person' : 'people'} found` : 'Preview'}
+            title={phase === 'review' || phase === 'rendering' || phase === 'done' ? `${countOf(tracks.length, 'person', 'people')} found` : 'Preview'}
             description={
               info
                 ? `${info.width} x ${info.height}, ${clock(info.duration)}, about ${Math.round(info.fps)} frames per second${info.hasAudio ? ', with sound' : ', no sound'}.`
@@ -419,7 +420,7 @@ export default function VideoFaceBlur() {
               </Button>
             </div>
             {info && info.duration > 600 && (
-              <p className="text-xs text-muted-foreground">Long videos need a lot of memory. If the export fails, cut the video into shorter parts.</p>
+              <p className="text-xs text-muted-foreground">Long videos need a lot of memory. If the export fails, cut the video into shorter parts first.</p>
             )}
             {download && (
               <ProgressPanel
@@ -461,7 +462,7 @@ export default function VideoFaceBlur() {
       )}
 
       <p role="status" aria-live="polite" className="sr-only">
-        {phase === 'review' ? `${tracks.length} people found.` : phase === 'done' ? 'The video is ready to download.' : ''}
+        {phase === 'review' ? `${countOf(tracks.length, 'person', 'people')} found.` : phase === 'done' ? 'The video is ready to download.' : ''}
       </p>
     </div>
   )

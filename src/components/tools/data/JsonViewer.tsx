@@ -11,6 +11,7 @@ import { formatBytes } from '@/lib/utils'
 
 import { isPlainObject, jsonStats, parseJsonStrict, sortKeysDeep } from './datautil'
 import { EditorPane, Field, OutputPane, Pane, StatChips, ToggleRow, useDebounced } from './ui'
+import { countOf } from '@/lib/i18n/count'
 
 const SAMPLE = `{
   "store": {
@@ -58,9 +59,9 @@ function containerPaths(value: unknown, maxDepth: number): Set<Path> {
 }
 
 function summarise(value: unknown): string {
-  if (Array.isArray(value)) return `[] ${value.length} item${value.length === 1 ? '' : 's'}`
+  if (Array.isArray(value)) return `[] ${countOf(value.length, 'item', 'items')}`
   const keys = Object.keys(value as Record<string, unknown>)
-  return `{} ${keys.length} key${keys.length === 1 ? '' : 's'}`
+  return `{} ${countOf(keys.length, 'key', 'keys')}`
 }
 
 function ScalarValue({ value }: { value: unknown }) {
@@ -160,7 +161,7 @@ function TreeRow({ label, value, path, depth, expanded, visible, selected, onTog
         : null}
       {hidden > 0 ? (
         <p style={{ paddingLeft: `${(depth + 1) * 0.9 + 0.25}rem` }} className="py-0.5 text-xs text-muted-foreground">
-          …{hidden.toLocaleString()} more entries not shown
+          …{countOf(hidden, 'more entry', 'more entries')} not shown
         </p>
       ) : null}
     </>
@@ -287,7 +288,6 @@ export default function JsonViewer() {
     <div className="space-y-4">
       <ToolPanel
         title="Viewer options"
-        description="Validate, beautify, minify and explore JSON in your browser tab."
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Field id="jv-indent" label="Indent width">
@@ -378,7 +378,7 @@ export default function JsonViewer() {
               title="Tree view"
               subtitle={
                 filtered
-                  ? `${filtered.matches.toLocaleString()} match${filtered.matches === 1 ? '' : 'es'} for “${debouncedQuery.trim()}”`
+                  ? `${countOf(filtered.matches, 'match', 'matches')} for “${debouncedQuery.trim()}”`
                   : undefined
               }
               actions={
@@ -437,8 +437,8 @@ export default function JsonViewer() {
               ) : (
                 <p className="grid min-h-[18rem] place-items-center rounded-lg bg-muted p-6 text-center text-sm text-muted-foreground">
                   {input.trim() === ''
-                    ? 'Paste JSON on the left and the collapsible tree appears here.'
-                    : 'Fix the error shown under the input to see the tree.'}
+                    ? 'Paste JSON to see the tree here.'
+                    : 'Fix the error under the input to see the tree.'}
                 </p>
               )}
             </Pane>
@@ -451,7 +451,7 @@ export default function JsonViewer() {
               value={formatted}
               filename={`${base}${minify ? '.min' : ''}.json`}
               mime="application/json"
-              emptyHint="Valid JSON will appear here, formatted."
+              emptyHint="The formatted JSON shows here."
               rows={22}
               downloadLabel="Download JSON"
               stats={
@@ -502,13 +502,12 @@ export default function JsonViewer() {
                     ]}
                   />
                   <p role="status" className="flex items-center gap-2 rounded-lg bg-muted p-3 text-sm">
-                    <CircleCheck className="size-4 shrink-0" aria-hidden="true" />
-                    Valid JSON. It parsed without errors.
+                    <CircleCheck className="size-4 shrink-0" aria-hidden="true" /> Valid JSON
                   </p>
                 </>
               ) : (
                 <p className="grid min-h-[12rem] place-items-center rounded-lg bg-muted p-6 text-center text-sm text-muted-foreground">
-                  Statistics appear once the JSON parses cleanly.
+                  Statistics show here when the JSON is valid.
                 </p>
               )}
             </Pane>

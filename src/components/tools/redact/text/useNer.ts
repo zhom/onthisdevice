@@ -38,7 +38,7 @@ export function useNer(text: string, enabled = true, delayMs = 450): NerState {
       .catch((err: unknown) => {
         loading.current = false
         setPhase('error')
-        setError(err instanceof Error ? err.message : 'The language model could not load.')
+        setError(err instanceof Error ? err.message : 'The language model could not load. Check your connection and try again.')
       })
   }, [])
 
@@ -76,7 +76,7 @@ export function useNer(text: string, enabled = true, delayMs = 450): NerState {
         .catch((err: unknown) => {
           if (!live || (err instanceof DOMException && err.name === 'AbortError')) return
           setPhase('error')
-          setError(err instanceof Error ? err.message : 'The language model failed.')
+          setError(err instanceof Error ? err.message : 'The language model stopped. Reload the page and try again.')
         })
     }, delayMs)
     return () => {

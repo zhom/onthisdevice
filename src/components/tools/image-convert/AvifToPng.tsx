@@ -6,7 +6,7 @@ export default function AvifToPng() {
       accept=".avif,image/avif"
       fixedTarget="png"
       dropTitle="Drop AVIF files here"
-      dropHint="or click to browse. You get a lossless PNG that any program can open."
+      dropHint="or click to browse"
       zipName="avif-to-png"
     />
   )

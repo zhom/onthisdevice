@@ -29,19 +29,20 @@ import {
   type OutputFormat,
   type ProcessedItem,
 } from './image-utils'
+import { countOf } from '@/lib/i18n/count'
 
 type Kind = 'text' | 'image'
 type Position = 'tl' | 'tc' | 'tr' | 'cl' | 'cc' | 'cr' | 'bl' | 'bc' | 'br'
 
 const POSITIONS: { id: Position; label: string }[] = [
   { id: 'tl', label: 'Top left' },
-  { id: 'tc', label: 'Top centre' },
+  { id: 'tc', label: 'Top center' },
   { id: 'tr', label: 'Top right' },
   { id: 'cl', label: 'Middle left' },
-  { id: 'cc', label: 'Centre' },
+  { id: 'cc', label: 'Center' },
   { id: 'cr', label: 'Middle right' },
   { id: 'bl', label: 'Bottom left' },
-  { id: 'bc', label: 'Bottom centre' },
+  { id: 'bc', label: 'Bottom center' },
   { id: 'br', label: 'Bottom right' },
 ]
 
@@ -231,7 +232,7 @@ export default function WatermarkImage() {
         setPreview(downscale(bitmap, 620))
         bitmap.close()
       } catch (err) {
-        setError(errorMessage(err, 'That image could not be read.'))
+        setError(errorMessage(err, 'That image could not be read. Try a JPG or PNG copy.'))
       }
     },
     [files, clearResults],
@@ -250,7 +251,7 @@ export default function WatermarkImage() {
         setWmFile(next)
         clearResults()
       } catch (err) {
-        setError(errorMessage(err, 'That watermark image could not be read.'))
+        setError(errorMessage(err, 'That logo could not be read. Try a PNG copy.'))
       }
     },
     [clearResults],
@@ -291,7 +292,7 @@ export default function WatermarkImage() {
       return
     }
     if (opts.kind === 'image' && !wmBitmap) {
-      setError('Choose a watermark image (a transparent PNG works best).')
+      setError('Choose a logo image. A transparent PNG looks best.')
       return
     }
     setBusy(true)
@@ -302,7 +303,7 @@ export default function WatermarkImage() {
     try {
       for (let i = 0; i < files.length; i++) {
         const file = files[i] as File
-        setStatus(`Watermarking ${file.name} (${i + 1} of ${files.length})…`)
+        setStatus(`Adding the watermark to ${file.name} (${i + 1} of ${files.length})…`)
         setProgress(Math.round((i / files.length) * 100))
         await nextFrame()
 
@@ -318,7 +319,7 @@ export default function WatermarkImage() {
         bitmap.close()
 
         const stamp = buildStamp(opts, canvas.width, wmBitmap)
-        if (!stamp) throw new Error('The watermark is empty. Add some text or pick an image.')
+        if (!stamp) throw new Error('The watermark is empty. Type some text or choose an image.')
         paintWatermark(ctx, canvas.width, canvas.height, stamp, opts)
 
         const blob = await encodeCanvas(canvas, outFormat, quality / 100)
@@ -334,10 +335,10 @@ export default function WatermarkImage() {
       }
       setProgress(100)
       setResults(out)
-      setStatus(`Watermarked ${out.length} ${out.length === 1 ? 'image' : 'images'}.`)
+      setStatus(`Added the watermark to ${countOf(out.length, 'image', 'images')}.`)
     } catch (err) {
       revokeAll(out)
-      setError(errorMessage(err, 'The watermark could not be applied.'))
+      setError(errorMessage(err, 'The watermark could not be added. Try another image.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -354,14 +355,14 @@ export default function WatermarkImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop images to watermark"
-        hint="Add a copyright line or logo to a whole batch"
+        hint="or click to browse. You can add several."
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}
 
       {files.length > 0 && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_23rem]">
-          <ToolPanel title="Preview" description="Live preview of the first image.">
+          <ToolPanel title="Preview" description="The first image">
             <div
               className="flex min-h-64 items-center justify-center overflow-hidden rounded-lg bg-muted p-3"
               style={CHECKER_STYLE}
@@ -379,7 +380,7 @@ export default function WatermarkImage() {
             footer={
               <Button size="lg" onClick={run} disabled={busy} className="w-full">
                 <Stamp className="size-4" aria-hidden="true" />
-                {busy ? 'Applying…' : `Watermark ${files.length} ${files.length === 1 ? 'image' : 'images'}`}
+                {busy ? 'Applying…' : `Watermark ${countOf(files.length, 'image', 'images')}`}
               </Button>
             }
           >
@@ -440,7 +441,7 @@ export default function WatermarkImage() {
                       onChange={(e) => set('color', e.target.value)}
                       className="h-10 w-14 p-1"
                     />
-                    <Label htmlFor="wm-color">Colour</Label>
+                    <Label htmlFor="wm-color">Color</Label>
                   </div>
                   <div className="flex items-center gap-2">
                     <Switch id="wm-bold" checked={opts.bold} onCheckedChange={(v) => set('bold', v)} />
@@ -464,7 +465,7 @@ export default function WatermarkImage() {
                     onFiles={onWatermarkFile}
                     maxSizeMb={50}
                     title="Drop your logo"
-                    hint="A transparent PNG gives the cleanest result"
+                    hint="A transparent PNG looks best"
                   />
                 ) : (
                   <div className="flex items-center justify-between gap-2 rounded-md bg-muted p-3">
@@ -579,7 +580,7 @@ export default function WatermarkImage() {
               <div className="flex items-center justify-between gap-4 rounded-md bg-muted p-3">
                 <div>
                   <Label htmlFor="wm-tile">Tile across the image</Label>
-                  <p className="text-xs text-muted-foreground">Repeats the mark edge to edge</p>
+                  <p className="text-xs text-muted-foreground">Repeats the mark across the photo</p>
                 </div>
                 <Switch id="wm-tile" checked={opts.tile} onCheckedChange={(v) => set('tile', v)} />
               </div>
@@ -640,7 +641,7 @@ export default function WatermarkImage() {
         </div>
       )}
 
-      {busy && <ProgressPanel label={status || 'Applying watermark…'} value={progress} />}
+      {busy && <ProgressPanel label={status || 'Adding the watermark…'} value={progress} />}
 
       <p role="status" aria-live="polite" className="sr-only">
         {status}

@@ -22,6 +22,7 @@ import {
 } from './_ffmpeg'
 import { EngineNotice, SelectField, SwitchField, useEngineState } from './_shared'
 import { VIDEO_ACCEPT } from './video-shared'
+import { countOf } from '@/lib/i18n/count'
 
 export interface VideoToMp3BatchProps {
   /** Container the page is written for, e.g. `mp4` on /mp4-to-mp3. */
@@ -224,13 +225,13 @@ export default function VideoToMp3Batch({ from, hint }: VideoToMp3BatchProps) {
 
       {rows.length > 0 ? (
         <ToolPanel
-          title={`${rows.length} file${rows.length === 1 ? '' : 's'} queued`}
+          title={`${countOf(rows.length, 'file', 'files')} queued`}
           description="Each file is decoded and re-encoded to MP3 one at a time, in this tab."
           footer={
             <div className="flex w-full flex-wrap items-center gap-2">
               <Button type="button" onClick={() => void start()} disabled={running}>
                 <Music className="size-4" aria-hidden="true" />
-                {running ? 'Extracting…' : `Extract MP3 from ${rows.length} file${rows.length === 1 ? '' : 's'}`}
+                {running ? 'Extracting…' : `Extract MP3 from ${countOf(rows.length, 'file', 'files')}`}
               </Button>
               {running ? (
                 <Button type="button" variant="ghost" onClick={cancel}>

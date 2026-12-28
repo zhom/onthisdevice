@@ -18,6 +18,7 @@ import {
   pdfBlob,
   readFileBytes,
 } from './pdf-shared'
+import { countOf } from '@/lib/i18n/count'
 
 interface MergeItem {
   id: string
@@ -176,12 +177,12 @@ export default function MergePdf() {
 
       {items.length > 0 && (
         <ToolPanel
-          title={`${items.length} file${items.length === 1 ? '' : 's'} in order`}
+          title={`${countOf(items.length, 'file', 'files')} in order`}
           description="Drag a row by its handle, or use the arrow buttons, to change the order. Leave a page range empty to use the whole file."
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void merge()} disabled={!canMerge}>
-                Merge {totalPages > 0 ? `${formatNumber(totalPages, 0)} ${totalPages === 1 ? 'page' : 'pages'}` : 'PDFs'}
+                Merge {totalPages > 0 ? `${countOf(totalPages, 'page', 'pages')}` : 'PDFs'}
               </Button>
               <Button variant="ghost" onClick={reset} disabled={busy}>
                 <RotateCcw className="me-2 size-4" aria-hidden="true" />
@@ -246,7 +247,7 @@ export default function MergePdf() {
                       </div>
                       <p className="mt-0.5 text-xs text-muted-foreground">
                         {formatBytes(item.file.size)}
-                        {item.pageCount > 0 && ` · ${item.pageCount} ${item.pageCount === 1 ? 'page' : 'pages'}`}
+                        {item.pageCount > 0 && ` · ${countOf(item.pageCount, 'page', 'pages')}`}
                         {info.error === null &&
                           item.range.trim() !== '' &&
                           ` · taking ${info.pages.length}`}
@@ -328,7 +329,7 @@ export default function MergePdf() {
             <ResultStat
               label="Input size"
               value={formatBytes(result.inputBytes)}
-              hint={`${items.length} source file${items.length === 1 ? '' : 's'}`}
+              hint={`${countOf(items.length, 'source file', 'source files')}`}
             />
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">

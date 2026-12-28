@@ -31,6 +31,7 @@ import { transformColumn } from './anonymize-table'
 import type { ColumnPlan, Engine } from './anonymize-table'
 import { readTable, writeTable } from './table-io'
 import type { OutColumn, Table } from './table-io'
+import { countOf } from '@/lib/i18n/count'
 
 const KINDS = Object.keys(KIND_NAMES) as ColumnKind[]
 const ACTIONS = Object.keys(ACTION_NAMES) as ColumnAction[]
@@ -99,7 +100,7 @@ export function AnonymizeCsv() {
         }),
       )
     } catch (err) {
-      setError(err instanceof Error ? err.message : `${f.name} could not be read.`)
+      setError(err instanceof Error ? err.message : `${f.name} could not be read. Check that it is a CSV, TSV, XLSX or JSON file.`)
     } finally {
       setLoading(false)
     }
@@ -160,7 +161,7 @@ export function AnonymizeCsv() {
       setResult(await writeTable(table, out, rows))
       setProgress({ label: 'Done', value: 100 })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The table could not be anonymized.')
+      setError(err instanceof Error ? err.message : 'The table could not be anonymized. Reload the page and try again.')
     } finally {
       setBusy(false)
       window.setTimeout(() => setProgress(null), 800)
@@ -179,7 +180,7 @@ export function AnonymizeCsv() {
           onFiles={(files) => files[0] && void open(files[0])}
           maxSizeMb={300}
           title="Drop a CSV, TSV, XLSX or JSON file"
-          hint="The file is read in this tab and never sent anywhere"
+          hint="or click to browse"
           disabled={loading}
         />
         {loading ? <ProgressPanel label="Reading the table" /> : null}
@@ -192,7 +193,7 @@ export function AnonymizeCsv() {
     <div className="space-y-4">
       <ToolPanel
         title={file.name}
-        description={`${formatNumber(table.rows.length)} rows, ${table.header.length} columns, ${formatBytes(file.size)}. ${personalCols} ${personalCols === 1 ? 'column looks' : 'columns look'} personal.`}
+        description={`${formatNumber(table.rows.length)} rows, ${table.header.length} columns, ${formatBytes(file.size)}. ${countOf(personalCols, 'column looks', 'columns look')} personal.`}
         footer={
           <Button
             type="button"
@@ -222,7 +223,7 @@ export function AnonymizeCsv() {
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-xs text-muted-foreground">The download holds this sheet only.</p>
+            <p className="text-xs text-muted-foreground">The download has only this sheet.</p>
           </div>
         ) : null}
 
@@ -320,7 +321,7 @@ export function AnonymizeCsv() {
           </div>
           <p className="text-xs text-pretty text-muted-foreground">
             {keyError ??
-              'Hashed columns use HMAC-SHA-256 with this random key. It exists only in this page. Paste the same key for another file and equal values get equal hashes, so you can still join the files.'}
+              'Hashed columns use HMAC-SHA-256 with this random key. Copy it if you need the same hashes for another file.'}
           </p>
         </div>
 
@@ -394,8 +395,9 @@ export function AnonymizeCsv() {
         }
       >
         <p className="text-sm text-muted-foreground">
-          The download has the same format as your file: {ext.toUpperCase()}
-          {table.format === 'csv' ? `, separated by "${table.delimiter === '\t' ? 'tab' : table.delimiter}"` : ''}. Dropped columns are left out.
+          The download has the same format as your file:
+          {ext.toUpperCase()}{table.format === 'csv' ? `, separated by "${table.delimiter === '\t' ? 'tab' : table.delimiter}"` : ''}.
+          Dropped columns are left out.
         </p>
         {progress ? <ProgressPanel label={progress.label} value={progress.value} /> : null}
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}

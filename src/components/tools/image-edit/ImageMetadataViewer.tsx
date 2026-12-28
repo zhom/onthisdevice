@@ -10,6 +10,7 @@ import { ToolPanel } from '@/components/shared/ToolPanel'
 import { formatBytes, nextFrame, stripExtension } from '@/lib/utils'
 import { decodeImage, errorMessage, IMAGE_ACCEPT } from './image-utils'
 import { metadataToJson, readMetadata, readThumbnailUrl, toDms, type MetaReport } from './exif-utils'
+import { countOf } from '@/lib/i18n/count'
 
 interface Analysis {
   file: File
@@ -70,7 +71,7 @@ export default function ImageMetadataViewer() {
       }
       setItems((prev) => [...prev, ...added])
     } catch (err) {
-      setError(errorMessage(err, 'That file could not be inspected.'))
+      setError(errorMessage(err, 'That file could not be read. Try another image.'))
     } finally {
       setLoading(false)
     }
@@ -95,7 +96,7 @@ export default function ImageMetadataViewer() {
           onFiles={onFiles}
           maxSizeMb={200}
           title="Drop a photo to read its metadata"
-          hint="EXIF, IPTC, XMP and GPS data is read in your browser"
+          hint="Shows EXIF, IPTC, XMP and GPS data"
         />
       )}
 
@@ -169,7 +170,7 @@ export default function ImageMetadataViewer() {
             {current.thumbnailUrl && (
               <ToolPanel
                 title="Embedded thumbnail"
-                description="Cameras store a small JPEG preview inside the file."
+                description="The small preview that the camera saved in the file."
               >
                 <img
                   src={current.thumbnailUrl}
@@ -189,11 +190,10 @@ export default function ImageMetadataViewer() {
               <div className="flex items-start gap-3 rounded-lg bg-card p-4">
                 <Info className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <div className="space-y-1 text-sm">
-                  <p className="font-medium">No metadata found in this file.</p>
+                  <p className="font-medium">This file has no metadata.</p>
                   <p className="text-muted-foreground">
-                    That is normal for screenshots, images exported from design tools, and anything
-                    that has been through Facebook, Instagram, WhatsApp or Twitter. Those services
-                    re-encode uploads and drop EXIF along the way.
+                    This is normal for screenshots, images from design programs, and photos from Facebook,
+                    Instagram, WhatsApp or X, which remove it.
                   </p>
                 </div>
               </div>
@@ -202,7 +202,7 @@ export default function ImageMetadataViewer() {
             {current.report.gps && (
               <ToolPanel
                 title="Location"
-                description="Where the camera was when the shutter fired."
+                description="Where the photo was taken."
               >
                 <div className="flex flex-wrap items-center gap-3">
                   <MapPin className="size-5 text-foreground" aria-hidden="true" />
@@ -228,8 +228,8 @@ export default function ImageMetadataViewer() {
                   </div>
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">
-                  Paste the decimal pair straight into any maps app. To share this photo without the
-                  location, run it through the EXIF remover.
+                  Paste the decimal pair into a maps app. To share this photo without the location, use Remove
+                  EXIF Data.
                 </p>
               </ToolPanel>
             )}
@@ -284,7 +284,7 @@ export default function ImageMetadataViewer() {
             {current.report.count > 0 && jsonBlob && (
               <ToolPanel
                 title="Raw JSON"
-                description={`${current.report.count} tags, exactly as parsed.`}
+                description={`${countOf(current.report.count, 'tag', 'tags')}`}
                 footer={
                   <div className="flex flex-wrap gap-2">
                     <CopyButton value={json} label="Copy JSON" />
@@ -302,8 +302,8 @@ export default function ImageMetadataViewer() {
                   </pre>
                 </div>
                 <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-                  <FileJson className="size-3.5" aria-hidden="true" />
-                  Binary blocks such as the maker note and colour profile are summarised by length.
+                  <FileJson className="size-3.5" aria-hidden="true" /> For binary data such as the maker note,
+                  only the length is shown.
                 </p>
               </ToolPanel>
             )}

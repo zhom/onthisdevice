@@ -77,7 +77,7 @@ export default function DepthTool() {
       setPhoto(bitmap)
       void run(bitmap, base)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'This image could not be read.')
+      setError(err instanceof Error ? err.message : 'This image could not be read. Try a JPG or PNG copy.')
     }
   }
 
@@ -95,7 +95,7 @@ export default function DepthTool() {
       const out = await depthModel.call('depth', { image: copy, base: Number(detail) }, { transfer: [copy] })
       if (run === runRef.current) setMap(out)
     } catch (err) {
-      if (!isAbort(err) && run === runRef.current) setError(err instanceof Error ? err.message : 'The model stopped.')
+      if (!isAbort(err) && run === runRef.current) setError(err instanceof Error ? err.message : 'The model stopped. Try again.')
     } finally {
       if (run === runRef.current) {
         setBusy(false)

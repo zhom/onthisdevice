@@ -172,11 +172,11 @@ export function sniffLabel(format: SniffedFormat): string {
  */
 export function get2dContext(width: number, height: number): CanvasRenderingContext2D {
   if (width < 1 || height < 1) {
-    throw new ImageError('That image reports a size of zero pixels, so there is nothing to convert.')
+    throw new ImageError('That image has a size of zero pixels.')
   }
   if (width * height > 268_435_456) {
     throw new ImageError(
-      'That image is larger than 268 megapixels, which is more than a browser canvas can hold. Resize it first.',
+      'That image is larger than 268 megapixels, which is more than a browser can hold. Make it smaller first.',
     )
   }
 
@@ -194,7 +194,7 @@ export function get2dContext(width: number, height: number): CanvasRenderingCont
   }
 
   if (!ctx) {
-    throw new ImageError('This browser refused to create a drawing canvas, so images cannot be decoded here.')
+    throw new ImageError('Your browser blocked canvas drawing, so images cannot be converted.')
   }
   return ctx
 }
@@ -242,12 +242,12 @@ export async function decodeBytes(bytes: ArrayBuffer, mimeHint = ''): Promise<Im
 
   if (sniffed === 'svg') {
     throw new ImageError(
-      'That file is an SVG. Vector files have to be rasterised at a chosen size. Use the SVG to PNG tool.',
+      'That file is an SVG. Use the SVG to PNG tool, where you choose the size.',
     )
   }
   if (sniffed === 'heic') {
     throw new ImageError(
-      'That file is an HEIC photo from an Apple device. Export it as JPEG or PNG first. HEIC is patent-encumbered and has no open browser decoder.',
+      'That file is a HEIC photo. Use the HEIC to JPG or HEIC to PNG tool on this site.',
     )
   }
 
@@ -273,10 +273,10 @@ export async function decodeBytes(bytes: ArrayBuffer, mimeHint = ''): Promise<Im
   if (decoded) return decoded
 
   if (sniffed === 'unknown') {
-    throw new ImageError('That file does not look like an image. Its contents match no known image format.')
+    throw new ImageError('That file is not an image this tool knows.')
   }
   throw new ImageError(
-    `This browser could not decode that ${sniffLabel(sniffed)} file. It may be truncated, corrupt or use an unusual sub-format.`,
+    `Your browser could not read that ${sniffLabel(sniffed)} file. It may be damaged or use an unusual variant.`,
   )
 }
 
@@ -383,7 +383,7 @@ export async function runJob(source: JobSource, settings: EncodeSettings): Promi
 
   const bytes = await encodePixels(image, settings)
   if (!bytes || bytes.byteLength === 0) {
-    throw new ImageError(`The ${FORMATS[settings.format].label} encoder returned an empty file. Try a different quality setting.`)
+    throw new ImageError(`The ${FORMATS[settings.format].label} file came out empty. Try another quality.`)
   }
 
   return { bytes, mime: FORMATS[settings.format].mime, width: image.width, height: image.height }
@@ -393,10 +393,10 @@ export async function runJob(source: JobSource, settings: EncodeSettings): Promi
 export function describeError(err: unknown): string {
   if (err instanceof ImageError) return err.message
   if (err instanceof RangeError || (err instanceof Error && /allocat|out of memory|maximum call/i.test(err.message))) {
-    return 'Your browser ran out of memory on that image. Try converting fewer files at once, or a smaller image.'
+    return 'The browser ran out of memory. Convert fewer files at once, or use a smaller image.'
   }
   if (err instanceof Error && err.message) {
     return `Conversion failed: ${err.message}`
   }
-  return 'Conversion failed for an unknown reason. Try reloading the page and converting one file at a time.'
+  return 'The conversion failed. Reload the page and convert one file at a time.'
 }

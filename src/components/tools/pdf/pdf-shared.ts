@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 /**
  * Private helpers shared by the PDF islands. Nothing here touches the network.
  */
@@ -91,7 +92,7 @@ export function parsePageRanges(spec: string, pageCount: number): number[] {
   const add = (p: number) => {
     if (p < 1 || p > pageCount) {
       throw new Error(
-        `Page ${p} does not exist. This document has ${pageCount} page${pageCount === 1 ? '' : 's'}.`,
+        `Page ${p} does not exist. This document has ${countOf(pageCount, 'page', 'pages')}.`,
       )
     }
     if (!seen.has(p)) {

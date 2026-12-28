@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { allPages, parsePageRanges } from './pdf-shared'
+import { countOf } from '@/lib/i18n/count'
 
 interface PageSelectionBarProps {
   pageCount: number
@@ -98,7 +99,7 @@ export function PageSelectionBar({
           Apply range
         </Button>
         <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
-          {selected.size} of {pageCount} page{pageCount === 1 ? '' : 's'} selected
+          {selected.size} of {countOf(pageCount, 'page', 'pages')} selected
         </p>
       </div>
 

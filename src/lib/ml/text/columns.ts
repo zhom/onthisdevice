@@ -45,7 +45,7 @@ export const KIND_NAMES: Record<ColumnKind, string> = {
   phone: 'Phone number',
   address: 'Street address',
   city: 'City',
-  postcode: 'Postcode',
+  postcode: 'Postal code',
   country: 'Country',
   'birth-date': 'Birth date',
   date: 'Date',

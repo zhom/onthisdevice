@@ -85,7 +85,7 @@ export interface RenderOptions {
 export async function renderPage(page: DocPage, { dpi, maxSide }: RenderOptions): Promise<HTMLCanvasElement> {
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
-  if (!ctx) throw new Error('This browser blocked canvas access, so the page cannot be drawn.')
+  if (!ctx) throw new Error('Your browser blocked canvas drawing, so the page cannot be shown.')
   if (page.pageNumber > 0) {
     const doc = await pdfOf(page.file)
     const p = await doc.getPage(page.pageNumber)

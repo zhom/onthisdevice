@@ -13,6 +13,7 @@ import { downloadBlob, formatBytes, nextFrame, stripExtension } from '@/lib/util
 import { docxToHtml } from './docx'
 import { DEFAULT_TURNDOWN, createTurndown, tidyMarkdown, type TurndownSettings } from './markdownize'
 import { Field, OutputPane, ToggleRow, WarningList } from './ui'
+import { countOf } from '@/lib/i18n/count'
 
 interface Converted {
   name: string
@@ -58,7 +59,7 @@ export default function DocxToMarkdown() {
           const { value, warnings } = await docxToHtml(file, { embedImages })
           out.push({ name: file.name, html: value, warnings })
         } catch (err) {
-          failures.push(err instanceof Error ? err.message : `Could not read ${file.name}.`)
+          failures.push(err instanceof Error ? err.message : `Could not read ${file.name}. Save it as .docx again and retry.`)
         }
         if (cancelled) return
         setProgress(Math.round(((i + 1) / files.length) * 100))
@@ -113,7 +114,7 @@ export default function DocxToMarkdown() {
       const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' })
       downloadBlob(blob, 'word-documents-as-markdown.zip')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The ZIP could not be created.')
+      setError(err instanceof Error ? err.message : 'The ZIP could not be created. Download the files one by one.')
     } finally {
       setZipping(false)
     }
@@ -141,7 +142,7 @@ export default function DocxToMarkdown() {
           <ToggleRow
             id="d2m-embed-initial"
             label="Embed images as base64 data URIs"
-            hint="Off keeps the Markdown small and skips pictures entirely."
+            hint="Off leaves pictures out."
             checked={embedImages}
             onCheckedChange={setEmbedImages}
           />
@@ -155,14 +156,14 @@ export default function DocxToMarkdown() {
   const bytes = new TextEncoder().encode(markdown).length
   const warnings = [...(current?.warnings ?? [])]
   if (embedImages && bytes > 1_000_000) {
-    warnings.push('Embedded images make this Markdown large. Turn image embedding off for a lighter file.')
+    warnings.push('Embedded images make this Markdown large. Turn image embedding off for a smaller file.')
   }
 
   return (
     <div className="space-y-4">
       <ToolPanel
         title="Markdown style"
-        description={`${results.length} document${results.length === 1 ? '' : 's'} converted on this device.`}
+        description={`${countOf(results.length, 'document', 'documents')} converted`}
         footer={
           <div className="flex flex-wrap gap-2">
             {results.length > 1 ? (
@@ -266,8 +267,8 @@ export default function DocxToMarkdown() {
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
           <ToggleRow
             id="d2m-tables"
-            label="GitHub-flavoured tables"
-            hint="Off leaves Word tables as raw HTML."
+            label="GitHub tables"
+            hint="Off keeps Word tables as HTML."
             checked={tables}
             onCheckedChange={setTables}
           />
@@ -280,21 +281,21 @@ export default function DocxToMarkdown() {
           <ToggleRow
             id="d2m-images"
             label="Embed images as data URIs"
-            hint="Changing this re-reads the documents."
+            hint="A change reads the documents again."
             checked={embedImages}
             onCheckedChange={setEmbedImages}
           />
         </div>
       </ToolPanel>
 
-      {progress !== null ? <ProgressPanel label="Re-reading the documents…" value={progress} /> : null}
+      {progress !== null ? <ProgressPanel label="Reading the documents again…" value={progress} /> : null}
       {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
       {warnings.length > 0 ? <WarningList warnings={warnings} /> : null}
 
       <Tabs defaultValue="markdown">
         <TabsList>
           <TabsTrigger value="markdown">Markdown</TabsTrigger>
-          <TabsTrigger value="html">Intermediate HTML</TabsTrigger>
+          <TabsTrigger value="html">HTML</TabsTrigger>
         </TabsList>
         <TabsContent value="markdown" className="mt-3">
           <OutputPane
@@ -303,7 +304,7 @@ export default function DocxToMarkdown() {
             value={markdown}
             filename={`${stripExtension(current?.name ?? 'document')}.md`}
             mime="text/markdown"
-            emptyHint="This document has no readable content."
+            emptyHint="This document has no text."
             rows={24}
             downloadLabel="Download .md"
             stats={[
@@ -316,7 +317,7 @@ export default function DocxToMarkdown() {
         <TabsContent value="html" className="mt-3">
           <OutputPane
             id="d2m-html"
-            title="HTML produced by mammoth"
+            title="HTML before the Markdown conversion"
             value={current?.html ?? ''}
             filename={`${stripExtension(current?.name ?? 'document')}.html`}
             mime="text/html"

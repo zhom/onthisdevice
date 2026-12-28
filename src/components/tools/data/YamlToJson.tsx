@@ -65,7 +65,7 @@ export default function YamlToJson() {
         }
         return {
           output: '',
-          issue: { message: error instanceof Error ? error.message : 'This YAML could not be parsed.' },
+          issue: { message: error instanceof Error ? error.message : 'This YAML could not be converted.' },
         }
       }
 
@@ -75,11 +75,11 @@ export default function YamlToJson() {
         if (multiDoc === 'first') {
           value = docs[0]
           warnings.push(
-            `This stream has ${docs.length} documents. Only the first was converted. Switch to “JSON array” to keep them all.`,
+            `This file has ${docs.length} documents. Only the first was converted. Choose “Combine into a JSON array” to keep them all.`,
           )
         } else {
           value = docs
-          warnings.push(`This stream has ${docs.length} documents, so the output is a JSON array of ${docs.length} values.`)
+          warnings.push(`This file has ${docs.length} documents, so the output is a JSON array.`)
         }
       } else {
         value = docs[0] ?? null
@@ -90,11 +90,11 @@ export default function YamlToJson() {
       try {
         output = (pretty ? JSON.stringify(sorted, null, Number(indent)) : JSON.stringify(sorted)) ?? 'null'
       } catch {
-        return { output: '', issue: { message: 'That structure could not be written as JSON.' } }
+        return { output: '', issue: { message: 'This structure could not be written as JSON.' } }
       }
 
       if (/(:\s*(NaN|Infinity|-Infinity))|\.inf|\.nan/.test(input) && /null/.test(output)) {
-        warnings.push('JSON has no NaN or Infinity, so those values were written as null.')
+        warnings.push('JSON has no NaN or Infinity, so those values became null.')
       }
 
       const stats = jsonStats(sorted)
@@ -124,9 +124,9 @@ export default function YamlToJson() {
       outputMime="application/json"
       convert={convert}
       downloadName={(base) => `${base}.json`}
-      emptyHint="Your JSON will appear here."
+      emptyHint="The JSON shows here."
       options={
-        <ToolPanel title="Parsing and output" description="Comments and block scalars are handled; errors show the exact line.">
+        <ToolPanel title="Parsing and output">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <Field id="y2j-format" label="Formatting">
               <Select value={pretty ? 'pretty' : 'min'} onValueChange={(v) => setPretty(v === 'pretty')}>
@@ -151,7 +151,7 @@ export default function YamlToJson() {
                 </SelectContent>
               </Select>
             </Field>
-            <Field id="y2j-multi" label="Multiple documents" hint="YAML streams separated by ---">
+            <Field id="y2j-multi" label="Multiple documents" hint="Documents separated by ---">
               <Select value={multiDoc} onValueChange={(v) => setMultiDoc(v as 'first' | 'array')}>
                 <SelectTrigger id="y2j-multi">
                   <SelectValue />
@@ -173,7 +173,7 @@ export default function YamlToJson() {
             <ToggleRow
               id="y2j-legacy"
               label="Treat yes / no / on / off as booleans"
-              hint="YAML 1.1 behaviour. Off means they stay strings, as YAML 1.2 specifies."
+              hint="The YAML 1.1 rule. Off keeps them as text, as in YAML 1.2."
               checked={legacyBooleans}
               onCheckedChange={setLegacyBooleans}
             />

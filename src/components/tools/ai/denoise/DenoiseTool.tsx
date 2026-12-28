@@ -71,7 +71,7 @@ export default function DenoiseTool() {
       const out = await denoiser.call('clean', { audio: copy }, { signal: abort.signal, transfer: [copy.buffer], onProgress: (d, t) => setProgress((d / t) * 100) })
       setCleaned(out)
     } catch (err) {
-      if (!isAbort(err)) setError(err instanceof Error ? err.message : 'This file could not be cleaned.')
+      if (!isAbort(err)) setError(err instanceof Error ? err.message : 'This file could not be cleaned. Try an MP3 or WAV copy.')
     } finally {
       if (abortRef.current === abort) {
         setDownload(null)

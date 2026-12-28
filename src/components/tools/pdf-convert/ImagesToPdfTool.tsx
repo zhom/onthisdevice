@@ -21,6 +21,7 @@ import {
   type OrientationMode,
   type PreparedImage,
 } from './image-utils'
+import { countOf } from '@/lib/i18n/count'
 
 export type ImagesMode = 'jpg' | 'png' | 'mixed'
 
@@ -194,7 +195,7 @@ export default function ImagesToPdfTool({ mode }: Props) {
 
       {images.length > 0 && (
         <ToolPanel
-          title={`${images.length} image${images.length === 1 ? '' : 's'}`}
+          title={`${countOf(images.length, 'image', 'images')}`}
           description={`${formatBytes(totalBytes)} in total · drag a card, or use its arrow buttons, to change the page order`}
           footer={
             <Button variant="ghost" onClick={reset} disabled={building}>
@@ -410,7 +411,7 @@ export default function ImagesToPdfTool({ mode }: Props) {
       {result && !building && (
         <ToolPanel
           title="Your PDF is ready"
-          description={`${images.length} page${images.length === 1 ? '' : 's'} · ${formatBytes(result.size)}`}
+          description={`${countOf(images.length, 'page', 'pages')} · ${formatBytes(result.size)}`}
           footer={<DownloadButton blob={result} filename={outputName(mode)} label="Download PDF" />}
         >
           <p className="text-sm text-muted-foreground">

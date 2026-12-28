@@ -20,6 +20,7 @@ import {
   readFileBytes,
 } from './pdf-shared'
 import { usePdfThumbnails } from './usePdfThumbnails'
+import { countOf } from '@/lib/i18n/count'
 
 export default function DeletePdfPages() {
   const [file, setFile] = useState<File | null>(null)
@@ -112,7 +113,7 @@ export default function DeletePdfPages() {
                 variant="destructive"
               >
                 <Trash2 className="me-2 size-4" aria-hidden="true" />
-                Delete {toDelete.size} page{toDelete.size === 1 ? '' : 's'}
+                Delete {countOf(toDelete.size, 'page', 'pages')}
               </Button>
               <span className="text-sm text-muted-foreground" role="status" aria-live="polite">
                 {keptPages.length} of {thumbs.pageCount} pages will be kept

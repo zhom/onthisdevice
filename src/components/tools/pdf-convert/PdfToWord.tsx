@@ -13,6 +13,7 @@ import { ToolPanel } from '@/components/shared/ToolPanel'
 import { formatBytes, formatNumber, nextFrame, stripExtension } from '@/lib/utils'
 import { buildDocx, looksLikeHeading, type DocxBlock } from './docx'
 import { describePdfError, extractPageText, looksLikeScan, openPdf, type PageText } from './pdf-utils'
+import { countOf } from '@/lib/i18n/count'
 
 export default function PdfToWord() {
   const [file, setFile] = useState<File | null>(null)
@@ -172,7 +173,7 @@ export default function PdfToWord() {
       {pages.length > 0 && !busy && !scanned && (
         <ToolPanel
           title="Convert to Word"
-          description={`${file?.name ?? ''} · ${pages.length} page${pages.length === 1 ? '' : 's'}`}
+          description={`${file?.name ?? ''} · ${countOf(pages.length, 'page', 'pages')}`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={create} disabled={building}>

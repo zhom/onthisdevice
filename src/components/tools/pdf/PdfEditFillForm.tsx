@@ -28,11 +28,11 @@ import {
   loadPdfLib,
   outputName,
   pdfBlob,
-  plural,
   readPdfBytes,
   userToDisplay,
 } from './pdf-edit-core'
 import type { PageGeometry } from './pdf-edit-core'
+import { countOf } from '@/lib/i18n/count'
 
 type FieldType = 'text' | 'checkbox' | 'radio' | 'dropdown' | 'optionlist' | 'button' | 'signature'
 
@@ -470,7 +470,7 @@ export function PdfEditFillForm() {
       {fields.length > 0 ? (
         <ToolPanel
           title="Fill the form"
-          description={`${plural(fillable.length, 'fillable field')} found · ${filledCount} filled in so far. Click on the page, or use the list below. Both edit the same values.`}
+          description={`${countOf(fillable.length, 'fillable field', 'fillable fields')} found · ${filledCount} filled in so far. Click on the page, or use the list below. Both edit the same values.`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1">
@@ -806,7 +806,7 @@ export function PdfEditFillForm() {
               label={`Download the ${resultLabel} PDF`}
             />
             <span className="text-sm text-muted-foreground">
-              {plural(filledCount, 'field')} filled in.
+              {countOf(filledCount, 'field', 'fields')} filled in.
             </span>
           </div>
         ) : null}

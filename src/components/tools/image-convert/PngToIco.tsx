@@ -24,6 +24,7 @@ import {
   resizePhotoData,
   hexToRgb,
 } from '../image-edit/photo-image'
+import { countOf } from '@/lib/i18n/count'
 
 const ICO_SIZES = [16, 24, 32, 48, 64, 128, 256] as const
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
@@ -86,7 +87,7 @@ function decodeBmpIcon(bytes: Uint8Array, offset: number, length: number): Decod
   const bpp = view.getUint16(14, true)
   const paletteCount = view.getUint32(32, true) || (bpp <= 8 ? 1 << bpp : 0)
 
-  if (width <= 0 || height <= 0) throw new Error('This .ico contains an entry with no pixel data.')
+  if (width <= 0 || height <= 0) throw new Error('This .ico file has an entry with no image data.')
 
   const paletteOffset = headerSize
   const palette: [number, number, number][] = []
@@ -249,7 +250,7 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
     }
     setBusy(true)
     setError(null)
-    setStatus('Decoding the source image…')
+    setStatus('Reading the image…')
     try {
       const decoded = await decodePhoto(file)
       let source = canvasData(bitmapToCanvas(decoded.bitmap))
@@ -274,7 +275,7 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
       const entries: IconEntry[] = []
       const previews: Made[] = []
       for (const size of sizes) {
-        setStatus(`Rendering the ${size} × ${size} layer…`)
+        setStatus(`Making the ${size} × ${size} image…`)
         await nextFrame()
         const resized = await resizePhotoData(source, size, size)
         const png = await encodePhotoData(resized, 'png', 1)
@@ -289,10 +290,10 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
       clearOutputs()
       setMade(previews)
       setIco({ blob, name })
-      setStatus(`Built a ${sizes.length}-layer icon (${formatBytes(blob.size)}).`)
+      setStatus(`Made an icon with ${countOf(sizes.length, 'size', 'sizes')} (${formatBytes(blob.size)}).`)
       downloadBlob(blob, name)
     } catch (err) {
-      setError(photoError(err, 'Could not build the icon.'))
+      setError(photoError(err, 'The icon could not be made. Try a PNG image.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -303,19 +304,19 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
     if (!file) return
     setBusy(true)
     setError(null)
-    setStatus('Reading the icon directory…')
+    setStatus('Reading the icon file…')
     try {
       const bytes = new Uint8Array(await file.arrayBuffer())
       const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
       if (bytes.length < 6 || view.getUint16(0, true) !== 0) {
-        throw new Error('That does not look like an .ico file. The header is wrong.')
+        throw new Error('That is not an .ico file.')
       }
       const type = view.getUint16(2, true)
       if (type !== 1 && type !== 2) {
-        throw new Error('Only .ico icon files and .cur cursors use this container.')
+        throw new Error('Use an .ico or .cur file.')
       }
       const count = view.getUint16(4, true)
-      if (count === 0) throw new Error('This icon file declares zero images.')
+      if (count === 0) throw new Error('This icon file has no images.')
 
       const out: Extracted[] = []
       const base = stripExtension(file.name) || 'icon'
@@ -336,7 +337,7 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
             url: URL.createObjectURL(blob),
             width: decoded.width,
             height: decoded.height,
-            kind: 'PNG payload (copied out untouched)',
+            kind: 'PNG, copied unchanged',
             bpp: 32,
           })
           decoded.bitmap.close()
@@ -349,18 +350,18 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
             url: URL.createObjectURL(blob),
             width: icon.width,
             height: icon.height,
-            kind: 'BMP DIB (re-encoded to PNG)',
+            kind: 'BMP, saved as PNG',
             bpp: icon.bpp,
           })
         }
       }
 
-      if (out.length === 0) throw new Error('None of the entries in this file could be decoded.')
+      if (out.length === 0) throw new Error('None of the images in this file could be read.')
       clearOutputs()
       setExtracted(out)
-      setStatus(`Extracted ${out.length} ${out.length === 1 ? 'image' : 'images'}.`)
+      setStatus(`Extracted ${countOf(out.length, 'image', 'images')}.`)
     } catch (err) {
-      setError(photoError(err, 'Could not read that .ico file.'))
+      setError(photoError(err, 'That .ico file could not be read.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -377,7 +378,7 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
       const blob = await zip.generateAsync({ type: 'blob' })
       downloadBlob(blob, `${stripExtension(file?.name ?? 'icon')}-png.zip`)
     } catch (err) {
-      setError(photoError(err, 'Could not build the ZIP.'))
+      setError(photoError(err, 'The ZIP could not be made. Download the images one by one.'))
     } finally {
       setZipping(false)
     }
@@ -404,8 +405,8 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
           title={mode === 'encode' ? 'Drop a PNG, JPG or WebP logo' : 'Drop an .ico file'}
           hint={
             mode === 'encode'
-              ? 'A square image of 256 px or more gives the sharpest result'
-              : 'Every image inside the icon is extracted in your browser and offered as a PNG'
+              ? 'A square image of 256 px or more looks sharpest'
+              : 'Every image inside the icon becomes a PNG'
           }
         />
       )}
@@ -415,11 +416,10 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
       {file && mode === 'encode' && (
         <ToolPanel
           title="Icon sizes"
-          description="Windows, browsers and desktop shortcuts each pick a different layer out of the same .ico."
           footer={
             <Button size="lg" className="w-full" onClick={buildIcon} disabled={busy}>
               <Boxes className="size-4" aria-hidden="true" />
-              {busy ? 'Building…' : `Build .ico with ${sizes.length} ${sizes.length === 1 ? 'size' : 'sizes'}`}
+              {busy ? 'Building…' : `Build .ico with ${countOf(sizes.length, 'size', 'sizes')}`}
             </Button>
           }
         >
@@ -442,21 +442,21 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
               ))}
             </div>
             <p className="text-xs text-muted-foreground">
-              16 is the browser tab and address bar, 32 the taskbar and high-DPI tab, 48 the
-              Windows desktop, 256 the Explorer “extra large icons” view.
+              16: browser tab. 32: taskbar and high-density tabs. 48: Windows desktop. 256: large icons in
+              Explorer.
             </p>
           </fieldset>
 
           <div className="flex items-center justify-between gap-3 rounded-md bg-muted p-3">
             <div>
               <Label htmlFor="ico-square">Pad non-square images</Label>
-              <p className="text-xs text-muted-foreground">Keeps the logo's proportions instead of stretching it.</p>
+              <p className="text-xs text-muted-foreground">Keeps the proportions of the logo.</p>
             </div>
             <Switch id="ico-square" checked={square} onCheckedChange={setSquare} />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="ico-bg">Padding colour (blank = transparent)</Label>
+            <Label htmlFor="ico-bg">Padding color (empty = transparent)</Label>
             <Input
               id="ico-bg"
               type="text"
@@ -472,7 +472,7 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
       {file && mode === 'decode' && (
         <ToolPanel
           title="Extract the images"
-          description="An .ico is a container: it can hold a dozen bitmaps at different sizes and colour depths."
+          description="One .ico file can hold several images of different sizes."
           footer={
             <Button size="lg" className="w-full" onClick={extractIcon} disabled={busy}>
               <Download className="size-4" aria-hidden="true" />
@@ -503,7 +503,7 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
                 >
                   <img
                     src={m.url}
-                    alt={`${m.size} by ${m.size} pixel layer`}
+                    alt={`Icon at ${m.size} by ${m.size} pixels`}
                     width={Math.min(m.size, 96)}
                     height={Math.min(m.size, 96)}
                     style={{ imageRendering: m.size <= 48 ? 'pixelated' : 'auto' }}
@@ -529,7 +529,7 @@ export default function PngToIco({ mode = 'encode' }: PngToIcoProps) {
 
       {extracted.length > 0 && (
         <ToolPanel
-          title={`${extracted.length} ${extracted.length === 1 ? 'image' : 'images'} inside this icon`}
+          title={`${countOf(extracted.length, 'image', 'images')} inside this icon`}
         >
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {extracted.map((item) => (

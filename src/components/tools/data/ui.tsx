@@ -8,6 +8,7 @@ import { DownloadButton } from '@/components/shared/DownloadButton'
 import { cn, formatBytes, nextFrame } from '@/lib/utils'
 
 import { caretLine, countLines, readFileAsText, type Issue } from './datautil'
+import { countOf } from '@/lib/i18n/count'
 
 export type { Issue }
 
@@ -147,7 +148,7 @@ export function WarningList({ warnings }: { warnings: string[] }) {
     <div role="status" aria-live="polite" className="rounded-lg bg-muted p-3 text-sm">
       <p className="mb-1 flex items-center gap-2 font-medium">
         <TriangleAlert className="size-4 shrink-0 text-foreground" aria-hidden="true" />
-        {warnings.length === 1 ? 'One thing to check' : `${warnings.length} things to check`}
+        {countOf(warnings.length, 'thing to check', 'things to check')}
       </p>
       <ul className="list-disc space-y-0.5 ps-8 text-muted-foreground">
         {warnings.map((w) => (
@@ -283,7 +284,7 @@ export function EditorPane({
         onChange(text)
         onFileName(file.name)
       } catch (error) {
-        onError?.(error instanceof Error ? error.message : 'That file could not be read.')
+        onError?.(error instanceof Error ? error.message : 'That file could not be read. Try a plain text file.')
       }
     },
     [onChange, onFileName, onError],
@@ -520,7 +521,7 @@ export function TextConverter({
             output: '',
             issue: {
               message:
-                error instanceof Error ? error.message : 'Something went wrong converting this input.',
+                error instanceof Error ? error.message : 'The input could not be converted. Check it and try again.',
             },
           }
         }

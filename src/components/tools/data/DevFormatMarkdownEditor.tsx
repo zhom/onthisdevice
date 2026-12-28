@@ -25,6 +25,7 @@ import { CopyButton } from '@/components/shared/CopyButton'
 import { DownloadButton } from '@/components/shared/DownloadButton'
 import { ErrorNote } from '@/components/shared/ErrorNote'
 import { DfProofPanel, DfSegmented, DfStatChips, readTextFile } from '../dev/dev-format-ui'
+import { countOf } from '@/lib/i18n/count'
 
 const STORAGE_KEY = 'otd:markdown-editor:v1'
 const STORAGE_FLAG = 'otd:markdown-editor:enabled'
@@ -211,7 +212,7 @@ export default function DevFormatMarkdownEditor() {
         localStorage.setItem(STORAGE_FLAG, '1')
         setSavedAt(new Date().toLocaleTimeString())
       } catch {
-        setSavedAt('could not save: storage is full or disabled')
+        setSavedAt('The draft could not be saved. Browser storage is full or turned off.')
       }
     }, 600)
     return () => clearTimeout(id)
@@ -272,7 +273,7 @@ export default function DevFormatMarkdownEditor() {
     try {
       setText(await readTextFile(file, 8 * 1024 * 1024))
     } catch (caught) {
-      setFileError(caught instanceof Error ? caught.message : 'That file could not be read.')
+      setFileError(caught instanceof Error ? caught.message : 'That file could not be read. Try a .md or .txt file.')
     }
   }, [])
 
@@ -307,7 +308,7 @@ export default function DevFormatMarkdownEditor() {
     <div className="space-y-6">
       <ToolPanel
         title="Markdown editor"
-        description="Write on the left, see the rendered result on the right. The optional autosave stores your draft in this browser only."
+        description="Write on the left and see the result on the right."
       >
         <div className="flex flex-wrap items-center gap-2">
           <DfSegmented
@@ -370,7 +371,7 @@ export default function DevFormatMarkdownEditor() {
             {autosave
               ? savedAt
                 ? `Saved on this device · ${savedAt}`
-                : 'Saving to this browser only.'
+                : 'Saving in this browser only.'
               : 'Off. Your draft is lost when you close the tab.'}
           </p>
           {autosave ? (
@@ -446,7 +447,7 @@ export default function DevFormatMarkdownEditor() {
                   <div dangerouslySetInnerHTML={{ __html: rendered.html }} />
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    The rendered document appears here as you type.
+                    The formatted document shows here when you type.
                   </p>
                 )}
               </div>
@@ -463,9 +464,10 @@ export default function DevFormatMarkdownEditor() {
           >
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span className="min-w-0">
-              {rendered.removed} unsafe element or attribute was removed from the preview (script
-              tags, inline event handlers or a <code className="font-mono">javascript:</code> URL).
-              Your Markdown source is untouched. Only the preview is filtered.
+              Removed from the preview:
+              {countOf(rendered.removed, 'unsafe element or attribute', 'unsafe elements or attributes')}
+              (scripts, event handlers or <code className="font-mono">javascript:</code> links). Your Markdown
+              text did not change.
             </span>
           </p>
         ) : null}

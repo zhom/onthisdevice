@@ -16,6 +16,7 @@ import { fileExtension, formatBytes, formatNumber, stripExtension } from '@/lib/
 import { PAGE_SIZES, mmToPt, pageSizeById } from './pdf-common'
 import type { FontFamily } from './pdf-layout'
 import type { RichBlock } from './rich-blocks'
+import { countOf } from '@/lib/i18n/count'
 
 const FAMILY_OPTIONS: { value: FontFamily; label: string }[] = [
   { value: 'helvetica', label: 'Helvetica (sans serif)' },
@@ -306,14 +307,12 @@ export default function WordToPdf() {
             <p className="mt-4 text-sm text-muted-foreground" role="status">
               {skippedImages > 0 && (
                 <>
-                  {formatNumber(skippedImages, 0)} image{skippedImages === 1 ? '' : 's'} in the document{' '}
-                  {skippedImages === 1 ? 'was' : 'were'} skipped.{' '}
+                  {countOf(skippedImages, 'image is', 'images are')} not in the PDF.{' '}
                 </>
               )}
               {tableCount > 0 && (
                 <>
-                  {formatNumber(tableCount, 0)} table{tableCount === 1 ? '' : 's'} will be redrawn with plain
-                  proportional columns.
+                  {countOf(tableCount, 'table is', 'tables are')} drawn again with simple columns.
                 </>
               )}
             </p>
@@ -326,7 +325,7 @@ export default function WordToPdf() {
       {result && !building && (
         <ToolPanel
           title="Your PDF is ready"
-          description={`${pageCount} page${pageCount === 1 ? '' : 's'} · ${formatBytes(result.size)}`}
+          description={`${countOf(pageCount, 'page', 'pages')} · ${formatBytes(result.size)}`}
           footer={
             <DownloadButton
               blob={result}
@@ -338,11 +337,10 @@ export default function WordToPdf() {
           {dropped > 0 ? (
             <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
               <strong className="font-medium text-foreground">
-                {formatNumber(dropped, 0)} character{dropped === 1 ? '' : 's'} could not be represented
+                Replaced with “?”: {countOf(dropped, 'character', 'characters')}.
               </strong>{' '}
-              and {dropped === 1 ? 'was' : 'were'} replaced with “?”. The standard PDF typefaces cover Western European
-              alphabets only, so Greek, Cyrillic, Hebrew, Arabic, CJK and emoji cannot be drawn without embedding a
-              font file.
+              The PDF fonts cover only Western European alphabets, not Greek, Cyrillic, Hebrew, Arabic, Chinese,
+              Japanese, Korean or emoji.
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">

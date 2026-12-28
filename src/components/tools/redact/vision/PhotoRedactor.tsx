@@ -31,6 +31,7 @@ import { LookControls } from '../shared/LookControls'
 import { WHOLE_IMAGE, boxesFromDetections, encodeRedacted, renderRedacted } from '../shared/boxes'
 import type { EditorBox } from '../shared/boxes'
 import type { RedactLook } from '../shared/paint'
+import { countOf } from '@/lib/i18n/count'
 
 export interface PhotoRedactorProps {
   /** Automatic detection, or null for drawn boxes only. */
@@ -154,7 +155,7 @@ export default function PhotoRedactor({ detector, defaultLook, dropTitle, allowW
           )
         } catch (err) {
           setDownload(null)
-          patch(id, { error: photoError(err, 'This photo could not be processed.') })
+          patch(id, { error: photoError(err, 'This photo could not be processed. Try a JPG or PNG copy.') })
         } finally {
           full?.close()
           setScan(null)
@@ -244,9 +245,9 @@ export default function PhotoRedactor({ detector, defaultLook, dropTitle, allowW
       const zip = zipSync(files, { level: 0 })
       const blob = new Blob([zip.buffer as ArrayBuffer], { type: 'application/zip' })
       downloadBlob(blob, 'redacted-photos.zip')
-      setStatus(`Saved ${ready.length} photos in redacted-photos.zip (${formatBytes(blob.size)}). Metadata is removed.`)
+      setStatus(`Saved ${countOf(ready.length, 'photo', 'photos')} in redacted-photos.zip (${formatBytes(blob.size)}). Metadata is removed.`)
     } catch (err) {
-      setError(photoError(err, 'The photos could not be saved.'))
+      setError(photoError(err, 'The photos could not be saved. Save them one by one.'))
     } finally {
       setExporting(null)
     }
@@ -283,7 +284,7 @@ export default function PhotoRedactor({ detector, defaultLook, dropTitle, allowW
             onFiles={onFiles}
             maxSizeMb={150}
             title={dropTitle}
-            hint="One or more photos. They stay on your device."
+            hint="JPG, PNG, WebP and other images. You can add several."
           />
           {detector && !cached && (
             <p className="text-sm text-muted-foreground">
@@ -420,7 +421,7 @@ export default function PhotoRedactor({ detector, defaultLook, dropTitle, allowW
       )}
 
       {items.length > 0 && (
-        <FileDropzone accept={PHOTO_ACCEPT} multiple onFiles={onFiles} maxSizeMb={150} title="Add more photos" hint="They stay on your device." />
+        <FileDropzone accept={PHOTO_ACCEPT} multiple onFiles={onFiles} maxSizeMb={150} title="Add more photos" hint="You can add several." />
       )}
 
       <p role="status" aria-live="polite" className="text-sm text-muted-foreground">

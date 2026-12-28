@@ -24,6 +24,7 @@ import { LookControls } from '../shared/LookControls'
 import { padded } from '../shared/pad'
 import { paintRedactions } from '../shared/paint'
 import type { RedactLook } from '../shared/paint'
+import { countOf } from '@/lib/i18n/count'
 
 /** Long side of the frame the detector sees. */
 const DETECT_SIDE = 640
@@ -34,10 +35,10 @@ const RECORD_TYPES = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;c
 
 function cameraError(err: unknown): string {
   const name = err instanceof DOMException ? err.name : ''
-  if (name === 'NotAllowedError') return 'Camera access was blocked. Allow the camera for this site in the browser settings, then try again.'
+  if (name === 'NotAllowedError') return 'Camera access is blocked. Allow the camera for this site in the browser settings, then try again.'
   if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'No camera was found. Connect a camera and try again.'
-  if (name === 'NotReadableError') return 'The camera is in use by another app. Close that app and try again.'
-  return err instanceof Error && err.message ? err.message : 'The camera could not be started.'
+  if (name === 'NotReadableError') return 'Another app uses the camera. Close that app and try again.'
+  return err instanceof Error && err.message ? err.message : 'The camera could not start. Reload the page and try again.'
 }
 
 export default function FaceBlurCamera() {
@@ -119,7 +120,7 @@ export default function FaceBlurCamera() {
 
   async function start(id = deviceId) {
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError('This browser cannot use a camera in a web page, or the page is not on a secure connection.')
+      setError('This browser cannot use a camera in a web page.')
       return
     }
     stop()
@@ -187,7 +188,7 @@ export default function FaceBlurCamera() {
         boxesRef.current = tracker.current.map((tr) => tr.keys[tr.keys.length - 1]!)
       } catch (err) {
         if (run !== runRef.current) return
-        setError(err instanceof Error ? err.message : 'Face detection stopped.')
+        setError(err instanceof Error ? err.message : 'Face detection stopped. Reload the page and try again.')
         stop()
         return
       }
@@ -335,8 +336,8 @@ export default function FaceBlurCamera() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <ToolPanel
-          title={running ? (faces === 1 ? '1 face in view' : `${faces} faces in view`) : 'Camera'}
-          description={running ? `Checking for faces ${rate} times per second.` : 'The picture stays in this page. Nothing is sent anywhere.'}
+          title={running ? `${countOf(faces, 'face', 'faces')} in view` : 'Camera'}
+          description={running ? `Checking for faces ${rate} times per second` : 'Press Turn on camera to start.'}
         >
           <video ref={videoRef} muted playsInline className="sr-only" aria-hidden="true" />
           <video ref={pipRef} muted playsInline className="sr-only" aria-hidden="true" />
@@ -344,7 +345,7 @@ export default function FaceBlurCamera() {
             <canvas
               ref={canvasRef}
               role="img"
-              aria-label={running ? `Camera picture with ${faces} faces blurred` : 'Camera is off'}
+              aria-label={running ? `Camera picture with ${countOf(faces, 'face', 'faces')} blurred` : 'Camera is off'}
               className={running ? 'block h-full w-full object-contain' : 'hidden'}
             />
             {!running && (

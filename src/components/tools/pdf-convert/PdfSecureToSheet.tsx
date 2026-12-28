@@ -24,6 +24,7 @@ import {
   outputName,
   readFileBytes,
 } from '@/components/tools/pdf/pdf-secure-shared'
+import { countOf } from '@/lib/i18n/count'
 
 export interface PdfSecureToSheetProps {
   format: 'xlsx' | 'csv'
@@ -236,7 +237,7 @@ export default function PdfSecureToSheet({ format }: PdfSecureToSheetProps) {
                 <SelectContent>
                   {grids.map((grid, index) => (
                     <SelectItem key={grid.page} value={String(index)}>
-                      Page {grid.page}: {grid.rows.length} row{grid.rows.length === 1 ? '' : 's'}
+                      Page {grid.page}: {countOf(grid.rows.length, 'row', 'rows')}
                     </SelectItem>
                   ))}
                 </SelectContent>

@@ -38,6 +38,7 @@ import {
   type Grid,
 } from './dev-format-table'
 import { cn } from '@/lib/utils'
+import { countOf } from '@/lib/i18n/count'
 
 export type TableMode = 'grid' | 'csv-to-md' | 'html-to-md' | 'md-to-csv'
 type OutputFormat = 'markdown' | 'csv' | 'html' | 'json'
@@ -52,25 +53,25 @@ const COPY: Record<TableMode, { title: string; description: string; inputLabel: 
   grid: {
     title: 'Markdown table generator',
     description:
-      'Fill in the grid, or paste a block from Excel, Google Sheets, a CSV file or an HTML page, and the columns are detected automatically. The Markdown updates as you type.',
+      'Fill in the grid, or paste a table from Excel, Google Sheets, a CSV file or an HTML page.',
     inputLabel: 'Paste a table (CSV, TSV, HTML or Markdown)',
   },
   'csv-to-md': {
     title: 'CSV to Markdown table',
     description:
-      'Paste comma, tab, semicolon or pipe separated values and get a properly aligned GFM table. Quoted fields containing commas are handled correctly.',
+      'Paste values separated by commas, tabs, semicolons or pipes. Quoted fields can contain commas.',
     inputLabel: 'CSV / TSV input',
   },
   'html-to-md': {
     title: 'HTML table to Markdown',
     description:
-      'Paste an HTML <table> copied from a page, an email or a CMS, and get clean Markdown with the align attributes carried over into the separator row.',
+      'Paste the HTML of a <table>. The alignment is kept.',
     inputLabel: 'HTML input',
   },
   'md-to-csv': {
     title: 'Markdown table to CSV',
     description:
-      'Turn a GFM pipe table back into CSV you can open in Excel, Numbers or a spreadsheet, with escaped pipes restored and alignment markers stripped.',
+      'Paste a Markdown table to get a CSV for Excel or Numbers.',
     inputLabel: 'Markdown table input',
   },
 }
@@ -159,10 +160,10 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
         setDetected(null)
         setParseError(
           mode === 'html-to-md'
-            ? 'No <table> element found. Paste the table markup itself, including the opening <table> tag. A screenshot or a rendered copy will not work.'
+            ? 'No <table> element found. Paste the HTML code with the opening <table> tag, not the table as you see it on the page.'
             : mode === 'md-to-csv'
-              ? 'That is not a GFM table. A Markdown table needs a header row followed by a separator row of dashes, for example: | A | B | then | --- | --- |.'
-              : 'The columns could not be detected. Check that every row uses the same separator.',
+              ? 'That is not a Markdown table. It needs a header row and then a row of dashes, for example: | A | B | then | --- | --- |.'
+              : 'The columns could not be detected. Use the same separator in every row.',
         )
         return
       }
@@ -303,8 +304,8 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
                 aria-live="polite"
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground"
               >
-                <CircleCheck className="size-3.5 shrink-0" aria-hidden="true" />
-                Detected {detected}: {grid.rows.length} rows × {grid.aligns.length} columns
+                <CircleCheck className="size-3.5 shrink-0" aria-hidden="true" /> Detected {detected}:
+                {countOf(grid.rows.length, 'row', 'rows')} × {countOf(grid.aligns.length, 'column', 'columns')}
               </span>
             ) : null}
           </div>
@@ -314,7 +315,7 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
 
       <ToolPanel
         title="Edit the grid"
-        description="Every cell is a real input, so this works from the keyboard: Tab moves across, Shift+Tab moves back. Click a column header's alignment button to cycle left, centre and right."
+        description="Press Tab for the next cell and Shift+Tab to go back. Click the alignment button of a column to switch between left, center and right."
       >
         <div className="overflow-x-auto">
           <table className="w-full min-w-[30rem] border-separate border-spacing-1">
@@ -432,7 +433,7 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
               }}
             />
             <Label htmlFor="table-save" className="text-sm">
-              Keep this table on this device
+              Save this table in this browser
             </Label>
           </div>
         </div>
@@ -449,7 +450,7 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
         />
       </ToolPanel>
 
-      <ToolPanel title="Output" description="Switch format at any time. The output always follows the grid above.">
+      <ToolPanel title="Output" description="The output updates when you change the grid.">
         <DfSegmented
           label="Output format"
           value={output}

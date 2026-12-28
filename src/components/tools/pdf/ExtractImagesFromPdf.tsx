@@ -12,6 +12,7 @@ import { humanPdfError, loadPdfLib, readFileBytes } from './pdf-pages-core'
 import { extractImages } from './pdf-pages-images'
 import type { ExtractedImage, SkippedImage } from './pdf-pages-images'
 import { NumberField, ProofPanel } from './pdf-pages-ui'
+import { countOf } from '@/lib/i18n/count'
 
 interface Gallery {
   images: (ExtractedImage & { url: string })[]
@@ -181,7 +182,7 @@ export default function ExtractImagesFromPdf() {
       {busy && <ProgressPanel label={status || 'Scanning…'} value={progress} />}
 
       {gallery && (
-        <ToolPanel title={`${gallery.images.length} image${gallery.images.length === 1 ? '' : 's'} found`}>
+        <ToolPanel title={`${countOf(gallery.images.length, 'image', 'images')} found`}>
           {gallery.images.length === 0 ? (
             <p className="text-sm text-muted-foreground text-pretty">
               No embedded images passed the filter. If this PDF is a scan, the whole page is one
@@ -260,8 +261,7 @@ export default function ExtractImagesFromPdf() {
           {gallery.skipped.length > 0 && (
             <details className="rounded-lg bg-muted px-4 py-3 text-sm">
               <summary className="cursor-pointer font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                {gallery.skipped.length} image object
-                {gallery.skipped.length === 1 ? ' was' : 's were'} skipped (see why)
+                Skipped {countOf(gallery.skipped.length, 'image', 'images')} (see why)
               </summary>
               <ul className="mt-3 space-y-1.5 text-muted-foreground">
                 {gallery.skipped.slice(0, 40).map((item) => (

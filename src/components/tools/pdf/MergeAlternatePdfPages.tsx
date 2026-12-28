@@ -25,6 +25,7 @@ import {
   readFileBytes,
 } from './pdf-pages-core'
 import { ProofPanel } from './pdf-pages-ui'
+import { countOf } from '@/lib/i18n/count'
 
 type Leftovers = 'append' | 'drop'
 
@@ -173,7 +174,7 @@ export default function MergeAlternatePdfPages() {
                   {a.file.name}
                 </p>
                 <p className="text-xs tabular-nums text-muted-foreground">
-                  {a.pageCount} page{a.pageCount === 1 ? '' : 's'} · {formatBytes(a.file.size)}
+                  {countOf(a.pageCount, 'page', 'pages')} · {formatBytes(a.file.size)}
                 </p>
               </div>
               <Button type="button" variant="ghost" size="sm" onClick={() => setA(null)}>
@@ -199,7 +200,7 @@ export default function MergeAlternatePdfPages() {
                   {b.file.name}
                 </p>
                 <p className="text-xs tabular-nums text-muted-foreground">
-                  {b.pageCount} page{b.pageCount === 1 ? '' : 's'} · {formatBytes(b.file.size)}
+                  {countOf(b.pageCount, 'page', 'pages')} · {formatBytes(b.file.size)}
                 </p>
               </div>
               <Button type="button" variant="ghost" size="sm" onClick={() => setB(null)}>

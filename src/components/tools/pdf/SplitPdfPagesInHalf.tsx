@@ -33,6 +33,7 @@ import {
 } from './pdf-pages-core'
 import type { PageBox, PageScope } from './pdf-pages-core'
 import { NumberField, PageScopeField, ProofPanel } from './pdf-pages-ui'
+import { countOf } from '@/lib/i18n/count'
 
 type Axis = 'vertical' | 'horizontal'
 type Order = 'natural' | 'reversed'
@@ -526,9 +527,8 @@ export default function SplitPdfPagesInHalf() {
             <ResultStat label="Output size" value={formatBytes(outcome.blob.size)} />
           </div>
           <p className="text-sm text-muted-foreground text-pretty">
-            {outcome.splitPages} page{outcome.splitPages === 1 ? ' was' : 's were'} cut in two; the
-            rest were copied through unchanged. Halves are clipped, not re-rendered, so a 600 DPI
-            scan stays a 600 DPI scan.
+            {countOf(outcome.splitPages, 'page was', 'pages were')} cut in two. The other pages are unchanged, and the
+            resolution of the scan stays the same.
           </p>
           <DownloadButton blob={outcome.blob} filename={outcome.name} label="Download split PDF" />
         </ToolPanel>

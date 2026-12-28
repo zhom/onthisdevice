@@ -350,7 +350,3 @@ async function loadBitmap(file: File): Promise<CanvasImageSource & ClosableBitma
   }
 }
 
-/** 12345678 -> "12,345,678" without pulling in a formatter. */
-export function plural(n: number, one: string, many = `${one}s`): string {
-  return `${n} ${n === 1 ? one : many}`
-}

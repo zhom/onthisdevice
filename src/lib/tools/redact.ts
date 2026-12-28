@@ -13,7 +13,7 @@ export const tools: Tool[] = [
     title: 'Text Redactor',
     h1: 'Redact personal data in text',
     description:
-      'Text redactor: paste text and get a copy with names, emails, phone numbers, addresses and ID numbers masked. A language model finds them in your browser.',
+      'Redact text: names, emails, phone numbers, addresses and ID numbers are found and masked. Pattern rules and a language model run in your browser.',
     keywords: ['text redactor', 'anonymize text', 'remove personal information from text', 'pii redaction', 'mask names in text', 'redact document text'],
     category: 'redact',
     icon: 'TextSelect',
@@ -22,30 +22,30 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What does the tool find?',
-        a: 'Names of people, organizations and places with a language model, and emails, phone numbers, card numbers, IBANs, IP addresses, dates and ID numbers with pattern rules. You choose which types to hide.',
+        a: 'Names of people, organizations and places, emails, phone numbers, card numbers, IBANs, IP addresses, dates and ID numbers. You choose which types to hide.',
       },
       {
         q: 'Is my text sent anywhere?',
-        a: 'No. The model file downloads once from this site and runs in your browser. Your text stays in the page. Open the network panel while you paste to check.',
+        a: 'No. The language model downloads once from this site and runs in your browser.',
       },
       {
         q: 'Can I hide a word the model missed?',
-        a: 'Yes. Add it to the always-hide list and every match is masked. You can also click any highlighted item to keep it visible.',
+        a: 'Yes. Add it to the always-hide list, and every match is masked. To keep an item visible, press its mark.',
       },
       {
         q: 'How is the text masked?',
-        a: 'Choose a label such as [NAME], a block of black squares, or a consistent placeholder such as Person 1 and Person 2, which keeps the text readable for review.',
+        a: 'With a label such as [NAME], a numbered label such as [NAME 1], a row of black squares, or a realistic fake value that stays the same for each person.',
       },
     ],
     related: ['secrets-scrubber', 'anonymize-csv', 'redact-pdf', 'redact-screenshot'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'blur-faces-in-video',
     title: 'Video Face Blur',
     h1: 'Blur faces in a video',
     description:
-      'Find and blur every face in a video, frame by frame, and export an MP4 with the sound kept. Detection and encoding run on your device.',
+      'Find and blur every face in a video and export an MP4 with the sound kept. You can keep chosen people visible. Runs in your browser.',
     keywords: ['blur faces in video', 'video face blur', 'anonymize video', 'blur people in video', 'face blur online'],
     category: 'redact',
     icon: 'Video',
@@ -54,41 +54,41 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How does it find the faces?',
-        a: 'A small face detection model checks 8 frames per second, and a tracker follows each face from frame to frame. The blur moves with the face between the checked frames, so it does not flicker when a face turns or is hidden for a moment.',
+        a: 'A small face detection model checks 8 frames per second, and a tracker follows each face between those frames, so the blur does not flicker.',
       },
       {
         q: 'Can I keep one face visible?',
-        a: 'Yes. After the scan, each person is listed with a picture. Click a person to keep their face sharp in the whole video, or click their face in the preview.',
+        a: 'Yes. After the scan, each person is listed with a picture. Click a person to keep their face visible in the whole video.',
       },
       {
         q: 'How long does it take?',
-        a: 'On a recent laptop, the scan of a one-minute 1080p video takes about 30 to 60 seconds and the export less than that. Phones and older computers take longer. The progress bar shows the frame count and the time left.',
+        a: 'On a recent laptop, a one-minute 1080p video takes about 30 to 60 seconds to scan and less than that to export. Phones and older computers take longer.',
       },
       {
         q: 'What file do I get?',
-        a: 'An MP4 file (H.264) with the sound kept, at up to 1080p. If your browser cannot encode H.264, you get a WebM file. Location and device data from the original file are not copied.',
+        a: 'An MP4 file (H.264) with sound, at up to 1080p. If your browser cannot encode H.264, you get a WebM file. Location and device data are not copied.',
       },
       {
         q: 'Is the video uploaded?',
-        a: 'No. Your browser decodes, scans, blurs and encodes the video in memory. The face model downloads once from this site. Nothing leaves your device.',
+        a: 'No. Your browser scans, blurs and encodes the video. The face model downloads once from this site.',
       },
     ],
     related: ['blur-face-in-photo', 'face-blur-camera', 'redact-screen-recording', 'compress-video'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'face-blur-camera',
     title: 'Face Blur Camera',
     h1: 'Blur faces on your webcam live',
     description:
-      'Turn on your camera and each face in view is blurred live. Keep your own face sharp, record a clip, or share the window in a video call.',
+      'Turn on your camera, and each face in view is blurred live. Keep your own face visible, record a clip, or share the window in a video call.',
     keywords: ['blur background people webcam', 'face blur camera', 'webcam face blur', 'hide faces on video call', 'live face blur'],
     category: 'redact',
     icon: 'Webcam',
     faqs: [
       {
         q: 'Can I use it in a video call?',
-        a: 'A web page cannot add a camera to your system. Press "Open in a window" and share that window in the call, or record a clip and send the file.',
+        a: 'Yes, by sharing a window. Press "Open in a window" and share that window in the call. A web page cannot add a camera to your system.',
       },
       {
         q: 'How do I keep my own face visible?',
@@ -96,22 +96,22 @@ export const tools: Tool[] = [
       },
       {
         q: 'Can I record a clip?',
-        a: 'Yes. Press Record, and the blurred picture is saved as an MP4 or WebM file, with sound if you turn it on. The faces are blurred in the file itself.',
+        a: 'Yes. Press Record to save the blurred picture as MP4 or WebM, with sound if you turn it on.',
       },
       {
         q: 'Does the video go to a server?',
-        a: 'No. Frames go from the camera to the model and to the screen inside your browser. Recording also happens in the page. Turn off the camera with the button and the browser releases it.',
+        a: 'No. The camera picture is processed and recorded inside your browser.',
       },
     ],
     related: ['blur-faces-in-video', 'blur-face-in-photo', 'webcam-test', 'screen-recorder'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'secrets-scrubber',
     title: 'Secrets Scrubber',
     h1: 'Remove API keys and passwords from logs',
     description:
-      'Paste logs, code or config and mask API keys, tokens, passwords, private keys, IP addresses and internal hostnames before you share them.',
+      'Remove API keys, tokens, passwords, private keys, IP addresses and internal host names from logs, code and config files before you share them.',
     keywords: ['remove api keys from logs', 'redact secrets', 'scrub logs', 'mask tokens in code', 'sanitize log file', 'secret scanner'],
     category: 'redact',
     icon: 'KeyRound',
@@ -120,26 +120,26 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which secrets does it detect?',
-        a: 'Keys and tokens from more than 60 providers by their known formats, private key blocks, JWTs, passwords in URLs and config lines, connection strings, IP addresses, email addresses and internal hostnames. Long random strings are flagged by their entropy.',
+        a: 'Keys and tokens from more than 60 providers, private key blocks, JWTs, passwords in URLs and config lines, IP addresses, email addresses, internal host names, and long random strings.',
       },
       {
         q: 'Does it keep the structure of the log?',
-        a: 'Yes. Only the secret value is replaced, so line numbers, keys and timestamps stay as they were. Each secret type can get its own placeholder.',
+        a: 'Yes. Only the secret value is replaced, so line numbers, keys and timestamps stay as they were.',
       },
       {
         q: 'Should I rotate a key that I scrubbed?',
-        a: 'If the key was ever shared, committed or pasted into a chat, rotate it. Scrubbing protects only the copy you share next. Copies that exist already still hold the key.',
+        a: 'Yes, if the key was ever shared, committed or pasted into a chat. Scrubbing protects only the copy you share next.',
       },
     ],
     related: ['redact-text', 'jwt-decoder', 'redact-screenshot', 'anonymize-csv'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'anonymize-chat-screenshot',
     title: 'Chat Screenshot Anonymizer',
     h1: 'Anonymize a chat screenshot',
     description:
-      'Anonymize a chat screenshot: hide names, phone numbers, avatars and links in WhatsApp, Telegram, iMessage or Slack screenshots on your device.',
+      'Hide names, phone numbers, profile pictures and links in WhatsApp, Telegram, iMessage or Slack screenshots. You can write fake names over the real ones.',
     keywords: ['anonymize chat screenshot', 'hide names in screenshot', 'blur whatsapp screenshot', 'censor chat', 'hide profile picture'],
     category: 'redact',
     icon: 'MessagesSquare',
@@ -147,26 +147,26 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which chat apps does it work with?',
-        a: 'Any app that shows text and round avatars, including WhatsApp, Telegram, iMessage, Signal, Messenger, Slack and Discord. Light and dark themes both work.',
+        a: 'Any app that shows text and round profile pictures, such as WhatsApp, Telegram, iMessage, Signal, Messenger, Slack and Discord, in light and dark themes.',
       },
       {
         q: 'Can I keep the message text and hide only the names?',
-        a: 'Yes. Choose which types to hide: names, phone numbers, emails, links, avatars. The rest of the conversation stays readable.',
+        a: 'Yes. Choose which types to hide: names, phone numbers, emails, links, profile pictures.',
       },
       {
         q: 'Can someone undo the blur?',
-        a: 'Use the solid fill for text. Blur and pixelation can sometimes be reversed for short text such as a phone number. A solid fill removes the pixels.',
+        a: 'A solid fill cannot be undone, because it replaces the pixels. Blur and pixelation can sometimes be reversed for short text such as a phone number.',
       },
     ],
     related: ['redact-screenshot', 'censor-image', 'blur-face-in-photo', 'remove-metadata'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'anonymize-chat-text',
     title: 'Chat Text Anonymizer',
     h1: 'Anonymize a chat with fake names',
     description:
-      'Replace each person in a chat or chat export with the same fake name every time. Works with WhatsApp, Slack, Teams and Discord exports.',
+      'Replace each person in a chat with the same fake name every time. Works with chat exports from WhatsApp, Telegram, Slack, Teams and Discord.',
     keywords: ['anonymize chat', 'anonymize whatsapp chat', 'replace names in chat', 'chat export anonymizer', 'pseudonymize conversation'],
     category: 'redact',
     icon: 'MessageSquareDashed',
@@ -174,30 +174,30 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does the same person always get the same fake name?',
-        a: 'Yes. Each sender and each person named in the messages gets one fake name, and it is used in every line, so the conversation stays easy to follow.',
+        a: 'Yes. Each sender and each person named in the messages gets one fake name in every line.',
       },
       {
         q: 'How do I anonymize a WhatsApp chat?',
-        a: 'In WhatsApp, open the chat, choose Export chat without media, and drop the .txt file here. Senders are read from the line format and replaced.',
+        a: 'In WhatsApp, open the chat, choose Export chat without media, and drop the .txt file here.',
       },
       {
         q: 'Can I use it before I paste a chat into an AI chatbot?',
-        a: 'Yes. That is a common use. Names, numbers, emails and addresses are replaced on your device before you copy the text anywhere.',
+        a: 'Yes. Names, numbers, emails and addresses are replaced on your device before you copy the text.',
       },
       {
         q: 'Is it always correct?',
-        a: 'No detector is. Nicknames and names written in lower case can be missed. Read the result, and add any missed word to the always-hide list.',
+        a: 'No. Nicknames and names written in lower case can be missed. Read the result, and add missed words to the always-hide list.',
       },
     ],
     related: ['anonymize-chat-screenshot', 'redact-text', 'anonymize-csv', 'secrets-scrubber'],
-    updated: '2026-10-30',
+    updated: '2026-12-28',
   },
   {
     slug: 'redact-screenshot',
     title: 'Screenshot Redactor',
     h1: 'Redact a screenshot',
     description:
-      'Redact a screenshot: the tool reads its text and covers emails, phone numbers, usernames, keys and faces. Check each box, then export.',
+      'Redact a screenshot: the tool reads the text and covers emails, phone numbers, usernames, keys and faces. Check the boxes, then save a PNG.',
     keywords: ['redact screenshot', 'blur text in screenshot', 'hide email in screenshot', 'censor screenshot', 'screenshot privacy'],
     category: 'redact',
     icon: 'ScanText',
@@ -206,26 +206,26 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How does it read the screenshot?',
-        a: 'An OCR engine compiled to WebAssembly finds each word and its position. Pattern rules and a language model then mark the words that hold personal data.',
+        a: 'A text reader (OCR) finds each word and its position. Pattern rules and a language model mark the words that hold personal data.',
       },
       {
         q: 'Can I add or remove boxes?',
-        a: 'Yes. Click a box to remove it, or drag on the image to add one. You see the result before you export.',
+        a: 'Yes. Click a box to keep that part visible, or drag on the image to add a box.',
       },
       {
         q: 'Can I paste a screenshot?',
-        a: 'Yes. Press Ctrl+V or Cmd+V on the page after you copy a screenshot to the clipboard.',
+        a: 'Yes. Press Ctrl+V or Cmd+V on the page.',
       },
     ],
     related: ['anonymize-chat-screenshot', 'censor-image', 'secrets-scrubber', 'redact-screen-recording'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'redact-screen-recording',
     title: 'Screencast Redactor',
     h1: 'Redact a screen recording',
     description:
-      'Hide emails, API keys, names and faces in a screen recording or product demo. The screen is read as it changes and the result is an MP4.',
+      'Hide emails, API keys, names and faces in a screen recording or product demo. The tool reads the text on the screen and covers it. Export as MP4.',
     keywords: ['redact screen recording', 'blur sensitive info in video', 'blur email in video', 'screencast redaction', 'hide api key in video'],
     category: 'redact',
     icon: 'MonitorPlay',
@@ -233,30 +233,30 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does it read every frame?',
-        a: 'It reads a frame each time the screen changes, and keeps each box in place until the content under it changes. When the screen scrolls, the boxes move with the text.',
+        a: 'It looks at three frames a second and reads each one in which the screen changed. A box stays until a later reading no longer finds the text there.',
       },
       {
         q: 'Can I add a box by hand?',
-        a: 'Yes. Pause on a frame, press Add a box, drag the box, and set the time span it covers.',
+        a: 'Yes. Pause on a frame, press Add a box, draw it, and set its start and end time.',
       },
       {
         q: 'Blur or black box?',
-        a: 'Choose fill, blur or pixelate. A solid fill is the safest for text: blurred text can sometimes be read back.',
+        a: 'A solid fill is the safest for text, because blurred text can sometimes be read.',
       },
       {
         q: 'Is the recording uploaded?',
-        a: 'No. Decoding, reading, covering and encoding all happen in your browser.',
+        a: 'No. Your browser reads, covers and encodes the video.',
       },
     ],
     related: ['redact-screenshot', 'blur-faces-in-video', 'screen-recorder', 'secrets-scrubber'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'pdf-redaction-checker',
     title: 'PDF Redaction Checker',
     h1: 'Check a redacted PDF for leaks',
     description:
-      'Find text under black boxes, old revisions, hidden layers and metadata that a redacted PDF still holds. Get a page by page report.',
+      'Check a redacted PDF for text under black boxes, earlier versions, hidden layers and metadata. You get a report for each page.',
     keywords: ['check pdf redaction', 'redaction checker', 'find text under black box pdf', 'bad redaction', 'pdf redaction test'],
     category: 'redact',
     icon: 'FileSearch',
@@ -264,26 +264,26 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What does a failed redaction look like?',
-        a: 'A black rectangle drawn over text that is still in the file. Anyone can select it, copy it or extract it. The checker finds text that sits under filled shapes and shows it to you.',
+        a: 'A black rectangle is drawn over text that is still in the file. Anyone can select and copy that text.',
       },
       {
         q: 'What else does it check?',
-        a: 'Earlier revisions saved in the same file, document properties and XMP metadata, annotations and comments, form field values, attachments, bookmarks and text in white or zero-size fonts.',
+        a: 'Earlier versions saved in the same file, document properties and XMP metadata, comments, form field values, attachments, bookmarks, and text that is white or too small to see.',
       },
       {
         q: 'How do I fix a leak?',
-        a: 'Open the original in the PDF redactor on this site. It removes the text under each box, then you can run the checker again on the result.',
+        a: 'Open the original in Redact PDF on this site. It removes the text under each box. Then check the new file here.',
       },
     ],
     related: ['redact-pdf', 'remove-metadata', 'pdf-metadata-editor', 'flatten-pdf'],
-    updated: '2026-10-30',
+    updated: '2026-12-28',
   },
   {
     slug: 'remove-metadata',
     title: 'Metadata Remover',
     h1: 'Remove metadata from photos and documents',
     description:
-      'Remove metadata from photos and documents: GPS location, camera details, author names, comments and edit history in JPG, PNG, PDF and Office files.',
+      'Remove metadata from JPG, PNG, WebP, HEIC, PDF, Word, Excel, PowerPoint, MP4 and MOV files: GPS location, camera details, author names and dates.',
     keywords: ['remove metadata', 'metadata stripper', 'remove exif', 'remove author from word document', 'remove pdf metadata', 'strip gps from photo'],
     category: 'redact',
     icon: 'FileX2',
@@ -292,26 +292,26 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What metadata is removed?',
-        a: 'For photos: EXIF, GPS, camera and lens, XMP and the embedded thumbnail. For PDFs: the document properties and XMP. For Word, Excel and PowerPoint: author, last editor, company, comments, revision count and custom properties.',
+        a: 'Photos: EXIF, GPS, camera and lens, XMP and the embedded thumbnail. PDFs: document properties and XMP. Word, Excel and PowerPoint: author, last editor, company, comments, revision count and custom properties. Videos: location, title, author and device.',
       },
       {
         q: 'Does it change the quality of my photo?',
-        a: 'No. JPEG and PNG files are not encoded again. The tool removes the metadata blocks and copies the image data as it is.',
+        a: 'No. The tool removes the metadata and copies the image data unchanged.',
       },
       {
         q: 'Can I see the metadata first?',
-        a: 'Yes. The tool lists every field it finds, file by file, before you download the clean copy.',
+        a: 'Yes. The tool lists every field it finds in each file.',
       },
     ],
     related: ['remove-exif-data', 'image-metadata-viewer', 'pdf-metadata-editor', 'pdf-redaction-checker'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'redact-id-card',
     title: 'ID Redactor',
     h1: 'Redact a passport or ID card',
     description:
-      'Mask document numbers, birth dates, signatures and the machine-readable zone on a passport, driving licence or ID card before you send a copy.',
+      "Cover document numbers, birth dates, signatures and the machine-readable zone on a passport, driver's license or ID card before you send a copy.",
     keywords: ['redact passport', 'hide id number', 'mask id card copy', 'redact driving licence', 'passport copy watermark'],
     category: 'redact',
     icon: 'IdCard',
@@ -319,30 +319,30 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which fields does it find?',
-        a: 'The machine-readable zone, document number, personal number, dates of birth, issue and expiry, the address on EU driving licences, the signature and the photo. You choose which to hide; the name often has to stay visible.',
+        a: "The machine-readable zone, document number, personal number, the dates of birth, issue and expiry, the address on EU driver's licenses, the signature and the photo. You choose which to hide.",
       },
       {
         q: 'What is the machine-readable zone?',
-        a: 'The two or three lines of letters, numbers and < signs at the bottom of a passport or ID card. They repeat your name, document number and dates. The tool reads them and checks their check digits.',
+        a: 'The two or three lines of letters, numbers and < signs at the bottom of a passport or ID card. They repeat your name, document number and dates.',
       },
       {
         q: 'Can I add a watermark too?',
-        a: 'Yes. Add a line such as "Copy for Acme Ltd, 30 Oct 2026" and it is drawn across the whole image. A copy marked for one purpose is less useful to anyone who steals it.',
+        a: 'Yes. Add a line such as "Copy for Acme Ltd, 30 Oct 2026", which is drawn across the whole image. A copy marked for one purpose is less useful to a thief.',
       },
       {
         q: 'Is my ID sent to a server?',
-        a: 'No. The image is read and edited in your browser, and the OCR engine and models are files on this site that run on your device.',
+        a: 'No. The image is read and edited in your browser.',
       },
     ],
     related: ['redact-signature', 'redact-scanned-document', 'passport-photo-maker', 'watermark-image'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'bleep-audio',
     title: 'Audio Bleeper',
     h1: 'Bleep out names and numbers in audio',
     description:
-      'Transcribe a recording on your device, find names, numbers and words you choose, and bleep them. Export WAV, MP3 or the video.',
+      'Transcribe a recording, find names, numbers and words you choose, and bleep them. Export WAV, MP3 or the video. The speech model runs on your device.',
     keywords: ['audio bleeper', 'bleep out words', 'censor audio', 'bleep names in podcast', 'remove personal info from audio'],
     category: 'redact',
     icon: 'AudioLines',
@@ -350,19 +350,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How does it know where each word is?',
-        a: 'A speech recognition model writes down each word with its start and end time. You see the transcript, press words to bleep them, and the tool cuts at those times.',
+        a: 'A speech recognition model writes down each word with its start and end time. Press words in the transcript to bleep them.',
       },
       {
         q: 'Which languages are supported?',
-        a: 'You choose the spoken language. English works best. The model also transcribes about 90 other languages with less accuracy.',
+        a: 'English works best. The model also transcribes about 90 other languages with less accuracy.',
       },
       {
         q: 'Bleep or silence?',
-        a: 'Choose a 1 kHz tone, silence or noise. Each bleep starts 150 ms before the word and ends 150 ms after it, because word times can be off a little. You can change that margin.',
+        a: 'Choose a 1 kHz tone, silence or noise. Each bleep starts 150 ms before the word and ends 150 ms after it. You can change that margin.',
       },
       {
         q: 'Can I bleep the sound of a video?',
-        a: 'Yes. The picture is copied as it is and only the sound is written again, as MP4 or WebM.',
+        a: 'Yes. The picture stays unchanged, and you get an MP4 or WebM file with the new sound.',
       },
       {
         q: 'Is the recording uploaded?',
@@ -370,14 +370,14 @@ export const tools: Tool[] = [
       },
     ],
     related: ['trim-audio', 'redact-text', 'voice-recorder', 'audio-converter'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'anonymize-csv',
     title: 'CSV Anonymizer',
     h1: 'Anonymize a CSV file',
     description:
-      'Anonymize a CSV file: find columns with names, emails, phone numbers and IDs, then mask, hash or replace them with fake values of the same shape.',
+      'Find the columns with names, emails, phone numbers and IDs in a CSV file, then mask, hash or replace them with fake values of the same type.',
     keywords: ['anonymize csv', 'mask data in csv', 'fake data from csv', 'pseudonymize spreadsheet', 'test data anonymization'],
     category: 'redact',
     icon: 'Sheet',
@@ -385,26 +385,26 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How are personal data columns found?',
-        a: 'Each column is scored by its header name and by a sample of its values: email and phone formats, name lists, card numbers with a checksum, dates and free text. You can change any column before you export.',
+        a: 'The tool checks the header and a sample of the values in each column. You can change any column before you export.',
       },
       {
         q: 'Hash, mask or fake?',
-        a: 'Hash keeps the same input equal to the same output, so joins between tables still work. Mask keeps the format, such as j***@e***.com. Fake puts in realistic values of the same type.',
+        a: 'Hash gives equal outputs for equal inputs, so you can still join tables. Mask keeps the format, such as j***@e***.com. Fake writes a realistic value of the same type.',
       },
       {
         q: 'Is a hashed email anonymous?',
-        a: 'Not on its own. Anyone with a list of emails can hash it and compare. The tool adds a secret salt that stays in your browser, which stops that attack.',
+        a: 'A plain hash is not: anyone with a list of emails can hash it and compare. The tool uses a secret key that stays in your browser, which prevents this.',
       },
     ],
     related: ['redact-text', 'csv-to-json', 'excel-to-csv', 'secrets-scrubber'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'redact-signature',
     title: 'Signature Redactor',
     h1: 'Hide signatures on scanned documents',
     description:
-      'Find handwritten signatures and stamps on scanned pages and cover them with a black box. Works with PDF, JPG and PNG scans.',
+      'Find handwritten signatures and stamps on scanned pages and cover them with a black box. Works with PDF, JPG and PNG scans in your browser.',
     keywords: ['redact signature', 'hide signature on document', 'remove signature from pdf', 'blur signature', 'cover stamp'],
     category: 'redact',
     icon: 'Signature',
@@ -412,30 +412,30 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How does it find a signature?',
-        a: 'A small model trained on handwritten signatures looks at each page, whole and in overlapping parts, so small signatures are found too. Stamps are found by their ink: a coloured ring or frame.',
+        a: 'A small model trained on handwritten signatures looks at each page. Stamps are found by colored ink in a ring or a frame.',
       },
       {
         q: 'Does it mark other handwriting?',
-        a: 'Sometimes. Notes in the margin and initials can get a box too. Click a box to keep that area visible, or drag to cover what it missed.',
+        a: 'Sometimes, for example notes in the margin and initials. Click a box to keep that area visible.',
       },
       {
         q: 'Why hide a signature?',
-        a: 'A clear copy of a signature makes forgery easier. When you share a contract or a letter as an example, cover it.',
+        a: 'A clear copy of a signature makes forgery easier. Cover it when you share a contract or a letter as an example.',
       },
       {
         q: 'What happens to a PDF?',
-        a: 'Pages with a covered signature are saved as images with the box burned in, so the original pixels are gone. The other pages keep their text.',
+        a: 'Pages with a covered signature become images, so nothing is left under the box. The other pages keep their text.',
       },
     ],
     related: ['redact-scanned-document', 'redact-id-card', 'redact-pdf', 'sign-pdf'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'redact-scanned-document',
     title: 'Document Redactor',
     h1: 'Redact a scanned document',
     description:
-      'Read scanned letters, invoices and forms with OCR on your device, find personal data and black it out on the page image. Export PDF or PNG.',
+      'Redact scanned letters, invoices and forms: OCR reads each page, finds personal data and covers it with black boxes. Export PDF, PNG or JPG.',
     keywords: ['redact scanned pdf', 'redact scanned document', 'ocr redaction', 'black out text in scan', 'redact image of document'],
     category: 'redact',
     icon: 'FileScan',
@@ -443,22 +443,22 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'My PDF has no text layer. Does it work?',
-        a: 'Yes. That is the case this tool is for. Each page is read with OCR, so a scan or a photo of a page works.',
+        a: 'Yes. The tool reads each page with OCR, so scans and photos of pages work.',
       },
       {
         q: 'What does it find?',
-        a: 'Names, addresses, emails, phone numbers, account and card numbers, dates and ID numbers, plus any words you add. You can click any box to keep that text visible.',
+        a: 'Names, addresses, emails, phone numbers, account and card numbers, dates and ID numbers, plus any words you add.',
       },
       {
         q: 'Is the output searchable?',
-        a: 'No. The pages are saved as images with the boxes burned in. This makes sure no hidden text is left under a box.',
+        a: 'No. The pages are saved as images, so no hidden text is left under a box.',
       },
       {
         q: 'Which languages can it read?',
-        a: 'The OCR uses English data. Other languages in Latin script are read too, with more mistakes, so check each page.',
+        a: 'English works best. Other languages in Latin script are read with more mistakes, so check each page.',
       },
     ],
     related: ['redact-pdf', 'redact-signature', 'redact-id-card', 'pdf-redaction-checker'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
 ]

@@ -38,6 +38,7 @@ import {
   type OutputFormat,
   type ProcessedItem,
 } from './image-utils'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'quality' | 'size'
 
@@ -227,8 +228,7 @@ function SplitCompare({
         </div>
       </div>
       <p className="text-xs text-muted-foreground">
-        Drag the divider (or focus it and use the arrow keys) to compare. Left of the line is the
-        compressed result.
+        Drag the divider, or select it and use the arrow keys. The compressed image is on the left.
       </p>
     </div>
   )
@@ -385,11 +385,11 @@ export default function CompressImage() {
       const totalIn = out.reduce((s, r) => s + r.originalSize, 0)
       const totalOut = out.reduce((s, r) => s + r.blob.size, 0)
       setStatus(
-        `Compressed ${out.length} ${out.length === 1 ? 'image' : 'images'}, ${savingsPercent(totalIn, totalOut)}% smaller in total.`,
+        `Compressed ${countOf(out.length, 'image', 'images')}, ${savingsPercent(totalIn, totalOut)}% smaller in total.`,
       )
     } catch (err) {
       revokeAll(out)
-      setError(errorMessage(err, 'Compression failed. Try a different image.'))
+      setError(errorMessage(err, 'The image could not be compressed. Try another one.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -416,11 +416,11 @@ export default function CompressImage() {
       {files.length > 0 && (
         <ToolPanel
           title="Compression settings"
-          description="Pick a quality level, or name the file size you need and let the tool find the quality that fits."
+          description="Choose a quality, or type the file size you need."
           footer={
             <Button size="lg" onClick={run} disabled={busy}>
               <Shrink className="size-4" aria-hidden="true" />
-              {busy ? 'Compressing…' : `Compress ${files.length} ${files.length === 1 ? 'image' : 'images'}`}
+              {busy ? 'Compressing…' : `Compress ${countOf(files.length, 'image', 'images')}`}
             </Button>
           }
         >
@@ -441,16 +441,14 @@ export default function CompressImage() {
                 onValueChange={(v) => setQuality(v[0] ?? 75)}
               />
               <p className="text-xs text-muted-foreground">
-                75–85 is the sweet spot for photographs. Below 50 you will start to see blocking
-                around edges and in flat gradients.
+                75–85 suits most photos. Below 50 you see blocks around edges and in smooth areas.
               </p>
               {!isLossy(effectiveFormat) && (
                 <p className="flex items-start gap-2 rounded-md bg-muted p-2 text-xs">
                   <TriangleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    PNG is lossless, so the quality slider has no effect. Switch the output format to
-                    JPEG or WebP below for real savings, or use the target-size mode which shrinks the
-                    pixel dimensions instead.
+                    PNG is lossless, so quality has no effect. Choose JPEG or WebP, or use the target size,
+                    which makes the image smaller in pixels.
                   </span>
                 </p>
               )}
@@ -483,8 +481,7 @@ export default function CompressImage() {
                 ))}
               </div>
               <p className="text-xs text-muted-foreground">
-                Each image is encoded up to ten times, halving the search range each round, until the
-                highest quality that still fits under your limit is found.
+                The tool tries up to ten quality settings and keeps the best one that fits.
               </p>
             </TabsContent>
           </Tabs>
@@ -526,7 +523,7 @@ export default function CompressImage() {
                 onChange={(e) => setMaxWidth(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                Downscaling is usually the biggest single saving for photos headed to the web.
+                For photos on a website, this usually saves the most.
               </p>
             </div>
           </div>
@@ -545,8 +542,8 @@ export default function CompressImage() {
         <p className="flex items-start gap-2 rounded-md bg-muted p-3 text-sm">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>
-            Could not reach the target size for {missed.join(', ')} even at the lowest quality. Try a
-            larger target, WebP output, or limiting the width.
+            Could not reach the target size for {missed.join(', ')}. Try a larger target, WebP output or a
+            smaller width.
           </span>
         </p>
       )}
@@ -554,7 +551,6 @@ export default function CompressImage() {
       {compareOriginal && compareResult && (
         <ToolPanel
           title="Before and after"
-          description="The two images are rendered at the same size so you can judge the loss honestly."
         >
           {results.length > 1 && (
             <div className="mb-3 flex flex-wrap gap-2">

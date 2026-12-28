@@ -1,14 +1,14 @@
 import type { Tool } from '../types'
 
-const updated = '2026-11-07'
+const updated = '2026-12-28'
 const accepts = ['jpg', 'jpeg', 'png', 'webp', 'avif']
 const upload = {
   q: 'Is my photo uploaded?',
-  a: 'No. The model runs in this browser tab and the photo never leaves your device. The model file downloads once from this site and is kept for offline use.',
+  a: 'No. The model runs in this browser tab. Its file downloads once from this site and then works offline.',
 }
 const best = {
   q: 'When does it work best?',
-  a: 'On small and medium objects in front of grass, sky, walls, water or other even surfaces. A large object in front of detailed buildings or faces leaves a softer patch.',
+  a: 'On small and medium objects in front of grass, sky, walls, water or other even surfaces. A large object in front of buildings or faces leaves a softer patch.',
 }
 const again = {
   q: 'Can I remove several things?',
@@ -20,7 +20,7 @@ export const tools: Tool[] = [
     slug: 'remove-object-from-photo',
     title: 'Remove Object from Photo',
     h1: 'Remove objects from a photo',
-    description: 'Paint over an unwanted object and an AI model fills the area so it looks like it was never there. Runs in your browser, with no upload, account or watermark.',
+    description: 'Paint over an unwanted object and an AI model fills the area with a matching background. It runs in your browser and leaves no watermark.',
     keywords: ['object remover', 'remove unwanted objects', 'photo eraser', 'erase object from photo', 'inpainting', 'cleanup pictures'],
     category: 'ai',
     icon: 'Eraser',
@@ -39,13 +39,13 @@ export const tools: Tool[] = [
     slug: 'remove-people-from-photo',
     title: 'Remove People from Photo',
     h1: 'Remove people from a photo',
-    description: 'Remove tourists, strangers and photobombers from a photo: paint over them and an AI model fills in the background. Private, free, and it runs on your device.',
+    description: 'Remove tourists, strangers and photobombers from a photo: paint over them and an AI model fills in the background. Free, and it runs on your device.',
     keywords: ['remove person from photo', 'remove tourists from photo', 'erase people from picture', 'remove photobomber', 'delete person from image'],
     category: 'ai',
     icon: 'UserRound',
     accepts,
     faqs: [
-      { q: 'Which people are easy to remove?', a: 'People who are small in the frame, in front of an even background such as sand, grass, sky or a wall. A person close to the camera leaves a larger area to fill, which looks softer.' },
+      { q: 'Which people are easy to remove?', a: 'People who are small in the frame, in front of an even background such as sand, grass, sky or a wall. A person close to the camera leaves a larger, softer patch.' },
       { q: 'Should I paint the shadow too?', a: 'Yes. Paint over the shadow and any reflection, or they stay in the photo after the person is gone.' },
       again,
       upload,
@@ -63,9 +63,9 @@ export const tools: Tool[] = [
     icon: 'Type',
     accepts,
     faqs: [
-      { q: 'How is the text found?', a: 'A text recognition engine reads the image and marks a box around each word. You can clear the marks, add more with the brush, or run the finder again.' },
-      { q: 'Does it find all text?', a: 'It finds printed text in good contrast. Handwriting, very small text and text on busy backgrounds can be missed. Paint over those by hand.' },
-      { q: 'Should I use this on images I do not own?', a: 'Only remove text from images you have the right to change. Removing a watermark or a credit from someone else’s work can break their copyright.' },
+      { q: 'How is the text found?', a: 'A text recognition engine marks a box around each word. You can clear marks, add more with the brush, or run it again.' },
+      { q: 'Does it find all text?', a: 'No. It finds printed text in good contrast. Paint over handwriting, very small text and text on busy backgrounds by hand.' },
+      { q: 'Should I use this on images I do not own?', a: 'Remove text only from images you have the right to change. Removing a watermark or a credit from someone else’s work can break their copyright.' },
       upload,
     ],
     related: ['remove-object-from-photo', 'image-to-text', 'redact-screenshot', 'add-text-to-image'],

@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 /**
  * A compact, dependency-free YAML engine used by the Documents & Data tools.
  *
@@ -274,7 +275,7 @@ function decodeDoubleQuoted(raw: string, line: number, column: number): string {
     if (c === '\\') {
       const e = raw[i + 1]
       if (e === undefined) {
-        throw new YamlParseError('String ends with a dangling backslash.', line, column + i, raw)
+        throw new YamlParseError('The string ends with a backslash that has nothing after it.', line, column + i, raw)
       }
       if (e === 'x' || e === 'u' || e === 'U') {
         const len = e === 'x' ? 2 : e === 'u' ? 4 : 8
@@ -302,7 +303,7 @@ function decodeDoubleQuoted(raw: string, line: number, column: number): string {
     out += c
   }
   if (raw[i] !== '"') {
-    throw new YamlParseError('Unterminated double-quoted string: the closing " is missing.', line, column, raw)
+    throw new YamlParseError('The closing " of a string is missing.', line, column, raw)
   }
   const tail = raw.slice(i + 1).trim()
   if (tail !== '') {
@@ -332,7 +333,7 @@ function decodeSingleQuoted(raw: string, line: number, column: number): string {
     out += c
   }
   if (raw[i] !== "'") {
-    throw new YamlParseError("Unterminated single-quoted string: the closing ' is missing.", line, column, raw)
+    throw new YamlParseError("The closing ' of a string is missing.", line, column, raw)
   }
   const tail = raw.slice(i + 1).trim()
   if (tail !== '') {
@@ -353,7 +354,7 @@ function parseScalarText(text: string, line: number, column: number, opts: Opts)
   if (t.startsWith("'")) return decodeSingleQuoted(t, line, column)
   if (t.startsWith('&') || t.startsWith('*')) {
     throw new YamlParseError(
-      'Anchors and aliases (& and *) are not supported by this converter. Expand them and try again.',
+      'Anchors and aliases (& and *) are not supported. Write the values out and try again.',
       line,
       column,
       text,
@@ -394,7 +395,7 @@ class FlowReader {
   parse(): unknown {
     const v = this.value()
     this.ws()
-    if (this.p < this.s.length) this.fail(`Unexpected "${this.s[this.p]}" after the flow collection.`)
+    if (this.p < this.s.length) this.fail(`Unexpected "${this.s[this.p]}" after the closing bracket.`)
     return v
   }
 
@@ -406,7 +407,7 @@ class FlowReader {
     if (c === '{') return this.map()
     if (c === '"' || c === "'") {
       const end = skipQuoted(this.s, this.p)
-      if (end < 0) this.fail('Unterminated quoted string inside a flow collection.')
+      if (end < 0) this.fail('A quoted string inside brackets has no closing quote.')
       const raw = this.s.slice(this.p, end)
       const at = this.col + this.p
       this.p = end
@@ -446,7 +447,7 @@ class FlowReader {
         this.p++
         return out
       }
-      this.fail('Expected "," or "]" in a flow sequence.')
+      this.fail('Expected "," or "]" in a list.')
     }
   }
 
@@ -483,7 +484,7 @@ class FlowReader {
         this.p++
         return out
       }
-      this.fail('Expected "," or "}" in a flow mapping.')
+      this.fail('Expected "," or "}" in an object.')
     }
   }
 }
@@ -562,7 +563,7 @@ function foldContinuation(ctx: Ctx, acc: string, ownerIndent: number): string {
 function decodeKey(raw: string, line: number, column: number, opts: Opts): string {
   if (raw.startsWith('?')) {
     throw new YamlParseError(
-      'Explicit mapping keys ("? key") are not supported by this converter.',
+      'Keys written as "? key" are not supported.',
       line,
       column,
       raw,
@@ -570,7 +571,7 @@ function decodeKey(raw: string, line: number, column: number, opts: Opts): strin
   }
   if (raw === '<<') {
     throw new YamlParseError(
-      'Merge keys ("<<:") rely on anchors, which this converter does not support.',
+      'Merge keys ("<<:") need anchors, which are not supported.',
       line,
       column,
       raw,
@@ -590,7 +591,7 @@ function parseMap(ctx: Ctx, indent: number): Record<string, unknown> {
     if (ind < indent) break
     if (ind > indent) {
       throw new YamlParseError(
-        `Unexpected indentation: this line is indented ${ind} spaces but the mapping around it uses ${indent}.`,
+        `This line is indented ${countOf(ind, 'space', 'spaces')}, but the keys around it use ${indent}.`,
         line.n,
         ind + 1,
         line.text,
@@ -599,7 +600,7 @@ function parseMap(ctx: Ctx, indent: number): Record<string, unknown> {
     const body = bodyOf(line, indent)
     if (isSeqItem(body)) {
       throw new YamlParseError(
-        'A list item ("- ") cannot sit at the same indentation as the mapping keys above it.',
+        'A list item ("- ") cannot have the same indentation as the keys above it.',
         line.n,
         indent + 1,
         line.text,
@@ -608,7 +609,7 @@ function parseMap(ctx: Ctx, indent: number): Record<string, unknown> {
     const colon = findKeyColon(body)
     if (colon < 0) {
       throw new YamlParseError(
-        'Expected a mapping entry in the form "key: value" here.',
+        'Write "key: value" here.',
         line.n,
         indent + 1,
         line.text,
@@ -616,7 +617,7 @@ function parseMap(ctx: Ctx, indent: number): Record<string, unknown> {
     }
     const rawKey = body.slice(0, colon).trim()
     if (rawKey === '') {
-      throw new YamlParseError('This mapping entry has an empty key.', line.n, indent + 1, line.text)
+      throw new YamlParseError('This entry has an empty key.', line.n, indent + 1, line.text)
     }
     const key = decodeKey(rawKey, line.n, indent + 1, ctx.opts)
     const after = body.slice(colon + 1)
@@ -665,7 +666,7 @@ function collectFlow(ctx: Ctx, first: string, lineNo: number, column: number): s
   }
   if (flowDepth(text) !== 0) {
     throw new YamlParseError(
-      'Unterminated flow collection: a "[" or "{" is never closed.',
+      'A "[" or "{" is never closed.',
       lineNo,
       column,
       first,
@@ -684,7 +685,7 @@ function parseSeq(ctx: Ctx, indent: number): unknown[] {
     if (ind < indent) break
     if (ind > indent) {
       throw new YamlParseError(
-        `Unexpected indentation: this line is indented ${ind} spaces but the list around it uses ${indent}.`,
+        `This line is indented ${countOf(ind, 'space', 'spaces')}, but the list around it uses ${indent}.`,
         line.n,
         ind + 1,
         line.text,
@@ -748,13 +749,13 @@ function parseBlockScalar(
   column: number,
 ): string {
   const m = /^([|>])([0-9+-]*)\s*(.*)$/.exec(header)
-  if (!m) throw new YamlParseError('Malformed block scalar header.', lineNo, column, header)
+  if (!m) throw new YamlParseError('The start of this text block is not valid.', lineNo, column, header)
   const style = m[1]!
   const flags = m[2]!
   const trailing = m[3]!.trim()
   if (trailing !== '' && !trailing.startsWith('#')) {
     throw new YamlParseError(
-      `A block scalar header ("${style}") must be the last thing on its line.`,
+      `"${style}" must be the last thing on its line.`,
       lineNo,
       column,
       header,
@@ -768,7 +769,7 @@ function parseBlockScalar(
     else if (ch >= '1' && ch <= '9') explicitIndent = Number(ch)
     else {
       throw new YamlParseError(
-        `Invalid block scalar indicator "${ch}". Use "|", "|-", "|+", ">" or an indentation digit.`,
+        `"${ch}" is not valid here. Use "|", "|-", "|+", ">" or an indentation digit.`,
         lineNo,
         column,
         header,
@@ -888,7 +889,7 @@ export function parseYamlAll(text: string, options: YamlParseOptions = {}): unkn
     if (ctx.i < ctx.lines.length) {
       const l = ctx.lines[ctx.i]!
       throw new YamlParseError(
-        'Unexpected content after the end of the document.',
+        'There is text after the end of the document.',
         l.n,
         indentOf(l) + 1,
         l.text,
@@ -1032,7 +1033,7 @@ function renderNode(
 
   const obj = value as object
   if (seen.has(obj)) {
-    throw new Error('This structure contains a circular reference, which cannot be written as YAML.')
+    throw new Error('The structure refers to itself, so it cannot be written as YAML.')
   }
   seen.add(obj)
   try {

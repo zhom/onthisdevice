@@ -11,6 +11,7 @@ import { Switch } from '@/components/ui/switch'
 import { formatBytes, stripExtension } from '@/lib/utils'
 import { readMeta, sniff, stripMeta } from './meta-read'
 import type { Field, MetaKind } from './meta-read'
+import { countOf } from '@/lib/i18n/count'
 
 const ACCEPT = '.jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.pdf,.docx,.xlsx,.pptx,.docm,.xlsm,.pptm,.mp4,.mov,.m4v,.m4a,.3gp'
 
@@ -90,7 +91,7 @@ export function RemoveMetadata() {
         item.after = await readMeta(clean, kind)
         item.out = new Blob([clean.slice().buffer as ArrayBuffer], { type: file.type || MIME[kind] })
       } catch (err) {
-        item.error = err instanceof Error ? err.message : 'This file could not be cleaned.'
+        item.error = err instanceof Error ? err.message : 'This file could not be cleaned. It may be damaged.'
       }
       next.push(item)
       setItems([...next])
@@ -120,7 +121,7 @@ export function RemoveMetadata() {
         onFiles={(files) => void run(files)}
         maxSizeMb={4000}
         title="Drop photos, PDFs, Office files or videos"
-        hint="Several at once is fine. Files stay on your device."
+        hint="or click to browse. You can add several."
         disabled={Boolean(progress)}
       />
 
@@ -138,7 +139,7 @@ export function RemoveMetadata() {
           </Label>
         </div>
         {items.length > 0 ? (
-          <p className="text-xs text-muted-foreground">Changed options apply to the next files you drop.</p>
+          <p className="text-xs text-muted-foreground">A change applies to the next files you drop.</p>
         ) : null}
       </ToolPanel>
 
@@ -147,7 +148,7 @@ export function RemoveMetadata() {
       {items.length > 0 ? (
         <ToolPanel
           title="Result"
-          description={`${items.length} ${items.length === 1 ? 'file' : 'files'}. ${totals.before} metadata ${totals.before === 1 ? 'field' : 'fields'} found, ${totals.after} left.`}
+          description={`${countOf(items.length, 'file', 'files')}. ${countOf(totals.before, 'metadata field', 'metadata fields')} found, ${totals.after} left.`}
           footer={
             <>
               {zip ? <DownloadButton blob={zip} filename="clean-files.zip" label="Download all (.zip)" /> : null}

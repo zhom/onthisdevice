@@ -16,19 +16,19 @@ const size = (m: SpeechModel) => Math.round(transcribeDownloadBytes(m) / 1e6)
 
 <h2>How to use it</h2>
 <ol>
-  {preset.record ? <li>Press Record and speak, then Stop. Or drop a recording.</li> : <li>Drop an audio or video file. It stays on your device.</li>}
-  <li>{preset.translate ? 'Choose the spoken language, or Detect.' : 'Choose the spoken language. Detect works too, but naming it is more reliable.'} Fast is good for clear speech; Accurate for noise, accents or several speakers.</li>
+  {preset.record ? <li>Press Record and speak, then Stop. Or drop a recording.</li> : <li>Drop an audio or video file.</li>}
+  <li>{preset.translate ? 'Choose the spoken language, or Detect.' : 'Choose the spoken language. This is more reliable than Detect.'} Use Fast for clear speech, and Accurate for noise, accents or several speakers.</li>
   <li>Press {preset.translate ? 'Translate to English' : 'Transcribe'}. The text appears part by part.</li>
   <li>{preset.output === 'srt' ? 'Download SRT for most players and editors, or VTT for the web.' : 'Copy the text or download TXT. SRT and VTT give subtitles.'}</li>
 </ol>
 
 <h2>How it works</h2>
 <p>
-  The tool runs Whisper, a speech recognition model from OpenAI (MIT licence), in a background thread of this page. The sound is converted to 16 kHz mono and cut into pieces of up to 28 seconds at the
-  quietest moment, so no word is split. Silent pieces are skipped, because the model invents words in silence.
+  The tool runs Whisper, a speech recognition model from OpenAI (MIT license). The sound is cut into pieces of up to 28
+  seconds at quiet moments, so no word is split. Silent pieces are skipped, because the model invents words in silence.
   {preset.translate
-    ? ' With the translate task, Whisper writes English text directly from the speech, phrase by phrase.'
-    : ' Each word gets its start and end time from the attention of the model, which lines up the text with the sound.'}
+    ? ' Whisper writes English text directly from the speech, phrase by phrase.'
+    : ' Each word gets a start and an end time.'}
 </p>
 <table>
   <thead>
@@ -48,12 +48,12 @@ const size = (m: SpeechModel) => Math.round(transcribeDownloadBytes(m) / 1e6)
 <h2>Subtitle rules</h2>
 <p>
   A subtitle holds at most 42 characters and lasts at most 6 seconds. A new one starts after the end of a sentence or a
-  pause of 0.8 seconds. Each lasts at least half a second, and subtitles never overlap.
+  pause of 0.8 seconds. Each lasts at least half a second.
 </p>
 
 <h2>Limits</h2>
 <ul>
-  <li>Music, noise and people who speak at the same time cause mistakes. Clean the sound first with the noise remover for a better result.</li>
-  <li>Speakers are not labelled.</li>
-  <li>Read the text before you publish it. Names and numbers are the most common mistakes.</li>
+  <li>Music, noise and people who speak at the same time cause mistakes. Clean the sound first with <a href="/remove-background-noise">Remove Background Noise</a>.</li>
+  <li>Speakers are not labeled.</li>
+  <li>Check names and numbers before you publish the text. They are the most common mistakes.</li>
 </ul>

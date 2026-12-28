@@ -14,6 +14,7 @@ import { fileExtension, stripExtension } from '@/lib/utils'
 import { RedactionView, keepKey } from './RedactionView'
 import { TextInput } from './TextInput'
 import { useRuleSpans } from './useRuleSpans'
+import { countOf } from '@/lib/i18n/count'
 
 // Fake values. Key prefixes are split with ${} so secret scanners do not flag this file.
 const SAMPLE = `# .env for staging
@@ -195,12 +196,12 @@ export function SecretsScrubber() {
           {text ? (
             <>
               <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
-                {stale ? 'Scanning…' : hidden === 0 ? 'No secrets found.' : `${hidden} ${hidden === 1 ? 'value' : 'values'} replaced.`}
+                {stale ? 'Scanning…' : hidden === 0 ? 'No secrets found.' : `${countOf(hidden, 'value', 'values')} replaced.`}
               </p>
               <RedactionView pieces={result.pieces} spans={spans} kept={kept} onToggle={toggle} mono label="Scrubbed text" />
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">The scrubbed text shows here as you paste.</p>
+            <p className="text-sm text-muted-foreground">The result shows here when you paste.</p>
           )}
         </ToolPanel>
 
@@ -231,7 +232,8 @@ export function SecretsScrubber() {
             </div>
             {findings.length > MAX_LISTED ? (
               <p className="text-sm text-muted-foreground">
-                The first {MAX_LISTED} of {findings.length} are listed. The result has all of them replaced.
+                The list shows the first {MAX_LISTED} of {findings.length}. All of them are replaced in the
+                result.
               </p>
             ) : null}
           </ToolPanel>
@@ -267,7 +269,8 @@ export function SecretsScrubber() {
           </div>
         </fieldset>
         <p className="text-sm text-pretty text-muted-foreground">
-          Keys, tokens, private keys and passwords are always hidden. Keep the start shows the fixed prefix of provider keys, such as ghp_ or AKIA, so you can tell which key it was.
+          Keys, tokens, private keys and passwords are always hidden. Keep the start leaves the prefix of a key,
+          such as ghp_ or AKIA, so you can tell which key it was.
         </p>
       </ToolPanel>
     </div>

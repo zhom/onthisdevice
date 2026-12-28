@@ -27,6 +27,7 @@ import {
   type OutputFormat,
   type ProcessedItem,
 } from './image-utils'
+import { countOf } from '@/lib/i18n/count'
 
 function renderFlipped(
   source: CanvasImageSource,
@@ -96,7 +97,7 @@ export default function FlipImage() {
         setPreview(downscale(bitmap, 560))
         bitmap.close()
       } catch (err) {
-        setError(errorMessage(err, 'That image could not be read.'))
+        setError(errorMessage(err, 'That image could not be read. Try a JPG or PNG copy.'))
       }
     },
     [files, clearResults],
@@ -131,7 +132,7 @@ export default function FlipImage() {
   async function run() {
     if (files.length === 0) return
     if (!horizontal && !vertical) {
-      setError('Choose at least one direction: horizontal, vertical or both.')
+      setError('Choose a direction: horizontal, vertical or both.')
       return
     }
     setBusy(true)
@@ -172,10 +173,10 @@ export default function FlipImage() {
       }
       setProgress(100)
       setResults(out)
-      setStatus(`Flipped ${out.length} ${out.length === 1 ? 'image' : 'images'}.`)
+      setStatus(`Flipped ${countOf(out.length, 'image', 'images')}.`)
     } catch (err) {
       revokeAll(out)
-      setError(errorMessage(err, 'Flipping failed. Try a different image.'))
+      setError(errorMessage(err, 'The image could not be flipped. Try another one.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -192,14 +193,14 @@ export default function FlipImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop images here to flip"
-        hint="Mirror horizontally, vertically or both"
+        hint="or click to browse"
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}
 
       {files.length > 0 && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <ToolPanel title="Preview" description="Live preview of the first image.">
+          <ToolPanel title="Preview" description="The first image">
             <div
               className="flex min-h-64 items-center justify-center overflow-hidden rounded-lg bg-muted p-3"
               style={CHECKER_STYLE}
@@ -217,7 +218,7 @@ export default function FlipImage() {
             footer={
               <Button size="lg" onClick={run} disabled={busy} className="w-full">
                 <FlipHorizontal className="size-4" aria-hidden="true" />
-                {busy ? 'Flipping…' : `Flip ${files.length} ${files.length === 1 ? 'image' : 'images'}`}
+                {busy ? 'Flipping…' : `Flip ${countOf(files.length, 'image', 'images')}`}
               </Button>
             }
           >
@@ -259,7 +260,7 @@ export default function FlipImage() {
               </div>
 
               <p className="text-xs text-muted-foreground">
-                Turning both on is the same as rotating the image 180°.
+                Both together turn the image 180°.
               </p>
 
               <div className="space-y-2">

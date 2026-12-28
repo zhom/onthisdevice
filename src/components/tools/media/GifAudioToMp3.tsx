@@ -25,6 +25,7 @@ import {
   useTask,
   zipBlobs,
 } from './_gif-audio-core'
+import { countOf } from '@/lib/i18n/count'
 
 export type AudioTarget = 'mp3' | 'wav'
 
@@ -315,7 +316,7 @@ export default function GifAudioToMp3({
   return (
     <div className="space-y-4">
       <ToolPanel
-        title={`${items.length} file${items.length === 1 ? '' : 's'} queued`}
+        title={`${countOf(items.length, 'file', 'files')} queued`}
         description={
           formatNote ??
           `Every file is decoded and re-encoded locally, then handed straight back to you as ${target.toUpperCase()}.`
@@ -326,7 +327,7 @@ export default function GifAudioToMp3({
               <AudioLines className="size-4" aria-hidden="true" />
               {task.busy
                 ? 'Converting…'
-                : `Convert ${items.filter((i) => i.status !== 'done').length || items.length} file${items.length === 1 ? '' : 's'} to ${target.toUpperCase()}`}
+                : `Convert ${countOf(items.filter((i) => i.status !== 'done').length || items.length, 'file', 'files')} to ${target.toUpperCase()}`}
             </Button>
             <Button
               type="button"
@@ -475,7 +476,7 @@ export default function GifAudioToMp3({
       ) : null}
 
       {done.length > 0 ? (
-        <ToolPanel title={`${done.length} file${done.length === 1 ? '' : 's'} ready`}>
+        <ToolPanel title={`${countOf(done.length, 'file', 'files')} ready`}>
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat
               label={emphasiseRatio ? 'Size after conversion' : 'Total output'}

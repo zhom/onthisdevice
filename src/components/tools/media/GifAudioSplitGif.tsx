@@ -27,6 +27,7 @@ import {
   zipBlobs,
 } from './_gif-audio-core'
 import type { GifMeta } from './_gif-audio-core'
+import { countOf } from '@/lib/i18n/count'
 
 const MAX_FRAMES = 600
 const PREVIEW_LIMIT = 60
@@ -331,7 +332,7 @@ export default function GifAudioSplitGif() {
           footer={
             <Button type="button" onClick={extract} disabled={task.busy} className="w-full sm:w-auto">
               <Grid2x2 className="size-4" aria-hidden="true" />
-              {task.busy ? 'Extracting…' : `Extract ${expected} frame${expected === 1 ? '' : 's'}`}
+              {task.busy ? 'Extracting…' : `Extract ${countOf(expected, 'frame', 'frames')}`}
             </Button>
           }
         >

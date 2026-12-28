@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { cn, formatBytes, formatNumber } from '@/lib/utils'
+import { countOf } from '@/lib/i18n/count'
 
 interface Props {
   value: string
@@ -39,7 +40,7 @@ export function TextInput({ value, onChange, accept, label = 'Text', placeholder
       setNote(`Opened ${file.name}, ${formatBytes(file.size)}.`)
       onChange(text, file.name)
     } catch (err) {
-      setNote(err instanceof Error ? err.message : `${file.name} could not be read.`)
+      setNote(err instanceof Error ? err.message : `${file.name} could not be read. Try a plain text file.`)
     }
   }
 
@@ -118,7 +119,7 @@ export function TextInput({ value, onChange, accept, label = 'Text', placeholder
       />
       <p className="num text-xs text-muted-foreground" aria-live="polite">
         {note ? `${note} ` : ''}
-        {value ? `${formatNumber(value.length)} characters` : ''}
+        {value ? `${countOf(value.length, 'character', 'characters')}` : ''}
       </p>
     </div>
   )

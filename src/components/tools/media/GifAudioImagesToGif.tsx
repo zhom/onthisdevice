@@ -38,6 +38,7 @@ import {
   useObjectUrl,
   useTask,
 } from './_gif-audio-core'
+import { countOf } from '@/lib/i18n/count'
 
 const ACCEPT = '.png,.jpg,.jpeg,.webp,.bmp,.gif,.avif,image/*'
 const MAX_FRAMES = 200
@@ -447,7 +448,7 @@ export default function GifAudioImagesToGif() {
   return (
     <div className="space-y-4">
       <ToolPanel
-        title={`${frames.length} frame${frames.length === 1 ? '' : 's'}`}
+        title={`${countOf(frames.length, 'frame', 'frames')}`}
         description="Drag a card to reorder, or use the arrow buttons. Each card holds its own delay in milliseconds."
         footer={
           <div className="flex w-full flex-wrap items-center gap-2">

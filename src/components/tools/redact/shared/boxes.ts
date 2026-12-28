@@ -67,7 +67,7 @@ export function renderRedacted(
   canvas.width = width
   canvas.height = height
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('This browser blocked canvas access, so the image cannot be processed.')
+  if (!ctx) throw new Error('Your browser blocked canvas drawing, so the image cannot be changed.')
   ctx.drawImage(source, 0, 0, width, height)
   paintBoxes(ctx, boxes, look, width, height)
   return canvas

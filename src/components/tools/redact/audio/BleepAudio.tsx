@@ -36,6 +36,7 @@ import { CATEGORIES, findMarks, listTerms, transcriptOf } from './marks'
 import type { Category } from './marks'
 import { BleepPreview } from './preview'
 import { Transcript } from './Transcript'
+import { countOf } from '@/lib/i18n/count'
 
 const ACCEPT = '.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm,.mp4,.m4v,.mov,.mkv,audio/*,video/*'
 const LEVEL = 0.3
@@ -282,7 +283,7 @@ export default function BleepAudio() {
       downloadBlob(blob, `${base}-bleeped.wav`)
       setStatus(`Saved ${base}-bleeped.wav (${formatBytes(blob.size)}).`)
     } catch (err) {
-      setError(errorText(err, 'The WAV file could not be written.'))
+      setError(errorText(err, 'The WAV file could not be written. Try a shorter recording.'))
     } finally {
       setJob(null)
     }
@@ -298,7 +299,7 @@ export default function BleepAudio() {
       downloadBlob(blob, `${base}-bleeped.mp3`)
       setStatus(`Saved ${base}-bleeped.mp3 (${formatBytes(blob.size)}).`)
     } catch (err) {
-      setError(errorText(err, 'The MP3 file could not be written.'))
+      setError(errorText(err, 'The MP3 file could not be written. Download the WAV instead.'))
     } finally {
       setJob(null)
     }
@@ -312,7 +313,7 @@ export default function BleepAudio() {
       const out = await bleepedVideo(file, cuts, bleep, (f) => setJob({ label: 'Writing the video', value: f * 100 }))
       const name = `${base}-bleeped.${out.extension}`
       downloadBlob(out.blob, name)
-      setStatus(`Saved ${name} (${formatBytes(out.blob.size)}). The picture is copied as it was.`)
+      setStatus(`Saved ${name} (${formatBytes(out.blob.size)}). The picture is unchanged.`)
     } catch (err) {
       setError(errorText(err, 'The video could not be written. Download the WAV instead.'))
     } finally {
@@ -333,7 +334,7 @@ export default function BleepAudio() {
             onFiles={(f) => void onFiles(f)}
             maxSizeMb={1000}
             title="Drop an audio or video file"
-            hint="MP3, WAV, M4A, OGG, FLAC, MP4, MOV or WebM. It stays on your device."
+            hint="MP3, WAV, M4A, OGG, FLAC, MP4, MOV or WebM."
           />
           {!cached && (
             <p className="text-sm text-muted-foreground">
@@ -350,7 +351,7 @@ export default function BleepAudio() {
           title={file.name}
           description={
             sound
-              ? `${formatTimecode(sound.buffer.duration)}, ${sound.buffer.numberOfChannels === 1 ? 'mono' : `${sound.buffer.numberOfChannels} channels`}, ${Math.round(sound.buffer.sampleRate / 100) / 10} kHz${sound.hasVideo ? ', with video' : ''}`
+              ? `${formatTimecode(sound.buffer.duration)}, ${sound.buffer.numberOfChannels === 1 ? 'mono' : countOf(sound.buffer.numberOfChannels, 'channel', 'channels')}, ${Math.round(sound.buffer.sampleRate / 100) / 10} kHz${sound.hasVideo ? ', with video' : ''}`
               : 'Reading the file'
           }
         >
@@ -417,7 +418,7 @@ export default function BleepAudio() {
       {words.length > 0 && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <ToolPanel
-            title={`${bleepedWords} ${bleepedWords === 1 ? 'word' : 'words'} bleeped, ${bleepedSeconds.toFixed(1)} s`}
+            title={`${countOf(bleepedWords, 'word', 'words')} bleeped, ${bleepedSeconds.toFixed(1)} s`}
             description="Press a word to bleep it or keep it. Play the file above to hear the result."
           >
             <Transcript words={words} marked={marked} reasons={reasons} playing={playing} onToggle={toggle} />

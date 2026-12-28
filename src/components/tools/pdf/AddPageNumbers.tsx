@@ -26,6 +26,7 @@ import {
   readFileBytes,
 } from './pdf-shared'
 import { useSinglePagePreview } from './useSinglePagePreview'
+import { countOf } from '@/lib/i18n/count'
 
 type Corner =
   | 'top-left'
@@ -227,7 +228,7 @@ export default function AddPageNumbers() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
           <ToolPanel
             title="Numbering options"
-            description={`${file.name}${pageCount ? ` · ${formatNumber(pageCount, 0)} pages` : ''}`}
+            description={`${file.name}${pageCount ? ` · ${countOf(pageCount, 'page', 'pages')}` : ''}`}
             footer={
               <div className="flex flex-wrap items-center gap-2">
                 <Button
@@ -235,8 +236,7 @@ export default function AddPageNumbers() {
                   disabled={busy || targetPages.pages.length === 0}
                 >
                   <ListOrdered className="me-2 size-4" aria-hidden="true" />
-                  Add numbers to {targetPages.pages.length} page
-                  {targetPages.pages.length === 1 ? '' : 's'}
+                  Add numbers to {countOf(targetPages.pages.length, 'page', 'pages')}
                 </Button>
                 {targetPages.error && (
                   <span className="text-sm text-destructive" role="alert">

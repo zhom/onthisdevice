@@ -4,7 +4,7 @@
 
 export function canvas2d(w: number, h: number): OffscreenCanvasRenderingContext2D {
   const ctx = new OffscreenCanvas(Math.max(1, w), Math.max(1, h)).getContext('2d', { willReadFrequently: true })
-  if (!ctx) throw new Error('This browser cannot draw images in a worker.')
+  if (!ctx) throw new Error('This browser cannot draw images in the background. Update the browser and try again.')
   return ctx
 }
 

@@ -56,7 +56,7 @@ interface Shaped {
 /** Turn any reasonable JSON document into a list of row objects. */
 function shapeRows(value: unknown): Shaped | { error: string } {
   if (Array.isArray(value)) {
-    if (value.length === 0) return { error: 'The JSON array is empty, so there are no rows to write.' }
+    if (value.length === 0) return { error: 'The JSON array is empty, so there are no rows.' }
     if (value.every((v) => Array.isArray(v))) {
       const rows = (value as unknown[][]).map((r) => {
         const obj: PlainObject = {}
@@ -65,12 +65,12 @@ function shapeRows(value: unknown): Shaped | { error: string } {
         })
         return obj
       })
-      return { rows, note: 'Array of arrays: columns were named column_1, column_2, …' }
+      return { rows, note: 'The JSON is an array of arrays, so the columns are named column_1, column_2, …' }
     }
     if (value.every((v) => isPlainObject(v))) return { rows: value as PlainObject[] }
     return {
       rows: value.map((v) => (isPlainObject(v) ? v : { value: v })),
-      note: 'Some entries were not objects; they were written to a single "value" column.',
+      note: 'Some entries are not objects. They are in a column named "value".',
     }
   }
   if (isPlainObject(value)) {
@@ -84,11 +84,11 @@ function shapeRows(value: unknown): Shaped | { error: string } {
         for (const [k, v] of entries) row[k] = (v as unknown[])[i] ?? null
         rows.push(row)
       }
-      return { rows, note: 'Column arrays were transposed into rows.' }
+      return { rows, note: 'Each array became a column.' }
     }
-    return { rows: [value], note: 'A single object became a single CSV row.' }
+    return { rows: [value], note: 'The object became one row.' }
   }
-  return { error: 'CSV needs an array of objects (or an object of column arrays) at the top level.' }
+  return { error: 'Use an array of objects, or an object of arrays, at the top level of the JSON.' }
 }
 
 export default function JsonToCsv() {
@@ -119,7 +119,7 @@ export default function JsonToCsv() {
 
       let columns = collectColumns(rows)
       if (columns.length === 0) {
-        return { output: '', issue: { message: 'The rows have no fields, so there are no columns to write.' } }
+        return { output: '', issue: { message: 'The objects have no fields, so there are no columns.' } }
       }
       if (order === 'alpha') {
         columns = columns.slice().sort((a, b) => a.localeCompare(b))
@@ -131,7 +131,7 @@ export default function JsonToCsv() {
         const known = new Set(columns)
         const picked = wanted.filter((c) => known.has(c))
         const missing = wanted.filter((c) => !known.has(c))
-        if (missing.length > 0) warnings.push(`Not in the data, so ignored: ${missing.join(', ')}`)
+        if (missing.length > 0) warnings.push(`Not in the data and left out: ${missing.join(', ')}`)
         const rest = columns.filter((c) => !picked.includes(c))
         columns = picked.length > 0 ? [...picked, ...rest] : columns
       }
@@ -176,7 +176,7 @@ export default function JsonToCsv() {
       outputMime={delimiter === 'tab' ? 'text/tab-separated-values' : 'text/csv'}
       convert={convert}
       downloadName={(base) => `${base}.${delimiter === 'tab' ? 'tsv' : 'csv'}`}
-      emptyHint="Your CSV will appear here."
+      emptyHint="The CSV shows here."
       options={
         <ToolPanel title="Conversion options" description="Nested objects become dotted column names.">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -209,7 +209,7 @@ export default function JsonToCsv() {
             <Field
               id="j2c-custom"
               label="Custom column order"
-              hint="Comma-separated. Columns you leave out are appended in source order."
+              hint="Separate names with commas. Columns you leave out go at the end."
             >
               <Input
                 id="j2c-custom"
@@ -224,14 +224,14 @@ export default function JsonToCsv() {
             <ToggleRow
               id="j2c-flatten"
               label="Flatten nested objects"
-              hint="contact.email instead of dropping the nesting."
+              hint="Gives columns such as contact.email."
               checked={flatten}
               onCheckedChange={setFlatten}
             />
             <ToggleRow
               id="j2c-arrays"
               label="Split arrays into columns"
-              hint="skills.0, skills.1 … instead of one JSON-encoded cell."
+              hint="Gives skills.0, skills.1 and so on. Off keeps the array as JSON in one cell."
               checked={expandArrays}
               onCheckedChange={setExpandArrays}
             />
@@ -244,21 +244,21 @@ export default function JsonToCsv() {
             <ToggleRow
               id="j2c-quotes"
               label="Quote every field"
-              hint="Off = quote only when the value contains a delimiter, quote or newline."
+              hint="Off quotes a value only when it contains a delimiter, a quote or a line break."
               checked={quoteAll}
               onCheckedChange={setQuoteAll}
             />
             <ToggleRow
               id="j2c-crlf"
               label="Windows line endings"
-              hint="Use CRLF, which some legacy importers require."
+              hint="CRLF line endings, which some older programs need."
               checked={crlf}
               onCheckedChange={setCrlf}
             />
             <ToggleRow
               id="j2c-bom"
               label="Add UTF-8 BOM"
-              hint="Makes Excel open accented characters correctly."
+              hint="Excel then shows accents correctly."
               checked={bom}
               onCheckedChange={setBom}
             />

@@ -14,6 +14,7 @@ import { ToolPanel } from '@/components/shared/ToolPanel'
 import { downloadBlob, formatBytes, stripExtension } from '@/lib/utils'
 import { nextFrame } from '@/lib/utils'
 import { describePdfError, openPdf, padPageNumber, renderPage, type RenderedPage } from './pdf-utils'
+import { countOf } from '@/lib/i18n/count'
 
 type Format = 'jpg' | 'png'
 
@@ -168,7 +169,7 @@ export default function PdfToImageTool({ format }: Props) {
           title="Conversion settings"
           description={
             pageCount > 0
-              ? `${file.name} · ${pageCount} page${pageCount === 1 ? '' : 's'} · ${formatBytes(file.size)}`
+              ? `${file.name} · ${countOf(pageCount, 'page', 'pages')} · ${formatBytes(file.size)}`
               : file.name
           }
           footer={
@@ -252,7 +253,7 @@ export default function PdfToImageTool({ format }: Props) {
 
       {results.length > 0 && (
         <ToolPanel
-          title={`${results.length} image${results.length === 1 ? '' : 's'}`}
+          title={`${countOf(results.length, 'image', 'images')}`}
           description={`${extension.toUpperCase()} · ${dpi} DPI · ${formatBytes(totalBytes)} total`}
           footer={
             <div className="flex flex-wrap items-center gap-2">

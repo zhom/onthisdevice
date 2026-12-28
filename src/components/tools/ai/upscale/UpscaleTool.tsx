@@ -79,7 +79,7 @@ export default function UpscaleTool({ slug }: { slug: UpscaleSlug }) {
       source?.bitmap.close()
       setSource({ file, bitmap })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'This image could not be read.')
+      setError(err instanceof Error ? err.message : 'This image could not be read. Try a JPG or PNG copy.')
     }
   }
 
@@ -117,7 +117,7 @@ export default function UpscaleTool({ slug }: { slug: UpscaleSlug }) {
       ctx.putImageData(new ImageData(out.pixels as Uint8ClampedArray<ArrayBuffer>, out.width, out.height), 0, 0)
       setResult({ blob: await canvasBlob(canvas, format), width: out.width, height: out.height })
     } catch (err) {
-      if (!isAbort(err)) setError(err instanceof Error ? err.message : 'The model stopped.')
+      if (!isAbort(err)) setError(err instanceof Error ? err.message : 'The model stopped. Try again.')
     } finally {
       if (abortRef.current === abort) {
         setDownload(null)
@@ -146,7 +146,7 @@ export default function UpscaleTool({ slug }: { slug: UpscaleSlug }) {
   if (!source) {
     return (
       <div className="space-y-3">
-        <FileDropzone accept={IMAGE_ACCEPT} onFiles={(f) => void onFiles(f)} maxSizeMb={60} title="Drop an image here" hint="JPG, PNG, WebP or AVIF. Small images gain the most." />
+        <FileDropzone accept={IMAGE_ACCEPT} onFiles={(f) => void onFiles(f)} maxSizeMb={60} title="Drop an image here" hint="JPG, PNG, WebP or AVIF. Small images improve the most." />
         <DownloadNote bytes={hw ? upscaleDownloadBytes(hw, model) : 0} cached={cached} />
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
       </div>

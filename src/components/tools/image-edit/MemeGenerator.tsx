@@ -288,7 +288,7 @@ export default function MemeGenerator({ variant = 'meme' }: MemeGeneratorProps) 
         setSelectedId(initial[0]?.id ?? null)
         setStatus(`Loaded ${next.name} (${decoded.width}×${decoded.height} px).`)
       } catch (err) {
-        setError(photoError(err, 'That image could not be opened.'))
+        setError(photoError(err, 'That image could not be opened. Try a JPG or PNG copy.'))
       }
     },
     [clearOutput, isMeme],
@@ -458,7 +458,7 @@ export default function MemeGenerator({ variant = 'meme' }: MemeGeneratorProps) 
       setStatus(`Rendered ${canvas.width}×${canvas.height} px · ${formatBytes(blob.size)}.`)
       downloadBlob(blob, name)
     } catch (err) {
-      setError(photoError(err, 'Rendering failed. Try a smaller image or a different format.'))
+      setError(photoError(err, 'The image could not be saved. Try a smaller image or another format.'))
     } finally {
       setBusy(false)
     }
@@ -499,7 +499,7 @@ export default function MemeGenerator({ variant = 'meme' }: MemeGeneratorProps) 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
           <ToolPanel
             title="Canvas"
-            description="Drag any caption to move it. Click to select, then use the arrow keys for fine nudges."
+            description="Drag a caption to move it, or select it and use the arrow keys."
           >
             <div
               className="flex items-center justify-center overflow-hidden rounded-lg bg-muted p-2"
@@ -580,8 +580,7 @@ export default function MemeGenerator({ variant = 'meme' }: MemeGeneratorProps) 
                       </SelectContent>
                     </Select>
                     <p className="text-xs text-muted-foreground">
-                      The tool uses the fonts installed on your device. If Impact
-                      is not installed, a condensed heavy sans is used instead.
+                      The tool uses the fonts on your device. Without Impact, it uses another heavy font.
                     </p>
                   </div>
 
@@ -657,7 +656,7 @@ export default function MemeGenerator({ variant = 'meme' }: MemeGeneratorProps) 
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="left">Left</SelectItem>
-                        <SelectItem value="center">Centre</SelectItem>
+                        <SelectItem value="center">Center</SelectItem>
                         <SelectItem value="right">Right</SelectItem>
                       </SelectContent>
                     </Select>
@@ -726,7 +725,7 @@ export default function MemeGenerator({ variant = 'meme' }: MemeGeneratorProps) 
                 </div>
                 {(padTop > 0 || padBottom > 0) && (
                   <div className="space-y-2">
-                    <Label htmlFor="meme-pad-color">Bar colour</Label>
+                    <Label htmlFor="meme-pad-color">Bar color</Label>
                     <Input
                       id="meme-pad-color"
                       type="color"

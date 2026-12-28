@@ -24,6 +24,7 @@ import {
   safeNumber,
   type PhotoFormat,
 } from './photo-image'
+import { countOf } from '@/lib/i18n/count'
 
 type TargetFormat = PhotoFormat | 'auto'
 
@@ -150,7 +151,7 @@ export default function CompressImageToTarget({
 
     if (!lossless) {
       // Pass 1 — binary search on quality at full size.
-      onStep('Measuring at quality 92…')
+      onStep('Trying quality 92…')
       const first = await encodeAt(1, 92)
       if (first.blob.size <= targetBytes) {
         best = { ...first, quality: 92, scale: 1 }
@@ -159,7 +160,7 @@ export default function CompressImageToTarget({
         let high = 92
         for (let i = 0; i < 9 && low <= high; i++) {
           const mid = Math.round((low + high) / 2)
-          onStep(`Search step ${i + 1}: trying quality ${mid}…`)
+          onStep(`Step ${i + 1}: trying quality ${mid}…`)
           const trial = await encodeAt(1, mid)
           if (trial.blob.size <= targetBytes) {
             best = { ...trial, quality: mid, scale: 1 }
@@ -180,7 +181,7 @@ export default function CompressImageToTarget({
       const quality = lossless ? 100 : 45
       for (let i = 0; i < 8; i++) {
         const mid = (low + high) / 2
-        onStep(`Resize step ${i + 1}: trying ${Math.round(mid * 100)}% of the original size…`)
+        onStep(`Step ${i + 1}: trying ${Math.round(mid * 100)}% of the original size…`)
         const trial = await encodeAt(mid, quality)
         if (trial.blob.size <= targetBytes) {
           best = { ...trial, quality, scale: mid }
@@ -222,7 +223,7 @@ export default function CompressImageToTarget({
     if (files.length === 0) return
     const targetBytes = Math.round(target * 1024 * SAFETY)
     if (targetBytes < 1024) {
-      setError('Pick a target of at least 1 KB.')
+      setError('Type a target of at least 1 KB.')
       return
     }
     setBusy(true)
@@ -252,12 +253,12 @@ export default function CompressImageToTarget({
       const missed = out.filter((r) => !r.hitTarget).length
       setStatus(
         missed === 0
-          ? `All ${out.length} ${out.length === 1 ? 'image is' : 'images are'} under ${target} KB.`
-          : `${out.length - missed} of ${out.length} hit the target; ${missed} could not get under ${target} KB even at the lowest setting.`,
+          ? `All ${countOf(out.length, 'image is', 'images are')} under ${target} KB.`
+          : `${out.length - missed} of ${out.length} fit. Too large even at the lowest setting: ${missed}.`,
       )
     } catch (err) {
       for (const r of out) URL.revokeObjectURL(r.url)
-      setError(photoError(err, 'Compression failed. Try one image at a time.'))
+      setError(photoError(err, 'The images could not be compressed. Try one at a time.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -274,7 +275,7 @@ export default function CompressImageToTarget({
       const blob = await zip.generateAsync({ type: 'blob' })
       downloadBlob(blob, `compressed-to-${target}kb.zip`)
     } catch (err) {
-      setError(photoError(err, 'Could not build the ZIP.'))
+      setError(photoError(err, 'The ZIP could not be made. Download the images one by one.'))
     } finally {
       setZipping(false)
     }
@@ -290,8 +291,8 @@ export default function CompressImageToTarget({
         multiple
         onFiles={onFiles}
         maxSizeMb={200}
-        title={inputLabel ?? 'Drop the photos you need under the size limit'}
-        hint="Add as many as you like. Each encode runs on your own CPU, so the retry loop costs nothing"
+        title={inputLabel ?? 'Drop the photos that must fit the limit'}
+        hint="or click to browse. You can add several."
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} />}
@@ -300,11 +301,11 @@ export default function CompressImageToTarget({
 
       <ToolPanel
         title="Target size"
-        description="We aim 2% under the limit, because upload forms compare against a hard byte ceiling."
+        description="The tool aims 2% under the limit."
         footer={
           <Button size="lg" className="w-full" onClick={run} disabled={busy || files.length === 0}>
             <Gauge className="size-4" aria-hidden="true" />
-            {busy ? 'Searching…' : `Compress ${files.length || ''} ${files.length === 1 ? 'image' : 'images'} to ${target} KB`}
+            {busy ? 'Searching…' : files.length ? `Compress ${countOf(files.length, 'image', 'images')} to ${target} KB` : `Compress to ${target} KB`}
           </Button>
         }
       >
@@ -323,7 +324,7 @@ export default function CompressImageToTarget({
               }}
             />
             <p className="text-xs text-muted-foreground">
-              1 KB = 1024 bytes, the same arithmetic your operating system uses.
+              1 KB = 1024 bytes
             </p>
           </div>
 
@@ -340,16 +341,16 @@ export default function CompressImageToTarget({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="auto">Match the input (JPG in → JPG out)</SelectItem>
+                <SelectItem value="auto">Same as the input</SelectItem>
                 <SelectItem value="jpeg">JPG (best for photos)</SelectItem>
                 <SelectItem value="webp">WebP (~30% smaller than JPG)</SelectItem>
-                <SelectItem value="png">PNG (lossless, resize-only search)</SelectItem>
+                <SelectItem value="png">PNG (lossless, changes only the size in pixels)</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="target-maxw">Cap the width (px, 0 = leave alone)</Label>
+            <Label htmlFor="target-maxw">Maximum width (px, 0 = no limit)</Label>
             <Input
               id="target-maxw"
               type="number"
@@ -367,7 +368,7 @@ export default function CompressImageToTarget({
             <div>
               <Label htmlFor="target-resize">Shrink if quality is not enough</Label>
               <p className="text-xs text-muted-foreground">
-                Only kicks in when quality 5 still overshoots.
+                Used only when quality 5 is still too large.
               </p>
             </div>
             <Switch
@@ -382,7 +383,7 @@ export default function CompressImageToTarget({
         </div>
       </ToolPanel>
 
-      {busy && <ProgressPanel label={status || 'Encoding…'} value={progress} sublabel="Each attempt is a full encode. Usually 10 attempts take less than a second." />}
+      {busy && <ProgressPanel label={status || 'Encoding…'} value={progress} sublabel="Usually about 10 attempts per image." />}
 
       <p role="status" aria-live="polite" className="sr-only">
         {status}
@@ -398,7 +399,7 @@ export default function CompressImageToTarget({
               hint={`${Math.max(0, Math.round((1 - totalAfter / Math.max(1, totalBefore)) * 100))}% smaller`}
               emphasis
             />
-            <ResultStat label="Target" value={`${target} KB per image`} hint="aimed 2% under" />
+            <ResultStat label="Target" value={`${target} KB per image`} hint="the tool aims 2% lower" />
           </div>
 
           <p className="text-sm text-muted-foreground">{status}</p>
@@ -441,7 +442,7 @@ export default function CompressImageToTarget({
 
                 <details className="text-xs text-muted-foreground">
                   <summary className="cursor-pointer font-medium text-foreground">
-                    Show the {r.attempts.length}-step search
+                    Show the search ({r.attempts.length})
                   </summary>
                   <div className="mt-2 overflow-x-auto">
                     <table className="w-full min-w-[18rem] text-start">

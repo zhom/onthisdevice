@@ -10,6 +10,7 @@ import { humanPdfError, readPdfBytes } from '@/components/tools/pdf/pdf-edit-cor
 import { KIND_TEXT, checkPdf, problemCount, reportText } from './pdf-check'
 import type { CheckReport, Finding } from './pdf-check'
 import { formatBytes, stripExtension } from '@/lib/utils'
+import { countOf } from '@/lib/i18n/count'
 
 function Section({ title, items, empty }: { title: string; items: string[]; empty: string }) {
   return (
@@ -70,7 +71,7 @@ export function PdfRedactionChecker() {
           onFiles={(files) => files[0] && void run(files[0])}
           maxSizeMb={500}
           title="Drop a redacted PDF to check"
-          hint="The file is read in this tab and never sent anywhere"
+          hint="or click to browse"
         />
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
       </div>
@@ -86,7 +87,7 @@ export function PdfRedactionChecker() {
     <div className="space-y-4">
       <ToolPanel
         title={file.name}
-        description={`${formatBytes(file.size)}, ${report.pages} ${report.pages === 1 ? 'page' : 'pages'}, ${report.revisions} ${report.revisions === 1 ? 'version' : 'versions'} in the file`}
+        description={`${formatBytes(file.size)}, ${countOf(report.pages, 'page', 'pages')}, ${countOf(report.revisions, 'version', 'versions')} in the file`}
         footer={
           <>
             <DownloadButton blob={blob} filename={`${stripExtension(file.name)}-redaction-check.txt`} label="Download report" />
@@ -108,8 +109,8 @@ export function PdfRedactionChecker() {
           {problems === 0
             ? 'No hidden text, earlier versions, metadata or attachments found.'
             : leaks > 0
-              ? `${leaks} ${leaks === 1 ? 'piece' : 'pieces'} of text can be read out of this file although ${leaks === 1 ? 'it is' : 'they are'} covered, hidden or removed.`
-              : 'No covered text, but the file holds other data. See below.'}
+              ? `Found ${countOf(leaks, 'hidden or covered text', 'hidden or covered texts')} that anyone can read out of this file.`
+              : 'No covered text was found, but the file has other data. See below.'}
         </p>
       </ToolPanel>
 
@@ -142,10 +143,12 @@ export function PdfRedactionChecker() {
         <Section title="Attachments" items={report.attachments.map((a) => `${a.name}, ${formatBytes(a.size)}${a.preview ? `: ${a.preview}` : ''}`)} empty="None." />
         <Section title="Bookmarks" items={report.bookmarks} empty="None." />
         <Section title="Hidden layers" items={report.hiddenLayers} empty="None." />
-        <Section title="Scripts" items={report.scripts ? [`${report.scripts} script ${report.scripts === 1 ? 'action' : 'actions'}`] : []} empty="None." />
+        <Section title="Scripts" items={report.scripts ? [countOf(report.scripts, 'script action', 'script actions')] : []} empty="None." />
         {problems > 0 ? (
           <p className="text-sm text-pretty text-muted-foreground">
-            To fix the file, open the original in <a className="font-[600] text-foreground underline underline-offset-4" href="/redact-pdf">Redact PDF</a>. It burns the boxes in and removes all of the above.
+            To fix the file, open the original in
+            <a className="font-[600] text-foreground underline underline-offset-4" href="/redact-pdf">Redact
+            PDF</a>. It removes the covered text and this data.
           </p>
         ) : null}
       </ToolPanel>

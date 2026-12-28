@@ -22,6 +22,7 @@ import {
   safeNumber,
 } from './photo-image'
 import { mmToPx, setBlobDensity } from './photo-dpi'
+import { countOf } from '@/lib/i18n/count'
 
 interface Preset {
   id: string
@@ -57,7 +58,7 @@ const PRESETS: Preset[] = [
     h: 45,
     headMin: 29,
     headMax: 34,
-    note: 'UK passport and driving licence. Crown-to-chin must be 29–34 mm with a plain light-grey or cream background.',
+    note: 'UK passport and driving license. The head must be 29–34 mm from crown to chin, on a plain light-gray or cream background.',
   },
   {
     id: 'schengen',
@@ -120,7 +121,7 @@ const PRESETS: Preset[] = [
     h: 45,
     headMin: 30,
     headMax: 36,
-    note: 'Enter the exact millimetre size your form asks for.',
+    note: 'Type the size your form asks for in millimeters.',
   },
 ]
 
@@ -297,7 +298,7 @@ export default function PassportPhotoMaker() {
         setTransform({ zoom: 1, ox: 0, oy: 0 })
         setStatus(`Loaded ${next.name} (${decoded.width}×${decoded.height} px).`)
       } catch (err) {
-        setError(photoError(err, 'That photo could not be opened.'))
+        setError(photoError(err, 'That photo could not be opened. Try a JPG or PNG copy.'))
       }
     },
     [clearOutputs],
@@ -403,7 +404,7 @@ export default function PassportPhotoMaker() {
     if (!bitmap || !file) return
     setBusy(true)
     setError(null)
-    setStatus('Rendering at print resolution…')
+    setStatus('Making the photo at print resolution…')
     try {
       await nextFrame()
       const canvas = await renderFinal()
@@ -417,7 +418,7 @@ export default function PassportPhotoMaker() {
       setStatus(`Photo ready: ${canvas.width}×${canvas.height} px at ${dpi} DPI, ${formatBytes(blob.size)}.`)
       downloadBlob(blob, name)
     } catch (err) {
-      setError(photoError(err, 'Could not render the photo.'))
+      setError(photoError(err, 'The photo could not be made. Try another one.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -428,7 +429,7 @@ export default function PassportPhotoMaker() {
     if (!bitmap || !file) return
     setBusy(true)
     setError(null)
-    setStatus('Laying out the 6 × 4 inch print sheet…')
+    setStatus('Making the 6 × 4 inch print sheet…')
     try {
       await nextFrame()
       const photo = await renderFinal()
@@ -464,11 +465,11 @@ export default function PassportPhotoMaker() {
         return { blob, name, url: URL.createObjectURL(blob) }
       })
       setStatus(
-        `Sheet ready: ${cols * rows} copies on 6 × 4 in at ${dpi} DPI (${formatBytes(blob.size)}). Print at 100%, no “fit to page”.`,
+        `Sheet ready: ${countOf(cols * rows, 'copy', 'copies')} on 6 × 4 in at ${dpi} DPI (${formatBytes(blob.size)}). Print at 100%, with “fit to page” off.`,
       )
       downloadBlob(blob, name)
     } catch (err) {
-      setError(photoError(err, 'Could not build the print sheet.'))
+      setError(photoError(err, 'The print sheet could not be made. Try a lower resolution.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -492,7 +493,7 @@ export default function PassportPhotoMaker() {
     const needed = Math.max(outPx.w, outPx.h)
     const have = Math.min(bitmap.width, bitmap.height)
     if (have < needed) {
-      return `Your photo is ${bitmap.width}×${bitmap.height} px. A ${sizeMm.w} × ${sizeMm.h} mm print at ${dpi} DPI needs at least ${outPx.w}×${outPx.h} px, so the output will be upscaled and may look soft. Use a larger original if you can.`
+      return `Your photo is ${bitmap.width}×${bitmap.height} px. A ${sizeMm.w} × ${sizeMm.h} mm print at ${dpi} DPI needs at least ${outPx.w}×${outPx.h} px, so it may look soft. Use a larger original if you can.`
     }
     return null
   }, [bitmap, outPx.w, outPx.h, sizeMm.w, sizeMm.h, dpi])
@@ -505,7 +506,7 @@ export default function PassportPhotoMaker() {
           onFiles={onFiles}
           maxSizeMb={100}
           title="Drop a head-and-shoulders photo"
-          hint="Face the camera, with a plain wall behind you and no shadows. The photo is cropped on your device"
+          hint="Face the camera, in front of a plain wall without shadows"
         />
       )}
 
@@ -515,7 +516,7 @@ export default function PassportPhotoMaker() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
           <ToolPanel
             title="Position the face"
-            description="Drag the photo to move it, and use the zoom slider to size the head. Line the crown and chin up with the two dashed guides."
+            description="Drag the photo to move it and use the zoom to size the head. Set the two dashed guides to the crown and the chin."
           >
             <div className="flex justify-center overflow-hidden rounded-lg bg-muted p-4">
               <canvas
@@ -585,8 +586,8 @@ export default function PassportPhotoMaker() {
                 value={headOk ? 'Within range' : 'Out of range'}
                 hint={
                   headOk
-                    ? 'The crown and chin guides sit inside the official band.'
-                    : 'Move the guides or zoom until the head height falls inside the band.'
+                    ? 'The head height is inside the official range.'
+                    : 'Move the guides or change the zoom until the head height is inside the range.'
                 }
               />
               <ResultStat
@@ -600,9 +601,8 @@ export default function PassportPhotoMaker() {
               <p className="flex items-start gap-2 rounded-md bg-muted p-3 text-sm text-foreground">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  The head currently measures {headMmNow.toFixed(1)} mm, outside the{' '}
-                  {preset.headMin}–{preset.headMax} mm range for this document. Zoom in or out until the
-                  dashed guides sit on the crown of the head and the bottom of the chin, then re-check.
+                  The head is {headMmNow.toFixed(1)} mm, outside the {preset.headMin}–{preset.headMax} mm range
+                  for this document. Zoom in or out until the dashed guides are on the crown and the chin.
                 </span>
               </p>
             )}
@@ -700,7 +700,7 @@ export default function PassportPhotoMaker() {
                   <SelectContent>
                     <SelectItem value="300">300 DPI (standard for passport photos)</SelectItem>
                     <SelectItem value="600">600 DPI (extra sharp, larger file)</SelectItem>
-                    <SelectItem value="200">200 DPI (only if a portal caps the file size)</SelectItem>
+                    <SelectItem value="200">200 DPI (only if a form limits the file size)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -708,7 +708,7 @@ export default function PassportPhotoMaker() {
               <div className="flex items-center justify-between gap-3 rounded-md bg-muted p-3">
                 <div>
                   <Label htmlFor="pp-guides">Show crop guides</Label>
-                  <p className="text-xs text-muted-foreground">Guides are never exported.</p>
+                  <p className="text-xs text-muted-foreground">The saved photo has no guides.</p>
                 </div>
                 <Switch id="pp-guides" checked={showGuides} onCheckedChange={setShowGuides} />
               </div>
@@ -718,7 +718,7 @@ export default function PassportPhotoMaker() {
                   <Label htmlFor="pp-whiten" className="flex items-center gap-2">
                     <SprayCan className="size-4" aria-hidden="true" /> Whiten the background
                   </Label>
-                  <p className="text-xs text-muted-foreground">Uses an edge flood fill. There is no AI cut-out.</p>
+                  <p className="text-xs text-muted-foreground">Works with a plain, evenly lit wall.</p>
                 </div>
                 <Switch
                   id="pp-whiten"
@@ -732,7 +732,7 @@ export default function PassportPhotoMaker() {
 
               {whiten && (
                 <div className="space-y-2">
-                  <Label id="pp-tol-label">Colour tolerance: {tolerance}%</Label>
+                  <Label id="pp-tol-label">Color tolerance: {tolerance}%</Label>
                   <Slider
                     aria-labelledby="pp-tol-label"
                     min={2}
@@ -745,9 +745,7 @@ export default function PassportPhotoMaker() {
                     }}
                   />
                   <p className="text-xs text-muted-foreground">
-                    Raise it until the wall turns white; lower it the moment hair or shoulders start
-                    disappearing. The fill only spreads inwards from the edges, so it cannot eat an
-                    enclosed area of your face.
+                    Raise it until the wall is white. Lower it if hair or shoulders disappear.
                   </p>
                 </div>
               )}

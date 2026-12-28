@@ -1,18 +1,18 @@
 import type { Tool } from '../types'
 
-const updated = '2026-11-07'
+const updated = '2026-12-28'
 const accepts = ['jpg', 'jpeg', 'png', 'webp', 'avif']
 const upload = {
   q: 'Is my image uploaded?',
-  a: 'No. The model runs in this browser tab and the image never leaves your device. The model file downloads once from this site and is kept for offline use.',
+  a: 'No. The model runs in this browser tab. Its file downloads once from this site and then works offline.',
 }
 const speed = {
   q: 'How long does it take?',
-  a: 'With WebGPU a typical image takes a few seconds. Without it the model runs on the processor at about 4 seconds per 128 by 128 pixel part, so the tool shows an estimate first.',
+  a: 'A few seconds for a typical image with WebGPU. Without it, about 4 seconds for each 128 by 128 pixel part. The tool shows an estimate first.',
 }
 const limit = {
   q: 'Is there a size limit?',
-  a: 'The result can be up to 16 megapixels at 4x and 64 megapixels at 2x, the largest image a browser can draw. There is no limit on the number of images.',
+  a: 'The result can be up to 16 megapixels at 4x and 64 megapixels at 2x, the largest image a browser can draw.',
 }
 
 export const tools: Tool[] = [
@@ -20,7 +20,7 @@ export const tools: Tool[] = [
     slug: 'image-upscaler',
     title: 'Image Upscaler',
     h1: 'AI image upscaler',
-    description: 'Upscale images 2x or 4x with an AI model that adds real detail, not blur. It runs in your browser, so the image is never uploaded. No sign-up or watermark.',
+    description: 'Upscale images 2x or 4x with an AI model that redraws edges and texture, so the result stays sharp. It runs in your browser and adds no watermark.',
     keywords: ['ai upscaler', 'upscale image', 'image enlarger', 'super resolution', 'enlarge image without losing quality', 'photo upscaler'],
     category: 'ai',
     icon: 'ImageUpscale',
@@ -39,7 +39,7 @@ export const tools: Tool[] = [
     slug: 'upscale-image-4x',
     title: 'Upscale Image 4x',
     h1: 'Upscale an image 4x',
-    description: 'Make an image 4 times larger with an AI super resolution model: 500 px becomes 2000 px with sharp edges. Runs on your device, free and with no watermark.',
+    description: 'Make an image 4 times larger with an AI upscaling model: 500 px becomes 2000 px with sharp edges. It runs on your device and adds no watermark.',
     keywords: ['4x upscale', 'upscale 400%', 'quadruple image size', '4x image enlarger', 'ai upscale 4x'],
     category: 'ai',
     icon: 'Maximize2',
@@ -57,14 +57,14 @@ export const tools: Tool[] = [
     slug: 'increase-image-resolution',
     title: 'Increase Image Resolution',
     h1: 'Increase image resolution',
-    description: 'Increase the resolution of a low quality image with AI: twice or 4 times the pixels, with clean edges and less noise. Works offline in your browser, no upload.',
+    description: 'Increase the resolution of a low-quality image with AI: 2 or 4 times the width and height, with clean edges and less noise. Works offline.',
     keywords: ['improve image resolution', 'low resolution to high resolution', 'increase photo resolution', 'make image higher resolution', 'image resolution enhancer'],
     category: 'ai',
     icon: 'Expand',
     accepts,
     faqs: [
-      { q: 'Does it change the DPI?', a: 'It adds real pixels. DPI is only a print setting that tells a printer how many pixels to put in an inch. To set it after upscaling, use the DPI tool.' },
-      { q: 'Can it fix a very blurry photo?', a: 'It removes mild blur and compression noise. A photo that is badly out of focus stays soft, because the detail is not in the file.' },
+      { q: 'Does it change the DPI?', a: 'No, it adds pixels. DPI is a print setting that says how many pixels go into an inch. To set it after upscaling, use the DPI tool.' },
+      { q: 'Can it fix a very blurry photo?', a: 'It removes mild blur and compression noise. A photo that is badly out of focus stays soft.' },
       speed,
       upload,
     ],
@@ -75,14 +75,14 @@ export const tools: Tool[] = [
     slug: 'enhance-photo',
     title: 'Enhance Photo',
     h1: 'Enhance a photo with AI',
-    description: 'Clean up a photo with an AI model: less noise and JPEG blocks, sharper edges, at the same size or larger. Runs on your device, so your photo stays private.',
+    description: 'Clean up a photo with an AI model: less noise and fewer JPEG blocks, sharper edges, at the same size or larger. Runs on your device.',
     keywords: ['photo enhancer', 'ai photo enhancer', 'improve photo quality', 'fix blurry photo', 'remove jpeg artifacts', 'image quality enhancer'],
     category: 'ai',
     icon: 'Sparkles',
     accepts,
     faqs: [
-      { q: 'What does it change?', a: 'It removes noise and the blocks of heavy JPEG compression and makes edges sharper. It does not change colours, faces or the composition.' },
-      { q: 'Why keep the same size?', a: 'The model works at 4 times the size, and the result is then made smaller again. This gives a cleaner photo with the same width and height. Choose 2x or 4x for a larger one.' },
+      { q: 'What does it change?', a: 'It removes noise and JPEG blocks and makes edges sharper. Colors, faces and composition stay the same.' },
+      { q: 'Why keep the same size?', a: 'The model works at 4 times the size, and the result is made smaller again. The photo gets cleaner at the same width and height.' },
       speed,
       upload,
     ],
@@ -93,14 +93,14 @@ export const tools: Tool[] = [
     slug: 'anime-upscaler',
     title: 'Anime Upscaler',
     h1: 'Upscale anime and drawings',
-    description: 'Upscale anime, cartoons, manga and line art 2x or 4x with a model trained on animation. Clean lines and flat colours. Runs in your browser.',
+    description: 'Upscale anime, cartoons, manga and line art 2x or 4x with a model trained on animation. It keeps lines clean and colors flat. Runs in your browser.',
     keywords: ['anime upscaler', 'waifu upscale', 'upscale drawing', 'cartoon upscaler', 'manga upscaler', 'upscale artwork'],
     category: 'ai',
     icon: 'Brush',
     accepts,
     faqs: [
-      { q: 'Why a separate model for drawings?', a: 'Drawings have flat colours and clean lines. A model trained on them keeps lines crisp and colours flat, where a photo model can add texture that is not there.' },
-      { q: 'Does it work on photos?', a: 'It runs, but photos look painted. Choose Photo as the image type for a photo.' },
+      { q: 'Why a separate model for drawings?', a: 'It keeps lines crisp and colors flat. A photo model can add texture that does not belong there.' },
+      { q: 'Does it work on photos?', a: 'Photos look painted with it. For a photo, choose Photo as the image type.' },
       limit,
       upload,
     ],

@@ -27,6 +27,7 @@ import {
   evenClamp,
 } from './video-shared'
 import type { QualityKey } from './video-shared'
+import { countOf } from '@/lib/i18n/count'
 
 interface ClipInfo extends EngineProbe {
   name: string
@@ -294,7 +295,7 @@ export default function MergeVideos() {
 
       {files.length > 0 ? (
         <ToolPanel
-          title={`${files.length} clip${files.length === 1 ? '' : 's'} · ${formatBytes(totalBytes)}`}
+          title={`${countOf(files.length, 'clip', 'clips')} · ${formatBytes(totalBytes)}`}
           description="Drag a row, or use the arrow buttons, to change the running order."
           footer={
             <div className="flex w-full flex-wrap items-center gap-2">

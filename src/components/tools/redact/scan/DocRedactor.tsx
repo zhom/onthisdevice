@@ -27,6 +27,7 @@ import { FILL, exportDocs } from './doc-export'
 import type { ExportFormat } from './doc-export'
 import { closeFiles, dropCanvas, openFiles, renderPage } from './doc-pages'
 import type { DocPage } from './doc-pages'
+import { countOf } from '@/lib/i18n/count'
 
 export interface PageFinder {
   /** Bytes a first run downloads, for the "Downloads N MB once" note. */
@@ -150,7 +151,7 @@ export function DocRedactor({ finder, boxesOf, onEdit, onReset, names, dropTitle
       setOpening(true)
       try {
         const added = await openFiles(files)
-        if (added.length === 0) throw new Error('These files have no pages.')
+        if (added.length === 0) throw new Error('These files have no pages. Try another file.')
         setPages((prev) => [...prev, ...added])
         setCurrentId((cur) => cur ?? added[0].id)
         queue.current.push(...added)
@@ -222,7 +223,7 @@ export function DocRedactor({ finder, boxesOf, onEdit, onReset, names, dropTitle
       const hiddenCount = pages.flatMap((p) => boxesOf(p.id)).filter((b) => !b.keep).length
       setStatus(
         format === 'pdf'
-          ? `Saved ${res.name} (${formatBytes(res.blob.size)}). ${hiddenCount} ${hiddenCount === 1 ? 'area is' : 'areas are'} covered; ${res.rastered} of ${pages.length} pages became images.`
+          ? `Saved ${res.name} (${formatBytes(res.blob.size)}). ${countOf(hiddenCount, 'area is', 'areas are')} covered. Pages saved as images: ${res.rastered} of ${pages.length}.`
           : `Saved ${res.name} (${formatBytes(res.blob.size)}).`,
       )
     } catch (err) {
@@ -238,7 +239,7 @@ export function DocRedactor({ finder, boxesOf, onEdit, onReset, names, dropTitle
     <div className="space-y-6">
       {pages.length === 0 && (
         <div className="space-y-3">
-          <FileDropzone accept={ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={300} title={dropTitle} hint="PDF, JPG or PNG. Files stay on your device." disabled={opening} />
+          <FileDropzone accept={ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={300} title={dropTitle} hint="PDF, JPG or PNG" disabled={opening} />
           {!cached && finder.downloadBytes() > 0 && (
             <p className="text-sm text-muted-foreground">The first file downloads {mb(finder.downloadBytes())} once. After that it works offline.</p>
           )}
@@ -274,7 +275,7 @@ export function DocRedactor({ finder, boxesOf, onEdit, onReset, names, dropTitle
                       type="button"
                       role="listitem"
                       aria-current={p.id === current.id}
-                      aria-label={`${p.label}: ${scanned.has(p.id) ? `${n} ${n === 1 ? 'area' : 'areas'} hidden` : 'not checked yet'}`}
+                      aria-label={`${p.label}: ${scanned.has(p.id) ? `${countOf(n, 'area', 'areas')} hidden` : 'not checked yet'}`}
                       onClick={() => setCurrentId(p.id)}
                       className={cn(
                         'flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -325,7 +326,7 @@ export function DocRedactor({ finder, boxesOf, onEdit, onReset, names, dropTitle
         </div>
       )}
 
-      {pages.length > 0 && <FileDropzone accept={ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={300} title="Add more files" hint="They stay on your device." disabled={opening} />}
+      {pages.length > 0 && <FileDropzone accept={ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={300} title="Add more files" hint="PDF, JPG or PNG" disabled={opening} />}
 
       <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
         {status}

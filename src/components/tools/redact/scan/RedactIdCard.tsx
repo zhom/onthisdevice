@@ -23,6 +23,7 @@ import { boxId } from '../shared/boxes'
 import type { BoxKind, EditorBox } from '../shared/boxes'
 import { DocRedactor } from './DocRedactor'
 import type { PageFinder } from './DocRedactor'
+import { countOf } from '@/lib/i18n/count'
 
 const FIELD_NAME = new Map(FIELDS.map((f) => [f.id, f.name]))
 
@@ -200,7 +201,7 @@ export default function RedactIdCard() {
       title={(_page, boxes, scanned) => {
         if (!scanned) return 'Reading the document'
         const n = boxes.filter((b) => !b.keep).length
-        return n === 0 ? 'Nothing hidden yet' : `${n} ${n === 1 ? 'area' : 'areas'} hidden`
+        return n === 0 ? 'Nothing hidden yet' : `${countOf(n, 'area', 'areas')} hidden`
       }}
       description="Choose the fields to hide. Click a box to keep it visible, or drag on the image to cover more."
       options={
@@ -231,8 +232,8 @@ export default function RedactIdCard() {
           {zone && (
             <p className="text-sm text-muted-foreground">
               {zone.valid
-                ? `Machine-readable zone read: ${zone.format}, all check digits pass.`
-                : 'Machine-readable zone found, but some check digits fail. Check the boxes by eye.'}
+                ? `Machine-readable zone read: ${zone.format}. All check digits are correct.`
+                : 'Machine-readable zone found, but some check digits are wrong. Check the boxes by eye.'}
             </p>
           )}
           <div className="space-y-2">

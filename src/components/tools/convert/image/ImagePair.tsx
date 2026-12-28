@@ -24,6 +24,7 @@ import type { InFormat, OutFormat } from '@/lib/convert/image/formats'
 import { rasteriseSvg } from '@/components/tools/image-convert/_svg'
 import { createImageClient, type ImageClient } from './client'
 import type { ImageOptions, ImageSource } from './engine'
+import { countOf } from '@/lib/i18n/count'
 
 export interface ImagePairProps {
   from: InFormat
@@ -150,13 +151,13 @@ export default function ImagePair({ from, to, fromLabel, toLabel, accept }: Imag
         const bytes = await merged.save()
         const one: Done = {
           id: 'merged',
-          input: `${list.length} files`,
+          input: countOf(list.length, 'file', 'files'),
           inputSize: list.reduce((n, f) => n + f.size, 0),
           name: `${stripExtension(list[0]?.name ?? 'images')}-and-${list.length - 1}-more.pdf`,
           blob: new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'application/pdf' }),
           width: 0,
           height: 0,
-          note: `${merged.getPageCount()} pages`,
+          note: countOf(merged.getPageCount(), 'page', 'pages'),
         }
         results.splice(0, results.length, one)
         setDone([one])
@@ -214,7 +215,7 @@ export default function ImagePair({ from, to, fromLabel, toLabel, accept }: Imag
 
         {done.length > 0 ? (
           <ToolPanel
-            title={done.length === 1 ? 'Your file' : `${done.length} files`}
+            title={done.length === 1 ? 'Your file' : countOf(done.length, 'file', 'files')}
             description={
               totalIn > 0 && !progress
                 ? `${formatBytes(totalIn)} in, ${formatBytes(totalOut)} out${done[0]?.note ? `. ${done[0].note}` : '.'}`
@@ -275,7 +276,7 @@ export default function ImagePair({ from, to, fromLabel, toLabel, accept }: Imag
                 <span className="num text-sm text-muted-foreground">{opts.quality}</span>
               </div>
               <Slider id={`${uid}-q`} min={10} max={100} step={1} value={[opts.quality]} onValueChange={(v) => set('quality', v[0] ?? 85)} aria-label="Quality" />
-              <p className="text-sm text-muted-foreground">75 to 90 looks the same as the original for most photos.</p>
+              <p className="text-sm text-muted-foreground">At 75 to 90, most photos look the same as the original.</p>
             </div>
           ) : null}
           {to === 'webp' ? (
@@ -307,11 +308,11 @@ export default function ImagePair({ from, to, fromLabel, toLabel, accept }: Imag
           {to === 'gif' ? (
             <div className="space-y-2">
               <div className="flex items-baseline justify-between">
-                <Label htmlFor={`${uid}-gc`}>Colours</Label>
+                <Label htmlFor={`${uid}-gc`}>Colors</Label>
                 <span className="num text-sm text-muted-foreground">{opts.gifColors}</span>
               </div>
               <Slider id={`${uid}-gc`} min={2} max={256} step={1} value={[opts.gifColors]} onValueChange={(v) => set('gifColors', v[0] ?? 256)} aria-label="Colours" />
-              <p className="text-sm text-muted-foreground">GIF holds at most 256 colours. Fewer colours give a smaller file.</p>
+              <p className="text-sm text-muted-foreground">GIF holds at most 256 colors. Fewer colors give a smaller file.</p>
             </div>
           ) : null}
           {(to === 'gif' || to === 'webp') && (from === 'gif' || from === 'webp') ? (
@@ -324,10 +325,10 @@ export default function ImagePair({ from, to, fromLabel, toLabel, accept }: Imag
             <>
               <div className="space-y-2">
                 <div className="flex items-baseline justify-between">
-                  <Label htmlFor={`${uid}-tc`}>Colours in the drawing</Label>
+                  <Label htmlFor={`${uid}-tc`}>Colors in the drawing</Label>
                   <span className="num text-sm text-muted-foreground">{opts.traceColors}</span>
                 </div>
-                <Slider id={`${uid}-tc`} min={2} max={64} step={1} value={[opts.traceColors]} onValueChange={(v) => set('traceColors', v[0] ?? 16)} aria-label="Colours in the drawing" />
+                <Slider id={`${uid}-tc`} min={2} max={64} step={1} value={[opts.traceColors]} onValueChange={(v) => set('traceColors', v[0] ?? 16)} aria-label="Colors in the drawing" />
                 <p className="text-sm text-muted-foreground">2 for a black and white logo, 8 to 16 for flat art.</p>
               </div>
               <div className="space-y-1.5">

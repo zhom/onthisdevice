@@ -95,7 +95,7 @@ export const SWATCHES: { value: string; label: string }[] = [
   { value: '#ffffff', label: 'White' },
   { value: '#000000', label: 'Black' },
   { value: '#e8e2d6', label: 'Beige' },
-  { value: '#d9d9d9', label: 'Light grey' },
+  { value: '#d9d9d9', label: 'Light gray' },
   { value: '#2f6fde', label: 'Blue' },
   { value: '#e5484d', label: 'Red' },
   { value: '#30a46c', label: 'Green' },

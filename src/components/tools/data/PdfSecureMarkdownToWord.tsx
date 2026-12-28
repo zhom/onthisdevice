@@ -13,6 +13,7 @@ import { ResultStat } from '@/components/shared/ResultStat'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { formatBytes, formatNumber, nextFrame, slugify } from '@/lib/utils'
 import type { DocxBlock } from './pdf-secure-docx'
+import { countOf } from '@/lib/i18n/count'
 
 export interface PdfSecureMarkdownToWordProps {
   source: 'markdown' | 'html' | 'text'
@@ -77,7 +78,7 @@ export default function PdfSecureMarkdownToWord({ source }: PdfSecureMarkdownToW
 
   const convert = async () => {
     if (!text.trim()) {
-      setError('Paste something first, or drop a file onto the box above.')
+      setError('Paste some text first, or drop a file on the box above.')
       return
     }
     setBusy(true)
@@ -130,7 +131,7 @@ export default function PdfSecureMarkdownToWord({ source }: PdfSecureMarkdownToW
       }
 
       if (blocks.length === 0) {
-        setError('Nothing convertible was found in that input.')
+        setError('The input has no text that can be converted.')
         setBusy(false)
         return
       }
@@ -155,7 +156,7 @@ export default function PdfSecureMarkdownToWord({ source }: PdfSecureMarkdownToW
       })
     } catch (err) {
       setError(
-        `The document could not be built. ${err instanceof Error ? err.message : String(err)}`,
+        `The document could not be made. ${err instanceof Error ? err.message : String(err)}`,
       )
     } finally {
       setBusy(false)
@@ -180,7 +181,7 @@ export default function PdfSecureMarkdownToWord({ source }: PdfSecureMarkdownToW
 
       <ToolPanel
         title={copy.label}
-        description={`${formatNumber(words, 0)} words · ${formatNumber(characters, 0)} characters`}
+        description={`${countOf(words, 'word', 'words')} · ${countOf(characters, 'character', 'characters')}`}
         footer={
           <div className="flex flex-wrap items-center gap-2">
             <Button onClick={() => void convert()} disabled={busy || text.trim().length === 0}>
@@ -290,9 +291,8 @@ export default function PdfSecureMarkdownToWord({ source }: PdfSecureMarkdownToW
             <ResultStat label="File size" value={formatBytes(summary.blob.size)} />
           </div>
           <p className="text-sm text-muted-foreground text-pretty">
-            Headings use Word&rsquo;s built-in <code>Heading 1</code>–<code>Heading 6</code> styles,
-            so the navigation pane, the table of contents and your own theme all work. Change the
-            theme in Word and the whole document restyles.
+            Headings use the Word styles <code>Heading 1</code>–<code>Heading 6</code>, so the navigation pane,
+            the table of contents and your own theme work.
           </p>
         </ToolPanel>
       )}

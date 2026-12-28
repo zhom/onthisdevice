@@ -32,6 +32,7 @@ import { paintRedactions } from '../shared/paint'
 import type { RedactLook } from '../shared/paint'
 import { boxesAt, scanScreencast, textTracks } from './scan'
 import type { Scan, ScanProgress, TimedBox } from './scan'
+import { countOf } from '@/lib/i18n/count'
 
 const ACCEPT = '.mp4,.mov,.m4v,.webm,.mkv,video/*'
 /** A drawn box covers this long from the frame it was drawn on. */
@@ -210,7 +211,7 @@ export default function ScreencastRedactor() {
       const result = await scanScreencast(file, { onProgress: setProgress, signal: ctrl.signal })
       setScan(result)
     } catch (err) {
-      if (!(err instanceof DOMException && err.name === 'AbortError')) setError(err instanceof Error ? err.message : 'The recording could not be read.')
+      if (!(err instanceof DOMException && err.name === 'AbortError')) setError(err instanceof Error ? err.message : 'The recording could not be read. Try again, or use a shorter one.')
     } finally {
       setDownload(null)
       setProgress(null)
@@ -235,7 +236,7 @@ export default function ScreencastRedactor() {
       downloadBlob(res.blob, name)
       setStatus(`Saved ${name} (${formatBytes(res.blob.size)}).${res.audio === 'dropped' ? ' This browser could not encode the sound, so the video has none.' : ''}`)
     } catch (err) {
-      if (!(err instanceof DOMException && err.name === 'AbortError')) setError(err instanceof Error ? err.message : 'The video could not be written.')
+      if (!(err instanceof DOMException && err.name === 'AbortError')) setError(err instanceof Error ? err.message : 'The video could not be written. Try a shorter recording.')
     } finally {
       setRendering(null)
       abortRef.current = null
@@ -305,8 +306,8 @@ export default function ScreencastRedactor() {
     <div className="space-y-6">
       {!file && (
         <div className="space-y-3">
-          <FileDropzone accept={ACCEPT} onFiles={(f) => void onFiles(f)} maxSizeMb={2000} title="Drop a screen recording" hint="MP4, MOV or WebM. It stays on your device." />
-          {!cached && <p className="text-sm text-muted-foreground">The first scan downloads the OCR engine and two small models ({mb(downloadBytes())}) once.</p>}
+          <FileDropzone accept={ACCEPT} onFiles={(f) => void onFiles(f)} maxSizeMb={2000} title="Drop a screen recording" hint="MP4, MOV or WebM" />
+          {!cached && <p className="text-sm text-muted-foreground">The first scan downloads the text reader and two small models ({mb(downloadBytes())}) once.</p>}
         </div>
       )}
 
@@ -315,7 +316,7 @@ export default function ScreencastRedactor() {
       {progress && !download && (
         <ProgressPanel
           label={`Reading the recording: frame ${progress.index} of ${progress.total}`}
-          sublabel={`The screen changed ${progress.readings} ${progress.readings === 1 ? 'time' : 'times'} so far; each change is read with OCR.`}
+          sublabel={`The screen changed ${countOf(progress.readings, 'time', 'times')} so far.`}
           value={(progress.index / Math.max(1, progress.total)) * 100}
         />
       )}
@@ -451,7 +452,7 @@ export default function ScreencastRedactor() {
                     </li>
                   ))}
                 </ul>
-                {scan && groups.length === 0 && (!faces || scan.faces.length === 0) && <p className="text-sm text-muted-foreground">Nothing of the chosen types was found. Add boxes by hand where needed.</p>}
+                {scan && groups.length === 0 && (!faces || scan.faces.length === 0) && <p className="text-sm text-muted-foreground">Nothing was found. Add boxes by hand where needed.</p>}
               </div>
             )}
           </ToolPanel>

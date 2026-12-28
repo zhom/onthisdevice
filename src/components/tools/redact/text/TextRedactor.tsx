@@ -17,6 +17,7 @@ import { RedactionView, keepKey } from './RedactionView'
 import { TextInput } from './TextInput'
 import { useNer } from './useNer'
 import { useRuleSpans } from './useRuleSpans'
+import { countOf } from '@/lib/i18n/count'
 
 const SAMPLE_TEXT = `Hi Daniel,
 
@@ -156,13 +157,13 @@ export function TextRedactor({ chat = false }: { chat?: boolean }) {
               {chatInfo && chatInfo.format !== 'none' ? (
                 <>
                   <p>
-                    {CHAT_FORMAT_NAMES[chatInfo.format]}: {chatInfo.messages} messages from {senders.length}{' '}
-                    {senders.length === 1 ? 'person' : 'people'}.
+                    {CHAT_FORMAT_NAMES[chatInfo.format]}: {countOf(chatInfo.messages, 'message', 'messages')}
+                    from {countOf(senders.length, 'person', 'people')}.
                   </p>
                   <p className="mt-1 text-muted-foreground">{senders.slice(0, 12).map(([name]) => name).join(', ')}{senders.length > 12 ? ', and more' : ''}</p>
                 </>
               ) : (
-                <p className="text-muted-foreground">No sender lines found. Names are still found in the text.</p>
+                <p className="text-muted-foreground">No sender lines were found. Names in the text are still found.</p>
               )}
             </div>
           ) : null}
@@ -172,7 +173,7 @@ export function TextRedactor({ chat = false }: { chat?: boolean }) {
 
         <ToolPanel
           title="Result"
-          description={text ? 'Press a hidden item to show it again. Every occurrence of that value is kept.' : undefined}
+          description={text ? 'Press a hidden item to show that value everywhere.' : undefined}
           footer={
             text ? (
               <>
@@ -195,7 +196,7 @@ export function TextRedactor({ chat = false }: { chat?: boolean }) {
               <RedactionView pieces={result.pieces} spans={spans} kept={kept} onToggle={toggle} label="Result with hidden items" />
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">The result shows here as you type or paste.</p>
+            <p className="text-sm text-muted-foreground">The result shows here when you type or paste.</p>
           )}
         </ToolPanel>
       </div>

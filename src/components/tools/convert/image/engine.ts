@@ -103,7 +103,7 @@ function newImageData(width: number, height: number, data?: Uint8ClampedArray | 
 async function decodeHeif(bytes: ArrayBuffer): Promise<Frame[]> {
   const lib = await loadHeif()
   const images = new lib.HeifDecoder().decode(new Uint8Array(bytes))
-  if (!images.length) throw new ImageError('That HEIC file has no image the decoder can read. It may be damaged.')
+  if (!images.length) throw new ImageError('This HEIC file has no image that can be read. It may be damaged.')
   const frames: Frame[] = []
   for (const img of images) {
     const width = img.get_width()
@@ -111,7 +111,7 @@ async function decodeHeif(bytes: ArrayBuffer): Promise<Frame[]> {
     const target = { data: new Uint8ClampedArray(width * height * 4), width, height }
     const out = await new Promise<{ data: Uint8ClampedArray } | null>((resolve) => img.display(target, resolve))
     img.free?.()
-    if (!out) throw new ImageError('The HEIC decoder could not read this image. It may use a variant this decoder does not support.')
+    if (!out) throw new ImageError('This HEIC image could not be read. It may use a variant that is not supported.')
     frames.push({ image: newImageData(width, height, out.data), durationMs: 0 })
   }
   return frames
@@ -128,7 +128,7 @@ async function decodeTiff(bytes: ArrayBuffer): Promise<Frame[]> {
     const rgba = UTIF.toRGBA8(ifd)
     frames.push({ image: newImageData(ifd.width, ifd.height, rgba), durationMs: 0 })
   }
-  if (!frames.length) throw new ImageError('That TIFF has no page this decoder can read. It may use an unusual compression.')
+  if (!frames.length) throw new ImageError('This TIFF has no page that can be read. It may use an unusual compression.')
   return frames
 }
 
@@ -151,7 +151,7 @@ async function decodeAnimation(bytes: ArrayBuffer, mime: string): Promise<Frame[
       const h = image.displayHeight
       const canvas = new OffscreenCanvas(w, h)
       const ctx = canvas.getContext('2d')
-      if (!ctx) throw new ImageError('This browser could not create a canvas to read the frames.')
+      if (!ctx) throw new ImageError('Your browser blocked canvas drawing, so the frames cannot be read.')
       ctx.drawImage(image, 0, 0)
       frames.push({ image: ctx.getImageData(0, 0, w, h), durationMs: (image.duration ?? 100_000) / 1000 })
       image.close()
@@ -231,7 +231,7 @@ async function encodeIcoFrom(image: ImageData, sizes: number[]): Promise<Uint8Ar
     const bitmap = await createImageBitmap(image, sx, sy, side, side, { resizeWidth: size, resizeHeight: size, resizeQuality: 'high' })
     const canvas = new OffscreenCanvas(size, size)
     const ctx = canvas.getContext('2d')
-    if (!ctx) throw new ImageError('This browser could not create a canvas for the icon sizes.')
+    if (!ctx) throw new ImageError('Your browser blocked canvas drawing, so the icon sizes cannot be made.')
     ctx.drawImage(bitmap, 0, 0)
     bitmap.close()
     const png = await encodePixels(ctx.getImageData(0, 0, size, size), { format: 'png', quality: 100, lossless: true, speed: 6, background: null })
@@ -259,7 +259,7 @@ async function traceSvg(image: ImageData, opts: ImageOptions): Promise<string> {
     const bitmap = await createImageBitmap(image, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' })
     const canvas = new OffscreenCanvas(w, h)
     const ctx = canvas.getContext('2d')
-    if (!ctx) throw new ImageError('This browser could not create a canvas for tracing.')
+    if (!ctx) throw new ImageError('Your browser blocked canvas drawing, so the image cannot be traced.')
     ctx.drawImage(bitmap, 0, 0)
     bitmap.close()
     input = ctx.getImageData(0, 0, w, h)
@@ -323,7 +323,7 @@ export async function runImageJob(source: ImageSource, opts: ImageOptions): Prom
 
   const { frames, animated, pages } = await decode(source, opts)
   const first = frames[0]
-  if (!first) throw new ImageError('That file contains no image.')
+  if (!first) throw new ImageError('This file contains no image.')
   const t = opts.target
   const out = (bytes: Uint8Array | ArrayBuffer, w: number, h: number, part?: number): ImageOutput => ({
     bytes: bytes instanceof Uint8Array ? toBuffer(bytes) : bytes,
@@ -397,7 +397,7 @@ export async function runImageJob(source: ImageSource, opts: ImageOptions): Prom
 export function describeImageError(err: unknown): string {
   if (err instanceof ImageError) return err.message
   if (err instanceof RangeError || (err instanceof Error && /allocat|out of memory|memory access/i.test(err.message))) {
-    return 'The browser ran out of memory on that image. Try fewer files at once or a smaller image.'
+    return 'The browser ran out of memory. Try fewer files at once or a smaller image.'
   }
   if (err instanceof Error && err.message) return `Conversion failed: ${err.message}`
   return 'Conversion failed. Reload the page and try one file at a time.'

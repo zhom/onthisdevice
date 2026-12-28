@@ -27,6 +27,7 @@ import {
   type OutputFormat,
   type ProcessedItem,
 } from './image-utils'
+import { countOf } from '@/lib/i18n/count'
 
 type Fill = 'transparent' | 'white' | 'black' | 'custom'
 
@@ -116,7 +117,7 @@ export default function RotateImage() {
         setPreview(downscale(bitmap, 560))
         bitmap.close()
       } catch (err) {
-        setError(errorMessage(err, 'That image could not be read.'))
+        setError(errorMessage(err, 'That image could not be read. Try a JPG or PNG copy.'))
       }
     },
     [files, clearResults],
@@ -192,10 +193,10 @@ export default function RotateImage() {
       }
       setProgress(100)
       setResults(out)
-      setStatus(`Rotated ${out.length} ${out.length === 1 ? 'image' : 'images'} by ${angle}°.`)
+      setStatus(`Rotated ${countOf(out.length, 'image', 'images')} by ${angle}°.`)
     } catch (err) {
       revokeAll(out)
-      setError(errorMessage(err, 'Rotation failed. Try a different image.'))
+      setError(errorMessage(err, 'The image could not be rotated. Try another one.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -219,7 +220,7 @@ export default function RotateImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop images here to rotate"
-        hint="Straighten a scan or turn a batch of photos"
+        hint="or click to browse"
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}
@@ -231,7 +232,7 @@ export default function RotateImage() {
             description={
               outSize && sourceSize
                 ? `${sourceSize.w} × ${sourceSize.h} px → ${outSize.w} × ${outSize.h} px`
-                : 'Live preview of the first image.'
+                : 'The first image'
             }
           >
             <div
@@ -251,7 +252,7 @@ export default function RotateImage() {
             footer={
               <Button size="lg" onClick={run} disabled={busy} className="w-full">
                 <RotateCw className="size-4" aria-hidden="true" />
-                {busy ? 'Rotating…' : `Rotate ${files.length} ${files.length === 1 ? 'image' : 'images'}`}
+                {busy ? 'Rotating…' : `Rotate ${countOf(files.length, 'image', 'images')}`}
               </Button>
             }
           >
@@ -331,7 +332,7 @@ export default function RotateImage() {
                     <SelectItem value="transparent">Transparent (PNG / WebP only)</SelectItem>
                     <SelectItem value="white">White</SelectItem>
                     <SelectItem value="black">Black</SelectItem>
-                    <SelectItem value="custom">Custom colour…</SelectItem>
+                    <SelectItem value="custom">Custom color…</SelectItem>
                   </SelectContent>
                 </Select>
                 {fill === 'custom' && (
@@ -339,7 +340,7 @@ export default function RotateImage() {
                     <Input
                       id="rotate-custom-color"
                       type="color"
-                      aria-label="Custom background colour"
+                      aria-label="Custom background color"
                       value={customColor}
                       onChange={(e) => {
                         clearResults()
@@ -352,7 +353,7 @@ export default function RotateImage() {
                 )}
                 {fill === 'transparent' && effectiveFormat === 'jpeg' && (
                   <p className="text-xs text-muted-foreground">
-                    JPEG has no transparency, so the corners will be filled white.
+                    JPEG has no transparency, so the corners become white.
                   </p>
                 )}
               </div>

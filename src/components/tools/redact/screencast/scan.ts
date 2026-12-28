@@ -61,7 +61,7 @@ export interface ScanProgress {
 function signature(canvas: OffscreenCanvas | HTMLCanvasElement): Uint8Array {
   const c = new OffscreenCanvas(SIG_W, SIG_H)
   const ctx = c.getContext('2d', { willReadFrequently: true })
-  if (!ctx) throw new Error('This browser blocked canvas access, so the video cannot be read.')
+  if (!ctx) throw new Error('Your browser blocked canvas drawing, so the video cannot be read.')
   ctx.drawImage(canvas, 0, 0, SIG_W, SIG_H)
   const d = ctx.getImageData(0, 0, SIG_W, SIG_H).data
   const out = new Uint8Array(SIG_W * SIG_H)

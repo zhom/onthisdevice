@@ -16,7 +16,7 @@ function friendlyReadError(error: unknown, fileName: string): string {
     return `“${fileName}” is password-protected. Remove the password in Excel, then try again.`
   }
   if (/unsupported file|corrupt|zip|end of central directory/i.test(message)) {
-    return `“${fileName}” doesn’t look like a spreadsheet this tool can read. Save it as .xlsx or .csv and retry.`
+    return `“${fileName}” is not a spreadsheet this tool can read. Save it as .xlsx or .csv and try again.`
   }
   return `Could not read “${fileName}”: ${message}`
 }

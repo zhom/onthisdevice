@@ -23,6 +23,7 @@ import { LanguagePick } from './LanguagePick'
 import { prepareForOcr } from './prepare'
 import { PRESETS } from './presets'
 import type { ReadSlug } from './presets'
+import { countOf } from '@/lib/i18n/count'
 
 interface Item {
   file: File
@@ -62,13 +63,13 @@ export default function ReadTool({ slug }: { slug: ReadSlug }) {
           )
           list[i] = { ...list[i], text: page.text, confidence: page.confidence }
         } catch (err) {
-          list[i] = { ...list[i], text: '', confidence: 0, error: err instanceof Error ? err.message : 'This image could not be read.' }
+          list[i] = { ...list[i], text: '', confidence: 0, error: err instanceof Error ? err.message : 'This image could not be read. Try a JPG or PNG copy.' }
         }
         setItems([...list])
       }
       localStorage.setItem(SEEN, '1')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The text reader could not start.')
+      setError(err instanceof Error ? err.message : 'The text reader could not start. Reload the page and try again.')
     } finally {
       setStatus(null)
     }
@@ -128,8 +129,8 @@ export default function ReadTool({ slug }: { slug: ReadSlug }) {
               current.text === null
                 ? 'Reading.'
                 : current.text
-                  ? `${current.text.split(/\s+/).filter(Boolean).length} words. Confidence ${Math.round(current.confidence)}%. You can edit the text.`
-                  : 'No text was found in this image.'
+                  ? `${countOf(current.text.split(/\s+/).filter(Boolean).length, 'word', 'words')}. Confidence ${Math.round(current.confidence)}%. You can edit the text.`
+                  : 'No text was found in this image. Try a sharper or larger one.'
             }
             footer={
               <>

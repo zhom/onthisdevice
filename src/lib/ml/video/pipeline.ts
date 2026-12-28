@@ -64,7 +64,7 @@ type Ctx = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D
 
 export function webCodecsGap(): string | null {
   if (typeof VideoDecoder === 'undefined' || typeof VideoEncoder === 'undefined') {
-    return 'This browser cannot decode and encode video inside a web page. Use a current version of Chrome, Edge, Firefox or Safari.'
+    return 'This browser cannot edit video in a web page. Use a current version of Chrome, Edge, Firefox or Safari.'
   }
   return null
 }
@@ -212,7 +212,7 @@ export async function renderVideo(file: Blob, opts: RenderOptions): Promise<Rend
     })
     const canvas = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(width, height) : Object.assign(document.createElement('canvas'), { width, height })
     const ctx = canvas.getContext('2d') as Ctx | null
-    if (!ctx) throw new Error('This browser blocked canvas access.')
+    if (!ctx) throw new Error('Your browser blocked canvas drawing, so the video cannot be processed.')
 
     let frame = 0
     const began = performance.now()
@@ -267,7 +267,7 @@ export async function renderVideo(file: Blob, opts: RenderOptions): Promise<Rend
     }
     if (opts.signal?.aborted) throw abortError()
     const buffer = output.target.buffer
-    if (!buffer) throw new Error('The encoder produced no data.')
+    if (!buffer) throw new Error('The encoder gave no data. Try again, or use a shorter video.')
     const mimeType = output.format.mimeType
     return {
       blob: new Blob([buffer], { type: mimeType }),

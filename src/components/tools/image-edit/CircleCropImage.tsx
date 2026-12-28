@@ -32,6 +32,7 @@ import {
   type OutputFormat,
   type ProcessedItem,
 } from './image-utils'
+import { countOf } from '@/lib/i18n/count'
 
 type Shape = 'circle' | 'rounded' | 'square'
 
@@ -177,7 +178,7 @@ export default function CircleCropImage() {
           return decoded.bitmap
         })
       } catch (err) {
-        setError(errorMessage(err, 'That image could not be read.'))
+        setError(errorMessage(err, 'That image could not be read. Try a JPG or PNG copy.'))
       }
     },
     [files, clearResults],
@@ -274,10 +275,10 @@ export default function CircleCropImage() {
       }
       setProgress(100)
       setResults(out)
-      setStatus(`Created ${out.length} ${out.length === 1 ? 'image' : 'images'} at ${size} × ${size} px.`)
+      setStatus(`Created ${countOf(out.length, 'image', 'images')} at ${size} × ${size} px.`)
     } catch (err) {
       revokeAll(out)
-      setError(errorMessage(err, 'The crop could not be rendered.'))
+      setError(errorMessage(err, 'The image could not be cropped. Try a smaller one.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -292,7 +293,7 @@ export default function CircleCropImage() {
         onFiles={onFiles}
         maxSizeMb={200}
         title="Drop a photo to make a round avatar"
-        hint="Gives a transparent PNG for profile pictures, team pages and Slack"
+        hint="or click to browse"
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorderFiles} />}
@@ -301,7 +302,7 @@ export default function CircleCropImage() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <ToolPanel
             title="Preview"
-            description={`Output: ${size} × ${size} px · drag the image to reposition it.`}
+            description={`Output: ${size} × ${size} px`}
           >
             <div
               className="flex items-center justify-center rounded-lg bg-muted p-4"
@@ -318,8 +319,7 @@ export default function CircleCropImage() {
               />
             </div>
             <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-              <Move className="size-3.5" aria-hidden="true" />
-              Drag the preview, or use the position sliders below for precise control.
+              <Move className="size-3.5" aria-hidden="true" /> Drag the preview, or use the sliders below.
             </p>
           </ToolPanel>
 
@@ -328,7 +328,7 @@ export default function CircleCropImage() {
             footer={
               <Button size="lg" onClick={run} disabled={busy} className="w-full">
                 <CircleUser className="size-4" aria-hidden="true" />
-                {busy ? 'Rendering…' : `Crop ${files.length} ${files.length === 1 ? 'image' : 'images'}`}
+                {busy ? 'Rendering…' : `Crop ${countOf(files.length, 'image', 'images')}`}
               </Button>
             }
           >
@@ -466,7 +466,7 @@ export default function CircleCropImage() {
                         onChange={(e) => set('borderColor', e.target.value)}
                         className="h-10 w-14 p-1"
                       />
-                      <Label htmlFor="cc-border-color">Border colour</Label>
+                      <Label htmlFor="cc-border-color">Border color</Label>
                     </div>
                   </>
                 )}
@@ -488,7 +488,7 @@ export default function CircleCropImage() {
                       onChange={(e) => set('backgroundColor', e.target.value)}
                       className="h-10 w-14 p-1"
                     />
-                    <Label htmlFor="cc-bg-color">Background colour</Label>
+                    <Label htmlFor="cc-bg-color">Background color</Label>
                   </div>
                 )}
               </div>
@@ -515,8 +515,8 @@ export default function CircleCropImage() {
                   <p className="flex items-start gap-2 rounded-md bg-muted p-2 text-xs">
                     <TriangleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
                     <span>
-                      JPEG cannot store transparency, so the area outside the circle will be black.
-                      Turn on a solid background, or choose PNG.
+                      JPEG has no transparency, so the corners become black. Turn on a solid background, or
+                      choose PNG.
                     </span>
                   </p>
                 )}

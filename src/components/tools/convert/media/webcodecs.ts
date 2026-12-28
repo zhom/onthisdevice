@@ -79,7 +79,7 @@ export async function convertWithWebCodecs(
     }
     const buffer = output.target.buffer
     if (!buffer || buffer.byteLength === 0) return null
-    const summary = `Converted with the browser's own media engine${hasAudio ? '' : ', no sound track'}. Streams are copied where ${to.toUpperCase()} can hold them.`
+    const summary = `Converted with your browser's own encoders${hasAudio ? '' : '. The file has no sound'}.`
     return { blob: new Blob([buffer], { type: output.format.mimeType }), summary }
   } catch (err) {
     if (signal.aborted) throw err

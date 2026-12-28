@@ -8,6 +8,7 @@
  */
 import type { PDFEmbeddedPage, PDFPage } from 'pdf-lib'
 import type { PDFPageProxy } from 'pdfjs-dist'
+import { countOf } from '@/lib/i18n/count'
 
 export type PdfLib = typeof import('pdf-lib')
 
@@ -111,7 +112,7 @@ export function parsePageRanges(spec: string, pageCount: number): number[] {
   const add = (p: number) => {
     if (p < 1 || p > pageCount) {
       throw new Error(
-        `Page ${p} does not exist. This document has ${pageCount} page${pageCount === 1 ? '' : 's'}.`,
+        `Page ${p} does not exist. This document has ${countOf(pageCount, 'page', 'pages')}.`,
       )
     }
     if (!seen.has(p)) {

@@ -25,7 +25,7 @@ import type { Download as DownloadState } from '../common/model'
 export type VoiceSlug = 'text-to-speech' | 'text-to-mp3'
 
 const SAMPLE =
-  'Welcome. This voice is made by a model that runs in your browser, so the text you type never leaves your device. Paste an article, a story or a script, choose a voice, and press Read aloud.'
+  'Welcome. This voice runs in your browser. Paste an article, a story or a script, choose a voice, and press Read aloud.'
 const LIMIT = 20000
 
 export default function VoiceTool({ slug }: { slug: VoiceSlug }) {
@@ -81,7 +81,7 @@ export default function VoiceTool({ slug }: { slug: VoiceSlug }) {
     } catch (err) {
       if (isAbort(err)) {
         if (parts.length) setAudio(joinSamples(parts))
-      } else setError(err instanceof Error ? err.message : 'The voice model stopped.')
+      } else setError(err instanceof Error ? err.message : 'The voice model stopped. Try again.')
     } finally {
       if (abortRef.current === abort) {
         setDownload(null)

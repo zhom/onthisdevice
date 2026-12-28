@@ -23,6 +23,7 @@ import {
   safeNumber,
   type PhotoFormat,
 } from './photo-image'
+import { countOf } from '@/lib/i18n/count'
 
 export type CombineLayout = 'horizontal' | 'vertical' | 'grid'
 type Sizing = 'original' | 'smallest' | 'largest'
@@ -212,7 +213,7 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
       setError(null)
       clearOutput()
       setBusy(true)
-      setStatus(`Decoding ${incoming.length} ${incoming.length === 1 ? 'image' : 'images'}…`)
+      setStatus(`Reading ${countOf(incoming.length, 'image', 'images')}…`)
       const loaded: Loaded[] = []
       try {
         for (const file of incoming) {
@@ -222,10 +223,10 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
         }
         setFiles((prev) => [...prev, ...incoming])
         setItems((prev) => [...prev, ...loaded])
-        setStatus(`${loaded.length} added.`)
+        setStatus(`${countOf(loaded.length, 'image', 'images')} added.`)
       } catch (err) {
         for (const item of loaded) item.bitmap.close()
-        setError(photoError(err, 'One of those images could not be opened.'))
+        setError(photoError(err, 'One of those images could not be opened. Try a JPG or PNG copy.'))
         setStatus('')
       } finally {
         setBusy(false)
@@ -272,7 +273,7 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
     if (items.length === 0) return
     setBusy(true)
     setError(null)
-    setStatus('Compositing at full resolution…')
+    setStatus('Combining at full resolution…')
     try {
       await nextFrame()
       const canvas = compose(items, options, 1)
@@ -283,7 +284,7 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
       setStatus(`Done: ${canvas.width}×${canvas.height} px, ${formatBytes(blob.size)}.`)
       downloadBlob(blob, name)
     } catch (err) {
-      setError(photoError(err, 'Compositing failed. Try fewer or smaller images.'))
+      setError(photoError(err, 'The images could not be combined. Try fewer or smaller images.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -309,7 +310,7 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
         onFiles={onFiles}
         maxSizeMb={150}
         title={collage ? 'Drop the photos for your collage' : 'Drop two or more images'}
-        hint="Add as many as you like"
+        hint="or click to browse"
       />
 
       {files.length > 0 && <FileChips files={files} onRemove={removeFile} onReorder={reorder} />}
@@ -320,7 +321,7 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <ToolPanel
             title="Preview"
-            description={`Output canvas: ${Math.round(plan.width)} × ${Math.round(plan.height)} px (${megapixels.toFixed(1)} MP)`}
+            description={`Output: ${Math.round(plan.width)} × ${Math.round(plan.height)} px (${megapixels.toFixed(1)} MP)`}
           >
             <div
               className="flex min-h-56 items-center justify-center overflow-hidden rounded-lg bg-muted p-2"
@@ -399,7 +400,7 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
                     <SelectContent>
                       <SelectItem value="original">Keep every image at its own size</SelectItem>
                       <SelectItem value="smallest">
-                        Scale all to the smallest ({options.layout === 'horizontal' ? 'no upscaling' : 'no upscaling'})
+                        Scale all to the smallest (no upscaling)
                       </SelectItem>
                       <SelectItem value="largest">Scale all to the largest</SelectItem>
                     </SelectContent>
@@ -415,7 +416,7 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="start">{options.layout === 'vertical' ? 'Left' : 'Top'}</SelectItem>
-                    <SelectItem value="center">Centre</SelectItem>
+                    <SelectItem value="center">Center</SelectItem>
                     <SelectItem value="end">{options.layout === 'vertical' ? 'Right' : 'Bottom'}</SelectItem>
                   </SelectContent>
                 </Select>
@@ -448,7 +449,7 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
               <div className="flex items-center justify-between gap-3 rounded-md bg-muted p-3">
                 <div>
                   <Label htmlFor="combine-transparent">Transparent background</Label>
-                  <p className="text-xs text-muted-foreground">PNG or WebP output only.</p>
+                  <p className="text-xs text-muted-foreground">Needs PNG or WebP output.</p>
                 </div>
                 <Switch
                   id="combine-transparent"
@@ -459,7 +460,7 @@ export default function CombineImages({ defaultLayout = 'horizontal', collage = 
 
               {!options.transparent && (
                 <div className="space-y-2">
-                  <Label htmlFor="combine-bg">Background colour</Label>
+                  <Label htmlFor="combine-bg">Background color</Label>
                   <Input
                     id="combine-bg"
                     type="color"

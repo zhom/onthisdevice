@@ -7,7 +7,7 @@ export default function SvgToPng() {
       fixedTarget="png"
       svgControls
       dropTitle="Drop SVG files here"
-      dropHint="or click to browse. Pick a scale or an exact width below, then download the PNG."
+      dropHint="or click to browse. Choose the size below."
       zipName="svg-to-png"
     />
   )

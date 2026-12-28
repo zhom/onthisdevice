@@ -41,7 +41,7 @@ export function canvasReader(source: DrawableSource, width: number, height: numb
       if (!scratch || !scratchCtx) {
         scratch = new OffscreenCanvas(dw, dh)
         scratchCtx = scratch.getContext('2d', { willReadFrequently: true })
-        if (!scratchCtx) throw new Error('This browser blocked canvas access, so the image cannot be read.')
+        if (!scratchCtx) throw new Error('Your browser blocked canvas drawing, so the image cannot be read.')
       }
       if (scratch.width !== dw || scratch.height !== dh) {
         scratch.width = dw

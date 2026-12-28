@@ -11,6 +11,7 @@ import { downloadBlob, formatBytes, nextFrame, stripExtension } from '@/lib/util
 
 import { docxToRawText } from './docx'
 import { Field, OutputPane, ToggleRow, WarningList } from './ui'
+import { countOf } from '@/lib/i18n/count'
 
 interface Converted {
   name: string
@@ -90,7 +91,7 @@ export default function DocxToText() {
         const { value, warnings } = await docxToRawText(file)
         out.push({ name: file.name, text: value, warnings })
       } catch (err) {
-        failures.push(err instanceof Error ? err.message : `Could not read ${file.name}.`)
+        failures.push(err instanceof Error ? err.message : `Could not read ${file.name}. Save it as .docx again and retry.`)
       }
       setProgress(Math.round(((i + 1) / files.length) * 100))
     }
@@ -120,7 +121,7 @@ export default function DocxToText() {
       const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' })
       downloadBlob(blob, 'word-documents-as-text.zip')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The ZIP could not be created.')
+      setError(err instanceof Error ? err.message : 'The ZIP could not be created. Download the files one by one.')
     } finally {
       setZipping(false)
     }
@@ -155,7 +156,7 @@ export default function DocxToText() {
     <div className="space-y-4">
       <ToolPanel
         title="Text layout"
-        description={`${results.length} document${results.length === 1 ? '' : 's'} converted on this device.`}
+        description={`${countOf(results.length, 'document', 'documents')} converted`}
         footer={
           <div className="flex flex-wrap gap-2">
             {results.length > 1 ? (
@@ -216,7 +217,7 @@ export default function DocxToText() {
           <ToggleRow
             id="d2t-quotes"
             label="Straighten smart quotes and dashes"
-            hint="Turns “ ” ‘ ’ … into plain ASCII."
+            hint="Changes “ ” ‘ ’ … to plain characters."
             checked={plainQuotes}
             onCheckedChange={setPlainQuotes}
           />
@@ -232,14 +233,14 @@ export default function DocxToText() {
         value={text}
         filename={`${stripExtension(current?.name ?? 'document')}.txt`}
         mime="text/plain"
-        emptyHint="This document has no readable text."
+        emptyHint="This document has no text."
         rows={24}
         downloadLabel="Download .txt"
         stats={[
           { label: 'words', value: words.toLocaleString() },
           { label: 'characters', value: text.length.toLocaleString() },
           { label: 'paragraphs', value: text.split(/\n{2,}/).filter((p) => p.trim() !== '').length.toLocaleString() },
-          { label: 'read time', value: `${Math.max(1, Math.round(words / 220))} min` },
+          { label: 'reading time', value: `${Math.max(1, Math.round(words / 220))} min` },
           { label: 'size', value: formatBytes(new TextEncoder().encode(text).length) },
         ]}
       />

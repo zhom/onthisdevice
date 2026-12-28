@@ -35,6 +35,7 @@ import {
   watermarkPlacements,
   type WatermarkPosition,
 } from './watermark-layout'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'text' | 'image'
 type Layer = 'over' | 'behind'
@@ -419,13 +420,12 @@ export default function WatermarkPdf() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
           <ToolPanel
             title="Watermark"
-            description={`${file.name} · ${formatNumber(pageCount, 0)} pages`}
+            description={`${file.name} · ${countOf(pageCount, 'page', 'pages')}`}
             footer={
               <div className="flex flex-wrap items-center gap-2">
                 <Button onClick={() => void apply()} disabled={busy || targetPages.pages.length === 0}>
                   <Droplets className="me-2 size-4" aria-hidden="true" />
-                  Apply to {targetPages.pages.length} page
-                  {targetPages.pages.length === 1 ? '' : 's'}
+                  Apply to {countOf(targetPages.pages.length, 'page', 'pages')}
                 </Button>
                 {targetPages.error && (
                   <span className="text-sm text-destructive" role="alert">

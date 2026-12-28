@@ -34,11 +34,11 @@ const command = `ffmpeg ${planFfmpeg(pair.to, `input.${a.ext[0]}`, settings, nul
   {pair.note}
   {
     fast
-      ? ` The page first tries the browser's own media engine, which copies streams that ${b.label} can hold and encodes the rest with the built-in, often hardware-accelerated, encoders. If the browser cannot read a track, the FFmpeg engine does the job instead.`
-      : ' The page runs FFmpeg, compiled to WebAssembly, in this tab. It first reads the codecs in your file and copies any stream the new format can hold as it is.'
+      ? ` The page copies video and sound that ${b.label} can hold and encodes the rest with your browser's own encoders. If the browser cannot read a track, the FFmpeg engine converts the file.`
+      : ' The page runs FFmpeg in this tab. It copies any video or sound that the new format can hold and encodes the rest.'
   }
 </p>
-<p>When the file has to be fully re-encoded, the command is equivalent to:</p>
+<p>For a full re-encode, the command is:</p>
 <pre class="overflow-x-auto"><code>{command}</code></pre>
 
 <h2>{a.label} and {b.label} compared</h2>

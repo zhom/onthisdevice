@@ -31,6 +31,7 @@ import { startRecording } from '../common/recorder'
 import type { Recording } from '../common/recorder'
 import { PRESETS } from './presets'
 import type { TranscribeSlug } from './presets'
+import { countOf } from '@/lib/i18n/count'
 
 interface Source {
   file: File
@@ -94,7 +95,7 @@ export default function TranscribeTool({ slug }: { slug: TranscribeSlug }) {
       setElapsed(0)
       setRecording(await startRecording())
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The microphone could not start.')
+      setError(err instanceof Error ? err.message : 'The microphone could not start. Check the browser permission.')
     }
   }
 
@@ -138,7 +139,7 @@ export default function TranscribeTool({ slug }: { slug: TranscribeSlug }) {
     } catch (err) {
       if (isAbort(err)) return
       setPhase({ kind: 'idle' })
-      setError(err instanceof Error ? err.message : 'The transcription stopped.')
+      setError(err instanceof Error ? err.message : 'The transcription stopped. Try again.')
     }
   }
 
@@ -254,7 +255,7 @@ export default function TranscribeTool({ slug }: { slug: TranscribeSlug }) {
 
       {(words.length > 0 || phase.kind === 'done') && (
         <ToolPanel
-          title={phase.kind === 'done' ? `${words.length ? words.length.toLocaleString() : 'No'} words` : 'Transcript so far'}
+          title={phase.kind === 'done' ? words.length ? countOf(words.length, 'word', 'words') : 'No words' : 'Transcript so far'}
           description={
             phase.kind === 'done' && !words.length
               ? 'No speech was found in this file.'

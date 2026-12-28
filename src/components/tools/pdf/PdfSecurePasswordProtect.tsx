@@ -14,6 +14,7 @@ import { ToolPanel } from '@/components/shared/ToolPanel'
 import { formatBytes, formatNumber, nextFrame } from '@/lib/utils'
 import type { PdfPermissions } from './pdf-secure-crypto'
 import { bytesToBlob, copyBytes, humanPdfError, outputName, readFileBytes } from './pdf-secure-shared'
+import { countOf } from '@/lib/i18n/count'
 
 interface PermissionRow {
   key: keyof PdfPermissions
@@ -223,9 +224,7 @@ export default function PdfSecurePasswordProtect() {
       }
 
       if (report.opaque > 0) {
-        verifyNote += ` ${report.opaque} damaged object${
-          report.opaque === 1 ? '' : 's'
-        } in the source could not be re-encrypted and were copied through as-is.`
+        verifyNote += ` ${countOf(report.opaque, 'damaged object', 'damaged objects')} could not be encrypted and stayed as in the source.`
       }
 
       setResult({
@@ -265,9 +264,7 @@ export default function PdfSecurePasswordProtect() {
       {file && pageCount > 0 && (
         <ToolPanel
           title="Set the password"
-          description={`${file.name} · ${formatNumber(pageCount, 0)} page${
-            pageCount === 1 ? '' : 's'
-          } · ${formatBytes(file.size)}`}
+          description={`${file.name} · ${countOf(pageCount, 'page', 'pages')} · ${formatBytes(file.size)}`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void run()} disabled={busy || !userPassword || mismatch}>

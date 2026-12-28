@@ -41,7 +41,7 @@ async function decodeWithWebAudio(file: File, rate: number): Promise<AudioBuffer
 async function decodeWithWebCodecs(input: Input): Promise<AudioBuffer> {
   const track = await input.getPrimaryAudioTrack()
   if (!track) throw new Error('This file has no sound.')
-  if (!(await track.canDecode())) throw new Error('This browser cannot decode the sound in this file.')
+  if (!(await track.canDecode())) throw new Error('This browser cannot decode the sound in this file. Try an MP3 or WAV copy.')
   const pieces: AudioBuffer[] = []
   for await (const { buffer } of new AudioBufferSink(track).buffers()) pieces.push(buffer)
   if (pieces.length === 0) throw new Error('This file has no sound.')

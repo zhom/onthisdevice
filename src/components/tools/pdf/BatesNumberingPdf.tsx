@@ -42,6 +42,7 @@ import {
   readFileBytes,
 } from './pdf-pages-core'
 import { NumberField, ProofPanel } from './pdf-pages-ui'
+import { countOf } from '@/lib/i18n/count'
 
 type Corner =
   | 'top-left'
@@ -459,7 +460,7 @@ export default function BatesNumberingPdf() {
             <div className="flex flex-wrap items-center gap-3">
               <Button type="button" className="gap-2" onClick={() => void run()} disabled={busy}>
                 <Hash className="size-4" aria-hidden="true" />
-                {busy ? 'Stamping…' : `Stamp ${files.length} file${files.length === 1 ? '' : 's'}`}
+                {busy ? 'Stamping…' : `Stamp ${countOf(files.length, 'file', 'files')}`}
               </Button>
               <Button
                 type="button"

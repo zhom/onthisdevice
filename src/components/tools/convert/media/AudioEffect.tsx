@@ -87,7 +87,7 @@ export default function AudioEffect({ effect }: { effect: Effect }) {
   if (!file) {
     return (
       <div className="space-y-4">
-        <FileDropzone accept={ACCEPT} onFiles={source.select} maxSizeMb={1024} title="Drop an audio file" hint="MP3, WAV, M4A, OGG, FLAC and more, or a video to take the sound from" />
+        <FileDropzone accept={ACCEPT} onFiles={source.select} maxSizeMb={1024} title="Drop an audio file" hint="MP3, WAV, M4A, OGG, FLAC and more, or a video" />
         <EngineNotice />
       </div>
     )
@@ -121,7 +121,7 @@ export default function AudioEffect({ effect }: { effect: Effect }) {
                 onChange={(v) => set('speed', Number(v))}
                 options={[0.5, 0.75, 0.8, 0.9, 1.1, 1.25, 1.5, 1.75, 2, 3].map((v) => ({ value: String(v), label: `${v}×${v < 1 ? ' (slower)' : ' (faster)'}` }))}
               />
-              <SwitchField label="Keep the pitch" checked={s.keepPitch} onChange={(v) => set('keepPitch', v)} hint="Off: faster audio sounds higher, like a tape played fast." />
+              <SwitchField label="Keep the pitch" checked={s.keepPitch} onChange={(v) => set('keepPitch', v)} hint="When this is off, faster audio sounds higher." />
             </>
           ) : null}
           {effect === 'volume' ? (
@@ -132,7 +132,7 @@ export default function AudioEffect({ effect }: { effect: Effect }) {
                 onChange={(v) => set('gainDb', Number(v))}
                 options={[-12, -6, -3, 3, 6, 9, 12, 18, 24].map((v) => ({ value: String(v), label: `${v > 0 ? '+' : ''}${v} dB (${(10 ** (v / 20)).toFixed(2)}× amplitude)` }))}
               />
-              <SwitchField label="Limit peaks" checked={s.limiter} onChange={(v) => set('limiter', v)} hint="Stops loud parts from clipping after a boost." />
+              <SwitchField label="Limit peaks" checked={s.limiter} onChange={(v) => set('limiter', v)} hint="Stops loud parts from distorting after a boost." />
             </>
           ) : null}
           {effect === 'normalize' ? (

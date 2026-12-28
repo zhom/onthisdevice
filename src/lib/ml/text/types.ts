@@ -59,7 +59,7 @@ export const TYPE_INFO: readonly TypeInfo[] = [
   { type: 'EMAIL', tag: 'EMAIL', name: 'Emails', one: 'email', defaultOn: true },
   { type: 'PHONE', tag: 'PHONE', name: 'Phone numbers', one: 'phone number', defaultOn: true },
   { type: 'ADDRESS', tag: 'ADDRESS', name: 'Street addresses', one: 'street address', defaultOn: true },
-  { type: 'POSTCODE', tag: 'POSTCODE', name: 'Postcodes', one: 'postcode', defaultOn: true },
+  { type: 'POSTCODE', tag: 'POSTCODE', name: 'Postal codes', one: 'postcode', defaultOn: true },
   { type: 'CARD', tag: 'CARD', name: 'Card numbers', one: 'card number', defaultOn: true },
   { type: 'IBAN', tag: 'IBAN', name: 'Bank accounts', one: 'bank account', defaultOn: true },
   { type: 'ID', tag: 'ID', name: 'ID numbers', one: 'ID number', defaultOn: true },

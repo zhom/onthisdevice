@@ -22,6 +22,7 @@ import { DownloadNote } from '../common/model'
 import { LanguagePick } from './LanguagePick'
 import { ocrPdf } from './pdf'
 import type { PdfProgress, PdfResult } from './pdf'
+import { countOf } from '@/lib/i18n/count'
 
 export type PdfReadSlug = 'ocr-pdf' | 'extract-text-from-scanned-pdf'
 
@@ -48,7 +49,7 @@ export default function PdfReadTool({ slug }: { slug: PdfReadSlug }) {
       setResult(out)
       setText(out.text)
     } catch (err) {
-      if (!isAbort(err)) setError(describePdfError(err, 'This PDF could not be read.'))
+      if (!isAbort(err)) setError(describePdfError(err, 'This PDF could not be read. Check that it opens in a PDF reader.'))
     } finally {
       if (abortRef.current === abort) setProgress(null)
     }
@@ -60,8 +61,8 @@ export default function PdfReadTool({ slug }: { slug: PdfReadSlug }) {
     <div className="space-y-6">
       <ToolPanel>
         <LanguagePick id={slug} langs={langs} onChange={setLangs} latinOnly={searchable} />
-        {searchable && <p className="text-[0.8125rem] text-muted-foreground">The searchable PDF takes languages in the Latin alphabet. For other scripts, use extract text from scanned PDF.</p>}
-        {!file && <FileDropzone accept=".pdf,application/pdf" onFiles={(f) => f[0] && void run(f[0], langs)} maxSizeMb={300} title="Drop a scanned PDF" hint="Pages that already have text are kept as they are." />}
+        {searchable && <p className="text-[0.8125rem] text-muted-foreground">The searchable PDF supports only languages in the Latin alphabet. For other languages, use Extract Text from Scanned PDF.</p>}
+        {!file && <FileDropzone accept=".pdf,application/pdf" onFiles={(f) => f[0] && void run(f[0], langs)} maxSizeMb={300} title="Drop a scanned PDF" hint="Pages that already have text stay as they are." />}
         {!file && <DownloadNote bytes={readDownloadBytes(langs)} cached={null} what="the text reader" />}
         {progress && (
           <>
@@ -76,7 +77,7 @@ export default function PdfReadTool({ slug }: { slug: PdfReadSlug }) {
       {done && file && (
         <ToolPanel
           title={file.name}
-          description={`${result.pages} ${result.pages === 1 ? 'page' : 'pages'}${result.kept ? `, ${result.kept} already had text and ${result.kept === 1 ? 'was' : 'were'} kept` : ''}.`}
+          description={`${countOf(result.pages, 'page', 'pages')}${result.kept ? `. Kept as is, because they had text: ${result.kept}` : ''}.`}
           footer={
             <>
               {result.searchable && <DownloadButton blob={result.searchable} filename={`${base}-searchable.pdf`} label="Download searchable PDF" />}

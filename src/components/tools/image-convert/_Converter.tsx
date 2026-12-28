@@ -45,6 +45,7 @@ import type { EncodeSettings, JobSource, RasterFormat } from './_engine'
 import { createJobRunner } from './_runner'
 import { DEFAULT_SVG_SIZING, rasteriseSvg } from './_svg'
 import type { SvgSizeMode, SvgSizing } from './_svg'
+import { countOf } from '@/lib/i18n/count'
 
 export interface ImageConverterProps {
   /** `accept` string handed to the dropzone, e.g. `.png,image/png`. */
@@ -100,10 +101,10 @@ const TARGET_BLURB: Record<RasterFormat, string> = {
 }
 
 const QUALITY_HINT: Record<RasterFormat, string> = {
-  jpeg: '75–85 is the usual sweet spot for photos',
-  png: 'PNG ignores quality: it is always lossless',
-  webp: '75–85 matches JPEG quality at roughly 30% fewer bytes',
-  avif: '50–65 already looks like a high-quality JPEG',
+  jpeg: '75–85 suits most photos',
+  png: 'PNG is always lossless',
+  webp: '75–85 looks like the same JPEG quality at about 30% fewer bytes',
+  avif: '50–65 looks like a high-quality JPEG',
 }
 
 function uniqueName(base: string, ext: string, used: Set<string>): string {
@@ -385,7 +386,7 @@ export default function ImageConverter({
               Clear all
             </Button>
             <span className="text-xs text-muted-foreground">
-              {files.length} file{files.length === 1 ? '' : 's'} selected ·{' '}
+              {countOf(files.length, 'file', 'files')} selected ·{' '}
               {formatBytes(files.reduce((sum, f) => sum + f.size, 0))} total
             </span>
           </div>
@@ -410,7 +411,7 @@ export default function ImageConverter({
           aria-live="polite"
         >
           <p className="text-sm text-muted-foreground">
-            The settings changed since these results were produced.
+            The settings changed after this conversion.
           </p>
           <Button size="sm" onClick={() => void convert(files)}>
             <ArrowLeftRight aria-hidden="true" />
@@ -425,7 +426,7 @@ export default function ImageConverter({
         <div className="rounded-lg bg-muted p-4">
           <h3 className="flex items-center gap-2 text-sm font-medium text-foreground">
             <ImageOff className="size-4" aria-hidden="true" />
-            {failures.length} file{failures.length === 1 ? '' : 's'} could not be converted
+            {countOf(failures.length, 'file', 'files')} could not be converted
           </h3>
           <ul className="mt-2 grid gap-1.5 text-sm text-muted-foreground">
             {failures.map((failure) => (
@@ -439,7 +440,7 @@ export default function ImageConverter({
 
       {results.length > 0 && (
         <ToolPanel
-          title={`${results.length} ${targetMeta.label} file${results.length === 1 ? '' : 's'} ready`}
+          title={`${countOf(results.length, 'file', 'files')} ready`}
           footer={
             results.length > 1 ? (
               <div className="flex flex-wrap gap-2">
@@ -468,8 +469,8 @@ export default function ImageConverter({
         >
           <div className="grid gap-4">
             <div className="grid gap-3 sm:grid-cols-3">
-              <ResultStat label="Before" value={formatBytes(totals.before)} hint="total input size" />
-              <ResultStat label="After" value={formatBytes(totals.after)} hint={`total ${targetMeta.label} size`} emphasis />
+              <ResultStat label="Before" value={formatBytes(totals.before)} hint="all input files" />
+              <ResultStat label="After" value={formatBytes(totals.after)} hint={`all ${targetMeta.label} files`} emphasis />
               <ResultStat
                 label="Difference"
                 value={totals.text}
@@ -478,7 +479,7 @@ export default function ImageConverter({
                     ? `${formatBytes(Math.max(0, totals.before - totals.after))} saved`
                     : totals.tone === 'bad'
                       ? `${formatBytes(Math.max(0, totals.after - totals.before))} added`
-                      : 'no meaningful change'
+                      : 'same size'
                 }
               />
             </div>
@@ -549,8 +550,8 @@ export default function ImageConverter({
         title="Output settings"
         description={
           targetMeta.lossy
-            ? `Everything is encoded to ${targetMeta.label} on this device. Lower quality means a smaller file.`
-            : `Everything is encoded to ${targetMeta.label} on this device. PNG is lossless, so there is no quality trade-off.`
+            ? `Lower quality gives a smaller file.`
+            : `PNG is lossless, so there is no quality setting.`
         }
       >
         <div className="grid grid-cols-1 gap-6">
@@ -578,7 +579,7 @@ export default function ImageConverter({
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                The source format is detected from each file's contents, not its extension.
+                The input format is detected from the file content.
               </p>
             </div>
           )}
@@ -588,7 +589,7 @@ export default function ImageConverter({
               <div className="grid gap-1">
                 <Label htmlFor="lossless-toggle">Lossless {targetMeta.label}</Label>
                 <p className="text-xs text-muted-foreground">
-                  Every pixel is kept exactly. Expect files several times larger than the quality slider produces.
+                  Keeps every pixel. The file is several times larger.
                 </p>
               </div>
               <Switch id="lossless-toggle" checked={lossless} onCheckedChange={setLossless} />
@@ -638,8 +639,8 @@ export default function ImageConverter({
                 onValueChange={(value) => setEffort(value[0] ?? effort)}
               />
               <p className="text-xs text-muted-foreground">
-                Higher effort spends more CPU searching for a smaller file at the same quality. Above 7 the
-                extra saving is usually under 3% but encoding takes several times longer.
+                A higher effort gives a smaller file at the same quality. Above 7, files get less than 3%
+                smaller and take several times longer.
               </p>
             </div>
           )}
@@ -648,25 +649,23 @@ export default function ImageConverter({
             {targetMeta.alpha ? (
               <div className="flex items-start justify-between gap-4">
                 <div className="grid gap-1">
-                  <Label htmlFor="flatten-toggle">Flatten transparency onto a colour</Label>
+                  <Label htmlFor="flatten-toggle">Fill transparent areas with a color</Label>
                   <p className="text-xs text-muted-foreground">
-                    Off keeps the alpha channel. Turn it on to paint a solid background behind transparent
-                    pixels.
+                    Off keeps the transparency.
                   </p>
                 </div>
                 <Switch id="flatten-toggle" checked={flatten} onCheckedChange={setFlatten} />
               </div>
             ) : (
               <p className="text-xs text-muted-foreground">
-                {targetMeta.label} has no alpha channel, so transparent pixels are painted with the colour
-                below.
+                {targetMeta.label} has no transparency, so transparent areas get this color.
               </p>
             )}
 
             {backgroundActive && (
               <div className="flex flex-wrap items-end gap-3">
                 <div className="grid gap-2">
-                  <Label htmlFor="background-color">Background colour</Label>
+                  <Label htmlFor="background-color">Background color</Label>
                   <input
                     id="background-color"
                     type="color"
@@ -711,7 +710,7 @@ export default function ImageConverter({
             <div className="grid gap-3 rounded-lg bg-muted p-3">
               <div className="flex items-center gap-2">
                 <Settings2 className="size-4 text-muted-foreground" aria-hidden="true" />
-                <span className="text-sm font-medium">Raster size for vector (SVG) input</span>
+                <span className="text-sm font-medium">Size for SVG input</span>
               </div>
               <RadioGroup
                 value={sizing.mode}
@@ -741,7 +740,7 @@ export default function ImageConverter({
               <div className="flex flex-wrap items-end gap-3">
                 {sizing.mode === 'scale' && (
                   <div className="grid gap-2">
-                    <Label htmlFor="svg-scale">Multiply the SVG's own size by</Label>
+                    <Label htmlFor="svg-scale">Multiply the SVG size by</Label>
                     <Input
                       id="svg-scale"
                       type="number"
@@ -805,8 +804,7 @@ export default function ImageConverter({
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                Aspect ratio is always preserved. SVGs with no width/height attributes are measured from their
-                viewBox.
+                The proportions stay the same. An SVG with no width and height uses its viewBox.
               </p>
             </div>
           )}
@@ -817,17 +815,15 @@ export default function ImageConverter({
         <p className="flex gap-2">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
           <span>
-            <span className="font-medium text-foreground">Metadata is stripped.</span> Re-encoding rebuilds the
-            file from raw pixels, so EXIF (GPS coordinates, camera model, serial number, capture time) and
-            any XMP or IPTC block are dropped. Pixels are written in sRGB.
+            <span className="font-medium text-foreground">Metadata is removed.</span> The new file has no EXIF,
+            XMP or IPTC data, such as the GPS position and camera model. Colors are saved in sRGB.
           </span>
         </p>
         <p className="flex gap-2">
           <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           <span>
-            <span className="font-medium text-foreground">Nothing leaves this tab.</span> The encoders are
-            WebAssembly builds of libjpeg-turbo (MozJPEG), libpng/oxipng, libwebp and libavif running inside a
-            worker on your machine.
+            <span className="font-medium text-foreground">Encoders:</span> MozJPEG, libpng with oxipng, libwebp
+            and libavif.
           </span>
         </p>
       </div>

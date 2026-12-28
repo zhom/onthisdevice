@@ -84,11 +84,11 @@ export default function JsonToYaml() {
       outputMime="text/yaml"
       convert={convert}
       downloadName={(base) => `${base}.yaml`}
-      emptyHint="Your YAML will appear here."
+      emptyHint="The YAML shows here."
       options={
-        <ToolPanel title="YAML output style" description="The serialiser runs in your browser.">
+        <ToolPanel title="YAML output style">
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field id="j2y-indent" label="Indent width" hint="Sequences always use a two-space “- ” marker.">
+            <Field id="j2y-indent" label="Indent width" hint="Lists always use a two-space “- ” marker.">
               <Select value={indent} onValueChange={setIndent}>
                 <SelectTrigger id="j2y-indent">
                   <SelectValue />
@@ -111,22 +111,22 @@ export default function JsonToYaml() {
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
             <ToggleRow
               id="j2y-block"
-              label="Block literals for multi-line text"
-              hint="Uses | instead of escaping \\n inside quotes."
+              label="Block text for multi-line strings"
+              hint="Uses | and real line breaks. Off writes \\n inside quotes."
               checked={blockLiterals}
               onCheckedChange={setBlockLiterals}
             />
             <ToggleRow
               id="j2y-quote"
               label="Quote every string"
-              hint="Safest for values that could be read as numbers or booleans."
+              hint="Prevents text from being read as a number or a boolean."
               checked={quoteStrings}
               onCheckedChange={setQuoteStrings}
             />
             <ToggleRow
               id="j2y-doc"
               label="Start with ---"
-              hint="Adds the document marker some tools expect."
+              hint="Adds the document marker that some tools need."
               checked={documentStart}
               onCheckedChange={setDocumentStart}
             />

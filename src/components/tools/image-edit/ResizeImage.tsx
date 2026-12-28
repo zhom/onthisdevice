@@ -31,6 +31,7 @@ import {
   type OutputFormat,
   type ProcessedItem,
 } from './image-utils'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'pixels' | 'percent' | 'preset'
 
@@ -110,7 +111,7 @@ export default function ResizeImage() {
         setHeight(String(bitmap.height))
         bitmap.close()
       } catch (err) {
-        setError(errorMessage(err, 'That image could not be read.'))
+        setError(errorMessage(err, 'That image could not be read. Try a JPG or PNG copy.'))
       }
     },
     [files, clearResults],
@@ -263,10 +264,10 @@ export default function ResizeImage() {
       }
       setProgress(100)
       setResults(out)
-      setStatus(`Resized ${out.length} ${out.length === 1 ? 'image' : 'images'}.`)
+      setStatus(`Resized ${countOf(out.length, 'image', 'images')}.`)
     } catch (err) {
       revokeAll(out)
-      setError(errorMessage(err, 'Something went wrong while resizing. Try a different file.'))
+      setError(errorMessage(err, 'The images could not be resized. Try another file.'))
       setStatus('')
     } finally {
       setBusy(false)
@@ -277,7 +278,7 @@ export default function ResizeImage() {
     format === 'auto' ? (files[0] ? formatFromFile(files[0]) : 'png') : format
   const pngFallbackNote =
     format === 'auto' && files.some((f) => fallsBackToPng(f))
-      ? 'AVIF, GIF, BMP and SVG inputs are saved as PNG, because the browser cannot re-encode them to their original format.'
+      ? 'AVIF, GIF, BMP and SVG files are saved as PNG.'
       : null
 
   return (
@@ -301,13 +302,13 @@ export default function ResizeImage() {
           description={
             source
               ? `First image is ${source.w} × ${source.h} px.`
-              : 'Choose how the new dimensions are calculated.'
+              : 'Choose how to set the new size.'
           }
           footer={
             <div className="flex flex-wrap items-center gap-3">
               <Button onClick={run} disabled={busy} size="lg">
                 <Scaling className="size-4" aria-hidden="true" />
-                {busy ? 'Resizing…' : `Resize ${files.length} ${files.length === 1 ? 'image' : 'images'}`}
+                {busy ? 'Resizing…' : `Resize ${countOf(files.length, 'image', 'images')}`}
               </Button>
               {previewTarget && (
                 <p className="text-sm text-muted-foreground">
@@ -371,8 +372,8 @@ export default function ResizeImage() {
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
                 {lockAspect
-                  ? 'Aspect ratio locked. Each image keeps its own proportions and is scaled to match the side you edited.'
-                  : 'Aspect ratio unlocked. Images are stretched to exactly these dimensions.'}
+                  ? 'Locked: each image keeps its proportions.'
+                  : 'Unlocked: images are stretched to this size.'}
               </p>
             </TabsContent>
 

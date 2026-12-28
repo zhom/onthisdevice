@@ -23,7 +23,7 @@ function describeFailure(error: unknown, fileName: string): Error {
   const message = error instanceof Error ? error.message : String(error)
   if (/central directory|end of central|not a zip|Corrupted zip/i.test(message)) {
     return new Error(
-      `“${fileName}” isn’t a valid .docx file. Word’s older .doc format and password-protected documents can’t be read. Open it in Word and “Save as” .docx first.`,
+      `“${fileName}” is not a .docx file that can be read. Open it in Word and save it as .docx.`,
     )
   }
   if (/password|encrypt/i.test(message)) {
@@ -38,10 +38,10 @@ async function checkDocx(file: File): Promise<ArrayBuffer> {
   if (!ZIP_MAGIC.every((b, i) => head[i] === b)) {
     if (head[0] === 0xd0 && head[1] === 0xcf) {
       throw new Error(
-        `“${file.name}” is a legacy Word .doc file. Open it in Word or LibreOffice and save it as .docx, then convert it here.`,
+        `“${file.name}” is an older .doc file. Open it in Word or LibreOffice, save it as .docx, and convert that copy.`,
       )
     }
-    throw new Error(`“${file.name}” doesn’t look like a Word .docx document.`)
+    throw new Error(`“${file.name}” is not a Word .docx document.`)
   }
   return buffer
 }

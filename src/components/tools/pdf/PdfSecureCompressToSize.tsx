@@ -20,6 +20,7 @@ import { ResultStat } from '@/components/shared/ResultStat'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { clamp, formatBytes, formatNumber, nextFrame } from '@/lib/utils'
 import { bytesToBlob, copyBytes, humanPdfError, outputName, readFileBytes } from './pdf-secure-shared'
+import { countOf } from '@/lib/i18n/count'
 
 export interface PdfSecureCompressToSizeProps {
   /** Fixed target for the preset pages. Omit for the free-form page. */
@@ -336,9 +337,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
       {file && pageCount > 0 && (
         <ToolPanel
           title="Target size"
-          description={`${file.name} · ${formatNumber(pageCount, 0)} page${
-            pageCount === 1 ? '' : 's'
-          } · ${formatBytes(file.size)}`}
+          description={`${file.name} · ${countOf(pageCount, 'page', 'pages')} · ${formatBytes(file.size)}`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void run()} disabled={busy || target <= 0}>
@@ -551,7 +550,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
                 `             = ${formatNumber(result.target, 0)} B − ${formatNumber(result.overheadEstimate, 0)} B`,
                 `             = ${formatNumber(Math.max(0, result.target - result.overheadEstimate), 0)} B`,
                 ``,
-                `per page     = ${formatNumber(Math.max(0, result.target - result.overheadEstimate), 0)} B ÷ ${result.pages} page${result.pages === 1 ? '' : 's'}`,
+                `per page     = ${formatNumber(Math.max(0, result.target - result.overheadEstimate), 0)} B ÷ ${countOf(result.pages, 'page', 'pages')}`,
                 `             ≈ ${formatNumber(
                   Math.round(Math.max(0, result.target - result.overheadEstimate) / result.pages),
                   0,
@@ -567,7 +566,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
               <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-pretty">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  {result.downscaledPages} page{result.downscaledPages === 1 ? '' : 's'} had to be
+                  {countOf(result.downscaledPages, 'page', 'pages')} had to be
                   reduced in resolution as well as quality to fit. Check the small print before you
                   submit this anywhere official.
                 </span>

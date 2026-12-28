@@ -117,7 +117,7 @@ export default function CropImage() {
         setCrop({ x: 0, y: 0, w: decoded.width, h: decoded.height })
         setRatioId('free')
       } catch (err) {
-        setError(errorMessage(err, 'That image could not be read.'))
+        setError(errorMessage(err, 'That image could not be read. Try a JPG or PNG copy.'))
       }
     },
     [reset],
@@ -383,7 +383,7 @@ export default function CropImage() {
         }
       })
     } catch (err) {
-      setError(errorMessage(err, 'The crop could not be rendered.'))
+      setError(errorMessage(err, 'The image could not be cropped. Try a smaller one.'))
     } finally {
       setBusy(false)
     }
@@ -530,15 +530,15 @@ export default function CropImage() {
               </div>
             </div>
             <p className="text-xs text-muted-foreground">
-              Drag inside the box to move it, drag a handle to resize. With the box focused, arrow
-              keys nudge it one pixel, <kbd>Shift</kbd> + arrows move 20 px and <kbd>Alt</kbd> +
-              arrows resize.
+              Drag inside the box to move it, or drag a handle to resize it. When the box is selected, the arrow
+              keys move it one pixel, <kbd>Shift</kbd> + arrows move it 20 px and <kbd>Alt</kbd> + arrows resize
+              it.
             </p>
           </div>
 
           {/* ── controls ── */}
           <div className="space-y-4">
-            <ToolPanel title="Crop area" description="Values are in original image pixels.">
+            <ToolPanel title="Crop area" description="In pixels of the original image.">
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="crop-ratio">Aspect ratio</Label>

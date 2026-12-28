@@ -59,7 +59,7 @@ export function ctx2d(
 ): CanvasRenderingContext2D {
   const ctx = canvas.getContext('2d', options)
   if (!ctx) {
-    throw new Error('Your browser blocked 2D canvas access, so images cannot be processed here.')
+    throw new Error('Your browser blocked canvas drawing, so images cannot be processed.')
   }
   return ctx
 }
@@ -167,7 +167,7 @@ export async function decodePhoto(source: File | Blob, fallbackName = 'image'): 
     const isHeic = ext === 'HEIC' || ext === 'HEIF'
     throw new Error(
       isHeic
-        ? `“${name}” is a HEIC photo. Only Safari can decode HEIC. On iPhone, set Camera → Formats → Most Compatible, or export a JPG first.`
+        ? `“${name}” is a HEIC photo, which this browser cannot read. Convert it with the HEIC to JPG tool first.`
         : `Could not read “${name}”. Your browser cannot decode ${ext || 'this'} images, or the file is damaged.`,
     )
   }

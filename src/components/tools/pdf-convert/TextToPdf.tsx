@@ -16,6 +16,7 @@ import { ToolPanel } from '@/components/shared/ToolPanel'
 import { formatBytes, formatNumber, nextFrame, stripExtension } from '@/lib/utils'
 import { PAGE_SIZES, mmToPt, pageSizeById } from './pdf-common'
 import type { FontFamily } from './pdf-layout'
+import { countOf } from '@/lib/i18n/count'
 
 const FAMILY_OPTIONS: { value: FontFamily; label: string; note: string }[] = [
   { value: 'helvetica', label: 'Helvetica', note: 'Neutral sans serif, the default for notes and letters.' },
@@ -164,8 +165,7 @@ export default function TextToPdf() {
             spellCheck={false}
           />
           <p className="text-sm text-muted-foreground tabular-nums" aria-live="polite">
-            {formatNumber(stats.words, 0)} {stats.words === 1 ? 'word' : 'words'} · {formatNumber(stats.lines, 0)}{' '}
-            {stats.lines === 1 ? 'line' : 'lines'} · {formatNumber(stats.chars, 0)} {stats.chars === 1 ? 'character' : 'characters'}
+            {countOf(stats.words, 'word', 'words')} · {countOf(stats.lines, 'line', 'lines')} · {countOf(stats.chars, 'character', 'characters')}
           </p>
           <FileDropzone
             accept=".txt,.log,.csv,.md,.markdown,text/plain"
@@ -303,14 +303,14 @@ export default function TextToPdf() {
       {result && !building && (
         <ToolPanel
           title="Your PDF is ready"
-          description={`${pageCount} page${pageCount === 1 ? '' : 's'} · ${formatBytes(result.size)}`}
+          description={`${countOf(pageCount, 'page', 'pages')} · ${formatBytes(result.size)}`}
           footer={<DownloadButton blob={result} filename={`${filename || 'document'}.pdf`} label="Download PDF" />}
         >
           <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
             {dropped > 0 ? (
               <>
                 <strong className="font-medium text-foreground">
-                  {formatNumber(dropped, 0)} character{dropped === 1 ? '' : 's'} were replaced with “?”
+                  {countOf(dropped, 'character', 'characters')} were replaced with “?”
                 </strong>
                 . The standard PDF fonts cover Western European alphabets only, so Cyrillic, Greek, CJK and emoji
                 cannot be drawn without embedding a font file.

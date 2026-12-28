@@ -44,7 +44,7 @@ export function isAbort(err: unknown): boolean {
 }
 
 function abortError(): DOMException {
-  return new DOMException('Cancelled', 'AbortError')
+  return new DOMException('Canceled', 'AbortError')
 }
 
 /** Plain words for the errors a model run can end with. */
@@ -53,7 +53,7 @@ export function errorMessage(err: unknown): string {
   if (/memory|allocation|OOM|bad_alloc|RangeError: Array buffer/i.test(text))
     return 'This device ran out of memory. Close other tabs, or try a smaller file.'
   if (/Could not load|HTTP \d|Failed to fetch|NetworkError/i.test(text)) return 'A model file did not download. Check your connection and try again.'
-  return text.slice(0, 240) || 'The model stopped.'
+  return text.slice(0, 240) || 'The model stopped. Try again.'
 }
 
 export function serve(handlers: Handlers): void {

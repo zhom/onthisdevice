@@ -13,6 +13,7 @@ import { downloadBlob, formatBytes, nextFrame, stripExtension } from '@/lib/util
 import { delimiterChar } from './datautil'
 import { Field, OutputPane, ToggleRow } from './ui'
 import { loadSheetJs, readWorkbookFile, safeFileStem } from './workbook'
+import { countOf } from '@/lib/i18n/count'
 
 const OUT_DELIMITERS = [
   { value: 'comma', label: 'Comma  ,' },
@@ -63,7 +64,7 @@ export default function ExcelToCsv() {
     } catch (err) {
       setBook(null)
       setFile(null)
-      setError(err instanceof Error ? err.message : 'That file could not be opened.')
+      setError(err instanceof Error ? err.message : 'That file could not be opened. Save it as .xlsx and try again.')
     } finally {
       setReading(false)
     }
@@ -144,7 +145,7 @@ export default function ExcelToCsv() {
       })
       downloadBlob(blob, `${safeFileStem(stem)}-sheets.zip`)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The ZIP could not be created.')
+      setError(err instanceof Error ? err.message : 'The ZIP could not be created. Download the sheets one by one.')
     } finally {
       setZipProgress(null)
     }
@@ -180,7 +181,7 @@ export default function ExcelToCsv() {
       <ToolPanel
         title="Sheet and CSV options"
         description={
-          file ? `${file.name} · ${formatBytes(file.size)} · ${book.SheetNames.length} sheet${book.SheetNames.length === 1 ? '' : 's'}` : undefined
+          file ? `${file.name} · ${formatBytes(file.size)} · ${countOf(book.SheetNames.length, 'sheet', 'sheets')}` : undefined
         }
         footer={
           <div className="flex flex-wrap gap-2">
@@ -248,14 +249,14 @@ export default function ExcelToCsv() {
           <ToggleRow
             id="x2c-raw"
             label="Use underlying numbers"
-            hint="Off writes what the cell displays, currency symbols and all."
+            hint="Off writes what the cell shows, such as currency symbols."
             checked={rawNumbers}
             onCheckedChange={setRawNumbers}
           />
           <ToggleRow
             id="x2c-bom"
             label="Add UTF-8 BOM"
-            hint="Helps Excel open accents correctly."
+            hint="Excel then shows accents correctly."
             checked={bom}
             onCheckedChange={setBom}
           />
@@ -278,7 +279,7 @@ export default function ExcelToCsv() {
               <p className="py-8 text-center text-sm text-muted-foreground">This sheet is empty.</p>
             ) : (
               <table className="w-full min-w-max border-collapse bg-background text-start text-xs">
-                <caption className="sr-only">First rows of the selected worksheet</caption>
+                <caption className="sr-only">First rows of the sheet</caption>
                 <tbody>
                   {preview.map((row, r) => (
                     <tr key={r} className={r === 0 ? 'bg-muted font-medium' : undefined}>
@@ -301,7 +302,7 @@ export default function ExcelToCsv() {
           value={csv}
           filename={downloadName}
           mime={extension === 'tsv' ? 'text/tab-separated-values' : 'text/csv'}
-          emptyHint="The converted sheet will appear here."
+          emptyHint="The CSV shows here."
           busy={busy}
           downloadLabel={`Download ${extension.toUpperCase()}`}
           stats={

@@ -22,6 +22,7 @@ import {
   readFileBytes,
 } from './pdf-shared'
 import { usePdfThumbnails } from './usePdfThumbnails'
+import { countOf } from '@/lib/i18n/count'
 
 type OutputMode = 'single' | 'zip'
 
@@ -159,7 +160,7 @@ export default function ExtractPdfPages() {
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void extract()} disabled={busy || selection.length === 0}>
                 <FileOutput className="me-2 size-4" aria-hidden="true" />
-                Extract {selection.length} page{selection.length === 1 ? '' : 's'}
+                Extract {countOf(selection.length, 'page', 'pages')}
               </Button>
               <span className="text-sm text-muted-foreground" role="status" aria-live="polite">
                 Output order: {selection.length ? selection.join(', ') : 'nothing selected yet'}

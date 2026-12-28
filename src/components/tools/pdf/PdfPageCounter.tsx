@@ -19,6 +19,7 @@ import {
   ptToMm,
   readFileBytes,
 } from './pdf-shared'
+import { countOf } from '@/lib/i18n/count'
 
 interface PdfInfo {
   Title?: string
@@ -272,7 +273,7 @@ export default function PdfPageCounter() {
       {reports.length > 0 && (
         <ToolPanel
           title="Summary"
-          description={`${reports.length} file${reports.length === 1 ? '' : 's'} inspected`}
+          description={`${countOf(reports.length, 'file', 'files')} inspected`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <CopyButton value={summaryText} label="Copy summary" />

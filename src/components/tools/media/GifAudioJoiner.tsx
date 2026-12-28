@@ -22,6 +22,7 @@ import {
   readOutput,
   useTask,
 } from './_gif-audio-core'
+import { countOf } from '@/lib/i18n/count'
 
 const ACCEPT =
   '.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.wma,.aiff,.aif,.amr,.webm,.mp4,audio/*'
@@ -443,7 +444,7 @@ export default function GifAudioJoiner() {
   return (
     <div className="space-y-4">
       <ToolPanel
-        title={`${summary.count} track${summary.count === 1 ? '' : 's'} · ${formatTimecode(summary.total)} total`}
+        title={`${countOf(summary.count, 'track', 'tracks')} · ${formatTimecode(summary.total)} total`}
         description="Tracks play in the order below. Use the arrows to reorder and the handles to trim each one."
         footer={
           <div className="flex w-full flex-wrap gap-2">

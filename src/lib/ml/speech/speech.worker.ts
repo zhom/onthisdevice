@@ -96,7 +96,7 @@ function load(id: number): Promise<Asr> {
 
 function message(err: unknown): string {
   const text = err instanceof Error ? err.message : String(err)
-  if (/memory|allocation|OOM/i.test(text)) return 'The device ran out of memory for the speech model. Close other tabs and try again.'
+  if (/memory|allocation|OOM/i.test(text)) return 'This device ran out of memory for the speech model. Close other tabs and try again.'
   return `The speech model stopped: ${text.slice(0, 200)}`
 }
 

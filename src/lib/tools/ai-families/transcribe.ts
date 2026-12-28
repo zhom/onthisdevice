@@ -1,9 +1,9 @@
 import type { Tool } from '../types'
 
-const updated = '2026-11-07'
+const updated = '2026-12-28'
 const upload = {
   q: 'Is my recording uploaded?',
-  a: 'No. The speech model runs in this browser tab and the recording never leaves your device. The model downloads once from this site and then works offline.',
+  a: 'No. The speech model runs in this browser tab. It downloads once from this site and then works offline.',
 }
 const models = {
   q: 'Fast or Accurate?',
@@ -15,7 +15,7 @@ const languages = {
 }
 const length = {
   q: 'Is there a time limit?',
-  a: 'No. A recording of an hour works on a laptop. The sound is read into memory, and the text appears part by part while it runs.',
+  a: 'No. A recording of an hour works on a laptop.',
 }
 const media = ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'opus', 'flac', 'webm', 'mp4', 'mov', 'mkv']
 
@@ -24,7 +24,7 @@ export const tools: Tool[] = [
     slug: 'audio-to-text',
     title: 'Audio to Text',
     h1: 'Audio to text converter',
-    description: 'Transcribe audio to text with timestamps using Whisper on your own device. Export TXT, SRT or VTT. No upload, no account and no limit on minutes.',
+    description: 'Transcribe audio to text with timestamps. The Whisper speech model runs on your own device. Export TXT, SRT or VTT, with no limit on minutes.',
     keywords: ['transcribe audio', 'audio transcription', 'convert audio to text', 'free transcription', 'whisper transcription', 'speech recognition'],
     category: 'ai',
     icon: 'AudioLines',
@@ -38,13 +38,13 @@ export const tools: Tool[] = [
     slug: 'video-to-text',
     title: 'Video to Text',
     h1: 'Video to text converter',
-    description: 'Get a transcript of a video: MP4, MOV, WebM or MKV become text with timestamps. The speech model runs in your browser, so the video is never uploaded.',
+    description: 'Get a transcript of a video: MP4, MOV, WebM or MKV become text with timestamps. The speech model runs in your browser. Export TXT, SRT or VTT.',
     keywords: ['transcribe video', 'video transcription', 'mp4 to text', 'video transcript generator', 'extract text from video speech'],
     category: 'ai',
     icon: 'FileVideo',
     accepts: media,
     faqs: [
-      { q: 'Does it read text shown in the video?', a: 'No. It transcribes what is said. For text in a frame, take a screenshot and use the image to text tool.' },
+      { q: 'Does it read text shown in the video?', a: 'No. It transcribes speech. For text in a frame, take a screenshot and use the image to text tool.' },
       models,
       length,
       upload,
@@ -63,8 +63,8 @@ export const tools: Tool[] = [
     popular: true,
     accepts: media,
     faqs: [
-      { q: 'How are the lines split?', a: 'Each subtitle holds up to 42 characters and 6 seconds, the common limits for readable captions. A new one starts after a sentence or a pause.' },
-      { q: 'Can I translate the subtitles?', a: 'Yes, into English. Use translate audio to English: it writes English subtitles from speech in about 90 other languages.' },
+      { q: 'How are the lines split?', a: 'Each subtitle holds up to 42 characters and 6 seconds, the common limits for captions. A new one starts after a sentence or a pause.' },
+      { q: 'Can I translate the subtitles?', a: 'Yes, into English. Use Translate Audio to English, which writes English subtitles from about 90 other languages.' },
       languages,
       upload,
     ],
@@ -75,7 +75,7 @@ export const tools: Tool[] = [
     slug: 'mp3-to-text',
     title: 'MP3 to Text',
     h1: 'MP3 to text',
-    description: 'Convert an MP3 recording to text with Whisper speech recognition that runs on your device. Copy the transcript or download TXT, SRT or VTT. Free, no upload.',
+    description: 'Convert an MP3 recording to text with Whisper speech recognition that runs on your device. Copy the transcript or download TXT, SRT or VTT.',
     keywords: ['transcribe mp3', 'mp3 transcription', 'convert mp3 to text', 'mp3 to txt', 'podcast transcription'],
     category: 'ai',
     icon: 'FileAudio',
@@ -88,7 +88,7 @@ export const tools: Tool[] = [
     slug: 'wav-to-text',
     title: 'WAV to Text',
     h1: 'WAV to text',
-    description: 'Transcribe a WAV file to text with timestamps. Whisper speech recognition runs in your browser, so the recording stays private. Export TXT, SRT or VTT.',
+    description: 'Transcribe a WAV file to text with timestamps. Whisper speech recognition runs in your browser. Copy the text or export TXT, SRT or VTT.',
     keywords: ['transcribe wav', 'wav transcription', 'convert wav to text', 'wav to txt', 'speech to text wav'],
     category: 'ai',
     icon: 'AudioWaveform',
@@ -114,7 +114,7 @@ export const tools: Tool[] = [
     slug: 'transcribe-voice-memo',
     title: 'Transcribe Voice Memo',
     h1: 'Transcribe a voice memo',
-    description: 'Turn a voice memo into text: drop the M4A from your phone, or record one here. Whisper transcribes it on your device, with no upload and no account.',
+    description: 'Turn a voice memo into text: drop the M4A from your phone, or record one here. Whisper transcribes it on your device, with no limit on minutes.',
     keywords: ['voice memo to text', 'iphone voice memo transcription', 'voice note to text', 'transcribe voice recording', 'voice message transcription'],
     category: 'ai',
     icon: 'Mic',
@@ -132,7 +132,7 @@ export const tools: Tool[] = [
     slug: 'speech-to-text',
     title: 'Speech to Text',
     h1: 'Speech to text',
-    description: 'Speak into your microphone and get the text, or drop a recording. Whisper runs in your browser, so your voice is never sent to a server. Copy or download.',
+    description: 'Speak into your microphone and get the text, or drop a recording. The Whisper speech model runs in your browser. Copy or download the text.',
     keywords: ['voice to text', 'dictation', 'talk to text', 'voice typing', 'speech recognition online', 'dictate'],
     category: 'ai',
     icon: 'Speech',
@@ -150,14 +150,14 @@ export const tools: Tool[] = [
     slug: 'translate-audio-to-english',
     title: 'Translate Audio to English',
     h1: 'Translate audio to English',
-    description: 'Translate speech in Spanish, French, German, Chinese and about 90 other languages into English text and subtitles. Whisper runs on your device, no upload.',
+    description: 'Translate speech in Spanish, French, German, Chinese and about 90 other languages into English text and subtitles. Whisper runs on your device.',
     keywords: ['audio translator', 'translate video to english', 'translate speech', 'foreign language transcription', 'english subtitles from audio'],
     category: 'ai',
     icon: 'Languages',
     accepts: media,
     faqs: [
-      { q: 'How does it translate?', a: 'Whisper was trained to write English text directly from speech in other languages. There is no separate transcript step, so names and numbers can differ from the original.' },
-      { q: 'Are the times per word?', a: 'No. A translation has no word-by-word match, so the times are per phrase. They are good for subtitles.' },
+      { q: 'How does it translate?', a: 'Whisper writes English text directly from the speech, without a transcript in the original language. Names and numbers can differ from the original.' },
+      { q: 'Are the times per word?', a: 'No, per phrase. This is enough for subtitles.' },
       models,
       upload,
     ],

@@ -16,11 +16,11 @@ import {
   loadPdfLib,
   outputName,
   pdfBlob,
-  plural,
   readPdfBytes,
 } from './pdf-edit-core'
 import { flattenAnnotations, scanAnnotations } from './pdf-edit-flatten'
 import type { AnnotationScan } from './pdf-edit-flatten'
+import { countOf } from '@/lib/i18n/count'
 
 interface Analysis {
   pages: number
@@ -186,7 +186,7 @@ export function PdfEditFlattenPdf() {
     <div className="space-y-4">
       <ToolPanel
         title="What is in this file"
-        description={`${file.name} · ${formatBytes(file.size)} · ${plural(analysis.pages, 'page')}`}
+        description={`${file.name} · ${formatBytes(file.size)} · ${countOf(analysis.pages, 'page', 'pages')}`}
       >
         <div className="grid gap-3 sm:grid-cols-3">
           <ResultStat label="Form fields" value={analysis.fields} hint={
@@ -330,14 +330,14 @@ export function PdfEditFlattenPdf() {
           <div className="space-y-2 rounded-lg bg-muted p-3" role="status" aria-live="polite">
             <p className="text-sm font-medium text-foreground">Flattening finished</p>
             <ul className="space-y-1 text-sm text-muted-foreground">
-              <li>{plural(outcome.fields, 'form field')} merged into the page content.</li>
+              <li>{countOf(outcome.fields, 'form field', 'form fields')} merged into the page content.</li>
               <li>
-                {plural(outcome.drawn, 'annotation')} drawn into the page and{' '}
-                {plural(outcome.removed, 'annotation object')} removed.
+                {countOf(outcome.drawn, 'annotation', 'annotations')} drawn into the page and{' '}
+                {countOf(outcome.removed, 'annotation object', 'annotation objects')} removed.
               </li>
               {outcome.skipped > 0 ? (
                 <li>
-                  {plural(outcome.skipped, 'annotation')} had no stored appearance, so it was left
+                  {countOf(outcome.skipped, 'annotation', 'annotations')} had no stored appearance, so it was left
                   in place. Removing it would have deleted something visible.
                 </li>
               ) : null}

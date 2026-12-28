@@ -27,6 +27,7 @@ import { Painter } from './Painter'
 import type { PainterHandle } from './Painter'
 import { PRESETS } from './presets'
 import type { InpaintSlug } from './presets'
+import { countOf } from '@/lib/i18n/count'
 
 const FILES = [...runtimeFiles('wasm'), INPAINT_MODEL]
 const FORMATS: { value: ImageFormat; label: string }[] = [
@@ -72,7 +73,7 @@ export default function InpaintTool({ slug }: { slug: InpaintSlug }) {
       setNote('')
       if (preset.findText) void findText(bitmap)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'This image could not be read.')
+      setError(err instanceof Error ? err.message : 'This image could not be read. Try a JPG or PNG copy.')
     }
   }
 
@@ -89,9 +90,9 @@ export default function InpaintTool({ slug }: { slug: InpaintSlug }) {
         return { x: w.x - pad, y: w.y - pad, w: w.w + 2 * pad, h: w.h + 2 * pad }
       })
       painter.current?.addBoxes(boxes)
-      setNote(boxes.length ? `${boxes.length} ${boxes.length === 1 ? 'word was' : 'words were'} found and marked.` : 'No text was found. Paint over the text by hand.')
+      setNote(boxes.length ? `Found and marked ${countOf(boxes.length, 'word', 'words')}.` : 'No text was found. Paint over the text by hand.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The text finder could not start.')
+      setError(err instanceof Error ? err.message : 'The text finder could not start. Paint over the text by hand.')
     } finally {
       setDownload(null)
       setBusy(null)
@@ -116,7 +117,7 @@ export default function InpaintTool({ slug }: { slug: InpaintSlug }) {
       painter.current.clear()
       setNote('Done. Paint again to remove more, or download the photo.')
     } catch (err) {
-      if (!isAbort(err)) setError(err instanceof Error ? err.message : 'The model stopped.')
+      if (!isAbort(err)) setError(err instanceof Error ? err.message : 'The model stopped. Try again.')
     } finally {
       setDownload(null)
       setBusy(null)

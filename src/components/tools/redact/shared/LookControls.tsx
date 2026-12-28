@@ -86,7 +86,7 @@ export function LookControls({
       </div>
       {look.style === 'fill' && (
         <div className="space-y-2">
-          <Label id={`${idPrefix}-fill`}>Colour</Label>
+          <Label id={`${idPrefix}-fill`}>Color</Label>
           <Segmented labelId={`${idPrefix}-fill`} value={look.fill ?? '#000'} options={FILLS} onChange={(fill) => onChange({ ...look, fill })} />
         </div>
       )}

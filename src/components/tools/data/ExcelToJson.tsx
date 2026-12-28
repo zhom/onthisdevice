@@ -12,6 +12,7 @@ import { formatBytes, nextFrame, stripExtension } from '@/lib/utils'
 import { expandKeys, jsonStats, type PlainObject } from './datautil'
 import { Field, OutputPane, ToggleRow } from './ui'
 import { loadSheetJs, readWorkbookFile, safeFileStem } from './workbook'
+import { countOf } from '@/lib/i18n/count'
 
 type HeaderMode = 'first-row' | 'letters' | 'arrays'
 type DateMode = 'iso' | 'date' | 'text' | 'serial'
@@ -21,7 +22,7 @@ const ALL_SHEETS = '__all__'
 const DATE_MODES: { value: DateMode; label: string }[] = [
   { value: 'iso', label: 'ISO 8601 (2026-08-16T00:00:00.000Z)' },
   { value: 'date', label: 'Date only (2026-08-16)' },
-  { value: 'text', label: 'Exactly as the cell displays it' },
+  { value: 'text', label: 'As the cell shows it' },
   { value: 'serial', label: 'Excel serial number (46250)' },
 ]
 
@@ -89,7 +90,7 @@ export default function ExcelToJson() {
     } catch (err) {
       setBook(null)
       setFile(null)
-      setError(err instanceof Error ? err.message : 'That file could not be opened.')
+      setError(err instanceof Error ? err.message : 'That file could not be opened. Save it as .xlsx and try again.')
     } finally {
       setReading(false)
     }
@@ -248,7 +249,7 @@ export default function ExcelToJson() {
         title="Sheet and JSON options"
         description={
           file
-            ? `${file.name} · ${formatBytes(file.size)} · ${book.SheetNames.length} sheet${book.SheetNames.length === 1 ? '' : 's'}`
+            ? `${file.name} · ${formatBytes(file.size)} · ${countOf(book.SheetNames.length, 'sheet', 'sheets')}`
             : undefined
         }
         footer={
@@ -315,7 +316,7 @@ export default function ExcelToJson() {
           <ToggleRow
             id="x2j-typed"
             label="Typed values"
-            hint="Keep numbers, booleans and dates as JSON types instead of strings."
+            hint="Writes numbers, booleans and dates as JSON types, not as text."
             checked={typedValues}
             onCheckedChange={setTypedValues}
           />
@@ -350,7 +351,7 @@ export default function ExcelToJson() {
         value={json}
         filename={filename}
         mime="application/json"
-        emptyHint="The converted sheet will appear here."
+        emptyHint="The JSON shows here."
         busy={busy}
         rows={22}
         stats={stats}

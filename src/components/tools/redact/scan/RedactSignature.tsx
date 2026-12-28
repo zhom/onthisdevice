@@ -13,6 +13,7 @@ import { boxId } from '../shared/boxes'
 import type { BoxKind, EditorBox } from '../shared/boxes'
 import { DocRedactor } from './DocRedactor'
 import type { PageFinder } from './DocRedactor'
+import { countOf } from '@/lib/i18n/count'
 
 /** Until the editor has its own kinds: signatures use 'text', stamps 'plate'. */
 const SIGNATURE: BoxKind = 'text'
@@ -66,7 +67,7 @@ export default function RedactSignature() {
         const sig = list.filter((b) => b.kind === SIGNATURE).length
         const st = list.filter((b) => b.kind === STAMP).length
         if (sig + st === 0) return 'No signature found on this page'
-        const parts = [sig ? `${sig} ${sig === 1 ? 'signature' : 'signatures'}` : '', st ? `${st} ${st === 1 ? 'stamp' : 'stamps'}` : ''].filter(Boolean)
+        const parts = [sig ? `${countOf(sig, 'signature', 'signatures')}` : '', st ? `${countOf(st, 'stamp', 'stamps')}` : ''].filter(Boolean)
         return `Found ${parts.join(' and ')}`
       }}
       description="Click a box to keep that area visible. Drag on the page to cover anything else, such as initials."

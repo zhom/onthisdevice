@@ -20,6 +20,7 @@ import { ToolPanel } from '@/components/shared/ToolPanel'
 import { formatBytes, formatNumber, nextFrame } from '@/lib/utils'
 import type { Orientation, PageSizeId, SheetInput } from './pdf-secure-table-pdf'
 import { humanFileError, outputName } from '@/components/tools/pdf/pdf-secure-shared'
+import { countOf } from '@/lib/i18n/count'
 
 export interface PdfSecureSheetToPdfProps {
   source: 'excel' | 'csv'
@@ -203,9 +204,7 @@ export default function PdfSecureSheetToPdf({ source }: PdfSecureSheetToPdfProps
       {loaded && (
         <ToolPanel
           title="Page setup"
-          description={`${formatNumber(loaded.sheets.length, 0)} sheet${
-            loaded.sheets.length === 1 ? '' : 's'
-          } · ${formatNumber(loaded.totalRows, 0)} rows`}
+          description={`${countOf(loaded.sheets.length, 'sheet', 'sheets')} · ${countOf(loaded.totalRows, 'row', 'rows')}`}
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void build()} disabled={busy}>
@@ -367,11 +366,9 @@ export default function PdfSecureSheetToPdf({ source }: PdfSecureSheetToPdfProps
             <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm text-pretty">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span>
-                {formatNumber(output.replacedCharacters, 0)} character
-                {output.replacedCharacters === 1 ? '' : 's'} were replaced with{' '}
-                <code>?</code>. The fonts built into every PDF reader cover Western European
-                alphabets only, and we do not embed a font from a remote server. Greek, Cyrillic, CJK
-                and Indic text will not survive this conversion.
+                Replaced with <code>?</code>: {countOf(output.replacedCharacters, 'character', 'characters')}. The PDF
+                fonts cover only Western European alphabets, not Greek, Cyrillic, Chinese, Japanese, Korean or Indic
+                text.
               </span>
             </p>
           )}

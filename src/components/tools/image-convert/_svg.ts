@@ -57,11 +57,11 @@ function parseLength(value: string | null): number | null {
 export function parseSvg(text: string): SVGSVGElement {
   const doc = new DOMParser().parseFromString(text, 'image/svg+xml')
   if (doc.getElementsByTagName('parsererror').length > 0) {
-    throw new ImageError('That SVG could not be parsed. The XML inside it is malformed.')
+    throw new ImageError('That SVG could not be read. Its XML is not valid.')
   }
   const root = doc.documentElement
   if (!root || root.nodeName.toLowerCase() !== 'svg') {
-    throw new ImageError('That file is not an SVG. Its root element is not <svg>.')
+    throw new ImageError('That file is not an SVG.')
   }
   return root as unknown as SVGSVGElement
 }
@@ -110,7 +110,7 @@ export function resolveTargetSize(intrinsic: SvgIntrinsic, sizing: SvgSizing): {
 
   if (width > 16384 || height > 16384) {
     throw new ImageError(
-      `That would render at ${width}×${height} px, beyond the 16384 px canvas limit. Lower the scale or width.`,
+      `${width}×${height} px is too large. The limit is 16384 px per side. Choose a smaller scale or width.`,
     )
   }
   return { width, height }
@@ -124,7 +124,7 @@ function loadSvgImage(url: string): Promise<HTMLImageElement> {
     img.onerror = () =>
       reject(
         new ImageError(
-          'The browser refused to render that SVG. It may rely on external fonts or images, which cannot be fetched offline.',
+          'Your browser could not draw that SVG. It may use external fonts or images, which cannot be loaded.',
         ),
       )
     img.src = url
@@ -165,7 +165,7 @@ export async function rasteriseSvg(text: string, sizing: SvgSizing): Promise<Ras
       pixels = ctx.getImageData(0, 0, width, height)
     } catch {
       throw new ImageError(
-        'The rendered SVG could not be read back from the canvas, usually because it embeds a remote image.',
+        'That SVG could not be saved, usually because it contains an image from another site.',
       )
     }
     return { pixels, width, height, intrinsic }

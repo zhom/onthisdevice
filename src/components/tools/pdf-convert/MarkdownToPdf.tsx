@@ -19,6 +19,7 @@ import { formatBytes, formatNumber, stripExtension } from '@/lib/utils'
 import { PAGE_SIZES, mmToPt, pageSizeById } from './pdf-common'
 import type { FontFamily } from './pdf-layout'
 import type { RichBlock } from './rich-blocks'
+import { countOf } from '@/lib/i18n/count'
 
 const STARTER = `# Release notes
 
@@ -216,7 +217,7 @@ export default function MarkdownToPdf() {
 
       <ToolPanel
         title="PDF settings"
-        description={parsing ? 'Parsing…' : `${blocks.length} block${blocks.length === 1 ? '' : 's'} ready`}
+        description={parsing ? 'Parsing…' : `${countOf(blocks.length, 'block', 'blocks')} ready`}
         footer={
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={build} disabled={building || blocks.length === 0}>
@@ -335,7 +336,7 @@ export default function MarkdownToPdf() {
 
         {images > 0 && (
           <p className="mt-4 text-sm text-muted-foreground" role="status">
-            {formatNumber(images, 0)} image reference{images === 1 ? '' : 's'} will be skipped. The converter has no
+            {countOf(images, 'image reference', 'image references')} will be skipped. The converter has no
             network access, so remote images cannot be fetched into the PDF.
           </p>
         )}
@@ -346,14 +347,14 @@ export default function MarkdownToPdf() {
       {result && !building && (
         <ToolPanel
           title="Your PDF is ready"
-          description={`${pageCount} page${pageCount === 1 ? '' : 's'} · ${formatBytes(result.size)}`}
+          description={`${countOf(pageCount, 'page', 'pages')} · ${formatBytes(result.size)}`}
           footer={<DownloadButton blob={result} filename={`${filename || 'document'}.pdf`} label="Download PDF" />}
         >
           <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
             {dropped > 0 ? (
               <>
                 <strong className="font-medium text-foreground">
-                  {formatNumber(dropped, 0)} character{dropped === 1 ? '' : 's'} were replaced with “?”
+                  {countOf(dropped, 'character', 'characters')} were replaced with “?”
                 </strong>
                 . The standard PDF typefaces cover Western European alphabets only.
               </>

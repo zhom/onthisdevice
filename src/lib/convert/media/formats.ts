@@ -41,7 +41,7 @@ export const MEDIA: Record<MediaFmt, MediaInfo> = {
   mpeg: { label: 'MPEG', kind: 'video', ext: ['mpg', 'mpeg', 'mpe'], mime: 'video/mpeg', codecs: 'MPEG-1 or MPEG-2 video, MP2 audio', about: 'MPEG program streams (.mpg) hold MPEG-1 or MPEG-2 video, the formats of Video CDs, DVDs and older cameras.', plays: 'Desktop players and DVD players; not most browsers' },
   vob: { label: 'VOB', kind: 'video', ext: ['vob'], mime: 'video/dvd', codecs: 'MPEG-2 video, AC-3 or MP2 audio', about: 'VOB files hold the video of a DVD. Each is limited to 1 GB, so a film is split into several.', plays: 'DVD software and media players' },
   ogv: { label: 'OGV', kind: 'video', ext: ['ogv'], mime: 'video/ogg', codecs: 'Theora video, Vorbis audio', about: 'OGV is Ogg video with the Theora codec. Wiki media archives and old open-source projects use it.', plays: 'Some browsers and media players' },
-  gif: { label: 'GIF', kind: 'image', ext: ['gif'], mime: 'image/gif', codecs: '256-colour frames, no sound', about: 'An animated GIF is a sequence of frames with at most 256 colours each and no sound. It plays everywhere, including chats and email.', plays: 'Everywhere, including email and chat apps' },
+  gif: { label: 'GIF', kind: 'image', ext: ['gif'], mime: 'image/gif', codecs: '256-color frames, no sound', about: 'An animated GIF is a sequence of frames with at most 256 colors each and no sound. It plays everywhere, including chats and email.', plays: 'Everywhere, including email and chat apps' },
 }
 
 export interface MediaPairSpec {
@@ -90,8 +90,8 @@ export const MEDIA_PAIRS: MediaPairSpec[] = [
   p('mov-to-wav', 'mov', 'wav', ['extract wav from mov'], 'The sound track becomes uncompressed WAV for editing or transcription.'),
   p('mp4-to-m4a', 'mp4', 'm4a', ['mp4 to aac audio', 'extract m4a'], 'When the MP4 has AAC sound, it is copied into the M4A without re-encoding.'),
   // video to video
-  p('mov-to-gif', 'mov', 'gif', ['quicktime to gif', 'iphone video to gif'], 'A two-pass palette keeps colours accurate in the GIF.'),
-  p('webm-to-gif', 'webm', 'gif', ['convert webm to gif'], 'A two-pass palette keeps colours accurate in the GIF.'),
+  p('mov-to-gif', 'mov', 'gif', ['quicktime to gif', 'iphone video to gif'], 'A two-pass palette keeps colors accurate in the GIF.'),
+  p('webm-to-gif', 'webm', 'gif', ['convert webm to gif'], 'A two-pass palette keeps colors accurate in the GIF.'),
   p('mkv-to-webm', 'mkv', 'webm', ['matroska to webm'], 'VP8, VP9 and Opus tracks are copied without re-encoding; other codecs are converted.'),
   p('wmv-to-mp4', 'wmv', 'mp4', ['convert wmv', 'windows media video to mp4'], 'Old WMV recordings become H.264 MP4 files that play on phones and in browsers.'),
   p('flv-to-mp4', 'flv', 'mp4', ['convert flv'], 'H.264 video in an FLV is copied into MP4 without re-encoding.'),

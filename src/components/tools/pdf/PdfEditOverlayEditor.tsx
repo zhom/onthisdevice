@@ -50,7 +50,6 @@ import {
   loadPdfLib,
   outputName,
   pdfBlob,
-  plural,
   readPdfBytes,
   toEmbeddableImage,
 } from './pdf-edit-core'
@@ -76,6 +75,7 @@ import type {
   TextObj,
 } from './pdf-edit-model'
 import { PdfEditSignaturePad } from './PdfEditSignaturePad'
+import { countOf } from '@/lib/i18n/count'
 
 /* ------------------------------------------------------------------ */
 /* Modes                                                               */
@@ -1123,7 +1123,7 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
             <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
               {objects.length === 0
                 ? config.emptyHint
-                : `${plural(objects.length, 'object')} added, ${pageObjects.length} on this page`}
+                : `${countOf(objects.length, 'object', 'objects')} added, ${pageObjects.length} on this page`}
             </p>
           </div>
 
@@ -1305,7 +1305,7 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
                     key={n}
                     type="button"
                     aria-current={n === pageNo ? 'page' : undefined}
-                    aria-label={`Go to page ${n}${count > 0 ? `, ${plural(count, 'edit')}` : ''}`}
+                    aria-label={`Go to page ${n}${count > 0 ? `, ${countOf(count, 'edit', 'edits')}` : ''}`}
                     onClick={() => {
                       setPageNo(n)
                       setSelectedId(null)
@@ -1515,13 +1515,13 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
 
       <ToolPanel
         title="Save your PDF"
-        description={`${file.name} · ${formatBytes(file.size)} · ${plural(pageCount, 'page')}`}
+        description={`${file.name} · ${formatBytes(file.size)} · ${countOf(pageCount, 'page', 'pages')}`}
       >
         {progress ? <ProgressPanel label={progress.label} value={progress.value} /> : null}
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
         <div className="flex flex-wrap items-center gap-2">
           <Button type="button" onClick={() => void runExport()} disabled={busy || objects.length === 0}>
-            {busy ? 'Working…' : `Apply ${plural(objects.length, 'change')}`}
+            {busy ? 'Working…' : `Apply ${countOf(objects.length, 'change', 'changes')}`}
           </Button>
           <DownloadButton
             blob={resultBlob}

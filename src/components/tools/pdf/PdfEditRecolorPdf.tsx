@@ -27,7 +27,6 @@ import {
   loadPdfLib,
   outputName,
   pdfBlob,
-  plural,
   readPdfBytes,
 } from './pdf-edit-core'
 import type { PageGeometry } from './pdf-edit-core'
@@ -41,6 +40,7 @@ import {
   threshold,
 } from './pdf-edit-raster'
 import type { PixelTransform } from './pdf-edit-raster'
+import { countOf } from '@/lib/i18n/count'
 
 export type RecolorMode = 'grayscale' | 'invert'
 
@@ -406,7 +406,7 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
 
       <ToolPanel
         title={isGray ? 'Convert the document' : 'Invert the document'}
-        description={`${file.name} · ${formatBytes(file.size)} · ${plural(geos.length, 'page')}`}
+        description={`${file.name} · ${formatBytes(file.size)} · ${countOf(geos.length, 'page', 'pages')}`}
       >
         <Alert role="note">
           <Info className="size-4" aria-hidden="true" />

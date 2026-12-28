@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { DownloadButton } from '@/components/shared/DownloadButton'
 import { downloadBlob, formatBytes } from '@/lib/utils'
 import { savingsPercent, zipItems, type ProcessedItem } from './image-utils'
+import { countOf } from '@/lib/i18n/count'
 
 /** Transparent-area checkerboard that works in both themes (token based). */
 export const CHECKER_STYLE: CSSProperties = {
@@ -52,7 +53,7 @@ export function ResultsGrid({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold">
-            {items.length} {items.length === 1 ? 'image' : 'images'} ready
+            {countOf(items.length, 'image', 'images')} ready
           </h3>
           {showSavings && (
             <p className="text-sm text-muted-foreground">

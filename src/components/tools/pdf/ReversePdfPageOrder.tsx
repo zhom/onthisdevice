@@ -20,6 +20,7 @@ import {
   readFileBytes,
 } from './pdf-pages-core'
 import { ProofPanel } from './pdf-pages-ui'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'all' | 'range' | 'pairs'
 
@@ -158,7 +159,7 @@ export default function ReversePdfPageOrder() {
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
 
         <p className="truncate text-sm text-muted-foreground" title={file.name}>
-          {file.name} · {pageCount} page{pageCount === 1 ? '' : 's'} · {formatBytes(file.size)}
+          {file.name} · {countOf(pageCount, 'page', 'pages')} · {formatBytes(file.size)}
         </p>
 
         <fieldset className="space-y-2">

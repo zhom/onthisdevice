@@ -107,7 +107,7 @@ export async function bleepedVideo(
       signal?.removeEventListener('abort', abort)
     }
     const buffer = output.target.buffer
-    if (!buffer) throw new Error('The video came out empty.')
+    if (!buffer) throw new Error('The video is empty. Download the WAV instead.')
     return {
       blob: new Blob([buffer], { type: webm ? 'video/webm' : 'video/mp4' }),
       extension: webm ? 'webm' : 'mp4',

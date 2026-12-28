@@ -11,6 +11,7 @@ import { downloadBlob, formatBytes, nextFrame } from '@/lib/utils'
 import { DELIMITERS, delimiterChar, delimiterLabel } from './datautil'
 import { EditorPane, Field, IssueAlert, Pane, StatChips, ToggleRow, type Issue } from './ui'
 import { autoColumnWidths, loadSheetJs, safeFileStem, safeSheetName } from './workbook'
+import { countOf } from '@/lib/i18n/count'
 
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 
@@ -102,7 +103,7 @@ export default function CsvToExcel() {
       const stem = fileName ? fileName.replace(/\.[^.]+$/, '') : 'spreadsheet'
       downloadBlob(blob, `${safeFileStem(stem)}.xlsx`)
     } catch (error) {
-      setBuildError(error instanceof Error ? error.message : 'The workbook could not be created.')
+      setBuildError(error instanceof Error ? error.message : 'The workbook could not be created. Check the CSV and try again.')
     } finally {
       setBuilding(false)
     }
@@ -116,7 +117,6 @@ export default function CsvToExcel() {
     <div className="space-y-4">
       <ToolPanel
         title="Workbook options"
-        description="Your browser makes the .xlsx file."
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Field id="c2x-delimiter" label="Input delimiter">
@@ -133,7 +133,7 @@ export default function CsvToExcel() {
               </SelectContent>
             </Select>
           </Field>
-          <Field id="c2x-sheetname" label="Sheet name" hint="Up to 31 characters; : \ / ? * [ ] are replaced.">
+          <Field id="c2x-sheetname" label="Sheet name" hint="Up to 31 characters. Excel does not allow : \ / ? * [ ], so they are replaced.">
             <Input
               id="c2x-sheetname"
               value={sheetName}
@@ -162,14 +162,14 @@ export default function CsvToExcel() {
           <ToggleRow
             id="c2x-header"
             label="First row is a header"
-            hint="Enables the autofilter and frozen top row."
+            hint="Turns on the autofilter and keeps the top row in view."
             checked={hasHeader}
             onCheckedChange={setHasHeader}
           />
           <ToggleRow
             id="c2x-types"
             label="Convert numbers and booleans"
-            hint="Off keeps every cell as text, preserving leading zeros."
+            hint="Off keeps every cell as text, with leading zeros."
             checked={inferTypes}
             onCheckedChange={setInferTypes}
           />
@@ -216,7 +216,7 @@ export default function CsvToExcel() {
 
         <Pane
           title="Workbook preview"
-          subtitle={parsed.rows.length > 0 ? `first ${Math.min(12, parsed.rows.length)} rows` : undefined}
+          subtitle={parsed.rows.length > 0 ? `first ${countOf(Math.min(12, parsed.rows.length), 'row', 'rows')}` : undefined}
           actions={
             <Button
               type="button"
@@ -235,12 +235,12 @@ export default function CsvToExcel() {
         >
           {parsed.rows.length === 0 ? (
             <p className="grid min-h-[16rem] place-items-center rounded-lg bg-muted p-6 text-center text-sm text-muted-foreground">
-              Paste or drop a CSV and the sheet preview appears here.
+              Paste or drop a CSV to see the sheet here.
             </p>
           ) : (
             <div className="min-w-0 overflow-x-auto rounded-lg bg-background">
               <table className="w-full min-w-max border-collapse text-start text-xs">
-                <caption className="sr-only">Preview of the worksheet that will be written</caption>
+                <caption className="sr-only">Preview of the worksheet</caption>
                 {hasHeader && preview[0] ? (
                   <thead>
                     <tr className="bg-muted font-medium">

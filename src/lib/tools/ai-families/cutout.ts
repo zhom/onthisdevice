@@ -1,17 +1,17 @@
 import type { Tool } from '../types'
 
-const updated = '2026-11-07'
+const updated = '2026-12-28'
 const model = {
   q: 'Is my photo uploaded?',
-  a: 'No. The model runs in this browser tab and the photo never leaves your device. The model file downloads once from this site and is kept for offline use.',
+  a: 'No. The model runs in this browser tab. Its file downloads once from this site and then works offline.',
 }
 const quality = {
   q: 'Why are some edges wrong?',
-  a: 'Fine hair, glass, smoke and a subject with the same colour as the background are hard for any model. A photo with a clear subject and good light gives the cleanest edges.',
+  a: 'Fine hair, glass, smoke and a subject with the same color as the background are hard for any model. A photo with a clear subject and good light gives the cleanest edges.',
 }
 const speed = {
   q: 'How long does it take?',
-  a: 'With WebGPU (most current browsers on a laptop) it takes about a second per photo. Without it the model runs on the processor and takes 10 to 40 seconds per photo.',
+  a: 'About a second per photo with WebGPU, which most current laptop browsers have. Without it, 10 to 40 seconds.',
 }
 
 export const tools: Tool[] = [
@@ -19,7 +19,7 @@ export const tools: Tool[] = [
     slug: 'remove-background',
     title: 'Remove Background',
     h1: 'Remove the background from a photo',
-    description: 'Cut out the subject of a photo and get a transparent PNG, or put it on white, a colour or a blur. An AI model on your device does it, with no upload.',
+    description: 'Cut out the subject of a photo and get a transparent PNG, or put it on white, a color or a blur. The AI model runs in your browser, so nothing is uploaded.',
     keywords: ['background remover', 'remove bg', 'cut out image', 'delete background', 'remove background from image', 'transparent png'],
     category: 'ai',
     icon: 'Eraser',
@@ -27,7 +27,7 @@ export const tools: Tool[] = [
     accepts: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
     faqs: [
       model,
-      { q: 'Is there a limit on photos?', a: 'No. There is no account, no credit system and no watermark. Drop several photos at once and download them all as one ZIP file.' },
+      { q: 'Is there a limit on photos?', a: 'No. You can also drop several photos at once and download them as one ZIP.' },
       speed,
       quality,
     ],
@@ -38,14 +38,14 @@ export const tools: Tool[] = [
     slug: 'transparent-background-maker',
     title: 'Transparent Background Maker',
     h1: 'Make the background of an image transparent',
-    description: 'Turn the background of a photo or logo transparent and download a PNG cut close to the subject. The AI model runs in your browser, not on a server.',
+    description: 'Make the background of a photo or logo transparent and download a PNG cropped close to the subject. The AI model runs in your browser.',
     keywords: ['make background transparent', 'transparent png maker', 'png transparent background', 'image background transparent'],
     category: 'ai',
     icon: 'Layers',
     accepts: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
     faqs: [
       model,
-      { q: 'Which format keeps the transparency?', a: 'PNG and WebP keep it. JPG has no transparency, so a JPG download gets a white background instead.' },
+      { q: 'Which format keeps the transparency?', a: 'PNG and WebP keep it. A JPG gets a white background, because JPG has no transparency.' },
       { q: 'Can I keep the full photo size?', a: 'Yes. Choose the Photo frame to keep the original size, or Subject to crop close around the cut-out.' },
       quality,
     ],
@@ -56,15 +56,15 @@ export const tools: Tool[] = [
     slug: 'white-background-for-product-photos',
     title: 'White Background for Product Photos',
     h1: 'White background for product photos',
-    description: 'Put product photos on a clean white background, centred in a square with a soft shadow, ready for an online shop. Runs on your device, batch included.',
+    description: 'Put product photos on a clean white background, centered in a square with a soft shadow, for an online shop. You can edit many photos at once.',
     keywords: ['product photo white background', 'white background photo', 'ecommerce photo editor', 'amazon white background', 'product image background'],
     category: 'ai',
     icon: 'Package',
     accepts: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
     faqs: [
-      { q: 'What size is the result?', a: 'A square of 2000 pixels by default, which meets the image rules of most marketplaces. You can choose 1024, 512 or the full size.' },
-      { q: 'Can I do many products at once?', a: 'Yes. Drop all the photos together. Each one gets the same frame, margin and shadow, and you download them as one ZIP file.' },
-      { q: 'Can I turn off the shadow?', a: 'Yes. Clear the soft shadow box. You can also choose another background colour or keep the photo frame.' },
+      { q: 'What size is the result?', a: 'A square of 2000 pixels by default, which meets the image rules of most marketplaces. You can also choose 1024, 512 or the full size.' },
+      { q: 'Can I do many products at once?', a: 'Yes. Drop all the photos together. Each one gets the same frame, margin and shadow, and they download as one ZIP.' },
+      { q: 'Can I turn off the shadow?', a: 'Yes. Clear the soft shadow box. You can also choose another background color or keep the photo frame.' },
       model,
     ],
     related: ['remove-background', 'image-upscaler', 'compress-image', 'resize-image'],
@@ -80,7 +80,7 @@ export const tools: Tool[] = [
     icon: 'Focus',
     accepts: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
     faqs: [
-      { q: 'How strong is the blur?', a: 'You set it with the slider and see the result at once. The model runs once per photo, so changing the blur is instant.' },
+      { q: 'How strong is the blur?', a: 'You set it with the slider. The model runs once per photo, so a change shows at once.' },
       { q: 'Does the photo keep its size?', a: 'Yes. The result has the same width and height as your photo.' },
       model,
       quality,
@@ -91,15 +91,15 @@ export const tools: Tool[] = [
   {
     slug: 'change-background-color',
     title: 'Change Background Color',
-    h1: 'Change the background colour of a photo',
-    description: 'Replace the background of a photo with any colour or with another picture. The AI model cuts out the subject in your browser, so nothing is uploaded.',
+    h1: 'Change the background color of a photo',
+    description: 'Replace the background of a photo with any color or with another picture. The AI model cuts out the subject in your browser, so nothing is uploaded.',
     keywords: ['change photo background', 'background color changer', 'replace background', 'photo background editor', 'add background to photo'],
     category: 'ai',
     icon: 'PaintBucket',
     accepts: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
     faqs: [
       { q: 'Can I use my own picture as the background?', a: 'Yes. Choose Picture and select an image. It fills the frame behind the subject.' },
-      { q: 'Which colours can I use?', a: 'Any colour. Press a swatch or choose Other to open the colour picker.' },
+      { q: 'Which colors can I use?', a: 'Any color. Press a swatch or choose Other to open the color picker.' },
       model,
       quality,
     ],
@@ -110,7 +110,7 @@ export const tools: Tool[] = [
     slug: 'profile-picture-maker',
     title: 'Profile Picture Maker',
     h1: 'Make a profile picture',
-    description: 'Make a round profile picture from any photo: the background is removed, a colour goes behind you and the face is centred. Free, private, no upload.',
+    description: 'Make a round profile picture from any photo. The background is removed, you choose a color, and the face is centered. Download a PNG with clear corners.',
     keywords: ['pfp maker', 'profile photo maker', 'avatar maker', 'linkedin profile picture', 'circle profile picture'],
     category: 'ai',
     icon: 'CircleUserRound',
@@ -127,15 +127,15 @@ export const tools: Tool[] = [
     slug: 'sticker-maker',
     title: 'Sticker Maker',
     h1: 'Make a sticker from a photo',
-    description: 'Turn a photo into a sticker: the subject is cut out with an AI model and gets a white outline on a transparent background. Download PNG or WebP.',
+    description: 'Make a sticker from a photo: an AI model cuts out the subject and adds a white outline on a transparent background. Download PNG or WebP.',
     keywords: ['photo to sticker', 'whatsapp sticker maker', 'telegram sticker maker', 'sticker generator', 'die cut sticker'],
     category: 'ai',
     icon: 'Sticker',
     accepts: ['jpg', 'jpeg', 'png', 'webp', 'avif'],
     faqs: [
       { q: 'What size are the stickers?', a: '512 pixels on the longer side by default, the size most chat apps want. You can choose 1024, 2000 or the full size.' },
-      { q: 'Can I change the outline?', a: 'Yes. Set its width with the slider, or set it to none, and choose any colour.' },
-      { q: 'Can I print the stickers?', a: 'Yes. Choose the full size for printing. The transparent PNG keeps the shape of the cut.' },
+      { q: 'Can I change the outline?', a: 'Yes. Set its width with the slider, or set it to none, and choose any color.' },
+      { q: 'Can I print the stickers?', a: 'Yes. Choose the full size for printing.' },
       model,
     ],
     related: ['remove-background', 'transparent-background-maker', 'meme-generator', 'image-to-avif'],

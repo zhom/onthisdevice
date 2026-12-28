@@ -7,7 +7,7 @@ export default function PngToJpg() {
       fixedTarget="jpeg"
       defaultQuality={85}
       dropTitle="Drop PNG files here"
-      dropHint="or click to browse. Each PNG is decoded and encoded again as JPG."
+      dropHint="or click to browse"
       zipName="png-to-jpg"
     />
   )

@@ -19,6 +19,7 @@ import { cn, formatBytes, formatNumber } from '@/lib/utils'
 import { PageThumb } from './PageThumb'
 import { humanPdfError, loadPdfLib, outputName, pdfBlob, readFileBytes } from './pdf-shared'
 import { usePdfThumbnails } from './usePdfThumbnails'
+import { countOf } from '@/lib/i18n/count'
 
 interface PageItem {
   key: string
@@ -190,7 +191,7 @@ export default function OrganizePdf() {
 
       {file && items.length > 0 && (
         <ToolPanel
-          title={`${items.length} page${items.length === 1 ? '' : 's'} in the new document`}
+          title={`${countOf(items.length, 'page', 'pages')} in the new document`}
           description="Drag a page to move it, or use the arrows on each card. Rotate, duplicate and delete act on that page only."
           footer={
             <div className="flex flex-wrap items-center gap-2">
@@ -318,7 +319,7 @@ export default function OrganizePdf() {
 
       {removed.length > 0 && (
         <ToolPanel
-          title={`${removed.length} page${removed.length === 1 ? '' : 's'} removed`}
+          title={`${countOf(removed.length, 'page', 'pages')} removed`}
           description="They are not in the export. Put any of them back until you leave the page."
         >
           <div className="flex flex-wrap gap-2">

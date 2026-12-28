@@ -115,7 +115,7 @@ export async function decodeImage(file: File): Promise<DecodedImage> {
     throw new Error(
       `Could not read “${file.name}”. Your browser cannot decode ${ext} images` +
         (ext === 'HEIC' || ext === 'HEIF'
-          ? '. Convert it to JPG on an Apple device first, then try again.'
+          ? '. Convert it with the HEIC to JPG tool first'
           : ', or the file is damaged.'),
     )
   }
@@ -136,7 +136,7 @@ export function get2d(
   options?: CanvasRenderingContext2DSettings,
 ): CanvasRenderingContext2D {
   const ctx = canvas.getContext('2d', options)
-  if (!ctx) throw new Error('Your browser blocked 2D canvas access, so images cannot be processed.')
+  if (!ctx) throw new Error('Your browser blocked canvas drawing, so images cannot be processed.')
   return ctx
 }
 

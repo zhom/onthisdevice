@@ -42,7 +42,7 @@ interface Item {
 
 const BACKGROUNDS: { value: BackgroundKind; label: string }[] = [
   { value: 'transparent', label: 'None' },
-  { value: 'color', label: 'Colour' },
+  { value: 'color', label: 'Color' },
   { value: 'blur', label: 'Blur' },
   { value: 'image', label: 'Picture' },
 ]
@@ -87,7 +87,7 @@ export default function CutoutTool({ slug }: { slug: CutoutSlug }) {
         const { bitmap } = await decodeImage(file)
         decoded.push({ file, photo: bitmap, original: file })
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'This image could not be read.')
+        setError(err instanceof Error ? err.message : 'This image could not be read. Try a JPG or PNG copy.')
       }
     }
     if (!decoded.length) return
@@ -117,12 +117,12 @@ export default function CutoutTool({ slug }: { slug: CutoutSlug }) {
           list[i] = { ...list[i], ...patch }
         } catch (err) {
           if (isAbort(err)) throw err
-          list[i] = { ...list[i], error: err instanceof Error ? err.message : 'The model stopped.' }
+          list[i] = { ...list[i], error: err instanceof Error ? err.message : 'The model stopped. Try again.' }
         }
         setItems([...list])
       }
     } catch (err) {
-      if (!isAbort(err)) setError(err instanceof Error ? err.message : 'The model could not start.')
+      if (!isAbort(err)) setError(err instanceof Error ? err.message : 'The model could not start. Reload the page and try again.')
     } finally {
       if (abortRef.current === abort) {
         setDownload(null)
@@ -168,7 +168,7 @@ export default function CutoutTool({ slug }: { slug: CutoutSlug }) {
     const t = window.setTimeout(() => {
       void render(current, settings)
         .then((b) => live && setResult(b))
-        .catch((err: unknown) => live && setError(err instanceof Error ? err.message : 'The result could not be drawn.'))
+        .catch((err: unknown) => live && setError(err instanceof Error ? err.message : 'The result could not be drawn. Try a smaller photo.'))
     }, 60)
     return () => {
       live = false
@@ -198,7 +198,7 @@ export default function CutoutTool({ slug }: { slug: CutoutSlug }) {
       setBgImage(bitmap)
       set('background', 'image')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'This picture could not be read.')
+      setError(err instanceof Error ? err.message : 'This picture could not be read. Try a JPG or PNG copy.')
     }
   }
 
@@ -209,7 +209,7 @@ export default function CutoutTool({ slug }: { slug: CutoutSlug }) {
   if (!items.length) {
     return (
       <div className="space-y-3">
-        <FileDropzone accept={IMAGE_ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={60} title="Drop photos here" hint="JPG, PNG, WebP or AVIF. Several at once is fine." />
+        <FileDropzone accept={IMAGE_ACCEPT} multiple onFiles={(f) => void onFiles(f)} maxSizeMb={60} title="Drop photos here" hint="JPG, PNG, WebP or AVIF. You can add several." />
         <DownloadNote bytes={hw ? cutoutDownloadBytes(hw) : 0} cached={cached} />
         {error && <ErrorNote message={error} onRetry={() => setError(null)} />}
       </div>
@@ -295,7 +295,7 @@ export default function CutoutTool({ slug }: { slug: CutoutSlug }) {
           }
         >
           {show('background') && <Choice label="Background" value={settings.background} options={BACKGROUNDS} onChange={(v) => (v === 'image' && !bgImage ? bgInput.current?.click() : set('background', v))} />}
-          {show('background') && settings.background === 'color' && <ColorPick label="Background colour" value={settings.color} swatches={SWATCHES} onChange={(v) => set('color', v)} />}
+          {show('background') && settings.background === 'color' && <ColorPick label="Background color" value={settings.color} swatches={SWATCHES} onChange={(v) => set('color', v)} />}
           {settings.background === 'blur' && (
             <Range label="Blur" value={Math.round(settings.blur * 1000)} min={4} max={60} step={1} onChange={(v) => set('blur', v / 1000)} format={(v) => `${v}`} />
           )}
@@ -312,7 +312,7 @@ export default function CutoutTool({ slug }: { slug: CutoutSlug }) {
           {show('outline') && (
             <>
               <Range label="Outline" value={Math.round(settings.outline * 1000)} min={0} max={80} step={2} onChange={(v) => set('outline', v / 1000)} format={(v) => (v ? `${v / 10}%` : 'none')} />
-              {settings.outline > 0 && <ColorPick label="Outline colour" value={settings.outlineColor} swatches={SWATCHES} onChange={(v) => set('outlineColor', v)} />}
+              {settings.outline > 0 && <ColorPick label="Outline color" value={settings.outlineColor} swatches={SWATCHES} onChange={(v) => set('outlineColor', v)} />}
             </>
           )}
           {show('shadow') && (
@@ -337,7 +337,7 @@ export default function CutoutTool({ slug }: { slug: CutoutSlug }) {
             />
           )}
           <Choice label="Format" value={settings.format} options={FORMATS} onChange={(v) => set('format', v)} />
-          {settings.format === 'jpeg' && transparentOut && <p className="text-[0.8125rem] text-muted-foreground">JPG has no transparency, so the empty parts become white.</p>}
+          {settings.format === 'jpeg' && transparentOut && <p className="text-[0.8125rem] text-muted-foreground">JPG has no transparency. Empty parts become white.</p>}
         </ToolPanel>
       </div>
       {error && <ErrorNote message={error} onRetry={() => setError(null)} />}

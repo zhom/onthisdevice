@@ -146,7 +146,7 @@ export default function BurnSubtitles() {
             ]}
           />
         </div>
-        <p className="text-sm text-muted-foreground">ASS files keep their own styles. Sizes are relative to a 288-pixel-high frame, so they scale with the video.</p>
+        <p className="text-sm text-muted-foreground">ASS files keep their own styles.</p>
       </ToolPanel>
 
       <JobStatus job={job} label="Burning in subtitles" />

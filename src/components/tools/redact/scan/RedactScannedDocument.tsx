@@ -17,6 +17,7 @@ import { boxId } from '../shared/boxes'
 import type { EditorBox } from '../shared/boxes'
 import { DocRedactor } from './DocRedactor'
 import type { PageFinder } from './DocRedactor'
+import { countOf } from '@/lib/i18n/count'
 
 interface PageRead {
   st: ScreenText
@@ -163,7 +164,7 @@ export default function RedactScannedDocument() {
       title={(_page, boxes, scanned) => {
         if (!scanned) return 'Reading this page'
         const n = boxes.filter((b) => !b.keep).length
-        return n === 0 ? 'Nothing to hide found on this page' : `${n} ${n === 1 ? 'area' : 'areas'} hidden on this page`
+        return n === 0 ? 'Nothing to hide found on this page' : `${countOf(n, 'area', 'areas')} hidden on this page`
       }}
       description="Click a box to keep that text visible. Drag on the page to cover anything else."
       options={

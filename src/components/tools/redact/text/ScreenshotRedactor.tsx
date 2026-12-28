@@ -126,7 +126,7 @@ export function ScreenshotRedactor({ chat = false }: { chat?: boolean }) {
       const { bitmap, width, height } = await decodePhoto(file, name)
       setImage({ name, bitmap, width, height })
     } catch (err) {
-      setError(photoError(err, `${name} could not be read.`))
+      setError(photoError(err, `${name} could not be read. Try a PNG or JPG file.`))
     }
   }, [])
 
@@ -160,7 +160,7 @@ export function ScreenshotRedactor({ chat = false }: { chat?: boolean }) {
         const pics = await findPictures(image.bitmap, st)
         if (live) setPictures(pics)
       } catch (err) {
-        if (live) setError(err instanceof Error ? err.message : 'The screenshot could not be read.')
+        if (live) setError(err instanceof Error ? err.message : 'The screenshot could not be read. Reload the page and try again.')
       } finally {
         if (live) setProgress(null)
       }
@@ -307,7 +307,7 @@ export function ScreenshotRedactor({ chat = false }: { chat?: boolean }) {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
     } catch {
-      setError('The browser did not allow copying the image. Use Download instead.')
+      setError('Your browser did not allow copying the image. Use Download instead.')
     }
   }
 
@@ -319,11 +319,11 @@ export function ScreenshotRedactor({ chat = false }: { chat?: boolean }) {
           onFiles={(files) => files[0] && void open(files[0], files[0].name)}
           maxSizeMb={60}
           title={chat ? 'Drop a chat screenshot' : 'Drop a screenshot'}
-          hint="Or paste one with Ctrl+V or Cmd+V. It stays on your device."
+          hint="Or paste one with Ctrl+V or Cmd+V"
         />
         <p className="text-sm text-pretty text-muted-foreground">
           {ocrCached
-            ? 'The text reader is ready on this device.'
+            ? 'The text reader is ready.'
             : `The first screenshot downloads the text reader once: ${formatBytes(ocrDownloadBytes())}. After that it works offline.`}
         </p>
         {error ? <ErrorNote message={error} onRetry={() => setError(null)} /> : null}
