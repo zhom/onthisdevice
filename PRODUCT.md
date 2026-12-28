@@ -61,9 +61,10 @@ copy without rebuilding their architecture:
 - The privacy claim is enforced by a Content-Security-Policy with no
   third-party origin in `connect-src`, not asserted in a policy document.
 
-The honest limits of the position, which must never be papered over: no OCR, no
-HEIC decode, no AI/background removal, no live data (exchange rates, IP lookup),
-and anything genuinely heavy is bounded by the visitor's device.
+The honest limits of the position, which must never be papered over: AI models
+make mistakes and are smaller than server models, public data (exchange rates,
+IP tables) is as old as its last refresh, and heavy work is bounded by the
+visitor's device.
 
 ## Operating Context
 
@@ -79,25 +80,22 @@ and anything genuinely heavy is bounded by the visitor's device.
 
 ## Capabilities and Constraints
 
-**Built:** ~195 registered tools across 16 categories: PDF manipulation and
-conversion, image conversion and editing, video/audio via FFmpeg, documents and
-data (CSV/JSON/YAML/Excel/Word/Markdown), and calculators for finance, health,
-math, units, date/time, text, developer, security, generators and everyday use.
-Flat SEO-exact URLs (`/merge-pdf`), a central tool registry driving navigation,
-search, sitemap, related-tool links and structured data.
+**Built:** about 1,300 registered tools in 22 categories: redaction, AI models
+(background removal, OCR, speech, upscaling), PDF, image, video and audio,
+documents and data, calculators, units, text, developer, security, generators,
+device tests and reference data. English plus ten languages, built from one
+source (`i18n/`). Flat URLs (`/merge-pdf`, `/es/merge-pdf`), a central tool
+registry driving navigation, search, sitemap, related-tool links and structured
+data.
 
 **Hard technical constraints:**
 
 - Astro static output; React islands; Tailwind v4; shadcn/ui. No SSR, no API
   routes, no runtime origin.
-- **No network calls at runtime, ever.** This is the product, not a preference.
-  It rules out currency conversion, IP/DNS tools, remote fonts, analytics and
-  CDN-loaded assets. The FFmpeg core is vendored to `public/ffmpeg/` for exactly
-  this reason.
-- Fixed dependency set. Adding one is a product decision, because several
-  high-traffic tools (`qr-code-scanner`, YAML validation, bcrypt, OCR, HEIC) are
-  blocked only by a missing library, and hand-rolling those is a correctness or
-  security trap.
+- **No request to another host, ever.** This is the product, not a preference.
+  It rules out live lookups, remote fonts, analytics and CDN-loaded assets.
+  Models, engines and data files are served from this site.
+- Adding a dependency is a product decision: check its license and its size.
 - Work must not block the main thread; heavy jobs need determinate progress and
   chunking or workers.
 - The FFmpeg core is **GPL-2.0-or-later** and we redistribute it, which carries
@@ -121,17 +119,13 @@ recreate the trust surface the architecture removes.
 
 ## Evidence on Hand
 
-- The working product: ~195 tools in `src/`, registry in `src/lib/tools/`.
+- The working product: the tools in `src/`, registry in `src/lib/tools/`.
 - `CONTRACT.md`: the build contract (file ownership, component APIs, quality bar).
-- Strategy documents in the session scratchpad: `round2-plan.md` (90 further
-  tools), `round3-plan.md`, `seo-content-briefs.md`, `pwa-performance-spec.md`,
-  `ux-polish-backlog.md`, `EXECUTION-BACKLOG.md`.
 - The CSP in `public/_headers` is real, shipped evidence for the privacy claim.
 
-**Absences future work must not fabricate:** no users, no traffic, no testimonials,
-no press, no benchmarks, no uptime or accuracy statistics, no named maintainer or
-legal entity, and no launch date. The site has never been deployed and the build
-has never successfully run.
+**Absences future work must not fabricate:** no usage numbers, no testimonials,
+no press, no benchmarks, no uptime or accuracy statistics. Internet Technology
+Services LLC runs the site.
 
 ## Product Principles
 
