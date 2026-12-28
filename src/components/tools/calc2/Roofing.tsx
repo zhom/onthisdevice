@@ -18,7 +18,7 @@ const TYPES = [
 ] as const
 const UNITS = [
   { value: 'ft', label: 'Feet' },
-  { value: 'm', label: 'Metres' },
+  { value: 'm', label: 'Meters' },
 ] as const
 const MODES = [
   { value: 'in12', label: 'Rise in 12' },
@@ -67,7 +67,7 @@ export default function Roofing() {
               ? 'Use a rise of 72 in 12 or less.'
               : null,
     overhang: overhang === null ? 'Enter the overhang, or 0.' : overhang < 0 ? 'The overhang cannot be below zero.' : null,
-    waste: waste === null ? 'Enter a waste allowance, or 0.' : waste < 0 || waste > 100 ? 'Use 0 to 100 %.' : null,
+    waste: waste === null ? 'Enter a waste allowance, or 0.' : waste < 0 || waste > 100 ? 'Use 0 to 100%.' : null,
   }
   const ok = !Object.values(err).some(Boolean)
   const rise = ok ? (mode === 'deg' ? riseFromDegrees(pitch!) : pitch!) : 0
@@ -131,7 +131,7 @@ export default function Roofing() {
           />
           <Row>
             <NumField label="Overhang" {...f.bind('overhang')} unit={units} error={err.overhang} hint="Past each wall" />
-            <NumField label="Waste" {...f.bind('waste')} unit="%" error={err.waste} hint="10 % gable, 15 % hip" />
+            <NumField label="Waste" {...f.bind('waste')} unit="%" error={err.waste} hint="10% gable, 15% hip" />
           </Row>
         </>
       }

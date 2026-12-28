@@ -8,9 +8,9 @@ import type { RoundMode, Rounded } from './rounding'
 type By = 'places' | 'sig'
 const MODES: { value: RoundMode; label: string; rule: string }[] = [
   { value: 'half-up', label: 'Half up (away from zero)', rule: 'A 5 rounds away from zero.' },
-  { value: 'half-even', label: 'Half to even (banker’s)', rule: 'A 5 rounds to the even neighbour.' },
-  { value: 'ceil', label: 'Up (ceiling)', rule: 'Always to the higher neighbour.' },
-  { value: 'floor', label: 'Down (floor)', rule: 'Always to the lower neighbour.' },
+  { value: 'half-even', label: 'Half to even (banker’s)', rule: 'A 5 rounds to the even neighbor.' },
+  { value: 'ceil', label: 'Up (ceiling)', rule: 'Always to the higher neighbor.' },
+  { value: 'floor', label: 'Down (floor)', rule: 'Always to the lower neighbor.' },
   { value: 'trunc', label: 'Toward zero (truncate)', rule: 'Drop the extra digits.' },
 ]
 
@@ -78,7 +78,7 @@ export default function Rounding() {
     ? [
         `number     ${typed}`,
         `precision  ${by === 'places' ? placeName(r.places) : `${sig} significant figures (${placeName(r.places)})`}`,
-        `neighbours ${minus(r.lower)} and ${minus(r.upper)}`,
+        `neighbors ${minus(r.lower)} and ${minus(r.upper)}`,
         `rule       ${rule}`,
         `result     ${minus(r.text)}`,
       ]
@@ -108,8 +108,8 @@ export default function Rounding() {
         >
           {r ? (
             <>
-              <Stat label="Lower neighbour" value={minus(r.lower)} />
-              <Stat label="Upper neighbour" value={minus(r.upper)} />
+              <Stat label="Lower neighbor" value={minus(r.lower)} />
+              <Stat label="Upper neighbor" value={minus(r.upper)} />
               <Stat label="Change" value={minus(String(Number((Number(r.text) - v).toPrecision(12))))} />
               <Stat label="Precision" value={placeName(r.places)} />
             </>

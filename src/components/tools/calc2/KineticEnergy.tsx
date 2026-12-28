@@ -148,7 +148,7 @@ export default function KineticEnergy() {
           <canvas ref={canvas} className="block aspect-[4/3] w-full sm:aspect-[16/11]" role="img" aria-label={ok ? `Kinetic energy curve with the point at ${fmt(showV(v!), 4)} ${vu} and ${joules(ke!)}` : 'Kinetic energy curve'} />
         </Stage>
       }
-      working={working.length ? <Working lines={working} caption="SI units: kilograms, metres per second and joules. g = 9.80665 m/s²." /> : null}
+      working={working.length ? <Working lines={working} caption="SI units: kilograms, meters per second and joules. g = 9.80665 m/s²." /> : null}
     />
   )
 }

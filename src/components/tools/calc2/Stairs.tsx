@@ -10,7 +10,7 @@ import type { StairOut } from './stairs'
 type Units = 'in' | 'cm'
 const UNITS = [
   { value: 'in', label: 'Inches' },
-  { value: 'cm', label: 'Centimetres' },
+  { value: 'cm', label: 'Centimeters' },
 ] as const
 
 /** 7.714 -> "7 11/16" (nearest sixteenth). */
@@ -163,7 +163,7 @@ function StairDrawing({ s, rise, tread, units, L }: { s: StairOut; rise: number;
   const headroom = units === 'in' ? IRC.headroom : IRC.headroom * 2.54
   return (
     <Stage
-      summary={`The stair from the side, to scale: ${s.risers} risers of ${L(s.riser)} and ${s.treads} treads of ${L(tread)} climb ${L(rise)} over a run of ${L(s.run)} at ${dec(s.angle, 1)}°. The dashed line above the steps is the ${L(headroom)} headroom the IRC asks for; the grey line is the stringer, ${L(s.stringer)} long.`}
+      summary={`The stair from the side, to scale: ${s.risers} risers of ${L(s.riser)} and ${s.treads} treads of ${L(tread)} climb ${L(rise)} over a run of ${L(s.run)} at ${dec(s.angle, 1)}°. The dashed line above the steps is the ${L(headroom)} headroom the IRC asks for; the gray line is the stringer, ${L(s.stringer)} long.`}
       bar={
         <SimBar
           playing={playing}

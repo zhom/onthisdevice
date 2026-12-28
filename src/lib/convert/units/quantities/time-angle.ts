@@ -6,13 +6,13 @@ export const time: QuantitySpec = {
   icon: 'Clock',
   converter: 'time-converter',
   intro:
-    'The second is the SI unit of time, defined by a transition of the caesium-133 atom. Minutes, hours, days and weeks are exact multiples of it. Months and years are not: this page uses the average Gregorian year of 365.2425 days and the average month of one twelfth of that, 30.436875 days.',
+    'Minutes, hours, days and weeks are fixed multiples of the second. Months and years vary in length, so a conversion uses the average Gregorian year of 365.2425 days and one twelfth of it, 30.436875 days, for a month.',
   pitfalls: [
     { text: 'Decimal hours are not minutes: 1.5 hours is 1 h 30 min, not 1 h 50 min.', units: ['h', 'min', 's'] },
     { text: 'Calendar months are 28 to 31 days long. For a date span, count calendar days with a date calculator.', units: ['mo', 'wk'] },
     { text: 'A day with a daylight saving change has 23 or 25 hours on the clock.', units: ['d', 'h'] },
     { text: 'Timeouts in code are often in milliseconds: 30000 ms is 30 seconds.', units: ['ms', 's'] },
-    { text: 'Years here are average Gregorian years of 365.2425 days. A given calendar year has 365 or 366 days.', units: ['yr', 'd'] },
+    { text: 'A given calendar year has 365 or 366 days, not the average of 365.2425 used here.', units: ['yr', 'd'] },
   ],
   table: [1, 2, 5, 10, 15, 30, 45, 60, 90, 120],
   also: ['s', 'min', 'h', 'd'],
@@ -41,7 +41,7 @@ export const time: QuantitySpec = {
       symbol: 's',
       label: 'Seconds',
       factor: '1',
-      def: 'The second is the SI base unit of time: 9,192,631,770 periods of the radiation of the caesium-133 atom.',
+      def: 'The second is the SI base unit of time: 9,192,631,770 periods of the radiation of the cesium-133 atom.',
       uses: 'Timers, race results, video lengths and scientific measurements use seconds.',
       examples: [
         ['9.58', '100 m world record'],
@@ -62,7 +62,7 @@ export const time: QuantitySpec = {
       uses: 'Timesheets, cooking times, phone plans, meetings and travel times are counted in minutes.',
       examples: [
         ['25', 'one pomodoro work session'],
-        ['90', 'a football match without stoppage time'],
+        ['90', 'a soccer match without stoppage time'],
         ['480', 'an eight-hour working day'],
       ],
       table: [1, 5, 10, 15, 20, 25, 30, 45, 60, 75, 90, 100, 120, 150, 180, 240, 480],
@@ -114,7 +114,7 @@ export const time: QuantitySpec = {
       examples: [
         ['40', 'a pregnancy from the last period'],
         ['52', 'one year (plus 1 or 2 days)'],
-        ['12', 'a typical school term'],
+        ['12', 'a typical school term in the UK'],
       ],
       table: [1, 2, 4, 6, 8, 10, 12, 13, 16, 20, 26, 40, 52, 104],
       dflt: '12',
@@ -182,10 +182,10 @@ export const angle: QuantitySpec = {
   icon: 'TriangleRight',
   converter: 'angle-converter',
   intro:
-    'The radian is the SI unit of angle: the angle at which an arc is as long as its radius. A full turn is 2π radians, 360 degrees or 400 gradians, so a degree is exactly π/180 radians. This page computes π to 40 digits.',
+    'A full turn is 360 degrees, 2π radians or 400 gradians. This page uses π to 40 digits.',
   pitfalls: [
     'Calculators and spreadsheets take sines and cosines in radians unless you switch them to degrees. SIN(90) in a spreadsheet is about 0.894, not 1.',
-    'A calculator in gradian mode (GRAD) gives wrong answers for degree problems. Check the mode first.',
+    'If a calculator gives a wrong sine or cosine, check that it is not in gradian mode (GRAD).',
     'Map coordinates in degrees, minutes and seconds use 60 minutes per degree, not 100.',
   ],
   table: [0, 15, 30, 45, 60, 90, 120, 180, 270, 360],
@@ -199,7 +199,7 @@ export const angle: QuantitySpec = {
       label: 'Degrees',
       factor: 'pi/180',
       def: 'A degree is 1/360 of a full turn: exactly π/180 radians.',
-      uses: 'Geometry at school, maps and GPS coordinates, roof pitches, compass bearings and machining use degrees.',
+      uses: 'Geometry, GPS coordinates, compass bearings and machining use degrees.',
       examples: [
         ['90', 'a right angle'],
         ['23.44', 'tilt of the Earth\'s axis'],

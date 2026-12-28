@@ -7,11 +7,11 @@ import MolarMass from '@/components/tools/calc2/MolarMass.tsx'
   <MolarMass client:load />
 
   <Fragment slot="explainer">
-    <h2>How the molar mass calculator works</h2>
+    <h2>Molar mass formula</h2>
     <p>
-      The molar mass calculator reads the formula, counts the atoms of each element (multiplying through
-      brackets and hydrate parts) and adds up count × atomic weight. The result is in grams per mole, which
-      is also the mass of one molecule in daltons.
+      The molar mass calculator counts the atoms of each element in the formula, including brackets and
+      hydrates, and adds up count × atomic weight. The result in grams per mole is also the mass of one
+      molecule in daltons.
     </p>
     <pre><code>molar mass = Σ (atoms of the element × its standard atomic weight)
 mass percent of an element = its mass ÷ molar mass × 100</code></pre>
@@ -28,15 +28,15 @@ total          = 180.156 g/mol</code></pre>
 
     <h2>Atomic weights</h2>
     <p>
-      The data is the IUPAC (CIAAW) table of abridged standard atomic weights for all 118 elements. Elements
-      with no stable isotopes, such as technetium and the elements after uranium, use the mass number of
-      their longest-lived isotope, and the result says so.
+      The data is the IUPAC (CIAAW) table of abridged standard atomic weights for all 118 elements. For
+      elements with no stable isotopes, such as technetium, the calculator uses the mass number of the
+      longest-lived isotope, and the result says so.
     </p>
 
     <h2>Limits</h2>
     <p>
-      Write element symbols with the correct case: Co is cobalt, CO is carbon monoxide. Charges and states
-      such as (aq) are not part of the formula. Isotope-labelled compounds have a different molar mass.
+      Write element symbols with the correct case: Co is cobalt, CO is carbon monoxide. Leave out charges and
+      states such as (aq). Isotope-labeled compounds have a different molar mass.
     </p>
   </Fragment>
 </ToolLayout>

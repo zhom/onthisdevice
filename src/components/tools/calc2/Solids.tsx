@@ -8,9 +8,9 @@ import type { Dims, Param, Shape } from './solids'
 
 type Unit = 'mm' | 'cm' | 'm' | 'in' | 'ft' | 'yd'
 const UNITS: { value: Unit; label: string }[] = [
-  { value: 'mm', label: 'Millimetres' },
-  { value: 'cm', label: 'Centimetres' },
-  { value: 'm', label: 'Metres' },
+  { value: 'mm', label: 'Millimeters' },
+  { value: 'cm', label: 'Centimeters' },
+  { value: 'm', label: 'Meters' },
   { value: 'in', label: 'Inches' },
   { value: 'ft', label: 'Feet' },
   { value: 'yd', label: 'Yards' },
@@ -88,7 +88,7 @@ export default function Solids({ measure }: { measure: 'volume' | 'surface' }) {
   const summary = err
     ? 'Enter the dimensions to see the shape.'
     : measure === 'volume'
-      ? `A ${name} of ${params.map((p) => `${p.label.replace(/ \w$/, '').toLowerCase()} ${fmt(dims[p.key]!)} ${unit}`).join(', ')} holds ${fmt(V, 5)} ${cu}${litres >= 0.001 ? `, ${fmt(litres, 4)} litres` : ''}. The drawing turns slowly and fills at a steady rate, so the level rises faster where the shape is narrow.`
+      ? `A ${name} of ${params.map((p) => `${p.label.replace(/ \w$/, '').toLowerCase()} ${fmt(dims[p.key]!)} ${unit}`).join(', ')} holds ${fmt(V, 5)} ${cu}${litres >= 0.001 ? `, ${fmt(litres, 4)} liters` : ''}. The drawing turns slowly and fills at a steady rate, so the level rises faster where the shape is narrow.`
       : `The ${name} unfolds into its net: ${parts.map((q) => `${q.name.toLowerCase()} ${fmt(q.area, 4)} ${sq}`).join(', ')}. Together that is ${fmt(A, 5)} ${sq}.`
 
   const lines = err ? [] : measure === 'volume' ? volumeWork(shape, dims) : surfaceWork(shape, dims)
@@ -124,9 +124,9 @@ export default function Solids({ measure }: { measure: 'volume' | 'surface' }) {
         >
           {err ? null : measure === 'volume' ? (
             <>
-              <Stat label="Litres" value={fmt(litres, 5)} unit="L" />
+              <Stat label="Liters" value={fmt(litres, 5)} unit="L" />
               <Stat label="US gallons" value={fmt(usGal, 5)} unit="gal" />
-              <Stat label="Cubic metres" value={fmt(V * M[unit] ** 3, 5)} unit="m³" />
+              <Stat label="Cubic meters" value={fmt(V * M[unit] ** 3, 5)} unit="m³" />
               <Stat label="Surface area" value={fmt(A, 5)} unit={sq} />
             </>
           ) : (

@@ -121,7 +121,7 @@ export default function BoardFoot() {
           {ok ? (
             <>
               <Stat label="Cubic feet" value={fmt(total / 12, 5)} unit="ft³" />
-              <Stat label="Cubic metres" value={fmt(total * BF_M3, 5)} unit="m³" />
+              <Stat label="Cubic meters" value={fmt(total * BF_M3, 5)} unit="m³" />
               {first ? <Stat label={`Planed size of ${fmt(first.t)} × ${fmt(first.w)}`} value={`${fmt(dressed(first.t))} × ${fmt(dressed(first.w))} in`} /> : null}
               <Stat label="Boards" value={String(rows.reduce((s, r) => s + r.q, 0))} />
             </>

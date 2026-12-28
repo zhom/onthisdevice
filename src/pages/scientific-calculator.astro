@@ -10,17 +10,15 @@ import ScientificCalculator from '@/components/tools/math/ScientificCalculator.t
     <h2>How to use the scientific calculator</h2>
     <p>
       Type an expression into the box and press Enter, or use the keypad. The result updates as you type.
-      The calculator works on whole expressions, not button sequences, so you can read back exactly what you
-      calculated and edit it.
     </p>
     <ul>
-      <li><strong>Enter</strong> evaluates the expression and adds the line to the history tape.</li>
+      <li><strong>Enter</strong> evaluates the expression and adds the line to the history.</li>
       <li><strong>Escape</strong> clears the expression.</li>
       <li>Typing anywhere on the page goes into the expression box.</li>
-      <li>A click on a history line loads that expression again for editing.</li>
+      <li>Click a history line to load it again for editing.</li>
     </ul>
 
-    <h2>Functions the parser understands</h2>
+    <h2>Functions</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -39,14 +37,13 @@ import ScientificCalculator from '@/components/tools/math/ScientificCalculator.t
       </table>
     </div>
     <p>
-      <code>log(x)</code> with one argument is the base-10 logarithm; with two arguments,
-      <code>log(base, x)</code>, it is the logarithm in that base. Multiplication can be implicit:
-      <code>2(3+4)</code>, <code>3pi</code> and <code>2sin(45)</code> all work. A trailing <code>!</code> is
-      factorial and a trailing <code>%</code> divides by 100, so <code>50%</code> is 0.5 and
-      <code>5!</code> is 120.
+      <code>log(x)</code> is the base-10 logarithm, and <code>log(base, x)</code> is the logarithm in that
+      base. You can leave out the multiplication sign: <code>2(3+4)</code>, <code>3pi</code> and
+      <code>2sin(45)</code> all work. <code>!</code> is factorial and <code>%</code> divides by 100, so
+      <code>5!</code> is 120 and <code>50%</code> is 0.5.
     </p>
 
-    <h2>Operator precedence</h2>
+    <h2>Order of operations</h2>
     <ol>
       <li>Brackets</li>
       <li>Function calls, factorial and percent</li>
@@ -56,24 +53,21 @@ import ScientificCalculator from '@/components/tools/math/ScientificCalculator.t
       <li>Addition and subtraction, left to right</li>
     </ol>
     <p>
-      <code>-2^2</code> is −4: by the usual mathematical convention, the power binds more tightly than the
-      sign. Write <code>(-2)^2</code> to get 4.
+      <code>-2^2</code> is −4, because the power applies before the sign. Write <code>(-2)^2</code> to get 4.
     </p>
 
     <h2>Degrees and radians</h2>
     <p>
-      The DEG/RAD key sets the angle mode for sin, cos, tan and their inverses. In degree mode
-      <code>sin(30)</code> is 0.5; in radian mode it is −0.988. Each line in the history tape records the
-      active mode, so a copied tape is unambiguous. Hyperbolic functions do not use the mode, because their
-      argument is never an angle.
+      The DEG/RAD key sets the angle mode for sin, cos, tan and their inverses. <code>sin(30)</code> is 0.5 in
+      degree mode and −0.988 in radian mode. Each history line records its mode. The hyperbolic functions do
+      not use the mode.
     </p>
     <p>
-      Values that must be exactly zero, such as <code>sin(180)</code> in degree mode, are rounded to 0 and not
-      shown as 1.2 × 10⁻¹⁶. Real asymptotes such as <code>tan(90)</code> give an error in place of a huge
-      meaningless number.
+      <code>sin(180)</code> in degree mode gives 0, and <code>tan(90)</code> gives an error because it has no
+      value.
     </p>
 
-    <h2>Using the memory keys</h2>
+    <h2>Memory keys</h2>
     <div class="overflow-x-auto">
       <table>
         <thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
@@ -87,19 +81,16 @@ import ScientificCalculator from '@/components/tools/math/ScientificCalculator.t
       </table>
     </div>
     <p>
-      The stored value is always shown next to the result.
+      The stored value shows next to the result.
     </p>
 
-    <h2>No eval, and no network</h2>
+    <h2>Accuracy</h2>
     <p>
-      A tokeniser and a recursive-descent parser written for this page process the expression. There is no
-      call to <code>eval</code> and no <code>Function</code> constructor. So code typed in the input box cannot
-      run, and a syntax error points at the exact character that caused it. Arithmetic uses IEEE 754 double
-      precision, about 15 significant digits. Results show 12 digits, so floating-point noise such as
-      0.30000000000000004 does not appear in the answer.
+      The calculator works with about 15 significant digits and shows 12, so rounding noise such as
+      0.30000000000000004 does not appear. An error message points at the character that caused it.
     </p>
     <p>
-      Keystrokes, results and history stay in this tab. When you close the tab, the tape is gone.
+      The history is gone when you close the tab.
     </p>
   </Fragment>
 </ToolLayout>

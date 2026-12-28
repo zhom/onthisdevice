@@ -51,7 +51,7 @@ export const BUTTER_STICK_GRAMS = 113.3980925 // exactly a quarter pound
 
 export const INGREDIENTS: Ingredient[] = [
   /* Flour and grain */
-  { id: 'flour-ap-spooned', name: 'Flour, all-purpose (spooned & levelled)', group: 'Flour & grain', gramsPerCup: 125, note: 'Spoon flour into the cup and level it off. Scooping straight from the bag adds up to 20%.' },
+  { id: 'flour-ap-spooned', name: 'Flour, all-purpose (spooned & leveled)', group: 'Flour & grain', gramsPerCup: 125, note: 'Spoon flour into the cup and level it off. Scooping straight from the bag adds up to 20%.' },
   { id: 'flour-ap-scooped', name: 'Flour, all-purpose (scooped from the bag)', group: 'Flour & grain', gramsPerCup: 145, note: 'Compacted by the scoop. This is why scooped cookies come out dry.' },
   { id: 'flour-bread', name: 'Flour, bread', group: 'Flour & grain', gramsPerCup: 130 },
   { id: 'flour-cake', name: 'Flour, cake', group: 'Flour & grain', gramsPerCup: 115, note: 'Lighter and finer than all-purpose; always sift before measuring by volume.' },

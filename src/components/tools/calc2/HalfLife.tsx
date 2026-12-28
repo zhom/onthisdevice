@@ -189,7 +189,7 @@ export default function HalfLife() {
             </>
           ) : null}
           {mode !== 't' ? <UnitField label="Time passed" {...f.bind('t')} unit={tu} units={TIME_UNITS} onUnit={setTu2} error={err.t} /> : null}
-          {mode !== 'N0' ? <NumField label="Starting amount" {...f.bind('N0')} error={err.N0} hint="Any unit: grams, atoms, becquerels or 100 for per cent." /> : null}
+          {mode !== 'N0' ? <NumField label="Starting amount" {...f.bind('N0')} error={err.N0} hint="Any unit: grams, atoms, becquerels or 100 for percent." /> : null}
           {mode !== 'N' ? <NumField label="Amount left" {...f.bind('N')} error={err.N} /> : null}
         </>
       }

@@ -6,7 +6,7 @@ export const tools: Tool[] = [
     title: 'Length Converter',
     h1: 'Length and distance converter',
     description:
-      'Length converter for cm to inches, metres to feet, km to miles and 13 other units. Each result uses an exact factor and shows the formula.',
+      'Length converter for cm to inches, meters to feet, km to miles and 13 other units. Each result uses an exact factor and shows the formula.',
     keywords: [
       'cm to inches',
       'meters to feet',
@@ -22,16 +22,16 @@ export const tools: Tool[] = [
     popular: true,
     faqs: [
       {
-        q: 'How many centimetres are in an inch?',
+        q: 'How many centimeters are in an inch?',
         a: 'Exactly 2.54. An international agreement in 1959 defined the inch as 25.4 mm, so cm → in is a division by 2.54 with no rounding.',
       },
       {
-        q: 'How do I convert metres to feet in my head?',
-        a: 'Multiply by 3 and add ten per cent: 10 m becomes about 33 ft, and the true value is 32.81 ft. For an exact result, use the factor 3.280839895 in the formula panel.',
+        q: 'How do I convert meters to feet in my head?',
+        a: 'Multiply by 3 and add ten percent: 10 m becomes about 33 ft, and the true value is 32.81 ft. For an exact result, use the factor 3.280839895 in the formula panel.',
       },
       {
         q: 'Is a nautical mile the same as a mile?',
-        a: 'No. A nautical mile is exactly 1,852 m (one minute of latitude). A statute mile is 1,609.344 m. A nautical mile is about 15 % longer.',
+        a: 'No. A nautical mile is exactly 1,852 m (one minute of latitude). A statute mile is 1,609.344 m. A nautical mile is about 15% longer.',
       },
       {
         q: 'Can I convert astronomical distances?',
@@ -75,7 +75,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why is a troy ounce different from a normal ounce?',
-        a: 'A troy ounce (31.103 g) is used only for precious metals; the everyday avoirdupois ounce is 28.35 g. Quoting gold in the wrong one overstates it by about 10 %.',
+        a: 'A troy ounce (31.103 g) is used only for precious metals; the everyday avoirdupois ounce is 28.35 g. Quoting gold in the wrong one overstates it by about 10%.',
       },
       {
         q: 'Is weight the same as mass?',
@@ -119,7 +119,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Do I need Kelvin for everyday use?',
-        a: 'Rarely. It is the SI unit, so scientific work, colour temperature and gas-law calculations use it. Kelvin is Celsius shifted by 273.15 with no scaling.',
+        a: 'Rarely. It is the SI unit, so scientific work, color temperature and gas-law calculations use it. Kelvin is Celsius shifted by 273.15 with no scaling.',
       },
       {
         q: 'What is Réaumur?',
@@ -134,7 +134,7 @@ export const tools: Tool[] = [
     title: 'Volume Converter',
     h1: 'Volume and capacity converter',
     description:
-      'Volume converter for litres, millilitres, US and imperial gallons, quarts, pints, cups and fluid ounces, with US and UK units kept separate.',
+      'Volume converter for liters, milliliters, US and imperial gallons, quarts, pints, cups and fluid ounces, with US and UK units kept separate.',
     keywords: [
       'litres to gallons',
       'ml to oz',
@@ -150,15 +150,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is a US gallon the same as a UK gallon?',
-        a: 'No. A US liquid gallon is 3.785 L. An imperial gallon is 4.546 L, about 20 % larger. The list shows them as separate units.',
+        a: 'No. A US liquid gallon is 3.785 L. An imperial gallon is 4.546 L, about 20% larger. The list shows them as separate units.',
       },
       {
-        q: 'How many millilitres are in a fluid ounce?',
+        q: 'How many milliliters are in a fluid ounce?',
         a: '29.5735 mL for a US fluid ounce and 28.4131 mL for an imperial one. The UK ounce is the smaller of the two, even though the UK pint is the bigger one.',
       },
       {
-        q: 'Are litres and cubic decimetres the same?',
-        a: 'Yes, exactly. One litre is one cubic decimetre, and one millilitre is one cubic centimetre, which is why cc and mL are interchangeable on syringes and engines.',
+        q: 'Are liters and cubic decimeters the same?',
+        a: 'Yes, exactly. One liter is one cubic decimeter, and one milliliter is one cubic centimeter, which is why cc and mL are interchangeable on syringes and engines.',
       },
       {
         q: 'Which cup should I use for recipes?',
@@ -173,7 +173,7 @@ export const tools: Tool[] = [
     title: 'Area Converter',
     h1: 'Area converter',
     description:
-      'Area converter for square metres to square feet, acres to hectares and other area units. Land units such as the acre use exact defined factors.',
+      'Area converter for square meters to square feet, acres to hectares and other area units. Land units such as the acre use exact defined factors.',
     keywords: [
       'square meters to square feet',
       'acres to hectares',
@@ -187,12 +187,12 @@ export const tools: Tool[] = [
     icon: 'LandPlot',
     faqs: [
       {
-        q: 'How many square feet are in a square metre?',
+        q: 'How many square feet are in a square meter?',
         a: '10.7639 ft². The factor is the square of the linear one: 1 m = 3.28084 ft, and 3.28084² = 10.7639.',
       },
       {
         q: 'How big is an acre?',
-        a: 'Exactly 43,560 ft², or 4,046.8564224 m² (about 0.4047 hectares). It was first the area one ox team could plough in a day.',
+        a: 'Exactly 43,560 ft², or 4,046.8564224 m² (about 0.4047 hectares). It was first the area one ox team could plow in a day.',
       },
       {
         q: 'What is a hectare?',
@@ -227,7 +227,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I convert km/h to mph quickly?',
-        a: 'Multiply by 0.621371, or halve it and add ten per cent for a rough figure: 100 km/h ≈ 50 + 12 = 62 mph, against the exact 62.14 mph.',
+        a: 'Multiply by 0.621371, or halve it and add ten percent for a rough figure: 100 km/h ≈ 50 + 12 = 62 mph, against the exact 62.14 mph.',
       },
       {
         q: 'What is a knot?',
@@ -239,7 +239,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How do I convert m/s to km/h?',
-        a: 'Multiply by 3.6, because there are 3,600 seconds in an hour and 1,000 metres in a kilometre. Dividing by 3.6 goes back the other way.',
+        a: 'Multiply by 3.6, because there are 3,600 seconds in an hour and 1,000 meters in a kilometer. Dividing by 3.6 goes back the other way.',
       },
     ],
     related: ['length-converter', 'time-converter', 'fuel-economy-converter', 'pace-calculator', 'power-converter'],
@@ -328,7 +328,7 @@ export const tools: Tool[] = [
     title: 'Pressure Converter',
     h1: 'Pressure converter',
     description:
-      'Pressure converter for bar to psi, kPa, MPa, atmospheres, torr, mmHg and inHg. Use it for tyre pressure, blood pressure and weather readings.',
+      'Pressure converter for bar to psi, kPa, MPa, atmospheres, torr, mmHg and inHg. Use it for tire pressure, blood pressure and weather readings.',
     keywords: [
       'bar to psi',
       'psi to bar',
@@ -344,11 +344,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many psi are in a bar?',
-        a: '14.5038 psi. Car tyres are the usual reason people ask: 2.2 bar is 32 psi, and 2.5 bar is 36 psi.',
+        a: '14.5038 psi. Car tires are the usual reason people ask: 2.2 bar is 32 psi, and 2.5 bar is 36 psi.',
       },
       {
         q: 'Is 1 bar the same as 1 atmosphere?',
-        a: 'Almost. A bar is exactly 100 kPa; a standard atmosphere is 101.325 kPa, so an atmosphere is 1.325 % larger. Weather reports use hectopascals, which equal millibars exactly.',
+        a: 'Almost. A bar is exactly 100 kPa; a standard atmosphere is 101.325 kPa, so an atmosphere is 1.325% larger. Weather reports use hectopascals, which equal millibars exactly.',
       },
       {
         q: 'Why is blood pressure measured in mmHg?',
@@ -356,7 +356,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is the difference between torr and mmHg?',
-        a: 'A torr is exactly 1⁄760 of an atmosphere, and a millimetre of mercury is 133.322387415 Pa. They differ by about one part in seven million, which matters only in metrology.',
+        a: 'A torr is exactly 1⁄760 of an atmosphere, and a millimeter of mercury is 133.322387415 Pa. They differ by about one part in seven million, which matters only in metrology.',
       },
     ],
     related: ['temperature-converter', 'energy-converter', 'power-converter', 'weight-converter'],
@@ -383,7 +383,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many kilojoules are in a kilocalorie?',
-        a: '4.184 kJ exactly. That is why a 500-Calorie meal is labelled 2,092 kJ in countries that use kilojoules on nutrition panels.',
+        a: '4.184 kJ exactly. That is why a 500-Calorie meal is labeled 2,092 kJ in countries that use kilojoules on nutrition panels.',
       },
       {
         q: 'Is a food Calorie the same as a calorie?',
@@ -445,7 +445,7 @@ export const tools: Tool[] = [
     title: 'Cooking Converter',
     h1: 'Cooking measurement converter',
     description:
-      'Cooking converter for cups to grams, tablespoons to millilitres and ounces to cups. It uses the density of each ingredient, such as flour or butter.',
+      'Cooking converter for cups to grams, tablespoons to milliliters and ounces to cups. It uses the density of each ingredient, such as flour or butter.',
     keywords: [
       'cups to grams',
       'grams to cups',
@@ -465,7 +465,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How many grams is one cup of flour?',
-        a: '125 g for all-purpose flour spooned into the cup and levelled off. Scooping straight from the bag compacts it to as much as 145 g, which is why bakers weigh instead.',
+        a: '125 g for all-purpose flour spooned into the cup and leveled off. Scooping straight from the bag compacts it to as much as 145 g, which is why bakers weigh instead.',
       },
       {
         q: 'Are US and metric cups the same?',
@@ -507,7 +507,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why is UK mpg higher than US mpg for the same car?',
-        a: 'The imperial gallon is 4.546 L and the US gallon is 3.785 L. The imperial gallon holds 20 % more fuel, so the same car gets about 20 % more miles per gallon in UK figures.',
+        a: 'The imperial gallon is 4.546 L and the US gallon is 3.785 L. The imperial gallon holds 20% more fuel, so the same car gets about 20% more miles per gallon in UK figures.',
       },
       {
         q: 'What counts as good fuel economy?',
@@ -515,7 +515,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Does the kWh/100 km option work for electric cars?',
-        a: 'It uses the EPA equivalence of about 8.9 kWh per litre of petrol, so it compares energy use. Use it for running costs. It does not apply to tank size.',
+        a: 'It uses the EPA equivalence of about 8.9 kWh per liter of petrol, so it compares energy use. Use it for running costs. It does not apply to tank size.',
       },
     ],
     related: ['speed-converter', 'volume-converter', 'length-converter', 'fuel-cost-calculator'],

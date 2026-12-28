@@ -140,8 +140,8 @@ export default function ResistorColorCode() {
             value={mode}
             onChange={setMode}
             options={[
-              { value: 'read', label: 'Colours to value' },
-              { value: 'find', label: 'Value to colours' },
+              { value: 'read', label: 'Colors to value' },
+              { value: 'find', label: 'Value to colors' },
             ]}
           />
           {mode === 'read' ? (
@@ -207,7 +207,7 @@ export default function ResistorColorCode() {
           <ResistorDrawing bands={shown} roles={r} />
         </Stage>
       }
-      working={working.length ? <Working lines={working} caption="Value = digits × 10 to the power of the multiplier, IEC 60062 colour code." /> : null}
+      working={working.length ? <Working lines={working} caption="Value = digits × 10 to the power of the multiplier, IEC 60062 color code." /> : null}
     />
   )
 }

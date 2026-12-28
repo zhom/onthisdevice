@@ -6,21 +6,16 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
 <ToolLayout slug="inches-to-mm">
   <UnitsLifePairConverter client:load spec="inches-to-mm" />
   <Fragment slot="explainer">
-    <h2>One multiplication, no rounding</h2>
+    <h2>Inches to millimeters formula</h2>
     <p>
-      Inches to mm is <strong>&times; 25.4</strong>. That factor is a definition, not a measurement,
-      so the answer is exact. 1 in is 25.4 mm. 1/16 in is 1.5875 mm. 0.001 in (one thou) is 0.0254 mm.
-      Nothing in that chain is approximate, so you can convert an imperial drawing to metric once and
-      trust the result.
+      Multiply inches by <strong>25.4</strong>. The factor is exact by definition. 1 in is 25.4 mm, 1/16 in is
+      1.5875 mm, and 0.001 in (one thou) is 0.0254 mm.
     </p>
 
-    <h2>The sixteenths ladder</h2>
-    <p>
-      Most imperial dimensions are fractions. Most workshops know half of this ladder by heart:
-    </p>
+    <h2>Fractions of an inch in millimeters</h2>
     <table>
       <thead>
-        <tr><th scope="col">Fraction</th><th scope="col">Decimal in</th><th scope="col">Millimetres</th></tr>
+        <tr><th scope="col">Fraction</th><th scope="col">Decimal in</th><th scope="col">Millimeters</th></tr>
       </thead>
       <tbody>
         <tr><td>1/16</td><td>0.0625</td><td>1.5875</td></tr>
@@ -37,36 +32,24 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
         <tr><td>1</td><td>1.0</td><td>25.4</td></tr>
       </tbody>
     </table>
+
+    <h2>Type the fraction</h2>
     <p>
-      Each of those millimetre values ends in a 5 or a 0, because 25.4 has only one decimal place. If
-      your converted figure has a long tail of digits, you started from a decimal inch, or a value
-      upstream was already rounded.
+      The input accepts 3/8, 1 1/4, 1&frac14; and 0.375. Type the fraction itself, so that you do not round it
+      first.
     </p>
 
-    <h2>Type the fraction, not the decimal</h2>
+    <h2>Nominal sizes</h2>
     <p>
-      The input accepts 3/8, 1 1/4, 1&frac14; and 0.375. If you convert the fraction to a decimal in
-      your head first, you can drop a digit. This happens most with thirds and sixty-fourths, where the
-      decimal is long and the fraction is short.
+      The name of a pipe or a board is not its size. NPS 1/2 pipe has an outside diameter of 0.840 in (21.34
+      mm), and a 2&times;4 finishes at 1.5 &times; 3.5 in (38 &times; 89 mm). Convert the size you measure
+      with a caliper.
     </p>
 
-    <h2>Nominal sizes are not measurements</h2>
+    <h2>Tolerances</h2>
     <p>
-      A "1/2 inch" pipe has no dimension of half an inch. Nominal pipe size is a trade designation from
-      wall thicknesses that stopped being standard a century ago: NPS 1/2 pipe has an outside diameter
-      of 0.840 in (21.34 mm). The same applies to lumber, where a 2&times;4 finishes at 1.5 &times;
-      3.5 in (38 &times; 89 mm), and to screw gauges, which are an index, not a length.
-    </p>
-    <p>
-      So convert the number your calliper shows, never the number on the label.
-    </p>
-
-    <h2>Tolerances survive the conversion</h2>
-    <p>
-      A tolerance converts the same way as the dimension. &plusmn;0.005 in becomes &plusmn;0.127 mm.
-      The implied precision of a rounded figure does not convert: 12.7 mm from 1/2 in implies
-      &plusmn;0.05 mm, which is much tighter than the drawing. Write the tolerance explicitly, and use
-      only the decimals the drawing supports.
+      A tolerance converts the same way: &plusmn;0.005 in is &plusmn;0.127 mm. Write the tolerance next to the
+      converted size, because a rounded figure such as 12.7 mm can look tighter than the drawing intends.
     </p>
   </Fragment>
 </ToolLayout>

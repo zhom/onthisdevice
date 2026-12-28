@@ -6,21 +6,18 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
 <ToolLayout slug="kg-to-lbs">
   <UnitsLifePairConverter client:load spec="kg-to-lbs" />
   <Fragment slot="explainer">
-    <h2>The pound is a metric unit too</h2>
+    <h2>Kilograms to pounds formula</h2>
     <p>
-      Since 1959 the international avoirdupois pound has been defined as
-      <strong>exactly 0.45359237 kilograms</strong>. So kg to lbs is a division by that number, or a
-      multiplication by 2.2046226218, and the result is exact. No more accurate figure exists, because
-      this is the definition.
+      One pound is <strong>exactly 0.45359237 kilograms</strong>. Divide kilograms by that number, or multiply
+      by 2.2046226218.
     </p>
     <p>
-      The familiar "2.2" shortcut is 0.2% low. On a 70 kg body weight that is 340 g, which does not
-      matter. On a 20-tonne shipment it is 44 kg, which does.
+      The "2.2" shortcut is 0.2% low: 0.3 lb on a body weight of 70 kg.
     </p>
 
-    <h2>Three different answers for the same weight</h2>
+    <h2>70 kg in pounds, stone and ounces</h2>
     <p>
-      70 kg can be written in all of these ways, and different countries expect different ones:
+      Countries write the same weight in different ways. The page shows all of them:
     </p>
     <table>
       <thead>
@@ -33,40 +30,31 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
         <tr><td>Pounds and ounces</td><td>154 lb 5.2 oz</td><td>Parcels, small goods, birth weights</td></tr>
       </tbody>
     </table>
-    <p>
-      The page shows all four at once, because the arithmetic usually goes wrong when you convert to
-      decimal pounds and then calculate stone by hand.
-    </p>
 
-    <h2>Weights worth knowing by heart</h2>
+    <h2>Common weights</h2>
     <ul>
-      <li>1 kg = 2.20 lb &middot; 5 kg = 11.02 lb &middot; 10 kg = 22.05 lb</li>
-      <li>20 kg = 44.09 lb, the common checked-bag allowance</li>
-      <li>23 kg = 50.71 lb, the other common allowance. So the US "50 lb" limit is slightly lower</li>
-      <li>45 kg = 99.21 lb &middot; 100 kg = 220.46 lb</li>
+      <li>1 kg = 2.20 lb, 5 kg = 11.02 lb, 10 kg = 22.05 lb</li>
+      <li>20 kg = 44.09 lb, a common checked bag allowance</li>
+      <li>23 kg = 50.71 lb, slightly more than the US limit of 50 lb</li>
+      <li>45 kg = 99.21 lb, 100 kg = 220.46 lb</li>
     </ul>
 
-    <h2>Gym plates never quite match</h2>
+    <h2>Gym plates</h2>
     <p>
-      An Olympic bar is 20 kg (44.09 lb) in metric gyms and 45 lb (20.41 kg) in American ones. A
-      20 kg plate is 44.09 lb, and a 45 lb plate is 20.41 kg. So a bar loaded from a mixed set is
-      slightly unequal, and a "225 lb" bench in an American gym is 102.06 kg, not the 100 kg a metric
-      lifter would call it. Personal records do not convert cleanly, so record which set you used.
+      An Olympic bar or plate is 20 kg (44.09 lb) in metric gyms and 45 lb (20.41 kg) in American ones. A "225
+      lb" bench press is 102.06 kg, not 100 kg.
     </p>
 
-    <h2>Mass, weight and force</h2>
+    <h2>Pounds of force</h2>
     <p>
-      This converter handles mass. The pound is also a unit of force (pound-force): the weight of a
-      pound-mass under standard gravity. On Earth the two are numerically equal, so the difference does
-      not matter in daily life. But for a spring rating, a thrust figure or a torque, check which pound
-      you have before you apply 0.45359237.
+      This page converts mass. Spring ratings and thrust can be in pound-force, which converts to newtons: see
+      <a href="/pounds-to-newtons">pounds-force to newtons</a>.
     </p>
 
-    <h2>Converting a spreadsheet column</h2>
+    <h2>Convert a spreadsheet column</h2>
     <p>
-      Switch to the Batch tab, paste the column, and copy the result. Blank lines stay, so the result
-      pastes back aligned. Lines the tool cannot read come back empty, with no substitute value. All
-      work happens in this browser tab.
+      Paste the column into the Batch tab and copy the result. Blank lines and lines the tool cannot read stay
+      empty, so the result pastes back in line.
     </p>
   </Fragment>
 </ToolLayout>

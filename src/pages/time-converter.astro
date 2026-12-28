@@ -8,20 +8,17 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
   <Fragment slot="explainer">
     <h2>How to convert a time interval</h2>
     <ol>
-      <li>Type a duration into either field. The time converter converts lengths of time, such as 90 minutes into hours or 3 days into seconds. It does not convert clock times or dates.</li>
-      <li>Pick the units: sub-second units for performance work first, then everyday units, then calendar units.</li>
-      <li>For the gap between two dates, or a deadline, use the date-difference calculator. Calendar arithmetic must handle month lengths and daylight saving, which a unit converter cannot.</li>
+      <li>Type a duration into either field, such as 90 minutes or 3 days.</li>
+      <li>Pick the units, from nanoseconds to years.</li>
+      <li>For the time between two dates, use the <a href="/date-difference-calculator">date difference calculator</a>.</li>
     </ol>
 
-    <h2>Exact units and averaged units</h2>
+    <h2>Months and years are averages</h2>
     <p>
-      All units from nanoseconds to weeks are exact. A minute is 60 seconds, an hour 3,600, a day 86,400 and a
-      week 604,800. Leap seconds sometimes make a real day one second longer, but ordinary calculations, and
-      this one, ignore them.
+      Nanoseconds to weeks are exact units. A day is 86,400 seconds, without leap seconds.
     </p>
     <p>
-      Months and years are calendar units, not fixed intervals. This converter uses the long-run Gregorian
-      averages:
+      Months and years vary in length, so this converter uses the averages of the Gregorian calendar:
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -37,8 +34,8 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
       </table>
     </div>
     <p>
-      So "3 months" here means 91.3 days, not "the next three calendar months", which can be 89 to 92 days
-      depending on the start date. For contracts, notice periods and billing cycles, count the actual dates.
+      "3 months" here is 91.3 days, but three calendar months have 89 to 92 days. For contracts and notice
+      periods, count the actual dates.
     </p>
 
     <h2>Common time conversions</h2>
@@ -58,17 +55,13 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
       </table>
     </div>
 
-    <h2>Sub-second units and why they matter</h2>
+    <h2>Milliseconds, microseconds and nanoseconds</h2>
     <p>
-      Performance work happens below the second. A millisecond is a thousandth of a second, a microsecond a
-      millionth and a nanosecond a billionth. For scale: a modern SSD answers a read request in about 100
-      microseconds, main memory in about 100 nanoseconds, and one CPU cycle at 3 GHz takes about a third of a
-      nanosecond. Network round trips across an ocean take tens of milliseconds: about 150 ms from London to
-      Sydney, a minimum set by the speed of light in fibre, not by equipment.
+      A millisecond is a thousandth of a second, a microsecond a millionth and a nanosecond a billionth. An
+      SSD answers a read request in about 100 microseconds and main memory in about 100 nanoseconds.
     </p>
     <p>
-      In these units the numbers get long quickly, so the formatting keeps twelve significant digits and
-      changes to scientific notation only above 10¹⁸.
+      Results keep twelve significant digits and change to scientific notation above 10¹⁸.
     </p>
   </Fragment>
 </ToolLayout>

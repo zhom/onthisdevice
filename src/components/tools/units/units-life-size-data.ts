@@ -101,7 +101,7 @@ export const SHOE_WIDTHS: WidthRow[] = [
   { code: 'B', meaning: 'Standard (women) / narrow (men)', who: "The default width in women's shoes" },
   { code: 'D', meaning: 'Standard (men) / wide (women)', who: "The default width in men's shoes" },
   { code: '2E / EE', meaning: 'Wide', who: 'Common in walking and running brands' },
-  { code: '4E / EEEE', meaning: 'Extra wide', who: 'Specialist and orthopaedic fits' },
+  { code: '4E / EEEE', meaning: 'Extra wide', who: 'Specialist and orthopedic fits' },
   { code: '6E', meaning: 'Extra extra wide', who: 'Diabetic and medical footwear' },
 ]
 

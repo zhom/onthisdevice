@@ -7,10 +7,10 @@ import SampleSize from '@/components/tools/calc2/SampleSize.tsx'
   <SampleSize client:load />
 
   <Fragment slot="explainer">
-    <h2>How the sample size calculator works</h2>
+    <h2>Sample size formula</h2>
     <p>
-      The sample size calculator finds how many responses give a chosen margin of error at a chosen
-      confidence level, for a survey that measures a proportion.
+      The sample size calculator finds how many responses a survey needs for a chosen margin of error and
+      confidence level, when it measures a proportion.
     </p>
     <pre><code>n₀ = z² × p(1 − p) ÷ E²
 n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)     with a population of N
@@ -23,10 +23,10 @@ round n up to a whole response</code></pre>
       n = 384.15 ÷ (1 + 383.15 ÷ 1,000) = 277.7, so 278.
     </p>
 
-    <h2>Why the sample grows so fast</h2>
+    <h2>Halving the margin needs four times the sample</h2>
     <p>
-      The margin of error falls with the square root of n. To halve the margin from ±5% to ±2.5% you need
-      four times the responses: 1,537 instead of 385. The curve in the calculator shows this.
+      The margin of error falls with the square root of n. From ±5% to ±2.5%, the sample grows from 385 to
+      1,537 responses.
     </p>
 
     <h2>Limits</h2>

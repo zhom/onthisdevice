@@ -6,17 +6,15 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
 <ToolLayout slug="stone-to-pounds">
   <UnitsLifePairConverter client:load spec="stone-to-pounds" />
   <Fragment slot="explainer">
-    <h2>One stone is exactly 14 pounds</h2>
+    <h2>Stone to pounds formula</h2>
     <p>
-      A stone is exactly fourteen pounds. To convert stone to pounds, multiply by 14; the result has no
-      decimals.
+      One stone is exactly 14 pounds, so multiply stone by 14 and add any extra pounds.
     </p>
     <p>
-      Usually the task is to turn a two-part weight such as "11 stone 4" into one number for an American
-      form or a fitness app. That is 158 pounds, or 71.67 kg.
+      11 stone 4 is 11 &times; 14 + 4 = 158 pounds, or 71.67 kg.
     </p>
 
-    <h2>Three ways to type a weight in stone</h2>
+    <h2>Ways to type a weight in stone</h2>
     <table>
       <thead>
         <tr><th scope="col">Entry</th><th scope="col">Means</th><th scope="col">Pounds</th></tr>
@@ -28,8 +26,7 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
       </tbody>
     </table>
     <p>
-      In the middle row, half a stone is seven pounds, not five. The decimal and the two-part forms are
-      different notations and you cannot swap one for the other.
+      Half a stone is seven pounds, so 11.5 stone is 11 st 7 lb and not 11 st 5 lb.
     </p>
 
     <h2>Stone to pounds and kilograms</h2>
@@ -44,19 +41,9 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
       <li>20 st = 280 lb = 127.01 kg</li>
     </ul>
 
-    <h2>Filling in an American form</h2>
+    <h2>American forms</h2>
     <p>
-      US medical intake forms, gym sign-ups, airline seat-belt-extension requests and driving licences all
-      ask for pounds. American paperwork has no "stone" field. If you write 11.4 in a pounds box, it is read
-      as about eleven pounds, not one hundred and sixty.
-    </p>
-
-    <h2>Boxing and horse racing</h2>
-    <p>
-      Two sports still use the stone. British boxing gives weight classes in stone and pounds next to the
-      official pound figure: middleweight is 11 st 6 lb (160 lb). Horse racing handicaps in the UK and
-      Ireland give the weight carried in stone and pounds. A single pound matters there, and the two-part
-      notation makes single pounds visible.
+      US forms ask for pounds and have no field for stone. Write 158, not 11.4.
     </p>
   </Fragment>
 </ToolLayout>

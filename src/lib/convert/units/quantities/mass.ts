@@ -6,16 +6,16 @@ export const mass: QuantitySpec = {
   icon: 'Weight',
   converter: 'weight-converter',
   intro:
-    'The kilogram is the SI unit of mass. Since 2019 it has been defined by fixing the Planck constant. The avoirdupois pound is exactly 0.45359237 kg, so every imperial weight is an exact decimal number of kilograms.',
+    'The avoirdupois pound, the ordinary pound, is exactly 0.45359237 kg, so every imperial weight is an exact decimal number of kilograms.',
   pitfalls: [
     { text: 'A US ton (short ton) is 2,000 lb. A UK ton (long ton) is 2,240 lb. A metric tonne is 1,000 kg, about 2,204.6 lb.', units: ['ton', 't'] },
-    { text: 'A troy ounce (31.1 g) for gold and silver is about 10% heavier than an ordinary ounce (28.35 g).', units: ['ozt', 'oz'] },
+    { text: 'Gold and silver use the troy ounce (31.1 g), which is about 10% heavier than an ordinary ounce (28.35 g).', units: ['ozt', 'oz'] },
     { text: 'A fluid ounce measures volume. It equals the weight of an ounce only for liquids close to water.', units: ['oz'] },
-    { text: 'Micrograms and milligrams differ by a factor of 1,000. Labels write mcg so that µg is not misread as mg. Check the label before you convert a dose.', units: ['mcg', 'mg'] },
-    { text: 'The metric carat (200 mg) is a weight. The karat (K) of gold is a purity, 24 parts.', units: ['ct'] },
-    { text: 'Recipes and labels switch between g and kg: 0.5 kg is 500 g, not 50 g.', units: ['g', 'kg', 'mg'] },
-    { text: 'A grain is the same in every old system: 64.79891 mg. A bullet of 115 grains weighs 7.45 g, not 115 g.', units: ['gr'] },
-    { text: 'A stone is always 14 lb, so 11 st 4 lb is 158 lb, which is 11.29 st and not 11.4 st.', units: ['st'] },
+    { text: 'Micrograms (mcg) and milligrams (mg) differ by a factor of 1,000. Check the label before you convert a dose.', units: ['mcg', 'mg'] },
+    { text: 'Carat (ct) is a weight. Karat (K) is the purity of gold in parts out of 24.', units: ['ct'] },
+    { text: 'Recipes and labels mix g and kg: 0.5 kg is 500 g, not 50 g.', units: ['g', 'kg', 'mg'] },
+    { text: 'Bullet weights are in grains, not grams. A bullet of 115 grains weighs 7.45 g, not 115 g.', units: ['gr'] },
+    { text: 'Pounds after stone are not decimals. A stone is 14 lb, so 11 st 4 lb is 158 lb, which is 11.29 st and not 11.4 st.', units: ['st'] },
   ],
   table: [1, 2, 5, 10, 20, 50, 100, 250, 500, 1000],
   also: ['g', 'kg', 'oz', 'lb'],
@@ -47,7 +47,7 @@ export const mass: QuantitySpec = {
       def: 'A milligram is one thousandth of a gram.',
       uses: 'Drug doses, caffeine, sodium on food labels and most supplements are given in milligrams.',
       examples: [
-        ['500', 'a standard paracetamol tablet'],
+        ['500', 'a standard acetaminophen (paracetamol) tablet'],
         ['95', 'caffeine in a cup of brewed coffee (about)'],
         ['2,300', 'US daily limit for sodium'],
       ],
@@ -61,8 +61,8 @@ export const mass: QuantitySpec = {
       symbol: 'g',
       label: 'Grams',
       factor: '0.001',
-      def: 'A gram is one thousandth of a kilogram. It was first defined as the mass of one cubic centimetre of water.',
-      uses: 'Recipes, food labels, postage, jewellery and small parcels use grams.',
+      def: 'A gram is one thousandth of a kilogram. It was first defined as the mass of one cubic centimeter of water.',
+      uses: 'Recipes, food labels, postage, jewelry and small parcels use grams.',
       examples: [
         ['1', 'a paper clip (about)'],
         ['5.67', 'a US quarter coin'],
@@ -81,7 +81,7 @@ export const mass: QuantitySpec = {
       def: 'The kilogram is the SI base unit of mass, defined since 2019 by the Planck constant.',
       uses: 'Body weight, luggage allowances, groceries and freight use kilograms in most countries.',
       examples: [
-        ['1', 'a litre of water'],
+        ['1', 'a liter of water'],
         ['23', 'checked bag allowance on many airlines'],
         ['70', 'adult body weight (typical)'],
       ],
@@ -99,7 +99,7 @@ export const mass: QuantitySpec = {
       uses: 'Vehicle weights outside the US, cargo, harvests and emissions (tonnes of CO2) use tonnes.',
       examples: [
         ['1.5', 'a mid-size car'],
-        ['44', 'maximum weight of an articulated lorry in the UK'],
+        ['44', 'maximum weight of a semi truck in the UK'],
         ['4.7', 'CO2 per person per year, world average (about)'],
       ],
       table: [0.5, 1, 2, 5, 10, 20, 25, 40, 44, 50, 100, 1000],
@@ -164,7 +164,7 @@ export const mass: QuantitySpec = {
       label: 'Tons',
       factor: '907.18474',
       def: 'A US ton, or short ton, is exactly 2,000 pounds: 907.18474 kg.',
-      uses: 'US vehicle weights, gravel, coal and steel are sold and rated in tons.',
+      uses: 'Gravel, coal, steel and heavy vehicles are weighed in tons in the US.',
       examples: [
         ['2', 'a mid-size pickup truck'],
         ['40', 'maximum gross weight of a US semi truck'],
@@ -197,7 +197,7 @@ export const mass: QuantitySpec = {
       symbol: 'ct',
       label: 'Carats',
       factor: '0.0002',
-      def: 'A metric carat is exactly 200 mg. It is unrelated to the karat that gives the purity of gold.',
+      def: 'A metric carat is exactly 200 mg.',
       uses: 'Diamonds and other gemstones are weighed in carats.',
       examples: [
         ['1', 'a 6.5 mm round diamond (about)'],
@@ -215,7 +215,7 @@ export const mass: QuantitySpec = {
       label: 'Grains',
       factor: '0.00006479891',
       def: 'A grain is exactly 64.79891 mg. There are 7,000 grains in a pound.',
-      uses: 'Bullets, gunpowder, arrows and some old aspirin doses are weighed in grains.',
+      uses: 'Bullets, gunpowder and arrows are weighed in grains.',
       examples: [
         ['5', 'old aspirin dose of 325 mg'],
         ['55', 'a common rifle bullet'],

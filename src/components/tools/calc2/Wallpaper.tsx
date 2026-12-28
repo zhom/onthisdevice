@@ -85,14 +85,14 @@ export default function Wallpaper() {
 
   const unitL = units === 'ft' ? 'ft' : 'm'
   const summary = ok
-    ? `The walls are ${fmt(2 * (length! + width!), 4)} ${unitL} around and ${fmt(height!, 4)} ${unitL} high. Each strip is cut to ${lenU(r!.drop)} so the pattern lines up, one roll (${roll.label}) gives ${r!.perRoll} strips, and ${r!.strips} strips need ${r!.rolls} rolls. The drawing hangs the strips on the ${fmt(length!, 4)} ${unitL} wall; grey is the paper trimmed off.`
+    ? `The walls are ${fmt(2 * (length! + width!), 4)} ${unitL} around and ${fmt(height!, 4)} ${unitL} high. Each strip is cut to ${lenU(r!.drop)} so the pattern lines up, one roll (${roll.label}) gives ${r!.perRoll} strips, and ${r!.strips} strips need ${r!.rolls} rolls. The drawing hangs the strips on the ${fmt(length!, 4)} ${unitL} wall; gray is the paper trimmed off.`
     : 'Enter the room size and the roll to see the strips.'
 
   return (
     <CalcLayout
       inputs={
         <>
-          <Choice label="Units" value={units} onChange={switchUnits} options={[{ value: 'ft', label: 'Feet, inches' }, { value: 'm', label: 'Metres, cm' }]} />
+          <Choice label="Units" value={units} onChange={switchUnits} options={[{ value: 'ft', label: 'Feet, inches' }, { value: 'm', label: 'Meters, cm' }]} />
           <Row>
             <NumField label="Room length" {...f.bind('length')} unit={unitL} error={err.length} />
             <NumField label="Room width" {...f.bind('width')} unit={unitL} error={err.width} />

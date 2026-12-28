@@ -7,11 +7,11 @@ import Molarity from '@/components/tools/calc2/Molarity.tsx'
   <Molarity client:load />
 
   <Fragment slot="explainer">
-    <h2>How the molarity calculator works</h2>
+    <h2>Molarity and dilution formulas</h2>
     <p>
-      Molarity is the number of moles of solute in one litre of solution. The molarity calculator converts
-      a mass to moles with the molar mass, which it can work out from a formula, then divides by the
-      volume. It also finds the mass needed for a solution and the volumes for a dilution.
+      Molarity is the number of moles of solute in one liter of solution. The molarity calculator also finds
+      the mass you need for a solution and the volumes for a dilution. It can work out the molar mass from a
+      formula.
     </p>
     <pre><code>n = m ÷ Mw          moles from mass
 M = n ÷ V           molarity, mol/L
@@ -29,9 +29,9 @@ M₁V₁ = M₂V₂         dilution</code></pre>
 
     <h2>Limits</h2>
     <p>
-      V is the volume of the finished solution, not of the water you add: dissolve the solute in less
-      water, then fill up to the mark. Molarity changes a little with temperature, because the volume does.
-      For work at different temperatures, use molality (mol per kg of solvent).
+      V is the volume of the finished solution. Dissolve the solute in less water, then fill up to the mark.
+      Molarity changes a little with temperature, because the volume does. For work at different temperatures,
+      use molality (mol per kg of solvent).
     </p>
   </Fragment>
 </ToolLayout>

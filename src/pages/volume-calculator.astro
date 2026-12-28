@@ -7,10 +7,10 @@ import Solids from '@/components/tools/calc2/Solids.tsx'
   <Solids client:load measure="volume" />
 
   <Fragment slot="explainer">
-    <h2>How the volume calculator works</h2>
+    <h2>Volume formulas</h2>
     <p>
-      Pick a shape, enter its dimensions in one unit, and the volume calculator gives the volume in that
-      unit cubed, with litres, US gallons and cubic metres next to it.
+      Pick a shape and enter its dimensions in one unit. The volume calculator gives the volume in that unit
+      cubed, in liters, in US gallons and in cubic meters.
     </p>
     <pre><code>cube                V = a³
 box                 V = l × w × h
@@ -25,19 +25,19 @@ capsule             V = π r² a + 4⁄3 π r³</code></pre>
     <h2>Worked example</h2>
     <p>
       A cone with a radius of 3 cm and a height of 4 cm holds π × 3² × 4 ÷ 3 = 37.699 cm³, which is
-      0.0377 litres. A cylinder with the same base and height holds three times as much, 113.097 cm³.
+      0.0377 liters. A cylinder with the same base and height holds three times as much, 113.097 cm³.
     </p>
 
     <h2>Units</h2>
     <p>
-      1 litre is 1,000 cm³; 1 m³ is 1,000 litres; 1 US gallon is 231 in³ (3.785 litres); 1 ft³ is
-      7.48 US gallons.
+      1 liter is 1,000 cm³, 1 m³ is 1,000 liters, 1 US gallon is 231 in³ (3.785 liters), and 1 ft³ is 7.48 US
+      gallons.
     </p>
 
     <h2>Limits</h2>
     <p>
-      The shapes are ideal: the walls have no thickness and the cone and pyramid are right (the tip is
-      over the centre of the base). For a container, measure the inside dimensions.
+      The walls have no thickness, and the tip of a cone or pyramid is over the center of the base. For a
+      container, measure the inside dimensions.
     </p>
   </Fragment>
 </ToolLayout>

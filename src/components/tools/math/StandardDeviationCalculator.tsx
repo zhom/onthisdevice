@@ -209,7 +209,7 @@ export default function StandardDeviationCalculator() {
             aria-describedby="sd-count"
           />
           <p id="sd-count" className="text-xs text-muted-foreground">
-            {n} value{n === 1 ? '' : 's'} recognised
+            {n} value{n === 1 ? '' : 's'} recognized
             {parsed.invalid.length ? ` · ${parsed.invalid.length} skipped` : ''}
           </p>
         </div>

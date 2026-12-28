@@ -7,10 +7,10 @@ import SlopeCalculator from '@/components/tools/calc2/SlopeCalculator.tsx'
   <SlopeCalculator client:load />
 
   <Fragment slot="explainer">
-    <h2>How the slope calculator works</h2>
+    <h2>Slope formula and line equations</h2>
     <p>
-      The slope calculator divides the rise (the change in y) by the run (the change in x) between your
-      two points. From the slope and one point it writes the equation of the line in three forms.
+      The slope is the rise (the change in y) divided by the run (the change in x) between two points. The
+      slope calculator also writes the equation of the line in three forms.
     </p>
     <pre><code>slope            m = (y₂ − y₁) ÷ (x₂ − x₁)
 y-intercept      b = y₁ − m x₁
@@ -25,11 +25,10 @@ b = 2 − 3 × 1 = −1
 y = 3x − 1        y − 2 = 3(x − 1)        3x − y = 1
 θ = arctan 3 = 71.57°</code></pre>
     <p>
-      When the coordinates have few decimals, the slope is also shown as a reduced fraction, and the
-      standard form uses whole numbers with no common factor.
+      When the coordinates have few decimals, the slope also shows as a reduced fraction.
     </p>
 
-    <h2>Reading a slope</h2>
+    <h2>What the slope tells you</h2>
     <ul>
       <li>Positive: the line rises from left to right. Negative: it falls.</li>
       <li>0: a horizontal line. Undefined: a vertical line, because the run is zero.</li>
@@ -39,8 +38,8 @@ y = 3x − 1        y − 2 = 3(x − 1)        3x − y = 1
 
     <h2>Limits</h2>
     <p>
-      The calculator works with straight lines through two distinct points. For a curve, the slope changes
-      from point to point; the slope between two points on it is the average rate of change between them.
+      The calculator needs two different points on a straight line. For a curve, the result is the average
+      rate of change between the two points.
     </p>
   </Fragment>
 </ToolLayout>

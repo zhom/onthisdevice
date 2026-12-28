@@ -7,11 +7,11 @@ import PercentageChange from '@/components/tools/calc2/PercentageChange.tsx'
   <PercentageChange client:load />
 
   <Fragment slot="explainer">
-    <h2>How the percentage change calculator works</h2>
+    <h2>Percentage change formula</h2>
     <p>
-      The percentage change calculator divides the change by the old value. A positive result is an
-      increase and a negative result is a decrease. It also gives the percentage difference, which treats
-      the two values the same.
+      Percentage change is the change divided by the old value. A positive result is an increase and a
+      negative result is a decrease. The percentage difference divides by the average of the two values
+      instead.
     </p>
     <pre><code>percentage change     = (new − old) ÷ |old| × 100
 percentage difference = |a − b| ÷ ((a + b) ÷ 2) × 100
@@ -19,15 +19,14 @@ multiplier            = new ÷ old</code></pre>
 
     <h2>Worked example</h2>
     <p>
-      A price goes from 80 to 100. The change is 20, and 20 ÷ 80 × 100 = 25%, an increase. Going back from
-      100 to 80 is a 20% decrease, because the reference is now 100. The percentage difference between
-      80 and 100 is 20 ÷ 90 × 100 = 22.2% in both directions.
+      A price goes from 80 to 100. The change is 20, and 20 ÷ 80 × 100 = 25%, an increase. From 100 back to 80
+      is a 20% decrease, because the old value is now 100. The percentage difference between 80 and 100 is 20
+      ÷ 90 × 100 = 22.2% in both directions.
     </p>
 
-    <h2>Changes do not add</h2>
+    <h2>Combine changes</h2>
     <p>
-      A 50% rise followed by a 50% fall leaves 0.75 of the start: 1.5 × 0.5 = 0.75, a 25% loss. Multiply
-      the multipliers to combine changes.
+      Multiply the multipliers. A 50% rise followed by a 50% fall is 1.5 × 0.5 = 0.75, a 25% loss.
     </p>
 
     <h2>Limits</h2>

@@ -7,12 +7,12 @@ export const data: QuantitySpec = {
   converter: 'data-storage-converter',
   binary: true,
   intro:
-    'A byte is 8 bits. The SI prefixes count in thousands, so 1 MB is 1,000,000 bytes. Many operating systems count in powers of 1,024 and still write KB, MB and GB. The IEC names for those binary units are KiB, MiB, GiB and TiB. The switch on this page changes KB, MB, GB and TB between the two conventions.',
+    'KB, MB, GB and TB have two meanings. In SI units each step is 1,000. Windows counts in steps of 1,024 and writes the same names, although the IEC names for those sizes are KiB, MiB, GiB and TiB. Where one of the ambiguous units is involved, a switch on this page selects the convention.',
   pitfalls: [
-    { text: 'A 1 TB drive shows as about 931 GB in Windows: the drive maker counts 10^12 bytes, Windows divides by 1,024 three times.', units: ['gb', 'tb', 'gib', 'tib', 'mb', 'mib', 'kb'] },
+    { text: 'A 1 TB drive shows as about 931 GB in Windows, because the maker counts 10^12 bytes and Windows divides by 1,024 three times.', units: ['gb', 'tb', 'gib', 'tib', 'mb', 'mib', 'kb'] },
     { text: 'Internet speeds are in megabits per second (Mbps). Divide by 8 for megabytes per second: 100 Mbps downloads at 12.5 MB/s at most.', units: ['mbit', 'mb'] },
-    { text: 'A lower-case b means bit and an upper-case B means byte. 1 Mb is one eighth of 1 MB.', units: ['mbit', 'bit', 'byte', 'mb'] },
-    { text: 'A byte is 8 bits on every modern system, so divide bits by 8 for bytes.', units: ['bit', 'byte'] },
+    { text: 'A lowercase b means bit and an uppercase B means byte. 1 Mb is one eighth of 1 MB.', units: ['mbit', 'bit', 'byte', 'mb'] },
+    { text: 'To go from bits to bytes, divide by 8. To go from bytes to bits, multiply by 8.', units: ['bit', 'byte'] },
   ],
   table: [1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 1024],
   also: ['kb', 'mb', 'gb', 'mib'],
@@ -25,7 +25,7 @@ export const data: QuantitySpec = {
       label: 'Bits',
       factor: '0.125',
       def: 'A bit is a single binary digit, 0 or 1. Eight bits make a byte.',
-      uses: 'Network speeds, encryption key lengths, audio bit depth and processor word sizes are counted in bits.',
+      uses: 'Encryption keys, audio bit depth and processor word sizes are counted in bits.',
       examples: [
         ['256', 'an AES-256 encryption key'],
         ['24', 'bit depth of studio audio'],
@@ -184,7 +184,7 @@ export const data: QuantitySpec = {
       def: 'A megabit is 1,000,000 bits: one eighth of a megabyte.',
       uses: 'Internet and network speeds are given in megabits per second (Mbps).',
       examples: [
-        ['100', 'a basic fibre connection per second'],
+        ['100', 'a basic fiber connection per second'],
         ['25', 'speed needed for 4K streaming per second'],
         ['1,000', 'a gigabit connection per second'],
       ],
@@ -220,13 +220,13 @@ export const energy: QuantitySpec = {
   icon: 'Zap',
   converter: 'energy-converter',
   intro:
-    'The joule is the SI unit of energy: the work done by a force of one newton over one metre, or one watt for one second. Other energy units are fixed multiples of it: a calorie is exactly 4.184 J, a kilowatt-hour is exactly 3.6 MJ, and an international BTU is 1,055.05585262 J.',
+    'Other energy units are fixed multiples of the joule: a calorie is exactly 4.184 J, a kilowatt-hour is exactly 3.6 MJ, and an international BTU is 1,055.05585262 J.',
   pitfalls: [
-    { text: 'A food Calorie with a capital C is a kilocalorie: 1,000 small calories, or 4.184 kJ.', units: ['cal', 'kcal', 'kj', 'j'] },
+    { text: 'The Calorie on a food label is a kilocalorie: 1,000 small calories, or 4.184 kJ.', units: ['cal', 'kcal', 'kj', 'j'] },
     { text: 'A kilowatt-hour is energy and a kilowatt is power. A 2 kW heater uses 2 kWh in one hour.', units: ['kwh', 'mj', 'therm'] },
     { text: 'Several calories and BTUs exist (thermochemical, international, 15 °C, 59 °F). They differ by less than 0.1%. This page uses the thermochemical calorie and the international BTU.', units: ['cal', 'kcal', 'btu', 'therm'] },
-    { text: 'An electronvolt is tiny: one joule is about 6.24 × 10¹⁸ eV.', units: ['ev'] },
-    { text: 'Foot-pounds of energy and pound-feet of torque share units but measure different things.', units: ['ftlbf'] },
+    { text: 'One joule is about 6.24 × 10¹⁸ eV, so check the exponent when you copy a result.', units: ['ev'] },
+    { text: 'Foot-pounds here are energy. Torque in pound-feet is a different quantity.', units: ['ftlbf'] },
     { text: 'BTU on a heater label usually means BTU per hour, a power. A BTU on its own is energy.', units: ['btu'] },
   ],
   table: [1, 5, 10, 50, 100, 500, 1000, 5000, 10000],
@@ -239,7 +239,7 @@ export const energy: QuantitySpec = {
       symbol: 'J',
       label: 'Joules',
       factor: '1',
-      def: 'The joule is the SI unit of energy: one newton acting over one metre, or one watt for one second.',
+      def: 'The joule is the SI unit of energy: one newton acting over one meter, or one watt for one second.',
       uses: 'Physics, chemistry, impact energy of projectiles, and laser and defibrillator settings use joules.',
       examples: [
         ['1', 'lifting an apple 1 m (about)'],
@@ -274,9 +274,9 @@ export const energy: QuantitySpec = {
       label: 'MJ',
       factor: '1000000',
       def: 'A megajoule is 1,000,000 joules. One kilowatt-hour is exactly 3.6 MJ.',
-      uses: 'Gas bills in some countries, fuel energy content and the energy in batteries of vehicles use megajoules.',
+      uses: 'Fuel energy content and gas bills in some countries use megajoules.',
       examples: [
-        ['34.2', 'energy in 1 L of petrol (about)'],
+        ['34.2', 'energy in 1 L of gasoline (about)'],
         ['3.6', 'one kilowatt-hour'],
         ['38.7', 'energy in 1 m³ of natural gas (about)'],
       ],
@@ -363,7 +363,7 @@ export const energy: QuantitySpec = {
       examples: [
         ['1', 'about 2.83 m³ (100 cubic feet) of natural gas'],
         ['50', 'monthly gas use of a US home in winter (about)'],
-        ['29.3', 'about 1 MWh'],
+        ['34.1', 'one megawatt-hour (about)'],
       ],
       table: [1, 5, 10, 20, 50, 100, 500, 1000],
       dflt: '10',
@@ -379,7 +379,7 @@ export const energy: QuantitySpec = {
       uses: 'Atomic, nuclear and particle physics, semiconductor band gaps and photon energies use electronvolts.',
       examples: [
         ['1.12', 'band gap of silicon'],
-        ['13.6', 'energy to ionise a hydrogen atom'],
+        ['13.6', 'energy to ionize a hydrogen atom'],
         ['2.5', 'energy of a green light photon (about)'],
       ],
       table: [1, 1.12, 2.5, 13.6, 100, 1000, 1000000, 1000000000],
@@ -395,7 +395,7 @@ export const energy: QuantitySpec = {
       def: 'A foot-pound of energy is one pound-force acting over one foot: exactly 1.3558179483314004 J.',
       uses: 'Muzzle energy of bullets and air guns, and work in US engineering, use foot-pounds.',
       examples: [
-        ['12', 'UK limit for an air rifle without a licence'],
+        ['12', 'UK limit for an air rifle without a license'],
         ['350', 'muzzle energy of a 9 mm pistol (about)'],
         ['2,600', 'muzzle energy of a .308 rifle (about)'],
       ],

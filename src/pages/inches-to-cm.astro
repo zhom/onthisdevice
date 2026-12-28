@@ -6,18 +6,15 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
 <ToolLayout slug="inches-to-cm">
   <UnitsLifePairConverter client:load spec="inches-to-cm" />
   <Fragment slot="explainer">
-    <h2>Multiply by 2.54</h2>
+    <h2>Inches to centimeters formula</h2>
     <p>
-      To convert inches to cm, multiply by 2.54. 12 in &times; 2.54 = 30.48 cm. 36 in &times; 2.54 =
-      91.44 cm. The factor is exact by international definition, so no error accumulates when you apply
-      it many times.
+      Multiply inches by 2.54. 12 in &times; 2.54 = 30.48 cm, and 36 in &times; 2.54 = 91.44 cm. The factor is
+      exact by international definition.
     </p>
 
-    <h2>Typing inches the way they are written</h2>
+    <h2>Ways to type inches</h2>
     <p>
-      Imperial measurements are almost never written as decimals. A cut list says 3/8, a shirt says
-      15 1/2, a doorway says 6&apos;8&quot;. Mistakes happen when you type those again as 0.375, 15.5
-      and 80, so this converter reads all of these directly:
+      The converter reads fractions and feet as you find them on a cut list or a label:
     </p>
     <table>
       <thead>
@@ -33,39 +30,31 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
       </tbody>
     </table>
     <p>
-      When the page recognises a composite entry, it shows how it read it. So a mistyped apostrophe
-      cannot turn five foot six into five and a half inches without a warning.
+      For feet and inches, the page shows how it read your entry.
     </p>
 
-    <h2>Should you use centimetres or millimetres?</h2>
+    <h2>Centimeters or millimeters</h2>
     <p>
-      For technical work, use millimetres. Continental European engineering and joinery drawings use
-      whole millimetres, so no decimal point can be lost in a photocopy. CNC, laser and 3D-printing
-      toolchains almost all expect millimetres. So the page shows the millimetre figure next to the
-      centimetre result.
+      Engineering drawings, CNC and 3D printing use millimeters, so the page also shows the millimeter figure.
     </p>
     <p>
-      Use centimetres for body measurements, clothing, furniture and anything a shop assistant reads
-      out. 40 in is 101.6 cm. A 34 in inside leg is 86.4 cm.
+      Body measurements, clothing and furniture use centimeters. 40 in is 101.6 cm, and a 34 in inseam is 86.4
+      cm.
     </p>
 
-    <h2>Fabric, screens and common mistakes</h2>
+    <h2>Fabric and screens</h2>
     <p>
-      Fabric is sold by the yard in the US and by the metre almost everywhere else, and a metre is
-      3.37 in longer than a yard. If you order "five yards" of a fabric priced per metre, you get 43 cm
-      more cloth and a bigger bill than you expected.
+      A meter is 3.37 in longer than a yard. Five meters of fabric are 43 cm longer than five yards.
     </p>
     <p>
-      Screen sizes are a diagonal in inches worldwide, even in fully metric countries. A 55 in
-      television is 139.7 cm corner to corner, but only about 121.8 cm wide. Compare the width with your
-      alcove, not the advertised diagonal.
+      A screen size is the diagonal. A 55 in television is 139.7 cm from corner to corner and about 121.8 cm
+      wide, so measure your space against the width.
     </p>
 
-    <h2>Doing a whole list at once</h2>
+    <h2>Convert a list</h2>
     <p>
-      Paste a column of inch measurements into the Batch tab to get centimetres, one per line, with
-      blank lines kept. The Batch tab also reads fractions, so a cut list copied from a plan converts
-      with no retyping. It runs locally.
+      Paste a column of inch measurements into the Batch tab to get centimeters, one per line. It reads
+      fractions and keeps blank lines.
     </p>
   </Fragment>
 </ToolLayout>

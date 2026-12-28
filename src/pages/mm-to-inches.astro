@@ -6,23 +6,19 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
 <ToolLayout slug="mm-to-inches">
   <UnitsLifePairConverter client:load spec="mm-to-inches" />
   <Fragment slot="explainer">
-    <h2>The shop-floor conversion</h2>
+    <h2>Millimeters to inches formula</h2>
     <p>
-      You convert mm to inches at a bench, with a metric drawing in one hand and an imperial tape in
-      the other. It is one division: <strong>divide by 25.4</strong>. The inch is defined as exactly
-      25.4 mm, so 25.4 mm is exactly one inch, 12.7 mm is exactly half an inch, and 6.35 mm is exactly
-      a quarter.
+      <strong>Divide millimeters by 25.4.</strong> The inch is exactly 25.4 mm, so 12.7 mm is half an inch and
+      6.35 mm is a quarter.
     </p>
     <p>
-      This page also gives fractions, because you cannot find a decimal inch on a rule. It shows three
-      fraction columns at once, at 1/64, 1/32 and 1/16, so you can pick the resolution your tools can
-      hold.
+      The page also shows the nearest fraction at 1/64, 1/32 and 1/16 of an inch, so you can pick the one your
+      tape or ruler has.
     </p>
 
-    <h2>Metric and imperial drill and fastener sizes</h2>
+    <h2>Drill and bolt sizes</h2>
     <p>
-      Metric and imperial hardware are close enough to interchange and far enough apart to ruin a
-      thread. The important pairs:
+      Some metric and imperial sizes are close, but their threads do not match:
     </p>
     <table>
       <thead>
@@ -38,34 +34,28 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
       </tbody>
     </table>
     <p>
-      A 5/16 in bolt in an 8 mm hole is a clearance fit by 0.06 mm, which is fine. A 1/2 in bolt in a
-      13 mm hole rattles. In the other direction, a metric bolt in an imperial hole can seize.
+      A 5/16 in bolt fits an 8 mm hole with 0.06 mm to spare. A 1/2 in bolt is loose in a 13 mm hole.
     </p>
 
-    <h2>Sheet, wire and material thicknesses</h2>
+    <h2>Plywood, sheet metal and thou</h2>
     <p>
-      Sheet metal and plywood are the classic trap, because the nominal name is not the measurement.
-      "Half-inch" plywood is usually 12 mm (0.472 in), not 12.7 mm, and 18 mm sheet is 0.709 in, not the
-      3/4 in (19.05 mm) it is sold as. Always convert the measured thickness, never the label.
+      The nominal name is often not the thickness. "Half-inch" plywood is usually 12 mm (0.472 in), not 12.7
+      mm, and 18 mm sheet sold as 3/4 in is 0.709 in, not 0.75. Convert the thickness you measure.
     </p>
     <p>
-      For fine work, one thousandth of an inch (a "thou" or "mil") is 0.0254 mm. A 0.05 mm feeler gauge
-      is about two thou.
+      One thousandth of an inch (a "thou" or "mil") is 0.0254 mm. A 0.05 mm feeler gauge is about two thou.
     </p>
 
-    <h2>How the fraction snapping works</h2>
+    <h2>How the fraction is rounded</h2>
     <p>
-      The converter multiplies your millimetre value by the chosen denominator, rounds to the nearest
-      whole number of those units, then reduces the fraction. 20 mm is 0.7874 in. At sixty-fourths
-      that is 50.4 sixty-fourths, which rounds to 50/64 and reduces to 25/32. When the snap changed the
-      value, the result has an "approximate" label, so you know if a figure is exact or practical.
+      The converter rounds to the nearest fraction and then reduces it. 20 mm is 0.7874 in, or 50.4
+      sixty-fourths, which rounds to 50/64 and reduces to 25/32. When rounding changed the value, the result
+      has an "approximate" label.
     </p>
 
-    <h2>A printable reference</h2>
+    <h2>Printable table</h2>
     <p>
-      The table in the tool covers common daily values, with decimal inches next to the fraction you
-      cut to. The page prints on one sheet, for the inside of a toolbox lid. It also works with the
-      Wi-Fi off, because the whole conversion is in the page.
+      The table in the tool lists common sizes in decimal inches and fractions. The page prints on one sheet.
     </p>
   </Fragment>
 </ToolLayout>

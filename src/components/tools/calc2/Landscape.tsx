@@ -16,7 +16,7 @@ const SHAPES = [
 ] as const
 const UNITS = [
   { value: 'imperial', label: 'Feet, inches' },
-  { value: 'metric', label: 'Metres, cm' },
+  { value: 'metric', label: 'Meters, cm' },
 ] as const
 /** Typical stone size in metres, for drawing the stones to scale. */
 const STONE: Record<string, number> = { gravel: 0.019, river: 0.04, base: 0.019, sand: 0.002, topsoil: 0.008 }
@@ -61,7 +61,7 @@ export default function Landscape({ variant }: { variant: Variant }) {
     width: shape === 'rect' ? pos(width, 'width') : null,
     diameter: shape === 'circle' ? pos(diameter, 'diameter') : null,
     depth: pos(depth, 'depth'),
-    extra: gravel ? (extra === null ? 'Enter an allowance, or 0.' : extra < 0 || extra > 100 ? 'Use 0 to 100 %.' : null) : null,
+    extra: gravel ? (extra === null ? 'Enter an allowance, or 0.' : extra < 0 || extra > 100 ? 'Use 0 to 100%.' : null) : null,
   }
   const ok = !Object.values(err).some(Boolean)
   const areaUser = ok ? bedArea(shape, shape === 'rect' ? length! : diameter!, width ?? 0) : 0
@@ -150,7 +150,7 @@ export default function Landscape({ variant }: { variant: Variant }) {
               <>
                 <Stat label={`With ${fmt(extra ?? 0, 3)} % extra`} value={mainVol * extraK} format={(n) => dec(n, 2)} unit={vu} />
                 <Stat label="Cubic feet" value={vol.ft3} format={(n) => dec(n, 1)} unit="ft³" />
-                <Stat label={imp ? 'Cubic metres' : 'Cubic yards'} value={imp ? vol.m3 : vol.yd3} format={(n) => dec(n, 3)} unit={imp ? 'm³' : 'yd³'} />
+                <Stat label={imp ? 'Cubic meters' : 'Cubic yards'} value={imp ? vol.m3 : vol.yd3} format={(n) => dec(n, 3)} unit={imp ? 'm³' : 'yd³'} />
                 <Stat label="Weight" value={weight.kg} format={(n) => fmt(Math.round(n))} unit="kg" />
                 <Stat label="US tons" value={weight.tons} format={(n) => dec(n, 2)} />
                 <Stat label="Area" value={areaUser} format={(n) => dec(n, 1)} unit={au} />
@@ -173,7 +173,7 @@ export default function Landscape({ variant }: { variant: Variant }) {
                   <Stat key={b.value} label={b.label.replace(' bag', ' bags')} value={bagsFor(vol.m3, b.m3)} format={(n) => dec(n, 0)} />
                 ))}
                 <Stat label="Cubic feet" value={vol.ft3} format={(n) => dec(n, 1)} unit="ft³" />
-                <Stat label="Litres" value={vol.m3 * 1000} format={(n) => fmt(Math.round(n))} unit="L" />
+                <Stat label="Liters" value={vol.m3 * 1000} format={(n) => fmt(Math.round(n))} unit="L" />
                 <Stat label="Area" value={areaUser} format={(n) => dec(n, 1)} unit={au} />
                 <Stat label="One bag covers" value={coverEach} format={(n) => dec(n, 1)} unit={au} />
               </>

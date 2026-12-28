@@ -112,7 +112,7 @@ export default function Pendulum() {
             ]}
           />
           {mode === 'period' ? (
-            <UnitField label="Length" {...f.bind('L')} unit={lu} units={LENGTHS} onUnit={setLu} error={err.L} hint="From the pivot to the centre of the bob." />
+            <UnitField label="Length" {...f.bind('L')} unit={lu} units={LENGTHS} onUnit={setLu} error={err.L} hint="From the pivot to the center of the bob." />
           ) : (
             <NumField label="Period" {...f.bind('T')} unit="s" error={err.T} hint="One full swing, there and back." />
           )}

@@ -425,7 +425,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Does the diagram match my numbers?',
-        a: 'Yes, it is drawn to scale from the solved coordinates, with the sides and angles labelled. A triangle that is nearly degenerate will look that way in the drawing.',
+        a: 'Yes, it is drawn to scale from the solved coordinates, with the sides and angles labeled. A triangle that is nearly degenerate will look that way in the drawing.',
       },
       {
         q: 'What if my inputs are impossible?',

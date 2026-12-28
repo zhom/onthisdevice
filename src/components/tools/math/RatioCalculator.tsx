@@ -208,7 +208,7 @@ function SimplifyRatio() {
           <StatGrid>
             <StatTile label="Lowest terms" value={outcome.simplified.join(' : ')} tone="muted" />
             <StatTile
-              label="Normalised"
+              label="Normalized"
               value={outcome.normalised ? outcome.normalised.map((n) => fmtNum(n, 4)).join(' : ') : '–'}
               hint="first term scaled to 1"
               tone="muted"

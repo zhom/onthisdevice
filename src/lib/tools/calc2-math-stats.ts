@@ -22,7 +22,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How do I move and zoom the graph?',
-        a: 'Drag with a mouse or one finger to move it. Pinch with two fingers or use the scroll wheel to zoom about that point. The buttons under the graph zoom about the centre, and Reset view goes back to x from −6 to 6.',
+        a: 'Drag with a mouse or one finger to move it. Pinch with two fingers or use the scroll wheel to zoom about that point. The buttons under the graph zoom about the center, and Reset view goes back to x from −6 to 6.',
       },
       {
         q: 'How are the roots found?',

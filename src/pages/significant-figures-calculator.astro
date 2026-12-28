@@ -7,10 +7,10 @@ import SignificantFigures from '@/components/tools/calc2/SignificantFigures.tsx'
   <SignificantFigures client:load />
 
   <Fragment slot="explainer">
-    <h2>How the significant figures calculator works</h2>
+    <h2>Rules for significant figures</h2>
     <p>
-      The significant figures calculator reads the number as you typed it, so 1200, 1200. and 1.200 × 10³
-      count differently. It marks each digit as significant or not and gives the reason.
+      The significant figures calculator reads the number as you type it, so 1200, 1200. and 1.200 × 10³ count
+      differently. It gives the reason for each digit.
     </p>
     <ul>
       <li>Non-zero digits are significant: 4.56 has 3.</li>
@@ -28,15 +28,15 @@ multiply, divide   round to the fewest significant figures
 
     <h2>Worked example</h2>
     <p>
-      0.004050 has 4 significant figures: 4, 0, 5 and the final 0. The three zeros before the 4 only place
-      the point. Rounded to 2 figures it is 0.0041, or 4.1 × 10⁻³.
+      0.004050 has 4 significant figures: 4, 0, 5 and the final 0. Rounded to 2 figures it is 0.0041, or 4.1 ×
+      10⁻³.
     </p>
 
     <h2>Limits</h2>
     <p>
-      Rounding is half away from zero (2.5 → 3). Exact numbers, such as a count of 12 or a defined 100 cm
-      in a metre, have unlimited significant figures and do not limit a result. Round once, at the end of
-      a multi-step calculation.
+      Halves round away from zero (2.5 → 3). Exact numbers, such as a count of 12 or the 100 cm in a meter, do
+      not limit the significant figures of a result. Round once, at the end of a calculation with several
+      steps.
     </p>
   </Fragment>
 </ToolLayout>

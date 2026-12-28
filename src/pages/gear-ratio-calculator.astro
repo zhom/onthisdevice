@@ -7,11 +7,10 @@ import GearRatio from '@/components/tools/calc2/GearRatio.tsx'
   <GearRatio client:load />
 
   <Fragment slot="explainer">
-    <h2>How the gear ratio calculator works</h2>
+    <h2>Gear ratio formulas</h2>
     <p>
-      Meshing gears move the same number of teeth past the contact point. A gear with more teeth therefore
-      turns more slowly. The gear ratio calculator divides the teeth of the driven gear by the teeth of
-      the driver gear and applies the ratio to speed and torque.
+      The gear ratio is the teeth of the driven gear divided by the teeth of the driver gear. A gear with more
+      teeth turns more slowly and with more torque.
     </p>
     <pre><code>ratio          = driven teeth ÷ driver teeth
 output speed   = input speed ÷ ratio
@@ -27,16 +26,15 @@ power          = torque × 2π × rpm ÷ 60     (the same in and out)</code></pr
 
     <h2>Idler gears and gear trains</h2>
     <p>
-      An idler between the two gears turns the output in the same direction as the input. Its tooth count
-      has no effect on the ratio. In a compound train, with two gears fixed on one shaft, multiply the
-      ratios of the stages: 3 : 1 followed by 4 : 1 gives 12 : 1.
+      An idler between the two gears turns the output in the same direction as the input and does not change
+      the ratio. In a compound train, with two gears fixed on one shaft, multiply the ratios of the stages: 3
+      : 1 followed by 4 : 1 gives 12 : 1.
     </p>
 
     <h2>Limits</h2>
     <p>
-      The torque assumes no friction. A pair of spur gears typically loses 1 to 3% of the power; a worm
-      gear can lose 30% or more. The drawing is to scale: each gear's pitch circle is proportional to its
-      teeth, as it is for gears of one module.
+      The torque assumes no friction. A pair of spur gears typically loses 1 to 3% of the power, and a worm
+      gear can lose 30% or more. The drawing is to scale for gears of the same module.
     </p>
   </Fragment>
 </ToolLayout>

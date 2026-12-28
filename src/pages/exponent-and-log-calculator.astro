@@ -7,16 +7,15 @@ import ExponentAndLogCalculator from '@/components/tools/math/ExponentAndLogCalc
   <ExponentAndLogCalculator client:load />
 
   <Fragment slot="explainer">
-    <h2>Four related calculators</h2>
+    <h2>The four tabs</h2>
     <ul>
-      <li>Powers: raise any base to any exponent, including negative and fractional ones.</li>
+      <li>Powers: any base to any exponent, including negative and fractional exponents.</li>
       <li>Roots: square, cube and nth roots, including odd roots of negative numbers.</li>
-      <li>Logarithms: any base, with the change-of-base rule, plus ln, log₁₀ and log₂.</li>
-      <li>Scientific notation: convert in both directions, with engineering notation and significant figures.</li>
+      <li>Logarithms: any base, plus ln, log₁₀ and log₂.</li>
+      <li>Scientific notation: both directions, with engineering notation and significant figures.</li>
     </ul>
     <p>
-      Powers, roots and logs are three views of the same relation. If bⁿ = x, then the nth root of x is b and
-      log base b of x is n. Each tab solves for a different unknown.
+      If bⁿ = x, then the nth root of x is b, and log base b of x is n.
     </p>
 
     <h2>Exponent rules</h2>
@@ -34,8 +33,7 @@ import ExponentAndLogCalculator from '@/components/tools/math/ExponentAndLogCalc
       </table>
     </div>
     <p>
-      The negative and fractional rules follow from the product rule; they are not arbitrary conventions. If
-      b³ × b⁻³ must equal b⁰ = 1, then b⁻³ can only be the reciprocal of b³.
+      The negative rule follows from the product rule: b³ × b⁻³ must equal b⁰ = 1, so b⁻³ is 1 ÷ b³.
     </p>
 
     <h2>Logarithm rules</h2>
@@ -52,25 +50,23 @@ import ExponentAndLogCalculator from '@/components/tools/math/ExponentAndLogCalc
       </table>
     </div>
     <p>
-      Logarithms were invented in the early 1600s to turn multiplication into addition, which is also how slide
-      rules work. With the change-of-base rule, this calculator handles a base of 3, 7 or 1.05 without a separate
-      function for each.
+      With the change-of-base rule the calculator accepts any positive base except 1.
     </p>
 
-    <h2>Why some inputs are rejected</h2>
+    <h2>Inputs with no real answer</h2>
     <ul>
-      <li>Log of zero or a negative number: no power of a positive base gives zero or a negative result, so there is no real answer. As x approaches zero from above, log x goes to −∞.</li>
-      <li>Base 1 logarithms: 1 to any power is 1, so the question “what power of 1 gives 8?” has no answer.</li>
-      <li>Even roots of negatives: any real number squared is non-negative, so √(−4) is not real. Odd roots work: ∛(−27) = −3.</li>
-      <li>Zero to a negative power: that is 1 ÷ 0, which is undefined.</li>
-      <li>Negative base with a fractional exponent: (−8)^0.5 would be an even root of a negative number.</li>
+      <li>The log of zero or a negative number: no power of a positive base gives zero or less.</li>
+      <li>A logarithm with base 1: every power of 1 is 1.</li>
+      <li>An even root of a negative number, such as √(−4). Odd roots work: ∛(−27) = −3.</li>
+      <li>Zero to a negative power: that is 1 ÷ 0.</li>
+      <li>A negative base with a fractional exponent such as (−8)^0.5, which is an even root of a negative number.</li>
     </ul>
 
     <h2>Scientific notation</h2>
     <p>
-      Scientific notation writes a number as a coefficient between 1 and 10, multiplied by a power of ten. Move
-      the decimal point until one non-zero digit is in front of it, and count the moves: moves to the left give a
-      positive exponent, moves to the right a negative one.
+      Scientific notation is a number from 1 up to 10 times a power of ten. Move the decimal point until one
+      non-zero digit is in front of it and count the moves. Moves to the left give a positive exponent, and
+      moves to the right a negative one.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -84,25 +80,23 @@ import ExponentAndLogCalculator from '@/components/tools/math/ExponentAndLogCalc
       </table>
     </div>
     <p>
-      Engineering notation uses only exponents that are multiples of three, so it matches the SI prefixes (kilo,
-      mega, giga, milli, micro, nano). For this reason electronics and mechanical work prefer it.
+      Engineering notation uses only exponents that are multiples of three, so it matches the prefixes kilo,
+      mega, giga, milli, micro and nano.
     </p>
 
-    <h2>Where logs show up in real units</h2>
+    <h2>Logarithms in units and formulas</h2>
     <ul>
-      <li>Decibels: 10·log₁₀ of a power ratio. Ten decibels is a tenfold change in power.</li>
-      <li>pH: the negative base-10 log of hydrogen ion concentration, so pH 4 is ten times more acidic than pH 5.</li>
-      <li>Richter magnitude: base 10, so a magnitude 6 releases about 32 times the energy of a magnitude 5.</li>
-      <li>Algorithmic complexity: binary search takes log₂(n) steps, so twice the data adds only one step.</li>
+      <li>Decibels: 10·log₁₀ of a power ratio. Ten decibels is ten times the power.</li>
+      <li>pH: the negative base-10 log of the hydrogen ion concentration. pH 4 is ten times more acidic than pH 5.</li>
+      <li>Earthquake magnitude: a magnitude 6 releases about 32 times the energy of a magnitude 5.</li>
+      <li>Binary search: log₂(n) steps, so twice the data adds one step.</li>
       <li>Compound growth: the time to reach a target is ln(target ÷ start) ÷ ln(1 + rate).</li>
     </ul>
 
     <h2>Precision</h2>
     <p>
-      Calculations use double-precision floating point, about 15 significant digits, and results show to ten
-      decimal places without trailing zeros. Very large or very small results change automatically to exponential
-      form. Powers larger than about 1.8 × 10³⁰⁸ are too large for a double, and the tool says so and does not show
-      “Infinity”. All calculations run in your browser, and nothing is uploaded.
+      Results have about 15 significant digits and show up to ten decimal places. Results above about 1.8 ×
+      10³⁰⁸ are too large, and the tool says so.
     </p>
   </Fragment>
 </ToolLayout>

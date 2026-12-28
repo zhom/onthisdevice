@@ -399,7 +399,7 @@ export default function UnitsLifeRecipeScaler() {
       </div>
 
       <ToolPanel title="The working" description="The scaling factor, with your numbers in it.">
-        <Formula caption="Line by line, each recognised quantity is multiplied by this factor and then snapped to the nearest practical fraction: eighths for cups and teaspoons, quarters for tablespoons and ounces.">
+        <Formula caption="Line by line, each recognized quantity is multiplied by this factor and then snapped to the nearest practical fraction: eighths for cups and teaspoons, quarters for tablespoons and ounces.">
           {[
             'factor = new servings ÷ original servings',
             `factor = ${to || '?'} ÷ ${from || '?'} = ${Math.round(factor * 10000) / 10000}`,

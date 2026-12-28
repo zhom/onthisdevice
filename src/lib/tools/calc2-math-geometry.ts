@@ -186,18 +186,18 @@ export const tools: Tool[] = [
     title: 'Volume Calculator',
     h1: 'Volume calculator',
     description:
-      'Volume calculator for cubes, boxes, cylinders, cones, spheres, pyramids, prisms and capsules in any unit, with litres, gallons and the formula worked out.',
+      'Volume calculator for cubes, boxes, cylinders, cones, spheres, pyramids, prisms and capsules in any unit, with liters, gallons and the formula worked out.',
     keywords: ['volume of a cylinder', 'volume of a sphere', 'cubic feet calculator', 'volume of a cone', 'capacity calculator', 'cubic meters'],
     category: 'math',
     icon: 'Box',
     faqs: [
       {
-        q: 'How do I convert a volume to litres?',
-        a: 'One litre is 1,000 cm³, or 0.001 m³. The calculator gives litres and US gallons next to every result, whatever unit you measured in.',
+        q: 'How do I convert a volume to liters?',
+        a: 'One liter is 1,000 cm³, or 0.001 m³. The calculator gives liters and US gallons next to every result, whatever unit you measured in.',
       },
       {
         q: 'Which unit should I use?',
-        a: 'Use one unit for all the dimensions. The answer is in that unit cubed: centimetres give cm³ and feet give ft³.',
+        a: 'Use one unit for all the dimensions. The answer is in that unit cubed: centimeters give cm³ and feet give ft³.',
       },
       {
         q: 'Why does a cone hold a third of a cylinder?',
@@ -235,7 +235,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Which unit is the answer in?',
-        a: 'The unit you measured in, squared. Centimetres give cm² and feet give ft².',
+        a: 'The unit you measured in, squared. Centimeters give cm² and feet give ft².',
       },
     ],
     related: ['volume-calculator', 'area-converter', 'paint-calculator', 'circle-calculator', 'pythagorean-theorem-calculator'],
@@ -317,7 +317,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is round half to even?',
-        a: 'A tie, exactly half, goes to the even neighbour: 2.5 becomes 2 and 3.5 becomes 4. It is also called banker’s rounding, and it keeps the total of many rounded values unbiased.',
+        a: 'A tie, exactly half, goes to the even neighbor: 2.5 becomes 2 and 3.5 becomes 4. It is also called banker’s rounding, and it keeps the total of many rounded values unbiased.',
       },
       {
         q: 'Why does 1.005 round to 1.01 here but to 1.00 in some programs?',

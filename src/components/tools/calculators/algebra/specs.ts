@@ -93,7 +93,7 @@ const fibSpec: Spec = {
         { label: 'Is even', value: f % 2n === 0n ? 'Yes' : 'No' },
       ],
       working: [`F(0) = 0, F(1) = 1, F(n) = F(n − 1) + F(n − 2)`, `first terms: ${terms.join(', ')}${n.n >= 15 ? ', …' : ''}`, `Binet: F(n) = (φⁿ − (−φ)⁻ⁿ) ÷ √5, φ = ${dec(PHI, 10)}`],
-      note: 'The ratio of neighbouring terms approaches the golden ratio φ.',
+      note: 'The ratio of neighboring terms approaches the golden ratio φ.',
       chart: {
         kind: 'line',
         x: ks,
@@ -103,7 +103,7 @@ const fibSpec: Spec = {
         formatValue: (v) => dec(v, 6),
         zero: false,
         guides: [{ y: PHI, label: 'φ' }],
-        summary: `F(${n.n}) has ${f.toString().length} digits. The ratio of neighbours swings above and below φ = 1.618… and settles on it.`,
+        summary: `F(${n.n}) has ${f.toString().length} digits. The ratio of neighbors swings above and below φ = 1.618… and settles on it.`,
         table: true,
       },
     }

@@ -10,7 +10,7 @@ import type { Insulation, Sun } from './btu'
 type Units = 'ft' | 'm'
 const UNITS = [
   { value: 'ft', label: 'Feet, °F' },
-  { value: 'm', label: 'Metres, °C' },
+  { value: 'm', label: 'Meters, °C' },
 ] as const
 const SUN = [
   { value: 'shaded', label: 'Shaded' },
@@ -69,7 +69,7 @@ export default function Btu() {
     ? [
         `area    = ${num(length!)} × ${num(width!)} = ${num(area)} ${au}${units === 'm' ? ` = ${num(areaFt2)} ft²` : ''}`,
         `base    = ${fmt(c.base)} BTU/h (ENERGY STAR row for ${num(areaFt2, 5)} ft²)`,
-        `sun     = ${sun === 'normal' ? '0' : `${sun === 'sunny' ? '+' : '−'}10 % × ${fmt(c.base)} = ${sun === 'sunny' ? '+' : '−'}${fmt(Math.abs(c.sunAdj))}`}`,
+        `sun     = ${sun === 'normal' ? '0' : `${sun === 'sunny' ? '+' : '−'}10% × ${fmt(c.base)} = ${sun === 'sunny' ? '+' : '−'}${fmt(Math.abs(c.sunAdj))}`}`,
         `people  = (${people} − 2) × 600 = ${fmt(c.peopleAdj)}${people! < 3 ? ' (none over two)' : ''}`,
         `kitchen = ${use === 'kitchen' ? '+4,000' : '0'}`,
         `cooling = ${fmt(c.base)} ${c.sunAdj < 0 ? '−' : '+'} ${fmt(Math.abs(c.sunAdj))} + ${fmt(c.peopleAdj)} + ${fmt(c.kitchenAdj)} = ${fmt(c.total)} BTU/h`,

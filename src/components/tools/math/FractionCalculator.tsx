@@ -210,7 +210,7 @@ export default function FractionCalculator() {
             value={fToString(outcome.result)}
             sub={
               outcome.result.d === 1n
-                ? 'A whole number: the denominator cancelled completely.'
+                ? 'A whole number: the denominator canceled completely.'
                 : `Mixed number: ${mixedToString(outcome.result)} · Decimal: ${expansion ? longDivisionString(expansion) : ''}`
             }
           />

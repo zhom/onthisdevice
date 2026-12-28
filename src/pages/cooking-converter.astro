@@ -8,17 +8,15 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
   <Fragment slot="explainer">
     <h2>How to convert a recipe measurement</h2>
     <ol>
-      <li>Pick the ingredient first. Volume-to-volume conversions never change, but cups to grams depends on what is in the cup.</li>
-      <li>Type the quantity into either field. Fractions work: 3/4, 1 1/2 and the single characters ½, ¼ and ⅓, as recipes write them.</li>
-      <li>Choose the units. The list separates volume units from weight units, and labels the US, metric and Australian spoons separately.</li>
+      <li>Pick the ingredient. Cups to grams depends on what is in the cup.</li>
+      <li>Type the quantity into either field. Fractions work: 3/4, 1 1/2, ½, ¼ and ⅓.</li>
+      <li>Choose the units. US, metric and Australian spoons are separate units.</li>
     </ol>
 
-    <h2>Why a cup of flour is not a cup of sugar</h2>
+    <h2>Grams per cup, tablespoon and teaspoon</h2>
     <p>
-      A cup is a volume: 236.6 mL in the US, 250 mL in the UK and Australia. A gram is a weight. To
-      convert between them, you need the density of the ingredient, and kitchen ingredients vary very
-      much. A US cup holds 125 g of flour but 340 g of honey: almost three times as much in the same
-      space.
+      A cup is a volume and a gram is a weight, so the conversion needs the density of the ingredient. A US
+      cup holds 125 g of flour or 340 g of honey.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -44,20 +42,18 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
       </table>
     </div>
 
-    <h2>How accurate are these numbers?</h2>
+    <h2>How accurate the weights are</h2>
     <p>
-      Liquids are exact: water, milk and oil have stable densities, so a millilitre of water is a gram.
-      Powders are not exact, and baking references disagree by up to 15 % on flour. The cause is
-      packing. Flour spooned gently into a cup and levelled with a knife weighs about 125 g; the same
-      cup dipped into the bag and shaken holds 145 g or more. That is a sixth more flour in your cake.
+      Water, milk and oil have stable densities, so their figures are reliable. Baking references disagree by
+      up to 15% on flour, because it packs. Flour spooned into a cup and leveled with a knife weighs about 125
+      g. The same cup dipped into the bag holds 145 g or more.
     </p>
     <p>
-      This cooking converter uses the spoon-and-level figures that most modern recipe developers use. If
-      the recipe writer scooped, you may need a little more liquid. The real fix is a 10 gram scale,
-      which is why professional recipes use grams.
+      This converter uses spoon-and-level figures. If the recipe writer scooped, you may need a little less
+      liquid than the recipe says. A kitchen scale avoids the question.
     </p>
 
-    <h2>Spoon and cup sizes around the world</h2>
+    <h2>Spoon and cup sizes by country</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -73,17 +69,14 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
       </table>
     </div>
     <p>
-      The Australian tablespoon causes the most errors: it holds four teaspoons, not three. In a recipe
-      with several tablespoons of a strong ingredient (baking powder, salt, spice), the wrong spoon can
-      ruin the dish, so the list shows it separately.
+      An Australian tablespoon holds four teaspoons, not three. Check which spoon a recipe means before you
+      measure salt or baking powder.
     </p>
 
-    <h2>Butter, sticks and the American quarter-pound</h2>
+    <h2>Sticks of butter</h2>
     <p>
-      US butter is sold in sticks of a quarter pound: 113 g, half a cup, 8 tablespoons, or 4 ounces. The
-      wrapper has tablespoon marks, so you can cut without measuring. In other countries butter comes in
-      200 g or 250 g blocks, and recipes give grams. "Stick" is a unit in the list, so you can convert an
-      American recipe directly.
+      A US stick of butter is a quarter pound: 113 g, half a cup, 8 tablespoons or 4 ounces. Stick is a unit
+      in the list.
     </p>
     <div class="overflow-x-auto">
       <table>

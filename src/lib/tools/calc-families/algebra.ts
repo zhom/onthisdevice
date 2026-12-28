@@ -41,7 +41,7 @@ export const algebra: FamilyData = {
       ],
       related: ['golden-ratio-calculator', 'factorial-calculator', 'exponential-growth-calculator', 'number-base-converter'],
       explain: {
-        how: ['The calculator adds terms exactly with big integers from F(0) = 0 and F(1) = 1. The chart shows the ratio of neighbouring terms settling on the golden ratio.'],
+        how: ['The calculator adds terms exactly with big integers from F(0) = 0 and F(1) = 1. The chart shows the ratio of neighboring terms settling on the golden ratio.'],
         formula: 'F(0) = 0, F(1) = 1\nF(n) = F(n − 1) + F(n − 2)\nBinet: F(n) = (φⁿ − (−φ)⁻ⁿ) ÷ √5, φ = (1 + √5) ÷ 2',
         example: 'F(30) = 832,040, and F(30) ÷ F(29) = 1.6180339887.',
         sources: [['OEIS A000045: Fibonacci numbers', 'https://oeis.org/A000045'], ['Knuth, D. E. The Art of Computer Programming, Vol. 1, section 1.2.8. Addison-Wesley.']],
@@ -57,7 +57,7 @@ export const algebra: FamilyData = {
       icon: 'Percent',
       faqs: [
         { q: 'What does a mod n mean?', a: 'The remainder after dividing a by n. 100 mod 7 = 2, because 100 = 7 × 14 + 2.' },
-        { q: 'Why do languages give different answers for negatives?', a: 'They round the quotient differently. C, Java and JavaScript truncate toward zero, so −7 % 3 = −1. Python floors, so −7 % 3 = 2.' },
+        { q: 'Why do languages give different answers for negatives?', a: 'They round the quotient differently. C, Java and JavaScript truncate toward zero, so −7% 3 = −1. Python floors, so −7% 3 = 2.' },
         { q: 'How large can the numbers be?', a: 'There is no fixed limit. The calculator uses exact big integers.' },
       ],
       related: ['long-division-calculator', 'gcf-calculator', 'number-base-converter', 'prime-factorization-calculator'],

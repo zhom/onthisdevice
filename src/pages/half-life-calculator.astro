@@ -7,11 +7,10 @@ import HalfLife from '@/components/tools/calc2/HalfLife.tsx'
   <HalfLife client:load />
 
   <Fragment slot="explainer">
-    <h2>How the half-life calculator works</h2>
+    <h2>Half-life formulas</h2>
     <p>
-      In each half-life, half of what is left decays. The half-life calculator uses the decay law to find
-      any one of four values from the other three: the amount left, the starting amount, the time passed
-      or the half-life.
+      In each half-life, half of what is left decays. The half-life calculator finds the amount left, the
+      starting amount, the time passed or the half-life from the other three.
     </p>
     <pre><code>N  = N₀ × (½)^(t ÷ T½)
 N₀ = N ÷ (½)^(t ÷ T½)
@@ -38,16 +37,14 @@ T½ = t ÷ log₂(N₀ ÷ N)
 
     <h2>The simulation</h2>
     <p>
-      Each square is one atom. Each atom gets a random decay moment drawn with the probability the
-      half-life gives, so after one half-life about half of the 400 squares are gone, but rarely exactly
-      half. The ink curve is the formula; the grey dot under it is the count of the squares, which
-      scatters around the curve. Long decays play sped up, and the label gives the scale, for example
-      1 s shows 2,000 years.
+      Each of the 400 squares is one atom with a random decay moment, so after one half-life about half of
+      them are gone, rarely exactly half. The ink curve is the formula and the gray dot is the count of the
+      squares. The label gives the time scale, for example 1 s shows 2,000 years.
     </p>
 
     <h2>Limits</h2>
     <ul>
-      <li>The law holds for a large number of atoms. For a handful, the count jumps randomly around the curve.</li>
+      <li>The law holds for a large number of atoms. With few atoms, the count varies randomly around the curve.</li>
       <li>Carbon dating also needs a calibration curve, because the carbon-14 level in the air has changed over time.</li>
       <li>For a decay chain (an isotope that decays into another radioactive isotope), each step needs its own calculation.</li>
     </ul>

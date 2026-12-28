@@ -15,7 +15,7 @@ export const tools: Tool[] = [
   {
     slug: 'cm-to-inches',
     title: 'CM to Inches',
-    h1: 'Convert centimetres to inches',
+    h1: 'Convert centimeters to inches',
     description:
       'Convert cm to inches with exact 2.54 arithmetic, tape-measure fractions down to 1/16, a feet-and-inches readout and column batch mode.',
     keywords: ['centimeters to inches', 'cm to in', 'cm in inches', 'convert cm to inches'],
@@ -25,7 +25,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many inches is 1 cm?',
-        a: 'One centimetre is 0.3937007874 inches, because an inch is defined as exactly 2.54 cm. Ten centimetres is 3.937 in, and 100 cm is 39.37 in.',
+        a: 'One centimeter is 0.3937007874 inches, because an inch is defined as exactly 2.54 cm. Ten centimeters is 3.937 in, and 100 cm is 39.37 in.',
       },
       {
         q: 'Why does the answer show a fraction as well as a decimal?',
@@ -50,9 +50,9 @@ export const tools: Tool[] = [
   {
     slug: 'inches-to-cm',
     title: 'Inches to CM',
-    h1: 'Convert inches to centimetres',
+    h1: 'Convert inches to centimeters',
     description:
-      'Convert inches to cm exactly. Accepts entries such as 5 1/2, 5½ and 5\'6", shows mm and metres too, and converts a pasted column.',
+      'Convert inches to cm exactly. Accepts entries such as 5 1/2, 5½ and 5\'6", shows mm and meters too, and converts a pasted column.',
     keywords: ['in to cm', 'inches to centimeters', 'convert inches to cm', 'inch cm'],
     category: 'units',
     icon: 'Ruler',
@@ -67,7 +67,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Should I use cm or mm for a workshop drawing?',
-        a: 'Millimetres, almost always. Engineering and joinery drawings in Europe use whole millimetres to avoid decimal points, so the tool shows the mm figure next to the centimetre result.',
+        a: 'Millimeters, almost always. Engineering and joinery drawings in Europe use whole millimeters to avoid decimal points, so the tool shows the mm figure next to the centimeter result.',
       },
       {
         q: 'How precise is the result?',
@@ -80,7 +80,7 @@ export const tools: Tool[] = [
   {
     slug: 'mm-to-inches',
     title: 'MM to Inches',
-    h1: 'Convert millimetres to inches',
+    h1: 'Convert millimeters to inches',
     description:
       'Convert mm to inches for the workshop: decimal inches plus the nearest 1/64, 1/32 and 1/16 fraction, and a printable mm-to-fraction chart.',
     keywords: ['millimeters to inches', 'mm to in', 'mm to fraction', 'mm inch chart'],
@@ -100,8 +100,8 @@ export const tools: Tool[] = [
         a: '1/4 in is exactly 6.35 mm, so a 6.5 mm bit is the usual metric substitute and a 6 mm bit is slightly undersized. The chart on this page lists the common equivalents.',
       },
       {
-        q: 'Is a millimetre the same as a "mil"?',
-        a: 'No, and the mistake is expensive. A mil in US manufacturing is one thousandth of an inch (0.0254 mm). A millimetre is about 39.4 mils.',
+        q: 'Is a millimeter the same as a "mil"?',
+        a: 'No, and the mistake is expensive. A mil in US manufacturing is one thousandth of an inch (0.0254 mm). A millimeter is about 39.4 mils.',
       },
     ],
     related: ['inches-to-mm', 'cm-to-inches', 'inches-to-cm', 'meters-to-feet', 'length-converter'],
@@ -110,7 +110,7 @@ export const tools: Tool[] = [
   {
     slug: 'inches-to-mm',
     title: 'Inches to MM',
-    h1: 'Convert inches to millimetres',
+    h1: 'Convert inches to millimeters',
     description:
       'Convert inches to mm exactly from fractions or decimals such as 3/8, 1 1/4 and 0.375, with a sixteenths-to-mm reference table.',
     keywords: ['in to mm', 'inch to millimeter', 'fraction to mm', 'convert inches to mm'],
@@ -142,7 +142,7 @@ export const tools: Tool[] = [
   {
     slug: 'meters-to-feet',
     title: 'Meters to Feet',
-    h1: 'Convert metres to feet and inches',
+    h1: 'Convert meters to feet and inches',
     description:
       'Convert meters to feet with a feet-and-inches answer: 1.75 m is 5 ft 8.9 in. Also shows decimal feet and a height reference table.',
     keywords: ['m to ft', 'metres to feet', 'meters to feet and inches', 'height in feet'],
@@ -154,8 +154,8 @@ export const tools: Tool[] = [
         a: '5 ft 8.9 in. In decimal feet it is 5.7415 ft, the number most converters give. A height of 0.74 of a foot is hard to read aloud, so the tool shows feet and inches.',
       },
       {
-        q: 'How many feet is a metre?',
-        a: '3.280839895 feet, because a foot is defined as exactly 0.3048 m. Three metres is slightly under 10 feet (9.84 ft).',
+        q: 'How many feet is a meter?',
+        a: '3.280839895 feet, because a foot is defined as exactly 0.3048 m. Three meters is slightly under 10 feet (9.84 ft).',
       },
       {
         q: 'Why is my height 5 ft 9 in on one site and 5 ft 8.9 in here?',
@@ -172,15 +172,15 @@ export const tools: Tool[] = [
   {
     slug: 'feet-to-meters',
     title: 'Feet to Meters',
-    h1: 'Convert feet to metres',
+    h1: 'Convert feet to meters',
     description:
-      'Convert feet to meters (metres) from feet-and-inches input such as 5\'10" or 5 ft 10 in, and get the result in m, cm and mm together.',
+      'Convert feet to meters (meters) from feet-and-inches input such as 5\'10" or 5 ft 10 in, and get the result in m, cm and mm together.',
     keywords: ['ft to m', 'feet to metres', 'feet and inches to meters', 'convert feet to m'],
     category: 'units',
     icon: 'Ruler',
     faqs: [
       {
-        q: 'How many metres is 6 feet?',
+        q: 'How many meters is 6 feet?',
         a: '1.8288 m exactly, since a foot is defined as exactly 0.3048 m. Six foot two is 1.8796 m.',
       },
       {
@@ -189,10 +189,10 @@ export const tools: Tool[] = [
       },
       {
         q: 'Which figure do visa and passport forms want?',
-        a: 'Usually whole centimetres, which the tool shows next to the metre result. Round to the nearest centimetre. If you convert an inch value that is already rounded, you can lose about a centimetre of accuracy.',
+        a: 'Usually whole centimeters, which the tool shows next to the meter result. Round to the nearest centimeter. If you convert an inch value that is already rounded, you can lose about a centimeter of accuracy.',
       },
       {
-        q: 'What about square feet to square metres?',
+        q: 'What about square feet to square meters?',
         a: 'That is a different conversion: divide by 10.7639, because the ratio squares. This page handles linear length only.',
       },
     ],
@@ -202,23 +202,23 @@ export const tools: Tool[] = [
   {
     slug: 'yards-to-meters',
     title: 'Yards to Meters',
-    h1: 'Convert yards to metres',
+    h1: 'Convert yards to meters',
     description:
-      'Convert yards to meters for fabric, turf and sports fields with the exact 0.9144 factor. Also shows feet, inches and centimetres.',
+      'Convert yards to meters for fabric, turf and sports fields with the exact 0.9144 factor. Also shows feet, inches and centimeters.',
     keywords: ['yd to m', 'yards to metres', 'fabric yards to meters', 'convert yards'],
     category: 'units',
     icon: 'Ruler',
     faqs: [
       {
-        q: 'How many metres in a yard?',
-        a: 'Exactly 0.9144 m. This is a definition: in 1959 the yard was redefined in terms of the metre.',
+        q: 'How many meters in a yard?',
+        a: 'Exactly 0.9144 m. This is a definition: in 1959 the yard was redefined in terms of the meter.',
       },
       {
-        q: 'Is a yard nearly a metre?',
-        a: 'Close, but the difference matters for fabric. A metre is about 3.4 inches longer than a yard, so 5 metres of fabric is 43 cm more than 5 yards.',
+        q: 'Is a yard nearly a meter?',
+        a: 'Close, but the difference matters for fabric. A meter is about 3.4 inches longer than a yard, so 5 meters of fabric is 43 cm more than 5 yards.',
       },
       {
-        q: 'How long is a 100 yard football field in metres?',
+        q: 'How long is a 100 yard football field in meters?',
         a: '91.44 m between the goal lines, plus two 10-yard (9.144 m) end zones, giving 109.73 m overall.',
       },
       {
@@ -234,20 +234,20 @@ export const tools: Tool[] = [
   {
     slug: 'miles-to-km',
     title: 'Miles to KM',
-    h1: 'Convert miles to kilometres',
+    h1: 'Convert miles to kilometers',
     description:
-      'Convert miles to km with the exact 1.609344 factor. The table includes race distances, and each result also shows metres, yards and feet.',
+      'Convert miles to km with the exact 1.609344 factor. The table includes race distances, and each result also shows meters, yards and feet.',
     keywords: ['mi to km', 'miles to kilometers', 'convert miles', 'marathon in km'],
     category: 'units',
     icon: 'Route',
     faqs: [
       {
-        q: 'How many kilometres is a mile?',
+        q: 'How many kilometers is a mile?',
         a: 'Exactly 1.609344 km. The land mile is defined as 5,280 feet, and the foot as 0.3048 m, so the conversion is exact.',
       },
       {
-        q: 'How long is a marathon in kilometres?',
-        a: '42.195 km. The common figure of 26.2 miles is rounded. The distance was fixed in metres, at 42,195 m, in 1921.',
+        q: 'How long is a marathon in kilometers?',
+        a: '42.195 km. The common figure of 26.2 miles is rounded. The distance was fixed in meters, at 42,195 m, in 1921.',
       },
       {
         q: 'Does this work for mph to km/h?',
@@ -264,9 +264,9 @@ export const tools: Tool[] = [
   {
     slug: 'km-to-miles',
     title: 'KM to Miles',
-    h1: 'Convert kilometres to miles',
+    h1: 'Convert kilometers to miles',
     description:
-      'Convert km to miles exactly. The table includes the half-marathon (21.0975 km) and marathon distances, with metres, feet and yards for each value.',
+      'Convert km to miles exactly. The table includes the half-marathon (21.0975 km) and marathon distances, with meters, feet and yards for each value.',
     keywords: ['km to mi', 'kilometers to miles', 'convert km', '5k in miles'],
     category: 'units',
     icon: 'Route',
@@ -281,7 +281,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How do I convert a pace rather than a distance?',
-        a: 'Pace is time per distance, so to get minutes per mile, multiply minutes per kilometre by 1.609344. A 5:00/km pace is 8:03/mile.',
+        a: 'Pace is time per distance, so to get minutes per mile, multiply minutes per kilometer by 1.609344. A 5:00/km pace is 8:03/mile.',
       },
       {
         q: 'Why does my car show a different conversion?',
@@ -498,7 +498,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What counts as a low birth weight?',
-        a: 'The WHO threshold is 2.5 kg, which is 5 lb 8.2 oz. This tool is a unit converter and does not give medical advice. Ask a midwife or paediatrician about any concern with a baby\'s weight.',
+        a: 'The WHO threshold is 2.5 kg, which is 5 lb 8.2 oz. This tool is a unit converter and does not give medical advice. Ask a midwife or pediatrician about any concern with a baby\'s weight.',
       },
       {
         q: 'Can I go the other way?',
@@ -653,7 +653,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why do flour conversions vary so much between sites?',
-        a: 'Because of how the cup is filled. Flour spooned in and levelled is about 125 g. A cup dipped into the bag packs it to nearly 145 g. That 16% difference is a major cause of baking failures, and both figures are in the ingredient list.',
+        a: 'Because of how the cup is filled. Flour spooned in and leveled is about 125 g. A cup dipped into the bag packs it to nearly 145 g. That 16% difference is a major cause of baking failures, and both figures are in the ingredient list.',
       },
       {
         q: 'Which cup should I choose?',
@@ -708,7 +708,7 @@ export const tools: Tool[] = [
   {
     slug: 'ml-to-cups',
     title: 'ML to Cups',
-    h1: 'Convert millilitres to cups',
+    h1: 'Convert milliliters to cups',
     description:
       'Convert ml to cups in four standards at once (US customary, US legal, metric and imperial), plus fluid ounces, tablespoons and teaspoons.',
     keywords: ['ml to cups', 'milliliters to cups', '250 ml in cups', 'ml cup conversion'],
@@ -900,7 +900,7 @@ export const tools: Tool[] = [
     title: 'Shoe Size Converter',
     h1: 'Shoe size converter (US, UK, EU, JP)',
     description:
-      'Convert shoe sizes between US, UK, EU and Japanese systems. Each size comes from foot length in centimetres, which does not change between brands.',
+      'Convert shoe sizes between US, UK, EU and Japanese systems. Each size comes from foot length in centimeters, which does not change between brands.',
     keywords: ['shoe size chart', 'us to uk shoe size', 'eu shoe size', 'foot length shoe size'],
     category: 'units',
     icon: 'Footprints',
@@ -911,11 +911,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why do converters disagree with each other?',
-        a: 'There is no international standard. US and UK sizes come from the barleycorn (1/3 inch) system with different starting points. EU sizes use the Paris point (2/3 cm) measured on the last (the shoe form), not on the foot. Only foot length in centimetres has one meaning, so every row here starts from it.',
+        a: 'There is no international standard. US and UK sizes come from the barleycorn (1/3 inch) system with different starting points. EU sizes use the Paris point (2/3 cm) measured on the last (the shoe form), not on the foot. Only foot length in centimeters has one meaning, so every row here starts from it.',
       },
       {
         q: 'What is Mondopoint?',
-        a: 'Sizing by foot length in millimetres, sometimes with width. It is the ISO system, used for ski boots and military footwear, and it matches a Japanese size in centimetres.',
+        a: 'Sizing by foot length in millimeters, sometimes with width. It is the ISO system, used for ski boots and military footwear, and it matches a Japanese size in centimeters.',
       },
       {
         q: 'What do the width letters mean?',
@@ -953,7 +953,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why do jeans in my "size" not fit?',
-        a: 'Denim waist labels are often smaller than the real waist. Jeans labelled W32 vary by several centimetres between brands, and between cuts of one brand. Measure a pair that fits you and match to that.',
+        a: 'Denim waist labels are often smaller than the real waist. Jeans labeled W32 vary by several centimeters between brands, and between cuts of one brand. Measure a pair that fits you and match to that.',
       },
       {
         q: 'Are these charts brand-specific?',
@@ -979,15 +979,15 @@ export const tools: Tool[] = [
       },
       {
         q: 'How does the screen calibration work?',
-        a: 'Every ID-1 payment card is exactly 85.60 mm wide. You drag the on-screen box until it matches a real card, which tells the page how many pixels your display uses per millimetre. The ring circle is then drawn at true size.',
+        a: 'Every ID-1 payment card is exactly 85.60 mm wide. You drag the on-screen box until it matches a real card, which tells the page how many pixels your display uses per millimeter. The ring circle is then drawn at true size.',
       },
       {
         q: 'What is the EU ring size?',
-        a: 'The ISO 8653 size, which is the inside circumference of the band in millimetres. A US 7 is 54.4 mm, so it is a European 54 or 54.4.',
+        a: 'The ISO 8653 size, which is the inside circumference of the band in millimeters. A US 7 is 54.4 mm, so it is a European 54 or 54.4.',
       },
       {
         q: 'How do UK letters map to US numbers?',
-        a: 'Roughly two letters per US size: UK N is close to US 6.75, UK L 1/2 is US 6, and UK T 1/2 is US 10. The full table is on this page, with the millimetre figures that both are derived from.',
+        a: 'Roughly two letters per US size: UK N is close to US 6.75, UK L 1/2 is US 6, and UK T 1/2 is US 10. The full table is on this page, with the millimeter figures that both are derived from.',
       },
       {
         q: 'When should I size up?',

@@ -20,9 +20,9 @@ const SUBS = ['₁', '₂', '₃', '₄', '₅']
 const STYLES: { name: string; grey: boolean; dash: number[]; width: number }[] = [
   { name: 'solid ink line', grey: false, dash: [], width: 2.25 },
   { name: 'dashed ink line', grey: false, dash: [9, 6], width: 2.25 },
-  { name: 'solid grey line', grey: true, dash: [], width: 2.25 },
+  { name: 'solid gray line', grey: true, dash: [], width: 2.25 },
   { name: 'dotted ink line', grey: false, dash: [1, 5], width: 2.75 },
-  { name: 'dash-dot grey line', grey: true, dash: [10, 4, 2, 4], width: 2 },
+  { name: 'dash-dot gray line', grey: true, dash: [10, 4, 2, 4], width: 2 },
 ]
 
 interface View {

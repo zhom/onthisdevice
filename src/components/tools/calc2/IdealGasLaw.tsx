@@ -178,7 +178,7 @@ export default function IdealGasLaw() {
           <canvas ref={canvas} className="block aspect-[4/3] w-full sm:aspect-[16/10]" role="img" aria-label={valid ? `Gas particles in a box with a piston; pressure ${show('P')}` : 'Gas in a box'} />
         </Stage>
       }
-      working={working.length ? <Working lines={working} caption="PV = nRT with R = 8.314462618 J/(mol·K). Pressure in pascals, volume in cubic metres, temperature in kelvin." /> : null}
+      working={working.length ? <Working lines={working} caption="PV = nRT with R = 8.314462618 J/(mol·K). Pressure in pascals, volume in cubic meters, temperature in kelvin." /> : null}
     />
   )
 }

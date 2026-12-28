@@ -109,7 +109,7 @@ export default function AverageCalculator() {
             aria-describedby="avg-count"
           />
           <p id="avg-count" className="text-xs text-muted-foreground">
-            {parsed.values.length} number{parsed.values.length === 1 ? '' : 's'} recognised
+            {parsed.values.length} number{parsed.values.length === 1 ? '' : 's'} recognized
             {parsed.invalid.length ? ` · ${parsed.invalid.length} token${parsed.invalid.length === 1 ? '' : 's'} skipped` : ''}
           </p>
         </div>

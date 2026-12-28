@@ -159,7 +159,7 @@ export default function Molarity() {
           <canvas ref={canvas} className="block aspect-[4/3] w-full" role="img" aria-label="A beaker of solution with solute particles" />
         </Stage>
       }
-      working={working.length ? <Working lines={working} caption="M is molarity (mol/L), n moles, m mass, Mw molar mass and V the volume of the finished solution in litres." /> : null}
+      working={working.length ? <Working lines={working} caption="M is molarity (mol/L), n moles, m mass, Mw molar mass and V the volume of the finished solution in liters." /> : null}
     />
   )
 }

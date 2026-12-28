@@ -97,7 +97,7 @@ export default function ProjectileMotion() {
 
   const unitL = lu
   const summary = fl
-    ? `Launched at ${fmt(S(launch!.v0), 4)} ${vu} and ${fmt(launch!.angle, 4)}° from ${fmt(L(launch!.h0), 4)} ${unitL}, the body rises to ${dec(L(fl.peak), 2)} ${unitL}, lands ${dec(L(fl.range), 2)} ${unitL} away after ${dec(fl.time, 2)} s and hits the ground at ${dec(S(fl.impactSpeed), 2)} ${vu}. The ink arrow is the velocity; the grey arrows are its horizontal and vertical parts. The path is drawn to scale.`
+    ? `Launched at ${fmt(S(launch!.v0), 4)} ${vu} and ${fmt(launch!.angle, 4)}° from ${fmt(L(launch!.h0), 4)} ${unitL}, the body rises to ${dec(L(fl.peak), 2)} ${unitL}, lands ${dec(L(fl.range), 2)} ${unitL} away after ${dec(fl.time, 2)} s and hits the ground at ${dec(S(fl.impactSpeed), 2)} ${vu}. The ink arrow is the velocity; the gray arrows are its horizontal and vertical parts. The path is drawn to scale.`
     : 'Enter a speed, an angle and a height to see the path.'
 
   const working = fl && launch

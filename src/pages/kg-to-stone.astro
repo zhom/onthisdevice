@@ -6,26 +6,24 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
 <ToolLayout slug="kg-to-stone">
   <UnitsLifePairConverter client:load spec="kg-to-stone" />
   <Fragment slot="explainer">
-    <h2>The decimal-stone trap</h2>
+    <h2>Decimal stone is not stone and pounds</h2>
     <p>
-      People get kg to stone wrong more than any other conversion, and always in the same way. A
-      converter says 75 kg is <strong>11.81 stone</strong>, and the reader hears "eleven stone eight".
-      That is wrong. The 0.81 is a fraction of fourteen pounds, so it is 11.34 pounds: 75 kg is
-      <strong>11 st 11.3 lb</strong>, nearly four pounds more than the misreading.
+      75 kg is <strong>11.81 stone</strong>. The 0.81 is a fraction of fourteen pounds, or 11.3 pounds, so 75
+      kg is <strong>11 st 11.3 lb</strong> and not 11 st 8 lb.
     </p>
     <p>
-      So this page shows stone and pounds as the main answer, and decimal stone as secondary.
+      This page shows stone and pounds as the main answer and decimal stone below it.
     </p>
 
-    <h2>How the numbers relate</h2>
+    <h2>Kilograms to stone formula</h2>
     <ul>
       <li>1 stone = 14 pounds, exactly</li>
       <li>1 stone = 6.35029318 kg (14 &times; 0.45359237)</li>
       <li>1 kg = 0.157473 stone</li>
     </ul>
     <p>
-      So kilograms to stone is a division by 6.35029318. The whole part is the stone, and the remainder
-      multiplied by fourteen is the pounds.
+      Divide kilograms by 6.35029318. The whole part is the stone. Multiply the rest by fourteen to get the
+      pounds.
     </p>
 
     <h2>Common body weights</h2>
@@ -46,21 +44,10 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
       </tbody>
     </table>
 
-    <h2>Why Britain still uses stone</h2>
+    <h2>Where stone is used</h2>
     <p>
-      The UK went metric for trade in the 1970s and 1980s, but not for body weight. Scales, gyms and
-      conversation still use stone and pounds, but GP records, prescriptions and official forms use
-      kilograms. So most British adults know their weight in a unit their doctor does not use. Ireland
-      is the same. In all other countries, including the United States, the stone went out of general
-      use over a century ago.
-    </p>
-
-    <h2>Historic stones were not all fourteen pounds</h2>
-    <p>
-      Before standardisation the stone varied by trade: eight pounds for meat, fourteen for wool,
-      sixteen for cheese, twenty-four for some produce. The 14 lb stone survived because it was the
-      wool stone, and wool was the most important trade. It is the only one still in use, and this
-      page uses it.
+      People in the UK and Ireland give body weight in stone and pounds. Medical records and official forms
+      there use kilograms.
     </p>
   </Fragment>
 </ToolLayout>

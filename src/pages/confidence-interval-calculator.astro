@@ -7,10 +7,10 @@ import ConfidenceInterval from '@/components/tools/calc2/ConfidenceInterval.tsx'
   <ConfidenceInterval client:load />
 
   <Fragment slot="explainer">
-    <h2>How the confidence interval calculator works</h2>
+    <h2>Confidence interval formulas</h2>
     <p>
-      The confidence interval calculator puts a margin of error on each side of a sample mean or a sample
-      proportion. The margin is a critical value times the standard error.
+      A confidence interval is a sample mean or proportion plus and minus a margin of error. The margin is a
+      critical value times the standard error.
     </p>
     <pre><code>mean, σ known       x̄ ± z × σ ÷ √n
 mean, s from data   x̄ ± t(n − 1) × s ÷ √n
@@ -30,15 +30,14 @@ proportion, Wilson  (p̂ + z²/2n ± z √(p̂(1 − p̂)/n + z²/4n²)) ÷ (1 +
 
     <h2>What 95% means</h2>
     <p>
-      The method catches the true value in 95% of samples. The simulation shows this: each row is the
-      interval from a new random sample, and about 1 row in 20 misses the dashed line. A single interval
-      either contains the true value or it does not.
+      The method catches the true value in 95% of samples. In the simulation each row is the interval from a
+      new random sample, and about 1 row in 20 misses the dashed line.
     </p>
 
     <h2>Limits</h2>
     <ul>
       <li>The sample must be random. A biased sample gives a narrow interval around the wrong value.</li>
-      <li>The t interval assumes roughly normal data; with 30 or more values it is robust to moderate skew.</li>
+      <li>The t interval assumes roughly normal data; with 30 or more values, moderate skew has little effect.</li>
       <li>The Wald interval is poor when p̂ is near 0% or 100% or the sample is small. Wilson is better there.</li>
     </ul>
   </Fragment>

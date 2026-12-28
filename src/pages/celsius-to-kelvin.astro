@@ -6,39 +6,30 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
 <ToolLayout slug="celsius-to-kelvin">
   <UnitsLifePairConverter client:load spec="celsius-to-kelvin" />
   <Fragment slot="explainer">
-    <h2>Same degree, different zero</h2>
+    <h2>Celsius to kelvin formula</h2>
     <p>
-      Kelvin and Celsius are the only pair of temperature scales with the same degree size. One kelvin
-      is exactly one degree Celsius; only the position of zero differs. The conversion is one addition:
+      One kelvin is the same size as one degree Celsius. Only the zero is different, so you add 273.15:
     </p>
     <p><strong>K = &deg;C + 273.15</strong></p>
     <p>
-      There is no multiplication and no fraction. 0 &deg;C is 273.15 K, 25 &deg;C is 298.15 K, and
-      100 &deg;C is 373.15 K.
+      0 &deg;C is 273.15 K, 25 &deg;C is 298.15 K, and 100 &deg;C is 373.15 K.
     </p>
 
-    <h2>Why 273.15 and not 273</h2>
+    <h2>273.15 or 273</h2>
     <p>
-      The kelvin was first defined by putting the triple point of water (the one temperature and
-      pressure at which ice, liquid water and vapour coexist) at exactly 273.16 K. The ordinary ice
-      point is 0.01 K below that, at 273.15 K, and Celsius calls that point zero. Since the 2019 SI
-      redefinition, the Boltzmann constant fixes the kelvin, but the numbers were chosen so that
-      nothing changed in practice.
-    </p>
-    <p>
-      You can drop the 0.15 in a school exercise but not in thermodynamics, where absolute temperatures
-      appear in ratios and a 0.05% error propagates.
+      Celsius sets its zero at 273.15 K, close to the point where ice melts at normal pressure. Many school
+      exercises use 273. Keep the 0.15 in thermodynamics, where temperatures appear in ratios.
     </p>
 
-    <h2>Writing it correctly</h2>
+    <h2>How to write kelvin</h2>
     <ul>
-      <li>Write <strong>300 K</strong>, not 300 &deg;K. Kelvin is not a degree scale.</li>
+      <li>Write <strong>300 K</strong>, not 300 &deg;K.</li>
       <li>Say "three hundred kelvin", not "three hundred degrees kelvin".</li>
-      <li>The unit symbol is a capital K; the unit name, when written out, is lower case.</li>
-      <li>You can give temperature differences in K or &deg;C, because the degree size is the same.</li>
+      <li>The symbol is a capital K. The unit name is lowercase.</li>
+      <li>A temperature difference is the same number in K and in &deg;C.</li>
     </ul>
 
-    <h2>Reference points on the absolute scale</h2>
+    <h2>Common temperatures in kelvin</h2>
     <table>
       <thead>
         <tr><th scope="col">Kelvin</th><th scope="col">Celsius</th><th scope="col">What happens there</th></tr>
@@ -56,18 +47,15 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
       </tbody>
     </table>
 
-    <h2>Where kelvin is compulsory</h2>
+    <h2>When you must use kelvin</h2>
     <p>
-      Use kelvin when temperature appears in a physical law as a ratio or a product: the ideal gas law,
-      the Stefan&ndash;Boltzmann law, blackbody spectra, reaction-rate equations, noise figures in
-      electronics. Two times the absolute temperature of a gas at constant pressure gives two times
-      the volume. Two times the Celsius temperature gives no predictable result, because the Celsius
-      zero is arbitrary.
+      Use kelvin when a physical law multiplies or divides by the temperature, as in the ideal gas law or the
+      Stefan&ndash;Boltzmann law. Doubling the absolute temperature of a gas at constant pressure doubles its
+      volume. Doubling the Celsius temperature does not.
     </p>
     <p>
-      You also see kelvin in lighting: a "2700 K" bulb is warm white and a "6500 K" bulb is daylight.
-      This is a colour temperature (the temperature of a blackbody that radiates that colour), not the
-      temperature of the bulb.
+      The kelvin number on a lamp is its color temperature: 2700 K is warm white and 6500 K is daylight. It is
+      not the temperature of the bulb.
     </p>
   </Fragment>
 </ToolLayout>

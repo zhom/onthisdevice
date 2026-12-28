@@ -8,14 +8,12 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
   <Fragment slot="explainer">
     <h2>How to convert a temperature</h2>
     <ol>
-      <li>Type the temperature into either field. Negative values work with a normal minus sign, and the tool also reads the typographic minus that comes with text pasted from a document.</li>
-      <li>Pick the two scales: Celsius and Fahrenheit at the top, then the absolute scales (Kelvin and Rankine), then Réaumur.</li>
-      <li>The formula panel shows the exact expression with your own number in it, for homework or a report.</li>
+      <li>Type the temperature into either field. For a negative value, type a minus sign.</li>
+      <li>Pick the two scales: Celsius, Fahrenheit, Kelvin, Rankine or Réaumur.</li>
+      <li>The formula panel shows the calculation with your number.</li>
     </ol>
     <p>
-      Temperature conversion is not a simple multiplication. Celsius and Fahrenheit have different zero points
-      as well as different degree sizes, so each conversion has a scaling step and a shift. For this reason
-      "multiply by 1.8" alone gives the wrong answer, and the temperature converter always shows the offset.
+      Most of these conversions need a factor and an offset, because the scales have different zero points.
     </p>
 
     <h2>Temperature conversion formulas</h2>
@@ -35,17 +33,13 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
       </table>
     </div>
 
-    <h2>Why the tool refuses temperatures below absolute zero</h2>
+    <h2>Absolute zero</h2>
     <p>
-      Absolute zero is −273.15 °C, −459.67 °F, or 0 K: the point at which a system has the least possible
-      thermal energy. No lower temperature exists. If you enter a colder value, the converter tells you, and
-      does not return a negative Kelvin value that could get into a spreadsheet and a printed report.
-    </p>
-    <p>
-      All conversions go through Kelvin internally, so the check works for every pair of scales.
+      Absolute zero is −273.15 °C, −459.67 °F, or 0 K. No lower temperature exists, so the converter shows an
+      error for a colder value.
     </p>
 
-    <h2>Common temperatures in Celsius, Fahrenheit and Kelvin</h2>
+    <h2>Common temperatures</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -64,16 +58,14 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
       </table>
     </div>
 
-    <h2>Oven temperatures and gas marks</h2>
+    <h2>Oven temperatures</h2>
     <p>
-      Recipes are the most common reason to convert temperatures. British gas marks go up in 25 °F steps from
-      gas mark 1 at 275 °F (140 °C). In the usual baking range, gas 3 is 160 °C or 325 °F, gas 4 is 180 °C or
-      350 °F, gas 6 is 200 °C or 400 °F, and gas 7 is 220 °C or 425 °F.
+      Gas mark 3 is 160 °C or 325 °F, mark 4 is 180 °C or 350 °F, mark 6 is 200 °C or 400 °F, and mark 7 is
+      220 °C or 425 °F.
     </p>
     <p>
-      Fan or convection ovens are hotter at the same setting, so most recipes tell you to lower a conventional
-      temperature by 20 °C, or about 35 °F, with a fan. This is a rule of thumb about ovens, not a unit
-      conversion, so the converter does not apply it.
+      For a fan (convection) oven, most recipes lower the temperature by 20 °C. The <a
+      href="/oven-temperature-converter">oven temperature converter</a> does this for you.
     </p>
   </Fragment>
 </ToolLayout>

@@ -7,7 +7,7 @@ import LongDivision from '@/components/tools/calc2/LongDivision.tsx'
   <LongDivision client:load />
 
   <Fragment slot="explainer">
-    <h2>How the long division calculator works</h2>
+    <h2>Long division, step by step</h2>
     <p>
       The long division calculator writes the division out as on paper. For each digit of the dividend it
       repeats four steps: divide, multiply, subtract, bring down the next digit.
@@ -22,14 +22,13 @@ import LongDivision from '@/components/tools/calc2/LongDivision.tsx'
 1234 ÷ 7 = 176 remainder 2      check: 7 × 176 + 2 = 1234</code></pre>
     <p>
       As a decimal, 1234 ÷ 7 = 176.285714285714…, written 176.(285714): the six digits in brackets repeat
-      for ever. Set the decimal places to carry the written division past the point.
+      forever. Set the decimal places to continue the written division past the point.
     </p>
 
     <h2>Repeating decimals</h2>
     <p>
-      A fraction ends when the divisor, reduced, has no prime factors other than 2 and 5. Otherwise the
-      remainders must repeat, because there are fewer possible remainders than the divisor, and the digits
-      repeat with them.
+      The decimal ends when the divisor of the reduced fraction has no prime factors other than 2 and 5.
+      Otherwise a remainder comes back at some point, and the digits repeat from there.
     </p>
 
     <h2>Limits</h2>

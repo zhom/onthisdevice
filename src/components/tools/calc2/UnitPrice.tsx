@@ -113,7 +113,7 @@ export default function UnitPrice() {
               ...items.map((it, i) => `${name(i)}: $${fixed(it.price, 2)} ÷ (${num(it.qty)} ${it.unit} × ${it.count}) = ${money(per(it))} per ${show.name}`),
               `cheapest: pack ${name(cmp.best)}`,
             ]}
-            caption="Each amount is converted to grams, millilitres or items first; 1 oz = 28.35 g, 1 lb = 453.6 g, 1 fl oz = 29.57 mL."
+            caption="Each amount is converted to grams, milliliters or items first; 1 oz = 28.35 g, 1 lb = 453.6 g, 1 fl oz = 29.57 mL."
           />
         ) : null
       }

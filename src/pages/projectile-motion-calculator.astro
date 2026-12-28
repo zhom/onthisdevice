@@ -7,11 +7,10 @@ import ProjectileMotion from '@/components/tools/calc2/ProjectileMotion.tsx'
   <ProjectileMotion client:load />
 
   <Fragment slot="explainer">
-    <h2>How the projectile motion calculator works</h2>
+    <h2>Projectile motion formulas</h2>
     <p>
-      The projectile motion calculator splits the launch velocity into a horizontal part and a vertical
-      part. The horizontal part stays the same for the whole flight. Gravity takes speed off the vertical
-      part at g metres per second, every second, until the body lands.
+      The launch velocity has a horizontal part, which stays the same for the whole flight, and a vertical
+      part, which gravity changes by g meters per second in every second.
     </p>
     <pre><code>vx = v cos θ
 vy = v sin θ
@@ -21,8 +20,8 @@ time of flight  t = (vy + √(vy² + 2 g h)) ÷ g
 range           R = vx t
 maximum height  H = h + vy² ÷ 2g</code></pre>
     <p>
-      From ground level (h = 0) the range becomes R = v² sin 2θ ÷ g, which is why 45° gives the longest
-      throw on flat ground. From a height, the best angle is below 45°.
+      From ground level (h = 0) the range is R = v² sin 2θ ÷ g, so 45° gives the longest throw on flat ground.
+      From a height, the best angle is below 45°.
     </p>
 
     <h2>Worked example</h2>
@@ -34,17 +33,16 @@ maximum height  H = h + vy² ÷ 2g</code></pre>
 
     <h2>The animation</h2>
     <p>
-      The path is drawn to scale, with one scale for both axes. The body moves at true speed when the
-      flight takes between about 1 and 8 seconds. A shorter or longer flight plays slowed down or sped
-      up, and the label under the picture gives the factor. The ink arrow is the velocity; the grey
-      arrows are its horizontal and vertical parts, which shows the horizontal part staying constant.
+      The path is drawn to scale. The body moves at true speed when the flight takes between about 1 and 8
+      seconds. Other flights play slower or faster, and the label under the picture gives the factor. The ink
+      arrow is the velocity, and the gray arrows are its horizontal and vertical parts.
     </p>
 
     <h2>Limits</h2>
     <ul>
       <li>There is no air resistance. A real ball, arrow or shell flies shorter and lands steeper.</li>
-      <li>Gravity is constant and the ground is flat, which holds for heights and ranges of a few kilometres.</li>
-      <li>The launch height is measured above the landing point. For a landing point above the launch, use a different method.</li>
+      <li>Gravity is constant and the ground is flat, which holds for heights and ranges of a few kilometers.</li>
+      <li>The launch height is measured above the landing point. The calculator does not cover a landing point above the launch.</li>
     </ul>
   </Fragment>
 </ToolLayout>

@@ -191,9 +191,9 @@ export default function ConfidenceInterval() {
             ]
           : [
               `p̂ = x ÷ n = ${x} ÷ ${np} = ${num(centre)},  z = ${num(iv.crit)}`,
-              `centre = (p̂ + z² ÷ 2n) ÷ (1 + z² ÷ n) = ${num((iv.lo + iv.hi) / 2)}`,
+              `center = (p̂ + z² ÷ 2n) ÷ (1 + z² ÷ n) = ${num((iv.lo + iv.hi) / 2)}`,
               `margin = z √(p̂(1 − p̂) ÷ n + z² ÷ 4n²) ÷ (1 + z² ÷ n) = ${num(iv.margin)}`,
-              `interval = centre ± margin = ${num(iv.lo)} to ${num(iv.hi)}`,
+              `interval = center ± margin = ${num(iv.lo)} to ${num(iv.hi)}`,
             ]
       : []
 

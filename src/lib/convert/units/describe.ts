@@ -64,7 +64,7 @@ export function workedExample(from: UnitLite, to: UnitLite, input: string): stri
 export function estimateRule(from: UnitLite, to: UnitLite): string | null {
   const f = formulaFor(from, to)
   if (f.kind === 'affine') return null
-  if (f.kind === 'reciprocal') return `Divide ${formatValue(f.k.toSignificantDigits(3))} by the ${from.symbol} figure.`
+  if (f.kind === 'reciprocal') return `Divide ${formatValue(f.k.toSignificantDigits(3))} by the number of ${from.plural}.`
   const k = f.k
   const digits = k.toFixed().replace(/[.-]/g, '').replace(/^0+/, '').replace(/0+$/, '')
   if (digits.length <= 2) return null
@@ -72,7 +72,7 @@ export function estimateRule(from: UnitLite, to: UnitLite): string | null {
   if (rough.div(k).minus(1).abs().gt('0.01')) rough = k.toSignificantDigits(3)
   const verb = f.kind === 'multiply' ? 'Multiply' : 'Divide'
   const error = rough.div(k).minus(1).abs().times(100)
-  return `${verb} by about ${formatValue(rough)} for a quick estimate. That is within ${formatValue(error.toSignificantDigits(1))}% of the exact result.`
+  return `${verb} by ${formatValue(rough)}. The estimate is within ${formatValue(error.toSignificantDigits(1))}% of the exact result.`
 }
 
 /** The definitions of both units in terms of their common base, for the explainer. */

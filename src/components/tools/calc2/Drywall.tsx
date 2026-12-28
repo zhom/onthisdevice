@@ -9,7 +9,7 @@ import { DOOR_FT2, SHEETS, WINDOW_FT2, drywall } from './drywall'
 type Units = 'ft' | 'm'
 const UNITS = [
   { value: 'ft', label: 'Feet' },
-  { value: 'm', label: 'Metres' },
+  { value: 'm', label: 'Meters' },
 ] as const
 const SURFACES = [
   { value: 'walls', label: 'Walls' },
@@ -45,7 +45,7 @@ export default function Drywall() {
     height: pos(height, 'wall height'),
     doors: count(doors),
     windows: count(windows),
-    waste: waste === null ? 'Enter a waste allowance, or 0.' : waste < 0 || waste > 100 ? 'Use 0 to 100 %.' : null,
+    waste: waste === null ? 'Enter a waste allowance, or 0.' : waste < 0 || waste > 100 ? 'Use 0 to 100%.' : null,
   }
   const ok = !Object.values(err).some(Boolean)
   const sheet = SHEETS.find((s) => s.value === sheetId) ?? SHEETS[0]!

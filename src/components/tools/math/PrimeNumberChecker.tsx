@@ -174,7 +174,7 @@ function CheckPrime() {
             <StatTile
               label="Prime gap around it"
               value={outcome.prev !== null && outcome.next !== null ? String(outcome.next - outcome.prev) : '–'}
-              hint={outcome.prime ? 'gap between the neighbours' : undefined}
+              hint={outcome.prime ? 'gap between the neighbors' : undefined}
               tone="muted"
             />
           </StatGrid>

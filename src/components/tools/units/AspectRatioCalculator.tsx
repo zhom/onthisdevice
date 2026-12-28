@@ -287,7 +287,7 @@ export default function AspectRatioCalculator({ mode = 'aspect' }: AspectRatioCa
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="in">inches</SelectItem>
-                          <SelectItem value="cm">centimetres</SelectItem>
+                          <SelectItem value="cm">centimeters</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -384,7 +384,7 @@ export default function AspectRatioCalculator({ mode = 'aspect' }: AspectRatioCa
                     <ResultStat
                       label="Dot pitch"
                       value={screen.dotPitch ? `${screen.dotPitch.toFixed(3)} mm` : '–'}
-                      hint="distance between pixel centres"
+                      hint="distance between pixel centers"
                     />
                     <ResultStat
                       label="Sharpness"

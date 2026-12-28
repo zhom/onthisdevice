@@ -7,11 +7,10 @@ import ScientificNotation from '@/components/tools/calc2/ScientificNotation.tsx'
   <ScientificNotation client:load />
 
   <Fragment slot="explainer">
-    <h2>How the scientific notation converter works</h2>
+    <h2>Scientific, E and engineering notation</h2>
     <p>
-      The scientific notation converter moves the decimal point until one non-zero digit is left in front
-      of it. The number of places moved is the power of ten: moves to the left give a positive power,
-      moves to the right a negative one.
+      Move the decimal point until one non-zero digit is in front of it. The number of places is the power of
+      ten: positive when the point moves to the left, negative when it moves to the right.
     </p>
     <pre><code>scientific    a × 10ⁿ, 1 ≤ |a| &lt; 10
 E notation    aEn (6.022E23 means 6.022 × 10²³)
@@ -26,15 +25,13 @@ engineering   a × 10ⁿ, n a multiple of 3, 1 ≤ |a| &lt; 1000</code></pre>
 
     <h2>Exact digits</h2>
     <p>
-      The converter works on the digits as text, so long numbers keep every digit and 0.1 stays 0.1. The
-      trailing zeros you type after a decimal point are kept, because they are significant: 3.00e8 stays
-      3.00 × 10⁸. Enter a number of significant figures to round the result.
+      Long numbers keep every digit. Zeros you type at the end of a decimal are kept, because they are
+      significant: 3.00e8 stays 3.00 × 10⁸. Enter a number of significant figures to round the result.
     </p>
 
     <h2>Limits</h2>
     <p>
-      The animation draws numbers of up to 40 digits. Longer numbers convert, but are shown in notation
-      only. Exponents up to ±100,000 are accepted.
+      Numbers of more than 40 digits convert without the animation. Exponents can be up to ±100,000.
     </p>
   </Fragment>
 </ToolLayout>

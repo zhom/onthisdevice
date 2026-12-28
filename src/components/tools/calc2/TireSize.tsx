@@ -132,7 +132,7 @@ export default function TireSize() {
               `difference = ${num(B!.diameter)} ÷ ${num(A!.diameter)} − 1 = ${num(diff / 100)}`,
               `true speed = shown × new ÷ current = ${num(speed!)} × ${num(B!.diameter)} ÷ ${num(A!.diameter)} = ${num(shownTrue)} ${su}`,
             ]}
-            caption="Sizes are the nominal figures on the sidewall; a real tire varies by a few millimetres with brand, wear and pressure."
+            caption="Sizes are the nominal figures on the sidewall; a real tire varies by a few millimeters with brand, wear and pressure."
           />
         ) : null
       }

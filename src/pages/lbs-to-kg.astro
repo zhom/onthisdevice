@@ -6,25 +6,22 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
 <ToolLayout slug="lbs-to-kg">
   <UnitsLifePairConverter client:load spec="lbs-to-kg" />
   <Fragment slot="explainer">
-    <h2>Multiply by 0.45359237</h2>
+    <h2>Pounds to kilograms formula</h2>
     <p>
-      To convert lbs to kg, multiply by the definition: one avoirdupois pound is exactly 0.45359237 kg.
-      Nobody measured that number. Six countries agreed it in 1959, and it has not changed.
+      Multiply pounds by 0.45359237. One pound is exactly 0.45359237 kg by an international agreement of 1959.
     </p>
     <p>
-      The mental shortcut is to halve: 150 lb is about 75 kg. That is 10% high. Halve, then subtract a
-      tenth: 75 minus 7.5 is 67.5, against a true 68.04. Close enough for a suitcase.
-    </p>
-
-    <h2>Entering stone and pounds</h2>
-    <p>
-      British weights are two numbers. Type <code>11 st 4 lb</code> and the page reads 158 lb and
-      converts it to 71.67 kg. You can also type plain pounds or decimal stone, and the page shows which
-      reading it used. The stone-and-pounds readout below the result repeats your entry, so you can see
-      a transposed digit at once.
+      In your head, halve the pounds and subtract a tenth: 150 lb is 75 minus 7.5, or 67.5 kg. The exact
+      result is 68.04 kg.
     </p>
 
-    <h2>Reference points</h2>
+    <h2>Stone and pounds</h2>
+    <p>
+      You can type <code>11 st 4 lb</code>. The page reads it as 158 lb and converts it to 71.67 kg. Plain
+      pounds and decimal stone also work.
+    </p>
+
+    <h2>Common body weights</h2>
     <table>
       <thead>
         <tr><th scope="col">Pounds</th><th scope="col">Kilograms</th><th scope="col">Stone and pounds</th></tr>
@@ -41,26 +38,23 @@ import UnitsLifePairConverter from '@/components/tools/units/UnitsLifePairConver
       </tbody>
     </table>
 
-    <h2>Medicine runs on kilograms</h2>
+    <h2>Medical use</h2>
     <p>
-      Paediatric and anaesthetic dosing is per kilogram, so hospitals record weight in kilograms, also in
-      countries that use pounds. A pound figure converted and rounded before dosing is a known source of
-      error. The standard fix is to weigh in kilograms directly. For a medical form, use the unconverted
-      measurement where you can.
+      Pediatric and anesthetic doses are per kilogram, and a pound figure converted and rounded before dosing
+      is a known source of error. For a medical form, use the kilograms from the scale where you can.
     </p>
 
-    <h2>Baggage, shipping and the tonne</h2>
+    <h2>Bags and freight</h2>
     <p>
-      A 50 lb US baggage limit is 22.68 kg, slightly under the 23 kg used almost everywhere else. For
-      freight, a metric tonne is 1,000 kg (2,204.6 lb), a US short ton is 2,000 lb (907.18 kg) and a UK
-      long ton is 2,240 lb (1,016.05 kg). The three units differ by up to 12%, so always check which ton
-      a quote means.
+      A 50 lb US baggage limit is 22.68 kg, slightly under the 23 kg used by many other airlines. A metric ton
+      is 1,000 kg (2,204.6 lb), a US short ton is 2,000 lb (907.18 kg) and a UK long ton is 2,240 lb (1,016.05
+      kg).
     </p>
 
-    <h2>Not the troy pound</h2>
+    <h2>Troy pounds</h2>
     <p>
-      Precious metals use troy weight, where a pound is 12 troy ounces and 373.24 g, not 453.59 g. If
-      your figure came from a bullion dealer, this page is the wrong tool.
+      Precious metals use the troy pound of 12 troy ounces, or 373.24 g. This page uses the ordinary pound of
+      453.59 g.
     </p>
   </Fragment>
 </ToolLayout>

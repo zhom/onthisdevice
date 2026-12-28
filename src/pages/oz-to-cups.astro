@@ -6,28 +6,19 @@ import UnitsLifeKitchenConverter from '@/components/tools/units/UnitsLifeKitchen
 <ToolLayout slug="oz-to-cups">
   <UnitsLifeKitchenConverter client:load mode="oz-to-cups" />
   <Fragment slot="explainer">
-    <h2>&quot;Ounces&quot; means two different things</h2>
+    <h2>Fluid ounces or weight ounces</h2>
     <p>
-      For oz to cups, the answer depends on what your recipe means, so this page gives both answers at
-      once.
+      The answer depends on which ounce your recipe means, so this page gives both.
     </p>
     <ul>
-      <li>
-        Fluid ounces measure volume. Eight of them make one US cup, by definition. Milk, water, stock,
-        juice and oil in American recipes are almost always fluid ounces.
-      </li>
-      <li>
-        Weight ounces measure mass: 28.35 g each. Flour, sugar, butter, chocolate and cheese in British
-        and professional recipes are weight ounces, and the number of cups depends on the ingredient.
-      </li>
+      <li>Fluid ounces are a volume. Eight of them make one US cup. American recipes use them for milk, water, stock, juice and oil.</li>
+      <li>Weight ounces are 28.35 g each. Recipes use them for flour, sugar, butter, chocolate and cheese, and the number of cups depends on the ingredient.</li>
     </ul>
     <p>
-      Eight ounces of water is a cup both ways, because for water the two readings are almost the same.
-      Eight ounces of flour is one cup by volume and almost two by weight. The water case causes all
-      the confusion.
+      Eight ounces of water is about one cup both ways. Eight ounces of flour by weight is almost two cups.
     </p>
 
-    <h2>How to tell which your recipe means</h2>
+    <h2>Which ounce the recipe means</h2>
     <table>
       <thead>
         <tr><th scope="col">Clue</th><th scope="col">Almost certainly</th></tr>
@@ -42,34 +33,29 @@ import UnitsLifeKitchenConverter from '@/components/tools/units/UnitsLifeKitchen
       </tbody>
     </table>
 
-    <h2>The eight-ounce cup, and where it breaks</h2>
+    <h2>When a cup is not 8 ounces</h2>
     <p>
-      "A cup is 8 ounces" is true for US fluid ounces and a US customary cup, and false for all others.
-      A metric cup is 8.45 US fluid ounces. An imperial cup is 10 imperial fluid ounces. An 8 oz block
-      of cream cheese is a weight, and it is about a cup only because cream cheese has about the density
-      of water. That is a coincidence, not a rule.
+      A US cup is 8 US fluid ounces. A metric cup is 8.45 US fluid ounces, and an imperial cup is 10 imperial
+      fluid ounces.
     </p>
 
-    <h2>Cans, cartons and the &quot;oz&quot; on the label</h2>
+    <h2>Ounces on cans and cartons</h2>
     <p>
-      US packaging uses both. A 15 oz can of beans is a weight (425 g). A 12 fl oz can of soda is a
-      volume (355 mL). A 14 fl oz can of coconut milk is a volume, and a 14 oz can of condensed milk is
-      a weight. The letters "fl" are the only difference, and they are printed small.
+      A label with "fl oz" gives a volume, and a label with "oz" gives a weight. A 12 fl oz can of soda is 355
+      mL. A 15 oz can of beans is 425 g.
     </p>
 
-    <h2>The coffee cup is not a cup</h2>
+    <h2>Coffee maker cups</h2>
     <p>
-      Drip coffee makers measure in 5 fl oz "cups", a convention from the size of a teacup. So a
-      twelve-cup carafe holds 60 fl oz: seven and a half real cups, or 1.77 litres. Coffee scoops are
-      also their own unit, usually 2 tablespoons.
+      Drip coffee makers often count 5 fl oz as a cup. A twelve-cup carafe then holds 60 fl oz, which is seven
+      and a half US cups or 1.77 liters.
     </p>
 
-    <h2>What this page computes</h2>
+    <h2>How the page calculates</h2>
     <p>
-      For the volume reading, ounces are multiplied by 29.5735 mL and divided by your chosen cup
-      size. For the weight reading, ounces are multiplied by 28.349523125 g and divided by the grams
-      per cup of the ingredient you selected. The working panel shows both calculations with your
-      numbers, so you can see which assumption gave which answer.
+      As a volume, ounces are multiplied by 29.5735 mL and divided by your cup size. As a weight, ounces are
+      multiplied by 28.349523125 g and divided by the grams per cup of the ingredient. The working panel shows
+      both with your numbers.
     </p>
   </Fragment>
 </ToolLayout>

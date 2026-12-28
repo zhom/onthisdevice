@@ -356,7 +356,7 @@ function TransformPlane({ m }: { m: Mat }) {
 
 function planeSummary(m: Mat): string {
   const d = det(m)
-  return `The grid and the unit square move to where A sends them, then back. Ink arrow: A sends (1, 0) to (${fmt(m[0]![0]!, 4)}, ${fmt(m[1]![0]!, 4)}). Grey arrow: (0, 1) to (${fmt(m[0]![1]!, 4)}, ${fmt(m[1]![1]!, 4)}). The hatched area is |det A| = ${fmt(Math.abs(d), 6)}${d < 0 ? '; det A is negative, so the square is flipped' : d === 0 ? '; det A is 0, so the square is squashed flat' : ''}.`
+  return `The grid and the unit square move to where A sends them, then back. Ink arrow: A sends (1, 0) to (${fmt(m[0]![0]!, 4)}, ${fmt(m[1]![0]!, 4)}). Gray arrow: (0, 1) to (${fmt(m[0]![1]!, 4)}, ${fmt(m[1]![1]!, 4)}). The hatched area is |det A| = ${fmt(Math.abs(d), 6)}${d < 0 ? '; det A is negative, so the square is flipped' : d === 0 ? '; det A is 0, so the square is squashed flat' : ''}.`
 }
 
 function drawPlane(ctx: CanvasRenderingContext2D, w: number, h: number, m: Mat, s: number, ink: Ink) {

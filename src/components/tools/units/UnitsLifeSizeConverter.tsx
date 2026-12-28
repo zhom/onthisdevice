@@ -127,7 +127,7 @@ function ShoeConverter() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="cm">Foot length in centimetres (best)</SelectItem>
+                <SelectItem value="cm">Foot length in centimeters (best)</SelectItem>
                 <SelectItem value="in">Foot length in inches</SelectItem>
                 <SelectItem value="us">US size</SelectItem>
                 <SelectItem value="uk">UK size</SelectItem>
@@ -172,7 +172,7 @@ function ShoeConverter() {
               <ResultStat label="US" value={match.us} emphasis />
               <ResultStat label="UK" value={match.uk} emphasis />
               <ResultStat label="EU" value={match.eu} emphasis />
-              <ResultStat label="Japan (cm)" value={`${match.cm}`} hint={`Japanese sizes are the foot length in centimetres. Mondopoint is the same in millimetres: ${Math.round(match.cm * 10)}.`} emphasis />
+              <ResultStat label="Japan (cm)" value={`${match.cm}`} hint={`Japanese sizes are the foot length in centimeters. Mondopoint is the same in millimeters: ${Math.round(match.cm * 10)}.`} emphasis />
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <ResultStat
@@ -344,7 +344,7 @@ function ClothingConverter() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="cm">Centimetres</SelectItem>
+                <SelectItem value="cm">Centimeters</SelectItem>
                 <SelectItem value="in">Inches</SelectItem>
               </SelectContent>
             </Select>
@@ -379,7 +379,7 @@ function ClothingConverter() {
               <ResultStat
                 label="Chart measurements"
                 value={`${womenMatch.bust}/${womenMatch.waist}/${womenMatch.hip}`}
-                hint="Bust / waist / hip in centimetres for this row."
+                hint="Bust / waist / hip in centimeters for this row."
               />
             </div>
             <CopyButton
@@ -426,7 +426,7 @@ function ClothingConverter() {
       </div>
 
       {group === 'women' ? (
-        <ToolPanel title="Women's clothing size chart" description="US, UK, EU, French, Italian and Japanese labels against body measurements in centimetres.">
+        <ToolPanel title="Women's clothing size chart" description="US, UK, EU, French, Italian and Japanese labels against body measurements in centimeters.">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -465,7 +465,7 @@ function ClothingConverter() {
       ) : null}
 
       {group === 'men' ? (
-        <ToolPanel title="Men's clothing size chart" description="Letter sizes against chest, waist and collar in centimetres.">
+        <ToolPanel title="Men's clothing size chart" description="Letter sizes against chest, waist and collar in centimeters.">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -496,7 +496,7 @@ function ClothingConverter() {
       ) : null}
 
       {group === 'jeans' ? (
-        <ToolPanel title="Jeans waist chart" description="Inch waist, centimetres, European men's numbering and US/UK women's equivalents.">
+        <ToolPanel title="Jeans waist chart" description="Inch waist, centimeters, European men's numbering and US/UK women's equivalents.">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -673,7 +673,7 @@ function RingConverter() {
           </div>
           <p className="text-sm text-muted-foreground">
             Your screen is showing about{' '}
-            <strong className="text-foreground">{round1(pxPerMm)} pixels per millimetre</strong>.
+            <strong className="text-foreground">{round1(pxPerMm)} pixels per millimeter</strong>.
           </p>
         </div>
 

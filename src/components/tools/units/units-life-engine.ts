@@ -51,10 +51,10 @@ export interface UnitDef {
 }
 
 export const UNITS: Record<UnitId, UnitDef> = {
-  mm: { id: 'mm', name: 'millimetre', plural: 'millimetres', symbol: 'mm', quantity: 'length', factor: '0.001' },
-  cm: { id: 'cm', name: 'centimetre', plural: 'centimetres', symbol: 'cm', quantity: 'length', factor: '0.01' },
-  m: { id: 'm', name: 'metre', plural: 'metres', symbol: 'm', quantity: 'length', factor: '1' },
-  km: { id: 'km', name: 'kilometre', plural: 'kilometres', symbol: 'km', quantity: 'length', factor: '1000' },
+  mm: { id: 'mm', name: 'millimeter', plural: 'millimeters', symbol: 'mm', quantity: 'length', factor: '0.001' },
+  cm: { id: 'cm', name: 'centimeter', plural: 'centimeters', symbol: 'cm', quantity: 'length', factor: '0.01' },
+  m: { id: 'm', name: 'meter', plural: 'meters', symbol: 'm', quantity: 'length', factor: '1' },
+  km: { id: 'km', name: 'kilometer', plural: 'kilometers', symbol: 'km', quantity: 'length', factor: '1000' },
   in: { id: 'in', name: 'inch', plural: 'inches', symbol: 'in', quantity: 'length', factor: '0.0254' },
   ft: { id: 'ft', name: 'foot', plural: 'feet', symbol: 'ft', quantity: 'length', factor: '0.3048' },
   yd: { id: 'yd', name: 'yard', plural: 'yards', symbol: 'yd', quantity: 'length', factor: '0.9144' },

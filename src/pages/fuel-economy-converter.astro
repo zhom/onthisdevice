@@ -8,36 +8,33 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
   <Fragment slot="explainer">
     <h2>How to convert fuel economy</h2>
     <ol>
-      <li>Type your figure into either field. The tool handles the reciprocal relation, so you do not need to remember the direction of the division.</li>
-      <li>Pick the units, and read the group labels: the first group counts fuel per distance (lower is better) and the second counts distance per fuel (higher is better).</li>
-      <li>Check the formula panel. It shows a division, not a multiplication, which is why this conversion causes errors.</li>
+      <li>Type your figure into either field.</li>
+      <li>Pick the units. For fuel per distance (L/100 km), lower is better. For distance per fuel (mpg, km/L), higher is better.</li>
+      <li>The formula panel shows the calculation with your number.</li>
     </ol>
 
-    <h2>Why this conversion is not a multiplication</h2>
+    <h2>mpg to L/100 km formula</h2>
     <p>
-      Miles per gallon and litres per 100 km measure the same thing in opposite directions. One is distance
-      divided by fuel; the other is fuel divided by distance. The conversion takes a reciprocal:
+      Miles per gallon is distance divided by fuel and L/100 km is fuel divided by distance, so you divide a
+      constant by your figure:
     </p>
     <p>
       <strong>L/100 km = 235.214583 ÷ mpg (US)</strong>, and <strong>mpg (US) = 235.214583 ÷
       L/100 km</strong>.
     </p>
     <p>
-      For imperial gallons the constant is 282.480936. Both constants come from exact definitions:
-      3.785411784 L per US gallon and 1.609344 km per mile, so 100 × 3.785411784 ÷ 1.609344 = 235.214583.
+      For imperial gallons the constant is 282.480936.
     </p>
     <p>
-      As a result, improvements are not linear. From 15 to 20 mpg saves 1.67 gallons per 100 miles; from 40 to
-      45 mpg saves only 0.28 gallons over the same distance. Replacing the least efficient vehicle in a fleet
-      saves much more fuel than a small improvement to an efficient one. The L/100 km scale shows this
-      clearly; mpg hides it.
+      The same step in mpg saves less fuel at higher values. From 15 to 20 mpg saves 1.67 gallons per 100
+      miles, and from 40 to 45 mpg saves 0.28 gallons.
     </p>
 
-    <h2>US mpg and UK mpg are different numbers</h2>
+    <h2>US mpg and UK mpg</h2>
     <p>
-      The imperial gallon is 4.54609 litres; the US gallon is 3.785411784. The UK gallon is 20 % larger, so the
-      same car gets about 20 % more miles per gallon in UK figures. A car advertised at 40 mpg in Britain is a
-      33 mpg car in America. Both figures are correct; they use different gallons.
+      The imperial gallon (4.54609 liters) is 20% larger than the US gallon (3.785411784 liters), so the same
+      car gets about 20% more miles per gallon in UK figures. A car advertised at 40 mpg in Britain is a 33
+      mpg car in the US.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -57,31 +54,26 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
       </table>
     </div>
 
-    <h2>What counts as good</h2>
+    <h2>Good and bad fuel economy</h2>
     <ul>
-      <li>Under 5 L/100 km (over 47 US mpg): excellent; small diesels and full hybrids.</li>
-      <li>5 to 8 L/100 km: typical for a modern petrol family car driven sensibly.</li>
-      <li>8 to 12 L/100 km: larger petrol cars, SUVs, or mostly short urban trips.</li>
-      <li>Over 12 L/100 km (under 20 US mpg): high consumption; big engines, towing, or heavy city driving.</li>
+      <li>Under 5 L/100 km (over 47 US mpg): small diesels and full hybrids.</li>
+      <li>5 to 8 L/100 km: a modern gasoline family car.</li>
+      <li>8 to 12 L/100 km: larger cars, SUVs, or mostly short city trips.</li>
+      <li>Over 12 L/100 km (under 20 US mpg): big engines, towing, or heavy city driving.</li>
     </ul>
     <p>
-      Manufacturer figures come from standardised test cycles (WLTP in Europe, EPA in the US), and real-world
-      consumption is usually 10 to 25 % higher. To know your own number, fill the tank, reset the trip meter,
-      and divide at the next fill.
+      Manufacturer figures come from standard test cycles (WLTP in Europe, EPA in the US), and real
+      consumption is usually 10 to 25% higher. To measure your own, fill the tank, reset the trip meter, and
+      divide at the next fill.
     </p>
 
-    <h2>Electric cars and the kWh option</h2>
+    <h2>Electric cars</h2>
     <p>
-      Electric vehicles are rated in kWh per 100 km, or in miles per kWh in the US. This fuel economy converter
-      has a kWh/100 km unit that maps onto the fuel scale with the EPA equivalence of about 33.7 kWh per US
-      gallon of petrol, about 8.9 kWh per litre. You can then put an EV and a petrol car on the same axis for
-      an energy comparison.
+      The kWh/100 km unit uses the EPA equivalence of about 33.7 kWh per US gallon of gasoline, or 8.9 kWh per
+      liter. An EV that uses 18 kWh/100 km uses the energy of two liters of gasoline per 100 km.
     </p>
     <p>
-      Use it only as an energy comparison, not a fuel comparison. An EV that uses 18 kWh/100 km is not "doing
-      2 L/100 km" in a physical sense. It uses the energy of two litres of petrol, and an internal combustion
-      engine loses most of that energy as heat. For running costs, compare the price of a kWh with the price
-      of a litre directly.
+      This compares energy, not cost. For running costs, compare the price of a kWh with the price of a liter.
     </p>
   </Fragment>
 </ToolLayout>

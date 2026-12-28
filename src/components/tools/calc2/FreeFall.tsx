@@ -79,7 +79,7 @@ export default function FreeFall() {
   })
 
   const summary = fall
-    ? `Dropped from rest, the body falls ${dec(L(fall.h), 2)} ${lu} in ${dec(fall.t, 3)} s and hits the ground at ${dec(fall.v, 2)} m/s (${dec(fall.v * 3.6, 1)} km/h). The grey dots mark where it was every ${fmt(step, 3)} s: the gaps grow because it keeps speeding up. Drawn to scale against the height.`
+    ? `Dropped from rest, the body falls ${dec(L(fall.h), 2)} ${lu} in ${dec(fall.t, 3)} s and hits the ground at ${dec(fall.v, 2)} m/s (${dec(fall.v * 3.6, 1)} km/h). The gray dots mark where it was every ${fmt(step, 3)} s: the gaps grow because it keeps speeding up. Drawn to scale against the height.`
     : 'Enter a height or a time to see the fall.'
 
   const working = fall

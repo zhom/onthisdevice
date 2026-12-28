@@ -7,10 +7,10 @@ import MeanMedianMode from '@/components/tools/calc2/MeanMedianMode.tsx'
   <MeanMedianMode client:load />
 
   <Fragment slot="explainer">
-    <h2>How the mean, median and mode calculator works</h2>
+    <h2>Mean, median, mode and range</h2>
     <p>
-      Paste or type a list of numbers. The mean, median and mode calculator sorts them, then finds the
-      three averages, the range, the count and the sum.
+      Paste or type a list of numbers. The mean, median and mode calculator sorts them and finds the three
+      averages, the range, the count and the sum.
     </p>
     <pre><code>mean    sum of the values ÷ how many there are
 median  the middle value when sorted; for an even count, the mean of the two middle values
@@ -26,9 +26,9 @@ range   largest − smallest</code></pre>
 
     <h2>Which average to use</h2>
     <p>
-      The mean uses every value, so one large value pulls it up: 42 lifts the mean above the median here.
-      The median ignores how far the extreme values are, so it suits incomes and house prices. The mode
-      suits categories and counts, such as the most common shoe size.
+      The mean uses every value, so one large value pulls it up. The median suits incomes and house prices,
+      because extreme values do not move it. The mode suits categories and counts, such as the most common
+      shoe size.
     </p>
 
     <h2>Limits</h2>

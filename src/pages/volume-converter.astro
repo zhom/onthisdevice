@@ -8,15 +8,14 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
   <Fragment slot="explainer">
     <h2>How to convert a volume</h2>
     <ol>
-      <li>Type into either field. The volume converter works in both directions, so litres to gallons and gallons to litres use the same control.</li>
-      <li>Choose the units carefully where a US and an imperial version both exist. The list puts them in separate groups and labels each symbol, for example "gal (US)" and "gal (UK)".</li>
-      <li>Use the chart below for a range of values, for example to scale a tank, a batch or a recipe.</li>
+      <li>Type a number into either field.</li>
+      <li>Choose the units. US and imperial units are in separate groups, such as "gal (US)" and "gal (UK)".</li>
+      <li>The chart below the converter lists a range of values.</li>
     </ol>
 
-    <h2>US and imperial units are not the same</h2>
+    <h2>US and imperial volumes</h2>
     <p>
-      This causes more wrong volume conversions than anything else. The US and UK use the same names for
-      different sizes:
+      The US and the UK use the same names for different sizes:
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -24,33 +23,28 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
           <tr><th>Unit</th><th>US</th><th>Imperial (UK)</th><th>Difference</th></tr>
         </thead>
         <tbody>
-          <tr><td>Gallon</td><td>3.785 L</td><td>4.546 L</td><td>UK is 20 % larger</td></tr>
-          <tr><td>Quart</td><td>0.946 L</td><td>1.137 L</td><td>UK is 20 % larger</td></tr>
-          <tr><td>Pint</td><td>473 mL</td><td>568 mL</td><td>UK is 20 % larger</td></tr>
-          <tr><td>Fluid ounce</td><td>29.57 mL</td><td>28.41 mL</td><td>US is 4 % larger</td></tr>
+          <tr><td>Gallon</td><td>3.785 L</td><td>4.546 L</td><td>UK is 20% larger</td></tr>
+          <tr><td>Quart</td><td>0.946 L</td><td>1.137 L</td><td>UK is 20% larger</td></tr>
+          <tr><td>Pint</td><td>473 mL</td><td>568 mL</td><td>UK is 20% larger</td></tr>
+          <tr><td>Fluid ounce</td><td>29.57 mL</td><td>28.41 mL</td><td>US is 4% larger</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      The fluid ounce is the other way round because a US pint is 16 fl oz and an imperial pint is 20. So a
-      British pint of beer is about 95 mL bigger than an American one, although a British fluid ounce is the
-      smaller unit.
+      A US pint is 16 fl oz and an imperial pint is 20, so a British pint is about 95 mL bigger although the
+      British fluid ounce is smaller.
     </p>
 
-    <h2>Which factors are exact</h2>
+    <h2>Exact factors</h2>
     <p>
-      The imperial gallon is defined as exactly 4.54609 litres. The US liquid gallon is defined as exactly 231
-      cubic inches, and the inch is exactly 25.4 mm, so it is exactly 3.785411784 litres. The other units in
-      each system divide from its gallon without rounding: quarts are quarters, pints are eighths, and US
-      fluid ounces are 128ths.
+      The imperial gallon is exactly 4.54609 liters and the US gallon exactly 231 cubic inches, or 3.785411784
+      liters. In both systems a quart is a quarter of a gallon and a pint is an eighth.
     </p>
     <p>
-      The litre is exactly one cubic decimetre, so 1 mL and 1 cm³ are the same volume, and engine displacement
-      can be given in cc or litres. The oil barrel is exactly 42 US gallons, a figure from the 19th-century
-      Pennsylvania oil trade, now fixed by convention and not by any physical barrel.
+      A liter is one cubic decimeter, so 1 mL is 1 cm³. An oil barrel is 42 US gallons.
     </p>
 
-    <h2>Everyday container volumes</h2>
+    <h2>Common container sizes</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -68,12 +62,11 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
       </table>
     </div>
 
-    <h2>When you need weight instead of volume</h2>
+    <h2>Volume to weight</h2>
     <p>
-      Volume and weight are interchangeable only for water, where one litre weighs one kilogram by design. For
-      other substances the answer depends on density: a litre of vegetable oil is about 918 g, a litre of honey
-      about 1.44 kg. To convert a recipe from cups to grams, use the cooking converter, which has a density
-      table for common baking ingredients.
+      One liter of water weighs about one kilogram. Other liquids differ: a liter of vegetable oil is about
+      918 g and a liter of honey about 1.44 kg. For recipes, use the <a href="/cooking-converter">cooking
+      converter</a>.
     </p>
   </Fragment>
 </ToolLayout>

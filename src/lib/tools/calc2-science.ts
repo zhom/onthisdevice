@@ -147,7 +147,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'When is air resistance important?',
-        a: 'For falls of more than a few metres, or for light objects. A dropped ball is close to the calculated values for the first second or two.',
+        a: 'For falls of more than a few meters, or for light objects. A dropped ball is close to the calculated values for the first second or two.',
       },
     ],
     related: ['projectile-motion-calculator', 'kinetic-energy-calculator', 'pendulum-calculator', 'speed-converter'],
@@ -169,7 +169,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What units does the formula use?',
-        a: 'Mass in kilograms and speed in metres per second give joules. The calculator converts other units first and shows the energy in J, kJ, kWh and kcal.',
+        a: 'Mass in kilograms and speed in meters per second give joules. The calculator converts other units first and shows the energy in J, kJ, kWh and kcal.',
       },
       {
         q: 'How much energy does a car at motorway speed have?',
@@ -218,14 +218,14 @@ export const tools: Tool[] = [
     title: 'Ideal Gas Law Calculator',
     h1: 'Ideal gas law calculator',
     description:
-      'Ideal gas law calculator: solve PV = nRT for pressure, volume, moles or temperature in kPa, atm, psi, litres and °C, with a box of moving particles.',
+      'Ideal gas law calculator: solve PV = nRT for pressure, volume, moles or temperature in kPa, atm, psi, liters and °C, with a box of moving particles.',
     keywords: ['pv=nrt calculator', 'gas pressure calculator', 'molar volume', 'gas constant', 'boyles law', 'charles law'],
     category: 'science',
     icon: 'Wind',
     faqs: [
       {
         q: 'What value of R does the calculator use?',
-        a: 'R = 8.314462618 J/(mol·K), the exact value since the 2019 SI. The calculator converts every unit to pascals, cubic metres and kelvin first.',
+        a: 'R = 8.314462618 J/(mol·K), the exact value since the 2019 SI. The calculator converts every unit to pascals, cubic meters and kelvin first.',
       },
       {
         q: 'Why must the temperature be in kelvin?',
@@ -297,7 +297,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is specific gravity?',
-        a: 'The density of a material divided by the density of water. Aluminium at 2,700 kg/m³ has a specific gravity of 2.7.',
+        a: 'The density of a material divided by the density of water. Aluminum at 2,700 kg/m³ has a specific gravity of 2.7.',
       },
     ],
     related: ['volume-calculator', 'weight-converter', 'volume-converter', 'molar-mass-calculator', 'ideal-gas-law-calculator'],
@@ -315,11 +315,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is molarity?',
-        a: 'The number of moles of solute in one litre of solution, in mol/L, written M. A 1 M sodium chloride solution has 58.44 g of NaCl in each litre.',
+        a: 'The number of moles of solute in one liter of solution, in mol/L, written M. A 1 M sodium chloride solution has 58.44 g of NaCl in each liter.',
       },
       {
         q: 'How many grams do I need for a solution?',
-        a: 'Multiply the molarity by the volume in litres and by the molar mass. For 250 mL of 0.5 M NaCl: 0.5 × 0.25 × 58.44 = 7.31 g.',
+        a: 'Multiply the molarity by the volume in liters and by the molar mass. For 250 mL of 0.5 M NaCl: 0.5 × 0.25 × 58.44 = 7.31 g.',
       },
       {
         q: 'How does dilution work?',

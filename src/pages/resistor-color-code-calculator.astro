@@ -9,21 +9,20 @@ import ResistorColorCode from '@/components/tools/calc2/ResistorColorCode.tsx'
   <Fragment slot="explainer">
     <h2>How to read a resistor color code</h2>
     <p>
-      Hold the resistor so that the bands are closer to the left end. Read the digit bands from the left,
-      then multiply by the multiplier band. The last band gives the tolerance, and on a 6 band resistor
-      the band after it gives the temperature coefficient. The resistor color code calculator does this
-      for 4, 5 and 6 band resistors, and works backwards from a value to its bands.
+      Hold the resistor so that the bands are closer to the left end. Read the digit bands from the left, then
+      multiply by the multiplier band. The next band gives the tolerance, and a sixth band gives the
+      temperature coefficient. The calculator also works backward from a value to its bands.
     </p>
     <pre><code>4 bands:  digit digit multiplier tolerance
 5 bands:  digit digit digit multiplier tolerance
 6 bands:  digit digit digit multiplier tolerance tempco
 R = digits × 10^multiplier</code></pre>
 
-    <h2>The colour table (IEC 60062)</h2>
+    <h2>Resistor color code table (IEC 60062)</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
-          <tr><th>Colour</th><th>Digit</th><th>Multiplier</th><th>Tolerance</th><th>Tempco</th></tr>
+          <tr><th>Color</th><th>Digit</th><th>Multiplier</th><th>Tolerance</th><th>Tempco</th></tr>
         </thead>
         <tbody class="tabular-nums">
           <tr><td>Black</td><td>0</td><td>× 1</td><td></td><td>250 ppm/K</td></tr>
@@ -34,7 +33,7 @@ R = digits × 10^multiplier</code></pre>
           <tr><td>Green</td><td>5</td><td>× 100k</td><td>±0.5%</td><td>20 ppm/K</td></tr>
           <tr><td>Blue</td><td>6</td><td>× 1M</td><td>±0.25%</td><td>10 ppm/K</td></tr>
           <tr><td>Violet</td><td>7</td><td>× 10M</td><td>±0.1%</td><td>5 ppm/K</td></tr>
-          <tr><td>Grey</td><td>8</td><td>× 100M</td><td>±0.01%</td><td>1 ppm/K</td></tr>
+          <tr><td>Gray</td><td>8</td><td>× 100M</td><td>±0.01%</td><td>1 ppm/K</td></tr>
           <tr><td>White</td><td>9</td><td>× 1G</td><td></td><td></td></tr>
           <tr><td>Gold</td><td></td><td>× 0.1</td><td>±5%</td><td></td></tr>
           <tr><td>Silver</td><td></td><td>× 0.01</td><td>±10%</td><td></td></tr>
@@ -54,9 +53,9 @@ R = digits × 10^multiplier</code></pre>
 
     <h2>Limits</h2>
     <ul>
-      <li>Band colours fade with heat and age. Red and orange, and brown and red, are easy to confuse; measure with a meter when in doubt.</li>
-      <li>On 4 bands a value has two significant digits. 4.75 kΩ needs a 5 band resistor.</li>
-      <li>Surface-mount resistors use printed number codes, not colour bands.</li>
+      <li>Band colors fade with heat and age. Red and orange, and brown and red, are easy to confuse. Measure with a meter when in doubt.</li>
+      <li>Four bands give two significant digits. 4.75 kΩ needs a 5 band resistor.</li>
+      <li>Surface-mount resistors use printed number codes.</li>
     </ul>
   </Fragment>
 </ToolLayout>

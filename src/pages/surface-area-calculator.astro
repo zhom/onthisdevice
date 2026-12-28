@@ -7,10 +7,10 @@ import Solids from '@/components/tools/calc2/Solids.tsx'
   <Solids client:load measure="surface" />
 
   <Fragment slot="explainer">
-    <h2>How the surface area calculator works</h2>
+    <h2>Surface area formulas</h2>
     <p>
-      The surface area calculator adds up the area of every face of the shape. It lists each part (bases,
-      sides, the curved surface) and shows the shape unfolding into its net.
+      Pick a shape and enter its dimensions. The surface area calculator lists the area of each part and shows
+      the shape unfolded into its net.
     </p>
     <pre><code>cube                A = 6a²
 box                 A = 2(lw + lh + wh)
@@ -30,8 +30,8 @@ triangular prism    A = 2T + (a + b + c) × length</code></pre>
 
     <h2>Limits</h2>
     <p>
-      A sphere has no flat net; its area equals four circles of the same radius, and the animation shows
-      those. The results are for ideal shapes; for paint or wrapping, add 10 to 15% for overlaps and waste.
+      A sphere has no flat net. Its area equals four circles of the same radius, and the animation shows
+      those. For paint or wrapping, add 10 to 15% for overlaps and waste.
     </p>
   </Fragment>
 </ToolLayout>

@@ -93,7 +93,7 @@ const MODES: Record<KitchenMode, ModeConfig> = {
   },
   'ml-to-cups': {
     inputUnit: 'ml',
-    inputLabel: 'Millilitres',
+    inputLabel: 'Milliliters',
     placeholder: '500',
     defaultValue: '500',
     needsIngredient: false,
@@ -303,7 +303,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
         stats.push(
           { label: 'Grams', value: `${num(result.massG, 1)} g`, hint: 'The number to punch into your scale.' },
           { label: 'Ounces (weight)', value: `${num(result.oz, 2)} oz`, hint: 'For scales set to imperial.' },
-          { label: 'Millilitres', value: `${num(result.volumeMl, 0)} mL`, hint: `Using the ${CUP_STANDARDS[cupStandard].label}.` },
+          { label: 'Milliliters', value: `${num(result.volumeMl, 0)} mL`, hint: `Using the ${CUP_STANDARDS[cupStandard].label}.` },
           { label: 'Tablespoons', value: `${num(result.tbsp, 1)} tbsp`, hint: 'Handy when you are short one cup measure.' },
           { label: 'Teaspoons', value: `${num(result.tsp, 0)} tsp`, hint: 'Three teaspoons per US tablespoon.' },
           { label: 'Pounds', value: `${num(result.lb, 3)} lb`, hint: 'For bulk baking.' },
@@ -324,7 +324,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
       case 'oz-to-cups':
         stats.push(
           { label: 'Tablespoons', value: `${num(result.tbsp, 1)} tbsp`, hint: 'By weight, using the selected ingredient.' },
-          { label: 'Millilitres (by weight)', value: `${num(result.volumeMl, 0)} mL`, hint: 'The volume this weight occupies.' },
+          { label: 'Milliliters (by weight)', value: `${num(result.volumeMl, 0)} mL`, hint: 'The volume this weight occupies.' },
           { label: 'Grams', value: `${num(result.massG, 1)} g`, hint: 'One weight ounce is 28.35 g.' },
         )
         break
@@ -332,7 +332,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
         stats.push(
           { label: 'Cups', value: cupsText(result.cups), hint: `${num(cupMl / tbspMl, 2)} tablespoons make one cup at these standards.` },
           { label: 'Teaspoons', value: `${num(result.tsp, 1)} tsp`, hint: 'Three teaspoons per tablespoon.' },
-          { label: 'Millilitres', value: `${num(result.volumeMl, 1)} mL`, hint: `Using the ${SPOONS[spoonStandard].label}.` },
+          { label: 'Milliliters', value: `${num(result.volumeMl, 1)} mL`, hint: `Using the ${SPOONS[spoonStandard].label}.` },
           { label: 'US fluid ounces', value: `${num(result.flozUs, 2)} fl oz`, hint: 'Two US tablespoons per fluid ounce.' },
           { label: 'Grams', value: `${num(result.massG, 1)} g`, hint: `As ${ingredient.name.toLowerCase()}.` },
           { label: 'Sticks of butter', value: `${num(result.sticks, 2)} sticks`, hint: 'Only meaningful if you picked butter.' },
@@ -370,7 +370,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
         ]
       case 'ml-to-cups':
         return [
-          'cups = millilitres ÷ (millilitres per cup)',
+          'cups = milliliters ÷ (milliliters per cup)',
           `cups = ${num(amount, 1)} ÷ ${num(cupMl, 4)}`,
           `cups = ${num(result.cups, 3)}   (${CUP_STANDARDS[cupStandard].label})`,
         ]
@@ -457,7 +457,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
                 </SelectContent>
               </Select>
               <p className="text-sm text-muted-foreground">
-                Cups are not standardised. Picking the wrong one is a 5–20% error.
+                Cups are not standardized. Picking the wrong one is a 5–20% error.
               </p>
             </div>
           ) : null}
@@ -656,7 +656,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
       ) : null}
 
       {mode === 'ml-to-cups' ? (
-        <ToolPanel title="Millilitres to cups in every standard" description="One table, four different cups.">
+        <ToolPanel title="Milliliters to cups in every standard" description="One table, four different cups.">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -738,7 +738,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
                   <TableHead>Tablespoons</TableHead>
                   <TableHead>Cups</TableHead>
                   <TableHead>Teaspoons</TableHead>
-                  <TableHead>Millilitres</TableHead>
+                  <TableHead>Milliliters</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

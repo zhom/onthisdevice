@@ -8,22 +8,19 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
   <Fragment slot="explainer">
     <h2>How to convert an energy value</h2>
     <ol>
-      <li>Type into either field. Nutrition labels, electricity bills and physics homework use the same control.</li>
-      <li>Pick your units from the SI group, the nutrition and heat group, the electrical group, or the mechanical and atomic units.</li>
-      <li>The formula panel shows the exact factor with your number in it, so you can copy the working and not only the answer.</li>
+      <li>Type a number into either field.</li>
+      <li>Pick the two units: SI, food and heat, electrical, mechanical or atomic.</li>
+      <li>The formula panel shows the factor with your number in it.</li>
     </ol>
 
-    <h2>Calories, kilocalories and the capital C</h2>
+    <h2>Calories and kilocalories</h2>
     <p>
-      The word "calorie" has two meanings, and they differ by a factor of a thousand. The small calorie is
-      the energy needed to warm one gram of water by one degree Celsius: exactly 4.184 joules. The
-      kilocalorie is a thousand of those, and nutrition labels mean it when they print "Calories" with a
-      capital C.
+      A small calorie is exactly 4.184 joules, about the energy to warm one gram of water by one degree
+      Celsius. "Calories" on a food label are kilocalories, 1,000 times larger.
     </p>
     <p>
-      A 500-Calorie meal contains 500 kcal, which is 2,092 kJ, or 2,092,000 J. European labels usually
-      give both kJ and kcal; divide the kJ figure by 4.184 to get the number used in the US. As a rough
-      mental conversion, divide kJ by 4 and subtract 5 %.
+      A 500-Calorie meal is 500 kcal or 2,092 kJ. To go from kJ to kcal, divide by 4.184. In your head, divide
+      by 4 and subtract 5%.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -40,31 +37,27 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
       </table>
     </div>
 
-    <h2>Kilowatt-hours and the electricity bill</h2>
+    <h2>Kilowatt-hours</h2>
     <p>
-      A kilowatt-hour is one kilowatt used for one hour: 1,000 W × 3,600 s = 3,600,000 joules. Your meter
-      counts it and your tariff prices it. Power is a rate and energy is an amount, so a conversion between
-      them needs a time: a 2 kW heater that runs for three hours uses 6 kWh.
+      A kilowatt-hour is one kilowatt used for one hour, or 3,600,000 joules. Power needs a time to become
+      energy: a 2 kW heater that runs for three hours uses 6 kWh.
     </p>
     <p>
-      Useful reference points: 1 kWh is 3,412 BTU, 860 kcal, or 3.6 MJ. A typical UK home uses about
-      2,700 kWh of electricity a year; a US home uses about 10,500 kWh. An electric car uses about 15 to
-      20 kWh per 100 km.
+      1 kWh is 3,412 BTU, 860 kcal or 3.6 MJ. A typical UK home uses about 2,700 kWh of electricity a year and
+      a US home about 10,500 kWh. An electric car uses about 15 to 20 kWh per 100 km.
     </p>
 
-    <h2>BTU, therms and heating</h2>
+    <h2>BTU and therms</h2>
     <p>
-      US heating and air conditioning use British thermal units: the energy to raise one pound of water by
-      one degree Fahrenheit, which the international definition fixes at 1,055.05585262 J. Gas bills use
-      therms, which are exactly 100,000 BTU, or about 29.3 kWh.
+      A BTU is about the energy to warm one pound of water by one degree Fahrenheit. The international
+      definition is 1,055.05585262 J. Gas bills use therms of 100,000 BTU, or about 29.3 kWh.
     </p>
     <p>
-      To compare gas and electricity prices, convert therms. Gas at 1.20 per therm is 4.1 cents per kWh of
-      heat, and a typical electricity price is several times higher. This is the economic case for heat
-      pumps, which move three or four units of heat per unit of electricity they use.
+      To compare gas with electricity, divide the price per therm by 29.3. Gas at $1.20 per therm costs 4.1
+      cents per kWh of heat.
     </p>
 
-    <h2>Reference: energy at different scales</h2>
+    <h2>Energy at different scales</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -72,19 +65,18 @@ import UnitConverter from '@/components/tools/units/UnitConverter.tsx'
         </thead>
         <tbody>
           <tr><td>One electronvolt</td><td>1.602 × 10⁻¹⁹ J</td></tr>
-          <tr><td>Lifting an apple one metre</td><td>1 J</td></tr>
+          <tr><td>Lifting an apple one meter</td><td>1 J</td></tr>
           <tr><td>One food Calorie (kcal)</td><td>4,184 J</td></tr>
           <tr><td>AA alkaline battery</td><td>about 10,000 J</td></tr>
           <tr><td>One kilowatt-hour</td><td>3,600,000 J</td></tr>
-          <tr><td>Litre of petrol burned</td><td>about 34,200,000 J</td></tr>
+          <tr><td>Liter of gasoline burned</td><td>about 34,200,000 J</td></tr>
           <tr><td>Electric car battery (60 kWh)</td><td>216,000,000 J</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      The range covers nearly thirty orders of magnitude, so the energy converter changes to scientific
-      notation automatically at the extremes. You can also force plain decimal or scientific output with the
-      number-format control.
+      Very large and very small results switch to scientific notation. The number format control can force
+      plain decimal or scientific output.
     </p>
   </Fragment>
 </ToolLayout>

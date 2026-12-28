@@ -7,11 +7,11 @@ import IdealGasLaw from '@/components/tools/calc2/IdealGasLaw.tsx'
   <IdealGasLaw client:load />
 
   <Fragment slot="explainer">
-    <h2>How the ideal gas law calculator works</h2>
+    <h2>Ideal gas law formulas</h2>
     <p>
-      The ideal gas law links the pressure, volume, amount and temperature of a gas. Choose the value
-      to find, enter the other three in any of the units, and the ideal gas law calculator converts them
-      to SI units, solves the equation and converts the answer back.
+      Choose the value to find (pressure, volume, amount or temperature) and enter the other three in any of
+      the units. The ideal gas law calculator converts them to SI units, solves the equation and converts the
+      answer back.
     </p>
     <pre><code>P V = n R T          R = 8.314462618 J/(mol·K)
 P = nRT ÷ V     V = nRT ÷ P     n = PV ÷ RT     T = PV ÷ nR
@@ -31,16 +31,15 @@ T(K) = T(°C) + 273.15</code></pre>
 
     <h2>The simulation</h2>
     <p>
-      The dots stand for molecules. More moles give more dots; a higher temperature makes them move
-      faster, in proportion to the square root of the absolute temperature, as the average molecular
-      speed does. The piston moves out as the volume grows. The pressure is the push of all the hits on
-      the walls: fewer hits in a larger box, harder hits in a hotter gas.
+      The dots stand for molecules. More moles give more dots, and a higher temperature makes them move
+      faster, in proportion to the square root of the absolute temperature. The piston moves out as the volume
+      grows.
     </p>
 
     <h2>Limits</h2>
     <ul>
       <li>Real gases depart from the law at high pressure and near their boiling point. Use the van der Waals equation there.</li>
-      <li>Use the absolute pressure, not the gauge pressure a tyre gauge shows. Add the air pressure (about 101 kPa) to a gauge reading.</li>
+      <li>Use the absolute pressure, not the gauge pressure a tire gauge shows. Add the air pressure (about 101 kPa) to a gauge reading.</li>
       <li>The temperature must be above absolute zero, 0 K or −273.15 °C.</li>
     </ul>
   </Fragment>
