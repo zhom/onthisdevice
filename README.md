@@ -34,15 +34,16 @@ English is the source, in the pages, the registry and the tools. The build adds 
 
 ```sh
 npm run build
-node scripts/i18n/translate.mjs   # new and changed texts
-node scripts/i18n/review.mjs      # a second model corrects them
-node scripts/i18n/keywords.mjs    # search phrases for new tools
+node scripts/i18n/translate.mjs         # lists new and changed texts in scripts/.tmp/i18n/
+node scripts/i18n/translate.mjs --save  # checks and stores the filled lists
 npm run build && npm run smoke:languages
 ```
 
+Whoever changes a text also translates it, by the rules in [i18n/STYLE.md](i18n/STYLE.md). No service or key is necessary.
+
 `node scripts/smoke/shards.mjs --texts` uses every tool and lists the texts that have no translation.
 
-The scripts need `OPENROUTER_ONTHISDEVICE_KEY`. Write whole sentences in one element, use `countOf()` for a number with its noun, and put `translate="no"` on the visitor's own content.
+Write whole sentences in one element, use `countOf()` for a number with its noun, and put `translate="no"` on the visitor's own content.
 
 ## Deployment
 

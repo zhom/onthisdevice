@@ -1,146 +1,99 @@
 #!/usr/bin/env node
 /**
- * Translates every text that has no translation yet. With --prune it also drops the translations
- * that no page uses.
+ * Lists the texts that have no translation yet, and saves the translations that somebody wrote
+ * into those lists. Calls no service: the agent or person who changed the text translates it.
  *
- *   npx astro build                                       # English pages, the source of the texts
- *   acct openrouter node scripts/i18n/translate.mjs [--only es,de] [--dist dist] [--dry] [--prune] [--parallel 60]
+ *   npm run build
+ *   node scripts/i18n/translate.mjs [--only es,de]   # writes scripts/.tmp/i18n/<code>.json
+ *   (fill each "translation" and each list of "phrases", by the rules in i18n/STYLE.md)
+ *   node scripts/i18n/translate.mjs --save           # checks and stores them
+ *   node scripts/i18n/translate.mjs --prune          # drops translations that no page uses
  *
- * Needs OPENROUTER_ONTHISDEVICE_KEY. Safe to stop and run again: finished texts are saved as it
- * goes. Tool names come first and are then given as fixed terms, so a tool has one name in all
- * texts of a language.
+ * --dist DIR reads another build. A refused translation stays in its list with the reason.
  */
+import fs from 'node:fs'
 import path from 'node:path'
-import { idOf, loadFixed, loadMessages, saveMessages } from '../../i18n/store.mjs'
+import { idOf, loadFixed, loadKeywords, loadMessages, saveKeywords, saveMessages } from '../../i18n/store.mjs'
 import { TRANSLATED } from '../../src/lib/i18n/locales.ts'
 import '../search-test/loader.mjs'
-import { MODEL, SECOND_MODEL, ask, fault } from './model.mjs'
+import { fault, pluralForms } from './check.mjs'
 import { allTexts } from './texts.mjs'
 
+const LISTS = 'scripts/.tmp/i18n'
 const args = process.argv.slice(2)
-const flag = (name, fallback) => {
-  const i = args.indexOf(`--${name}`)
-  return i < 0 ? fallback : args[i + 1] === undefined || args[i + 1].startsWith('--') ? true : args[i + 1]
-}
-const only = String(flag('only', '')).split(',').filter(Boolean)
-const locales = TRANSLATED.filter((l) => !only.length || only.includes(l.code))
-const parallel = Number(flag('parallel', 60))
-const BATCH_ITEMS = 40
-const BATCH_CHARS = 3600
+const value = (name) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : undefined)
+const only = value('only')?.split(',')
+const locales = TRANSLATED.filter((l) => !only || only.includes(l.code))
+const list = (code) => path.join(LISTS, `${code}.json`)
+const write = (code, data) => fs.writeFileSync(list(code), `${JSON.stringify(data, null, 2)}\n`)
 
-const { TOOLS, CATEGORIES } = await import('../../src/lib/tools/index.ts')
-const texts = allTexts(path.resolve(String(flag('dist', 'dist'))))
-const names = new Set([...TOOLS.map((t) => t.title), ...CATEGORIES.map((c) => c.title)])
-for (const name of names) texts.set(name, { kind: 'name', at: 'names of tools and categories' })
-for (const c of CATEGORIES) if (!texts.has(c.tagline)) texts.set(c.tagline, { kind: 'text', at: 'category page' })
-const used = new Set([...texts.keys()].map(idOf))
+if (args.includes('--save')) save()
+else await find()
 
-/** Neighbours stay together: the texts of one page or component explain each other. */
-function batches(list) {
-  const out = []
-  let cur = []
-  let size = 0
-  for (const text of list) {
-    if (cur.length && (cur.length >= BATCH_ITEMS || size + text.length > BATCH_CHARS)) {
-      out.push(cur)
-      cur = []
-      size = 0
+async function find() {
+  const { TOOLS, CATEGORIES } = await import('../../src/lib/tools/index.ts')
+  const texts = allTexts(path.resolve(value('dist') ?? 'dist'))
+  const names = [...TOOLS, ...CATEGORIES].map((t) => t.title)
+  for (const name of names) texts.set(name, { at: 'name of a tool or category' })
+  for (const c of CATEGORIES) if (!texts.has(c.tagline)) texts.set(c.tagline, { at: 'category page' })
+  const used = new Set([...texts.keys()].map(idOf))
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const long = names.filter((n) => n.length > 5).sort((a, b) => b.length - a.length)
+  const namePattern = new RegExp(`(?<![\\w-])(?:${long.map(escape).join('|')})(?![\\w-])`, 'g')
+
+  fs.mkdirSync(LISTS, { recursive: true })
+  for (const locale of locales) {
+    const messages = loadMessages(locale.code)
+    const fixed = loadFixed(locale.code)
+    const unused = Object.keys(messages).filter((id) => !used.has(id))
+    if (args.includes('--prune')) {
+      for (const id of unused) delete messages[id]
+      saveMessages(locale.code, messages)
     }
-    cur.push(text)
-    size += text.length
-  }
-  if (cur.length) out.push(cur)
-  return out
-}
-
-const place = (at) => at.replace(/^src\/(?:components\/|pages\/|lib\/)?/, '').replace(/\.\w+$/, '')
-const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const longNames = [...names].filter((n) => n.length > 5).sort((a, b) => b.length - a.length)
-const namePattern = new RegExp(`(?<![\\w-])(?:${longNames.map(escape).join('|')})(?![\\w-])`, 'g')
-
-const prune = Boolean(flag('prune', false))
-const state = new Map()
-for (const locale of locales) {
-  const saved = loadMessages(locale.code)
-  const messages = prune ? Object.fromEntries(Object.entries(saved).filter(([id]) => used.has(id))) : saved
-  // Also the ones that an older, weaker check let through.
-  const fixed = loadFixed(locale.code)
-  const todo = [...texts].filter(([text]) => !Object.hasOwn(fixed, text) && (messages[idOf(text)] === undefined || fault(text, messages[idOf(text)], locale)))
-  state.set(locale.code, { locale, messages, todo, cost: 0, failed: [] })
-  console.log(`${locale.code}: ${todo.length} of ${texts.size} texts to translate, ${Object.keys(saved).filter((id) => !used.has(id)).length} unused${prune ? ' and dropped' : ''}`)
-}
-if (flag('dry', false)) process.exit(0)
-
-let stop = false
-process.on('SIGINT', () => (stop = true))
-process.on('SIGTERM', () => (stop = true))
-
-const saveAll = () => {
-  for (const s of state.values()) saveMessages(s.locale.code, s.messages)
-}
-
-/** One batch: what fails its check is asked again, alone in the last rounds. */
-async function work({ s, items }) {
-  let left = items
-  for (let round = 0; round < 4 && left.length && !stop; round++) {
-    const again = []
-    for (const group of round < 2 ? [left] : left.map((t) => [t])) {
-      const terms = {}
-      for (const text of group)
-        for (const m of text.matchAll(namePattern)) {
-          const t = s.messages[idOf(m[0])]
-          if (t && m[0] !== text) terms[m[0]] = t
+    const todo = [...texts].filter(([text]) => !Object.hasOwn(fixed, text) && (messages[idOf(text)] === undefined || fault(text, messages[idOf(text)], locale)))
+    const phrases = loadKeywords(locale.code)
+    write(locale.code, {
+      texts: todo.map(([text, { at }]) => {
+        // A tool keeps the name that it has in all other texts.
+        const terms = Object.fromEntries([...text.matchAll(namePattern)].map(([name]) => [name, messages[idOf(name)]]).filter(([name, t]) => t && name !== text))
+        return {
+          text,
+          in: at,
+          ...(Object.keys(terms).length ? { terms } : {}),
+          ...(/^# .* \| # /.test(text) ? { plural: pluralForms(locale).join(', ') } : {}),
+          translation: '',
         }
-      const where = [...new Set(group.map((t) => place(texts.get(t).at)))].slice(0, 6).join(', ')
-      try {
-        const r = await ask({ locale: s.locale, items: group, where, terms, model: round < 3 ? MODEL : SECOND_MODEL, effort: round ? 'medium' : 'low', signal: AbortSignal.timeout(120_000) })
-        s.cost += r.cost
-        group.forEach((text, i) => {
-          if (fault(text, r.answers[i], s.locale)) again.push(text)
-          else s.messages[idOf(text)] = r.answers[i].trim()
-        })
-      } catch (e) {
-        if (e.status === 401 || e.status === 402 || e.status === 403) throw e
-        again.push(...group)
-        await new Promise((ok) => setTimeout(ok, 1500 * (round + 1)))
-      }
-    }
-    left = again
+      }),
+      search: TOOLS.filter((t) => !phrases[t.slug]).map((t) => ({ slug: t.slug, name: t.title, english: t.keywords, phrases: [] })),
+    })
+    console.log(`${locale.code}: ${todo.length} texts to translate, ${unused.length} unused${args.includes('--prune') ? ' and dropped' : ''} (${list(locale.code)})`)
   }
-  s.failed.push(...left)
 }
 
-async function run(jobs) {
-  const started = Date.now()
-  let done = 0
-  let next = 0
-  await Promise.all(
-    Array.from({ length: Math.min(parallel, jobs.length) }, async () => {
-      while (next < jobs.length && !stop) {
-        await work(jobs[next++])
-        if (++done % 200 && done !== jobs.length) continue
-        saveAll()
-        const cost = [...state.values()].reduce((a, s) => a + s.cost, 0)
-        console.log(`${done}/${jobs.length} requests, ${Math.round((Date.now() - started) / 1000)} s, $${cost.toFixed(2)}`)
-      }
-    }),
-  )
-  saveAll()
-}
-
-for (const wanted of [true, false]) {
-  const perLocale = [...state.values()].map((s) => {
-    const list = s.todo.filter(([, t]) => (t.kind === 'name') === wanted).sort((a, b) => a[1].at.localeCompare(b[1].at))
-    return batches(list.map(([text]) => text)).map((items) => ({ s, items }))
-  })
-  // Take turns, so all languages move forward together.
-  const jobs = []
-  for (let i = 0; perLocale.some((l) => i < l.length); i++) for (const l of perLocale) if (l[i]) jobs.push(l[i])
-  if (!jobs.length || stop) continue
-  console.log(`${wanted ? 'names' : 'texts'}: ${jobs.length} requests`)
-  await run(jobs)
-}
-for (const s of state.values()) {
-  console.log(`${s.locale.code}: $${s.cost.toFixed(2)}, ${s.failed.length} without a usable answer`)
-  for (const t of s.failed.slice(0, 5)) console.log(`   ${JSON.stringify(t.slice(0, 120))}`)
+function save() {
+  let refused = 0
+  for (const locale of locales.filter((l) => fs.existsSync(list(l.code)))) {
+    const { texts, search } = JSON.parse(fs.readFileSync(list(locale.code), 'utf8'))
+    const messages = loadMessages(locale.code)
+    const phrases = loadKeywords(locale.code)
+    const left = []
+    for (const { refused: _, ...entry } of texts) {
+      const reason = fault(entry.text, entry.translation, locale)
+      if (reason) left.push({ ...entry, refused: reason })
+      else messages[idOf(entry.text)] = entry.translation.trim()
+    }
+    const open = []
+    for (const entry of search) {
+      const clean = [...new Set(entry.phrases.map((p) => p.trim().toLowerCase()))].filter((p) => p && p.length < 60 && !p.includes('|'))
+      if (clean.length > 1) phrases[entry.slug] = clean.slice(0, 8)
+      else open.push(entry)
+    }
+    saveMessages(locale.code, messages)
+    saveKeywords(locale.code, phrases)
+    write(locale.code, { texts: left, search: open })
+    refused += left.length + open.length
+    console.log(`${locale.code}: ${texts.length - left.length} texts and ${search.length - open.length} tools saved, ${left.length + open.length} left`)
+    for (const e of left.slice(0, 5)) console.log(`   ${e.refused}: ${JSON.stringify(e.text.slice(0, 100))}`)
+  }
+  process.exitCode = refused ? 1 : 0
 }
