@@ -485,7 +485,7 @@ export default function DevFormatMarkdownEditor() {
         </div>
       </ToolPanel>
 
-      <DfProofPanel subject="draft" />
+      <DfProofPanel />
 
       <style>{`
         .markdown-preview h1 { font-size: 1.75rem; font-weight: 700; margin: 1.25rem 0 0.75rem; line-height: 1.2; }

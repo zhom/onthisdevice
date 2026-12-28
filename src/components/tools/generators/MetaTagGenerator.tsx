@@ -15,6 +15,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { CopyButton } from '@/components/shared/CopyButton'
+import { useObjectUrl } from '@/hooks'
 import { cn } from '@/lib/utils'
 import { CodeBlock, Field } from './GenUi'
 
@@ -202,10 +203,9 @@ export default function MetaTagGenerator() {
     twitterCreator,
   ])
 
-  const [imageOk, setImageOk] = useState<boolean | null>(null)
-  useEffect(() => {
-    setImageOk(null)
-  }, [ogImage])
+  /** The share image from the visitor's device: this site cannot load one from another host. */
+  const [shareImage, setShareImage] = useState<File | null>(null)
+  const shareImageUrl = useObjectUrl(shareImage)
 
   const host = hostOf(canonical)
   const crumbs = pathCrumbs(canonical)
@@ -479,19 +479,13 @@ export default function MetaTagGenerator() {
                 <div className="overflow-hidden rounded-xl border border-border bg-card">
                   {twitterCard === 'summary_large_image' ? (
                     <div className="aspect-[1.91/1] w-full bg-muted">
-                      {ogImage && imageOk !== false ? (
-                        <img
-                          src={ogImage}
-                          alt=""
-                          className="size-full object-cover"
-                          onError={() => setImageOk(false)}
-                          onLoad={() => setImageOk(true)}
-                        />
+                      {shareImageUrl ? (
+                        <img src={shareImageUrl} alt="" className="size-full object-cover" />
                       ) : (
                         <div className="flex size-full flex-col items-center justify-center gap-1 text-muted-foreground">
                           <ImageIcon className="size-6" aria-hidden="true" />
                           <span className="px-4 text-center text-xs">
-                            {ogImage ? 'Image not shown here' : '1200 × 630 share image'}
+                            1200 × 630 share image
                           </span>
                         </div>
                       )}
@@ -500,14 +494,8 @@ export default function MetaTagGenerator() {
                   <div className="flex gap-3 p-3">
                     {twitterCard === 'summary' ? (
                       <div className="size-16 shrink-0 overflow-hidden rounded bg-muted">
-                        {ogImage && imageOk !== false ? (
-                          <img
-                            src={ogImage}
-                            alt=""
-                            className="size-full object-cover"
-                            onError={() => setImageOk(false)}
-                            onLoad={() => setImageOk(true)}
-                          />
+                        {shareImageUrl ? (
+                        <img src={shareImageUrl} alt="" className="size-full object-cover" />
                         ) : null}
                       </div>
                     ) : null}
@@ -522,9 +510,17 @@ export default function MetaTagGenerator() {
                     </div>
                   </div>
                 </div>
-                <p className="mt-2 text-xs text-pretty text-muted-foreground">
-                  This site does not load images from other sites, so your share image may not show here. Open its URL in a new tab to check it.
-                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <Button type="button" variant="outline" size="sm" asChild>
+                    <label>
+                      {shareImage ? 'Use another image' : 'Choose the share image'}
+                      <input type="file" accept="image/*" className="sr-only" onChange={(e) => setShareImage(e.target.files?.[0] ?? null)} />
+                    </label>
+                  </Button>
+                  <p className="min-w-0 flex-1 text-xs text-pretty text-muted-foreground">
+                    The preview shows an image from your device. Upload the same image to your own site and enter its URL.
+                  </p>
+                </div>
               </TabsContent>
             </Tabs>
           </ToolPanel>

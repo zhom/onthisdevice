@@ -528,7 +528,7 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
         </div>
       </ToolPanel>
 
-      <DfProofPanel subject="table" />
+      <DfProofPanel />
     </div>
   )
 }
