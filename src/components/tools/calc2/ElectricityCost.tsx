@@ -11,6 +11,7 @@ import { dec, fmt, num, parseNum } from './_viz/format'
 import { prepCanvas, useInk, useResizeSignal, useSimLoop } from './_viz/hooks'
 import type { Ink } from './_viz/hooks'
 import { KH, applianceCost, discRevPerSecond, totalCost } from './electricity'
+import { countOf } from '@/lib/i18n/count'
 
 interface Item {
   id: number
@@ -69,7 +70,7 @@ export default function ElectricityCost() {
           return `${(p.row.name || 'Appliance').padEnd(14)} ${num(p.a.watts)} W × ${num(p.a.hours)} h × ${num(p.a.quantity)} ÷ 1,000 = ${num(c.kwhDay, 5)} kWh/day`
         }),
         `per day   = ${num(total.kwhDay, 5)} kWh × ${num(price!)} = ${money(total.costDay)}`,
-        `${days} days   = ${num(total.kwhDay, 5)} × ${num(days!)} = ${num(total.kwhPeriod, 5)} kWh × ${num(price!)} = ${money(total.costPeriod)}`,
+        `period    = ${num(total.kwhDay, 5)} × ${num(days!)} = ${num(total.kwhPeriod, 5)} kWh × ${num(price!)} = ${money(total.costPeriod)}`,
         `per year  = ${num(total.kwhDay, 5)} × 365 × ${num(price!)} = ${money(total.costYear)}`,
       ]
     : []
@@ -110,12 +111,12 @@ export default function ElectricityCost() {
       }
       result={
         <Result
-          label={`Cost for ${days ?? '–'} days`}
+          label="Cost for the period"
           value={total ? total.costPeriod : '–'}
           format={(n) => money(n)}
           sub={total ? `${dec(total.kwhPeriod, 1)} kWh at ${money(price!, 3)} per kWh` : undefined}
           error={valid.length === 0 ? 'Enter at least one appliance with watts, hours and a quantity.' : null}
-          copy={total ? `${money(total.costDay)} per day, ${money(total.costPeriod)} for ${days} days, ${money(total.costYear)} per year (${dec(total.kwhDay, 2)} kWh per day)` : undefined}
+          copy={total ? `${money(total.costDay)} per day, ${money(total.costPeriod)} for the period, ${money(total.costYear)} per year (${dec(total.kwhDay, 2)} kWh per day)` : undefined}
         >
           {total ? (
             <>
@@ -136,8 +137,8 @@ export default function ElectricityCost() {
               <BarList
                 items={bars.map((b) => ({ ...b, highlight: b === topBar }))}
                 formatValue={(v) => money(v)}
-                summary={`Cost of each appliance for ${days} days. ${topBar.label.replace(/^\d+\. /, '')} costs the most: ${money(topBar.value)}.`}
-                columns={['Appliance', `Cost for ${days} days`]}
+                summary={`Cost of each appliance for the period. ${topBar.label.replace(/^\d+\. /, '')} costs the most: ${money(topBar.value)}.`}
+                columns={['Appliance', 'Cost for the period']}
                 table
               />
             </div>
@@ -200,7 +201,7 @@ function Meter({ watts }: { watts: number }) {
   const paint = () => {
     const p = prepCanvas(canvas.current)
     if (p) drawMeter(p.ctx, p.w, p.h, ink, angle.current, watts)
-    if (clock.current) clock.current.textContent = `${fmt(turns.current)} turn${turns.current === 1 ? '' : 's'}`
+    if (clock.current) clock.current.textContent = countOf(turns.current, 'turn', 'turns')
   }
   const { reduced } = useSimLoop(
     canvas,

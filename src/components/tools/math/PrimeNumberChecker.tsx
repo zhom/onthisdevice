@@ -12,6 +12,7 @@ import type { PrimeRange as RangeResult } from '@/lib/engine/primes'
 import { useFactors } from '@/lib/engine/useFactors'
 import { powerForm } from '../calc2/primes'
 import { factorizationString, fmtGrouped, isPrimeBig, primeFactorize, superscript } from './math-core'
+import { countOf } from '@/lib/i18n/count'
 
 /** Up to here the checks run in the page, in a few milliseconds. */
 const MAX_FACTOR = 1e15
@@ -87,12 +88,12 @@ function CheckPrime() {
         steps.push({
           label: 'Test divisibility by every prime up to the square root.',
           expr: asNumber !== null ? `√${asNumber} ≈ ${Math.sqrt(asNumber).toFixed(4)}, and no prime at or below this divides ${n}` : `No small prime divides ${n}`,
-          note: 'Any composite number must have a factor no larger than its square root, so the search can stop there.',
+          note: 'A composite number has a factor no larger than its square root, so the search stops there.',
         })
         steps.push({
           label: 'Confirm with a deterministic Miller–Rabin test.',
           expr: `${n} passes every witness, so it is prime.`,
-          note: 'The chosen witness set makes the test exact for all values below 3.3 × 10²⁴.',
+          note: 'The test is exact for all values below 3.3 × 10²⁴.',
         })
       } else {
         const firstFactor = factors[0]
@@ -100,7 +101,7 @@ function CheckPrime() {
           label: 'Look for a divisor at or below the square root.',
           expr: firstFactor
             ? `${n} ÷ ${firstFactor.p} = ${Number(n) / firstFactor.p}, an exact division, so ${n} is composite.`
-            : `${n} has a non-trivial divisor, so it is composite.`,
+            : `${n} has a divisor other than 1 and itself, so it is composite.`,
         })
         if (factors.length) {
           steps.push({
@@ -110,20 +111,20 @@ function CheckPrime() {
           steps.push({
             label: 'Count the divisors from the exponents.',
             expr: `${factors.map((f) => `(${f.e} + 1)`).join(' × ')} = ${divisorCount} divisors`,
-            note: 'Each prime power can appear from 0 up to its exponent, independently of the others.',
+            note: 'Add 1 to each exponent and multiply.',
           })
         }
       }
 
       return { ok: true as const, big: false as const, n, prime, factors, divisorCount, divisors, prev, next, steps, small }
     } catch (err) {
-      return { ok: false as const, message: err instanceof Error ? err.message : 'That is not a number I can test.' }
+      return { ok: false as const, message: err instanceof Error ? err.message : 'This is not a number the tool can test. Enter digits only.' }
     }
   }, [raw])
 
   return (
     <div className="space-y-4">
-      <ToolPanel title="Is it prime?" description="Enter any whole number. Big integers with dozens of digits are fine.">
+      <ToolPanel title="Is it prime?" description="Enter a whole number of up to 300 digits.">
         <Field label="Number" value={raw} onChange={setRaw} inputMode="numeric" placeholder="9973" />
         <div className="mt-3 flex flex-wrap gap-2">
           {['97', '561', '9973', '1000003', '2147483647'].map((n) => (
@@ -158,7 +159,7 @@ function CheckPrime() {
 
           <StatGrid>
             <StatTile
-              label="Prime factorisation"
+              label="Prime factorization"
               value={outcome.small && outcome.n > 1n ? factorizationString(outcome.factors).replace(/\^(\d+)/g, (_m, d: string) => superscript(d)) : '–'}
               hint={outcome.small ? undefined : 'too large to factor by trial division'}
               tone="muted"
@@ -218,7 +219,7 @@ function BigCheck({ n }: { n: bigint }) {
     primeFacts(n, NEIGHBOUR_REACH, job.signal).then(
       (found) => setFacts({ n, ...found }),
       (cause: unknown) => {
-        if (!job.signal.aborted) setError(cause instanceof Error ? cause.message : 'The check could not finish.')
+        if (!job.signal.aborted) setError(cause instanceof Error ? cause.message : 'The check stopped with an error. Try again.')
       },
     )
     return () => job.abort()
@@ -250,14 +251,14 @@ function BigCheck({ n }: { n: bigint }) {
           current.prime
             ? n < EXACT_BELOW
               ? 'It passes a Miller–Rabin test that is exact at this size.'
-              : 'It passes 33 rounds of Miller–Rabin. A composite number this size has no known way to pass them all.'
+              : 'It passes 33 rounds of Miller–Rabin. No composite number is known that passes them all.'
             : run.running
               ? `It failed Miller–Rabin. Looking for its factors in parallel.${run.digits ? ` Now trying factors of about ${run.digits} digits.` : ''}`
               : 'It failed Miller–Rabin, which proves it is not prime.'
         }
       />
       <StatGrid>
-        <StatTile label="Prime factorisation" value={current.prime ? `${n}` : factorText || '–'} hint={run.error ?? undefined} tone="muted" />
+        <StatTile label="Prime factorization" value={current.prime ? `${n}` : factorText || '–'} hint={run.error ?? undefined} tone="muted" />
         <StatTile label="Number of divisors" value={current.prime ? '2' : divisorCount !== null ? String(divisorCount) : '–'} tone="muted" />
         <StatTile label="Distinct prime factors" value={current.prime ? '1' : whole ? String(factors.length) : '–'} tone="muted" />
         <StatTile label="Previous prime" value={current.prev !== null ? String(current.prev) : 'none nearby'} tone="muted" />
@@ -303,7 +304,7 @@ function PrimeRange() {
       return
     }
     if (hi > Number.MAX_SAFE_INTEGER) {
-      setError('The upper bound is too large for an exact sieve.')
+      setError('The upper bound is too large. Use a smaller number.')
       return
     }
 
@@ -317,7 +318,7 @@ function PrimeRange() {
       const found = await primesInRange(lo, hi, LIST_LIMIT, { signal: controller.signal, onProgress: (f) => setProgress(Math.round(f * 100)) })
       setOutput({ ...found, lo, hi, seconds: (performance.now() - started) / 1000 })
     } catch (err) {
-      if (!controller.signal.aborted) setError(err instanceof Error ? err.message : 'The sieve could not finish.')
+      if (!controller.signal.aborted) setError(err instanceof Error ? err.message : 'The search stopped with an error. Try again.')
     } finally {
       setRunning(false)
     }
@@ -327,7 +328,7 @@ function PrimeRange() {
     <div className="space-y-4">
       <ToolPanel
         title="Prime numbers in a range"
-        description={`A segmented sieve of Eratosthenes that runs in parallel. Spans of up to ${fmtGrouped(MAX_SPAN)} numbers.`}
+        description={`A range can hold up to ${fmtGrouped(MAX_SPAN)} numbers.`}
         footer={
           running ? (
             <Button type="button" variant="secondary" onClick={() => job.current?.abort()}>
@@ -354,7 +355,7 @@ function PrimeRange() {
           <AnswerBanner
             label={`Primes between ${fmtGrouped(output.lo)} and ${fmtGrouped(output.hi)}`}
             value={fmtGrouped(output.count)}
-            sub={`${fmtGrouped(output.twins)} twin-prime pair${output.twins === 1 ? '' : 's'} · largest gap ${output.maxGap} after ${fmtGrouped(output.maxGapAt)} · ${output.seconds.toFixed(2)} s on this device`}
+            sub={`${countOf(output.twins, 'pair of twin primes', 'pairs of twin primes')} · largest gap ${output.maxGap} after ${fmtGrouped(output.maxGapAt)} · ${output.seconds.toFixed(2)} s on this device`}
             copy={false}
           />
           <StatGrid>
@@ -379,7 +380,7 @@ function PrimeRange() {
             </p>
             {output.primes.length < output.count && (
               <p className="mt-2 text-xs text-muted-foreground">
-                The list is capped at {fmtGrouped(LIST_LIMIT)} entries; the count above covers the whole range.
+                The list shows the first {fmtGrouped(LIST_LIMIT)} primes. The count above covers the whole range.
               </p>
             )}
           </div>

@@ -107,7 +107,7 @@ export default function OhmsLaw() {
       : []
 
   const summary = v
-    ? `A ${withPrefix(v.V, 'V')} source drives ${withPrefix(v.I, 'A')} through ${withPrefix(v.R, 'Ω')}, and the resistor turns ${withPrefix(v.P, 'W')} into heat. The dots are charges moving in the direction of conventional current, from + through the resistor to −; they move faster as the current grows, but their speed is not to scale.`
+    ? `A ${withPrefix(v.V, 'V')} source drives ${withPrefix(v.I, 'A')} through ${withPrefix(v.R, 'Ω')}, and the resistor turns ${withPrefix(v.P, 'W')} into heat. The dots show conventional current, from + through the resistor to −. They move faster as the current grows, but not to scale.`
     : 'Enter two values to see the circuit.'
 
   return (

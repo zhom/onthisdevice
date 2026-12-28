@@ -6,6 +6,7 @@ import { prepCanvas, useInk, useResizeSignal, useSimLoop } from './_viz/hooks'
 import type { Ink } from './_viz/hooks'
 import { BTU_PER_W, INSULATION, cooling, heating } from './btu'
 import type { Insulation, Sun } from './btu'
+import { countOf } from '@/lib/i18n/count'
 
 type Units = 'ft' | 'm'
 const UNITS = [
@@ -138,9 +139,9 @@ export default function Btu() {
           units={units}
           summary={
             c
-              ? `A section through the room, to scale. The unit in the window blows cold air across the ceiling; the air moves faster as the capacity grows, here ${fmt(Math.round(c.total))} BTU/h. ${
+              ? `A section through the room, to scale. The air moves faster as the capacity grows, here ${fmt(Math.round(c.total))} BTU/h. ${
                   sun === 'sunny' ? 'Sun falls on the window. ' : sun === 'shaded' ? 'A tree shades the window. ' : ''
-                }${people ? `${people} ${people === 1 ? 'person is' : 'people are'} in the room.` : ''}`
+                }${people ? `${countOf(people, 'person', 'people')} in the room.` : ''}`
               : 'Enter the room size to see the air flow.'
           }
         />

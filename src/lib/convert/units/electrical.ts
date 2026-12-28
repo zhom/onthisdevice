@@ -32,7 +32,7 @@ export const ELECTRIC_PAIRS: ElectricPair[] = [
     dflt: { value: '1500', known: '120' },
     keywords: ['w to a', 'watts to amperes', 'how many amps is', 'amps from watts and volts'],
     description:
-      'Convert watts to amps for a given voltage, for DC, single-phase or three-phase AC with a power factor. Shows the formula and a table of common loads.',
+      'Convert watts to amps at any voltage, for DC, single-phase or three-phase AC. Shows the formula with your numbers and a table of common loads.',
   },
   {
     slug: 'amps-to-watts',
@@ -43,7 +43,7 @@ export const ELECTRIC_PAIRS: ElectricPair[] = [
     dflt: { value: '15', known: '120' },
     keywords: ['a to w', 'amperes to watts', 'how many watts is', 'watts from amps and volts'],
     description:
-      'Convert amps to watts for a given voltage, for DC, single-phase or three-phase AC with a power factor. See the formula and the load a circuit can carry.',
+      'Convert amps to watts at any voltage, for DC, single-phase or three-phase AC. Shows the formula with your numbers and a table of circuit sizes.',
   },
   {
     slug: 'kw-to-amps',
@@ -146,7 +146,7 @@ function faqs(p: ElectricPair): Faq[] {
     },
     {
       q: `Why do I need the ${QTY_LABEL[known].name} as well?`,
-      a: `Watts, amps and volts measure different things, so one does not convert to another on its own. Power is voltage times current. With two of the three values the third follows.`,
+      a: `Power is voltage times current, so you need two of the three values to find the third.`,
     },
     {
       q: 'What power factor should I use?',
@@ -156,7 +156,7 @@ function faqs(p: ElectricPair): Faq[] {
   if (p.to === 'current' || p.from === 'current') {
     out.push({
       q: 'How many amps can a household circuit carry?',
-      a: `A US 15 A circuit at 120 V carries 1,800 W, and the National Electrical Code limits continuous loads to 80% of that, 1,440 W. A UK 13 A plug at 230 V carries about 3,000 W. Check the breaker rating, not only the result here.${unitP === 'kW' ? ' A 32 A circuit at 230 V carries 7.36 kW.' : ''}`,
+      a: `A US 15 A circuit at 120 V carries 1,800 W, and the National Electrical Code limits continuous loads to 80% of that, 1,440 W. A UK 13 A plug at 230 V carries about 3,000 W. Check the breaker rating before you add a load.${unitP === 'kW' ? ' A 32 A circuit at 230 V carries 7.36 kW.' : ''}`,
     })
   }
   return out

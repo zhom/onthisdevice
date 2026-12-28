@@ -77,7 +77,7 @@ function solveTriangle(sides: (number | null)[], angles: (number | null)[]): Sol
 
   const total = knownSides.length + knownAngles.length
   if (total < 3) throw new Error('Enter any three values: three sides, two sides and an angle, or two angles and a side.')
-  if (total > 3) throw new Error('Enter exactly three values and leave the rest empty; the other three are calculated for you.')
+  if (total > 3) throw new Error('Enter three values and leave the other three empty.')
   if (knownSides.length === 0) throw new Error('Three angles fix the shape but not the size. Add at least one side length.')
 
   const steps: Step[] = []
@@ -104,7 +104,7 @@ function solveTriangle(sides: (number | null)[], angles: (number | null)[]): Sol
       expr: `cos B = (a² + c² − b²) / 2ac = ${fmtNum(Math.cos(toRadians(B)), 8)}\nB = ${fmtNum(B, 6)}°`,
     })
     steps.push({
-      label: 'The angles of a triangle always add to 180°, which gives the last one.',
+      label: 'The angles add up to 180°, which gives the last one.',
       expr: `C = 180° − ${fmtNum(A, 6)}° − ${fmtNum(B, 6)}° = ${fmtNum(C, 6)}°`,
     })
     return { method: 'SSS (three sides known)', solutions: [finish({ a, b, c, A, B, C })], steps, ambiguous: false }
@@ -136,7 +136,7 @@ function solveTriangle(sides: (number | null)[], angles: (number | null)[]): Sol
       expr: `${ANGLE_LABELS[missingAngle]} = 180° − ${fmtNum(angles[knownAngles[0]]!)}° − ${fmtNum(angles[knownAngles[1]]!)}° = ${fmtNum(180 - sum, 6)}°`,
     })
     steps.push({
-      label: 'The law of sines gives a single ratio shared by all three side/angle pairs.',
+      label: 'The law of sines gives one ratio for all three pairs of side and angle.',
       expr: `k = ${SIDE_LABELS[known]} / sin(${ANGLE_LABELS[known]}) = ${fmtNum(sides[known]!)} / sin(${fmtNum(knownAngleForSide, 6)}°) = ${fmtNum(k, 8)}`,
     })
     steps.push({
@@ -177,7 +177,7 @@ function solveTriangle(sides: (number | null)[], angles: (number | null)[]): Sol
     steps.push({
       label: 'With all three sides known, the law of cosines gives the remaining angles.',
       expr: `A = ${fmtNum(A, 6)}°,  B = ${fmtNum(B, 6)}°,  C = ${fmtNum(C, 6)}°`,
-      note: 'Using cosines rather than sines here avoids the ambiguity that arcsine introduces for obtuse angles.',
+      note: 'The law of cosines also gives the right answer for obtuse angles.',
     })
     return { method: 'SAS (two sides and the included angle)', solutions: [finish({ a, b, c, A, B, C })], steps, ambiguous: false }
   }
@@ -201,7 +201,7 @@ function solveTriangle(sides: (number | null)[], angles: (number | null)[]): Sol
 
   if (ratio > 1 + 1e-12) {
     throw new Error(
-      `No triangle fits those values: side ${SIDE_LABELS[oppositeIndex]} (${fmtNum(known)}) is too short to reach. It would need to be at least ${fmtNum(other * Math.sin(toRadians(alpha)), 6)}.`,
+      `No triangle fits those values: side ${SIDE_LABELS[oppositeIndex]} (${fmtNum(known)}) is too short. It must be at least ${fmtNum(other * Math.sin(toRadians(alpha)), 6)}.`,
     )
   }
 
@@ -226,7 +226,7 @@ function solveTriangle(sides: (number | null)[], angles: (number | null)[]): Sol
     solutions.push(finish({ a, b, c, A, B, C }))
   }
 
-  if (!solutions.length) throw new Error('Those values do not describe a triangle: the angles would not add up to 180°.')
+  if (!solutions.length) throw new Error('These values do not make a triangle: the angles would not add up to 180°.')
 
   steps.push({
     label:
@@ -328,7 +328,7 @@ function TriangleDiagram({ t }: { t: Triangle }) {
         </svg>
       </div>
       <figcaption className="text-xs text-muted-foreground">
-        Drawn to scale. Side a is opposite angle A, side b is opposite angle B and side c is opposite angle C.
+        Drawn to scale.
       </figcaption>
     </figure>
   )
@@ -361,7 +361,7 @@ export default function TriangleCalculator() {
     try {
       return { ok: true as const, ...solveTriangle(sides, angles) }
     } catch (err) {
-      return { ok: false as const, message: err instanceof Error ? err.message : 'That triangle could not be solved.' }
+      return { ok: false as const, message: err instanceof Error ? err.message : 'These values do not give a triangle. Check them and try again.' }
     }
   }, [values])
 
@@ -369,7 +369,7 @@ export default function TriangleCalculator() {
     <div className="space-y-5">
       <ToolPanel
         title="Enter any three values"
-        description="Side a is opposite angle A, side b opposite B and side c opposite C. Angles are in degrees. Leave the rest empty."
+        description="Side a is opposite angle A, side b opposite B and side c opposite C. Angles are in degrees."
         footer={
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
@@ -395,7 +395,7 @@ export default function TriangleCalculator() {
 
       {outcome === null ? (
         <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground" role="status">
-          Fill in three of the six boxes (SSS, SAS, ASA, AAS or SSA) and the calculator solves the rest.
+          Fill in three of the six boxes, with at least one side.
         </p>
       ) : !outcome.ok ? (
         <ErrorNote message={outcome.message} />
@@ -441,7 +441,7 @@ function SolutionCard({ solved, index }: { solved: Solved; index: number | null 
         <StatTile label="Median from C" value={fmtNum(solved.medians[2], 6)} tone="muted" />
       </StatGrid>
       <p className="text-xs text-muted-foreground">
-        Cross-check: ½·a·b·sin C = {fmtNum(0.5 * t.a * t.b * Math.sin(toRadians(t.C)), 6)}, which matches Heron&rsquo;s area of{' '}
+        Cross-check: ½·a·b·sin C = {fmtNum(0.5 * t.a * t.b * Math.sin(toRadians(t.C)), 6)}. Heron&rsquo;s formula gives{' '}
         {fmtNum(solved.area, 6)}.
       </p>
     </section>

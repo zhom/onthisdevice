@@ -10,6 +10,7 @@ import { MatrixInput, MatrixSweep } from './_matrix-ui'
 import type { SweepStep } from './_matrix-ui'
 import { add, clean, cleanMat, det, detSteps, inverse, multiply, productCellText, rref, scale, transpose } from './matrix'
 import type { Mat } from './matrix'
+import { countOf } from '@/lib/i18n/count'
 
 type Op = 'det' | 'inv' | 'mul' | 'add' | 'sub' | 'scale' | 'tr' | 'rank'
 const OPS: Option<Op>[] = [
@@ -171,7 +172,7 @@ function compute(op: Op, a: Mat | null, b: Mat | null, k: number | null): Out {
         ...base,
         label: 'Determinant of A',
         scalar: d,
-        sub: d === 0 ? 'det A = 0: A has no inverse and squashes space flat.' : `|det A| = ${fmt(Math.abs(d), 8)} is the factor by which A scales areas${n === 3 ? ' (volumes in 3D)' : ''}.`,
+        sub: d === 0 ? 'det A = 0: A has no inverse and flattens space.' : `|det A| = ${fmt(Math.abs(d), 8)} is the factor by which A scales areas${n === 3 ? ' (volumes in 3D)' : ''}.`,
         working: detSteps(a),
         summary:
           n === 2
@@ -222,7 +223,7 @@ function compute(op: Op, a: Mat | null, b: Mat | null, k: number | null): Out {
         scalar: red.rank,
         sub: red.rank === Math.min(n, m) ? 'Full rank.' : `Rank is below ${Math.min(n, m)}: some rows depend on others.`,
         working: ['Row reduce A to reduced row echelon form and count the pivots.', ...red.steps, `RREF = ${show(red.m)}`, `rank = number of pivots = ${red.rank}`],
-        summary: `The reduced row echelon form has ${red.rank} pivot${red.rank === 1 ? '' : 's'}, marked in turn.`,
+        summary: `The reduced row echelon form has ${countOf(red.rank, 'pivot', 'pivots')}, marked in turn.`,
         panes: [{ label: 'Reduced row echelon form', m: red.m }],
         steps: red.pivots.length
           ? red.pivots.map((c, i) => ({ mark: [{ pane: 0, r: i, c }], shown: Infinity, note: `pivot ${i + 1} in column ${c + 1}` }))
@@ -247,7 +248,7 @@ function compute(op: Op, a: Mat | null, b: Mat | null, k: number | null): Out {
       if (!b) return { ...base, label: 'Result', error: 'Fill every cell of B with a number.' }
       const [p, q] = [b.length, b[0]!.length]
       if (op === 'mul') {
-        if (m !== p) return { ...base, label: 'A × B', error: `A × B needs as many columns in A as rows in B. A has ${m} columns and B has ${p} rows.` }
+        if (m !== p) return { ...base, label: 'A × B', error: `A × B needs as many columns in A as rows in B. A has ${countOf(m, 'column', 'columns')} and B has ${countOf(p, 'row', 'rows')}.` }
         const res = cleanMat(multiply(a, b))
         return {
           ...base,
@@ -356,7 +357,7 @@ function TransformPlane({ m }: { m: Mat }) {
 
 function planeSummary(m: Mat): string {
   const d = det(m)
-  return `The grid and the unit square move to where A sends them, then back. Ink arrow: A sends (1, 0) to (${fmt(m[0]![0]!, 4)}, ${fmt(m[1]![0]!, 4)}). Gray arrow: (0, 1) to (${fmt(m[0]![1]!, 4)}, ${fmt(m[1]![1]!, 4)}). The hatched area is |det A| = ${fmt(Math.abs(d), 6)}${d < 0 ? '; det A is negative, so the square is flipped' : d === 0 ? '; det A is 0, so the square is squashed flat' : ''}.`
+  return `The grid and the unit square move to where A sends them, then back. Ink arrow: A sends (1, 0) to (${fmt(m[0]![0]!, 4)}, ${fmt(m[1]![0]!, 4)}). Gray arrow: (0, 1) to (${fmt(m[0]![1]!, 4)}, ${fmt(m[1]![1]!, 4)}). The hatched area is |det A| = ${fmt(Math.abs(d), 6)}${d < 0 ? '; det A is negative, so the square is flipped' : d === 0 ? '; det A is 0, so the square is flattened to a line or a point' : ''}.`
 }
 
 function drawPlane(ctx: CanvasRenderingContext2D, w: number, h: number, m: Mat, s: number, ink: Ink) {

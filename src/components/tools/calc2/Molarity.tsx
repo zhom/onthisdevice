@@ -94,7 +94,7 @@ export default function Molarity() {
       : grams !== null
         ? `${fmt(M!)} M in ${vText(L, vu)} needs ${fmt(M! * L, 4)} mol, which is ${fmt(grams, 4)} g of ${'name' in s ? s.name : ''}.`
         : dil
-          ? `Take ${vText(dil.V1, v2u)} of the ${fmt(M1!)} M stock and add water to ${vText(dil.V2, v2u)}. The amount of solute stays the same, so the dots spread out as the level rises and the concentration falls to ${fmt(M2!)} M.`
+          ? `Take ${vText(dil.V1, v2u)} of the ${fmt(M1!)} M stock and add water to ${vText(dil.V2, v2u)}. The amount of solute stays the same and the concentration falls to ${fmt(M2!)} M.`
           : ''
 
   const working =

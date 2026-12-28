@@ -16,6 +16,7 @@ import {
   toMixed,
   type Frac,
 } from './math-core'
+import { countOf } from '@/lib/i18n/count'
 
 const EXAMPLES = ['0.75', '0.(3)', '1.8(3)', '0.125', '0.(142857)', '2.375', '0.999...']
 
@@ -45,7 +46,7 @@ function decimalSteps(input: string): { result: Frac; steps: Step[]; raw: { n: b
     const places = fixedDigits.length
     steps.push({
       label: 'Count the digits after the decimal point.',
-      expr: `${display} has ${places} decimal place${places === 1 ? '' : 's'}`,
+      expr: `${display} has ${countOf(places, 'decimal place', 'decimal places')}`,
     })
     steps.push({
       label: 'Write the digits as a whole number over 1 followed by that many zeros.',
@@ -66,11 +67,11 @@ function decimalSteps(input: string): { result: Frac; steps: Step[]; raw: { n: b
       })
     }
     steps.push({
-      label: `Shift by a further ${k} place${k === 1 ? '' : 's'} so the repeating tails line up.`,
+      label: `Shift by ${countOf(k, 'more place', 'more places')} so that the repeating digits line up.`,
       expr: `10^${m + k} · x = ${10n ** BigInt(m + k)}x = ${signText}${intDigits}${fixedDigits}${repeatDigits}.(${repeatDigits})`,
     })
     steps.push({
-      label: 'Subtract the smaller shift from the larger. The infinite tails cancel exactly.',
+      label: 'Subtract the smaller shift from the larger. The repeating digits cancel.',
       expr: `(${10n ** BigInt(m + k)} − ${10n ** BigInt(m)})·|x| = ${BigInt(`${intDigits}${fixedDigits}${repeatDigits}`)} − ${BigInt(`${intDigits}${fixedDigits}` || '0')}`,
       note: `That leaves ${raw.d}·|x| = ${raw.n < 0n ? -raw.n : raw.n}, with no repeating part on either side.${sign < 0 ? ' The minus sign is put back at the end.' : ''}`,
     })
@@ -106,7 +107,7 @@ export default function DecimalToFractionConverter() {
     try {
       return { ok: true as const, ...decimalSteps(decimal) }
     } catch (err) {
-      return { ok: false as const, message: err instanceof Error ? err.message : 'Could not read that decimal.' }
+      return { ok: false as const, message: err instanceof Error ? err.message : 'This is not a decimal the tool can read. Try 0.75 or 0.(3).' }
     }
   }, [decimal])
 
@@ -125,19 +126,19 @@ export default function DecimalToFractionConverter() {
       if (expansion.repeat) {
         steps.push({
           label: 'A remainder repeated, so the digits repeat from that point on.',
-          expr: `repeating block: (${expansion.repeat}), ${expansion.repeat.length} digit${expansion.repeat.length === 1 ? '' : 's'} long`,
-          note: 'The cycle length can never exceed the denominator minus one, because there are only that many possible remainders.',
+          expr: `repeating block: (${expansion.repeat}), ${countOf(expansion.repeat.length, 'digit', 'digits')} long`,
+          note: 'The block is never longer than the denominator minus one.',
         })
       } else {
         steps.push({
           label: 'The remainder reached zero, so the decimal terminates.',
           expr: `${longDivisionString(expansion)} is exact`,
-          note: 'A fraction terminates exactly when its reduced denominator has no prime factors other than 2 and 5.',
+          note: 'This happens when the reduced denominator has no prime factors other than 2 and 5.',
         })
       }
       return { ok: true as const, f, expansion, steps }
     } catch (err) {
-      return { ok: false as const, message: err instanceof Error ? err.message : 'Could not read that fraction.' }
+      return { ok: false as const, message: err instanceof Error ? err.message : 'This is not a fraction the tool can read. Try 5/7 or 2 3/4.' }
     }
   }, [fraction])
 
@@ -151,7 +152,7 @@ export default function DecimalToFractionConverter() {
       <TabsContent value="to-fraction" className="mt-4 space-y-4">
         <ToolPanel
           title="Decimal to fraction"
-          description="Repeating decimals: put the repeating block in brackets, e.g. 0.(3) or 1.8(3). Plain decimals work as-is."
+          description="For a repeating decimal, put the repeating block in brackets: 0.(3) or 1.8(3)."
         >
           <Field
             label="Decimal number"
@@ -172,7 +173,7 @@ export default function DecimalToFractionConverter() {
 
         {forward === null ? (
           <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground" role="status">
-            Enter a decimal to see the exact fraction and the algebra behind it.
+            Enter a decimal to see the fraction and the steps.
           </p>
         ) : !forward.ok ? (
           <ErrorNote message={forward.message} />
@@ -183,8 +184,8 @@ export default function DecimalToFractionConverter() {
               value={forward.result.d === 1n ? String(forward.result.n) : `${forward.result.n}/${forward.result.d}`}
               sub={
                 forward.repeating
-                  ? 'Exact. A repeating decimal is always a rational number, so nothing is rounded here.'
-                  : 'Exact. Nothing is rounded, and the fraction gives back the same decimal.'
+                  ? 'Exact, with no rounding.'
+                  : 'Exact, with no rounding.'
               }
             />
             <StatGrid>
@@ -214,7 +215,7 @@ export default function DecimalToFractionConverter() {
       </TabsContent>
 
       <TabsContent value="to-decimal" className="mt-4 space-y-4">
-        <ToolPanel title="Fraction to decimal" description="Exact long division with the repeating cycle detected, not a rounded approximation.">
+        <ToolPanel title="Fraction to decimal" description="Long division that finds the repeating digits.">
           <Field
             label="Fraction"
             value={fraction}
@@ -227,7 +228,7 @@ export default function DecimalToFractionConverter() {
 
         {backward === null ? (
           <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground" role="status">
-            Enter a fraction to see its exact decimal expansion.
+            Enter a fraction to see its exact decimal.
           </p>
         ) : !backward.ok ? (
           <ErrorNote message={backward.message} />
@@ -239,11 +240,11 @@ export default function DecimalToFractionConverter() {
               sub={
                 backward.expansion.repeat
                   ? `The digits in brackets repeat forever (cycle length ${backward.expansion.repeat.length}).`
-                  : 'This decimal terminates exactly.'
+                  : 'This decimal ends.'
               }
             />
             <StatGrid>
-              <StatTile label="Rounded to 6 dp" value={(Number(backward.f.n) / Number(backward.f.d)).toFixed(6)} tone="muted" />
+              <StatTile label="Rounded to 6 decimals" value={(Number(backward.f.n) / Number(backward.f.d)).toFixed(6)} tone="muted" />
               <StatTile
                 label="Cycle length"
                 value={backward.expansion.repeat ? String(backward.expansion.repeat.length) : '0 (terminates)'}

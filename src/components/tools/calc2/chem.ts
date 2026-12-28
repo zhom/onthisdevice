@@ -97,7 +97,7 @@ export function parseFormula(raw: string): Parsed {
         counts.set(sym, (counts.get(sym) ?? 0) + n)
         empty = false
       } else if (ch >= 'a' && ch <= 'z') {
-        throw new ParseError(`Element symbols start with a capital letter: "${ch.toUpperCase()}" not "${ch}".`, i)
+        throw new ParseError(`Element symbols start with a capital letter: write "${ch.toUpperCase()}", not "${ch}".`, i)
       } else if (ch >= '0' && ch <= '9') {
         throw new ParseError('A number must follow an element or a closing bracket.', i)
       } else if (ch === ')' || ch === ']' || ch === '}') {

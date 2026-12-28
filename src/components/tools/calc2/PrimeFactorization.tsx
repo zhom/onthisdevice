@@ -7,6 +7,7 @@ import type { Ink } from './_viz/hooks'
 import { clamp01, phase, useTimeline } from './geo-anim'
 import { MAX_FACTOR, divisorCount, divisors, factorize, flatFactors, isPrime, parseWhole, powerForm } from './primes'
 import type { PrimePower } from './primes'
+import { countOf } from '@/lib/i18n/count'
 
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 const sup = (e: number) => String(e).replace(/\d/g, (c) => SUP[Number(c)] ?? c)
@@ -97,7 +98,7 @@ export default function PrimeFactorization() {
             partial
               ? run.error ?? searchNote(run.running, run.digits)
               : data && data.flat.length > 1
-                ? `${data.n} = ${data.flat.length <= 24 ? data.flat.join(' × ') : `${data.flat.length} prime factors`}`
+                ? `${data.n} = ${data.flat.length <= 24 ? data.flat.join(' × ') : countOf(data.flat.length, 'prime factor', 'prime factors')}`
                 : undefined
           }
           error={error}
@@ -125,8 +126,8 @@ export default function PrimeFactorization() {
             data
               ? data.prime
                 ? `${data.n} is prime, so its tree is a single leaf.`
-                : `Factor tree of ${data.n}: each step splits off the smallest prime (filled box) and carries the rest down to the right, until only primes are left. The leaves multiply back to ${data.n}.`
-              : 'Enter a whole number to grow its factor tree.'
+                : `Factor tree of ${data.n}: each step splits off the smallest prime (filled box) and carries the rest down to the right, until only primes are left.`
+              : 'Enter a whole number to see its factor tree.'
           }
           bar={<SimBar playing={tl.playing} onPlaying={tl.setPlaying} onReplay={tl.replay} reduced={tl.reduced} />}
         >
@@ -160,7 +161,7 @@ function divisionLines(n: bigint, flat: bigint[]): string[] {
     out.push(`${c} ÷ ${p} = ${c / p}`)
     c /= p
   }
-  if (shown < flat.length - 1) out.push(`… ${flat.length - 1 - shown} more divisions`)
+  if (shown < flat.length - 1) out.push(`… ${countOf(flat.length - 1 - shown, 'more division', 'more divisions')}`)
   out.push(`${flat[flat.length - 1]} is prime`)
   return out
 }

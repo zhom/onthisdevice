@@ -50,7 +50,7 @@ export default function TireSize() {
 
   const inch = (mm: number) => `${dec(mm / 25.4, 2)} in`
   const summary = ok
-    ? `${f.raw.a.trim()} is ${inch(A!.diameter)} (${dec(A!.diameter, 1)} mm) tall and ${f.raw.b.trim()} is ${inch(B!.diameter)} (${dec(B!.diameter, 1)} mm), ${dec(Math.abs(diff), 2)}% ${diff >= 0 ? 'larger' : 'smaller'}. Drawn to scale, both roll at ${fmt(speed!)} ${su}; the smaller tire turns faster. With the new tires, a speedometer that shows ${fmt(speed!)} means ${dec(shownTrue, 1)} ${su}.`
+    ? `${f.raw.a.trim()} is ${inch(A!.diameter)} (${dec(A!.diameter, 1)} mm) tall and ${f.raw.b.trim()} is ${inch(B!.diameter)} (${dec(B!.diameter, 1)} mm), ${dec(Math.abs(diff), 2)}% ${diff >= 0 ? 'larger' : 'smaller'}. With the new tires you drive ${dec(shownTrue, 1)} ${su} when the speedometer shows ${fmt(speed!)}.`
     : 'Enter two tire sizes.'
 
   const row = (name: string, a: number, b: number, unit: string, dp = 1) => (
@@ -132,7 +132,7 @@ export default function TireSize() {
               `difference = ${num(B!.diameter)} ÷ ${num(A!.diameter)} − 1 = ${num(diff / 100)}`,
               `true speed = shown × new ÷ current = ${num(speed!)} × ${num(B!.diameter)} ÷ ${num(A!.diameter)} = ${num(shownTrue)} ${su}`,
             ]}
-            caption="Sizes are the nominal figures on the sidewall; a real tire varies by a few millimeters with brand, wear and pressure."
+            caption="These are nominal sizes. A real tire varies by a few millimeters with brand, wear and pressure."
           />
         ) : null
       }

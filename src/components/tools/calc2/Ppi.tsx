@@ -73,7 +73,7 @@ export default function Ppi() {
   useEffect(() => paint())
 
   const summary = s
-    ? `${w} × ${h} pixels on a ${fmt(diagIn, 4)} in diagonal is ${dec(s.ppi, 2)} pixels per inch: each pixel is ${dec(s.pitch, 4)} mm wide. The lens enlarges the screen ${fmt(0.2646 / LENS_MM, 2)} times; the denser the screen, the finer its grid. From ${dec(s.retina, 1)} in (${dec(s.retina * 2.54, 0)} cm) away, a single pixel is too small for normal sight to pick out.`
+    ? `${w} × ${h} pixels on a ${fmt(diagIn, 4)} in diagonal is ${dec(s.ppi, 2)} pixels per inch: each pixel is ${dec(s.pitch, 4)} mm wide. The lens enlarges the screen ${fmt(0.2646 / LENS_MM, 2)} times; a denser screen has a finer grid. From ${dec(s.retina, 1)} in (${dec(s.retina * 2.54, 0)} cm) away, a single pixel is too small for normal sight to pick out.`
     : 'Enter the resolution and the diagonal.'
 
   return (

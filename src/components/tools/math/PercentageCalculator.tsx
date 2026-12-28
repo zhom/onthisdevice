@@ -58,7 +58,7 @@ export default function PercentageCalculator() {
         {
           label: 'Answer.',
           expr: `${fmtNum(p)}% of ${fmtNum(v)} = ${fmtNum(result, 10)}`,
-          note: 'The same answer comes from (percent × number) ÷ 100. The order of the two operations does not matter.',
+          note: 'The same answer comes from (percent × number) ÷ 100.',
         },
       ],
       tiles: [
@@ -73,7 +73,7 @@ export default function PercentageCalculator() {
     const pair = bothNumbers(partValue, wholeValue)
     if (!pair) return null
     const [part, whole] = pair
-    if (whole === 0) return { error: 'The second number is 0, so there is nothing to compare against. A percentage of zero is undefined.' }
+    if (whole === 0) return { error: 'The second number is 0. A percentage of zero is undefined.' }
     const pct = (part / whole) * 100
     return {
       answer: `${fmtGrouped(pct, 8)}%`,
@@ -122,7 +122,7 @@ export default function PercentageCalculator() {
         {
           label: 'Divide the change by the original value.',
           expr: `${fmtNum(diff, 10)} ÷ ${fmtNum(Math.abs(from))} = ${fmtNum(diff / Math.abs(from), 12)}`,
-          note: from < 0 ? 'The starting value is negative, so its magnitude is used as the base, as is usual.' : undefined,
+          note: from < 0 ? 'The starting value is negative, so the calculation divides by its size without the sign.' : undefined,
         },
         {
           label: 'Multiply by 100 to express it as a percentage.',
@@ -168,7 +168,7 @@ export default function PercentageCalculator() {
         {
           label: 'Shortcut: multiply once by the combined factor.',
           expr: `${fmtNum(base)} × ${fmtNum(1 + signed / 100, 8)} = ${fmtNum(result, 10)}`,
-          note: 'Chaining several percentage changes multiplies these factors together, which is why they never simply add up.',
+          note: 'To combine several percentage changes, multiply their factors.',
         },
       ],
       tiles: [
@@ -213,7 +213,7 @@ export default function PercentageCalculator() {
         </TabsList>
 
         <TabsContent value="of" className="mt-4">
-          <ToolPanel title="What is X% of Y?" description="The everyday case: a tip, a tax line, a share of a total.">
+          <ToolPanel title="What is X% of Y?" description="For a tip, a tax or a share of a total.">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Percentage (X)" value={ofPercent} onChange={setOfPercent} placeholder="15" suffix="%" />
               <Field label="Of this number (Y)" value={ofValue} onChange={setOfValue} placeholder="240" />
@@ -223,7 +223,7 @@ export default function PercentageCalculator() {
         </TabsContent>
 
         <TabsContent value="is-what" className="mt-4">
-          <ToolPanel title="X is what percent of Y?" description="Turn a part and a whole into a percentage: scores, shares, conversion rates.">
+          <ToolPanel title="X is what percent of Y?" description="For test scores, shares and conversion rates.">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Part (X)" value={partValue} onChange={setPartValue} placeholder="36" />
               <Field label="Whole (Y)" value={wholeValue} onChange={setWholeValue} placeholder="240" />
@@ -233,7 +233,7 @@ export default function PercentageCalculator() {
         </TabsContent>
 
         <TabsContent value="change" className="mt-4">
-          <ToolPanel title="Percentage increase or decrease" description="Compare a new value against the value it started from.">
+          <ToolPanel title="Percentage increase or decrease" description="Compare a new value with the old one.">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Original value (from)" value={fromValue} onChange={setFromValue} placeholder="80" />
               <Field label="New value (to)" value={toValue} onChange={setToValue} placeholder="100" />
@@ -243,7 +243,7 @@ export default function PercentageCalculator() {
         </TabsContent>
 
         <TabsContent value="adjust" className="mt-4">
-          <ToolPanel title="Add or subtract a percentage" description="Mark a price up, take a discount off, add sales tax.">
+          <ToolPanel title="Add or subtract a percentage" description="For a markup, a discount or sales tax.">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Starting number (X)" value={baseValue} onChange={setBaseValue} placeholder="250" />
               <Field label="Percentage (Y)" value={adjustPercent} onChange={setAdjustPercent} placeholder="20" suffix="%" />

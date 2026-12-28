@@ -43,7 +43,7 @@ function solveQuadratic(a: number, b: number, c: number): Solution {
     note: `Equation: ${equationText(a, b, c)}`,
   })
   steps.push({
-    label: 'Compute the discriminant, which decides what kind of roots exist.',
+    label: 'Calculate the discriminant. Its sign tells you the kind of roots.',
     expr: `Δ = b² − 4ac = (${fmtNum(b, 8)})² − 4(${fmtNum(a, 8)})(${fmtNum(c, 8)}) = ${fmtNum(discriminant, 8)}`,
     note:
       discriminant > 0
@@ -73,7 +73,7 @@ function solveQuadratic(a: number, b: number, c: number): Solution {
       expr: `√${fmtNum(discriminant, 8)} = ${fmtNum(sq, 10)}`,
     })
     steps.push({
-      label: 'Evaluate the plus branch and the minus branch.',
+      label: 'Calculate the result with plus and with minus.',
       expr: `x₁ = (${fmtNum(-b, 8)} + ${fmtNum(sq, 8)}) / ${fmtNum(2 * a, 8)} = ${fmtNum(r1, 10)}\nx₂ = (${fmtNum(-b, 8)} − ${fmtNum(sq, 8)}) / ${fmtNum(2 * a, 8)} = ${fmtNum(r2, 10)}`,
     })
   } else if (discriminant === 0) {
@@ -82,7 +82,7 @@ function solveQuadratic(a: number, b: number, c: number): Solution {
     realRoots = [r]
     roots = [fmtNum(r, 10)]
     steps.push({
-      label: 'The discriminant is zero, so the ± term vanishes and both roots coincide.',
+      label: 'The discriminant is zero, so both roots are the same.',
       expr: `x = −b / 2a = ${fmtNum(-b, 8)} / ${fmtNum(2 * a, 8)} = ${fmtNum(r, 10)}`,
       note: 'This is a double root: the factor (x − r) appears twice.',
     })
@@ -122,7 +122,7 @@ function solveQuadratic(a: number, b: number, c: number): Solution {
         : `${a === 1 ? '' : `${fmtNum(a, 6)}`}(x ${realRoots[0] >= 0 ? '−' : '+'} ${fmtNum(Math.abs(realRoots[0]), 8)})(x ${realRoots[1] >= 0 ? '−' : '+'} ${fmtNum(Math.abs(realRoots[1]), 8)})`
 
   steps.push({
-    label: kind === 'complex' ? 'Over the reals there is no factorisation.' : 'Write the factored form from the roots.',
+    label: kind === 'complex' ? 'There is no factorization over the real numbers.' : 'Write the factored form from the roots.',
     expr: kind === 'complex' ? `${equationText(a, b, c)} has no real linear factors (Δ < 0).` : `${equationText(a, b, c).replace(' = 0', '')} = ${factored}`,
   })
 
@@ -204,8 +204,7 @@ function Parabola({ a, b, c, vertex, realRoots }: { a: number; b: number; c: num
         </svg>
       </div>
       <figcaption className="text-xs text-muted-foreground">
-        The curve y = ax² + bx + c. The dashed line is the axis of symmetry, the filled dot is the vertex, and any points on the
-        x-axis are the real roots.
+        The dashed line is the axis of symmetry, the filled dot is the vertex, and the points on the x-axis are the real roots.
       </figcaption>
     </figure>
   )
@@ -232,8 +231,8 @@ export default function QuadraticEquationSolver() {
           ok: false as const,
           message:
             c === 0
-              ? 'With a, b and c all zero, the equation 0 = 0 is true for every x. There is nothing to solve.'
-              : 'With a and b both zero the equation says a non-zero constant equals zero, which has no solution.',
+              ? 'With a, b and c all zero, the equation 0 = 0 is true for every x.'
+              : 'With a and b both zero there is no solution, because c is not zero.',
         }
       }
       const x = -c / b
@@ -242,7 +241,7 @@ export default function QuadraticEquationSolver() {
         x,
         steps: [
           {
-            label: 'a is zero, so the x² term disappears and this is a linear equation, not a quadratic.',
+            label: 'a is zero, so this is a linear equation.',
             expr: `${fmtNum(b, 8)}x ${c >= 0 ? '+' : '−'} ${fmtNum(Math.abs(c), 8)} = 0`,
           },
           { label: 'Move the constant across.', expr: `${fmtNum(b, 8)}x = ${fmtNum(-c, 8)}` },
@@ -252,7 +251,7 @@ export default function QuadraticEquationSolver() {
     }
     const solution = solveQuadratic(a, b, c)
     if (![solution.discriminant, solution.vertex.h, solution.vertex.k, ...solution.realRoots].every(Number.isFinite)) {
-      return { ok: false as const, message: 'These coefficients are too far apart in size to solve in double precision. Scale the equation.' }
+      return { ok: false as const, message: 'These coefficients differ too much in size. Multiply or divide the equation by a constant and try again.' }
     }
     return { ok: true as const, solution }
   }, [aRaw, bRaw, cRaw])
@@ -266,7 +265,7 @@ export default function QuadraticEquationSolver() {
 
   return (
     <div className="space-y-5">
-      <ToolPanel title="ax² + bx + c = 0" description="Enter the three coefficients. Negative values and decimals are fine.">
+      <ToolPanel title="ax² + bx + c = 0" description="Enter the three coefficients.">
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="a (coefficient of x²)" value={aRaw} onChange={setARaw} placeholder="1" />
           <Field label="b (coefficient of x)" value={bRaw} onChange={setBRaw} placeholder="-3" />

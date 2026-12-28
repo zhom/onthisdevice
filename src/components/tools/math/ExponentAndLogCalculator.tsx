@@ -4,6 +4,7 @@ import { ToolPanel } from '@/components/shared/ToolPanel'
 import { ErrorNote } from '@/components/shared/ErrorNote'
 import { AnswerBanner, Field, StatGrid, StatTile, StepList, type Step } from './ui'
 import { fmtGrouped, fmtNum, parseNum, superscript } from './math-core'
+import { countOf } from '@/lib/i18n/count'
 
 type Outcome =
   | { ok: true; answer: string; sub?: string; tiles: { label: string; value: string; hint?: string }[]; steps: Step[] }
@@ -44,12 +45,12 @@ function PowerTab() {
     const b = parseNum(base)
     const n = parseNum(exponent)
     if (b === null || n === null) return null
-    if (b === 0 && n < 0) return { ok: false, message: 'Zero to a negative power means dividing by zero, which is undefined.' }
+    if (b === 0 && n < 0) return { ok: false, message: 'Zero to a negative power is a division by zero, which is undefined.' }
     if (b < 0 && !Number.isInteger(n)) {
       return { ok: false, message: 'A negative base with a fractional exponent has no real value: it would be an even root of a negative number.' }
     }
     const value = Math.pow(b, n)
-    if (!Number.isFinite(value)) return { ok: false, message: 'That power overflows what a double-precision number can hold (about 1.8 × 10³⁰⁸).' }
+    if (!Number.isFinite(value)) return { ok: false, message: 'The result is above the limit of about 1.8 × 10³⁰⁸.' }
 
     const steps: Step[] = []
     if (Number.isInteger(n) && n >= 0 && n <= 12) {
@@ -77,7 +78,7 @@ function PowerTab() {
     steps.push({
       label: 'Check with logarithms.',
       expr: b > 0 ? `log₁₀(result) = ${fmtNum(n)} × log₁₀(${fmtNum(b)}) = ${fmtNum(n * Math.log10(b), 8)}` : 'Logarithm check needs a positive base.',
-      note: 'The exponent rule log(bⁿ) = n·log(b) turns a big multiplication into an easy addition.',
+      note: 'The exponent rule log(bⁿ) = n·log(b) turns a power into a multiplication.',
     })
 
     return {
@@ -124,7 +125,7 @@ function RootTab() {
       return { ok: false, message: 'A fractional root of a negative number has no real value.' }
     }
     const result = x < 0 ? -Math.pow(-x, 1 / n) : Math.pow(x, 1 / n)
-    if (!Number.isFinite(result)) return { ok: false, message: 'That root could not be computed as a real number.' }
+    if (!Number.isFinite(result)) return { ok: false, message: 'This root is not a real number.' }
 
     const steps: Step[] = [
       {
@@ -134,7 +135,7 @@ function RootTab() {
       {
         label: 'Evaluate using logarithms.',
         expr: `exp( ln(${fmtNum(Math.abs(x))}) / ${fmtNum(n)} ) = exp( ${fmtNum(Math.log(Math.abs(x)), 8)} / ${fmtNum(n)} ) = ${fmtNum(Math.abs(result), 10)}`,
-        note: x < 0 ? 'The base is negative and the root is odd, so the sign carries through to the answer.' : undefined,
+        note: x < 0 ? 'The number is negative and the root is odd, so the answer is negative.' : undefined,
       },
       {
         label: 'Check by raising the answer back to the power.',
@@ -149,7 +150,7 @@ function RootTab() {
       tiles: [
         { label: 'Square root', value: x < 0 ? 'not real' : fmtNum(Math.sqrt(x), 10) },
         { label: 'Cube root', value: fmtNum(Math.cbrt(x), 10) },
-        { label: 'Exact?', value: Number.isInteger(result) ? 'Yes, a whole number' : 'No, irrational or non-terminating' },
+        { label: 'Exact?', value: Number.isInteger(result) ? 'Yes, a whole number' : 'No, the decimal does not end' },
       ],
       steps,
     }
@@ -187,7 +188,7 @@ function LogTab() {
         expr: `log base ${fmtNum(b)} of ${fmtNum(x)}  ⇔  ${fmtNum(b)}^? = ${fmtNum(x)}`,
       },
       {
-        label: 'Use the change-of-base rule so it can be computed with natural logs.',
+        label: 'Use the change-of-base rule with natural logs.',
         expr: `log_${fmtNum(b)}(${fmtNum(x)}) = ln(${fmtNum(x)}) / ln(${fmtNum(b)})`,
       },
       {
@@ -249,7 +250,7 @@ function SciNotationTab() {
       return {
         ok: true,
         answer: '0 × 10⁰',
-        sub: 'Zero has no meaningful exponent in scientific notation.',
+        sub: 'Zero has no exponent in scientific notation.',
         tiles: [],
         steps: [{ label: 'Zero is written as 0 in every notation.', expr: '0 = 0 × 10⁰' }],
       }
@@ -272,9 +273,9 @@ function SciNotationTab() {
       ],
       steps: [
         {
-          label: 'Move the decimal point until exactly one non-zero digit sits in front of it.',
+          label: 'Move the decimal point until one non-zero digit is in front of it.',
           expr: `${fmtGrouped(n, 8)} → ${fmtNum(mant, 10)}`,
-          note: `The point moved ${Math.abs(exp)} place${Math.abs(exp) === 1 ? '' : 's'} ${exp > 0 ? 'left' : 'right'}.`,
+          note: `The point moved ${countOf(Math.abs(exp), 'place', 'places')} ${exp > 0 ? 'left' : 'right'}.`,
         },
         {
           label: 'The number of places becomes the exponent: left is positive, right is negative.',
@@ -290,7 +291,7 @@ function SciNotationTab() {
     if (m === null || p === null) return null
     if (!Number.isInteger(p)) return { ok: false, message: 'The exponent in scientific notation has to be a whole number.' }
     const value = m * 10 ** p
-    if (!Number.isFinite(value)) return { ok: false, message: 'That value is larger than a double-precision number can represent.' }
+    if (!Number.isFinite(value)) return { ok: false, message: 'That value is above the limit of about 1.8 × 10³⁰⁸.' }
     return {
       ok: true,
       answer: Math.abs(value) >= 1e21 || (Math.abs(value) < 1e-6 && value !== 0) ? value.toExponential(10) : fmtGrouped(value, 10),
@@ -302,8 +303,8 @@ function SciNotationTab() {
       ],
       steps: [
         {
-          label: 'Multiplying by 10 to a power just shifts the decimal point.',
-          expr: `${fmtNum(m)} × 10${superscript(String(p))}: move the point ${Math.abs(p)} place${Math.abs(p) === 1 ? '' : 's'} to the ${p >= 0 ? 'right' : 'left'}`,
+          label: 'Multiplying by a power of 10 shifts the decimal point.',
+          expr: `${fmtNum(m)} × 10${superscript(String(p))}: move the point ${countOf(Math.abs(p), 'place', 'places')} to the ${p >= 0 ? 'right' : 'left'}`,
         },
         {
           label: 'Fill the gap with zeros.',

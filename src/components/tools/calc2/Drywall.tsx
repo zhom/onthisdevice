@@ -5,6 +5,7 @@ import { dec, fmt, num } from './_viz/format'
 import { prepCanvas, useInk, useResizeSignal, useSimLoop } from './_viz/hooks'
 import type { Ink } from './_viz/hooks'
 import { DOOR_FT2, SHEETS, WINDOW_FT2, drywall } from './drywall'
+import { countOf } from '@/lib/i18n/count'
 
 type Units = 'ft' | 'm'
 const UNITS = [
@@ -105,10 +106,10 @@ export default function Drywall() {
           label={`Sheets of ${sheet.label}`}
           value={r ? r.sheets : '–'}
           format={(n) => dec(n, 0)}
-          sub={r ? `${dec(A(r.net), 1)} ${au} of board after openings, plus ${fmt(waste!, 3)} % waste` : undefined}
+          sub={r ? `${dec(A(r.net), 1)} ${au} of board after openings, plus ${fmt(waste!, 3)}% waste` : undefined}
           copy={
             r
-              ? `${r.sheets} sheets of ${sheet.label}; ${dec(A(r.net), 1)} ${au} of board; about ${fmt(r.screws)} screws, ${dec(r.compoundGal, 1)} gal of joint compound and ${fmt(Math.round(r.tapeFt))} ft of tape`
+              ? `${countOf(r.sheets, 'sheet', 'sheets')} of ${sheet.label}; ${dec(A(r.net), 1)} ${au} of board; about ${fmt(r.screws)} screws, ${dec(r.compoundGal, 1)} gal of joint compound and ${fmt(Math.round(r.tapeFt))} ft of tape`
               : undefined
           }
         >
@@ -118,8 +119,8 @@ export default function Drywall() {
               <Stat label="Ceiling area" value={A(r.ceiling)} format={(n) => dec(n, 1)} unit={au} />
               <Stat label="Openings" value={A(r.openings)} format={(n) => dec(n, 1)} unit={au} />
               <Stat label="Screws" value={r.screws} format={(n) => fmt(Math.round(n))} />
-              <Stat label="Joint compound" value={`${dec(r.compoundGal, 1)} gal, ${r.pails} pail${r.pails === 1 ? '' : 's'}`} />
-              <Stat label="Joint tape" value={`${fmt(Math.round(r.tapeFt))} ft, ${r.tapeRolls} roll${r.tapeRolls === 1 ? '' : 's'}`} />
+              <Stat label="Joint compound" value={`${dec(r.compoundGal, 1)} gal, ${countOf(r.pails, 'pail', 'pails')}`} />
+              <Stat label="Joint tape" value={`${fmt(Math.round(r.tapeFt))} ft, ${countOf(r.tapeRolls, 'roll', 'rolls')}`} />
             </>
           ) : null}
         </Result>
@@ -136,7 +137,7 @@ export default function Drywall() {
             sheetW={sheet.w}
             sheetL={sheet.l}
             units={units}
-            summary={`The four walls unfolded${surface === 'both' ? ' and the ceiling' : ''}, drawn to scale. Sheets of ${sheet.label} go up one at a time, hung horizontally with the joints staggered; doors and windows are cut out. The count in the result comes from the area, so it covers offcuts; a layout of whole sheets can differ by a sheet or two.`}
+            summary={`The four walls unfolded${surface === 'both' ? ' and the ceiling' : ''}, drawn to scale. Sheets of ${sheet.label} hang horizontally with staggered joints. The number in the result comes from the area, so a layout of whole sheets can differ by a sheet or two.`}
           />
         ) : (
           <Stage summary="Enter the room size to see the walls.">

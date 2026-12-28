@@ -91,7 +91,7 @@ const temperature: Dimension = {
   base: 'k',
   minBase: 0,
   minBaseMessage:
-    'That is below absolute zero (−273.15 °C / −459.67 °F / 0 K). Nothing can be colder than that.',
+    'That is below absolute zero (−273.15 °C / −459.67 °F / 0 K).',
   chartValues: [-40, -20, -10, 0, 5, 10, 15, 20, 25, 30, 37, 40, 50, 100],
   units: [
     {
@@ -135,7 +135,7 @@ const temperature: Dimension = {
       group: 'Historical',
       factor: 1.25,
       offset: 273.15,
-      note: 'Water freezes at 0 °Ré and boils at 80 °Ré. Still seen in some cheese and syrup recipes.',
+      note: 'Water freezes at 0 °Ré and boils at 80 °Ré. Some cheese and syrup recipes use it.',
     },
   ],
   common: [
@@ -249,7 +249,7 @@ const speed: Dimension = {
       symbol: 'Mach',
       group: 'Nautical & aviation',
       factor: 340.29,
-      note: 'Speed of sound in dry air at 15 °C, sea level. It falls to about 295 m/s at cruise altitude, so Mach is not a fixed speed.',
+      note: 'Speed of sound in dry air at sea level and 15 °C. At cruise altitude it is about 295 m/s.',
     },
     { id: 'c', name: 'Speed of light', symbol: 'c', group: 'Physics', factor: 299792458, note: 'Exact by definition.' },
   ],
@@ -299,7 +299,7 @@ const time: Dimension = {
       symbol: 'yr',
       group: 'Calendar',
       factor: 31556952,
-      note: '365.2425 days, the long-run average once leap years are counted.',
+      note: '365.2425 days, the average with leap years.',
     },
     { id: 'decade', name: 'Decade', symbol: 'dec', group: 'Calendar', factor: 315569520 },
     { id: 'century', name: 'Century', symbol: 'cent', group: 'Calendar', factor: 3155695200 },
@@ -349,12 +349,12 @@ const data: Dimension = {
   name: 'Digital storage',
   base: 'bit',
   minBase: 0,
-  minBaseMessage: 'A negative amount of data does not exist. Enter zero or more.',
+  minBaseMessage: 'Enter zero or more.',
   chartValues: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048],
   modes: {
     label: 'Interpret KB, MB, GB, TB as',
     help:
-      'Storage manufacturers and macOS count 1 kB = 1,000 bytes. Windows, RAM sizes and most download managers count 1 KB = 1,024 bytes. Switch between the two and every KB/MB/GB/TB row below changes with it. KiB, MiB and GiB are always 1,024-based, which is why they were invented.',
+      'Drive makers and macOS count 1 kB as 1,000 bytes. Windows and RAM sizes count 1 KB as 1,024 bytes. KiB, MiB and GiB are always steps of 1,024.',
     options: [
       {
         id: 'decimal',
@@ -372,12 +372,12 @@ const data: Dimension = {
     { id: 'bit', name: 'Bit', symbol: 'bit', group: 'Base', factor: 1, note: 'A single 0 or 1.' },
     { id: 'nibble', name: 'Nibble', symbol: 'nibble', group: 'Base', factor: 4, note: 'Four bits, one hexadecimal digit.' },
     { id: 'byte', name: 'Byte', symbol: 'B', group: 'Base', factor: 8, note: 'Eight bits. One ASCII character.' },
-    dataUnit('kb', 'Kilobyte', 'KB', 1000, KI, 'The first ambiguous prefix.'),
+    dataUnit('kb', 'Kilobyte', 'KB', 1000, KI, '1,000 or 1,024 bytes.'),
     dataUnit('mb', 'Megabyte', 'MB', 1000 ** 2, KI ** 2, 'A minute of MP3 audio is roughly 1 MB.'),
     dataUnit('gb', 'Gigabyte', 'GB', 1000 ** 3, KI ** 3, 'The unit on most phone and drive labels.'),
     dataUnit('tb', 'Terabyte', 'TB', 1000 ** 4, KI ** 4, 'A “1 TB” drive shows as 931 GiB in Windows.'),
     dataUnit('pb', 'Petabyte', 'PB', 1000 ** 5, KI ** 5, 'Data-center scale.'),
-    { id: 'kib', name: 'Kibibyte', symbol: 'KiB', group: 'Binary (IEC, always 1024)', factor: 8 * KI, note: 'Always exactly 1,024 bytes.' },
+    { id: 'kib', name: 'Kibibyte', symbol: 'KiB', group: 'Binary (IEC, always 1024)', factor: 8 * KI, note: 'Always 1,024 bytes.' },
     { id: 'mib', name: 'Mebibyte', symbol: 'MiB', group: 'Binary (IEC, always 1024)', factor: 8 * KI ** 2, note: 'Exactly 1,048,576 bytes.' },
     { id: 'gib', name: 'Gibibyte', symbol: 'GiB', group: 'Binary (IEC, always 1024)', factor: 8 * KI ** 3, note: 'Exactly 1,073,741,824 bytes.' },
     { id: 'tib', name: 'Tebibyte', symbol: 'TiB', group: 'Binary (IEC, always 1024)', factor: 8 * KI ** 4, note: 'Exactly 1,099,511,627,776 bytes.' },
@@ -408,7 +408,7 @@ const pressure: Dimension = {
   chartValues: [1, 2, 5, 10, 20, 30, 32, 35, 40, 50, 100, 1000],
   units: [
     { id: 'pa', name: 'Pascal', symbol: 'Pa', group: 'SI', factor: 1, note: 'One newton per square meter.' },
-    { id: 'hpa', name: 'Hectopascal', symbol: 'hPa', group: 'SI', factor: 100, note: 'The weather-forecast unit; identical to the millibar.' },
+    { id: 'hpa', name: 'Hectopascal', symbol: 'hPa', group: 'SI', factor: 100, note: 'Used in weather forecasts. Equal to a millibar.' },
     { id: 'kpa', name: 'Kilopascal', symbol: 'kPa', group: 'SI', factor: 1000 },
     { id: 'mpa', name: 'Megapascal', symbol: 'MPa', group: 'SI', factor: 1e6, note: 'Also written N/mm² in engineering.' },
     { id: 'bar', name: 'Bar', symbol: 'bar', group: 'Metric practical', factor: 100000, note: 'Exactly 100 kPa, close to one atmosphere.' },
@@ -461,7 +461,7 @@ const energy: Dimension = {
     { id: 'btu', name: 'British thermal unit', symbol: 'BTU', group: 'Nutrition & heat', factor: 1055.05585262, note: 'IT definition. Heating and air-conditioning ratings.' },
     { id: 'therm', name: 'Therm (US)', symbol: 'thm', group: 'Nutrition & heat', factor: 105480400, note: 'The US gas-bill unit: 100,000 BTU measured at 59 °F, or 99,976 IT BTU.' },
     { id: 'ftlb', name: 'Foot-pound', symbol: 'ft·lb', group: 'Mechanical', factor: 1.3558179483314004, note: 'Also the imperial unit of torque.' },
-    { id: 'nm', name: 'Newton-meter', symbol: 'N·m', group: 'Mechanical', factor: 1, note: 'Dimensionally identical to the joule.' },
+    { id: 'nm', name: 'Newton-meter', symbol: 'N·m', group: 'Mechanical', factor: 1, note: 'As energy, equal to one joule.' },
     { id: 'ev', name: 'Electronvolt', symbol: 'eV', group: 'Atomic', factor: 1.602176634e-19, note: 'Exact since the 2019 SI redefinition.' },
   ],
   common: [
@@ -556,20 +556,20 @@ interface Ingredient {
  * back to grams returns exactly the number bakers already know.
  */
 export const INGREDIENTS: Ingredient[] = [
-  { id: 'water', label: 'Water', density: 1, note: 'The reference: 1 mL of water weighs exactly 1 g.' },
-  { id: 'flour', label: 'Flour (all-purpose, spooned)', density: 125 / CUP_ML, note: 'Spooned into the cup and leveled. Scooping straight from the bag packs in up to 145 g, which is why weighing flour is worth it.' },
+  { id: 'water', label: 'Water', density: 1, note: '1 mL of water weighs 1 g.' },
+  { id: 'flour', label: 'Flour (all-purpose, spooned)', density: 125 / CUP_ML, note: 'Spooned into the cup and leveled off. A cup scooped from the bag holds up to 145 g.' },
   { id: 'flour-bread', label: 'Bread flour', density: 128 / CUP_ML, note: 'Slightly heavier than all-purpose flour.' },
-  { id: 'sugar', label: 'Sugar (granulated white)', density: 200 / CUP_ML, note: 'Standard granulated or caster sugar.' },
+  { id: 'sugar', label: 'Sugar (granulated white)', density: 200 / CUP_ML, note: 'Granulated or superfine sugar.' },
   { id: 'sugar-brown', label: 'Brown sugar (packed)', density: 220 / CUP_ML, note: 'Firmly packed into the cup, as recipes assume.' },
-  { id: 'sugar-powdered', label: 'Powdered / icing sugar', density: 120 / CUP_ML, note: 'Unsifted; sifting drops it to about 100 g per cup.' },
+  { id: 'sugar-powdered', label: 'Powdered sugar', density: 120 / CUP_ML, note: 'Unsifted; sifting drops it to about 100 g per cup.' },
   { id: 'butter', label: 'Butter', density: 227 / CUP_ML, note: 'A US stick is ¼ lb = ½ cup = 113 g.' },
-  { id: 'milk', label: 'Milk (whole)', density: 1.03, note: 'Skimmed milk is a fraction denser; cream is lighter.' },
-  { id: 'oil', label: 'Vegetable oil', density: 0.918, note: 'Oil is lighter than water, so it floats.' },
-  { id: 'honey', label: 'Honey', density: 340 / CUP_ML, note: 'Close enough for golden syrup, maple syrup and molasses too.' },
+  { id: 'milk', label: 'Milk (whole)', density: 1.03, note: 'Skim milk is slightly denser, and cream is lighter.' },
+  { id: 'oil', label: 'Vegetable oil', density: 0.918, note: 'Lighter than water.' },
+  { id: 'honey', label: 'Honey', density: 340 / CUP_ML, note: 'Also close for maple syrup and molasses.' },
   { id: 'rice', label: 'Rice (white, uncooked)', density: 185 / CUP_ML, note: 'Long-grain, unrinsed.' },
   { id: 'oats', label: 'Oats (rolled)', density: 90 / CUP_ML, note: 'Old-fashioned rolled oats, loosely filled.' },
   { id: 'cocoa', label: 'Cocoa powder', density: 85 / CUP_ML, note: 'Unsweetened, spooned and leveled.' },
-  { id: 'salt', label: 'Salt (fine table)', density: 288 / CUP_ML, note: 'Kosher and flaky salts are far lighter by volume, up to half as much per spoon.' },
+  { id: 'salt', label: 'Salt (fine table)', density: 288 / CUP_ML, note: 'Kosher and flaky salts can weigh half as much per spoon.' },
 ]
 
 const massUnit = (id: string, name: string, symbol: string, grams: number, note?: string): UnitDef => ({
@@ -587,12 +587,12 @@ const cooking: Dimension = {
   name: 'Cooking measurement',
   base: 'ml',
   minBase: 0,
-  minBaseMessage: 'Recipes do not use negative quantities. Enter zero or more.',
+  minBaseMessage: 'Enter zero or more.',
   chartValues: [0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 4, 6, 8, 10],
   modes: {
     label: 'Ingredient',
     help:
-      'Volume-to-volume conversions (cups to tablespoons, mL to fl oz) are the same for everything. Converting a volume into a weight is not: a cup of flour and a cup of honey differ by almost three times. Pick the ingredient and every weight row below uses its real density.',
+      'A volume converts to a weight only with the density of the ingredient. A cup of honey weighs almost three times as much as a cup of flour.',
     options: INGREDIENTS.map((i) => ({
       id: i.id,
       label: i.label,
@@ -651,7 +651,7 @@ const fuel: Dimension = {
       symbol: 'L/100 km',
       group: 'Consumption (lower is better)',
       factor: 1,
-      note: 'Europe, Canada, Australia, China. A consumption figure: it goes down as the car gets more efficient.',
+      note: 'Europe, Canada, Australia, China. A lower number is better.',
     },
     {
       id: 'l100mi',
@@ -702,7 +702,7 @@ const fuel: Dimension = {
       symbol: 'kWh/100 km',
       group: 'Electric',
       factor: 1 / 8.9,
-      note: 'Using the US EPA figure that 1 US gallon of petrol ≈ 33.7 kWh, so 1 L ≈ 8.9 kWh. An energy-equivalence figure, not a measurement of the same fuel.',
+      note: 'Using the US EPA figure that 1 US gallon of gasoline ≈ 33.7 kWh, so 1 L ≈ 8.9 kWh. This compares energy, not fuel.',
     },
   ],
   common: [

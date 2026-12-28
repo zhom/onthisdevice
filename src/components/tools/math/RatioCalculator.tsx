@@ -50,7 +50,7 @@ function ProportionSolver() {
     const nums = raw.map(parseNum)
     const blanks = nums.map((n, i) => (n === null && raw[i].trim() === '' ? i : -1)).filter((i) => i >= 0)
     const unreadable = raw.some((r, i) => r.trim() !== '' && nums[i] === null)
-    if (unreadable) return { ok: false as const, message: 'One of the boxes has something that is not a number in it.' }
+    if (unreadable) return { ok: false as const, message: 'One of the boxes does not hold a number.' }
     if (blanks.length === 0) {
       const [na, nb, nc, nd] = nums as number[]
       const lhs = na * nd
@@ -62,7 +62,7 @@ function ProportionSolver() {
         nums: nums as number[],
         steps: [
           {
-            label: 'All four terms are filled in, so this checks whether the proportion holds.',
+            label: 'All four terms are filled in, so the tool checks whether the ratios are equal.',
             expr: `${fmtNum(na)} × ${fmtNum(nd)} = ${fmtNum(lhs)}   and   ${fmtNum(nb)} × ${fmtNum(nc)} = ${fmtNum(rhs)}`,
           },
           {
@@ -74,7 +74,7 @@ function ProportionSolver() {
       }
     }
     if (blanks.length > 1) {
-      return { ok: false as const, message: 'Leave exactly one box empty. The calculator solves for that term.' }
+      return { ok: false as const, message: 'Leave one box empty. The calculator solves for that term.' }
     }
     const idx = blanks[0]
     const [na, nb, nc, nd] = nums
@@ -127,7 +127,7 @@ function ProportionSolver() {
 
   return (
     <div className="space-y-4">
-      <ToolPanel title="Solve A : B = C : D" description="Leave one box empty and it is filled in by cross-multiplication.">
+      <ToolPanel title="Solve A : B = C : D" description="Leave one box empty.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Field label="A" value={a} onChange={setA} placeholder="3" />
           <Field label="B" value={b} onChange={setB} placeholder="4" />
@@ -184,20 +184,20 @@ function SimplifyRatio() {
       const normalised = first === 0 ? null : simplified.map((n) => Number(n) / first)
       if (normalised) {
         steps.push({
-          label: 'Normalise to "1 : n" by dividing through by the first term.',
+          label: 'Divide by the first term to get "1 : n".',
           expr: normalised.map((n) => fmtNum(n, 6)).join(' : '),
         })
       }
       const total = parse.terms.reduce((x, y) => x + y, 0)
       return { ok: true as const, parse, integers, divisor, simplified, steps, normalised, total }
     } catch (err) {
-      return { ok: false as const, message: err instanceof Error ? err.message : 'Could not read that ratio.' }
+      return { ok: false as const, message: err instanceof Error ? err.message : 'This is not a ratio the tool can read. Try 16:9.' }
     }
   }, [input])
 
   return (
     <div className="space-y-4">
-      <ToolPanel title="Simplify a ratio" description="Any number of terms, decimals allowed. 1920:1080, 2.5:1.5, 4:6:10 all work.">
+      <ToolPanel title="Simplify a ratio" description="Two or more terms, such as 1920:1080, 2.5:1.5 or 4:6:10.">
         <Field label="Ratio" value={input} onChange={setInput} inputMode="text" placeholder="1920:1080" hint="Separate terms with colons." />
       </ToolPanel>
       {!outcome.ok ? (
@@ -240,7 +240,7 @@ function ScaleRatio() {
       const pos = Math.trunc(Number(position))
       if (value === null) return null
       if (!Number.isInteger(pos) || pos < 1 || pos > parse.terms.length) {
-        return { ok: false as const, message: `Choose which term you know. This ratio has ${parse.terms.length} terms.` }
+        return { ok: false as const, message: `Choose which term you know, from 1 to ${parse.terms.length}.` }
       }
       const base = parse.terms[pos - 1]
       if (base === 0) return { ok: false as const, message: 'That term is 0, so it cannot be scaled to a new value.' }
@@ -254,7 +254,7 @@ function ScaleRatio() {
         {
           label: 'Multiply every term by that same factor.',
           expr: parse.terms.map((t, i) => `${fmtNum(t)} × ${fmtNum(factor, 6)} = ${fmtNum(scaled[i], 6)}`).join('\n'),
-          note: 'Scaling every term by the same factor keeps the ratio equivalent.',
+          note: '',
         },
         {
           label: 'Scaled ratio.',
@@ -263,13 +263,13 @@ function ScaleRatio() {
       ]
       return { ok: true as const, parse, factor, scaled, steps }
     } catch (err) {
-      return { ok: false as const, message: err instanceof Error ? err.message : 'Could not read that ratio.' }
+      return { ok: false as const, message: err instanceof Error ? err.message : 'This is not a ratio the tool can read. Try 16:9.' }
     }
   }, [input, known, position])
 
   return (
     <div className="space-y-4">
-      <ToolPanel title="Scale a ratio" description="Know one side of an equivalent ratio? Get all the others.">
+      <ToolPanel title="Scale a ratio" description="Enter one term of an equivalent ratio to get the others.">
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="Ratio" value={input} onChange={setInput} inputMode="text" placeholder="16:9" />
           <Field label="Which term do you know?" value={position} onChange={setPosition} inputMode="numeric" placeholder="1" hint="1 = first term" />
@@ -305,7 +305,7 @@ function SplitByRatio() {
       const total = parseNum(amount)
       if (total === null) return null
       const shares = parse.terms.reduce((a, b) => a + b, 0)
-      if (shares === 0) return { ok: false as const, message: 'The ratio terms add up to zero, so there is nothing to divide by.' }
+      if (shares === 0) return { ok: false as const, message: 'The ratio terms add up to zero. Enter at least one term above zero.' }
       const places = Math.max(0, Math.min(8, Math.trunc(Number(dp) || 0)))
       const exact = parse.terms.map((t) => (t / shares) * total)
       const rounded = exact.map((v) => Number(v.toFixed(places)))
@@ -335,13 +335,13 @@ function SplitByRatio() {
       }
       return { ok: true as const, parse, shares, exact, rounded, total, drift, places }
     } catch (err) {
-      return { ok: false as const, message: err instanceof Error ? err.message : 'Could not read that ratio.' }
+      return { ok: false as const, message: err instanceof Error ? err.message : 'This is not a ratio the tool can read. Try 16:9.' }
     }
   }, [input, amount, dp])
 
   return (
     <div className="space-y-4">
-      <ToolPanel title="Split a total by a ratio" description="Share out money, ingredients or workload in proportion.">
+      <ToolPanel title="Split a total by a ratio" description="Divide money or ingredients in proportion.">
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="Ratio" value={input} onChange={setInput} inputMode="text" placeholder="2:3:5" />
           <Field label="Total amount" value={amount} onChange={setAmount} placeholder="1200" />
@@ -359,7 +359,7 @@ function SplitByRatio() {
           <AnswerBanner
             label={`${fmtGrouped(outcome.total)} split ${outcome.parse.terms.map((t) => fmtNum(t)).join(':')}`}
             value={outcome.rounded.map((v) => fmtGrouped(v, outcome.places)).join(' · ')}
-            sub={`${fmtNum(outcome.shares)} shares in total, each worth ${fmtGrouped(outcome.total / outcome.shares, 6)}.`}
+            sub={`Shares: ${fmtNum(outcome.shares)}. Value of one share: ${fmtGrouped(outcome.total / outcome.shares, 6)}.`}
           />
           <ScrollTable caption="Each part of the split">
             <thead>
@@ -400,7 +400,7 @@ function SplitByRatio() {
                   .join('\n'),
               },
               {
-                label: 'Check the parts add back up to the total.',
+                label: 'Check that the parts add up to the total.',
                 expr: `${outcome.exact.map((v) => fmtNum(v, 4)).join(' + ')} = ${fmtNum(outcome.total, 6)}`,
               },
             ]}

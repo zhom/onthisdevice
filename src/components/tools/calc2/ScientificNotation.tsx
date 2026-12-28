@@ -4,6 +4,7 @@ import { sup } from './_viz/format'
 import { useSimLoop } from './_viz/hooks'
 import { magnitude, parseDec, roundSig, toEngParts, toPlain, toSciParts } from './scinot'
 import { cn } from '@/lib/utils'
+import { countOf } from '@/lib/i18n/count'
 
 const STEP = 0.24
 const HOLD_START = 0.9
@@ -60,7 +61,7 @@ export default function ScientificNotation() {
   const exp = startPos - pos
 
   const summary = d
-    ? `${plainGrouped} is ${sciText} in scientific notation. The decimal point moves ${Math.abs(steps)} place${Math.abs(steps) === 1 ? '' : 's'} to the ${steps > 0 ? 'right' : 'left'}${steps === 0 ? ' (it is already in place)' : ''}, so the power of ten is ${sci!.exp}. Engineering notation uses a power that is a multiple of 3: ${engText}.`
+    ? `${plainGrouped} is ${sciText} in scientific notation. ${steps === 0 ? 'The decimal point does not move' : `The decimal point moves ${countOf(Math.abs(steps), 'place', 'places')} to the ${steps > 0 ? 'right' : 'left'}`}, so the power of ten is ${sci!.exp}. In engineering notation it is ${engText}.`
     : 'Enter a number such as 0.00004056, 299792458 or 6.022e23.'
 
   return (
@@ -139,7 +140,7 @@ export default function ScientificNotation() {
           <Working
             lines={[
               `number          ${plainGrouped}`,
-              `move the point  ${Math.abs(steps)} place${Math.abs(steps) === 1 ? '' : 's'} ${steps > 0 ? 'right' : steps < 0 ? 'left' : ''} → ${sci.mant}`,
+              `move the point  ${countOf(Math.abs(steps), 'place', 'places')} ${steps > 0 ? 'right' : steps < 0 ? 'left' : ''} → ${sci.mant}`,
               ...(steps !== 0 ? [`power of ten    moves to the ${steps > 0 ? 'right give a negative' : 'left give a positive'} power: ${sci.exp}`] : []),
               `scientific      ${sciText}`,
               `E notation      ${eText}`,

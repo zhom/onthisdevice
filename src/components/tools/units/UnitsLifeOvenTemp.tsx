@@ -28,15 +28,15 @@ const GAS_CHART: GasRow[] = [
   { gas: '1/4', gasValue: 0.25, c: 110, f: 225, term: 'Very cool', use: 'Meringues, drying fruit, very slow overnight braises' },
   { gas: '1/2', gasValue: 0.5, c: 120, f: 250, term: 'Very cool', use: 'Meringues, keeping food warm' },
   { gas: '1', gasValue: 1, c: 140, f: 275, term: 'Cool', use: 'Slow-cooked casseroles, rich fruit cakes' },
-  { gas: '2', gasValue: 2, c: 150, f: 300, term: 'Cool', use: 'Slow roasting, custards, milk puddings' },
+  { gas: '2', gasValue: 2, c: 150, f: 300, term: 'Cool', use: 'Slow roasting, custards, rice pudding' },
   { gas: '3', gasValue: 3, c: 170, f: 325, term: 'Warm', use: 'Rich fruit cakes, slow-roast pork shoulder' },
-  { gas: '4', gasValue: 4, c: 180, f: 350, term: 'Moderate', use: 'The default: sponge cakes, cookies, most bakes' },
-  { gas: '5', gasValue: 5, c: 190, f: 375, term: 'Moderately hot', use: 'Roast chicken, crumbles, shortcrust pastry' },
+  { gas: '4', gasValue: 4, c: 180, f: 350, term: 'Moderate', use: 'Sponge cakes, cookies, most baking' },
+  { gas: '5', gasValue: 5, c: 190, f: 375, term: 'Moderately hot', use: 'Roast chicken, fruit crisps, pie crust' },
   { gas: '6', gasValue: 6, c: 200, f: 400, term: 'Moderately hot', use: 'Roast potatoes, muffins, scones' },
   { gas: '7', gasValue: 7, c: 220, f: 425, term: 'Hot', use: 'Puff pastry, roast vegetables, pizza on a tray' },
-  { gas: '8', gasValue: 8, c: 230, f: 450, term: 'Hot', use: 'Bread, initial blast for a roast' },
+  { gas: '8', gasValue: 8, c: 230, f: 450, term: 'Hot', use: 'Bread, the first minutes of a roast' },
   { gas: '9', gasValue: 9, c: 240, f: 475, term: 'Very hot', use: 'Sourdough with steam, flatbreads' },
-  { gas: '10', gasValue: 10, c: 260, f: 500, term: 'Very hot', use: 'Pizza stone, the hottest most domestic ovens go' },
+  { gas: '10', gasValue: 10, c: 260, f: 500, term: 'Very hot', use: 'Pizza stone, the limit of most home ovens' },
 ]
 
 function describe(c: number): string {
@@ -125,7 +125,7 @@ export default function UnitsLifeOvenTemp() {
     <div className="space-y-6">
       <ToolPanel
         title="Oven temperature"
-        description="Enter the temperature your recipe gives, then read every other scale off. Fan ovens included."
+        description="Enter the temperature from your recipe."
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -158,8 +158,8 @@ export default function UnitsLifeOvenTemp() {
             />
             <p className="text-sm text-muted-foreground">
               {scale === 'gas'
-                ? 'Marks 1/4, 1/2 and 1 to 10 are all understood.'
-                : 'Whole numbers are fine. Ovens are not more precise than that.'}
+                ? 'Use 1/4, 1/2 or 1 to 10.'
+                : 'Use a whole number.'}
             </p>
           </div>
         </div>
@@ -192,8 +192,8 @@ export default function UnitsLifeOvenTemp() {
           title="Check that temperature"
           message={
             scale === 'gas'
-              ? `“${raw}” isn’t a gas mark. Try 4, 6, 1/2 or 1/4.`
-              : `“${raw}” isn’t a temperature we can read. Try 350, 180 or 200.`
+              ? `“${raw}” is not a gas mark. Try 4, 6, 1/2 or 1/4.`
+              : `“${raw}” is not a temperature the tool can read. Try 350, 180 or 200.`
           }
         />
       ) : null}
@@ -205,23 +205,23 @@ export default function UnitsLifeOvenTemp() {
               <ResultStat
                 label="Conventional oven"
                 value={`${round5(out.c)} °C / ${round5(out.f)} °F`}
-                hint="A standard oven with the fan off, the setting most recipes assume."
+                hint="A standard oven with the fan off. Most recipes use this."
                 emphasis
               />
               <ResultStat
                 label="Fan / convection oven"
                 value={`${round5(out.fanC)} °C / ${round5(out.fanF)} °F`}
-                hint="20 °C lower. Moving air transfers heat faster, so the same setting cooks hotter."
+                hint="20 °C lower, because moving air heats the food faster."
                 emphasis
               />
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               <ResultStat label="Gas mark" value={out.gas.gas} hint={`Nearest mark to ${round5(out.c)} °C.`} />
-              <ResultStat label="Described as" value={out.term} hint="The wording older cookbooks use instead of a number." />
+              <ResultStat label="Described as" value={out.term} hint="The term in older cookbooks." />
               <ResultStat
                 label="Exact conversion"
                 value={`${out.c.toFixed(1)} °C`}
-                hint="Before rounding to the nearest 5 degrees, which is all an oven dial can do."
+                hint="Before rounding to the nearest 5 degrees."
               />
             </div>
             <p className="rounded-lg bg-muted p-4 text-sm text-muted-foreground text-pretty">
@@ -237,8 +237,8 @@ export default function UnitsLifeOvenTemp() {
       </div>
 
       {out ? (
-        <ToolPanel title="The working" description="Two conversions, both shown with your number in them.">
-          <Formula caption="The 20 °C fan rule is the manufacturer convention used across the UK, EU and Australia. Some US convection ovens are quoted at 25 °F instead, which is the same idea rounded differently.">
+        <ToolPanel title="The working" description="The formulas with your number.">
+          <Formula caption="The 20 °C fan rule is common in the UK, the EU and Australia. For US convection ovens the usual rule is 25 °F lower.">
             {[
               '°F = (°C × 9/5) + 32',
               `°F = (${out.c.toFixed(1)} × 9/5) + 32 = ${out.f.toFixed(1)} °F`,
@@ -255,7 +255,7 @@ export default function UnitsLifeOvenTemp() {
 
       <ToolPanel
         title="Full oven temperature chart"
-        description="Gas mark, conventional Celsius, fan Celsius, Fahrenheit and the old descriptive terms."
+        description=""
       >
         <div className="overflow-x-auto">
           <Table>

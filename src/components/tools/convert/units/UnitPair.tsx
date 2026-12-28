@@ -61,7 +61,7 @@ function readInput(raw: string): Dec | null {
 
 function checkValue(value: Dec, unit: UnitLite, other: UnitLite): string | null {
   if (unit.offset && toBase(value, unit).isNegative()) {
-    return 'That is below absolute zero (0 K, −273.15 °C, −459.67 °F). Nothing can be colder.'
+    return 'That is below absolute zero (0 K, −273.15 °C, −459.67 °F).'
   }
   if (unit.offset === undefined && unit.id === 'k' && value.isNegative()) {
     return 'A temperature in kelvin cannot be negative: 0 K is absolute zero.'
@@ -194,7 +194,7 @@ export default function UnitPair({ pair }: { pair: PairProps }) {
 
   return (
     <div className="space-y-6">
-      <ToolPanel title={`${cap(left.plural)} to ${right.plural}`} description="Type in either box. The other box updates as you type.">
+      <ToolPanel title={`${cap(left.plural)} to ${right.plural}`} description="Type in either box.">
         <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
           <div className="space-y-1.5">
             <Label htmlFor={`${uid}-l`}>
@@ -286,7 +286,7 @@ export default function UnitPair({ pair }: { pair: PairProps }) {
             parsed.state === 'empty'
               ? 'Enter a value to see the result.'
               : leftValue
-                ? `${formatValue(leftValue, precision)} ${left.symbol}, converted exactly, then rounded for display.`
+                ? `From ${formatValue(leftValue, precision)} ${left.symbol}. Only the number you see is rounded.`
                 : undefined
           }
           emphasis
@@ -304,13 +304,13 @@ export default function UnitPair({ pair }: { pair: PairProps }) {
         ) : null}
       </div>
 
-      <ToolPanel title="The two scales" description={unitRatio ?? `Each tick on the top scale is in ${pair.from.plural}; each tick below it is in ${pair.to.plural}.`}>
+      <ToolPanel title="The two scales" description={unitRatio ?? `The top scale is in ${pair.from.plural} and the bottom scale is in ${pair.to.plural}.`}>
         <DualScale from={pair.from} to={pair.to} value={source} binary={useBinary} />
       </ToolPanel>
 
       {working ? (
         <ToolPanel title="The working">
-          <Formula caption="Exact decimal arithmetic at 40 significant digits. Only the last line is rounded.">{working.join('\n')}</Formula>
+          <Formula caption="Only the last line is rounded.">{working.join('\n')}</Formula>
         </ToolPanel>
       ) : null}
 
@@ -341,7 +341,7 @@ export default function UnitPair({ pair }: { pair: PairProps }) {
 
       <ToolPanel
         title="Convert a list"
-        description={`Paste values in ${left.plural}, one per line. Lines that are not numbers stay blank, so the result pastes back into the same rows.`}
+        description={`Paste values in ${left.plural}, one per line. A line that is not a number stays blank.`}
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">

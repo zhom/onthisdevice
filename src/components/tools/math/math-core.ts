@@ -275,7 +275,7 @@ export function parseFraction(raw: string): Frac | null {
     return frac(sign * num, den)
   }
 
-  throw new Error(`"${raw.trim()}" isn't a number I can read. Try 3, 7/8, 2 3/4 or 1.25.`)
+  throw new Error(`"${raw.trim()}" is not a number the tool can read. Try 3, 7/8, 2 3/4 or 1.25.`)
 }
 
 /* ──────────────────────── decimal ⇄ fraction ──────────────────────────── */
@@ -333,7 +333,7 @@ export function parseDecimalInput(raw: string): RepeatingDecimal {
 
   const bracket = /^(\d*)(?:\.(\d*)(?:\(([0-9]+)\))?)?$/.exec(text)
   if (!bracket) {
-    throw new Error(`"${raw.trim()}" isn't a decimal I can read. Try 0.75, 0.(3) or 1.8(3).`)
+    throw new Error(`"${raw.trim()}" is not a decimal the tool can read. Try 0.75, 0.(3) or 1.8(3).`)
   }
   const intDigits = bracket[1] || '0'
   const fixedDigits = bracket[2] ?? ''

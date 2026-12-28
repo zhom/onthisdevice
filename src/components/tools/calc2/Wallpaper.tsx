@@ -6,6 +6,7 @@ import { prepCanvas, useInk, useResizeSignal, useSimLoop } from './_viz/hooks'
 import type { Ink } from './_viz/hooks'
 import { ROLLS, wallpaper } from './wallpaper'
 import type { WallpaperOut } from './wallpaper'
+import { countOf } from '@/lib/i18n/count'
 
 type Units = 'ft' | 'm'
 const FT = 0.3048
@@ -85,7 +86,7 @@ export default function Wallpaper() {
 
   const unitL = units === 'ft' ? 'ft' : 'm'
   const summary = ok
-    ? `The walls are ${fmt(2 * (length! + width!), 4)} ${unitL} around and ${fmt(height!, 4)} ${unitL} high. Each strip is cut to ${lenU(r!.drop)} so the pattern lines up, one roll (${roll.label}) gives ${r!.perRoll} strips, and ${r!.strips} strips need ${r!.rolls} rolls. The drawing hangs the strips on the ${fmt(length!, 4)} ${unitL} wall; gray is the paper trimmed off.`
+    ? `The walls are ${fmt(2 * (length! + width!), 4)} ${unitL} around and ${fmt(height!, 4)} ${unitL} high. Each strip is cut to ${lenU(r!.drop)} so the pattern lines up, one roll (${roll.label}) gives ${countOf(r!.perRoll, 'strip', 'strips')}, and ${countOf(r!.strips, 'strip', 'strips')} need ${countOf(r!.rolls, 'roll', 'rolls')}. The drawing shows the ${fmt(length!, 4)} ${unitL} wall. Gray is the paper that you trim off.`
     : 'Enter the room size and the roll to see the strips.'
 
   return (
@@ -111,9 +112,9 @@ export default function Wallpaper() {
           value={ok ? r!.rolls : '–'}
           format={(n) => String(Math.round(n))}
           unit={ok ? 'rolls' : undefined}
-          sub={ok ? `${r!.strips} strips, ${r!.perRoll} from each roll` : undefined}
+          sub={ok ? `${countOf(r!.strips, 'strip', 'strips')}, ${r!.perRoll} from each roll` : undefined}
           error={okIn ? (tooTall ? 'A strip is longer than the roll. Choose a longer roll.' : null) : Object.values(err).find(Boolean)}
-          copy={ok ? `${r!.rolls} rolls (${r!.strips} strips of ${lenU(r!.drop)}, ${r!.perRoll} per roll)` : undefined}
+          copy={ok ? `${countOf(r!.rolls, 'roll', 'rolls')} (${countOf(r!.strips, 'strip', 'strips')} of ${lenU(r!.drop)}, ${r!.perRoll} per roll)` : undefined}
         >
           {ok ? (
             <>
@@ -134,7 +135,7 @@ export default function Wallpaper() {
         ok ? (
           <Working
             lines={[
-              `wall width to cover = 2 × (${num(length!)} + ${num(width!)}) ${unitL}${doors! > 0 ? ` − ${doors} door${doors === 1 ? '' : 's'}` : ''}`,
+              `wall width to cover = 2 × (${num(length!)} + ${num(width!)}) ${unitL}${doors! > 0 ? ` − ${countOf(doors!, 'door', 'doors')}` : ''}`,
               `strips   = ⌈wall width ÷ roll width⌉ = ${r!.strips}`,
               `strip    = height + trim, rounded up to whole repeats = ${lenU(r!.drop)}`,
               `per roll = ⌊roll length ÷ strip⌋ = ⌊${lenU(roll.length)} ÷ ${lenU(r!.drop)}⌋ = ${r!.perRoll}`,
@@ -203,5 +204,5 @@ function drawWall(ctx: CanvasRenderingContext2D, w: number, h: number, wallW: nu
   ctx.lineTo(x0 + wallW * k + 10, floor)
   ctx.stroke()
   const u = units === 'ft' ? 1 / FT : 1
-  label(ctx, `${fmt(wallW * u, 4)} ${units} wall, ${n} strips`, w / 2, h - 8, { color: ink.ink, halo: ink.fill, font: ink.font, size: 12, align: 'center' })
+  label(ctx, `${fmt(wallW * u, 4)} ${units} wall, ${countOf(n, 'strip', 'strips')}`, w / 2, h - 8, { color: ink.ink, halo: ink.fill, font: ink.font, size: 12, align: 'center' })
 }

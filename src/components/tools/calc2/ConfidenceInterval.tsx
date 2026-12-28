@@ -170,7 +170,7 @@ export default function ConfidenceInterval() {
   })
 
   const summary = iv
-    ? `The ${pct} interval runs from ${V(iv.lo)} to ${V(iv.hi)}. The rows below it are intervals from new random samples of the same size, drawn from a population whose true ${kind === 'mean' ? 'mean' : 'proportion'} is ${V(centre)} (the dashed line). About ${pct} of them contain it; the ones that miss are drawn in ink with a mark at the end.`
+    ? `The ${pct} interval runs from ${V(iv.lo)} to ${V(iv.hi)}. The rows below it are intervals from new random samples of the same size. The true ${kind === 'mean' ? 'mean' : 'proportion'} is ${V(centre)} (the dashed line), and about ${pct} of the rows contain it. The rows that miss it are in ink with a mark at the end.`
     : 'Enter the sample figures to see the interval.'
 
   const working =

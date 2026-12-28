@@ -5,6 +5,7 @@ import { CalcLayout, NumField, Result, Stage, Stat, Working } from './_viz/Calc'
 import { fmt, num } from './_viz/format'
 import { central, parseList } from './central'
 import type { Central } from './central'
+import { countOf } from '@/lib/i18n/count'
 
 const W = 440
 const H = 250
@@ -18,7 +19,7 @@ export default function MeanMedianMode() {
   const modes = c ? (c.modes.length ? c.modes.map((m) => fmt(m)).join(', ') : 'none') : '–'
 
   const summary = c
-    ? `${c.count} values from ${fmt(c.min)} to ${fmt(c.max)}. The mean, ${fmt(c.mean, 6)}, is the balance point under the dots; the median, ${fmt(c.median)}, has as many values below it as above; ${c.modes.length ? `the mode${c.modes.length > 1 ? 's are' : ' is'} ${modes}, the tallest stack (${c.modeCount} times)` : 'there is no mode: every value occurs once'}.`
+    ? `${countOf(c.count, 'value', 'values')} from ${fmt(c.min)} to ${fmt(c.max)}. The mean, ${fmt(c.mean, 6)}, is the balance point under the dots; the median, ${fmt(c.median)}, has as many values below it as above; ${c.modes.length ? `the mode${c.modes.length > 1 ? 's are' : ' is'} ${modes}, the tallest stack (${c.modeCount} times)` : 'there is no mode: every value occurs once'}.`
     : 'Enter numbers to see them on a dot plot.'
 
   const working = c

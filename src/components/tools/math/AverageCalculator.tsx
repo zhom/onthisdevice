@@ -7,6 +7,7 @@ import { ErrorNote } from '@/components/shared/ErrorNote'
 import { CopyButton } from '@/components/shared/CopyButton'
 import { ScrollTable, StatGrid, StatTile, StepList, tdClass, thClass, type Step } from './ui'
 import { describe, dispersion, fmtGrouped, fmtNum, parseNumberList } from './math-core'
+import { countOf } from '@/lib/i18n/count'
 
 const SAMPLE = '12, 7, 3, 7, 21, 15, 7, 9'
 
@@ -39,7 +40,7 @@ export default function AverageCalculator() {
       {
         label:
           stats.count % 2 === 1
-            ? `With ${stats.count} values the median is the single middle one, at position ${(stats.count + 1) / 2}.`
+            ? `With ${stats.count} values the median is the middle one, at position ${(stats.count + 1) / 2}.`
             : `With ${stats.count} values the median is the average of positions ${stats.count / 2} and ${stats.count / 2 + 1}.`,
         expr: `median = ${fmtNum(stats.median, 8)}`,
       },
@@ -47,7 +48,7 @@ export default function AverageCalculator() {
         label: stats.modes.length ? 'Count how often each value appears. The most frequent value is the mode.' : 'Count how often each value appears.',
         expr: stats.modes.length
           ? `mode = ${stats.modes.map((m) => fmtNum(m)).join(', ')}`
-          : 'Every value appears exactly once, so this data set has no mode.',
+          : 'Every value appears once, so there is no mode.',
       },
       {
         label: 'Subtract the smallest value from the largest for the range.',
@@ -84,7 +85,7 @@ export default function AverageCalculator() {
     <div className="space-y-5">
       <ToolPanel
         title="Your numbers"
-        description="Paste a column from a spreadsheet or type a list. Commas, spaces, tabs, semicolons and newlines all separate values."
+        description="Paste a spreadsheet column or type a list. Separate values with commas, spaces, tabs, semicolons or new lines."
         footer={
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" size="sm" onClick={() => setRaw(SAMPLE)}>
@@ -109,15 +110,15 @@ export default function AverageCalculator() {
             aria-describedby="avg-count"
           />
           <p id="avg-count" className="text-xs text-muted-foreground">
-            {parsed.values.length} number{parsed.values.length === 1 ? '' : 's'} recognized
-            {parsed.invalid.length ? ` · ${parsed.invalid.length} token${parsed.invalid.length === 1 ? '' : 's'} skipped` : ''}
+            {countOf(parsed.values.length, 'number', 'numbers')}
+            {parsed.invalid.length ? ` · ${countOf(parsed.invalid.length, 'entry skipped', 'entries skipped')}` : ''}
           </p>
         </div>
       </ToolPanel>
 
       {parsed.invalid.length > 0 && (
         <ErrorNote
-          message={`These entries were not numbers and have been ignored: ${parsed.invalid.slice(0, 12).join(', ')}${parsed.invalid.length > 12 ? ` and ${parsed.invalid.length - 12} more` : ''}.`}
+          message={`Skipped, because they are not numbers: ${parsed.invalid.slice(0, 12).join(', ')}${parsed.invalid.length > 12 ? ` and ${parsed.invalid.length - 12} more` : ''}.`}
         />
       )}
 

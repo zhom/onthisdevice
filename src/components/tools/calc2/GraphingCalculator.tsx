@@ -12,6 +12,7 @@ import { prepCanvas, useInk, useResizeSignal, useSimLoop } from './_viz/hooks'
 import type { Ink } from './_viz/hooks'
 import { roots, tryCompile } from './graph-parser'
 import type { Fn } from './graph-parser'
+import { countOf } from '@/lib/i18n/count'
 
 const MAX = 5
 const MORPH = 0.32
@@ -272,7 +273,7 @@ export default function GraphingCalculator() {
       const name = `f${SUBS[i]}(x) = ${c.src.trim() || 'empty'}`
       if (!c.src.trim()) return null
       if (!f) return `${name} cannot be drawn: ${compiled[i] && !compiled[i]!.ok ? compiled[i]!.error : 'enter an expression'}`
-      const rs = f.roots.length === 0 ? 'no roots in view' : f.roots.length > 8 ? `${f.roots.length} roots in view` : `roots at ${f.roots.map((r) => fmt(r, 4)).join(', ')}`
+      const rs = f.roots.length === 0 ? 'no roots in view' : f.roots.length > 8 ? `${countOf(f.roots.length, 'root', 'roots')} in view` : `roots: ${f.roots.map((r) => fmt(r, 4)).join(', ')}`
       const yi = f.y0 === null ? 'no y-intercept in view' : `crosses the y-axis at ${fmt(f.y0, 4)}`
       return `${name}, ${STYLES[i]!.name}: ${yi}; ${rs}.`
     })

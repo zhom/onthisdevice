@@ -36,6 +36,7 @@ import {
   type UnitId,
 } from './units-life-engine'
 import { getPairSpec, type ExtraReadout, type PairSpec } from './units-life-pairs'
+import { countOf } from '@/lib/i18n/count'
 
 interface Props {
   /** Key into PAIR_SPECS — the page slug. */
@@ -100,7 +101,7 @@ export default function UnitsLifePairConverter({ spec: specKey }: Props) {
     if (belowAbsoluteZero(result.value, driverUnit)) {
       return {
         state: 'error' as const,
-        message: 'That is below absolute zero (0 K = −273.15 °C = −459.67 °F), the coldest possible temperature.',
+        message: 'That is below absolute zero (0 K = −273.15 °C = −459.67 °F).',
       }
     }
     return { state: 'ok' as const, ...result }
@@ -240,7 +241,7 @@ export default function UnitsLifePairConverter({ spec: specKey }: Props) {
         <TabsContent value="convert" className="mt-4 space-y-6">
           <ToolPanel
             title={`${UNITS[leftUnit].plural} to ${UNITS[rightUnit].plural}`}
-            description="Type in either box. The other one updates as you type."
+            description="Type in either box."
           >
             <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
               <div className="space-y-1.5">
@@ -363,9 +364,7 @@ export default function UnitsLifePairConverter({ spec: specKey }: Props) {
               hint={
                 canonical === null
                   ? 'Enter a value above to see the conversion.'
-                  : `${formatValue(convert(canonical, spec.from, leftUnit), precision)} ${
-                      UNITS[leftUnit].symbol
-                    } converted exactly, then rounded for display.`
+                  : `From ${formatValue(convert(canonical, spec.from, leftUnit), precision)} ${UNITS[leftUnit].symbol}. Only the number you see is rounded.`
               }
               emphasis
             />
@@ -398,8 +397,8 @@ export default function UnitsLifePairConverter({ spec: specKey }: Props) {
           </div>
 
           {formulaLines ? (
-            <ToolPanel title="The working" description="The same arithmetic, written out with your number in it.">
-              <Formula caption="Every step runs in this page with decimal arithmetic, so there is no floating-point drift.">
+            <ToolPanel title="The working" description="The formula with your number.">
+              <Formula caption="Only the last number is rounded.">
                 {formulaLines.join('\n')}
               </Formula>
             </ToolPanel>
@@ -438,7 +437,7 @@ export default function UnitsLifePairConverter({ spec: specKey }: Props) {
         <TabsContent value="batch" className="mt-4 space-y-4">
           <ToolPanel
             title="Convert a whole column"
-            description={`Paste values in ${UNITS[leftUnit].plural}, one per line, from a spreadsheet column. Blank lines are kept, so the result pastes back into the same rows.`}
+            description={`Paste values in ${UNITS[leftUnit].plural}, one per line. Blank lines stay blank.`}
           >
             <div className="grid gap-4 lg:grid-cols-2">
               <div className="space-y-1.5">
@@ -475,7 +474,7 @@ export default function UnitsLifePairConverter({ spec: specKey }: Props) {
               {batch ? (
                 <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
                   {batch.rows.filter((r) => r.output).length} converted
-                  {batchFailures > 0 ? ` · ${batchFailures} line(s) could not be read` : ''}
+                  {batchFailures > 0 ? ` · ${countOf(batchFailures, 'line', 'lines')} skipped` : ''}
                   {batch.truncated ? ' · only the first 5,000 lines were processed' : ''}
                 </p>
               ) : null}
@@ -492,8 +491,7 @@ export default function UnitsLifePairConverter({ spec: specKey }: Props) {
                       .slice(0, 5)
                       .map((r) => `“${r.input.trim()}”`)
                       .join(', ')}
-                    {batchFailures > 5 ? ` and ${batchFailures - 5} more` : ''}. Those lines are left
-                    blank in the output so the columns still line up.
+                    {batchFailures > 5 ? ` and ${batchFailures - 5} more` : ''}. These lines are blank in the output.
                   </span>
                 </p>
               </div>

@@ -6,7 +6,7 @@ export const volume: QuantitySpec = {
   icon: 'Beaker',
   converter: 'volume-converter',
   intro:
-    'US liquid measures are fractions of the US gallon, exactly 231 cubic inches (3.785411784 L). UK measures are fractions of the imperial gallon, exactly 4.54609 L.',
+    'US and UK measures share names but not sizes: US measures are fractions of the US gallon, and UK measures are fractions of the larger imperial gallon.',
   pitfalls: [
     { text: 'A UK (imperial) gallon is about 20% larger than a US gallon, and a UK pint is 568 mL against 473 mL in the US. This page uses US measures unless the unit name says UK.', units: ['gal', 'galuk', 'pt', 'qt', 'floz', 'cup'] },
     { text: 'A US cup is 236.6 mL, a metric cup is 250 mL, and US nutrition labels use 240 mL.', units: ['cup', 'tbsp', 'tsp'] },

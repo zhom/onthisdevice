@@ -293,18 +293,18 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
         stats.push(
           { label: 'Cups', value: cupsText(result.cups), hint: `Rounded to the nearest eighth of a ${CUP_STANDARDS[cupStandard].label.toLowerCase()}.` },
           { label: 'Tablespoons', value: `${num(result.tbsp, 1)} tbsp`, hint: '16 US tablespoons make a US cup.' },
-          { label: 'Teaspoons', value: `${num(result.tsp, 1)} tsp`, hint: 'Useful for small amounts of raising agents and spices.' },
-          { label: 'Volume', value: `${num(result.volumeMl, 0)} mL`, hint: 'The space this weight of the ingredient occupies.' },
-          { label: 'Ounces (weight)', value: `${num(result.oz, 2)} oz`, hint: 'Avoirdupois ounces, not fluid ounces.' },
+          { label: 'Teaspoons', value: `${num(result.tsp, 1)} tsp`, hint: 'For small amounts of baking powder and spices.' },
+          { label: 'Volume', value: `${num(result.volumeMl, 0)} mL`, hint: 'The volume of this weight.' },
+          { label: 'Ounces (weight)', value: `${num(result.oz, 2)} oz`, hint: 'Ounces of weight, not fluid ounces.' },
           { label: 'Pounds', value: `${num(result.lb, 3)} lb`, hint: '16 ounces to the pound.' },
         )
         break
       case 'cups-to-grams':
         stats.push(
-          { label: 'Grams', value: `${num(result.massG, 1)} g`, hint: 'The number to punch into your scale.' },
-          { label: 'Ounces (weight)', value: `${num(result.oz, 2)} oz`, hint: 'For scales set to imperial.' },
+          { label: 'Grams', value: `${num(result.massG, 1)} g`, hint: 'For a metric scale.' },
+          { label: 'Ounces (weight)', value: `${num(result.oz, 2)} oz`, hint: 'For an imperial scale.' },
           { label: 'Milliliters', value: `${num(result.volumeMl, 0)} mL`, hint: `Using the ${CUP_STANDARDS[cupStandard].label}.` },
-          { label: 'Tablespoons', value: `${num(result.tbsp, 1)} tbsp`, hint: 'Handy when you are short one cup measure.' },
+          { label: 'Tablespoons', value: `${num(result.tbsp, 1)} tbsp`, hint: '16 US tablespoons make a US cup.' },
           { label: 'Teaspoons', value: `${num(result.tsp, 0)} tsp`, hint: 'Three teaspoons per US tablespoon.' },
           { label: 'Pounds', value: `${num(result.lb, 3)} lb`, hint: 'For bulk baking.' },
         )
@@ -314,17 +314,17 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
           { label: 'US customary cups', value: cupsText(result.volumeMl / CUP_STANDARDS['us-customary'].ml), hint: '236.6 mL, the cup in most American recipes.' },
           { label: 'US legal cups', value: cupsText(result.volumeMl / CUP_STANDARDS['us-legal'].ml), hint: '240 mL, used on nutrition labels.' },
           { label: 'Metric cups (AU/NZ)', value: cupsText(result.volumeMl / CUP_STANDARDS.metric.ml), hint: '250 mL, in Australian and New Zealand recipes.' },
-          { label: 'Imperial cups (old UK)', value: cupsText(result.volumeMl / CUP_STANDARDS.imperial.ml), hint: '284.1 mL, in pre-metric British cookbooks.' },
+          { label: 'Imperial cups (old UK)', value: cupsText(result.volumeMl / CUP_STANDARDS.imperial.ml), hint: '284.1 mL, in old British cookbooks.' },
           { label: 'US fluid ounces', value: `${num(result.flozUs, 2)} fl oz`, hint: '29.57 mL each.' },
           { label: 'Imperial fluid ounces', value: `${num(result.flozUk, 2)} fl oz`, hint: '28.41 mL each, the UK measure.' },
           { label: 'Tablespoons', value: `${num(result.tbsp, 1)} tbsp`, hint: 'US tablespoons of 14.79 mL.' },
-          { label: `Weight as ${ingredient.name.toLowerCase()}`, value: `${num(result.massG, 1)} g`, hint: 'Change the ingredient below to weigh something other than water.' },
+          { label: `Weight as ${ingredient.name.toLowerCase()}`, value: `${num(result.massG, 1)} g`, hint: 'Choose another ingredient below to change this.' },
         )
         break
       case 'oz-to-cups':
         stats.push(
-          { label: 'Tablespoons', value: `${num(result.tbsp, 1)} tbsp`, hint: 'By weight, using the selected ingredient.' },
-          { label: 'Milliliters (by weight)', value: `${num(result.volumeMl, 0)} mL`, hint: 'The volume this weight occupies.' },
+          { label: 'Tablespoons', value: `${num(result.tbsp, 1)} tbsp`, hint: 'By weight, for the ingredient you chose.' },
+          { label: 'Milliliters (by weight)', value: `${num(result.volumeMl, 0)} mL`, hint: 'The volume of this weight.' },
           { label: 'Grams', value: `${num(result.massG, 1)} g`, hint: 'One weight ounce is 28.35 g.' },
         )
         break
@@ -335,17 +335,17 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
           { label: 'Milliliters', value: `${num(result.volumeMl, 1)} mL`, hint: `Using the ${SPOONS[spoonStandard].label}.` },
           { label: 'US fluid ounces', value: `${num(result.flozUs, 2)} fl oz`, hint: 'Two US tablespoons per fluid ounce.' },
           { label: 'Grams', value: `${num(result.massG, 1)} g`, hint: `As ${ingredient.name.toLowerCase()}.` },
-          { label: 'Sticks of butter', value: `${num(result.sticks, 2)} sticks`, hint: 'Only meaningful if you picked butter.' },
+          { label: 'Sticks of butter', value: `${num(result.sticks, 2)} sticks`, hint: 'Only for butter.' },
         )
         break
       case 'sticks-of-butter':
         stats.push(
-          { label: 'Grams', value: `${num(result.massG, 1)} g`, hint: 'One stick is exactly a quarter pound: 113.4 g.' },
+          { label: 'Grams', value: `${num(result.massG, 1)} g`, hint: 'One stick is a quarter pound: 113.4 g.' },
           { label: 'Ounces', value: `${num(result.oz, 2)} oz`, hint: 'Four ounces per stick.' },
           { label: 'US cups', value: cupsText(result.volumeMl / CUP_STANDARDS['us-customary'].ml), hint: 'Half a cup per stick.' },
           { label: 'Tablespoons', value: `${num(result.tbsp, 1)} tbsp`, hint: 'Eight per stick. The wrapper has a mark for each.' },
           { label: 'Teaspoons', value: `${num(result.tsp, 0)} tsp`, hint: '24 teaspoons per stick.' },
-          { label: 'Pounds', value: `${num(result.lb, 3)} lb`, hint: 'Four sticks make a pound block.' },
+          { label: 'Pounds', value: `${num(result.lb, 3)} lb`, hint: 'Four sticks make a pound.' },
         )
         break
     }
@@ -422,7 +422,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
     <div className="space-y-6">
       <ToolPanel
         title="Convert"
-        description="Everything is worked out in this page. No recipe, ingredient or measurement is sent anywhere."
+        
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -437,7 +437,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
               onChange={(e) => setAmountText(e.target.value)}
             />
             <p className="text-sm text-muted-foreground">
-              Fractions are fine: type 1 1/2, 3/4 or 1.5.
+              You can type 1 1/2, 3/4 or 1.5.
             </p>
           </div>
 
@@ -457,7 +457,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
                 </SelectContent>
               </Select>
               <p className="text-sm text-muted-foreground">
-                Cups are not standardized. Picking the wrong one is a 5–20% error.
+                The wrong cup gives an error of up to 20%.
               </p>
             </div>
           ) : null}
@@ -478,7 +478,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
                 </SelectContent>
               </Select>
               <p className="text-sm text-muted-foreground">
-                Australia's tablespoon is 20 mL, a third bigger than the 15 mL tablespoon used elsewhere.
+                Australia's tablespoon is 20 mL, a third bigger than the 15 mL metric tablespoon.
               </p>
             </div>
           ) : null}
@@ -490,7 +490,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
       {amount === null && amountText.trim() ? (
         <ErrorNote
           title="Check that amount"
-          message={`“${amountText.trim()}” isn’t a number we can read. Try 250, 1.5 or 1 1/2.`}
+          message={`“${amountText.trim()}” is not a number the tool can read. Try 250, 1.5 or 1 1/2.`}
         />
       ) : null}
 
@@ -532,7 +532,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
               mode === 'cups-to-grams'
                 ? `${amountText.trim()} cups of ${ingredient.name.toLowerCase()} at ${num(gramsPerCupHere, 1)} g per cup.`
                 : mode === 'sticks-of-butter'
-                  ? `${amountText.trim()} stick(s). The wrapper markings are 8 tablespoons per stick.`
+                  ? `For ${amountText.trim()} × 1 stick. The wrapper has 8 tablespoon marks per stick.`
                   : `Measured with the ${CUP_STANDARDS[cupStandard].label}.`
             }
             emphasis
@@ -555,8 +555,8 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
       </div>
 
       {formulaLines ? (
-        <ToolPanel title="The working" description="Your numbers, substituted into the arithmetic.">
-          <Formula caption="Densities are typical values for a normally handled ingredient. The note above shows how much handling changes them.">
+        <ToolPanel title="The working" description="The formula with your numbers.">
+          <Formula caption="Densities are typical values.">
             {formulaLines.join('\n')}
           </Formula>
         </ToolPanel>
@@ -595,7 +595,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
       {mode === 'grams-to-cups' && amount !== null ? (
         <ToolPanel
           title={`${num(amount, 0)} g in cups, by ingredient`}
-          description="The same weight is a very different number of cups depending on what it is."
+          description="The number of cups depends on the ingredient."
         >
           <div className="overflow-x-auto">
             <Table>
@@ -656,7 +656,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
       ) : null}
 
       {mode === 'ml-to-cups' ? (
-        <ToolPanel title="Milliliters to cups in every standard" description="One table, four different cups.">
+        <ToolPanel title="Milliliters to cups in every standard" description="For four cup sizes.">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
@@ -695,7 +695,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
       {mode === 'oz-to-cups' ? (
         <ToolPanel
           title="Fluid ounces and weight ounces, side by side"
-          description="The two columns agree only for water, which is where the confusion comes from."
+          description="The two columns agree only for water."
         >
           <div className="overflow-x-auto">
             <Table>
@@ -792,8 +792,7 @@ export default function UnitsLifeKitchenConverter({ mode }: Props) {
       <p className="flex items-start gap-2 rounded-lg bg-muted p-4 text-sm text-muted-foreground text-pretty">
         <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <span>
-          Volume measures are an approximation of weight. If a recipe matters (bread, pastry,
-          macarons), weigh it. A cheap digital scale removes every source of error on this page.
+          Weights from cups are approximate. For bread, pastry and macarons, use a scale.
         </span>
       </p>
     </div>

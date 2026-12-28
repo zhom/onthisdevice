@@ -76,7 +76,7 @@ export default function SunriseSunset() {
   })
 
   const summary = day
-    ? `${c ? c[0] : `${dec(lat!, 3)}°, ${dec(lon!, 3)}°`} on ${date}: sunrise ${ev(day.sunrise, 'none')}, sunset ${ev(day.sunset, 'none')}, ${hm(day.dayLength)} of daylight. At solar noon (${fmt(day.noon)}) the sun is ${dec(day.noonElevation, 1)}° above the horizon. The curve is the sun's height through the day; it is above the line in daylight.`
+    ? `${c ? c[0] : `${dec(lat!, 3)}°, ${dec(lon!, 3)}°`} on ${date}: sunrise ${ev(day.sunrise, 'none')}, sunset ${ev(day.sunset, 'none')}, ${hm(day.dayLength)} of daylight. At solar noon (${fmt(day.noon)}) the sun is ${dec(day.noonElevation, 1)}° above the horizon. The curve is the height of the sun through the day.`
     : 'Choose a place and a date.'
 
   return (

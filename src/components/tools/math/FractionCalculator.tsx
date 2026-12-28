@@ -127,7 +127,7 @@ function solve(a: Frac, b: Frac, op: Op): Solved {
   steps.push({
     label: 'Divide the numerator by the denominator for the decimal value.',
     expr: `${result.n} ÷ ${result.d} = ${longDivisionString(dec)}`,
-    note: dec.repeat ? `The digits in brackets repeat forever. This is a recurring decimal.` : 'This decimal terminates.',
+    note: dec.repeat ? `The digits in brackets repeat forever.` : 'This decimal terminates.',
   })
 
   return { result, steps, a, b }
@@ -146,7 +146,7 @@ export default function FractionCalculator() {
       if (!a || !b) return null
       return { ok: true as const, ...solve(a, b, op) }
     } catch (err) {
-      return { ok: false as const, message: err instanceof Error ? err.message : 'That input could not be read.' }
+      return { ok: false as const, message: err instanceof Error ? err.message : 'This is not a number the tool can read. Try 7/8, 2 3/4 or 1.25.' }
     }
   }, [left, right, op])
 
@@ -199,7 +199,7 @@ export default function FractionCalculator() {
 
       {outcome === null ? (
         <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground" role="status">
-          Enter two values to see the answer with every step of the working.
+          Enter two values to see the answer and the steps.
         </p>
       ) : !outcome.ok ? (
         <ErrorNote message={outcome.message} />

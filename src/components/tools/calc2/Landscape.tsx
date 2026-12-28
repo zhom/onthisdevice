@@ -6,6 +6,7 @@ import { prepCanvas, useInk, useResizeSignal, useSimLoop } from './_viz/hooks'
 import type { Ink } from './_viz/hooks'
 import { AGGREGATES, MULCH_BAGS, bagsFor, bedArea, bedVolume, weightOf } from './landscape'
 import type { BedShape } from './landscape'
+import { countOf } from '@/lib/i18n/count'
 
 type Units = 'imperial' | 'metric'
 type Variant = 'gravel' | 'mulch'
@@ -93,15 +94,15 @@ export default function Landscape({ variant }: { variant: Variant }) {
               `       = ${num(weight.kg)} ÷ 907.185 = ${num(weight.tons, 4)} US tons`,
               `order  = ${num(mainVol, 4)} × (1 + ${num(extra!)} ÷ 100) = ${num(mainVol * extraK, 4)} ${vu}`,
             ]
-          : [`bags   = ⌈${num(vol.m3, 5)} m³ ÷ ${num(bagSpec.m3, 5)} m³⌉ = ⌈${num(vol.m3 / bagSpec.m3, 4)}⌉ = ${bags} (${bagSpec.label}s)`]),
+          : [`bags   = ⌈${num(vol.m3, 5)} m³ ÷ ${num(bagSpec.m3, 5)} m³⌉ = ⌈${num(vol.m3 / bagSpec.m3, 4)}⌉ = ${bags} (${bagSpec.label})`]),
       ]
     : []
 
   const coverEach = vol ? bagSpec.m3 / depthM / (L * L) : 0
   const summary = vol
     ? gravel
-      ? `A cut through the edge of the bed, to scale: ${fmt(depth!, 4)} ${du} of ${mat.label.toLowerCase()} fills it as the stones fall at the speed gravity gives them. The bed holds ${dec(mainVol, 2)} ${vu}, about ${dec(imp ? weight!.tons : weight!.tonnes, 2)} ${imp ? 'US tons' : 'tonnes'}.`
-      : `The bed drawn to scale from above. Mulch spreads across it one bag at a time: ${bags} ${bagSpec.label}s at ${fmt(depth!, 4)} ${du} deep, each covering ${dec(coverEach, 1)} ${au}.`
+      ? `A cut through the edge of the bed, to scale: ${fmt(depth!, 4)} ${du} of ${mat.label.toLowerCase()} fills it. The bed holds ${dec(mainVol, 2)} ${vu}, about ${dec(imp ? weight!.tons : weight!.tonnes, 2)} ${imp ? 'US tons' : 'tonnes'}.`
+      : `The bed drawn to scale from above. It needs ${bags} × ${bagSpec.label} of mulch at ${fmt(depth!, 4)} ${du} deep, each covering ${dec(coverEach, 1)} ${au}.`
     : 'Enter the size and depth of the bed.'
 
   return (
@@ -128,7 +129,7 @@ export default function Landscape({ variant }: { variant: Variant }) {
           />
           {gravel ? (
             <>
-              <SelectField label="Material" value={material} onChange={setMaterial} options={AGGREGATES} hint={`About ${fmt(mat.density)} kg/m³ loose; ask your supplier`} />
+              <SelectField label="Material" value={material} onChange={setMaterial} options={AGGREGATES} hint={`About ${fmt(mat.density)} kg/m³ loose. Ask your supplier`} />
               <NumField label="Extra for settling" {...f.bind('extra')} unit="%" error={err.extra} />
             </>
           ) : (
@@ -144,11 +145,11 @@ export default function Landscape({ variant }: { variant: Variant }) {
             format={(n) => dec(n, 2)}
             unit={vol ? vu : undefined}
             sub={weight ? `About ${dec(imp ? weight.tons : weight.tonnes, 2)} ${imp ? 'US tons' : 'tonnes'}` : undefined}
-            copy={vol && weight ? `${dec(vol.yd3, 3)} yd³ (${dec(vol.m3, 3)} m³), about ${dec(weight.tons, 2)} US tons; order ${dec(mainVol * extraK, 2)} ${vu} with ${fmt(extra!, 3)} % extra` : undefined}
+            copy={vol && weight ? `${dec(vol.yd3, 3)} yd³ (${dec(vol.m3, 3)} m³), about ${dec(weight.tons, 2)} US tons; order ${dec(mainVol * extraK, 2)} ${vu} with ${fmt(extra!, 3)}% extra` : undefined}
           >
             {vol && weight ? (
               <>
-                <Stat label={`With ${fmt(extra ?? 0, 3)} % extra`} value={mainVol * extraK} format={(n) => dec(n, 2)} unit={vu} />
+                <Stat label={`With ${fmt(extra ?? 0, 3)}% extra`} value={mainVol * extraK} format={(n) => dec(n, 2)} unit={vu} />
                 <Stat label="Cubic feet" value={vol.ft3} format={(n) => dec(n, 1)} unit="ft³" />
                 <Stat label={imp ? 'Cubic meters' : 'Cubic yards'} value={imp ? vol.m3 : vol.yd3} format={(n) => dec(n, 3)} unit={imp ? 'm³' : 'yd³'} />
                 <Stat label="Weight" value={weight.kg} format={(n) => fmt(Math.round(n))} unit="kg" />
@@ -163,8 +164,8 @@ export default function Landscape({ variant }: { variant: Variant }) {
             value={vol ? mainVol : '–'}
             format={(n) => dec(n, 2)}
             unit={vol ? vu : undefined}
-            sub={vol ? `${bags} ${bagSpec.label}s` : undefined}
-            copy={vol ? `${dec(vol.yd3, 3)} yd³ (${dec(vol.ft3, 2)} ft³, ${dec(vol.m3 * 1000, 0)} L); ${bags} ${bagSpec.label}s` : undefined}
+            sub={vol ? `${bags} × ${bagSpec.label}` : undefined}
+            copy={vol ? `${dec(vol.yd3, 3)} yd³ (${dec(vol.ft3, 2)} ft³, ${dec(vol.m3 * 1000, 0)} L); ${bags} × ${bagSpec.label}` : undefined}
           >
             {vol ? (
               <>
@@ -281,7 +282,7 @@ function GravelSection({ depthM, stone, du, depthText, summary }: { depthM: numb
 
   return (
     <Stage
-      summary={`${summary}${enlarged ? ' The grains are drawn larger than life so they stay visible.' : ''}`}
+      summary={`${summary}${enlarged ? ' The grains are not to scale.' : ''}`}
       bar={
         <SimBar
           playing={playing}
@@ -467,7 +468,7 @@ function MulchPlan({ shape, a, b, lu, bags, share, summary }: { shape: BedShape;
         />
       }
     >
-      <canvas ref={canvas} className="block aspect-[4/3] w-full sm:aspect-[16/10]" role="img" aria-label={`Bed covered by ${bags} bags of mulch`} />
+      <canvas ref={canvas} className="block aspect-[4/3] w-full sm:aspect-[16/10]" role="img" aria-label={`Bed covered by ${countOf(bags ?? 0, 'bag', 'bags')} of mulch`} />
     </Stage>
   )
 }

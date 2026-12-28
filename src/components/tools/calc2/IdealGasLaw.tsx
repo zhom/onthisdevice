@@ -133,7 +133,7 @@ export default function IdealGasLaw() {
     : []
 
   const summary = valid
-    ? `${fmt(gas!.n, 4)} mol of gas at ${show('T')} in ${show('V')} presses on the walls with ${show('P')}. The dots stand for molecules: their number follows the amount of gas, their speed follows the square root of the absolute temperature, and the piston moves out as the volume grows. Speeds and sizes are not to scale.`
+    ? `${fmt(gas!.n, 4)} mol of gas at ${show('T')} in ${show('V')} has a pressure of ${show('P')}. The dots stand for molecules. Speeds and sizes are not to scale.`
     : 'Enter three values to see the gas.'
 
   return (

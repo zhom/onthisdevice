@@ -107,7 +107,7 @@ export default function LongDivision() {
   const qText = d ? d.quotient.toString() : ''
   const dec = d ? decimalText(d) : ''
   const summary = d
-    ? `${a} ÷ ${b} = ${qText} remainder ${d.remainder}${dec !== qText ? `, or ${dec} as a decimal${d.repeat ? ' (the digits in brackets repeat)' : ''}` : ''}. The steps appear one at a time: divide, multiply, subtract, bring down the next digit.`
+    ? `${a} ÷ ${b} = ${qText} remainder ${d.remainder}${dec !== qText ? `, or ${dec} as a decimal${d.repeat ? ' (the digits in brackets repeat)' : ''}` : ''}. The steps appear one at a time.`
     : 'Enter a dividend and a divisor.'
 
   const working = d

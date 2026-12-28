@@ -4,6 +4,7 @@ import { minus } from './_viz/format'
 import { useSimLoop } from './_viz/hooks'
 import { parseDec, roundPlaces, roundSig } from './rounding'
 import type { RoundMode, Rounded } from './rounding'
+import { countOf } from '@/lib/i18n/count'
 
 type By = 'places' | 'sig'
 const MODES: { value: RoundMode; label: string; rule: string }[] = [
@@ -22,7 +23,7 @@ const CYCLE = 3.6
 
 function placeName(p: number): string {
   if (p === 0) return 'the nearest whole number'
-  if (p > 0) return `${p} decimal place${p === 1 ? '' : 's'}`
+  if (p > 0) return countOf(p, 'decimal place', 'decimal places')
   return `the nearest ${(10 ** -p).toLocaleString('en-US')}`
 }
 
@@ -77,7 +78,7 @@ export default function Rounding() {
   const working = r
     ? [
         `number     ${typed}`,
-        `precision  ${by === 'places' ? placeName(r.places) : `${sig} significant figures (${placeName(r.places)})`}`,
+        `precision  ${by === 'places' ? placeName(r.places) : `${countOf(sig!, 'significant figure', 'significant figures')} (${placeName(r.places)})`}`,
         `neighbors ${minus(r.lower)} and ${minus(r.upper)}`,
         `rule       ${rule}`,
         `result     ${minus(r.text)}`,

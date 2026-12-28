@@ -4,6 +4,7 @@ import { CalcLayout, Choice, NumField, Result, Stage, Stat, Working } from './_v
 import { dec, num } from './_viz/format'
 import { prepCanvas, useInk, useResizeSignal, useSimLoop } from './_viz/hooks'
 import { atLeastOnce, twoEvents } from './prob'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'pct' | 'dec'
 
@@ -98,7 +99,7 @@ export default function ProbabilityCalculator() {
       visual={
         e ? (
           <Stage
-            summary={`The square has area 1. A takes the left ${P(a!)}, B the top ${P(b!)}. Solid ink: both (${P(e.and)}). Hatched: A only (${P(e.aNotB)}). Dotted: B only (${P(e.bNotA)}). Plain: neither (${P(e.neither)}).${once !== null ? ` Below, runs of ${n} trials repeat; a run counts when A happens at least once, which the formula puts at ${P(once)}.` : ''}`}
+            summary={`A takes the left ${P(a!)}, B the top ${P(b!)}. Solid ink: both (${P(e.and)}). Hatched: A only (${P(e.aNotB)}). Dotted: B only (${P(e.bNotA)}). Plain: neither (${P(e.neither)}).${once !== null ? ` Below, runs of ${countOf(n!, 'trial', 'trials')} repeat. A run counts when A happens at least once. The formula gives ${P(once)}.` : ''}`}
           >
             <AreaSquare a={a!} b={b!} P={P} />
             {n !== null ? <TrialRuns p={a!} n={n} expected={once!} P={P} /> : null}

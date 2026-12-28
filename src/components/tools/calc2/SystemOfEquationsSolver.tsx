@@ -12,6 +12,7 @@ import { solveSystem } from './linsys'
 import type { SystemSolution } from './linsys'
 import { det } from './matrix'
 import type { Mat } from './matrix'
+import { countOf } from '@/lib/i18n/count'
 
 const VARS = ['x', 'y', 'z']
 const START: Record<'2' | '3', string[][]> = {
@@ -100,7 +101,7 @@ export default function SystemOfEquationsSolver() {
             sol?.kind === 'none'
               ? 'The equations contradict each other.'
               : sol?.kind === 'infinite'
-                ? 'At least one equation repeats what the others say.'
+                ? 'At least one equation repeats the others.'
                 : undefined
           }
           copy={answer || undefined}
@@ -120,7 +121,7 @@ export default function SystemOfEquationsSolver() {
               <Lines aug={aug} sol={sol} />
             </Stage>
           ) : (
-            <Stage summary="The augmented matrix after each row operation; the row that changed is marked. The last frame is the reduced form, where the right column holds the answer.">
+            <Stage summary="The augmented matrix after each row operation, with the changed row marked. In the last frame the right column holds the answer.">
               <RowOps sol={sol} start={aug} />
             </Stage>
           )
@@ -151,7 +152,7 @@ function writeSystem(aug: Mat): string[] {
 
 function conclusion(sol: SystemSolution, n: number): string[] {
   if (sol.kind === 'none') return [`rank A = ${sol.rank} < rank [A | b] = ${sol.rankAug}: a row reads 0 = a number that is not 0, so there is no solution.`]
-  if (sol.kind === 'infinite') return [`rank A = rank [A | b] = ${sol.rank} < ${n} unknowns: ${n - sol.rank} free variable${n - sol.rank === 1 ? '' : 's'}, so there are infinitely many solutions.`]
+  if (sol.kind === 'infinite') return [`rank A = rank [A | b] = ${sol.rank} < ${n} unknowns: ${countOf(n - sol.rank, 'free variable', 'free variables')}, so there are infinitely many solutions.`]
   return sol.x!.map((v, i) => `${VARS[i]} = ${num(v, 10)}`)
 }
 

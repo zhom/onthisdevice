@@ -9,6 +9,7 @@ import { LENGTH, unitOptions } from './_viz/units'
 import { WORLDS, gravityOf } from './gravity'
 import type { World } from './gravity'
 import { RAD, ampFactor, ampSeries, lengthFor, maxSpeed, period0, swingStep } from './pendulum'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'period' | 'length'
 type LenU = 'm' | 'cm' | 'ft' | 'in'
@@ -78,7 +79,7 @@ export default function Pendulum() {
   const vmax = L !== null ? maxSpeed(L, g, theta0) : 0
   const summary =
     L !== null && T !== null
-      ? `A ${fmt(Lshow, 4)} ${lu} pendulum released at ${fmt(theta0, 3)}° swings with a period of ${dec(T, 3)} s (${dec(1 / T, 3)} swings per second) and passes the bottom at ${dec(vmax, 2)} m/s. It moves at the computed rate: the swing is integrated step by step, so a wide release angle visibly slows it. The ink arrow is the velocity.`
+      ? `A ${fmt(Lshow, 4)} ${lu} pendulum released at ${fmt(theta0, 3)}° swings with a period of ${dec(T, 3)} s (${dec(1 / T, 3)} swings per second) and passes the bottom at ${dec(vmax, 2)} m/s. The ink arrow is the velocity.`
       : 'Enter the values to see the pendulum swing.'
 
   const working =
@@ -150,7 +151,7 @@ export default function Pendulum() {
 }
 
 function swings(n: number): string {
-  return `${n} swing${n === 1 ? '' : 's'}`
+  return countOf(n, 'swing', 'swings')
 }
 
 function drawPendulum(ctx: CanvasRenderingContext2D, w: number, h: number, th: number, om: number, th0: number, L: number, g: number, ink: Ink, lu: LenU) {

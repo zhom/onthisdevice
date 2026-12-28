@@ -91,7 +91,7 @@ export default function DistanceMidpoint() {
         <Stage
           summary={
             res && p1 && p2
-              ? `From ${pt(p1)} to ${pt(p2)} the steps are Δx = ${fmt(dx)}, Δy = ${fmt(dy)}${dim === '3d' ? ` and Δz = ${fmt(dz)}` : ''}. ${dim === '2d' ? 'They are the legs of a right triangle whose hypotenuse' : 'Together they make a box whose diagonal'} is the distance, ${fmt(res.d, 8)}. The midpoint ${pt(res.m)} sits halfway along it.`
+              ? `From ${pt(p1)} to ${pt(p2)} the steps are Δx = ${fmt(dx)}, Δy = ${fmt(dy)}${dim === '3d' ? ` and Δz = ${fmt(dz)}` : ''}. ${dim === '2d' ? 'They are the legs of a right triangle whose hypotenuse' : 'Together they make a box whose diagonal'} is the distance, ${fmt(res.d, 8)}. The midpoint ${pt(res.m)} is halfway along it.`
               : 'Enter two points.'
           }
           bar={<SimBar playing={tl.playing} onPlaying={tl.setPlaying} onReplay={tl.replay} reduced={tl.reduced} />}

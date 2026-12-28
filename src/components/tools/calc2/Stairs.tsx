@@ -6,6 +6,7 @@ import { prepCanvas, useInk, useResizeSignal, useSimLoop } from './_viz/hooks'
 import type { Ink } from './_viz/hooks'
 import { IRC, stairs } from './stairs'
 import type { StairOut } from './stairs'
+import { countOf } from '@/lib/i18n/count'
 
 type Units = 'in' | 'cm'
 const UNITS = [
@@ -96,8 +97,8 @@ export default function Stairs() {
           label="Risers"
           value={s ? s.risers : '–'}
           format={(n) => dec(n, 0)}
-          sub={s ? `${s.risers} risers of ${L(s.riser)}${units === 'in' ? ` (${sixteenths(s.riser)} in)` : ''} and ${s.treads} treads of ${L(tread!)}` : undefined}
-          copy={s ? `${s.risers} risers of ${L(s.riser)}, ${s.treads} treads of ${L(tread!)}, total run ${L(s.run)}, stringer ${L(s.stringer)}, angle ${dec(s.angle, 1)}°` : undefined}
+          sub={s ? `${countOf(s.risers, 'riser', 'risers')} of ${L(s.riser)}${units === 'in' ? ` (${sixteenths(s.riser)} in)` : ''} and ${countOf(s.treads, 'tread', 'treads')} of ${L(tread!)}` : undefined}
+          copy={s ? `${countOf(s.risers, 'riser', 'risers')} of ${L(s.riser)}, ${countOf(s.treads, 'tread', 'treads')} of ${L(tread!)}, total run ${L(s.run)}, stringer ${L(s.stringer)}, angle ${dec(s.angle, 1)}°` : undefined}
         >
           {s ? (
             <>
@@ -163,7 +164,7 @@ function StairDrawing({ s, rise, tread, units, L }: { s: StairOut; rise: number;
   const headroom = units === 'in' ? IRC.headroom : IRC.headroom * 2.54
   return (
     <Stage
-      summary={`The stair from the side, to scale: ${s.risers} risers of ${L(s.riser)} and ${s.treads} treads of ${L(tread)} climb ${L(rise)} over a run of ${L(s.run)} at ${dec(s.angle, 1)}°. The dashed line above the steps is the ${L(headroom)} headroom the IRC asks for; the gray line is the stringer, ${L(s.stringer)} long.`}
+      summary={`The stair from the side, to scale: ${countOf(s.risers, 'riser', 'risers')} of ${L(s.riser)} and ${countOf(s.treads, 'tread', 'treads')} of ${L(tread)} climb ${L(rise)} over a run of ${L(s.run)} at ${dec(s.angle, 1)}°. The dashed line above the steps is the ${L(headroom)} headroom that the IRC requires. The gray line is the stringer, ${L(s.stringer)} long.`}
       bar={
         <SimBar
           playing={playing}
@@ -181,7 +182,7 @@ function StairDrawing({ s, rise, tread, units, L }: { s: StairOut; rise: number;
         />
       }
     >
-      <canvas ref={canvas} className="block aspect-[4/3] w-full" role="img" aria-label={`Stair of ${s.risers} risers drawn to scale`} />
+      <canvas ref={canvas} className="block aspect-[4/3] w-full" role="img" aria-label={`Stair of ${countOf(s.risers, 'riser', 'risers')} drawn to scale`} />
     </Stage>
   )
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CalcLayout, DateField, Result, SimBar, Stage, Stat, Working } from './_viz/Calc'
 import { useSimLoop, useTodayDate } from './_viz/hooks'
 import { MONTHS, WEEKDAYS, dayOfYear, daysIn, doomsday, isLeap, isoWeek, weekday } from './weekday'
+import { countOf } from '@/lib/i18n/count'
 
 const CW = 56
 const CH = 38
@@ -61,7 +62,7 @@ export default function DayOfWeek() {
   const rows = ok ? Math.ceil((first + daysIn(y, m)) / 7) : 5
   const longDate = ok ? `${d} ${MONTHS[m - 1]} ${y}` : ''
   const summary = dd
-    ? `${longDate} is a ${WEEKDAYS[wd]}. In ${y} every doomsday is a ${WEEKDAYS[dd.doomsday]}; in ${MONTHS[m - 1]} the doomsday date is the ${dd.ref}th. The marker starts there and steps ${Math.abs(dd.offset)} day${Math.abs(dd.offset) === 1 ? '' : 's'} ${dd.offset >= 0 ? 'forward' : 'back'}, a week at a time first.`
+    ? `${longDate} is a ${WEEKDAYS[wd]}. In ${y} every doomsday is a ${WEEKDAYS[dd.doomsday]}; one of them is ${MONTHS[m - 1]} ${dd.ref}. The marker starts there and moves ${countOf(Math.abs(dd.offset), 'day', 'days')} ${dd.offset >= 0 ? 'forward' : 'back'}.`
     : 'Enter a date.'
 
   return (
@@ -123,8 +124,8 @@ export default function DayOfWeek() {
               `century anchor for ${Math.floor(y / 100) * 100}s = ${WEEKDAYS[dd.anchor]}`,
               `y = ${dd.yy}:  a = ⌊${dd.yy} ÷ 12⌋ = ${dd.a},  b = ${dd.yy} mod 12 = ${dd.b},  c = ⌊${dd.b} ÷ 4⌋ = ${dd.c}`,
               `doomsday = (anchor + a + b + c) mod 7 = ${WEEKDAYS[dd.doomsday]}`,
-              `${MONTHS[m - 1]} ${dd.ref} is a doomsday; ${d} − ${dd.ref} = ${dd.offset} days`,
-              `${WEEKDAYS[dd.doomsday]} ${dd.offset >= 0 ? '+' : '−'} ${Math.abs(dd.offset)} days = ${WEEKDAYS[dd.day]}`,
+              `${MONTHS[m - 1]} ${dd.ref} is a doomsday; ${d} − ${dd.ref} = ${countOf(dd.offset, 'day', 'days')}`,
+              `${WEEKDAYS[dd.doomsday]} ${dd.offset >= 0 ? '+' : '−'} ${countOf(Math.abs(dd.offset), 'day', 'days')} = ${WEEKDAYS[dd.day]}`,
             ]}
             caption="Doomsday dates: 3 Jan (4 in a leap year), 28 Feb (29), 14 Mar, 4 Apr, 9 May, 6 Jun, 11 Jul, 8 Aug, 5 Sep, 10 Oct, 7 Nov, 12 Dec."
           />

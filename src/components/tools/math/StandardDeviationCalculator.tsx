@@ -7,6 +7,7 @@ import { ErrorNote } from '@/components/shared/ErrorNote'
 import { CopyButton } from '@/components/shared/CopyButton'
 import { AnswerBanner, ScrollTable, StatGrid, StatTile, StepList, tdClass, thClass, type Step } from './ui'
 import { dispersion, fmtGrouped, fmtNum, parseNumberList } from './math-core'
+import { countOf } from '@/lib/i18n/count'
 
 const SAMPLE = '9, 2, 5, 4, 12, 7, 8, 11, 9, 3, 7, 4, 12, 5, 4, 10, 9, 6, 9, 4'
 const MAX_ROWS = 200
@@ -88,9 +89,8 @@ function DotPlot({ values, mean, sd }: { values: number[]; mean: number; sd: num
         </svg>
       </div>
       <figcaption className="text-xs text-muted-foreground">
-        Each dot is one value; identical values stack upward. The dashed line is the mean and the shaded bands are one and two
-        standard deviations either side of it.
-        {values.length > 600 ? ' A representative sample of the points is drawn to keep the chart readable.' : ''}
+        Each dot is one value. The dashed line is the mean, and the shaded bands are one and two standard deviations on each side.
+        {values.length > 600 ? ' The chart shows a sample of the points.' : ''}
       </figcaption>
     </figure>
   )
@@ -127,7 +127,7 @@ export default function StandardDeviationCalculator() {
         {
           label: 'A sample standard deviation needs at least two values.',
           expr: 'n − 1 = 0, and dividing by zero is undefined.',
-          note: 'Switch to the population formula if this single value really is the whole population.',
+          note: 'Use the population formula if this one value is the whole population.',
         },
       ]
     }
@@ -143,7 +143,7 @@ export default function StandardDeviationCalculator() {
           .slice(0, 4)
           .map((v) => `${fmtNum(v)} − ${fmtNum(d.mean, 4)} = ${fmtNum(v - d.mean, 4)}`)
           .join('\n') + (n > 4 ? `\n… and ${n - 4} more (see the table below)` : ''),
-        note: 'Deviations always add up to zero, which is exactly why they get squared before being averaged.',
+        note: 'The deviations add up to zero, so they are squared before you average them.',
       },
       {
         label: 'Square every deviation and add them up.',
@@ -157,7 +157,7 @@ export default function StandardDeviationCalculator() {
         expr: `s² = ${fmtNum(d.sumSquares, 8)} ÷ ${divisor} = ${fmtNum(variance, 8)}`,
         note:
           basis === 'sample'
-            ? 'Dividing by n − 1 (the Bessel correction) compensates for measuring deviations from the sample mean rather than the true mean.'
+            ? 'Dividing by n − 1 (Bessel’s correction) corrects for the use of the sample mean in place of the true mean.'
             : 'Use this only when every member of the population is in the list.',
       },
       {
@@ -184,7 +184,7 @@ export default function StandardDeviationCalculator() {
     <div className="space-y-5">
       <ToolPanel
         title="Your data"
-        description="Paste numbers separated by commas, spaces, tabs or newlines. A spreadsheet column pastes straight in."
+        description="Paste numbers separated by commas, spaces, tabs or new lines, or paste a spreadsheet column."
         footer={
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" size="sm" onClick={() => setRaw(SAMPLE)}>
@@ -209,7 +209,7 @@ export default function StandardDeviationCalculator() {
             aria-describedby="sd-count"
           />
           <p id="sd-count" className="text-xs text-muted-foreground">
-            {n} value{n === 1 ? '' : 's'} recognized
+            {countOf(n, 'number', 'numbers')}
             {parsed.invalid.length ? ` · ${parsed.invalid.length} skipped` : ''}
           </p>
         </div>
@@ -238,21 +238,21 @@ export default function StandardDeviationCalculator() {
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
             {basis === 'sample'
-              ? 'Use this when your numbers are a subset drawn from a bigger group, which is the usual case.'
-              : 'Use this only when the list contains every member of the group you care about.'}
+              ? 'Use this when your numbers are part of a bigger group, which is the usual case.'
+              : 'Use this only when the list contains every member of the group.'}
           </p>
         </fieldset>
       </ToolPanel>
 
       {parsed.invalid.length > 0 && (
         <ErrorNote
-          message={`Ignored these non-numeric entries: ${parsed.invalid.slice(0, 10).join(', ')}${parsed.invalid.length > 10 ? '…' : ''}.`}
+          message={`Skipped, because they are not numbers: ${parsed.invalid.slice(0, 10).join(', ')}${parsed.invalid.length > 10 ? '…' : ''}.`}
         />
       )}
 
       {!d ? (
         <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground" role="status">
-          Paste at least two numbers to see the standard deviation and the full working.
+          Enter at least two numbers to see the standard deviation.
         </p>
       ) : (
         <div className="space-y-5" role="status" aria-live="polite">
@@ -329,7 +329,7 @@ export default function StandardDeviationCalculator() {
             </ScrollTable>
             {parsed.values.length > MAX_ROWS && (
               <p className="text-xs text-muted-foreground">
-                Showing the first {MAX_ROWS} of {n} rows; the totals row covers every value.
+                The table shows the first {MAX_ROWS} of {n} rows. The totals row covers every value.
               </p>
             )}
           </section>

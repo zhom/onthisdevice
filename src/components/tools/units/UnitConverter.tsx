@@ -169,7 +169,7 @@ export default function UnitConverter({
 
   const parseError =
     parsed === null && !isPartialNumber(source.text)
-      ? 'That is not a number I can read. Try something like 12.5, 1,200 or 1 1/2.'
+      ? 'This is not a number the tool can read. Try 12.5, 1,200 or 1 1/2.'
       : null
   const convertError = result && !result.ok ? result.error : null
   const error = parseError ?? convertError
@@ -242,7 +242,7 @@ export default function UnitConverter({
     <div className="space-y-6">
       <ToolPanel
         title={`${dim.name} converter`}
-        description="Type in either box. The other one updates as you type."
+        description="Type in either box."
       >
         <div className="space-y-5">
           {dim.modes ? (
@@ -407,10 +407,8 @@ export default function UnitConverter({
           </div>
 
           <p className="text-muted-foreground text-xs leading-relaxed">
-            Automatic formatting keeps up to 12 significant digits and switches to scientific
-            notation only for numbers past 10¹⁸ or below 10⁻⁹. You can paste values with thousands
-            separators, and fractions such as <code className="font-mono">3/4</code> or{' '}
-            <code className="font-mono">1 1/2</code> are understood too.
+            Automatic format keeps up to 12 significant digits and uses scientific notation above 10¹⁸ or below 10⁻⁹. You can type thousands separators and fractions such as <code className="font-mono">3/4</code> or{' '}
+            <code className="font-mono">1 1/2</code> .
           </p>
         </div>
       </ToolPanel>
@@ -421,7 +419,7 @@ export default function UnitConverter({
           <CardTitle className="text-base">
             Formula: {srcUnit.name} to {dstUnit.name}
           </CardTitle>
-          <CardDescription>Exactly what the converter does with your number.</CardDescription>
+          <CardDescription>How the converter calculates your number.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="overflow-x-auto">
@@ -431,7 +429,7 @@ export default function UnitConverter({
           </div>
           {formula.alt ? (
             <p className="text-muted-foreground font-mono text-xs">
-              Same thing written another way: {formula.alt}
+              Another way to write it: {formula.alt}
             </p>
           ) : null}
           {worked ? (
@@ -464,7 +462,7 @@ export default function UnitConverter({
         <CardHeader>
           <CardTitle className="text-base">Common {dim.name.toLowerCase()} conversions</CardTitle>
           <CardDescription>
-            Tap a pair to load it into the converter. Each pair has its own share link.
+            Choose a pair to load it. Each pair has its own link.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -511,7 +509,7 @@ export default function UnitConverter({
             {fromUnit.name} to {toUnit.name} chart
           </CardTitle>
           <CardDescription>
-            Rounded to the precision you picked above. Both directions are shown.
+            Rounded to the decimal places you chose above.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -554,8 +552,8 @@ export default function UnitConverter({
           <CardTitle className="text-base">Every {dim.name.toLowerCase()} unit in this converter</CardTitle>
           <CardDescription>
             {hasOffset
-              ? `Each unit expressed as a formula relative to ${base.name.toLowerCase()} (${base.symbol}), the scale used internally.`
-              : `Each unit expressed in ${base.name.toLowerCase()} (${base.symbol}), the base used internally.`}
+              ? `Each unit as a formula from ${base.name.toLowerCase()} (${base.symbol}).`
+              : `Each unit in ${base.name.toLowerCase()} (${base.symbol}).`}
           </CardDescription>
         </CardHeader>
         <CardContent>

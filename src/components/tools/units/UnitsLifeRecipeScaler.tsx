@@ -12,6 +12,7 @@ import { Formula } from '@/components/shared/Formula'
 import { cn } from '@/lib/utils'
 import { normaliseInput } from './units-life-engine'
 import { CUP_STANDARDS, INGREDIENT_BY_ID, REFERENCE_CUP_ML, US_TEASPOON_ML } from './units-life-densities'
+import { countOf } from '@/lib/i18n/count'
 
 const SAMPLE = `Serves 4
 
@@ -286,8 +287,8 @@ export default function UnitsLifeRecipeScaler() {
   return (
     <div className="space-y-6">
       <ToolPanel
-        title="Scale a whole ingredient list at once"
-        description="Paste the ingredients and set the servings. Each quantity is rewritten for the new servings."
+        title="Scale an ingredient list"
+        description="Paste the ingredients and set the servings."
       >
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
@@ -344,7 +345,7 @@ export default function UnitsLifeRecipeScaler() {
       </ToolPanel>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <ToolPanel title="Your recipe" description="One ingredient per line. Headings and notes pass through untouched.">
+        <ToolPanel title="Your recipe" description="One ingredient per line. Headings and notes do not change.">
           <div className="space-y-1.5">
             <Label htmlFor={`${uid}-in`}>Ingredients</Label>
             <Textarea
@@ -367,7 +368,7 @@ export default function UnitsLifeRecipeScaler() {
           </div>
         </ToolPanel>
 
-        <ToolPanel title="Scaled recipe" description="Rounded to fractions a measuring cup can actually hit.">
+        <ToolPanel title="Scaled recipe" description="Rounded to fractions that measuring cups have.">
           <div className="space-y-1.5">
             <Label htmlFor={`${uid}-out`}>Result</Label>
             <Textarea
@@ -382,7 +383,7 @@ export default function UnitsLifeRecipeScaler() {
           <div className="flex flex-wrap items-center gap-3">
             <CopyButton value={output} label="Copy scaled recipe" />
             <span className="text-sm text-muted-foreground" role="status" aria-live="polite">
-              {scaledCount} line{scaledCount === 1 ? '' : 's'} rescaled
+              {countOf(scaledCount, 'line', 'lines')} scaled
             </span>
           </div>
         </ToolPanel>
@@ -398,8 +399,8 @@ export default function UnitsLifeRecipeScaler() {
         />
       </div>
 
-      <ToolPanel title="The working" description="The scaling factor, with your numbers in it.">
-        <Formula caption="Line by line, each recognized quantity is multiplied by this factor and then snapped to the nearest practical fraction: eighths for cups and teaspoons, quarters for tablespoons and ounces.">
+      <ToolPanel title="The working" description="The scaling factor with your numbers.">
+        <Formula caption="Each quantity is multiplied by this factor and rounded: to eighths for cups and teaspoons, to quarters for tablespoons and ounces.">
           {[
             'factor = new servings ÷ original servings',
             `factor = ${to || '?'} ÷ ${from || '?'} = ${Math.round(factor * 10000) / 10000}`,
@@ -418,11 +419,7 @@ export default function UnitsLifeRecipeScaler() {
       >
         <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <span>
-          Scaling quantities is linear. Cooking is not. Baking times barely change when you double a
-          traybake but do change when you switch tin size; salt, raising agents and strong spices are
-          usually scaled slightly under; and a doubled pan of anything you are searing needs to be
-          cooked in two batches or it will steam. Treat the numbers as the starting point, not the
-          recipe.
+          Use slightly less salt, baking powder and strong spice than the scaled amount. The baking time depends on the pan size. Sear a doubled quantity in two batches.
         </span>
       </div>
     </div>

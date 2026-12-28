@@ -112,7 +112,7 @@ function tokenize(source: string): Token[] {
       i++
       continue
     }
-    throw new ExpressionError(`"${ch}" is not something this calculator understands.`, i)
+    throw new ExpressionError(`"${ch}" is not part of an expression.`, i)
   }
   return tokens
 }
@@ -129,7 +129,7 @@ function factorial(n: number, pos: number): number {
   if (!Number.isInteger(n) || n < 0) {
     throw new ExpressionError('Factorial only works on whole numbers of zero or more.', pos)
   }
-  if (n > 170) throw new ExpressionError('That factorial is larger than a double can hold (the limit is 170!).', pos)
+  if (n > 170) throw new ExpressionError('That factorial is too large. The limit is 170!.', pos)
   let out = 1
   for (let k = 2; k <= n; k++) out *= k
   return out
@@ -315,7 +315,7 @@ class Parser {
     const rest = this.peek()
     if (rest) {
       if (rest.type === 'rparen') throw new ExpressionError('There is a closing bracket with no matching opening bracket.', rest.pos)
-      throw new ExpressionError(`Unexpected "${rest.value}". Check the expression around here.`, rest.pos)
+      throw new ExpressionError(`"${rest.value}" is not expected here.`, rest.pos)
     }
     return value
   }
@@ -433,14 +433,14 @@ class Parser {
     const [minA, maxA] = Array.isArray(spec.arity) ? spec.arity : [spec.arity, spec.arity]
     if (args.length < minA || args.length > maxA) {
       const want = minA === maxA ? `${minA}` : `${minA} to ${maxA}`
-      throw new ExpressionError(`"${fnName}" takes ${want} value${maxA === 1 ? '' : 's'}, but got ${args.length}.`, openPos)
+      throw new ExpressionError(`"${fnName}" takes ${want} ${maxA === 1 ? 'value' : 'values'}, but got ${args.length}.`, openPos)
     }
     return args
   }
 
   private parsePrimary(): number {
     const t = this.next()
-    if (!t) throw new ExpressionError('The expression ends too early. Something is missing at the end.', this.endPos())
+    if (!t) throw new ExpressionError('The expression ends too early.', this.endPos())
 
     if (t.type === 'number') {
       const value = Number(t.value)
@@ -467,11 +467,11 @@ class Parser {
         return fn.fn(args, this.ctx, t.pos)
       }
       if (name in CONSTANTS) return CONSTANTS[name]
-      throw new ExpressionError(`"${t.value}" is not a function or constant this calculator knows.`, t.pos)
+      throw new ExpressionError(`"${t.value}" is not a function or constant of this calculator.`, t.pos)
     }
 
     if (t.type === 'op') {
-      throw new ExpressionError(`The operator "${t.value}" has nothing to work on here.`, t.pos)
+      throw new ExpressionError(`The operator "${t.value}" needs a number next to it.`, t.pos)
     }
     if (t.type === 'rparen') {
       throw new ExpressionError('There is a closing bracket with no matching opening bracket.', t.pos)
@@ -486,11 +486,11 @@ class Parser {
 /** Evaluate an expression string. Throws ExpressionError with a position. */
 export function evaluateExpression(raw: string, ctx: EvalContext): number {
   const source = normaliseInput(raw)
-  if (!source.trim()) throw new ExpressionError('Nothing to calculate yet.', 0)
+  if (!source.trim()) throw new ExpressionError('Enter an expression.', 0)
   const tokens = tokenize(source)
   const parser = new Parser(tokens, ctx, source.length)
   const value = parser.parse()
-  if (Number.isNaN(value)) throw new ExpressionError('The result is not a number. Check the inputs to the functions used.', 0)
+  if (Number.isNaN(value)) throw new ExpressionError('The result is not a number. Check the values in the functions.', 0)
   return value
 }
 

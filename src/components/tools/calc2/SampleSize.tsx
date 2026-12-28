@@ -51,7 +51,7 @@ export default function SampleSize() {
 
   const pct = `${dec(level * 100, 1)}%`
   const summary = r
-    ? `To be ${pct} confident that the result is within ±${fmt(e!)} points, ask ${r.n.toLocaleString('en-US')} people${N0 ? ` from a population of ${N0.toLocaleString('en-US')}` : ''}. The curve shows how the margin of error falls as the sample grows: it halves only when the sample is four times larger.`
+    ? `To be ${pct} confident that the result is within ±${fmt(e!)} points, ask ${r.n.toLocaleString('en-US')} people${N0 ? ` from a population of ${N0.toLocaleString('en-US')}` : ''}. The margin of error halves only when the sample is four times larger.`
     : 'Enter a margin of error and a proportion to see the sample size.'
 
   const z = r?.z ?? 0

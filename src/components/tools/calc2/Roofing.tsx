@@ -7,6 +7,7 @@ import { useCanvasPaint } from './_viz/hooks'
 import type { Ink } from './_viz/hooks'
 import { degreesFromRise, riseFromDegrees, roof, roofMaterials } from './roof'
 import type { RoofType } from './roof'
+import { countOf } from '@/lib/i18n/count'
 
 type Units = 'ft' | 'm'
 type PitchMode = 'in12' | 'deg'
@@ -107,7 +108,7 @@ export default function Roofing() {
           `waste  = ${num(r.area * toFt2)} × (1 + ${num(waste!)} ÷ 100) = ${num(mat.withWaste)} ft²`,
           `squares = ${num(mat.withWaste)} ÷ 100 = ${num(mat.squares, 4)}`,
           `bundles = ⌈${num(mat.squares, 4)} × 3⌉ = ${mat.bundles}`,
-          `underlayment = ⌈${num(mat.withWaste)} ÷ 1,000⌉ = ${mat.underlayment} rolls`,
+          `underlayment = ⌈${num(mat.withWaste)} ÷ 1,000⌉ = ${countOf(mat.underlayment, 'roll', 'rolls')}`,
         ]
       : []
 
@@ -141,10 +142,10 @@ export default function Roofing() {
           value={r ? r.area : '–'}
           format={(n) => dec(n, 1)}
           unit={r ? au : undefined}
-          sub={mat ? `${dec(mat.squares, 2)} squares and ${mat.bundles} bundles with ${fmt(waste!, 3)} % waste` : undefined}
+          sub={mat ? `${dec(mat.squares, 2)} squares and ${countOf(mat.bundles, 'bundle', 'bundles')} with ${fmt(waste!, 3)}% waste` : undefined}
           copy={
             r && mat
-              ? `Roof area ${dec(r.area, 1)} ${au}; ${dec(mat.squares, 2)} squares with ${fmt(waste!, 3)} % waste; ${mat.bundles} bundles; ${mat.underlayment} underlayment rolls`
+              ? `Roof area ${dec(r.area, 1)} ${au}; ${dec(mat.squares, 2)} squares with ${fmt(waste!, 3)}% waste; ${countOf(mat.bundles, 'bundle', 'bundles')}; ${countOf(mat.underlayment, 'underlayment roll', 'underlayment rolls')}`
               : undefined
           }
         >

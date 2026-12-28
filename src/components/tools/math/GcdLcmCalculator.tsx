@@ -90,9 +90,9 @@ export default function GcdLcmCalculator() {
           running = nextGcd
         }
         steps.push({
-          label: 'Fold the running GCD against each remaining number.',
+          label: 'Take the GCD of this result and the next number, until none are left.',
           expr: lines.join('\n'),
-          note: 'GCD is associative, so taking them two at a time gives the GCD of the whole list.',
+          note: 'Two at a time gives the GCD of the whole list.',
         })
       }
 
@@ -100,7 +100,7 @@ export default function GcdLcmCalculator() {
       const factorLists = factorable ? values.map((v) => primeFactorize(Number(v))) : []
       if (factorable) {
         steps.push({
-          label: 'Cross-check with prime factorisation.',
+          label: 'Cross-check with prime factorization.',
           expr: values.map((v, i) => `${v} = ${pretty(factorLists[i])}`).join('\n'),
         })
         const primes = [...new Set(factorLists.flat().map((f) => f.p))].sort((a, b) => a - b)
@@ -127,7 +127,7 @@ export default function GcdLcmCalculator() {
       steps.push({
         label: 'Check the identity that links the two for a pair.',
         expr: `GCD(${values[0]}, ${values[1]}) × LCM(${values[0]}, ${values[1]}) = ${gcdBig(values[0], values[1])} × ${lcmBig(values[0], values[1])} = ${gcdBig(values[0], values[1]) * lcmBig(values[0], values[1])} = ${values[0]} × ${values[1]}`,
-        note: 'This identity holds only for two numbers at a time. It does not extend to three or more.',
+        note: 'This holds only for two numbers, not for three or more.',
       })
 
       return {
@@ -142,7 +142,7 @@ export default function GcdLcmCalculator() {
         steps,
       }
     } catch (err) {
-      return { ok: false as const, message: err instanceof Error ? err.message : 'Those numbers could not be read.' }
+      return { ok: false as const, message: err instanceof Error ? err.message : 'These are not numbers the tool can read. Enter whole numbers such as 12, 18.' }
     }
   }, [raw])
 
@@ -150,7 +150,7 @@ export default function GcdLcmCalculator() {
     <div className="space-y-5">
       <ToolPanel
         title="Numbers"
-        description="Two or more whole numbers, separated by commas, spaces or newlines. Negative signs are ignored, because GCD and LCM use magnitudes."
+        description="Two or more whole numbers, separated by commas, spaces or new lines. Minus signs are ignored."
         footer={
           <div className="flex flex-wrap gap-2">
             {['48, 180', '48, 180, 210', '12, 18, 24, 30', '1071, 462'].map((s) => (
@@ -177,7 +177,7 @@ export default function GcdLcmCalculator() {
 
       {outcome === null ? (
         <p className="rounded-xl bg-muted p-4 text-sm text-muted-foreground" role="status">
-          Enter at least two numbers to get their GCD and LCM with full working.
+          Enter at least two numbers to see their GCD and LCM.
         </p>
       ) : !outcome.ok ? (
         <ErrorNote message={outcome.message} />
@@ -235,18 +235,18 @@ export default function GcdLcmCalculator() {
               </tbody>
             </ScrollTable>
             <p className="text-xs text-muted-foreground">
-              The algorithm stops when the remainder reaches zero; the divisor at that point is the GCD.
+              When the remainder is zero, the divisor is the GCD.
             </p>
           </section>
 
           {outcome.factorable && (
             <section className="space-y-2">
-              <h3 className="text-sm font-semibold text-foreground">Prime factorisations</h3>
-              <ScrollTable caption="Prime factorisation of each input">
+              <h3 className="text-sm font-semibold text-foreground">Prime factorizations</h3>
+              <ScrollTable caption="Prime factorization of each input">
                 <thead>
                   <tr>
                     <th className={thClass} scope="col">Number</th>
-                    <th className={thClass} scope="col">Prime factorisation</th>
+                    <th className={thClass} scope="col">Prime factorization</th>
                     <th className={thClass} scope="col">Divisors</th>
                   </tr>
                 </thead>

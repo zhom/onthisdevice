@@ -6,6 +6,7 @@ import type { Ink } from './_viz/hooks'
 import { lerp, phase, useTimeline } from './geo-anim'
 import { factorize, powerForm } from './primes'
 import { newton, nthRoot, radicalText, rootSign, simplifyRadical } from './roots'
+import { countOf } from '@/lib/i18n/count'
 
 const SHAPE_END = 1.7
 const HOP = 0.5
@@ -51,7 +52,7 @@ export default function SquareRoot() {
     const k = data.n
     working.push(`Newton: y ← ((n − 1) y + x ÷ y^(n − 1)) ÷ n,  n = ${k},  x = ${num(Math.abs(data.x), 12)}`)
     data.steps.slice(0, 12).forEach((y, i) => working.push(`y${String(i).replace(/\d/g, (c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)] ?? c)} = ${num(Math.abs(y), 15)}`))
-    if (data.steps.length > 12) working.push(`… ${data.steps.length - 12} more steps`)
+    if (data.steps.length > 12) working.push(`… ${countOf(data.steps.length - 12, 'more step', 'more steps')}`)
     if (data.x < 0) working.push(`odd root of a negative number: ${sign}${num(data.x, 12)} = −${sign}${num(-data.x, 12)} = ${num(data.root, 15)}`)
     working.push(`check: (${num(data.root, 12)})${k === 2 ? '²' : k === 3 ? '³' : `^${k}`} = ${num(Math.pow(data.root, k), 12)}`)
   }
@@ -87,7 +88,7 @@ export default function SquareRoot() {
         <Stage
           summary={
             data
-              ? `${data.n === 2 ? `A square with an area of ${fmt(Math.abs(data.x), 8)} has sides of ${fmt(Math.abs(data.root), 8)}. ` : data.n === 3 ? `A cube with a volume of ${fmt(Math.abs(data.x), 8)} has edges of ${fmt(Math.abs(data.root), 8)}. ` : ''}Below, Newton’s method starts at ${fmt(Math.abs(data.steps[0] ?? 0), 6)} and reaches ${fmt(Math.abs(data.root), 10)} in ${data.steps.length - 1} steps; the scale is logarithmic.`
+              ? `${data.n === 2 ? `A square with an area of ${fmt(Math.abs(data.x), 8)} has sides of ${fmt(Math.abs(data.root), 8)}. ` : data.n === 3 ? `A cube with a volume of ${fmt(Math.abs(data.x), 8)} has edges of ${fmt(Math.abs(data.root), 8)}. ` : ''}Below, Newton’s method starts at ${fmt(Math.abs(data.steps[0] ?? 0), 6)} and reaches ${fmt(Math.abs(data.root), 10)} in ${countOf(data.steps.length - 1, 'step', 'steps')}. The scale is logarithmic.`
               : 'Enter a number and a root index.'
           }
           bar={<SimBar playing={tl.playing} onPlaying={tl.setPlaying} onReplay={tl.replay} reduced={tl.reduced} />}
@@ -95,7 +96,7 @@ export default function SquareRoot() {
           <canvas ref={tl.canvas} className="block aspect-[4/3] w-full sm:aspect-[16/10]" role="img" aria-label={data ? `${sign}${data.x} = ${fmt(data.root, 8)}` : 'Root diagram'} />
         </Stage>
       }
-      working={working.length ? <Working lines={working} caption="Pull out every group of n equal primes, then refine the decimal with Newton’s method." /> : null}
+      working={working.length ? <Working lines={working} caption="Take every group of n equal primes out of the root. The decimal comes from Newton’s method." /> : null}
     />
   )
 }

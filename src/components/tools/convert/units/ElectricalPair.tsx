@@ -63,7 +63,7 @@ export default function ElectricalPair({ pair }: Props) {
     const toBase = (q: ElectricQty, d: Dec) => (q === 'power' ? d.times(powerScale) : d)
     const values: { power?: Dec; current?: Dec; voltage?: Dec } = { [pair.from]: toBase(pair.from, v), [known]: k }
     const out = solve(values, pair.to, circuit, pf)
-    if (!out) return { ok: false as const, message: 'That combination has no answer.' }
+    if (!out) return { ok: false as const, message: 'These values have no answer. Enter a value above zero.' }
     const shown = pair.to === 'power' ? out.div(powerScale) : out
     return { ok: true as const, v, k, pf, out, shown }
   }, [value, knownText, circuit, pfText, pair, known, powerScale])
@@ -129,7 +129,7 @@ export default function ElectricalPair({ pair }: Props) {
 
   return (
     <div className="space-y-6">
-      <ToolPanel title={`${nameOf(pair.from)} to ${nameOf(pair.to).toLowerCase()}`} description={`Enter the ${nameOf(pair.from).toLowerCase()} and the ${QTY_LABEL[known].name}. Pick the kind of circuit.`}>
+      <ToolPanel title={`${nameOf(pair.from)} to ${nameOf(pair.to).toLowerCase()}`} description={`Enter the ${nameOf(pair.from).toLowerCase()} and the ${QTY_LABEL[known].name}, and pick the circuit.`}>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor={`${uid}-v`}>

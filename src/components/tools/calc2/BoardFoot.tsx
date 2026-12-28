@@ -75,7 +75,7 @@ export default function BoardFoot() {
   useEffect(() => paint(reduced))
 
   const summary = first
-    ? `A ${fmt(first.t)} × ${fmt(first.w)} in board ${fmt(first.l)} ft long is ${fmt(per, 4)} board feet: it cuts into ${fmt(per, 4)} pieces of 12 × 12 × 1 in, each ${fmt(144 / (first.t * first.w), 4)} in long. All boards together: ${fmt(total, 5)} board feet.`
+    ? `A ${fmt(first.t)} × ${fmt(first.w)} in board ${fmt(first.l)} ft long is ${fmt(per, 4)} board feet. One board foot is ${fmt(144 / (first.t * first.w), 4)} in of its length. All boards together: ${fmt(total, 5)} board feet.`
     : 'Enter a board to see it cut into board feet.'
 
   return (

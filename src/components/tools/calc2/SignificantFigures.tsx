@@ -6,6 +6,7 @@ import type { Dec } from './scinot'
 import { countSig, roundToSig, sigArith } from './sigfig'
 import type { SigOp } from './sigfig'
 import { cn } from '@/lib/utils'
+import { countOf } from '@/lib/i18n/count'
 
 const OPS: { value: SigOp; label: string }[] = [
   { value: '+', label: '+' },
@@ -33,14 +34,14 @@ export default function SignificantFigures() {
   const sigDigits = c ? c.chars.filter((x) => x.kind === 'sig').map((x) => x.ch) : []
   const reasons = c ? [...new Set(c.chars.filter((x) => x.kind === 'lead' || x.kind === 'trail').map((x) => x.why))] : []
   const summary = c
-    ? `${f.raw.n.trim()} has ${c.count} significant figure${c.count === 1 ? '' : 's'}: the digits ${sigDigits.join(', ')} (ink). ${reasons.join(' ')}${c.ambiguous ? ' Write it with a decimal point or in scientific notation to show that trailing zeros were measured.' : ''}`
+    ? `${f.raw.n.trim()} has ${countOf(c.count, 'significant figure', 'significant figures')}: the digits ${sigDigits.join(', ')} (ink). ${reasons.join(' ')}${c.ambiguous ? ' Write it with a decimal point or in scientific notation to show that trailing zeros were measured.' : ''}`
     : 'Enter a number to count its significant figures.'
 
   return (
     <CalcLayout
       inputs={
         <>
-          <NumField label="Number" {...f.bind('n')} inputMode="text" error={c ? null : 'Enter a number such as 0.00450, 1200 or 6.02e23.'} hint="Type it as written: trailing zeros and the decimal point count." />
+          <NumField label="Number" {...f.bind('n')} inputMode="text" error={c ? null : 'Enter a number such as 0.00450, 1200 or 6.02e23.'} hint="Trailing zeros and the decimal point count." />
           <NumField label="Round to significant figures" {...f.bind('round')} inputMode="numeric" error={roundOk ? null : 'Use a whole number from 1 to 30.'} />
           <p className="pt-2 text-sm font-[600] text-foreground">Calculate with measurements</p>
           <div className="grid grid-cols-2 gap-3">
@@ -57,7 +58,7 @@ export default function SignificantFigures() {
           format={(n) => String(Math.round(n))}
           sub={c?.ambiguous ? 'The trailing zeros may or may not be significant.' : undefined}
           error={c ? null : 'Enter a number to count.'}
-          copy={c ? `${f.raw.n.trim()}: ${c.count} significant figures${rounded ? `; to ${round}: ${toPlain(rounded)}` : ''}` : undefined}
+          copy={c ? `${f.raw.n.trim()}: ${countOf(c.count, 'significant figure', 'significant figures')}${rounded ? `; to ${round}: ${toPlain(rounded)}` : ''}` : undefined}
         >
           {c ? (
             <>

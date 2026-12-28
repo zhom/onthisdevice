@@ -22,12 +22,12 @@ const PRESETS: RatioPreset[] = [
   { id: '16:9', label: '16:9', w: 16, h: 9, note: 'HD and 4K video, most monitors and TVs' },
   { id: '4:3', label: '4:3', w: 4, h: 3, note: 'Classic TV, iPad, most compact cameras' },
   { id: '3:2', label: '3:2', w: 3, h: 2, note: '35 mm film, most DSLR and mirrorless sensors' },
-  { id: '21:9', label: '21:9', w: 64, h: 27, note: 'Ultrawide monitors (truly 64:27)' },
+  { id: '21:9', label: '21:9', w: 64, h: 27, note: 'Ultrawide monitors, 2560 × 1080 (64:27)' },
   { id: '9:16', label: '9:16', w: 9, h: 16, note: 'Reels, Shorts, TikTok, Stories' },
   { id: '1:1', label: '1:1', w: 1, h: 1, note: 'Square posts and profile pictures' },
-  { id: '4:5', label: '4:5', w: 4, h: 5, note: 'Instagram portrait, the tallest in-feed size' },
+  { id: '4:5', label: '4:5', w: 4, h: 5, note: 'Instagram portrait posts' },
   { id: '2.39:1', label: '2.39:1', w: 239, h: 100, note: 'Anamorphic cinema scope' },
-  { id: '5:4', label: '5:4', w: 5, h: 4, note: '1280 × 1024 legacy monitors, 8 × 10 in prints' },
+  { id: '5:4', label: '5:4', w: 5, h: 4, note: 'Older 1280 × 1024 monitors, 8 × 10 in prints' },
   { id: 'A4', label: '√2:1 (A-series paper)', w: 1414, h: 1000, note: 'A4, A3, A5 and every other ISO paper size' },
 ]
 
@@ -158,8 +158,8 @@ export default function AspectRatioCalculator({ mode = 'aspect' }: AspectRatioCa
             title={mode === 'aspect' ? 'Aspect ratio' : 'Screen'}
             description={
               mode === 'aspect'
-                ? 'Type a ratio and one dimension. The other is solved as you type.'
-                : 'Screens are sold by diagonal, which tells you almost nothing on its own. Enter the diagonal and the shape to get the real width and height.'
+                ? 'Type a ratio and one dimension.'
+                : 'Enter the diagonal and the shape to get the width and height.'
             }
           >
             <div className="space-y-4">
@@ -258,8 +258,7 @@ export default function AspectRatioCalculator({ mode = 'aspect' }: AspectRatioCa
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Whichever box you type in is treated as fixed; the other one is recalculated
-                    from the ratio.
+                    Type in one box, and the tool calculates the other from the ratio.
                   </p>
                 </fieldset>
               ) : (
@@ -319,8 +318,7 @@ export default function AspectRatioCalculator({ mode = 'aspect' }: AspectRatioCa
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Resolution is optional. Without it you still get the physical width and
-                    height.
+                    Resolution is optional. It adds the pixel density.
                   </p>
                 </fieldset>
               )}
@@ -335,7 +333,7 @@ export default function AspectRatioCalculator({ mode = 'aspect' }: AspectRatioCa
                 <ResultStat
                   label="Simplified ratio"
                   value={simplified.text}
-                  hint={simplified.exact ? 'exact integer ratio' : 'not a neat integer ratio'}
+                  hint={simplified.exact ? 'whole numbers' : 'no short whole-number ratio'}
                 />
                 <ResultStat label="Decimal ratio" value={ratio ? ratio.toFixed(4) : '–'} hint="width ÷ height" />
                 <ResultStat label="Megapixels" value={megapixels ? megapixels.toFixed(2) : '–'} hint="width × height ÷ 1,000,000" />
@@ -347,7 +345,7 @@ export default function AspectRatioCalculator({ mode = 'aspect' }: AspectRatioCa
               </div>
 
               <Formula
-                caption="The same proportion, rearranged. An aspect-ratio calculator does only this."
+                caption="The ratio formula with your numbers."
               >
                 {lastEdited === 'w'
                   ? `height = width × (ratio height ÷ ratio width)
@@ -403,7 +401,7 @@ export default function AspectRatioCalculator({ mode = 'aspect' }: AspectRatioCa
                     />
                   </div>
 
-                  <Formula caption="Pythagoras applied to the screen rectangle: the diagonal is the hypotenuse.">
+                  <Formula caption="The diagonal is the hypotenuse of the screen rectangle.">
                     {`r = ${formatNumber(ratioW)} ÷ ${formatNumber(ratioH)} = ${ratio.toFixed(4)}
 
 width  = diagonal × r ÷ √(r² + 1)
@@ -416,7 +414,7 @@ height = diagonal ÷ √(r² + 1)
                   </Formula>
 
                   {screen.ppi > 0 && (
-                    <Formula caption="Pixel density uses the diagonal in pixels over the diagonal in inches.">
+                    <Formula caption="Pixel density is the diagonal in pixels divided by the diagonal in inches.">
                       {`PPI = √(${screen.px}² + ${screen.py}²) ÷ ${screen.inches.toFixed(2)}
     = ${Math.sqrt(screen.px * screen.px + screen.py * screen.py).toFixed(1)} ÷ ${screen.inches.toFixed(2)}
     = ${screen.ppi.toFixed(2)} pixels per inch`}
@@ -427,7 +425,7 @@ height = diagonal ÷ √(r² + 1)
                 </>
               ) : (
                 <p className="text-sm text-muted-foreground">
-                  Enter a diagonal above and pick a ratio to see the real width and height.
+                  Enter a diagonal above and pick a ratio to see the width and height.
                 </p>
               )}
             </ToolPanel>

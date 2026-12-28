@@ -153,7 +153,7 @@ export default function HalfLife() {
     : []
 
   const summary = sol
-    ? `After ${show(sol.t, tu)}, which is ${dec(halves, 3)} half-lives, ${dec(frac * 100, 3)}% of the starting amount is left. Each square is one of ${COUNT} atoms; each decays at a random moment with the chance the half-life gives, so the count follows the curve on average. The curve is N₀ × (½)^(t ÷ T½).`
+    ? `After ${show(sol.t, tu)}, which is ${dec(halves, 3)} half-lives, ${dec(frac * 100, 3)}% of the starting amount is left. Each square is one of ${COUNT} atoms; each decays at a random moment, so the count follows the curve only on average. The curve is N₀ × (½)^(t ÷ T½).`
     : 'Enter the values to see the decay.'
 
   return (

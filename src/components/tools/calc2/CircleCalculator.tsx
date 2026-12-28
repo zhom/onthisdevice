@@ -88,7 +88,7 @@ export default function CircleCalculator() {
         <Stage
           summary={
             c
-              ? `A circle of radius ${fmt(c.r, 6)}${u}. The radius sweeps once around to trace the circumference, then the circle rolls one turn along the line: the track it leaves is the circumference, π × ${fmt(c.d, 6)} = ${fmt(c.C, 6)}${u}, a little over three diameters.`
+              ? `A circle of radius ${fmt(c.r, 6)}${u}. The circle rolls one turn along the line. The track is the circumference, π × ${fmt(c.d, 6)} = ${fmt(c.C, 6)}${u}.`
               : 'Enter a radius, diameter, circumference or area.'
           }
           bar={<SimBar playing={tl.playing} onPlaying={tl.setPlaying} onReplay={tl.replay} reduced={tl.reduced} />}

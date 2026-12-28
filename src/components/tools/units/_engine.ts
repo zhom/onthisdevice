@@ -155,7 +155,7 @@ export function convert(
   if (from.reciprocal && value === 0) {
     return {
       ok: false,
-      error: `0 ${from.symbol} means the vehicle covers no distance at all, so there is no equivalent value.`,
+      error: `0 ${from.symbol} has no equivalent. Enter a value above zero.`,
     }
   }
   const base = toBase(value, from, mode)

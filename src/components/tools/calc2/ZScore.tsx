@@ -58,7 +58,7 @@ export default function ZScore() {
 
   const tailText = tail === 'left' ? `below z = ${dec(z, 3)}` : tail === 'right' ? `above z = ${dec(z, 3)}` : `beyond ±${dec(Math.abs(z), 3)}`
   const summary = ok
-    ? `A value of ${fmt(x!)} is ${dec(Math.abs(z), 3)} standard deviations ${z >= 0 ? 'above' : 'below'} the mean of ${fmt(mean!)}. The shaded area, ${P(shown)} of the curve, is the part ${tailText}. ${dec(left * 100, 2)}% of a normal population is below this value.`
+    ? `A value of ${fmt(x!)} is ${dec(Math.abs(z), 3)} standard deviations ${z >= 0 ? 'above' : 'below'} the mean of ${fmt(mean!)}. The shaded area ${tailText} is ${P(shown)} of the curve. ${dec(left * 100, 2)}% of a normal population is below this value.`
     : 'Enter a value, the mean and the standard deviation to see the curve.'
 
   const working = ok

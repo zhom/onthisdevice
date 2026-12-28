@@ -90,7 +90,7 @@ export default function PythagoreanTheorem() {
         <Stage
           summary={
             tri
-              ? `Squares on the three sides. The square on a has area ${fmt(tri.a ** 2, 6)} (gray) and the square on b has area ${fmt(tri.b ** 2, 6)} (hatched). Both pour into the square on the hypotenuse and fill it exactly: ${fmt(tri.c ** 2, 6)}.`
+              ? `Squares on the three sides. The square on a has area ${fmt(tri.a ** 2, 6)} (gray) and the square on b has area ${fmt(tri.b ** 2, 6)} (hatched). Together they fill the square on the hypotenuse: ${fmt(tri.c ** 2, 6)}.`
               : 'Enter two sides of a right triangle.'
           }
           bar={<SimBar playing={tl.playing} onPlaying={tl.setPlaying} onReplay={tl.replay} reduced={tl.reduced} />}

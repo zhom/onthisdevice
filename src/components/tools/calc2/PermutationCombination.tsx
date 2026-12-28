@@ -87,14 +87,14 @@ export default function PermutationCombination() {
       visual={
         all && n !== null && r !== null ? (
           <Stage
-            summary={`${small(kind, n, r) ? `Each frame puts one of the ${show(value!)} ${order === 'yes' ? 'ordered arrangements' : 'selections'} of ${r} from ${n} items into the slots. ` : ''}The bars compare the four counts for n = ${n} and r = ${r} on a scale of digits: ${KINDS.map((x, i) => `${x.name.toLowerCase()} ${show(all[i]!)}`).join(', ')}.`}
+            summary={`${small(kind, n, r) ? `Each frame puts one of the ${show(value!)} ${order === 'yes' ? 'ordered arrangements' : 'selections'} of ${r} from ${n} items into the slots. ` : ''}The bars compare the four counts for n = ${n} and r = ${r} by their number of digits: ${KINDS.map((x, i) => `${x.name.toLowerCase()} ${show(all[i]!)}`).join(', ')}.`}
           >
             {small(kind, n, r) ? <Tokens kind={kind} n={n} r={r} total={value!} /> : null}
             <Bars values={all} active={idx} />
           </Stage>
         ) : null
       }
-      working={working.length ? <Working lines={working} caption="Exact whole-number arithmetic: no rounding at any step." /> : null}
+      working={working.length ? <Working lines={working} caption="All counts are exact whole numbers." /> : null}
     />
   )
 }

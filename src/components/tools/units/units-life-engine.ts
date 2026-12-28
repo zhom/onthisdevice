@@ -433,12 +433,12 @@ export function belowAbsoluteZero(value: Dec, unit: UnitId): boolean {
 export function parseError(raw: string, unit: UnitId): string {
   const def = UNITS[unit]
   if (def.quantity === 'length') {
-    return `“${raw.trim()}” isn’t a number we can read. Try 12, 12.5, 12 1/2 or 5'6".`
+    return `“${raw.trim()}” is not a number the tool can read. Try 12, 12.5, 12 1/2 or 5'6".`
   }
   if (def.quantity === 'mass') {
-    return `“${raw.trim()}” isn’t a number we can read. Try 70, 70.5 or 11 st 4 lb.`
+    return `“${raw.trim()}” is not a number the tool can read. Try 70, 70.5 or 11 st 4 lb.`
   }
-  return `“${raw.trim()}” isn’t a number we can read. Try 37, 37.5 or -40.`
+  return `“${raw.trim()}” is not a number the tool can read. Try 37, 37.5 or -40.`
 }
 
 /* ------------------------------------------------------------------ *

@@ -103,7 +103,7 @@ function ShoeConverter() {
     <div className="space-y-6">
       <ToolPanel
         title="Find your size"
-        description="Foot length is the only measurement that converts reliably. Start there if you can."
+        description="Foot length gives the most accurate result."
       >
         <Tabs value={group} onValueChange={(v) => setGroup(v as ShoeGroup)}>
           <TabsList className="w-full sm:w-auto">
@@ -147,8 +147,8 @@ function ShoeConverter() {
             />
             <p className="text-sm text-muted-foreground">
               {system === 'cm' || system === 'in'
-                ? 'Stand on paper against a wall, mark your longest toe, measure heel to mark. Do both feet and use the longer one.'
-                : 'Half sizes are fine: type 9.5.'}
+                ? 'Stand on paper against a wall, mark your longest toe, and measure from the wall to the mark. Use the longer foot.'
+                : 'You can type half sizes, such as 9.5.'}
             </p>
           </div>
         </div>
@@ -159,7 +159,7 @@ function ShoeConverter() {
           title="No size matched"
           message={
             n === null
-              ? `We could not read “${text.trim()}”. Try a number such as 26.5, 9 or 42.`
+              ? `“${text.trim()}” is not a number the tool can read. Try a number such as 26.5, 9 or 42.`
               : `“${text.trim()}” is outside this size chart. Check the unit and the Men / Women / Kids tab.`
           }
         />
@@ -178,12 +178,12 @@ function ShoeConverter() {
               <ResultStat
                 label="Foot length"
                 value={`${match.cm} cm`}
-                hint={`${round1(match.cm / 2.54)} inches. This is the measurement all four labels are derived from.`}
+                hint={`${round1(match.cm / 2.54)} inches. All sizes come from this measurement.`}
               />
               <ResultStat
                 label="Recommended shoe interior"
                 value={`${round1(match.cm + 1)}–${round1(match.cm + 1.5)} cm`}
-                hint="Leave 10–15 mm of toe room. Less than that and you will lose a toenail on a long walk."
+                hint="This leaves 10–15 mm of toe room."
               />
             </div>
             <CopyButton value={copy} label="Copy all sizes" />
@@ -197,7 +197,7 @@ function ShoeConverter() {
 
       <ToolPanel
         title={`${group === 'men' ? "Men's" : group === 'women' ? "Women's" : "Children's"} shoe size chart`}
-        description="Anchored to foot length, which is what Japanese sizing (cm) and Mondopoint (mm) already use."
+        description="Each row starts from the foot length."
       >
         <div className="overflow-x-auto">
           <Table>
@@ -225,7 +225,7 @@ function ShoeConverter() {
         </div>
       </ToolPanel>
 
-      <ToolPanel title="Width letters" description="The second half of a fit, and the half most size charts ignore.">
+      <ToolPanel title="Width letters" description="The width at the ball of the foot.">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
@@ -293,8 +293,8 @@ function ClothingConverter() {
   return (
     <div className="space-y-6">
       <ToolPanel
-        title="Convert by body measurement, not by label"
-        description="Labels differ by brand and by country. A tape measure does not."
+        title="Convert from a body measurement"
+        description="Labels differ by brand and country."
       >
         <Tabs value={group} onValueChange={(v) => setGroup(v as ClothingGroup)}>
           <TabsList className="w-full sm:w-auto">
@@ -351,16 +351,15 @@ function ClothingConverter() {
           </div>
         </div>
         <p className="text-sm text-muted-foreground text-pretty">
-          Measure over light clothing, tape level and snug but not pulled tight. Bust and chest go
-          around the fullest point; waist goes around the narrowest, usually just above the navel.
+          Measure over light clothing with the tape level and not tight. Measure the bust or chest at the fullest point and the waist at the narrowest, usually just above the navel.
         </p>
       </ToolPanel>
 
       {text.trim() && cm === null ? (
-        <ErrorNote title="Check that measurement" message={`“${text.trim()}” isn’t a number. Try 90 or 36.`} />
+        <ErrorNote title="Check that measurement" message={`“${text.trim()}” is not a number. Try 90 or 36.`} />
       ) : null}
       {cm !== null && !(group === 'women' ? womenMatch : group === 'men' ? menMatch : jeansMatch) ? (
-        <ErrorNote title="Off the chart" message={`“${text.trim()} ${unit}” is outside this size chart. Check the unit.`} />
+        <ErrorNote title="Outside the chart" message={`“${text.trim()} ${unit}” is outside this size chart. Check the unit.`} />
       ) : null}
 
       <div role="status" aria-live="polite" className="space-y-4">
@@ -416,7 +415,7 @@ function ClothingConverter() {
               <ResultStat label="EU men's" value={jeansMatch.euMen} emphasis />
               <ResultStat label="US women's" value={jeansMatch.usWomen} emphasis />
             </div>
-            <ResultStat label="UK women's" value={jeansMatch.ukWomen} hint="Denim brands differ by a size or more. Use this as a starting point." />
+            <ResultStat label="UK women's" value={jeansMatch.ukWomen} hint="Denim brands differ by a size or more." />
             <CopyButton
               value={`W${jeansMatch.waistIn} (${jeansMatch.waistCm} cm) · EU ${jeansMatch.euMen} · US women's ${jeansMatch.usWomen}`}
               label="Copy all sizes"
@@ -574,7 +573,7 @@ function RingConverter() {
 
   return (
     <div className="space-y-6">
-      <ToolPanel title="Convert a ring size" description="Every system below is a relabelling of one physical number: the inside diameter of the band.">
+      <ToolPanel title="Convert a ring size" description="Every size stands for the inside diameter of the band.">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor={`${uid}-system`}>I know the…</Label>
@@ -616,9 +615,9 @@ function RingConverter() {
           title="No size matched"
           message={
             system === 'uk'
-              ? `“${text.trim()}” isn’t a UK ring letter we hold. Try F to Z.`
+              ? `“${text.trim()}” is not in the UK list. Try F to Z.`
               : n === null
-                ? `“${text.trim()}” isn’t a number we can read.`
+                ? `“${text.trim()}” is not a number the tool can read.`
                 : `“${text.trim()}” is outside this ring size chart.`
           }
         />
@@ -651,11 +650,11 @@ function RingConverter() {
 
       <ToolPanel
         title="On-screen ring sizer"
-        description="Calibrate the screen against a bank card first, then lay a ring you already own over the circle."
+        description="Set the scale with a bank card, then put a ring you own over the circle."
       >
         <div className="space-y-3">
           <div className="text-sm font-medium text-foreground">
-            Step 1: drag until the box is exactly the size of a credit or debit card
+            Step 1: drag until the box is the size of a credit or debit card
           </div>
           <Slider
             min={200}
@@ -696,8 +695,7 @@ function RingConverter() {
                 {circleSizeMm} mm inside diameter
               </div>
               <p className="mt-1 max-w-sm text-pretty">
-                Change the size above and the circle resizes. Measure a ring that already fits the
-                right finger. This is far more reliable than measuring the finger itself.
+                Change the size above to resize the circle. Use a ring that fits the right finger.
               </p>
             </div>
           </div>
@@ -706,7 +704,7 @@ function RingConverter() {
 
       <ToolPanel
         title="Printable ring sizer"
-        description="Print this page at exactly 100% scale (no “fit to page”) and these circles come out life size."
+        description="Print this page at 100% scale, without “fit to page”, to get circles at true size."
       >
         <div className="flex flex-wrap gap-4">
           {RING_SIZES.filter((_, i) => i % 2 === 0).map((r) => (
@@ -725,8 +723,7 @@ function RingConverter() {
         <p className="flex items-start gap-2 text-sm text-muted-foreground text-pretty">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>
-            Check the print before you trust it: lay a bank card on the paper next to the circles. If
-            the card is not 85.6 mm wide, the scale is wrong and so are the circles.
+            Check the print with a bank card, which is 85.6 mm wide. If the sizes do not match, the circles are wrong too.
           </span>
         </p>
       </ToolPanel>

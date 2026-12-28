@@ -6,6 +6,7 @@ import { CalcLayout, NumField, Result, Stage, Stat, Working } from './_viz/Calc'
 import { dec, fmt, num } from './_viz/format'
 import { parseFormula } from './chem'
 import type { Part } from './chem'
+import { countOf } from '@/lib/i18n/count'
 
 const EXAMPLES = ['H2O', 'NaCl', 'C6H12O6', 'Ca(OH)2', 'CuSO4·5H2O', 'K4[Fe(CN)6]']
 const PAINTS: Paint[] = ['ink', 'hatch', 'grey', 'dots', 'paper']
@@ -20,7 +21,7 @@ export default function MolarMass() {
   const error = p.ok ? null : `${p.error}${p.pos >= 0 ? ` (at character ${p.pos + 1})` : ''}`
 
   const summary = p.ok
-    ? `${formula.trim()} has ${p.atoms} atoms per formula unit and a molar mass of ${fmt(total, 6)} g/mol. By mass it is ${parts.map((x) => `${dec(x.percent, 2)}% ${x.name.toLowerCase()}`).join(', ')}. Each circle is one atom, drawn larger for heavier elements.`
+    ? `${formula.trim()} has ${countOf(p.atoms, 'atom', 'atoms')} per formula unit and a molar mass of ${fmt(total, 6)} g/mol. By mass it is ${parts.map((x) => `${dec(x.percent, 2)}% ${x.name.toLowerCase()}`).join(', ')}. Each circle is one atom, drawn larger for heavier elements.`
     : 'Enter a formula such as H2O or Ca(OH)2.'
 
   return (
@@ -43,7 +44,7 @@ export default function MolarMass() {
           value={p.ok ? total : '–'}
           format={(n) => fmt(n, 7)}
           unit="g/mol"
-          sub={p.ok ? `${p.atoms} atoms${approx ? '; includes an element with no standard atomic weight (mass number used)' : ''}` : undefined}
+          sub={p.ok ? `${countOf(p.atoms, 'atom', 'atoms')}${approx ? '; includes an element with no standard atomic weight (mass number used)' : ''}` : undefined}
           error={error}
           copy={p.ok ? `${formula.trim()}: ${fmt(total, 7)} g/mol` : undefined}
         >

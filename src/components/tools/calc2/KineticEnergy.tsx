@@ -86,7 +86,7 @@ export default function KineticEnergy() {
 
   const showV = (ms: number) => ms / SPEED[vu]
   const summary = ok
-    ? `${fmt(m! / MASS[mu], 4)} ${mu} moving at ${fmt(showV(v!), 4)} ${vu} carries ${joules(ke!)}. On the curve, energy grows with the square of the speed: at twice the speed the energy is four times as large, ${joules(4 * ke!)}. The block moves across the top at a speed in proportion to the real one, scaled down.`
+    ? `${fmt(m! / MASS[mu], 4)} ${mu} moving at ${fmt(showV(v!), 4)} ${vu} has ${joules(ke!)} of kinetic energy. At twice the speed the energy is four times as large, ${joules(4 * ke!)}.`
     : 'Enter two values to see the energy.'
 
   const working = ok

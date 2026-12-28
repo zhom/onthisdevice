@@ -6,6 +6,7 @@ import { prepCanvas, useInk, useResizeSignal, useSimLoop } from './_viz/hooks'
 import type { Ink } from './_viz/hooks'
 import { dayShare, solar } from './solar'
 import type { SolarOut } from './solar'
+import { countOf } from '@/lib/i18n/count'
 
 type Per = 'day' | 'month'
 /** The daylight part of the cycle lasts this long; 12 h of sun in 8 s. */
@@ -57,7 +58,7 @@ export default function SolarPanels() {
   useEffect(() => paint(reduced))
 
   const summary = r
-    ? `${fmt(daily, 4)} kWh a day at ${fmt(sun!)} peak sun hours and ${fmt(derate!)}% efficiency needs ${dec(r.kw, 2)} kW of panels: ${r.panels} panels of ${fmt(panel!)} W, about ${fmt(r.area, 4)} m² of roof. The sun crosses the sky once per cycle and the counter adds up the day's output, ${fmt(r.dailyOut, 4)} kWh.`
+    ? `${fmt(daily, 4)} kWh a day at ${fmt(sun!)} peak sun hours and ${fmt(derate!)}% efficiency needs ${dec(r.kw, 2)} kW of panels: ${countOf(r.panels, 'panel', 'panels')} of ${fmt(panel!)} W, about ${fmt(r.area, 4)} m² of roof. They make ${fmt(r.dailyOut, 4)} kWh a day.`
     : 'Enter your electricity use and the sun hours.'
 
   return (
@@ -81,8 +82,8 @@ export default function SolarPanels() {
           format={(n) => String(Math.round(n))}
           unit={r ? `× ${fmt(panel!)} W` : undefined}
           sub={r ? `${dec(r.installedKw, 2)} kW system` : undefined}
-          error={ok ? (tooMany ? 'That is more than 400 panels; check the electricity use.' : null) : Object.values(err).find(Boolean)}
-          copy={r ? `${r.panels} panels of ${fmt(panel!)} W (${dec(r.installedKw, 2)} kW), ${fmt(r.area, 4)} m²` : undefined}
+          error={ok ? (tooMany ? 'That is more than 400 panels. Check the electricity use.' : null) : Object.values(err).find(Boolean)}
+          copy={r ? `${countOf(r.panels, 'panel', 'panels')} of ${fmt(panel!)} W (${dec(r.installedKw, 2)} kW), ${fmt(r.area, 4)} m²` : undefined}
         >
           {r ? (
             <>
@@ -96,7 +97,7 @@ export default function SolarPanels() {
       }
       visual={
         <Stage summary={summary} bar={r && !tooMany ? <SimBar playing={playing} onPlaying={setPlaying} scale="1 s shows 1.5 hours of daylight" reduced={reduced} /> : undefined}>
-          <canvas ref={canvas} className="block aspect-[4/3] w-full sm:aspect-[16/10]" role="img" aria-label={r ? `${r.panels} solar panels on a roof under the sun` : 'Solar panels'} />
+          <canvas ref={canvas} className="block aspect-[4/3] w-full sm:aspect-[16/10]" role="img" aria-label={r ? `${countOf(r.panels, 'solar panel', 'solar panels')} on a roof under the sun` : 'Solar panels'} />
         </Stage>
       }
       working={

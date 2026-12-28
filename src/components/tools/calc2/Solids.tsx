@@ -88,7 +88,7 @@ export default function Solids({ measure }: { measure: 'volume' | 'surface' }) {
   const summary = err
     ? 'Enter the dimensions to see the shape.'
     : measure === 'volume'
-      ? `A ${name} of ${params.map((p) => `${p.label.replace(/ \w$/, '').toLowerCase()} ${fmt(dims[p.key]!)} ${unit}`).join(', ')} holds ${fmt(V, 5)} ${cu}${litres >= 0.001 ? `, ${fmt(litres, 4)} liters` : ''}. The drawing turns slowly and fills at a steady rate, so the level rises faster where the shape is narrow.`
+      ? `A ${name} of ${params.map((p) => `${p.label.replace(/ \w$/, '').toLowerCase()} ${fmt(dims[p.key]!)} ${unit}`).join(', ')} holds ${fmt(V, 5)} ${cu}${litres >= 0.001 ? `, ${fmt(litres, 4)} liters` : ''}.`
       : `The ${name} unfolds into its net: ${parts.map((q) => `${q.name.toLowerCase()} ${fmt(q.area, 4)} ${sq}`).join(', ')}. Together that is ${fmt(A, 5)} ${sq}.`
 
   const lines = err ? [] : measure === 'volume' ? volumeWork(shape, dims) : surfaceWork(shape, dims)

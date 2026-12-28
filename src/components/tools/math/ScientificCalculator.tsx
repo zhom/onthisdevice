@@ -106,7 +106,7 @@ export default function ScientificCalculator() {
       setHistory((h) => [{ id: nextId.current++, expr, result: formatted, mode: angleMode }, ...h].slice(0, 50))
     } catch (err) {
       if (err instanceof ExpressionError) setError({ message: err.message, position: err.position })
-      else setError({ message: err instanceof Error ? err.message : 'That expression could not be evaluated.', position: 0 })
+      else setError({ message: err instanceof Error ? err.message : 'This expression has no result. Check it for typing errors.', position: 0 })
     }
   }, [expr, ctx, angleMode])
 
@@ -224,7 +224,7 @@ export default function ScientificCalculator() {
     <div className="space-y-5">
       <ToolPanel
         title="Scientific calculator"
-        description="Type an expression or use the keypad. Functions like sin, ln, sqrt and log(base, x) all work by name."
+        description="Type an expression or use the keypad. You can type functions such as sin, ln, sqrt and log(base, x)."
       >
         <div className="space-y-1.5">
           <Label htmlFor="calc-expression">Expression</Label>
@@ -287,7 +287,7 @@ export default function ScientificCalculator() {
         </div>
       </ToolPanel>
 
-      <ToolPanel title="Keypad" description="Every key also has a keyboard equivalent: type into the box above.">
+      <ToolPanel title="Keypad" description="You can also type into the box above.">
         <div className="mb-3 grid grid-cols-5 gap-1.5" role="group" aria-label="Memory keys">
           {memoryKeys.map((k) => (
             <button key={k.label} type="button" aria-label={k.aria} onClick={k.onClick} className={keyClass('fn')}>
@@ -327,15 +327,15 @@ export default function ScientificCalculator() {
         </div>
 
         <p className="mt-3 text-xs text-muted-foreground">
-          Angle mode applies to sin, cos, tan and their inverses. <code className="font-mono">ans</code> is the previous result and{' '}
-          <code className="font-mono">mem</code> is the stored memory value; both can be typed directly. A trailing{' '}
+          Angle mode applies to sin, cos, tan and their inverses. <code className="font-mono">ans</code> is the last result and{' '}
+          <code className="font-mono">mem</code> is the memory value.{' '}
           <code className="font-mono">%</code> divides by 100, so <code className="font-mono">50%</code> is 0.5.
         </p>
       </ToolPanel>
 
       <ToolPanel
         title="History tape"
-        description="The last 50 calculations from this session. Nothing is saved once you close the tab."
+        description="The last 50 calculations. They are gone when you close the tab."
         footer={
           history.length > 0 ? (
             <div className="flex flex-wrap gap-2">
@@ -348,7 +348,7 @@ export default function ScientificCalculator() {
         }
       >
         {history.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Nothing calculated yet. Your results are listed here.</p>
+          <p className="text-sm text-muted-foreground">Your results will show here.</p>
         ) : (
           <ol className="divide-y divide-border">
             {history.map((h) => (

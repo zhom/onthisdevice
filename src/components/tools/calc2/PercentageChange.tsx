@@ -42,7 +42,7 @@ export default function PercentageChange() {
 
   const word = pc > 0 ? 'increase' : pc < 0 ? 'decrease' : 'no change'
   const summary = ok
-    ? `From ${fmt(from!)} to ${fmt(to!)} is a ${dec(Math.abs(pc), 3)}% ${word}. The bars are drawn to the same scale; the new value is ${fmt(to! / from!, 5)} times the old one.`
+    ? `From ${fmt(from!)} to ${fmt(to!)} is a ${dec(Math.abs(pc), 3)}% ${word}. The new value is ${fmt(to! / from!, 5)} times the old one.`
     : 'Enter an old value and a new value.'
 
   return (

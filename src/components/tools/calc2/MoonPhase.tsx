@@ -62,7 +62,7 @@ export default function MoonPhase() {
 
   const pct = m ? m.lit * 100 : 0
   const summary = m
-    ? `${m.name}: ${dec(pct, 1)}% of the disc is lit and the moon is ${dec(m.age, 1)} days old, ${m.waxing ? 'waxing (growing)' : 'waning (shrinking)'}. ${reduced || !playing ? 'The disc shows the chosen date.' : 'The disc runs through this lunar month, new moon to new moon, in 9 seconds; pause to see the chosen date.'} Seen from the northern hemisphere; south of the equator the lit side is reversed.`
+    ? `${m.name}: ${dec(pct, 1)}% of the disc is lit and the moon is ${dec(m.age, 1)} days old, ${m.waxing ? 'waxing (growing)' : 'waning (shrinking)'}. ${reduced || !playing ? 'The disc shows the chosen date.' : 'The disc runs through this lunar month in 9 seconds. Pause to see the chosen date.'} This is the view from the northern hemisphere. In the southern hemisphere the lit side is reversed.`
     : 'Enter a date.'
 
   const strip = m

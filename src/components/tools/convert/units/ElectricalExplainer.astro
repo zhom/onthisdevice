@@ -14,10 +14,9 @@ const from = QTY_LABEL[pair.from]
 
 <h2>How to convert {pair.title.toLowerCase().replace('kw', 'kW')}</h2>
 <p>
-  Watts measure power, amps measure current and volts measure the electrical pressure that drives the current.
-  One does not convert to another on its own: you need the {QTY_LABEL[known].name} as well. Power is voltage times
-  current, so with two of the three values the third follows.
-  {pair.kilo ? ' A kilowatt is 1,000 watts, so the page multiplies or divides by 1,000 at the end.' : ''}
+  Watts measure power, amps measure current and volts measure voltage. Power is voltage times current, so you also
+  need the {QTY_LABEL[known].name}.
+  {pair.kilo ? ' A kilowatt is 1,000 watts, so the page also multiplies or divides by 1,000.' : ''}
 </p>
 <div class="overflow-x-auto">
   <table>
@@ -38,10 +37,9 @@ const from = QTY_LABEL[pair.from]
 
 <h2>The power factor</h2>
 <p>
-  In an AC circuit the current and the voltage can be out of step. The power factor, from 0 to 1, says how much of
-  the current does useful work. A kettle or a heater has a power factor of 1. An electric motor has about 0.8 to
-  0.9, so it draws more current than its wattage suggests. A power supply with power factor correction is above
-  0.95. Use 1 when you do not know it and the load is a heater or a lamp.
+  In an AC circuit only part of the current may do useful work. The power factor, from 0 to 1, is that part. Use 1 for
+  a heater, a kettle or an incandescent lamp, about 0.8 to 0.9 for an electric motor, and above 0.95 for a power supply
+  with power factor correction.
 </p>
 
 <h2>Common voltages</h2>
@@ -63,7 +61,7 @@ const from = QTY_LABEL[pair.from]
 
 <h2>Mistakes to avoid</h2>
 <ul>
-  <li>A breaker or fuse rating is a limit, not a target. In the US, a continuous load may use only 80% of the breaker rating.</li>
+  <li>In the US, a continuous load may use only 80% of the breaker rating.</li>
   <li>A device label shows its maximum {from.name === 'power' ? 'power' : to.name}. The real draw is often lower.</li>
-  <li>For three-phase circuits, use the line-to-line voltage with the √3 formula, or the line-to-neutral voltage with three times the single-phase formula. Mixing them gives a result 1.73 times too large or too small.</li>
+  <li>For three-phase circuits, use the line-to-line voltage with the √3 formula, or the line-to-neutral voltage with three times the single-phase formula. Mixing them makes the result 1.73 times too large or too small.</li>
 </ul>
