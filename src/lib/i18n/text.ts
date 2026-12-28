@@ -2,7 +2,7 @@
  * The messages of the page, without React. Translated code calls these through ./runtime.ts;
  * the scripts of the layout import `t` and `h` from here by hand.
  *
- * The messages come with the page: in the build through `setPageMessages`, in the browser from a
+ * The messages come with the page: in the build from i18n/integration.mjs, in the browser from a
  * JSON block in the HTML. There is no request, and an English page has no block at all.
  */
 import { parseMessage } from './messages'
@@ -20,7 +20,8 @@ export interface PageMessages {
 
 export const MESSAGES_ID = 'otd-messages'
 const ENGLISH: PageMessages = { prefix: '', intl: '', messages: {} }
-const store = globalThis as typeof globalThis & { __otdMessages?: PageMessages }
+/** `__otdUsed`, build only: the messages a page has shown, so the page brings all of them. */
+const store = globalThis as typeof globalThis & { __otdMessages?: PageMessages; __otdUsed?: Set<string> }
 
 function current(): PageMessages {
   if (store.__otdMessages) return store.__otdMessages
@@ -30,15 +31,12 @@ function current(): PageMessages {
   return store.__otdMessages
 }
 
-/** Build only: pages are rendered one at a time, each with its own messages. */
-export function setPageMessages(page: PageMessages | null): void {
-  store.__otdMessages = page ?? ENGLISH
-}
-
 /** The message for an English text, or null when the page has none. */
 export function find(key: string): string | null {
   const { messages } = current()
-  return Object.hasOwn(messages, key) ? messages[key] : null
+  if (!Object.hasOwn(messages, key)) return null
+  store.__otdUsed?.add(key)
+  return messages[key]
 }
 
 function join(tokens: Token[], args: readonly unknown[]): string {

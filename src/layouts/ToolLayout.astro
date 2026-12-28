@@ -28,8 +28,6 @@ const category = CATEGORY_BY_ID[tool.category]
 const heading = tool.h1 ?? tool.title
 const description = descriptionOverride ?? tool.description
 
-const pageTitle = titleOverride ?? fitTitle([`${tool.title} | onthisdevice`, tool.title])
-
 const SITE = Astro.site ?? new URL('https://onthisdevice.com')
 const toolUrl = new URL(`/${tool.slug}`, SITE).href
 const faqs = tool.faqs ?? []
@@ -39,6 +37,11 @@ const hasExplainer = Astro.slots.has('explainer')
 const FILE_CATEGORIES = new Set(['pdf', 'pdf-convert', 'image-convert', 'image-edit', 'media', 'data', 'redact'])
 const handlesFiles = FILE_CATEGORIES.has(tool.category) || (tool.accepts?.length ?? 0) > 0
 const promise = handlesFiles ? 'Runs in your browser. Files are never uploaded.' : 'Runs in your browser. Nothing you enter is sent.'
+
+// What sets the tool apart comes with its name, as far as a search result shows it.
+const promiseShort = handlesFiles ? 'free, no upload' : 'free, no sign-up'
+const pageTitle =
+  titleOverride ?? fitTitle([`${tool.title}: ${promiseShort} | onthisdevice`, `${tool.title}: ${promiseShort}`, `${tool.title} | onthisdevice`, tool.title])
 
 const crumbs = [
   { name: 'Home', url: `${SITE.origin}/` },

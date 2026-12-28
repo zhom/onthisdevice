@@ -34,6 +34,19 @@ html:not([lang='en']) .nav-trigger {
   }
 }
 
+/* Longer menu names take the place of the words in the search button. */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  html:not([lang='en'], [lang='ja'], [lang='zh-Hans']) .header-search {
+    width: 2.5rem;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+  }
+  html:not([lang='en'], [lang='ja'], [lang='zh-Hans']) .header-search > :not(svg) {
+    display: none;
+  }
+}
+
 /* Right to left (Arabic). Classes are direction-neutral; these are the parts that are not. */
 [dir='rtl'] :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left, .lucide-corner-down-left, .lucide-corner-down-right, .lucide-move-right) {
   transform: scaleX(-1);

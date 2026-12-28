@@ -29,8 +29,10 @@ const BATCH_CHARS = 3600
 
 const { TOOLS, CATEGORIES, GROUPS } = await import('../../src/lib/tools/index.ts')
 const texts = allTexts(path.resolve(String(flag('dist', 'dist'))))
-const names = new Set([...TOOLS.map((t) => t.title), ...CATEGORIES.map((c) => c.title), ...GROUPS.map((g) => g.title)])
+const names = new Set([...TOOLS.map((t) => t.title), ...CATEGORIES.map((c) => c.title)])
 for (const name of names) texts.set(name, { kind: 'name', at: 'names of tools and categories' })
+// One or two words in the bar at the top of each page.
+for (const g of GROUPS) texts.set(g.title, { kind: 'name', at: 'short headings of the main menu, not tool names' })
 for (const c of CATEGORIES) if (!texts.has(c.tagline)) texts.set(c.tagline, { kind: 'text', at: 'category page' })
 const used = new Set([...texts.keys()].map(idOf))
 

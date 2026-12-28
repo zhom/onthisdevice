@@ -188,12 +188,21 @@ const everyScript = (node, fn) => {
   else for (const c of node.children ?? []) everyScript(c, fn)
 }
 
+/**
+ * The number of tools is in many sentences and changes with each new tool. Messages hold a fixed
+ * number in its place, and the page puts the real one back in the style of its language.
+ */
+const STAND_IN = '1,234'
+const toolCount = (html) => /aria-label="Search ([\d,]+) tools"/.exec(html)?.[1] ?? null
+
 /** Messages of an English page. */
 export function collect(html) {
   const found = new Set()
-  const say = (m) => {
+  const count = toolCount(html)
+  const say = (text) => {
+    const m = count ? text.replaceAll(count, STAND_IN) : text
     if (LETTER.test(m.replace(/\{\d+\}|<\/?\d+>/g, ''))) found.add(m)
-    return m
+    return text
   }
   const tree = parse(html)
   walk(tree, say)
@@ -229,10 +238,13 @@ export function localUrl(url, locale, origin) {
  * @param {{ missing?: (message: string) => void, origin: string, keep?: Set<string> }} options
  */
 export function translatePage(html, locale, message, { missing, origin }) {
-  const say = (m) => {
-    const t = message(m)
+  const count = toolCount(html)
+  const number = count && Number(count.replace(/,/g, '')).toLocaleString(locale.intl)
+  const say = (text) => {
+    const m = count ? text.replaceAll(count, STAND_IN) : text
+    const t = m === text ? message(m) : message(m)?.replace(/1[.,\s\u00a0\u202f]?234/, number)
     if (t === undefined && LETTER.test(m.replace(/\{\d+\}|<\/?\d+>/g, ''))) missing?.(m)
-    return t ?? m
+    return t ?? text
   }
   const tree = parse(html)
   walk(tree, say)

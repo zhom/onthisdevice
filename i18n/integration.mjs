@@ -18,7 +18,7 @@ import { SKIP, readStrings } from './strings.mjs'
 
 const ORIGIN = 'https://onthisdevice.com'
 /** Pages that are the same in every language. */
-const SHARED = new Set(['robots.txt.ts', 'search-vectors.bin.ts'])
+const SHARED = new Set(['robots.txt.ts', 'llms.txt.ts', 'search-vectors.bin.ts'])
 
 /** Page files under src/pages: [file, route pattern]. */
 export function pageRoutes(root) {
@@ -85,6 +85,7 @@ export default function i18n() {
     }
     const b = book(locale)
     globalThis.__otdMessages = b.page
+    const shown = (globalThis.__otdUsed = new Set())
     try {
       const response = await next()
       const type = response.headers.get('content-type') ?? ''
@@ -103,7 +104,7 @@ export default function i18n() {
         const islands = [...body.matchAll(/<astro-island\b(?:"[^"]*"|[^">])*>/g)].map((m) => /"name":"(\w+)"/.exec(getAttr(m[0], 'opts') ?? '')?.[1]).filter(Boolean)
         const slug = english.slice(1)
         const messages = {}
-        for (const text of strings.forPage(entryOf(english), islands, slug)) {
+        for (const text of new Set([...shown, ...strings.forPage(entryOf(english), islands, slug)])) {
           if (Object.hasOwn(b.tools, text)) messages[text] = b.tools[text]
           else if (b.say(text) === undefined) note(text)
         }
@@ -112,6 +113,7 @@ export default function i18n() {
       }
       return answer(html)
     } finally {
+      globalThis.__otdUsed = undefined
       globalThis.__otdMessages = undefined
     }
   }

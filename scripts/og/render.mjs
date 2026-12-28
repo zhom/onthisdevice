@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 import satori from 'satori'
 import { Resvg } from '@resvg/resvg-js'
 import { glyphSvg } from '../../src/lib/glyphs.ts'
+import { TRANSLATED } from '../../src/lib/i18n/locales.ts'
 import { markSvg } from '../../src/lib/mark.ts'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -117,13 +118,15 @@ const decode = (s) =>
     .replace(/\s+/g, ' ')
     .trim()
 
+/** The English pages: a page in another language shares the card of the English one. */
 export function collectPages(dist) {
   const pages = []
+  const skip = new Set(['_astro', 'og', 'ffmpeg', 'fonts', 'icons', 'licenses', 'menu', 'models', 'ort', ...TRANSLATED.map((l) => l.code)])
   const walk = (dir) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name)
       if (e.isDirectory()) {
-        if (['_astro', 'og', 'ffmpeg', 'fonts', 'icons', 'licenses', 'models', 'ort'].includes(e.name)) continue
+        if (skip.has(e.name)) continue
         walk(p)
       } else if (e.name.endsWith('.html')) pages.push(p)
     }

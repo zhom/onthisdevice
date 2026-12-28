@@ -2,7 +2,8 @@
 /**
  * Runs after `astro build`:
  *  1. renders a 1200×630 share card for every page into dist/og/;
- *  2. checks dist/ against the host's static asset limits (25 MiB per file,
+ *  2. adds the day each tool last changed to the sitemap;
+ *  3. checks dist/ against the host's static asset limits (25 MiB per file,
  *     20,000 files) so a deploy can never fail half way.
  */
 import fs from 'node:fs'
@@ -22,6 +23,23 @@ const DIST = 'dist'
     made++
   }
   console.log(`postbuild: ${made} share cards in ${((Date.now() - started) / 1000).toFixed(1)} s`)
+}
+
+/* sitemap dates */
+{
+  let dated = 0
+  for (const name of fs.readdirSync(DIST).filter((f) => /^sitemap-\d+\.xml$/.test(f))) {
+    const file = path.join(DIST, name)
+    const xml = fs.readFileSync(file, 'utf8').replace(/<url><loc>https?:\/\/[^/<]+([^<]*)<\/loc><\/url>/g, (url, pathname) => {
+      const page = path.join(DIST, pathname, 'index.html')
+      const day = fs.existsSync(page) && /"dateModified":"(\d{4}-\d{2}-\d{2})"/.exec(fs.readFileSync(page, 'utf8'))?.[1]
+      if (!day) return url
+      dated++
+      return url.replace('</url>', `<lastmod>${day}</lastmod></url>`)
+    })
+    fs.writeFileSync(file, xml)
+  }
+  console.log(`postbuild: ${dated} sitemap entries with a date`)
 }
 
 const LIMIT = 25 * 1024 * 1024
