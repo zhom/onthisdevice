@@ -1,3 +1,4 @@
+import { ShownError } from '@/lib/shown-error'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { ErrorNote } from '@/components/shared/ErrorNote'
@@ -85,7 +86,7 @@ export default function BpmCounter() {
         const ch = sound.getChannelData(c)
         for (let i = 0; i < data.length; i++) data[i] += ch[i] / sound.numberOfChannels
       }
-      if (sound.duration < 5) throw new Error('The file is too short. The tempo needs at least 5 seconds of music.')
+      if (sound.duration < 5) throw new ShownError('The file is too short. The tempo needs at least 5 seconds of music.')
       const w = new Worker(new URL('./tempo.worker.ts', import.meta.url), { type: 'module' })
       worker.current = w
       w.onerror = () => {
@@ -109,7 +110,7 @@ export default function BpmCounter() {
     } catch (e) {
       if (mine !== job.current) return
       setProgress(null)
-      setError(e instanceof Error && e.message.startsWith('The file') ? e.message : 'The browser cannot read this file. Try an MP3, WAV, M4A, OGG or FLAC file.')
+      setError(e instanceof ShownError ? e.message : 'The browser cannot read this file. Try an MP3, WAV, M4A, OGG or FLAC file.')
     }
   }
 

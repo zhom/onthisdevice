@@ -101,16 +101,11 @@ export async function readTextFile(file: File): Promise<string> {
       `${file.name} is ${(file.size / 1024 / 1024).toFixed(1)} MB. The limit is ${MAX_TEXT_MB} MB. Split the file first.`,
     )
   }
-  try {
-    const text = await file.text()
-    if (text.indexOf('\u0000') !== -1) {
-      throw new Error(`${file.name} is not a text file.`)
-    }
-    return text
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('binary')) throw error
+  const text = await file.text().catch(() => {
     throw new Error(`${file.name} could not be read as text.`)
-  }
+  })
+  if (text.includes('\u0000')) throw new Error(`${file.name} is not a text file.`)
+  return text
 }
 
 /* ──────────────────────────────── editor ───────────────────────────────── */

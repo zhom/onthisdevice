@@ -17,6 +17,7 @@ import { PAGE_SIZES, mmToPt, pageSizeById } from './pdf-common'
 import type { FontFamily } from './pdf-layout'
 import type { RichBlock } from './rich-blocks'
 import { countOf } from '@/lib/i18n/count'
+import { ShownError } from '@/lib/shown-error'
 
 const FAMILY_OPTIONS: { value: FontFamily; label: string }[] = [
   { value: 'helvetica', label: 'Helvetica (sans serif)' },
@@ -50,7 +51,7 @@ export default function WordToPdf() {
     setReading(true)
     try {
       if (fileExtension(picked.name) === 'doc') {
-        throw new Error(
+        throw new ShownError(
           'This is an older .doc file. Open it in Word or LibreOffice, save it as .docx, and convert that copy.',
         )
       }
@@ -60,7 +61,7 @@ export default function WordToPdf() {
       const { value } = await mammoth.convertToHtml({ arrayBuffer })
       const parsed = htmlToBlocks(value)
       if (parsed.blocks.length === 0) {
-        throw new Error('No text was found in this document.')
+        throw new ShownError('No text was found in this document.')
       }
       setBlocks(parsed.blocks)
       setSkippedImages(parsed.images)
@@ -68,7 +69,7 @@ export default function WordToPdf() {
     } catch (err) {
       const message = err instanceof Error ? err.message : ''
       setError(
-        /legacy \.doc|empty/.test(message)
+        err instanceof ShownError
           ? message
           : `That .docx could not be read${message ? ` (${message})` : ''}. Open it in Word, save it again and retry.`,
       )

@@ -80,6 +80,16 @@ export function isProse(s) {
   return words.some((w) => /^[("“‘]?\p{L}[\p{L}’'-]*[)"”’.,:;!?…]*$/u.test(w) && w.length > 1)
 }
 
+/** A string that a program reads: CSS, a filter graph, a path, a query, markup. */
+const CODE_LIKE = /[<>{};\\]|=>|\b\w+=[\w[$]|:\/\/|\b(?:circle|inset|translate\w*|scale\w*|rotate|rgba?|url|calc|matrix|polygon|ellipse|path)\(|sans-serif|monospace|\b\w+\/_?\w+\/|\.(?:xml|rels|json|png)\b|\bpx\b.*\bpx\b.*\bpx\b|\b(?:SELECT|CREATE|INSERT|FROM|WHERE)\b|@media|--|\b(?:const|function|return|null|public|import)\b|&\w+=/
+
+/** The fixed parts of a built string make a sentence for people: two words at least. */
+export function isSentence(literals) {
+  const text = literals.join(' ')
+  if (CODE_LIKE.test(text) || text.length > 900) return false
+  return (text.match(/(?<![\p{L}\d_/#$@.:-])\p{L}[\p{Ll}’']{2,}(?![\p{L}\d_/(-]|:\S)/gu) ?? []).length >= 2
+}
+
 const nameOf = (n) => (n?.type === 'JSXIdentifier' ? n.name : n?.type === 'JSXMemberExpression' ? `${nameOf(n.object)}.${n.property.name}` : n?.type === 'JSXNamespacedName' ? `${n.namespace.name}:${n.name.name}` : '')
 const isHost = (tag) => /^[a-z]/.test(tag)
 const attrOf = (el, name) => el.openingElement?.attributes.find((a) => a.type === 'JSXAttribute' && nameOf(a.name) === name)
@@ -313,7 +323,7 @@ export function transform(file, source, { slugs = new Set() } = {}) {
         say(s.text, 'text', ctx)
         used.add('__t')
         out.overwrite(v.start, v.end, `{${s.lead ? '" " + ' : ''}__t(${quote(s.text)})${s.tail ? ' + " "' : ''}}`)
-      } else if (v.type === 'JSXExpressionContainer') shown(v.expression, ctx, isHost(tag) && HOST_ATTRS.has(name))
+      } else if (v.type === 'JSXExpressionContainer') shown(v.expression, ctx, isHost(tag) ? HOST_ATTRS.has(name) : name === 'placeholder' || name.startsWith('aria-'))
       else visit(v, ctx)
     }
   }
@@ -440,8 +450,19 @@ export function transform(file, source, { slugs = new Set() } = {}) {
         if (!n.expressions.length) {
           const text = n.quasis[0].value.cooked ?? ''
           if (!ctx.code && !done.has(n) && isProse(text)) say(text, 'data', ctx)
-        } else visit(n.expressions, ctx)
+        } else if (ctx.fn && !ctx.code && isSentence(n.quasis.map((q) => q.value.cooked ?? ''))) shown(n, ctx, false)
+        else visit(n.expressions, ctx)
         return
+      case 'ArrayExpression': {
+        // Lines of one text: when some are built sentences, the plain ones belong to them.
+        const built = ctx.fn && !ctx.code && n.elements.some((e) => unwrap(e)?.type === 'TemplateLiteral' && unwrap(e).expressions.length && isSentence(unwrap(e).quasis.map((q) => q.value.cooked ?? '')))
+        for (const e of n.elements) {
+          const line = unwrap(e)
+          if (built && line?.type === 'Literal' && typeof line.value === 'string' && isProse(line.value)) shown(line, ctx, false)
+          else visit(e, ctx)
+        }
+        return
+      }
       case 'Property': {
         const key = n.key.name ?? n.key.value
         if (n.computed) visit(n.key, ctx)
@@ -484,7 +505,10 @@ export function transform(file, source, { slugs = new Set() } = {}) {
         }
         visit(n.callee, ctx)
         if (ctx.fn && SINK.test(name) && n.arguments[0]) {
-          shown(n.arguments[0], ctx, false)
+          // A word like 'cancelled-by-user' is a signal between two parts of the code.
+          const [first] = n.arguments
+          if (first.type === 'Literal' && !isProse(String(first.value))) return visit(n.arguments, { ...ctx, code: true })
+          shown(first, ctx, false)
           return visit(n.arguments.slice(1), ctx)
         }
         // Numbers and dates follow the page's language.
@@ -495,6 +519,10 @@ export function transform(file, source, { slugs = new Set() } = {}) {
       }
       case 'BinaryExpression':
         if (/^(?:===?|!==?|in)$/.test(n.operator)) return visit([n.left, n.right], { ...ctx, code: true })
+        if (n.operator === '+' && ctx.fn && !ctx.code) {
+          const pieces = parts(n)
+          if (pieces.length > 1 && isSentence(pieces.filter((p) => typeof p === 'string'))) return shown(n, ctx, false)
+        }
         return visit([n.left, n.right], ctx)
       case 'SwitchCase':
         visit(n.test, { ...ctx, code: true })
