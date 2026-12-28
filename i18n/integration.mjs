@@ -177,7 +177,10 @@ export default function i18n() {
           fs.renameSync(from, new URL(`${code}/404.html`, dir))
           fs.rmdirSync(new URL(`${code}/404`, dir))
         }
-        for (const [code, texts] of missing) logger.warn(`${code}: ${texts.size} texts have no translation, for example ${JSON.stringify([...texts].slice(0, 3))}. Run: node scripts/i18n/translate.mjs`)
+        const list = path.join(root, 'node_modules/.cache/i18n-missing.json')
+        fs.mkdirSync(path.dirname(list), { recursive: true })
+        fs.writeFileSync(list, JSON.stringify(Object.fromEntries([...missing].map(([code, texts]) => [code, [...texts]])), null, 1))
+        for (const [code, texts] of missing) logger.warn(`${code}: ${texts.size} texts have no translation, for example ${JSON.stringify([...texts].slice(0, 3))}. All: ${path.relative(root, list)}`)
       },
     },
   }

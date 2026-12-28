@@ -267,9 +267,12 @@ export function splitParts(value: Dec, steps: number[], symbols: string[], lastD
   return (value.isNegative() ? '−' : '') + parts.map((p) => p.text).join(' ')
 }
 
-/** "5 cm", "45°", "20 °C": the degree sign of an angle sits on the number. */
+/**
+ * "5 cm", "45°", "20 °C": the degree sign of an angle sits on the number. The text stays English,
+ * because the pages put it into sentences that are translated as a whole.
+ */
 export function withUnit(text: string, unit: UnitLite): string {
-  return unit.symbol === '°' ? `${text}°` : `${text} ${unit.symbol}`
+  return text + (unit.symbol === '°' ? '°' : ' ' + unit.symbol)
 }
 
 /** The symbol in a formula line, where a bare ° would be unreadable. */

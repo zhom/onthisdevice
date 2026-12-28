@@ -75,7 +75,7 @@ const binomSpec: Spec = {
         `P(X ≤ ${n.k}) = Σ P(X = x) for x = 0 … ${n.k} = ${p4(x.le)}`,
         `mean = np = ${dec(x.mean, 4)}, sd = √(np(1 − p)) = ${dec(x.sd, 4)}`,
       ],
-      chart: pmfChart((v) => binomPmf(v, n.n, n.p), lo, hi, n.k, s.c, `In ${countOf(n.n, 'trial', 'trials')} with p = ${n.p}, P(X ${s.c === 'le' ? '≤' : s.c === 'ge' ? '≥' : '='} ${n.k}) is ${p4(val)}.`),
+      chart: pmfChart((v) => binomPmf(v, n.n, n.p), lo, hi, n.k, s.c, `${countOf(n.n, 'trial', 'trials')}, chance per trial p = ${n.p}. The probability P(X ${s.c === 'le' ? '≤' : s.c === 'ge' ? '≥' : '='} ${n.k}) is ${p4(val)}.`),
     }
   },
 }
