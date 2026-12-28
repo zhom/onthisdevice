@@ -6,20 +6,14 @@ import DevEncodeRadixText from '@/components/tools/dev/DevEncodeRadixText.tsx'
 <ToolLayout slug="base32-encoder-decoder">
   <DevEncodeRadixText client:load radix="base32" direction="encode" />
   <Fragment slot="explainer">
-    <h2>What Base32 is for</h2>
+    <h2>How Base32 works</h2>
     <p>
-      Base32 encodes binary data with 32 characters: A–Z and 2–7. That is five bits per character,
-      against six for Base64, so the output is 60% larger, not 33%. In exchange, the alphabet is
-      case-insensitive, has no characters that look alike, and you can speak, handwrite or type it
-      from a screen without errors.
+      Base32 writes binary data with 32 characters: A–Z and 2–7. Each character holds five bits, so the output is 60% larger than the input. The alphabet is case-insensitive and has no characters that look alike, so you can read it aloud or type it from a screen.
     </p>
 
     <h2>Why 0, 1 and 8 are missing</h2>
     <p>
-      They were removed on purpose. Zero and capital O look the same in many fonts; one, capital I and
-      lowercase L are worse; eight and capital B are similar on a low-resolution display. Without those
-      digits, the usual transcription errors cannot occur. For this reason, two-factor authentication
-      secrets use Base32 and not Base64.
+      Zero looks like capital O, one looks like capital I and lowercase L, and eight looks like capital B. Without those digits, these copy errors cannot occur. Two-factor authentication secrets use Base32 for this reason.
     </p>
 
     <h2>Two alphabets</h2>
@@ -31,33 +25,23 @@ import DevEncodeRadixText from '@/components/tools/dev/DevEncodeRadixText.tsx'
         <tbody>
           <tr><td>Alphabet</td><td>A–Z then 2–7</td><td>0–9 then A–V</td></tr>
           <tr><td>Sorts in byte order</td><td>No</td><td>Yes</td></tr>
-          <tr><td>Used by</td><td>TOTP secrets, Tor v3 addresses, some S3 keys</td><td>DNSSEC NSEC3 records</td></tr>
+          <tr><td>Used by</td><td>TOTP secrets, Tor v3 addresses</td><td>DNSSEC NSEC3 records</td></tr>
           <tr><td>Value of the character A</td><td>0</td><td>10</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      The two give completely different output for the same input, so decoding with the wrong one gives
-      data that looks plausible but is wrong, with no error. If a decode is nonsense, try the other
-      alphabet before you assume the data is corrupt.
+      The two give different output for the same input. Decoding with the wrong one gives wrong data with no error, so if the result is nonsense, try the other alphabet.
     </p>
 
     <h2>Padding</h2>
     <p>
-      Base32 works in 40-bit groups: five bytes in, eight characters out. When the input does not
-      divide evenly, the RFC pads to a multiple of eight with <code>=</code>. For this reason you see
-      one, three, four or six equals signs, but never two, five or seven. Most implementations accept
-      unpadded input, and TOTP secrets are almost always shared without padding. This decoder ignores
-      padding.
+      Base32 turns five bytes into eight characters. When the input does not divide evenly, the RFC pads to a multiple of eight with one, three, four or six <code>=</code> characters. TOTP secrets are almost always shared without padding. This decoder ignores padding.
     </p>
 
     <h2>Reading a TOTP secret</h2>
     <p>
-      When an authenticator app shows a secret such as <code>JBSW Y3DP EHPK 3PXP</code>, that is Base32
-      with a space after every four characters for legibility. Decode it here to get the raw key bytes:
-      10 bytes for that example, 20 for the 160-bit secret that the RFC recommends. The decoder accepts
-      spaces and lowercase, so paste the secret as shown. To see the codes that a secret produces, use
-      the TOTP generator on this site, which also works offline.
+      An authenticator secret such as <code>JBSW Y3DP EHPK 3PXP</code> is Base32 with spaces for legibility. Paste it as shown to get the raw key bytes: 10 for that example, 20 for the 160-bit secret that the RFC recommends. The <a href="/totp-generator">TOTP generator</a> shows the codes that a secret produces.
     </p>
 
     <h2>Size comparison</h2>
@@ -73,9 +57,5 @@ import DevEncodeRadixText from '@/components/tools/dev/DevEncodeRadixText.tsx'
         </tbody>
       </table>
     </div>
-    <p>
-      Use hex when a person must read individual bytes, Base32 when a person must copy the whole value,
-      and Base64 when nobody reads it and size matters.
-    </p>
   </Fragment>
 </ToolLayout>

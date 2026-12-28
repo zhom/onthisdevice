@@ -6,11 +6,9 @@ import DevEncodeBinary from '@/components/tools/text/DevEncodeBinary.tsx'
 <ToolLayout slug="binary-to-decimal">
   <DevEncodeBinary client:load kind="number" direction="decode" />
   <Fragment slot="explainer">
-    <h2>Place values, written out</h2>
+    <h2>How to convert binary to decimal</h2>
     <p>
-      Each position in a binary number is worth twice the position to its right. Add the positions
-      that hold a 1 to get the decimal value. The formula block above shows this with your digits, so
-      you can copy the working and not only the answer.
+      Each position in a binary number is worth twice the position to its right. Add the positions that hold a 1. The formula above shows this with your digits.
     </p>
     <pre><code>1 0 1 1 0 1
 32 16  8  4  2  1
@@ -18,8 +16,7 @@ import DevEncodeBinary from '@/components/tools/text/DevEncodeBinary.tsx'
 
     <h2>The doubling method</h2>
     <p>
-      This method is faster for long numbers, and hardware works in a similar way. Start at zero. For
-      each bit from the left, double the value and add the bit.
+      This is faster for long numbers. Start at zero. For each bit from the left, double the value and add the bit.
     </p>
     <pre><code>101101
 0×2 + 1 = 1
@@ -28,13 +25,10 @@ import DevEncodeBinary from '@/components/tools/text/DevEncodeBinary.tsx'
 5×2 + 1 = 11
 11×2 + 0 = 22
 22×2 + 1 = 45</code></pre>
-    <p>You need no powers of two and no table, at any length.</p>
 
     <h2>Grouping in fours</h2>
     <p>
-      Four bits are exactly one hex digit, so binary is usually grouped in nibbles. When you know the
-      sixteen four-bit patterns, you can read a binary number as hex in your head and then convert to
-      decimal if necessary:
+      Four bits are one hex digit, so binary is usually grouped in fours (nibbles):
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -54,27 +48,14 @@ import DevEncodeBinary from '@/components/tools/text/DevEncodeBinary.tsx'
       </table>
     </div>
 
-    <h2>Is that value signed or unsigned?</h2>
+    <h2>Signed or unsigned</h2>
     <p>
-      The bits alone do not tell you. <code>11111111</code> is 255 as an unsigned byte and −1 as a
-      signed one. The meaning comes from the type that the code declared. If a value suddenly becomes a
-      very large positive number, suspect an unsigned reading of a negative value. Enter a minus sign
-      here to see the two's complement pattern that the hardware stores.
+      The bits alone do not tell you. <code>11111111</code> is 255 as an unsigned byte and −1 as a signed one, depending on the type in the code. An unexpected very large positive number is often a negative value read as unsigned. Enter a minus sign here to see the two's complement pattern.
     </p>
-
-    <h2>Where a stray binary value comes from</h2>
-    <ul>
-      <li>A permission or feature-flag bitmask printed for debugging.</li>
-      <li>A register value in a datasheet or a driver log.</li>
-      <li>A subnet mask, where 24 ones followed by 8 zeros is <code>255.255.255.0</code>.</li>
-      <li>A logic-analyzer or oscilloscope capture.</li>
-      <li>A puzzle, which is the most common reason people come to this page.</li>
-    </ul>
 
     <h2>Precision</h2>
     <p>
-      The conversion uses BigInt, so a 512-bit number converts exactly, with no rounding. Converters
-      that use ordinary JavaScript numbers give wrong digits above 2⁵³, with no warning.
+      The conversion uses BigInt, so a 512-bit number converts without rounding. Ordinary JavaScript numbers give wrong digits above 2⁵³.
     </p>
   </Fragment>
 </ToolLayout>

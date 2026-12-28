@@ -24,23 +24,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why does my JSON fail to parse when it looks fine?',
-        a: 'The usual causes are a trailing comma before a closing brace or bracket, single quotes in place of double quotes, unquoted keys, or a comment. The error panel gives the line, column and character offset of the first problem.',
-      },
-      {
-        q: 'Is my JSON uploaded anywhere?',
-        a: 'No. Parsing, formatting and validation run in JavaScript in this tab. Nothing is sent, so API responses with customer data or access tokens are safe to paste.',
+        a: 'The usual causes are a trailing comma before a closing brace or bracket, single quotes, unquoted keys, or a comment. The error panel gives the line, column and character offset of the first problem.',
       },
       {
         q: 'How large a document can it handle?',
-        a: 'Documents of tens of megabytes work on a normal laptop. The limit is the memory of your browser tab. Minify is faster than beautify on very large files, because beautify writes more characters than it reads.',
+        a: 'Documents of tens of megabytes work on a normal laptop. The limit is the memory of your browser tab.',
       },
       {
         q: 'What does the TypeScript interface generator produce?',
-        a: 'It reads the parsed value and makes a named interface for each nested object. It merges the shapes of array elements and marks a field optional when some elements do not have it. Mixed types become unions.',
+        a: 'It makes a named interface for each nested object and merges the shapes of array elements. A field is optional when some elements do not have it, and mixed types become unions.',
       },
       {
         q: 'Does sorting keys change the meaning of my JSON?',
-        a: 'No. Member order in a JSON object has no meaning, so sorted keys are safe for comparison and diffs. Array order has meaning, and the tool never changes it.',
+        a: 'No. The order of members in a JSON object has no meaning. Array order has meaning, and the tool never changes it.',
       },
     ],
     related: ['json-viewer', 'json-to-csv', 'diff-checker-code', 'base64-encoder-decoder', 'jwt-decoder'],
@@ -67,23 +63,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why do accented or emoji characters break in other Base64 tools?',
-        a: 'They call btoa() directly, which accepts only code points below 256. This tool encodes text to UTF-8 bytes first, so "café", "日本語" and emoji round-trip exactly.',
+        a: 'They call btoa() directly, which accepts only code points below 256. This tool encodes text to UTF-8 bytes first, so "café", "日本語" and emoji decode to the same text.',
       },
       {
         q: 'What is the difference between standard and URL-safe Base64?',
-        a: 'URL-safe Base64 (RFC 4648 §5) replaces + with - and / with _ and usually drops the = padding, so the result can sit in a URL path or query string untouched. JWTs use this variant.',
+        a: 'URL-safe Base64 (RFC 4648 §5) replaces + with - and / with _ and usually drops the = padding, so the result can go in a URL path or query string. JWTs use it.',
       },
       {
         q: 'How do I turn an image into a data URI for CSS?',
-        a: 'Switch to File mode, drop the image in, and copy the data URI. It has the correct MIME type prefix, so you can paste it into a CSS url() or an img src attribute.',
+        a: 'Open the File tab, drop the image in, and copy the data URI. Paste it into a CSS url() or an img src attribute.',
       },
       {
         q: 'Does Base64 encrypt anything?',
-        a: 'No. Base64 is an encoding, and anyone can decode it in a second. Use it to move binary data through text channels, never to protect a secret.',
+        a: 'No. Base64 is an encoding that anyone can decode. Do not use it to protect a secret.',
       },
       {
         q: 'Is there a file size limit?',
-        a: 'Only your available memory. Base64 output is about 33% larger than the input, so a 100 MB file becomes about 133 MB of text. Most browsers handle that, but the output is slow to display.',
+        a: 'The limit is your available memory. Base64 output is about 33% larger than the input, so a 100 MB file becomes about 133 MB of text, which is slow to display.',
       },
     ],
     related: ['url-encoder-decoder', 'jwt-decoder', 'hash-generator', 'html-entity-encoder', 'json-formatter'],
@@ -109,19 +105,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between encodeURI and encodeURIComponent?',
-        a: 'encodeURI keeps the characters that give a URL its structure (: / ? # & =) intact, so it is for encoding a whole URL. encodeURIComponent escapes those too, so it is for a single query value or path segment.',
+        a: 'encodeURI keeps the characters that give a URL its structure (: / ? # & =), so use it for a whole URL. encodeURIComponent escapes those too, so use it for one query value or path segment.',
       },
       {
         q: 'Why does decoding fail with "URI malformed"?',
-        a: 'A percent sign must have two hexadecimal digits after it, and multi-byte UTF-8 sequences must be complete. A bare % or a cut-off %E2%82 causes the error. The tool shows the position of the problem.',
+        a: 'A percent sign must have two hexadecimal digits after it, and multi-byte UTF-8 sequences must be complete. A bare % or a cut-off %E2%82 causes the error. The tool shows its position.',
       },
       {
         q: 'Should spaces be %20 or +?',
-        a: 'Inside a path, %20. Inside an application/x-www-form-urlencoded query string, + is also accepted for a space. The query-string tab lets you pick which convention to emit.',
+        a: 'Use %20 in a path. An application/x-www-form-urlencoded query string also accepts + for a space. The query-string tab lets you pick either.',
       },
       {
         q: 'Can I edit individual query parameters?',
-        a: 'Yes. Paste a URL or query string into the query-string tab, and each parameter shows as a row that you can edit. Change, add or delete rows, and the rebuilt URL updates with correct encoding.',
+        a: 'Yes. Paste a URL or query string into the query-string tab. You can change, add or delete each parameter, and the rebuilt URL updates.',
       },
     ],
     related: ['base64-encoder-decoder', 'html-entity-encoder', 'json-formatter', 'jwt-decoder', 'uuid-generator'],
@@ -148,23 +144,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is it safe to paste a real access token here?',
-        a: 'Safer than on a site that runs a server. This page is static, has no network code, and decodes the token in your tab. Even so, be ready to rotate any token that you paste into any tool.',
+        a: 'The page decodes the token in your tab and does not send it. Still, treat a token as a password: use an expired or test token when you can.',
       },
       {
         q: 'Does decoding a JWT prove it is valid?',
-        a: 'No. Anyone can read a JWT payload, because it is only Base64url encoded. A token is valid when the signature matches the issuer key and the time claims are in range. The tool shows these two checks separately.',
+        a: 'No. A payload is only Base64url encoded, so anyone can read or write one. A token is valid when the signature matches the issuer key and the time claims are in range. The tool shows these two checks separately.',
       },
       {
         q: 'Which algorithms can be verified here?',
-        a: 'The HMAC family (HS256, HS384 and HS512), with WebCrypto and a shared secret that you supply. RS, ES and PS algorithms need the issuer public key and asymmetric key parsing, which this page does not do.',
+        a: 'HS256, HS384 and HS512, with a shared secret that you supply. RS, ES and PS algorithms need the issuer public key, and this page does not check them.',
       },
       {
         q: 'What do exp, iat and nbf mean?',
-        a: 'They are NumericDate claims in seconds since 1970-01-01 UTC. iat is when the token was issued, nbf is the earliest time it may be accepted, and exp is when it stops being valid. Each shows as a local time and as a distance from now.',
+        a: 'They are times in seconds since 1970-01-01 UTC. iat is when the token was issued, nbf is the earliest time it may be accepted, and exp is when it expires. Each shows as a local time and as a distance from now.',
       },
       {
         q: 'Why does my token show as expired when the server accepts it?',
-        a: 'Usually clock skew. Most verifiers allow a small margin, often 30 to 60 seconds, around exp and nbf. Make sure the clock of your device is correct before you suspect the token.',
+        a: 'Usually clock skew. Many verifiers allow a margin of 30 to 60 seconds around exp and nbf. Check the clock of your device first.',
       },
     ],
     related: ['base64-encoder-decoder', 'hash-generator', 'json-formatter', 'uuid-generator', 'password-generator'],
@@ -190,23 +186,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Can I hash a large ISO or archive?',
-        a: 'Yes, with a limit. The tool reads files in 4 MB slices with a progress bar. MD5 is calculated slice by slice, so file size does not matter for it. WebCrypto has no streaming interface for SHA, so the SHA digests need the whole file in memory. A file of several gigabytes can use up the memory of the tab. For a file that large, select MD5 only.',
+        a: 'Yes. The tool reads the file in slices and hashes them as it goes, so memory use stays low for a file of any size. The time depends on your disk and processor.',
       },
       {
         q: 'Why offer MD5 and SHA-1 if they are broken?',
-        a: 'Both are broken for signatures, but many downloads still publish them as checksums, and legacy databases store them. Use them to match an existing value, and use SHA-256 for anything new.',
+        a: 'Many downloads still publish them as checksums, and old databases store them. Use them to match an existing value, and use SHA-256 for anything new.',
       },
       {
         q: 'How do I verify a downloaded file?',
-        a: 'Pick the algorithm the publisher used, drop the file in, and paste their published value into the compare box. The tool compares the two strings in constant-time style and reports a match or a mismatch.',
-      },
-      {
-        q: 'Does the file get uploaded to check the hash?',
-        a: 'No. WebAssembly workers in this tab hash the file on your device. The file stays on your machine.',
+        a: 'Pick the algorithm the publisher used, drop the file in, and paste the published value into the compare box. The tool reports a match or a mismatch.',
       },
       {
         q: 'Why does the same text give a different hash elsewhere?',
-        a: 'Almost always a trailing newline or a different text encoding. This tool hashes the exact UTF-8 bytes in the box and adds no newline.',
+        a: 'The usual cause is a trailing newline or a different text encoding. This tool hashes the UTF-8 bytes in the box and adds no newline.',
       },
     ],
     related: ['uuid-generator', 'password-generator', 'base64-encoder-decoder', 'jwt-decoder', 'json-formatter', 'file-integrity-comparison'],
@@ -232,23 +224,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between UUID v4 and v7?',
-        a: 'v4 is 122 random bits with no structure. v7 puts a 48-bit Unix millisecond timestamp first and fills the rest with random bits, so v7 values sort by time. That is better for a database B-tree index.',
+        a: 'v4 has 122 random bits. v7 starts with a 48-bit Unix timestamp in milliseconds and fills the rest with random bits, so v7 values sort by time. That is better for a database B-tree index.',
       },
       {
         q: 'Are these UUIDs random enough to use in production?',
-        a: 'Yes. The random bits come from crypto.getRandomValues, the cryptographically secure generator that is also used for key material. The tool never uses Math.random.',
+        a: 'Yes. The random bits come from crypto.getRandomValues, the cryptographically secure generator of your browser.',
       },
       {
         q: 'Could two generated UUIDs ever collide?',
-        a: 'In practice, no. With 122 random bits, you must generate about 2.7 × 10^18 v4 UUIDs for a 50% chance of one collision. v7 values are also separated by millisecond.',
+        a: 'It is extremely unlikely. You must generate about 2.7 × 10^18 v4 UUIDs for a 50% chance of one collision.',
       },
       {
         q: 'Does a v7 UUID leak information?',
-        a: 'It contains the creation time to the millisecond, and anyone who has the identifier can read it. That is usually harmless. Use v4 where the creation time is sensitive.',
+        a: 'It contains the creation time to the millisecond, and anyone who has the identifier can read it. Use v4 where the creation time is sensitive.',
       },
       {
         q: 'What does the validator check?',
-        a: 'It checks that the string has 32 hexadecimal digits in the 8-4-4-4-12 layout (braces and missing hyphens are accepted). Then it reads the version nibble and the variant bits, and decodes the timestamp of v1, v6 and v7.',
+        a: 'It checks for 32 hexadecimal digits in the 8-4-4-4-12 layout and accepts braces and missing hyphens. It then reads the version and variant, and decodes the timestamp of v1, v6 and v7.',
       },
     ],
     related: ['hash-generator', 'password-generator', 'random-number-generator', 'json-formatter', 'jwt-decoder'],
@@ -274,23 +266,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which regex flavor does this use?',
-        a: 'The JavaScript (ECMAScript) engine in your browser, so the results match your front-end or Node code. PCRE-only constructs such as atomic groups or recursion are not supported.',
+        a: 'The JavaScript (ECMAScript) engine in your browser, so results match your front-end or Node code. PCRE-only features such as atomic groups and recursion are not supported.',
       },
       {
         q: 'What happens if my pattern hangs the browser?',
-        a: 'Nested quantifiers can cause catastrophic backtracking. Matching runs with a time budget and a match-count cap. When the budget runs out, the run stops and a warning names the likely cause, so the tab does not freeze.',
+        a: 'Nested quantifiers can cause catastrophic backtracking. A run stops when it uses up its time budget, and a warning names the likely cause, so the tab does not freeze.',
       },
       {
         q: 'How do I use named capture groups?',
-        a: 'Write (?<name>…) in the pattern and use $<name> in the replacement. Named groups get their own column in the match table next to the numbered groups.',
+        a: 'Write (?<name>…) in the pattern and $<name> in the replacement. Named groups get their own column in the match table.',
       },
       {
         q: 'What does the y (sticky) flag do?',
-        a: 'It anchors each attempt at lastIndex, so a match succeeds only if it starts exactly where the previous match ended. It is useful for hand-written tokenizers and gives far fewer matches than g on the same pattern.',
-      },
-      {
-        q: 'Is my test data sent anywhere?',
-        a: 'No. Your browser RegExp engine evaluates the pattern and the text. Nothing is logged or sent, so production log samples are safe to paste.',
+        a: 'A match succeeds only if it starts at lastIndex, where the previous match ended. It is useful for hand-written tokenizers and finds far fewer matches than g on the same pattern.',
       },
     ],
     related: ['find-and-replace', 'json-formatter', 'diff-checker-code', 'cron-expression-parser', 'url-encoder-decoder', 'html-entity-encoder'],
@@ -316,24 +304,24 @@ export const tools: Tool[] = [
     icon: 'Palette',
     faqs: [
       {
-        q: 'What is OKLCH and why should I care?',
-        a: 'OKLCH is a perceptually uniform color space: equal changes in lightness or chroma look equally different to the eye. Palettes and hover states made in OKLCH are more consistent than the same maths in HSL.',
+        q: 'What is OKLCH?',
+        a: 'A perceptually uniform color space: equal changes in lightness or chroma look equally different to the eye. Palettes and hover states made in OKLCH look more consistent than the same steps in HSL.',
       },
       {
         q: 'How is the contrast ratio calculated?',
-        a: 'By the WCAG 2.1 formula: linearise each channel, take the relative luminance, then (L_lighter + 0.05) / (L_darker + 0.05). The result runs from 1:1 to 21:1 and is shown against the AA and AAA thresholds.',
+        a: 'By the WCAG 2.1 formula: linearize each channel, take the relative luminance, then (L_lighter + 0.05) / (L_darker + 0.05). The result runs from 1:1 to 21:1.',
       },
       {
         q: 'What contrast ratio do I need to pass?',
-        a: 'AA needs 4.5:1 for normal text and 3:1 for large text (18pt, or 14pt bold) and UI components. AAA needs 7:1 and 4.5:1. Each level has its own pass or fail badge.',
+        a: 'AA needs 4.5:1 for normal text and 3:1 for large text (18pt, or 14pt bold) and UI components. AAA needs 7:1 for normal text and 4.5:1 for large text.',
       },
       {
         q: 'Why does my CMYK value not match my printer?',
-        a: 'The tool uses the simple device-independent conversion with no ICC profile. Print output depends on ink, paper and profile, so use the CMYK values as a starting point and check a proof for important work.',
+        a: 'The tool uses the simple device-independent conversion with no ICC profile. Print output depends on ink, paper and profile, so check a proof for important work.',
       },
       {
         q: 'Does it support alpha?',
-        a: 'Yes. Eight-digit hex, rgba() and hsla() all parse, and each output format that can show alpha keeps it.',
+        a: 'Yes. It reads eight-digit hex, rgba() and hsla(), and each output format that can show alpha keeps it.',
       },
     ],
     related: ['css-gradient-generator', 'color-palette-generator', 'html-entity-encoder', 'json-formatter', 'svg-to-png'],
@@ -358,20 +346,20 @@ export const tools: Tool[] = [
     icon: 'CodeXml',
     faqs: [
       {
-        q: 'Which characters actually need escaping in HTML?',
-        a: 'In element text, only the ampersand and the less-than sign. In a double-quoted attribute, also the double quote. Most people escape the ampersand, both angle brackets and both quote characters, and the minimal mode does exactly that.',
+        q: 'Which characters need escaping in HTML?',
+        a: 'In element text, the ampersand and the less-than sign. In a double-quoted attribute, also the double quote. The minimal mode escapes the ampersand, both angle brackets and both quote characters.',
       },
       {
         q: 'Named or numeric entities: which should I use?',
-        a: 'Numeric references such as &#8212; work in every parser and need no entity table. Named references such as &mdash; are easier to read. The tool decodes both. Use the form your codebase already uses.',
+        a: 'Numeric references such as &#8212; work in every parser. Named references such as &mdash; are easier to read. Use the form your codebase already uses. The tool decodes both.',
       },
       {
         q: 'Does escaping HTML make my page safe from XSS?',
-        a: 'Escaping is necessary, but it is not enough. It stops text from being read as markup, but a value in a script block, an inline event handler or a URL attribute needs its own escaping for that context.',
+        a: 'Not alone. Escaping stops text from being read as markup, but a value in a script block, an inline event handler or a URL attribute needs its own escaping.',
       },
       {
         q: 'How are emoji and other astral characters handled?',
-        a: 'Each one is treated as a whole code point, never as two UTF-16 halves, so an emoji becomes one numeric reference such as &#128512; and decodes back to the same character.',
+        a: 'As whole code points, so an emoji becomes one numeric reference such as &#128512; and decodes back to the same character.',
       },
     ],
     related: ['url-encoder-decoder', 'base64-encoder-decoder', 'html-to-markdown', 'json-formatter', 'regex-tester'],
@@ -397,23 +385,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does it support 6-field cron with seconds?',
-        a: 'Yes. Five fields are read as minute, hour, day-of-month, month, day-of-week. Six fields put seconds at the front, the convention used by Quartz, Spring and node-cron.',
+        a: 'Yes. Five fields are minute, hour, day-of-month, month and day-of-week. Six fields put seconds first, as Quartz, Spring and node-cron do.',
       },
       {
         q: 'How are day-of-month and day-of-week combined?',
-        a: 'With classic Vixie cron rules: if both are restricted, a run happens when either one matches. The English description says so, because this rule surprises most people.',
+        a: 'With classic Vixie cron rules: if both are restricted, a run happens when either one matches. The English description says so.',
       },
       {
         q: 'Which timezone are the next run times in?',
-        a: 'In the local timezone of your device, which shows next to the list. A real cron daemon uses the server timezone or the CRON_TZ setting, so check that before you rely on the preview for a production schedule.',
+        a: 'In the timezone of your device, shown next to the list. A cron daemon uses the server timezone or the CRON_TZ setting, so compare them before you rely on the preview.',
       },
       {
         q: 'Are @daily and @hourly shortcuts supported?',
-        a: 'Yes. @yearly, @annually, @monthly, @weekly, @daily, @midnight and @hourly expand to their standard five-field forms before parsing.',
+        a: 'Yes: @yearly, @annually, @monthly, @weekly, @daily, @midnight and @hourly.',
       },
       {
         q: 'What syntax is accepted in each field?',
-        a: 'Wildcards (*), lists (1,15), ranges (1-5), steps (*/15 and 0-30/5), three-letter month and day names, and ? treated as * in the day fields. Invalid ranges and out-of-bounds values are reported by field name.',
+        a: 'Wildcards (*), lists (1,15), ranges (1-5), steps (*/15 and 0-30/5), three-letter month and day names, and ? treated as * in the day fields.',
       },
     ],
     related: ['unix-timestamp-converter', 'time-duration-calculator', 'timezone-converter', 'uuid-generator', 'json-formatter'],
@@ -439,23 +427,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How is this different from the text diff checker?',
-        a: 'This one is for source code: line numbers on both sides, split view, whitespace options that understand indentation, and unified patch output for git apply. The text version shows word-level changes in prose.',
+        a: 'This one is for source code: line numbers on both sides, split view, whitespace options and unified patch output for git apply. The text version shows word-level changes in prose.',
       },
       {
         q: 'What algorithm does it use?',
-        a: 'A Myers longest-common-subsequence diff over lines. Git uses the same family of algorithm, so the hunks match what your version control shows.',
+        a: 'A Myers longest-common-subsequence diff over lines, the same family of algorithm that Git uses.',
       },
       {
-        q: 'Can I ignore reformatting noise?',
-        a: 'Yes. You can ignore leading and trailing whitespace, collapse runs of internal whitespace, and ignore case. A re-indent or a lint pass then no longer hides the real change.',
+        q: 'Can I ignore whitespace changes?',
+        a: 'Yes. You can ignore leading and trailing whitespace, collapse runs of whitespace inside a line, and ignore case.',
       },
       {
         q: 'Is the patch output valid for git apply?',
-        a: 'It is a standard unified diff with correct hunk headers and a configurable number of context lines. Set the two file paths in the header fields, and the result applies with git apply or patch -p1.',
-      },
-      {
-        q: 'Are my files uploaded to compare them?',
-        a: 'No. Your browser computes the diff, so you can compare proprietary or unreleased source and it stays on your machine.',
+        a: 'Yes. It is a standard unified diff with a configurable number of context lines. Set the two file paths in the header fields, then use git apply or patch -p1.',
       },
     ],
     related: ['text-diff-checker', 'json-formatter', 'regex-tester', 'base64-encoder-decoder', 'word-counter'],
@@ -481,23 +465,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How big a number can it convert?',
-        a: 'Any size. Conversion uses BigInt, so 256-bit hashes and 64-bit identifiers convert exactly with no floating-point rounding.',
+        a: 'Any size. Conversion uses BigInt, so 256-bit hashes and 64-bit identifiers convert with no rounding.',
       },
       {
         q: 'How does the two’s-complement view work?',
-        a: 'Pick a width of 8, 16, 32 or 64 bits, and the value shows as the machine stores it, with the signed value and the wrapped value if the number does not fit.',
+        a: 'Pick a width of 8, 16, 32 or 64 bits. The value shows as a machine stores it, with the signed value, and the wrapped value if the number does not fit.',
       },
       {
         q: 'Which bitwise operations are available?',
-        a: 'AND, OR, XOR, NOT, left shift, arithmetic right shift and logical right shift. Each runs at the chosen width, and the result shows in every base.',
+        a: 'AND, OR, XOR, NOT, left shift, arithmetic right shift and logical right shift. Each runs at the chosen width.',
       },
       {
         q: 'Can I convert negative or fractional values?',
-        a: 'Negative integers, yes: enter a leading minus sign, and the two’s-complement panel shows the machine representation. Fractional values work for decimal and for power-of-two bases, up to 16 digits after the point.',
+        a: 'Negative integers work: enter a leading minus sign. Fractional values work for decimal and for power-of-two bases, up to 16 digits after the point.',
       },
       {
         q: 'Why is my hex value rejected?',
-        a: 'Each base allows only its own digits: base 2 takes 0 and 1, base 16 takes 0-9 and a-f. The error names the first invalid character and its position. Prefixes such as 0x, 0b and 0o are removed automatically.',
+        a: 'Each base allows only its own digits: base 2 takes 0 and 1, base 16 takes 0-9 and a-f. The error names the first invalid character. Prefixes such as 0x, 0b and 0o are removed for you.',
       },
     ],
     related: ['hash-generator', 'base64-encoder-decoder', 'roman-numeral-converter', 'scientific-calculator', 'uuid-generator', 'data-storage-converter'],

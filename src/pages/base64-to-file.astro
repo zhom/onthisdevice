@@ -6,17 +6,14 @@ import DevEncodeFileBase64 from '@/components/tools/dev/DevEncodeFileBase64.tsx'
 <ToolLayout slug="base64-to-file">
   <DevEncodeFileBase64 client:load mode="decode-file" />
   <Fragment slot="explainer">
-    <h2>Turning a string back into a file</h2>
+    <h2>How to turn Base64 into a file</h2>
     <p>
-      Paste the value, check the detected type, name the file and download it. The decoder accepts
-      raw Base64, a full <code>data:</code> URI, the URL-safe alphabet, and input with line breaks or
-      spaces in it. All of these occur when a value has been through a log, a YAML file or a terminal.
+      Paste the value, check the detected type, name the file and download it. The decoder accepts raw Base64, a full <code>data:</code> URI, the URL-safe alphabet, and input with line breaks or spaces.
     </p>
 
-    <h2>Identifying what you have</h2>
+    <h2>File types it recognizes</h2>
     <p>
-      The file type comes from the decoded bytes, not from a label on the string. Some signatures to
-      recognize:
+      The file type comes from the first decoded bytes.
     </p>
     <div class="overflow-x-auto">
       <table>
@@ -34,46 +31,27 @@ import DevEncodeFileBase64 from '@/components/tools/dev/DevEncodeFileBase64.tsx'
       </table>
     </div>
 
-    <h2>PEM files are a special case</h2>
+    <h2>PEM files</h2>
     <p>
-      A <code>.pem</code> certificate or key is already Base64, wrapped in
-      <code>-----BEGIN…-----</code> lines. To decode one here, remove the header and footer lines and
-      paste only the body. The result is DER (binary ASN.1), which is what
-      <code>openssl x509 -inform der</code> expects. If you want the PEM itself, keep the header; it is
-      already a text file.
+      A <code>.pem</code> certificate or key is Base64 between <code>-----BEGIN…-----</code> lines, and it is already a text file. To get DER (binary ASN.1), which <code>openssl x509 -inform der</code> expects, paste only the body without the header and footer lines.
     </p>
 
-    <h2>When the download will not open</h2>
+    <h2>When the download does not open</h2>
     <ul>
       <li>
-        The string was cut short. Base64 length must divide by four after padding. The usual cause is
-        a partial copy from a terminal that wrapped or a database viewer that truncated the column.
+        The string was cut short. The length of Base64 with padding must divide by four. The usual cause is a partial copy from a terminal, or a database viewer that truncated the column.
       </li>
       <li>
         It is encoded twice. If the decoded bytes are printable Base64, decode them again.
       </li>
       <li>
-        It was JSON-escaped. Sequences such as <code>\/</code> or <code>\n</code> in the value show
-        that it was serialized into a JSON string. Unescape it first.
-      </li>
-      <li>
-        Wrong alphabet. Values from JWTs use <code>-</code> and <code>_</code>. This tool handles them
-        automatically, but other tools may not.
+        It was JSON-escaped. Sequences such as <code>\/</code> or <code>\n</code> show that the value came from a JSON string. Unescape it first.
       </li>
     </ul>
 
-    <h2>A note on decoding things you were sent</h2>
+    <h2>Files from someone else</h2>
     <p>
-      A decoded attachment is a real file that can do real things. Treat a Base64 blob from an email, a
-      support ticket or a webhook like an unexpected download: check the detected type here first, and
-      open it in a place where a mistake does no harm. Decoding is safe; opening may not be.
-    </p>
-
-    <h2>Everything happens in this tab</h2>
-    <p>
-      The bytes are rebuilt with <code>atob</code>, put into a <code>Blob</code> and passed to the
-      download manager of the browser. No request leaves the page, so you can decode a value copied
-      from production.
+      Treat Base64 from an email, a support ticket or a webhook like an unexpected download. Decoding is safe, but opening the file may not be, so check the detected type first.
     </p>
   </Fragment>
 </ToolLayout>

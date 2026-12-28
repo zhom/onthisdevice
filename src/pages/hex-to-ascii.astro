@@ -6,15 +6,12 @@ import DevEncodeRadixText from '@/components/tools/dev/DevEncodeRadixText.tsx'
 <ToolLayout slug="hex-to-ascii">
   <DevEncodeRadixText client:load radix="hex" direction="decode" asciiFlavour />
   <Fragment slot="explainer">
-    <h2>Strictly one byte per character</h2>
+    <h2>How hex converts to ASCII</h2>
     <p>
-      This hex to ASCII converter uses the classic reading by default: each pair of hex digits is one
-      character code from the ASCII table. Textbooks, embedded protocol documentation, CTF puzzles and
-      legacy systems use this reading. The hex-to-text page uses UTF-8 by default, where one character
-      can span up to four bytes.
+      By default, each pair of hex digits is one character code from the ASCII table, as in protocol documentation and older systems. The <a href="/hex-to-text">hex to text</a> page uses UTF-8 by default, where one character can use up to four bytes.
     </p>
 
-    <h2>The ASCII ranges worth memorizing</h2>
+    <h2>ASCII ranges in hex</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -24,48 +21,37 @@ import DevEncodeRadixText from '@/components/tools/dev/DevEncodeRadixText.tsx'
           <tr><td>00–1F</td><td>0–31</td><td>Control codes: 09 tab, 0A line feed, 0D carriage return, 1B escape</td></tr>
           <tr><td>20</td><td>32</td><td>Space</td></tr>
           <tr><td>21–2F</td><td>33–47</td><td>Punctuation: <code>!"#$%&amp;'()*+,-./</code></td></tr>
-          <tr><td>30–39</td><td>48–57</td><td>Digits 0–9 (the digit is the low nibble)</td></tr>
+          <tr><td>30–39</td><td>48–57</td><td>Digits 0–9 (the second hex digit is the digit)</td></tr>
           <tr><td>41–5A</td><td>65–90</td><td>A–Z</td></tr>
-          <tr><td>61–7A</td><td>97–122</td><td>a–z, exactly 0x20 above the capitals</td></tr>
+          <tr><td>61–7A</td><td>97–122</td><td>a–z, 0x20 above the capitals</td></tr>
           <tr><td>7F</td><td>127</td><td>Delete</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      Two patterns come from that layout. The ASCII code of a digit is <code>3</code> followed by the
-      digit, so <code>37</code> is <code>7</code>. Case is a single bit: <code>41</code> is
-      <code>A</code> and <code>61</code> is <code>a</code>. Add or subtract 0x20 to change it.
+      The code of a digit is <code>3</code> followed by the digit, so <code>37</code> is <code>7</code>. Add 0x20 to a capital to get the lowercase letter: <code>41</code> is <code>A</code> and <code>61</code> is <code>a</code>.
     </p>
 
     <h2>Bytes above 7F</h2>
     <p>
-      True ASCII stops at 7F. A higher byte depends on the encoding of the source:
+      ASCII stops at 7F. The meaning of a higher byte depends on the encoding of the source:
     </p>
     <ul>
-      <li>Latin-1 and Windows-1252 use one byte per character: <code>E9</code> is <code>é</code>.</li>
-      <li>In UTF-8, the byte is part of a multi-byte sequence: <code>C3 A9</code> is <code>é</code>.</li>
-      <li>In another code page, the same byte has a different meaning.</li>
-      <li>The data may be binary and not text.</li>
+      <li>In Latin-1 and Windows-1252, <code>E9</code> is <code>é</code>.</li>
+      <li>In UTF-8, <code>C3 A9</code> is <code>é</code>.</li>
     </ul>
     <p>
-      If your decoded output looks like <code>Ã©</code> or <code>â€™</code>, you are reading UTF-8
-      bytes one at a time. Switch the character set.
+      If your output looks like <code>Ã©</code> or <code>â€™</code>, the bytes are UTF-8. Change the character set.
     </p>
 
-    <h2>Working with hex dumps</h2>
+    <h2>Hex dumps</h2>
     <p>
-      A dump from <code>xxd</code>, <code>hexdump -C</code> or Wireshark has three columns: an
-      offset, the hex bytes, and an ASCII rendering with dots for unprintable characters. Only the
-      middle column is data. If you paste the offsets too, they decode as extra characters, and each
-      line of the decoded string starts with wrong characters.
+      A dump from <code>xxd</code>, <code>hexdump -C</code> or Wireshark has an offset, the hex bytes and an ASCII column. Paste only the hex bytes, because the other columns decode as extra characters.
     </p>
 
     <h2>Control characters in the output</h2>
     <p>
-      Bytes below 0x20 have no visible glyph, so a decoded string that has them can look shorter than
-      it is or break across lines. Often you decode to find exactly these: a stray <code>0D</code>, an
-      embedded <code>1B</code> escape sequence, or a <code>00</code> terminator in what should be plain
-      text.
+      Bytes below 0x20 have no visible glyph, so a decoded string can look shorter than it is or break across lines. Examples are <code>0D</code> (carriage return), <code>1B</code> (escape) and <code>00</code> (null).
     </p>
   </Fragment>
 </ToolLayout>

@@ -9,13 +9,13 @@ import CaseConverter from '@/components/tools/text/CaseConverter.tsx'
   <Fragment slot="explainer">
     <h2>How to convert text case</h2>
     <ol>
-      <li>Paste your text, one line or a thousand. The case converter handles each line separately, so a list stays a list.</li>
-      <li>Look at the preview grid: each style shows what your first line becomes.</li>
-      <li>Press Copy on a style to copy the full converted text, or select a style to see the whole result and download it.</li>
-      <li>Use “Use as input” to chain conversions. For example, make everything lowercase first, then apply Title Case for a consistent headline.</li>
+      <li>Paste your text. The converter handles each line separately, so a list stays a list.</li>
+      <li>In the preview grid, each style shows your first line.</li>
+      <li>Press Copy on a style to copy the full converted text, or select a style to see and download the whole result.</li>
+      <li>Press “Use as input” to convert the result again.</li>
     </ol>
 
-    <h2>The thirteen cases, and when each one is right</h2>
+    <h2>The thirteen cases</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -37,53 +37,23 @@ import CaseConverter from '@/components/tools/text/CaseConverter.tsx'
           <tr><td>kebab-case</td><td>user-profile-settings</td><td>URLs, CSS classes, file names</td></tr>
           <tr><td>CONSTANT_CASE</td><td>USER_PROFILE_SETTINGS</td><td>Environment variables, enum members</td></tr>
           <tr><td>dot.case</td><td>user.profile.settings</td><td>Config keys, namespaces, i18n paths</td></tr>
-          <tr><td>aLtErNaTiNg</td><td>uSeR pRoFiLe</td><td>Sarcasm on the internet, nothing else</td></tr>
+          <tr><td>aLtErNaTiNg</td><td>uSeR pRoFiLe</td><td>Sarcastic quotes in memes</td></tr>
           <tr><td>iNVERSE cASE</td><td>uSER pROFILE</td><td>Repairing text typed with Caps Lock on</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>How Title Case is decided</h2>
+    <h2>Title case rules</h2>
     <p>
-      Title case is not “capitalize every word”. The convention of AP, Chicago and most house styles:
-      capitalize the first and last word and all other words, but keep articles (<em>a, an, the</em>),
-      coordinating conjunctions (<em>and, but, or, nor</em>) and short prepositions (<em>at, by, for,
-      in, of, on, to, with</em>) lowercase in the middle. This converter follows that rule. It always
-      capitalizes the word after a colon, dash or question mark, capitalizes both halves of a
-      hyphenated compound, and keeps all-caps acronyms such as NASA, API or PDF as you typed them.
+      Title case capitalizes the first and last word and all other words, except articles (a, an, the), coordinating conjunctions (and, but, or, nor) and short prepositions (at, by, for, in, of, on, to, with) in the middle. This converter also capitalizes the word after a colon, dash or question mark and both halves of a hyphenated compound, and keeps acronyms such as NASA, API or PDF.
     </p>
     <p>
-      Sentence case is the opposite approach and is now the norm in software: capitalize only the
-      first word and proper nouns. It is easier to read at small sizes and easier to translate, and the
-      design systems of Apple, Google and GOV.UK all specify it. The converter makes all text lowercase,
-      capitalizes the first letter after each sentence-ending punctuation mark or line break, and
-      restores the pronoun “I”.
+      Sentence case capitalizes only the first word and proper nouns. The converter makes all text lowercase, then capitalizes the first letter of each sentence and line and the pronoun “I”. Proper nouns need a manual check.
     </p>
 
-    <h2>Identifier cases and how words are detected</h2>
+    <h2>How identifiers are split into words</h2>
     <p>
-      To convert to camelCase or snake_case, the text must first be split into words. The splitter
-      breaks on spaces, hyphens, underscores and dots. It breaks between a lowercase letter and a
-      capital after it (<code>userName</code> → <code>user name</code>), handles runs of capitals
-      before a word (<code>HTTPResponse</code> → <code>http response</code>), and separates letters
-      from digits (<code>address2</code> → <code>address 2</code>). You can paste an identifier in any
-      convention and convert it to any other.
-    </p>
-
-    <h2>Practical uses</h2>
-    <ul>
-      <li>Fixing accidental Caps Lock: one click of iNVERSE cASE restores a whole paragraph.</li>
-      <li>Renaming code across conventions: paste a column of field names and get the snake_case or camelCase versions at once.</li>
-      <li>Cleaning imported data: spreadsheet exports full of SHOUTING NAMES get correct capitals.</li>
-      <li>Headline consistency: apply the same title rules across a whole content calendar.</li>
-      <li>Environment variables: turn a settings list into CONSTANT_CASE keys for a <code>.env</code> file.</li>
-    </ul>
-
-    <h2>Nothing leaves your browser</h2>
-    <p>
-      The conversion runs locally, so internal field names, unreleased headlines and customer data are
-      not uploaded. Large inputs are processed in chunks, and the interface stays responsive between
-      them, so a file of several megabytes converts without freezing the tab.
+      The converter splits at spaces, hyphens, underscores and dots, between a lowercase letter and a capital (<code>userName</code> → <code>user name</code>), after a run of capitals (<code>HTTPResponse</code> → <code>http response</code>), and between letters and digits (<code>address2</code> → <code>address 2</code>). So you can paste an identifier in any convention.
     </p>
   </Fragment>
 </ToolLayout>

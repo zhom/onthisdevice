@@ -8,18 +8,15 @@ import Base64EncoderDecoder from '@/components/tools/dev/Base64EncoderDecoder.ts
   <Fragment slot="explainer">
     <h2>How to encode and decode Base64</h2>
     <ol>
-      <li><strong>Text</strong> tab: paste text and choose Encode, or paste Base64 and choose Decode. The result appears immediately in the second pane.</li>
-      <li><strong>File → Base64</strong>: drop a file to get its Base64 form, or turn on the switch to get a complete <code>data:</code> URI with the correct MIME type.</li>
-      <li><strong>Base64 → File</strong>: paste raw Base64 or a data URI, confirm the detected file type, and download the rebuilt file.</li>
-      <li>Use the URL-safe switch when the value goes inside a URL, and the wrap switch when a protocol requires 76-character lines.</li>
+      <li>For text, open the Text tab and choose Encode or Decode.</li>
+      <li>For a file, open <strong>File → Base64</strong> and drop it in. Turn on the switch for a complete <code>data:</code> URI with the MIME type.</li>
+      <li>To rebuild a file, open <strong>Base64 → File</strong>, paste raw Base64 or a data URI, check the detected file type and download it.</li>
+      <li>Use the URL-safe switch when the value goes inside a URL, and the wrap switch when a protocol needs 76-character lines.</li>
     </ol>
 
-    <h2>What Base64 actually does</h2>
+    <h2>How Base64 works</h2>
     <p>
-      Base64 takes three bytes (24 bits) and writes them as four characters from a 64-symbol alphabet,
-      each with 6 bits. For this reason, the output is always about 133% of the input size, and the
-      length is a multiple of four after padding. When the input length does not divide by three, the
-      encoder adds one or two <code>=</code> characters, so the decoder knows how many bytes to discard.
+      Base64 writes three bytes (24 bits) as four characters from a 64-symbol alphabet, so the output is about 133% of the input size. When the input length does not divide by three, the encoder adds one or two <code>=</code> characters to make the length a multiple of four.
     </p>
     <div class="overflow-x-auto">
     <table>
@@ -34,13 +31,9 @@ import Base64EncoderDecoder from '@/components/tools/dev/Base64EncoderDecoder.ts
     </table>
     </div>
 
-    <h2>Why other tools break on accents and emoji</h2>
+    <h2>Accents and emoji</h2>
     <p>
-      The browser function <code>btoa()</code> accepts only characters with a code point below 256,
-      because it was made for binary strings, not Unicode text. <code>café</code> makes it throw an
-      error, and a badly converted string comes back as mojibake. This tool converts your text to UTF-8
-      bytes with <code>TextEncoder</code> before encoding, and decodes with a strict UTF-8 decoder, so
-      <code>café</code>, <code>日本語</code> and 👋 all round-trip byte for byte.
+      The browser function <code>btoa()</code> accepts only characters with a code point below 256, so <code>日本語</code> gives an error. This tool converts text to UTF-8 bytes before encoding and decodes with a strict UTF-8 decoder, so accents and emoji come back unchanged.
     </p>
 
     <h2>Standard versus URL-safe alphabet</h2>
@@ -56,34 +49,18 @@ import Base64EncoderDecoder from '@/components/tools/dev/Base64EncoderDecoder.ts
     </table>
     </div>
     <p>
-      The decoder accepts both alphabets, with or without padding, and ignores line breaks. You can
-      paste a value from a log line or a config file without cleanup.
+      The decoder accepts both alphabets, with or without padding, and ignores line breaks.
     </p>
 
     <h2>Data URIs for CSS and HTML</h2>
     <p>
-      A data URI puts a file directly in a document: <code>data:image/svg+xml;base64,PHN2Zy…</code>. It
-      removes a network request, which helps for very small assets such as an inline SVG icon, a
-      1-pixel spacer, or a font subset used above the fold. For large files it is a bad trade: the
-      payload cannot be cached separately, compresses less well than the raw binary, and delays the
-      stylesheet or HTML that contains it.
+      A data URI puts a file directly in a document: <code>data:image/svg+xml;base64,PHN2Zy…</code>. It removes a network request, which helps for very small assets such as an SVG icon. A large file is slower this way: the browser cannot cache it separately, it compresses less well, and it delays the stylesheet or HTML that contains it.
     </p>
-    <p>As a guide, inline files below about 2 KB, link larger files, and always measure.</p>
+    <p>As a guide, inline files below about 2 KB and link larger files.</p>
 
     <h2>Base64 is not encryption</h2>
     <p>
-      Security reviews find this often. Base64 is a transport encoding with a published, reversible
-      alphabet, and anyone can decode it, for example on this page. A password, API key or session
-      token stored as Base64 is stored in plain text. For confidentiality, encrypt first, then
-      Base64-encode the ciphertext if the transport requires text.
-    </p>
-
-    <h2>Everything stays on your device</h2>
-    <p>
-      Files are read with the browser <code>File</code> API and processed in chunks, so inputs of
-      several megabytes do not freeze the tab. Nothing is uploaded, so encoding an internal certificate,
-      a signed document or a private key here is as safe as running <code>base64</code> in your own
-      terminal.
+      Anyone can decode Base64, so a password, API key or session token stored as Base64 is stored in plain text. For confidentiality, encrypt first, then Base64-encode the ciphertext if the transport needs text.
     </p>
   </Fragment>
 </ToolLayout>

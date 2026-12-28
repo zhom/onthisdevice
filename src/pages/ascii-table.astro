@@ -6,28 +6,25 @@ import DevFormatReference from '@/components/tools/dev/DevFormatReference.tsx'
 <ToolLayout slug="ascii-table">
   <DevFormatReference client:load dataset="ascii" />
   <Fragment slot="explainer">
-    <h2>The structure of the table</h2>
+    <h2>How the table is built</h2>
     <p>
-      ASCII is a 7-bit code with 128 positions, standardized in 1963 and almost unchanged since. It
-      divides into four blocks of 32, and the boundaries make common operations single bit flips.
+      ASCII is a 7-bit code with 128 positions, standardized in 1963. It has four blocks of 32.
     </p>
     <ul>
-      <li>0–31 plus 127: control characters. They are not printable; they give instructions to a device.</li>
+      <li>0–31, plus 127: control characters, which give instructions to a device and do not print.</li>
       <li>32–63: space, punctuation and the digits.</li>
-      <li>64–95: <code>@</code>, the uppercase letters, and five brackets.</li>
-      <li>96–126: backtick, the lowercase letters, and the braces.</li>
+      <li>64–95: <code>@</code>, the uppercase letters and five symbols.</li>
+      <li>96–126: backtick, the lowercase letters and four symbols.</li>
     </ul>
     <p>
-      Two results of that layout are still in daily use. Uppercase and lowercase differ by exactly one
-      bit (0x20), so case conversion is <code>c ^ 32</code>. The numeric value of a digit is its code
-      minus 48, so <code>c - '0'</code> parses a digit in C.
+      Uppercase and lowercase letters differ by one bit (0x20), so <code>c ^ 32</code> changes the case. The value of a digit is its code minus 48, so <code>c - '0'</code> reads a digit in C.
     </p>
 
-    <h2>Control characters that still matter</h2>
+    <h2>Control characters still in use</h2>
     <table>
-      <thead><tr><th>Dec</th><th>Name</th><th>Escape</th><th>Still used for</th></tr></thead>
+      <thead><tr><th>Dec</th><th>Name</th><th>Escape</th><th>Used for</th></tr></thead>
       <tbody>
-        <tr><td>0</td><td>NUL</td><td><code>\0</code></td><td>Terminating C strings; a null byte in input is a classic injection vector</td></tr>
+        <tr><td>0</td><td>NUL</td><td><code>\0</code></td><td>End of a C string</td></tr>
         <tr><td>7</td><td>BEL</td><td><code>\a</code></td><td>The terminal beep, and the terminator of some OSC escape sequences</td></tr>
         <tr><td>8</td><td>BS</td><td><code>\b</code></td><td>Backspace</td></tr>
         <tr><td>9</td><td>HT</td><td><code>\t</code></td><td>Tab: the delimiter in TSV, and in Makefiles</td></tr>
@@ -40,42 +37,25 @@ import DevFormatReference from '@/components/tools/dev/DevFormatReference.tsx'
       </tbody>
     </table>
     <p>
-      Holding Ctrl clears the top two bits, so Ctrl+A is 1, Ctrl+C is 3 and Ctrl+[ is 27. For this
-      reason, Escape and Ctrl+[ are the same keystroke in vim.
+      Holding Ctrl clears the top two bits, so Ctrl+A is 1, Ctrl+C is 3 and Ctrl+[ is 27. In vim, Escape and Ctrl+[ are therefore the same key.
     </p>
 
-    <h2>CR, LF and the line-ending problem</h2>
+    <h2>CR and LF line endings</h2>
     <p>
-      Unix and macOS end a line with LF alone. Windows uses CRLF, from teletypes where the carriage
-      returned and then the paper advanced. HTTP headers, SMTP and most internet protocols specify
-      CRLF.
+      Unix and macOS end a line with LF. Windows uses CRLF, and so do HTTP headers, SMTP and most internet protocols.
     </p>
     <p>
-      The symptoms are easy to recognize: a stray <code>^M</code> at the end of each line in a diff, a
-      shell script that fails with &ldquo;bad interpreter&rdquo; because the shebang line ends in CR,
-      and a comparison that fails between two strings that look identical. Configure git&rsquo;s
-      <code>core.autocrlf</code> or add a <code>.gitattributes</code> file to stop the problem.
+      Wrong line endings show as <code>^M</code> at the end of each line in a diff, a shell script that fails with &ldquo;bad interpreter&rdquo;, or two strings that look identical and do not match. In git, set <code>core.autocrlf</code> or add a <code>.gitattributes</code> file.
     </p>
 
-    <h2>Above 127: where mojibake comes from</h2>
+    <h2>Codes above 127</h2>
     <p>
-      ASCII stops at 127. Codes above that belong to other standards, and the two main ones disagree in
-      the range people often paste from.
-    </p>
-    <p>
-      ISO-8859-1 (Latin-1) leaves 128–159 as a second block of unused control codes. Windows-1252 fills
-      that block with typographic characters: curly quotes, the em dash, the ellipsis, the euro sign.
-      When a document with those characters is declared as Latin-1 or UTF-8 and decoded as the other,
-      you get the familiar corruption: a curly quote becomes <code>â€œ</code> and an em dash becomes
-      <code>â€”</code>. The table above marks the 128–159 rows, so you can see the source.
+      ASCII stops at 127. ISO-8859-1 (Latin-1) has unused control codes at 128–159. Windows-1252 has curly quotes, the em dash, the ellipsis and the euro sign there. When UTF-8 text is decoded as Windows-1252, a curly quote becomes <code>â€œ</code> and an em dash becomes <code>â€”</code>. The table marks the 128–159 rows.
     </p>
 
     <h2>ASCII and UTF-8</h2>
     <p>
-      In UTF-8, each ASCII byte encodes itself: a file with only characters 0–127 is valid ASCII and
-      valid UTF-8 at the same time. Characters above 127 use two to four bytes, each with the high bit
-      set, so an ASCII parser that reads UTF-8 never mistakes a continuation byte for a delimiter. This
-      backwards compatibility is the reason UTF-8 replaced the other encodings.
+      Each ASCII byte is the same in UTF-8, so a file with only characters 0–127 is valid in both. Characters above 127 use two to four bytes, each with the high bit set, so a parser never confuses them with an ASCII delimiter.
     </p>
 
     <h2>Converting in code</h2>
@@ -86,9 +66,7 @@ Python:      ord("A")   chr(65)
 Go:          rune('A')  string(rune(65))
 Shell:       printf '%d' "'A"   printf '\x41'</code></pre>
     <p>
-      In JavaScript, use <code>codePointAt</code> and <code>fromCodePoint</code>, not the
-      <code>charCode</code> pair. The older functions work on UTF-16 code units, so they return half of
-      a surrogate pair for emoji and other characters above U+FFFF.
+      In JavaScript, use <code>codePointAt</code> and <code>fromCodePoint</code>. The older <code>charCode</code> functions work on UTF-16 code units and return half of a surrogate pair for emoji and other characters above U+FFFF.
     </p>
   </Fragment>
 </ToolLayout>

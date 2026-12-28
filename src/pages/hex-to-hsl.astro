@@ -10,7 +10,7 @@ import DevFormatColor from '@/components/tools/dev/DevFormatColor.tsx'
     <ul>
       <li>Hue is a position on the color wheel in degrees: 0 red, 60 yellow, 120 green, 180 cyan, 240 blue, 300 magenta, then back to 360.</li>
       <li>Saturation is the distance of the color from gray: 0% is gray and 100% is fully vivid at that lightness.</li>
-      <li>Lightness runs from 0% (black) to 100% (white), and 50% is the pure hue. This axis makes HSL useful, and people often confuse it with brightness.</li>
+      <li>Lightness runs from 0% (black) to 100% (white), and 50% is the pure hue.</li>
     </ul>
 
     <h2>The conversion</h2>
@@ -23,15 +23,12 @@ import DevFormatColor from '@/components/tools/dev/DevFormatColor.tsx'
 
   hsl(220.9, 83.3%, 53.3%)</code></pre>
     <p>
-      The hue formula has three branches, one for each channel that can be the maximum. The one shown is
-      the blue-max case. The page computes all values in full precision and rounds only for display, so
-      hex → HSL → hex returns the original byte.
+      The hue formula has one branch for each channel that can be the maximum. The example shows the one for blue. The page rounds only for display.
     </p>
 
     <h2>Building a tint and shade scale</h2>
     <p>
-      This is the main reason to convert HEX to HSL. Keep the hue and saturation and change lightness in
-      even steps. You get a coherent scale in one pass, without guessing hex codes.
+      Keep the hue and saturation and change the lightness in even steps.
     </p>
     <table>
       <thead><tr><th>Step</th><th>HSL</th><th>Typical use</th></tr></thead>
@@ -45,26 +42,20 @@ import DevFormatColor from '@/components/tools/dev/DevFormatColor.tsx'
       </tbody>
     </table>
     <p>
-      Reduce saturation slightly at both ends. At very high lightness a fully saturated hue looks chalky,
-      and at very low lightness it looks muddy. With saturation 10–20 points lower at the ends, the scale
-      looks like one family.
+      Lower the saturation by 10–20 points at both ends, because very light and very dark steps can look chalky or muddy at full saturation.
     </p>
 
-    <h2>Harmony from the hue number</h2>
+    <h2>Color harmonies</h2>
     <ul>
       <li>For a complementary color, add 180 to the hue.</li>
       <li>For analogous colors, use ±20 to ±40, for a low-contrast, related palette.</li>
       <li>For a triadic palette, use ±120.</li>
-      <li>For split complementary, use 180 ± 30. This is usually easier to use than a straight complement.</li>
+      <li>For split complementary, use 180 ± 30.</li>
     </ul>
 
-    <h2>HSL is not perceptually uniform</h2>
+    <h2>HSL lightness and brightness</h2>
     <p>
-      Two colors with the same HSL lightness can look very different in brightness:
-      <code>hsl(60, 100%, 50%)</code> (yellow) is visibly lighter than <code>hsl(240, 100%, 50%)</code>
-      (blue), because human vision is much more sensitive to green than to blue. So a scale that changes
-      only L does not have even perceived steps across different hues, and equal L does not mean equal
-      contrast. When that matters, use Oklch. HSL is still practical for one hue family.
+      Two colors with the same HSL lightness can look very different: <code>hsl(60, 100%, 50%)</code> (yellow) looks much lighter than <code>hsl(240, 100%, 50%)</code> (blue). Equal L also does not mean equal contrast. To match brightness across hues, use OKLCH.
     </p>
   </Fragment>
 </ToolLayout>

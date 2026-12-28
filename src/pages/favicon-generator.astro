@@ -10,15 +10,13 @@ import FaviconGenerator from '@/components/tools/generators/FaviconGenerator.tsx
     <h2>How to generate a favicon pack</h2>
     <ol>
       <li>Drop in a square image. An SVG or a PNG of 512 px or more gives the best results.</li>
-      <li>Add a background color if your logo is transparent. iOS paints transparency black on the home screen, so a solid background is usually better.</li>
-      <li>Add a little padding if the mark is dense; about 10% keeps a wordmark from touching the edges.</li>
-      <li>Check the real-size previews. If the 16 px version is a smudge, the mark has too much detail for a browser tab.</li>
+      <li>Add a background color if your logo is transparent, because iOS shows transparency as black on the home screen.</li>
+      <li>Add a little padding, about 10%, if the logo touches the edges.</li>
+      <li>Check the previews at real size. If the 16 px version is a smudge, the logo has too much detail.</li>
       <li>Download the ZIP, unpack it into your site root, and paste the HTML snippet into your <code>&lt;head&gt;</code>.</li>
     </ol>
     <p>
-      The favicon generator renders each image from a 1024 px master by repeated halving, not one large
-      downscale, which keeps the 16 and 32 px versions readable. All work happens in this tab, and your logo
-      is not uploaded.
+      The generator makes the small sizes from a 1024 px master by repeated halving, which keeps the 16 and 32 px versions readable.
     </p>
 
     <h2>What each file is for</h2>
@@ -26,9 +24,7 @@ import FaviconGenerator from '@/components/tools/generators/FaviconGenerator.tsx
       <table>
         <thead>
           <tr>
-            <th>File</th>
-            <th>Size</th>
-            <th>Consumed by</th>
+            <th>File</th> <th>Size</th> <th>Used by</th>
           </tr>
         </thead>
         <tbody>
@@ -48,9 +44,7 @@ import FaviconGenerator from '@/components/tools/generators/FaviconGenerator.tsx
 
     <h2>The HTML you need</h2>
     <p>
-      Five links and one meta tag cover all current browsers and platforms. The many
-      <code>msapplication-*</code> tags and Apple size variants that older generators write have not been
-      necessary for years.
+      These five links and one meta tag cover all current browsers and platforms.
     </p>
     <pre><code>&lt;link rel="icon" href="/favicon.ico" sizes="any"&gt;
 &lt;link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"&gt;
@@ -59,44 +53,28 @@ import FaviconGenerator from '@/components/tools/generators/FaviconGenerator.tsx
 &lt;link rel="manifest" href="/site.webmanifest"&gt;
 &lt;meta name="theme-color" content="#0f172a"&gt;</code></pre>
     <p>
-      If you also have an SVG favicon, add
-      <code>&lt;link rel="icon" type="image/svg+xml" href="/favicon.svg"&gt;</code> before the PNG lines.
-      Browsers that support SVG use the vector; the others use the PNGs.
+      If you also have an SVG favicon, add <code>&lt;link rel="icon" type="image/svg+xml" href="/favicon.svg"&gt;</code> before the PNG lines. Browsers that do not support it use the PNGs.
     </p>
 
     <h2>Inside an .ico file</h2>
     <p>
-      ICO is a container, not an image format. It starts with a six-byte ICONDIR header (two reserved bytes,
-      a type field of 1 for icons, and a count), followed by one sixteen-byte directory entry per image. Each
-      entry records the width and height as single bytes (0 means 256), the color depth, the payload length
-      and the byte offset where the payload starts. The payloads follow, one after another.
-    </p>
-    <p>
-      Originally each payload was a headerless BMP with an awkward AND mask for transparency. Since Windows
-      Vista, the payload can be a complete PNG file, which is smaller and has real alpha. This tool writes PNG
-      payloads at 16, 32 and 48 pixels, and all browsers and supported Windows versions read them. The tool
-      builds the whole container in JavaScript in this tab, with no server-side image processing.
+      An ICO file is a container for several images. This tool writes PNG images at 16, 32 and 48 pixels into it. All browsers read them, and so does Windows since Vista.
     </p>
 
-    <h2>Designing a mark that survives 16 pixels</h2>
+    <h2>How to design for 16 pixels</h2>
     <p>
-      A favicon is 16 device pixels on a standard display. That is enough for one bold shape or one letter,
-      and nothing else. Some rules:
+      A browser tab shows 16 pixels on a standard display, enough for one bold shape or one letter.
     </p>
     <ul>
-      <li>Drop the wordmark. Use the symbol, or one initial. Text of more than about four characters is illegible at 16 px.</li>
-      <li>Make the strokes thicker. A hairline that looks elegant at 512 px disappears at 16.</li>
-      <li>Increase the contrast. Subtle tonal differences merge into one gray when the image is a few pixels.</li>
-      <li>Test on both themes. A dark navy mark disappears against dark browser chrome. If yours does, add a second SVG favicon with a <code>prefers-color-scheme</code> media query in it.</li>
-      <li>Keep the silhouette distinctive. At tab size, people recognize shape and color, never detail.</li>
+      <li>Leave out the name. Use the symbol or one initial.</li>
+      <li>Make thin strokes thicker.</li>
+      <li>Increase the contrast, because similar tones merge into one gray.</li>
+      <li>Test on a light and a dark browser theme. If a dark logo disappears, add an SVG favicon with a <code>prefers-color-scheme</code> media query.</li>
     </ul>
 
-    <h2>Why your new favicon is not showing</h2>
+    <h2>If the new favicon does not show</h2>
     <p>
-      Browsers cache favicons more aggressively than almost any other file, often in a cache separate from the
-      normal page cache. The causes, most likely first: your browser keeps the old one (open the icon URL
-      directly and hard-reload it), a CDN keeps it (purge the path), or a service worker serves an old copy. A
-      query string such as <code>/favicon.ico?v=2</code> in the link tags fixes all layers at once.
+      Browsers cache favicons for a long time. Open the icon URL directly and hard-reload it. If a CDN or a service worker keeps an old copy, purge it there. A query string in the link tags, such as <code>/favicon.ico?v=2</code>, avoids all these caches.
     </p>
   </Fragment>
 </ToolLayout>

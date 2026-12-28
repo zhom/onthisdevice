@@ -6,46 +6,38 @@ import DevEncodeHash from '@/components/tools/security/DevEncodeHash.tsx'
 <ToolLayout slug="hmac-generator">
   <DevEncodeHash client:load algorithm="HMAC" />
   <Fragment slot="explainer">
-    <h2>What HMAC adds to a hash</h2>
+    <h2>How HMAC works</h2>
     <p>
-      A plain hash does not prove who made it, because anyone can compute one. An HMAC generator mixes a
-      shared secret into the hash in a specific nested construction:
+      Anyone can compute a plain hash, so it does not prove who made it. HMAC mixes a shared secret into the hash:
     </p>
     <pre><code>HMAC(K, m) = H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ m))</code></pre>
     <p>
-      The two padded copies of the key make it secure: the construction is provably resistant to
-      length-extension attacks. So use HMAC, and do not hash a secret and a message together.
+      The nested form resists length-extension attacks, which work against a plain hash of a secret and a message together.
     </p>
 
-    <h2>Debugging a webhook signature</h2>
+    <h2>If a webhook signature does not match</h2>
     <p>
-      When a provider says your signature does not match, the cause is almost always one of these, most
-      likely first:
+      Check these causes:
     </p>
     <ol>
       <li>
-        The body is not the raw body. Your framework parsed the JSON and serialized it again, with a
-        different key order or whitespace. Capture the bytes before any parsing.
+        The body is not the raw body. Your framework parsed the JSON and wrote it again with a different key order or whitespace. Capture the bytes before any parsing.
       </li>
       <li>
-        A prefix is missing. Stripe signs <code>timestamp + "." + payload</code>. GitHub signs the body
-        alone but puts <code>sha256=</code> before the header value. Read the exact construction in the
-        provider's docs.
+        A prefix is missing. Stripe signs <code>timestamp + "." + payload</code>. GitHub signs the body alone but puts <code>sha256=</code> before the header value.
       </li>
       <li>
-        The key format is wrong. A secret that looks like hex can be meant as UTF-8 text, or the
-        reverse. Try all three formats in the selector above and see which gives the expected signature.
+        The key format is wrong. A secret that looks like hex can be meant as UTF-8 text, or the reverse. Try all three formats in the selector above.
       </li>
       <li>
-        The output encoding is different. Some providers send hex, others Base64. The values look
-        different but can be the same bytes.
+        The output encoding is different. Hex and Base64 look different but can be the same bytes.
       </li>
       <li>
-        A trailing newline. One extra byte changes the whole code.
+        The body has an extra trailing newline.
       </li>
     </ol>
 
-    <h2>Common provider constructions</h2>
+    <h2>Webhook signatures by provider</h2>
     <div class="overflow-x-auto">
       <table>
         <thead>
@@ -61,35 +53,22 @@ import DevEncodeHash from '@/components/tools/security/DevEncodeHash.tsx'
       </table>
     </div>
     <p>
-      Always check the provider's current documentation. These constructions change, and the bugs are
-      in the details.
+      Check the provider's current documentation, because these constructions change.
     </p>
 
     <h2>Comparing signatures safely</h2>
     <p>
-      In production code, never compare with <code>==</code>. A byte-by-byte comparison returns early
-      on the first mismatch. Over enough requests the timing difference is measurable, and an attacker
-      can recover a valid signature one byte at a time. Use your platform's constant-time
-      comparison: <code>hmac.compare_digest</code> in Python,
-      <code>crypto.timingSafeEqual</code> in Node, <code>hash_equals</code> in PHP.
-    </p>
-    <p>
-      The comparison on this page is a debugging aid, so a plain equality check is fine here.
+      In production code, do not compare with <code>==</code>. It stops at the first different byte, and an attacker can measure the time to recover a valid signature. Use a constant-time comparison: <code>hmac.compare_digest</code> in Python, <code>crypto.timingSafeEqual</code> in Node, <code>hash_equals</code> in PHP.
     </p>
 
-    <h2>Also verify the timestamp</h2>
+    <h2>Verify the timestamp</h2>
     <p>
-      A valid signature does not make a request fresh. Without a timestamp check, an attacker who
-      captured one webhook can replay it forever. Reject requests older than a few minutes, and put the
-      timestamp in the signed value so nobody can change it. That is why Stripe and Slack sign it with
-      the body.
+      A valid signature does not show that a request is new. An attacker who captured one webhook can send it again, so reject requests older than a few minutes. Stripe and Slack sign the timestamp with the body, so nobody can change it.
     </p>
 
-    <h2>Pasting a production secret</h2>
+    <h2>Production secrets</h2>
     <p>
-      The secret stays in this tab: WebCrypto runs locally, and the page cannot make a network request.
-      Use a test key if you have one, because a screenshot tool or a person behind you can see the
-      screen.
+      Use a test key if you have one. The secret stays in this tab, but a screen recorder or a person behind you can see it.
     </p>
   </Fragment>
 </ToolLayout>

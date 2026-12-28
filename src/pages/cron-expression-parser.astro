@@ -9,15 +9,14 @@ import CronExpressionParser from '@/components/tools/dev/CronExpressionParser.ts
     <h2>How to read and build a cron expression</h2>
     <ol>
       <li>Type an expression, or start from a preset and adjust it.</li>
-      <li>Each field also has its own box, so you can change only the hour without counting positions.</li>
-      <li>The plain-English sentence updates as you type, and each error names the wrong field and the reason.</li>
-      <li>Check the next ten run times before you deploy the schedule. The description and the real behavior can differ in ways that are easy to miss.</li>
+      <li>To change one part, edit its own box.</li>
+      <li>The English sentence updates as you type, and each error names the wrong field.</li>
+      <li>Check the next ten run times before you deploy the schedule.</li>
     </ol>
 
     <h2>The fields</h2>
     <p>
-      Standard crontab uses five fields. Quartz, the Spring scheduler and node-cron accept six, with
-      seconds first. This cron expression parser detects the format from the number of fields.
+      Standard crontab uses five fields. Quartz, the Spring scheduler and node-cron accept six, with seconds first. The parser detects the format from the number of fields.
     </p>
     <div class="overflow-x-auto">
     <table>
@@ -53,17 +52,12 @@ import CronExpressionParser from '@/components/tools/dev/CronExpressionParser.ts
     </table>
     </div>
 
-    <h2>The day-of-month and day-of-week trap</h2>
+    <h2>Day of month and day of week together</h2>
     <p>
-      Almost everyone gets this rule wrong once. When both the day-of-month and the day-of-week field are
-      restricted, classic Vixie cron runs the job when <strong>either</strong> matches, not when both
-      match. So <code>0 0 1 * MON</code> runs on the first of each month and also on each Monday: about
-      five times a month, not once.
+      When both day fields are restricted, classic Vixie cron runs the job when <strong>either</strong> matches. So <code>0 0 1 * MON</code> runs on the first of each month and also on each Monday, about five times a month.
     </p>
     <p>
-      For an "and", restrict only one field in cron and check the other in your job:
-      <code>0 0 1-7 * *</code> plus an "is it Monday?" test at the top of the script gives "the first
-      Monday of the month".
+      To need both, restrict one field in cron and check the other in your job: <code>0 0 1-7 * *</code> plus a test for Monday at the top of the script runs on the first Monday of the month.
     </p>
 
     <h2>Shortcut keywords</h2>
@@ -82,32 +76,22 @@ import CronExpressionParser from '@/components/tools/dev/CronExpressionParser.ts
     </table>
     </div>
 
-    <h2>Steps do not mean "every N from now"</h2>
+    <h2>Steps that do not divide evenly</h2>
     <p>
-      <code>*/20</code> in the hour field means hours 0 and 20, then it stops, because 40 is out of
-      range. It does not mean "every 20 hours". A step that does not divide the field range evenly gives
-      an uneven gap at the wrap-around: <code>*/45</code> in the minute field runs at :00 and :45, then
-      15 minutes later at :00. For a regular interval that does not divide 60, use a scheduler with
-      interval support.
+      <code>*/20</code> in the hour field means hours 0 and 20, so the gaps are 20 and 4 hours. <code>*/45</code> in the minute field runs at :00 and :45, then 15 minutes later at :00. For a regular interval that does not divide 60, use a scheduler with interval support.
     </p>
 
     <h2>Timezones and DST</h2>
     <p>
-      The run times here are calculated in the timezone of your device, shown above the table. A cron
-      daemon uses the system timezone, or the value of <code>CRON_TZ</code> if the crontab sets one.
-      Container images are often UTC, which usually explains a job that runs "an hour early".
+      The run times here use the timezone of your device, shown above the table. A cron daemon uses the system timezone, or <code>CRON_TZ</code> if the crontab sets it. Container images often use UTC, which can explain a job that runs an hour early.
     </p>
     <p>
-      Take care with jobs scheduled between 01:00 and 03:00 local time: on the spring-forward day that
-      hour does not exist, and on the autumn day it happens twice. Cron implementations handle this in
-      different ways. Schedule such jobs in UTC to avoid the problem.
+      Take care with jobs between 01:00 and 03:00 local time. When clocks go forward that hour does not exist, and when they go back it happens twice. Cron implementations handle this in different ways, so schedule such jobs in UTC.
     </p>
 
-    <h2>What this parser does not support</h2>
+    <h2>Syntax that is not supported</h2>
     <p>
-      The Quartz extensions <code>L</code> (last), <code>W</code> (nearest weekday) and <code>#</code>
-      (nth weekday of the month) are rejected with a clear message, because their meaning differs
-      between implementations. The full POSIX and Vixie grammar is supported.
+      The Quartz extensions <code>L</code> (last), <code>W</code> (nearest weekday) and <code>#</code> (nth weekday of the month) give an error, because their meaning differs between implementations.
     </p>
   </Fragment>
 </ToolLayout>

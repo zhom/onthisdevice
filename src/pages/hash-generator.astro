@@ -8,24 +8,18 @@ import HashGenerator from '@/components/tools/dev/HashGenerator.tsx'
   <Fragment slot="explainer">
     <h2>How to generate a checksum</h2>
     <ol>
-      <li>For <strong>Text</strong>, type or paste, and all five digests appear. The tool hashes the exact UTF-8 bytes in the box and adds no trailing newline.</li>
-      <li>For <strong>File</strong>, drop a file, tick the algorithms you need, and press <strong>Compute</strong>. The tool reads files in 4 MB slices with a progress bar, so a multi-gigabyte image is fine.</li>
-      <li>Paste the publisher's checksum into the compare box. The tool flags the matching row, and a badge shows if anything matched.</li>
-      <li>Switch to uppercase output if you are comparing against a value from a Windows tool or a certificate viewer.</li>
+      <li>For text, type or paste, and all five digests appear. The tool hashes the UTF-8 bytes in the box and adds no trailing newline.</li>
+      <li>For a file, drop it in, tick the algorithms you need, and press Compute.</li>
+      <li>Paste the publisher's checksum into the compare box. The matching row is marked.</li>
+      <li>Switch to uppercase to compare with a value from a Windows tool or a certificate viewer.</li>
     </ol>
 
     <h2>Verifying a download</h2>
     <p>
-      A checksum next to a download lets you prove that the bytes you received are the bytes the publisher
-      shipped, and that no mirror corrupted them and no proxy changed them. A website that uploads your file
-      for this check defeats the purpose: you trust an unknown third party with the file and with the result.
-      This hash generator keeps the file on your machine, so the check is as trustworthy as
-      <code>sha256sum</code> run locally.
+      A matching checksum shows that you received the same bytes the publisher hashed, with no corruption on the way.
     </p>
     <p>
-      A checksum alone cannot prove the identity of the publisher. If an attacker controls the download page,
-      they also control the checksum on it. For that you need a signature (GPG, Sigstore, code signing) with a
-      key you got separately.
+      A checksum does not prove who the publisher is. An attacker who controls the download page also controls the checksum on it. For that you need a signature (GPG, Sigstore, code signing) with a key you got separately.
     </p>
 
     <h2>Choosing an algorithm</h2>
@@ -44,32 +38,20 @@ import HashGenerator from '@/components/tools/dev/HashGenerator.tsx'
     </table>
     </div>
     <p>
-      "Broken" means an attacker can make two different inputs with the same digest. To find an input that
-      matches your existing digest is a preimage attack, and that is still infeasible, even for MD5. So an
-      old MD5 checksum still catches accidental corruption, but it cannot stop a deliberate forger.
+      "Broken" means an attacker can make two different inputs with the same digest. Finding an input that matches an existing digest (a preimage attack) is still infeasible, even for MD5. So an old MD5 checksum still catches accidental corruption, but not a deliberate forgery.
     </p>
 
-    <h2>Never hash a password with these</h2>
+    <h2>Do not hash passwords with these</h2>
     <p>
-      MD5 and the SHA family are designed to be fast, which is wrong for password storage. A modern GPU
-      computes billions of SHA-256 hashes per second. Passwords need a slow, memory-hard, salted function:
-      Argon2id, scrypt or bcrypt. Use these hashes for integrity only, never for credentials.
+      MD5 and the SHA family are fast, and a modern GPU computes billions of SHA-256 hashes per second. Passwords need a slow, salted function: Argon2id, scrypt or bcrypt.
     </p>
 
-    <h2>Why your hash differs from someone else's</h2>
+    <h2>Why your hash differs from another tool’s</h2>
     <ul>
-      <li>A trailing newline: <code>echo "abc"</code> in a shell adds one, and <code>echo -n "abc"</code> does not. The two give different digests.</li>
+      <li>A trailing newline: <code>echo "abc"</code> in a shell adds one, and <code>echo -n "abc"</code> does not.</li>
       <li>Line endings: a file checked out with CRLF on Windows has a different hash from the same file with LF.</li>
-      <li>Text encoding: the same characters in UTF-8 and UTF-16 are different bytes. This tool always uses UTF-8.</li>
+      <li>Text encoding: UTF-8 and UTF-16 give different bytes for the same characters. This tool uses UTF-8.</li>
       <li>A byte-order mark: an invisible BOM at the start of a file changes the hash.</li>
     </ul>
-
-    <h2>How the hashing is done</h2>
-    <p>
-      For text, SHA-1, SHA-256, SHA-384 and SHA-512 use <code>crypto.subtle.digest</code>, the browser's
-      native implementation. WebCrypto does not offer MD5, because it is broken, so text uses a small
-      JavaScript implementation of RFC 1321. Files go to WebAssembly workers, one for each algorithm,
-      because WebCrypto cannot read a file in slices. Memory use stays flat for a file of any size.
-    </p>
   </Fragment>
 </ToolLayout>
