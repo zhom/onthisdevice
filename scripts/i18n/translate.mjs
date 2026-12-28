@@ -11,7 +11,7 @@
  * texts of a language.
  */
 import path from 'node:path'
-import { idOf, loadMessages, saveMessages } from '../../i18n/store.mjs'
+import { idOf, loadFixed, loadMessages, saveMessages } from '../../i18n/store.mjs'
 import { TRANSLATED } from '../../src/lib/i18n/locales.ts'
 import '../search-test/loader.mjs'
 import { MODEL, SECOND_MODEL, ask, fault } from './model.mjs'
@@ -28,12 +28,10 @@ const parallel = Number(flag('parallel', 60))
 const BATCH_ITEMS = 40
 const BATCH_CHARS = 3600
 
-const { TOOLS, CATEGORIES, GROUPS } = await import('../../src/lib/tools/index.ts')
+const { TOOLS, CATEGORIES } = await import('../../src/lib/tools/index.ts')
 const texts = allTexts(path.resolve(String(flag('dist', 'dist'))))
 const names = new Set([...TOOLS.map((t) => t.title), ...CATEGORIES.map((c) => c.title)])
 for (const name of names) texts.set(name, { kind: 'name', at: 'names of tools and categories' })
-// One or two words in the bar at the top of each page.
-for (const g of GROUPS) texts.set(g.title, { kind: 'name', at: 'short headings of the main menu, not tool names' })
 for (const c of CATEGORIES) if (!texts.has(c.tagline)) texts.set(c.tagline, { kind: 'text', at: 'category page' })
 const used = new Set([...texts.keys()].map(idOf))
 
@@ -66,7 +64,8 @@ for (const locale of locales) {
   const saved = loadMessages(locale.code)
   const messages = prune ? Object.fromEntries(Object.entries(saved).filter(([id]) => used.has(id))) : saved
   // Also the ones that an older, weaker check let through.
-  const todo = [...texts].filter(([text]) => messages[idOf(text)] === undefined || fault(text, messages[idOf(text)], locale))
+  const fixed = loadFixed(locale.code)
+  const todo = [...texts].filter(([text]) => !Object.hasOwn(fixed, text) && (messages[idOf(text)] === undefined || fault(text, messages[idOf(text)], locale)))
   state.set(locale.code, { locale, messages, todo, cost: 0, failed: [] })
   console.log(`${locale.code}: ${todo.length} of ${texts.size} texts to translate, ${Object.keys(saved).filter((id) => !used.has(id)).length} unused${prune ? ' and dropped' : ''}`)
 }

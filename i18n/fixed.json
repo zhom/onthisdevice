@@ -1,0 +1,86 @@
+{
+  "Redaction": {
+    "es": "Ocultar datos",
+    "pt": "Ocultar dados",
+    "fr": "Caviardage",
+    "de": "Schwärzen",
+    "ru": "Скрыть данные",
+    "ar": "إخفاء البيانات",
+    "hi": "डेटा छिपाएँ",
+    "id": "Sensor data",
+    "ja": "墨消し",
+    "zh": "隐藏信息"
+  },
+  "AI": {
+    "es": "IA",
+    "pt": "IA",
+    "fr": "IA",
+    "de": "KI",
+    "ru": "ИИ",
+    "ar": "الذكاء الاصطناعي",
+    "hi": "AI",
+    "id": "AI",
+    "ja": "AI",
+    "zh": "AI"
+  },
+  "Files & Documents": {
+    "es": "Archivos",
+    "pt": "Arquivos",
+    "fr": "Fichiers",
+    "de": "Dateien",
+    "ru": "Файлы",
+    "ar": "الملفات",
+    "hi": "फ़ाइलें",
+    "id": "File",
+    "ja": "ファイル",
+    "zh": "文件"
+  },
+  "Images & Media": {
+    "es": "Imagen y vídeo",
+    "pt": "Imagem e mídia",
+    "fr": "Images et médias",
+    "de": "Bilder & Medien",
+    "ru": "Фото и медиа",
+    "ar": "الصور والوسائط",
+    "hi": "इमेज और मीडिया",
+    "id": "Gambar & media",
+    "ja": "画像・メディア",
+    "zh": "图片和媒体"
+  },
+  "Calculators": {
+    "es": "Calculadoras",
+    "pt": "Calculadoras",
+    "fr": "Calculatrices",
+    "de": "Rechner",
+    "ru": "Калькуляторы",
+    "ar": "الحاسبات",
+    "hi": "कैलकुलेटर",
+    "id": "Kalkulator",
+    "ja": "計算",
+    "zh": "计算器"
+  },
+  "Text & Code": {
+    "es": "Texto y código",
+    "pt": "Texto e código",
+    "fr": "Texte et code",
+    "de": "Text & Code",
+    "ru": "Текст и код",
+    "ar": "النص والكود",
+    "hi": "टेक्स्ट और कोड",
+    "id": "Teks & kode",
+    "ja": "テキスト・コード",
+    "zh": "文本和代码"
+  },
+  "Make & Test": {
+    "es": "Crear y probar",
+    "pt": "Criar e testar",
+    "fr": "Créer et tester",
+    "de": "Erstellen & Testen",
+    "ru": "Создать и проверить",
+    "ar": "إنشاء واختبار",
+    "hi": "बनाएँ और जाँचें",
+    "id": "Buat & uji",
+    "ja": "作成・テスト",
+    "zh": "生成和测试"
+  }
+}

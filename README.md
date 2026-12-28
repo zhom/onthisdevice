@@ -30,7 +30,7 @@ npm run smoke
 
 ## Languages
 
-English is the source, in the pages, the registry and the tools. The build adds every page in the languages of `src/lib/i18n/locales.ts`, under `/es`, `/de` and so on. `i18n/` holds the build step and the translations: `i18n/messages/<code>.json` maps a hash of the English text to its translation, so a changed text shows in English until it is translated again.
+English is the source, in the pages, the registry and the tools. The build adds every page in the languages of `src/lib/i18n/locales.ts`, under `/es`, `/de` and so on. `i18n/` holds the build step and the translations: `i18n/messages/<code>.json` maps a hash of the English text to its translation, so a changed text shows in English until it is translated again. To correct a translation by hand, add it to `i18n/fixed.json`.
 
 ```sh
 npm run build

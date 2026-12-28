@@ -13,7 +13,7 @@ import path from 'node:path'
 import { TRANSLATED, splitPath } from '../src/lib/i18n/locales.ts'
 import { transform } from './ast.mjs'
 import { getAttr, translatePage } from './html.mjs'
-import { idOf, loadKeywords, loadMessages } from './store.mjs'
+import { idOf, loadFixed, loadKeywords, loadMessages } from './store.mjs'
 import { SKIP, readStrings } from './strings.mjs'
 
 const ORIGIN = 'https://onthisdevice.com'
@@ -49,7 +49,8 @@ export default function i18n() {
     const known = books.get(locale.code)
     if (known) return known
     const messages = loadMessages(locale.code, root)
-    const say = (text) => messages[idOf(text)]
+    const fixed = loadFixed(locale.code, root)
+    const say = (text) => (Object.hasOwn(fixed, text) ? fixed[text] : messages[idOf(text)])
     const tools = {}
     for (const text of strings.all().keys()) {
       const t = say(text)
