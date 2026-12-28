@@ -19,7 +19,7 @@ export const tools: Tool[] = [
     title: 'SQL Formatter',
     h1: 'SQL formatter and beautifier',
     description:
-      'SQL formatter for Postgres, MySQL, T-SQL, Oracle, SQLite, Snowflake and BigQuery. It moves only whitespace, so the query itself does not change.',
+      'SQL formatter for Postgres, MySQL, T-SQL, Oracle, SQLite, Snowflake and BigQuery. It changes the whitespace and keyword case, and nothing else in the query.',
     keywords: [
       'sql beautifier',
       'format sql online',
@@ -35,23 +35,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does the formatter change my query?',
-        a: 'No. It moves only whitespace. The tokenizer reads strings, comments, quoted identifiers and parameters as single units and prints them again byte for byte. No keyword is reordered, no alias is renamed, and nothing is added or removed. If the tool cannot lay out a query, it tells you and leaves your input as it is.',
-      },
-      {
-        q: 'Is it safe to paste a query with real table and column names?',
-        a: 'Yes. The formatting runs as JavaScript in your tab, with no upload step and no logging. In 2025, researchers found about 80,000 saved snippets on popular formatter sites, many with live database credentials and connection strings. That can only happen on a site that receives your paste. This one does not.',
+        a: 'It changes only whitespace and, if you choose, the case of keywords. Strings, comments, quoted identifiers and parameters stay the same. If the tool cannot lay out a query, it tells you and leaves your input as it is.',
       },
       {
         q: 'Which dialect should I pick?',
-        a: 'Pick the one you run. The dialect sets the keyword list, the comment syntax (MySQL also accepts #), the identifier quoting (backticks in MySQL and BigQuery, square brackets in T-SQL, double quotes elsewhere) and dialect-specific keywords such as QUALIFY, RETURNING and CONNECT BY. The wrong dialect still formats, but it may not uppercase every keyword.',
+        a: 'Pick the one you run. The dialect sets the keywords (such as QUALIFY, RETURNING and CONNECT BY), the comment syntax and the identifier quoting: backticks in MySQL and BigQuery, square brackets in T-SQL, double quotes elsewhere.',
       },
       {
         q: 'Can it handle a file with many statements?',
-        a: 'Yes. The tool splits statements on the semicolon, resets the indent stack between them, and can put a blank line between each one. For a large file, load the .sql file with the button.',
+        a: 'Yes. The tool splits statements at each semicolon and can put a blank line between them. For a large file, load the .sql file with the button.',
       },
       {
         q: 'Why are my parentheses reported as unbalanced?',
-        a: 'The formatter counts opening and closing parentheses before it lays anything out. If they do not match it still produces output, but it warns you, because the indentation past that point is a guess. It is usually a missing bracket in a subquery or a CASE expression.',
+        a: 'The number of opening and closing parentheses is different. Usually one is missing in a subquery or a CASE expression. The tool still gives output, but the indentation after that point can be wrong.',
       },
     ],
     related: ['sql-minify', 'json-validator', 'json-formatter', 'xml-formatter', 'diff-checker-code'],
@@ -76,19 +72,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why would I want SQL on one line?',
-        a: 'Three common reasons: pasting a query into a YAML or JSON config field where a newline would need escaping, putting it into an environment variable, and getting a whole statement into a single log line so a grep finds all of it. It also makes two queries easy to compare character by character.',
+        a: 'To put a query in a YAML or JSON config field, in an environment variable, or in a single log line. It also makes two queries easy to compare.',
       },
       {
         q: 'Is minified SQL faster?',
-        a: 'No. The database parses the statement before it plans it, and discards whitespace at that stage. Minification only reduces the bytes that you send and store. It has no effect on query time.',
+        a: 'No. The database discards whitespace when it parses the query.',
       },
       {
         q: 'What happens to my comments?',
-        a: 'You choose. Removal is the default, because a line comment on one line hides the rest of the statement. If you keep comments, each line comment is followed by a newline so the query still parses. The output is then not strictly one line.',
+        a: 'By default they are removed, because a line comment would hide the rest of a one-line query. If you keep them, each line comment is followed by a newline, so the output is not strictly one line.',
       },
       {
-        q: 'Are string literals safe?',
-        a: 'Yes. The tokenizer treats a quoted string as one token, including doubled quotes and dollar-quoted Postgres bodies, so a comma or a double space inside a literal is preserved exactly. Only whitespace between tokens is collapsed.',
+        q: 'Do string literals change?',
+        a: 'No. A quoted string stays the same, also with doubled quotes or Postgres dollar quoting. Only whitespace between tokens is removed.',
       },
     ],
     related: ['sql-formatter', 'json-minify', 'xml-minify', 'json-to-one-line'],
@@ -117,24 +113,24 @@ export const tools: Tool[] = [
     accepts: ['json', 'txt'],
     faqs: [
       {
-        q: 'How is this different from pasting into a browser console?',
-        a: '`JSON.parse` gives one message. Its wording differs between browsers, and its position is a raw character offset. This page runs its own parser. It reports what it expected, what it found, and the line and column, then prints the bad line with a caret under the exact character.',
+        q: 'How is this different from JSON.parse in a browser console?',
+        a: 'The message of `JSON.parse` differs between browsers. This page says what it expected, what it found, and the line and column, and marks the character in the bad line.',
       },
       {
-        q: 'What does the repair button actually change?',
-        a: 'Six things, each counted separately before you commit: a byte-order mark, single-quoted strings, typographic “smart quotes”, // and /* */ comments, trailing commas before a closing bracket, and the JavaScript-only literals NaN, Infinity and undefined (replaced with null). It also quotes bare object keys. Anything inside a string literal is never touched.',
+        q: 'What does the repair button change?',
+        a: 'It removes a byte-order mark, comments and trailing commas, changes single quotes and typographic quotes to double quotes, puts quotes around bare keys, and replaces NaN, Infinity and undefined with null. It counts each change before you apply it and never changes text inside strings.',
       },
       {
         q: 'Why does it warn about duplicate keys when the JSON is valid?',
-        a: 'Duplicate keys are legal JSON but are almost never intentional. Every mainstream parser keeps the last occurrence and discards the earlier value without a warning, so a config file with the same key twice does not behave as it looks.',
+        a: 'Duplicate keys are legal JSON but usually a mistake. Parsers keep the last value and discard the earlier one without a warning.',
       },
       {
         q: 'What is the warning about large integers?',
-        a: 'JavaScript numbers are IEEE-754 doubles, so any integer above 2^53 loses precision. A 19-digit database ID pasted into JSON will round. The validator flags it; the fix is to send large IDs as strings.',
+        a: 'JavaScript rounds integers above 2^53, so a 19-digit database ID can change when it is parsed. Send large IDs as strings.',
       },
       {
         q: 'Does it validate against a JSON Schema?',
-        a: 'No. This page checks syntax only. To get a schema, use the JSON to JSON Schema generator to make one from a sample, then validate with your own tooling.',
+        a: 'No. This page checks syntax only. The JSON to JSON Schema generator makes a schema from a sample, which you can use with a validator such as Ajv.',
       },
     ],
     related: ['json-lint', 'json-formatter', 'json-minify', 'json-to-typescript', 'json-viewer'],
@@ -152,20 +148,20 @@ export const tools: Tool[] = [
     accepts: ['json', 'txt'],
     faqs: [
       {
-        q: 'What does linting add over validating?',
-        a: 'Validation answers one question: does a parser accept this? Linting also flags things that parse but are almost certainly bugs: the same key twice in one object, and integers too large to survive a JavaScript round trip. Both checks run here. The lint warnings appear under the green verdict.',
+        q: 'What does linting add to validating?',
+        a: 'Validation tells you if a parser accepts the document. Linting also flags content that parses but is probably a mistake: the same key twice in one object, and integers that JavaScript would round.',
       },
       {
         q: 'Does it enforce a style guide?',
-        a: 'No. JSON has no canonical style, and a style rule only adds noise. For consistent formatting across a repository, format with a fixed indent and sorted keys and commit that. The sort-keys switch on this page makes diffs stable.',
+        a: 'No. For consistent files in a repository, format them with a fixed indent and sorted keys.',
       },
       {
         q: 'Can I lint newline-delimited JSON (NDJSON)?',
-        a: 'Not as one document. JSON permits exactly one top-level value, so an NDJSON file fails with “expected the end of the document”. Lint one line at a time, or put the lines in an array first.',
+        a: 'Not as one document, because JSON allows only one top-level value. Lint one line at a time, or put the lines in an array first.',
       },
       {
         q: 'What about JSON5 or JSONC?',
-        a: 'They are different languages. Comments, trailing commas and unquoted keys are legal in JSON5 and in VS Code\'s JSONC, and illegal in JSON. If your file is JSONC, the errors on this page are expected. Use the repair button to make a strict-JSON copy.',
+        a: 'They allow comments, trailing commas and other syntax that JSON does not, so errors here are expected. Use the repair button to make a strict JSON copy.',
       },
     ],
     related: ['json-validator', 'json-formatter', 'json-to-json-schema', 'yaml-to-json'],
@@ -176,7 +172,7 @@ export const tools: Tool[] = [
     title: 'JSON Minifier',
     h1: 'Minify JSON',
     description:
-      'JSON minifier that removes all optional whitespace and shows the bytes saved. The input is parsed first, so a result also proves that the JSON is valid.',
+      'JSON minifier that removes all optional whitespace and shows the bytes saved. It parses the input first, so an error shows where the JSON is not valid.',
     keywords: ['json minifier', 'compress json', 'json compact', 'remove whitespace json'],
     category: 'dev',
     icon: 'Minimize2',
@@ -184,19 +180,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How much smaller does JSON get?',
-        a: 'Typically 15–30% for a formatted document, and much more for deeply nested data indented with four spaces. The exact figure for your file is shown above the output.',
+        a: 'Usually 15–30% for a formatted document, and more for deeply nested data with four-space indents. The figure for your file is above the output.',
       },
       {
         q: 'Will minifying make my API faster?',
-        a: 'Less than you expect. Gzip and Brotli compress repeated indentation very well, so on a compressed transport the saving is often only a few percent. Minify for hard byte limits, such as a database column, a message-queue payload limit or a URL parameter.',
+        a: 'Not much. Gzip and Brotli already compress indentation very well. Minify for hard byte limits, such as a database column, a message-queue payload or a URL parameter.',
       },
       {
         q: 'Is minified JSON still valid?',
-        a: 'Yes. Whitespace between tokens has no meaning in JSON, so both forms parse to exactly the same value. This tool parses your input, then serializes the parsed value again. For this reason an invalid input gives an error and no output.',
+        a: 'Yes. Whitespace between tokens has no meaning in JSON, so both forms parse to the same value.',
       },
       {
         q: 'Does key order change?',
-        a: 'No, unless you turn on the sort switch. Object member order carries no meaning in JSON, but it is preserved by default so a diff against the original stays readable.',
+        a: 'No, unless you turn on the sort switch.',
       },
     ],
     related: ['json-formatter', 'json-validator', 'json-to-one-line', 'sql-minify', 'xml-minify'],
@@ -220,19 +216,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How is this different from minifying?',
-        a: 'Minifying removes every optional byte. One-line mode can keep a space after each colon and comma, which is still one line but stays readable when it appears in a log viewer or a terminal. Turn the spacing switch off and the two produce identical output.',
+        a: 'Minifying removes every optional byte. One-line mode can keep a space after each colon and comma, which is easier to read. With that switch off, the output is the same.',
       },
       {
         q: 'Why do I need JSON on one line?',
-        a: 'Structured log lines have to be one line or the log shipper splits them into separate records. Environment variables cannot contain a raw newline without escaping. And a JSON argument passed to a CLI is far easier to quote correctly when it has no line breaks.',
+        a: 'Log tools split a multi-line entry into separate records, environment variables need newlines escaped, and a shell argument is easier to quote without line breaks.',
       },
       {
         q: 'How do I get this into a shell command safely?',
-        a: 'Wrap it in single quotes for bash and zsh: `curl -d \'{"a": 1}\'`. If the JSON itself contains a single quote, use the Escape JSON tool to produce a fully escaped string literal instead.',
+        a: 'Put it in single quotes for bash and zsh: `curl -d \'{"a": 1}\'`. If the JSON contains a single quote, write it to a file and use `-d @file.json`.',
       },
       {
         q: 'Does it change any values?',
-        a: 'No. The document is parsed and written again, so numbers keep their value and strings keep their exact contents. A newline inside a string stays as the two-character escape \\n and never becomes a real line break.',
+        a: 'No. A newline inside a string stays as the two characters \\n.',
       },
     ],
     related: ['json-minify', 'json-escape', 'json-formatter', 'json-validator'],
@@ -255,19 +251,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'When do I need to escape JSON?',
-        a: 'When a JSON value must contain text with quotes, backslashes or newlines. The two most common cases are a JSON document inside another JSON document (webhook payloads and log fields do this often) and a multi-line template in a single string field.',
+        a: 'When a JSON string must contain quotes, backslashes or newlines, for example a JSON document inside a webhook payload, or a multi-line template in one field.',
       },
       {
         q: 'Which characters get escaped?',
-        a: 'Double quote and backslash always. The control characters backspace, form feed, newline, carriage return and tab become their two-character escapes. Each other character below U+0020 becomes a \\u escape. Printable Unicode above ASCII stays as it is, because JSON is UTF-8.',
+        a: 'Double quotes, backslashes, and control characters such as newline, carriage return and tab. Other Unicode characters stay as they are.',
       },
       {
         q: 'Should I keep the surrounding quotes?',
-        a: 'Keep them if you are pasting the result as a complete JSON value. Turn them off if you are pasting into somewhere that already has quotes around it, such as between the quotes of an existing string in a code editor.',
+        a: 'Keep them if you paste the result as a complete JSON value. Turn them off if the destination already has quotes.',
       },
       {
         q: 'Is this the same as URL encoding or HTML escaping?',
-        a: 'No. These are three different escaping rules for three different contexts. JSON escaping uses backslashes, URL encoding uses %XX, and HTML escaping uses &entity;. The wrong one gives text that looks escaped but is not safe.',
+        a: 'No. JSON escaping uses backslashes, URL encoding uses %XX, and HTML escaping uses &entity;. Each works only in its own context.',
       },
     ],
     related: ['json-unescape', 'json-validator', 'url-encoder-decoder', 'html-entity-encoder'],
@@ -290,19 +286,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What can I paste here?',
-        a: 'A complete JSON string literal with its double quotes, or only the escaped body without them. The tool adds the quotes for you. If the result is a JSON document, send it to the validator to format it.',
+        a: 'A JSON string with or without its double quotes. If the result is a JSON document, open it in the validator to format it.',
       },
       {
         q: 'Why does it say my string is not valid?',
-        a: 'Almost always a lone backslash. In a JSON string, a literal backslash must be written as two backslashes, so a Windows path pasted raw (C:\\Users\\me) is invalid. The error also fires on an unterminated string and on a \\u escape without four hex digits.',
+        a: 'Usually because of a single backslash. In JSON a backslash must be doubled, so a Windows path such as C:\\Users\\me is invalid. A missing end quote or a \\u escape without four hex digits also gives this error.',
       },
       {
-        q: 'It says "that parsed to a JSON value, not a string". What now?',
-        a: 'You pasted a JSON object or array, and there is nothing to unescape. Use the JSON validator or formatter.',
+        q: 'It says "that parsed to a JSON value, not a string". What does that mean?',
+        a: 'You pasted a JSON object or array, which has nothing to unescape. Use the JSON validator or formatter.',
       },
       {
-        q: 'Does it decode \\u escapes outside the Basic Multilingual Plane?',
-        a: 'Yes. JSON encodes characters above U+FFFF as a surrogate pair of two \\u escapes, and the tool joins the pair into the correct character, emoji included.',
+        q: 'Does it decode escaped emoji?',
+        a: 'Yes. JSON escapes such characters as two \\u codes, and the tool joins them.',
       },
     ],
     related: ['json-escape', 'json-validator', 'json-formatter', 'url-encoder-decoder'],
@@ -330,24 +326,20 @@ export const tools: Tool[] = [
     accepts: ['xml', 'svg', 'wsdl', 'xsd', 'rss'],
     faqs: [
       {
-        q: 'Which parser does this use?',
-        a: "The browser's own XML parser, the same one it uses for XHR responses and XSLT. A document that is well-formed here is well-formed in a real consumer. No third-party parser is downloaded or bundled.",
+        q: 'Which parser does it use?',
+        a: 'The XML parser of your browser.',
       },
       {
         q: 'Why is one of my elements left on a single line?',
-        a: 'It has mixed content: text and child elements together, as in `<p>An <em>important</em> note</p>`. Whitespace between those children is significant, so new indentation would change the rendered text. The formatter detects mixed content, leaves it exactly as written, and tells you.',
+        a: 'It has text and child elements together, as in `<p>An <em>important</em> note</p>`. New whitespace there would change the text, so the formatter leaves it as written and tells you.',
       },
       {
         q: 'Does it validate against a DTD or XSD?',
-        a: 'No. It checks well-formedness (tags matched and nested correctly, attributes quoted, entities defined), which catches most real errors. Schema validation needs the schema itself and is out of scope for a browser tool.',
+        a: 'No. It checks that the document is well-formed: tags matched and nested, attributes quoted, entities defined. For a schema, use a validator in your build.',
       },
       {
         q: 'What happens to comments, CDATA and processing instructions?',
-        a: 'Comments are kept by default and can be dropped with a switch. CDATA sections are reproduced verbatim, including their contents. Processing instructions and the XML declaration are preserved at the top of the document.',
-      },
-      {
-        q: 'Is it safe to paste a SOAP request with credentials in the header?',
-        a: 'Yes. Formatting happens in this tab, with no network request. If you disconnect from the internet, it still works. Expand the panel under the tool to see the live request counter.',
+        a: 'Comments stay by default, and a switch removes them. CDATA sections, processing instructions and the XML declaration stay the same.',
       },
     ],
     related: ['xml-validator', 'xml-minify', 'xml-viewer', 'xml-to-json', 'json-formatter'],
@@ -372,19 +364,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What counts as an error?',
-        a: 'Anything that stops the document being well-formed: a closing tag that does not match its opening tag (XML is case-sensitive), an unquoted attribute value, a bare & or <, an undefined entity such as &nbsp;, more than one root element, or content after the root closes.',
+        a: 'Anything that makes the document not well-formed: a closing tag that does not match (XML is case-sensitive), an unquoted attribute value, a bare & or <, an undefined entity such as &nbsp;, or more than one root element.',
       },
       {
         q: 'Why does &nbsp; fail?',
-        a: 'XML predefines exactly five entities: &amp; &lt; &gt; &quot; and &apos;. Each other entity must be declared in a DTD. HTML entities such as &nbsp;, &copy; and &mdash; are not available. Write the numeric reference, for example &#160; for a non-breaking space.',
+        a: 'XML has only five named entities: &amp; &lt; &gt; &quot; and &apos;. HTML entities such as &nbsp; are not defined. Use the numeric reference, for example &#160; for a non-breaking space.',
       },
       {
         q: 'The error mentions a namespace prefix that is not bound. What does that mean?',
-        a: 'You used something like `<soap:Envelope>` without a matching `xmlns:soap="…"` declaration in scope. Add the declaration on that element or an ancestor. Copy-pasting a fragment out of a larger document is the usual cause.',
+        a: 'You used something like `<soap:Envelope>` without a matching `xmlns:soap="…"` declaration. Add the declaration on that element or a parent. This is common in a fragment copied from a larger document.',
       },
       {
-        q: 'Does a valid result mean my API will accept it?',
-        a: 'It means only that the document parses. It does not mean that it matches the schema the service expects, that required elements are present, or that values are in range.',
+        q: 'Does a pass mean my API will accept it?',
+        a: 'No. The document parses, but the service can still require other elements or values.',
       },
     ],
     related: ['xml-formatter', 'xml-viewer', 'json-validator', 'xml-to-json'],
@@ -403,19 +395,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which whitespace is safe to remove?',
-        a: 'Whitespace-only text nodes between elements: the indentation that a pretty printer added. Whitespace inside a text node that also has characters is kept, and can optionally be collapsed to one space. If your document relies on `xml:space="preserve"`, minify with care.',
+        a: 'Whitespace between elements, which is normally indentation. Whitespace in an element with text stays, and you can collapse it to one space. Check documents that use `xml:space="preserve"`.',
       },
       {
         q: 'How much does XML shrink?',
-        a: 'Usually 20–50% for a document that was indented, because XML has more markup per byte of data than JSON does. The exact figure for your file is shown above the output.',
+        a: 'Usually 20–50% for an indented document. The figure for your file is above the output.',
       },
       {
         q: 'Should I minify a sitemap or an RSS feed?',
-        a: 'You can, but serve it with gzip or Brotli first. Compression does far more for transfer size than minification, and consumers ignore the layout. Minify when there is a hard byte limit, such as an SMS/MMS gateway payload or an embedded device.',
+        a: 'It is better to serve it with gzip or Brotli, which saves much more. Minify when there is a hard byte limit.',
       },
       {
         q: 'Are empty elements collapsed?',
-        a: 'Optionally. `<a></a>` and `<a/>` are exactly equivalent to a parser, and the short form saves bytes, so it is on by default. Turn it off if a downstream consumer of yours is not a real XML parser and mishandles self-closing tags.',
+        a: 'Yes, by default. `<a></a>` and `<a/>` are the same to a parser. Turn it off if the program that reads the file is not a real XML parser.',
       },
     ],
     related: ['xml-formatter', 'xml-validator', 'json-minify', 'sql-minify'],
@@ -434,19 +426,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How big a file can I open?',
-        a: 'The limit is the memory of your device. A few tens of megabytes is comfortable in a desktop browser. On a phone, the tree becomes slow well before that. For a large file, use the file button.',
+        a: 'The limit is the memory of your device. A few tens of megabytes work in a desktop browser, and less on a phone. For a large file, use the file button.',
       },
       {
         q: 'Can I navigate it with the keyboard?',
-        a: 'Yes. Every branch is a native disclosure element, so Tab moves between them and Enter or Space expands and collapses. Browser find (Ctrl+F / Cmd+F) searches the expanded text.',
+        a: 'Yes. Tab moves between branches, and Enter or Space opens and closes them. Browser find (Ctrl+F / Cmd+F) searches the open branches.',
       },
       {
-        q: 'The first two levels are open and the rest are closed. Can I change that?',
-        a: 'The first two levels open automatically, because they usually show the shape of the document. Deeper branches open one at a time. There is no expand-all, because on a large document it freezes the page.',
+        q: 'Can I open all levels at once?',
+        a: 'No, because that can freeze the page on a large document. The first two levels open automatically, and you open the others one at a time.',
       },
       {
         q: 'Where did the whitespace between my elements go?',
-        a: 'Whitespace-only text nodes are not shown, because in an indented document they are only formatting. Text nodes with content appear to the right of the element name.',
+        a: 'The tree does not show text that is only whitespace, because it is normally indentation.',
       },
     ],
     related: ['xml-formatter', 'xml-validator', 'json-viewer', 'xml-to-json'],
@@ -464,19 +456,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which characters have to be escaped in XML?',
-        a: 'In element text, & and < always. In an attribute value, also the quote character you used as the delimiter. > is not strictly required in text but is escaped here by default, because leaving it raw can create an accidental `]]>` inside CDATA-adjacent content.',
+        a: 'In element text, & and <. In an attribute value, also the quote character around it. > is usually not required, but the tool escapes it by default because `]]>` is not allowed in text.',
       },
       {
         q: 'Why are there only five entities?',
-        a: 'XML defines &amp; &lt; &gt; &quot; and &apos; and nothing else. Any other named entity must come from a DTD. For this reason HTML entities such as &nbsp; break an XML parser. Use a numeric reference like &#160;.',
+        a: 'XML defines only &amp; &lt; &gt; &quot; and &apos;. HTML entities such as &nbsp; break an XML parser, so use a numeric reference such as &#160;.',
       },
       {
         q: 'Should I escape non-ASCII characters?',
-        a: 'No. XML documents are Unicode, normally UTF-8, so accented letters, CJK text and emoji can appear literally. Escaping them to numeric references makes the file larger and harder to read for no benefit.',
+        a: 'No. XML is Unicode, normally UTF-8, so you can write accented letters, CJK text and emoji directly.',
       },
       {
         q: 'Is this the same as HTML escaping?',
-        a: 'Almost. HTML has about 2,000 named entities and XML has five. Text escaped for XML is always safe in HTML. Text escaped for HTML can contain entities that an XML parser rejects.',
+        a: 'Almost. Text escaped for XML is also safe in HTML, but text escaped for HTML can contain entities that an XML parser rejects.',
       },
     ],
     related: ['xml-unescape', 'html-entity-reference', 'html-entity-encoder', 'xml-formatter'],
@@ -499,19 +491,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which entities are decoded?',
-        a: 'The five XML built-ins, each decimal reference (&#160;), each hexadecimal reference (&#x00A0;), and the two dozen HTML named entities that appear most often in escaped XML: nbsp, copy, mdash, the curly quotes and the currency signs. The tool leaves an unknown entity exactly as written.',
+        a: 'The five XML entities, all decimal (&#160;) and hexadecimal (&#x00A0;) references, and common HTML entities such as nbsp, copy, mdash, curly quotes and currency signs. Unknown entities stay as written.',
       },
       {
-        q: 'My text has &amp;amp; in it. What is going on?',
-        a: 'It was escaped twice. This is a common bug when a value passes through two layers that each escape it. Run the unescape twice, then fix the pipeline so only one layer escapes.',
+        q: 'Why does my text contain &amp;amp;?',
+        a: 'It was escaped twice. Unescape it twice, then fix the program that escapes it again.',
       },
       {
         q: 'Does unescaping make my markup unsafe?',
-        a: 'It can. The result is no longer safe to paste back into an XML document without escaping it again. Unescape to read a value, and escape it again before you write it anywhere.',
+        a: 'Escape the result again before you put it into an XML document. Without that, a < or & in the text breaks the document.',
       },
       {
-        q: 'Will it turn escaped markup back into working XML?',
-        a: 'It gives the original characters, so `&lt;a/&gt;` becomes `<a/>`. Whether the result is a well-formed document depends on what was escaped. Paste the output into the XML validator to find out.',
+        q: 'Can I get the original XML back?',
+        a: 'Yes, `&lt;a/&gt;` becomes `<a/>`. Paste the result into the XML validator to check it.',
       },
     ],
     related: ['xml-escape', 'xml-validator', 'html-entity-reference', 'ascii-table'],
@@ -539,19 +531,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why does the output have keys starting with @?',
-        a: 'XML has attributes and JSON does not. The convention here puts a prefix on attribute names, so `<item id="1"/>` becomes `{"item": {"@id": "1"}}`. You can change the prefix to $, _ or anything else. Without a prefix, an attribute and a child element with the same name would collide.',
+        a: 'They were XML attributes: `<item id="1"/>` becomes `{"item": {"@id": "1"}}`. The prefix prevents a clash with a child element of the same name. You can change it to $, _ or other text.',
       },
       {
         q: 'A list with one item comes out as an object instead of an array. How do I fix it?',
-        a: 'This is the most common XML-to-JSON bug, and the "always arrays" field is there for it. Enter the element names that represent a collection, such as `item, book, entry`, and they become arrays even when the document has exactly one.',
+        a: 'Enter the element names in the "always arrays" field, such as `item, book, entry`. They then become arrays even when there is only one.',
       },
       {
         q: 'What is lost in the conversion?',
-        a: 'Three things, and the tool tells you when each applies. Mixed content loses the position of text relative to its sibling elements. Document order between differently-named siblings is lost, because JSON objects group by key. And comments and processing instructions are dropped unless you keep them.',
+        a: 'The position of text between elements, the order of siblings with different names, and comments and processing instructions unless you keep them. The tool tells you when this applies.',
       },
       {
-        q: 'Should I turn on scalar coercion?',
-        a: 'Only if you know your data. It turns "42" into 42 and "true" into true. This is convenient, and wrong for anything that only looks numeric: zip codes, phone numbers, version strings, and IDs with leading zeros. Leading zeros are kept as strings, but "0000123" is not the only trap.',
+        q: 'Should I convert numbers and booleans?',
+        a: 'Only if you know your data. It turns "42" into 42 and "true" into true, which is wrong for zip codes, phone numbers and version strings. Values with leading zeros stay strings.',
       },
     ],
     related: ['json-to-xml', 'xml-formatter', 'json-formatter', 'json-to-typescript', 'csv-to-json'],
@@ -575,19 +567,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I make a JSON key become an attribute?',
-        a: 'Put the attribute marker in front of it: `"@id": "1"` gives `id="1"` on the element in place of a child element. Change the marker in the options if your data uses `$` or `_`.',
+        a: 'Put the attribute marker in front of it: `"@id": "1"` gives the attribute `id="1"`. You can change the marker in the options.',
       },
       {
         q: 'What happens to an array?',
-        a: 'It repeats the element. `{"items": {"item": [1, 2]}}` becomes two `<item>` elements inside `<items>`. A bare top-level array is wrapped in the root element and each entry becomes an `<item>`, since XML must have exactly one root.',
+        a: 'The element repeats: `{"items": {"item": [1, 2]}}` becomes two `<item>` elements inside `<items>`. A top-level array is wrapped in the root element.',
       },
       {
         q: 'Why was one of my keys renamed?',
-        a: 'XML element names cannot start with a digit, cannot contain spaces or most punctuation, and cannot start with the letters "xml" in any case. The tool replaces illegal characters with underscores and lists each rename under the output.',
+        a: 'An XML element name cannot start with a digit or the letters "xml", or contain spaces and most punctuation. The tool replaces illegal characters with underscores and lists each rename.',
       },
       {
-        q: 'Does it produce a declaration and an encoding?',
-        a: 'Yes, `<?xml version="1.0" encoding="UTF-8"?>` by default. Switch it off to make a fragment for a larger document. The output is UTF-8, because your browser produces UTF-8.',
+        q: 'Does the output have an XML declaration?',
+        a: 'Yes, `<?xml version="1.0" encoding="UTF-8"?>` by default. Switch it off to make a fragment.',
       },
     ],
     related: ['xml-to-json', 'xml-formatter', 'json-validator', 'json-to-yaml'],
@@ -615,23 +607,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How does it decide what is optional?',
-        a: 'It compares each element of an array. A key in all elements is required, and a key in only some is marked with `?`. For this reason several records give much better types than one: one record shows nothing about variability.',
+        a: 'It compares the elements of an array. A key that only some of them have is marked with `?`, so paste several records if you can.',
       },
       {
         q: 'Where do the interface names come from?',
-        a: 'From the key that holds the object, in PascalCase, and in the singular for array elements, so `line_items` gives a `LineItem` interface. Objects with the same structure share one interface, and a name collision gets a numeric suffix.',
+        a: 'From the key that holds the object, in PascalCase and singular for array elements: `line_items` gives `LineItem`. Objects with the same structure share one interface.',
       },
       {
         q: 'Why is a field typed `unknown[]`?',
-        a: 'The array was empty in your sample, so there is no element type to infer. Paste a response with at least one element, or fill in the type by hand.',
+        a: 'The array was empty in your sample. Paste a response with at least one element, or write the type yourself.',
       },
       {
         q: 'Can I trust the generated types?',
-        a: 'Treat them as a first draft. They describe the sample you pasted, and the API contract can differ: a field that is non-null in your response can be nullable in production, and an enum-like string becomes plain `string`. Check them against the API documentation before you commit.',
-      },
-      {
-        q: 'Is my API response uploaded anywhere?',
-        a: 'No. The inference and the emitter are about 500 lines of JavaScript that run in this tab. This matters here, because a real API response usually contains customer records, internal IDs and sometimes a token.',
+        a: 'Check them against the API documentation. They describe your sample, and a field that has a value there can be null in production.',
       },
     ],
     related: [
@@ -661,19 +649,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does it follow Go naming conventions?',
-        a: 'Yes. Field names are exported PascalCase, and known initialisms are fully capitalized the way `go vet` and golint expect: `user_id` becomes `UserID`, not `UserId`, and `api_url` becomes `APIURL`. The original key is preserved in the json tag, so the wire format is unaffected.',
+        a: 'Yes. Field names are PascalCase with initialisms in capitals: `user_id` becomes `UserID` and `api_url` becomes `APIURL`. The json tag keeps the original key.',
       },
       {
-        q: 'Why int64 rather than int?',
-        a: '`int` is 32-bit on some platforms, and JSON integers often exceed that: a Unix timestamp in milliseconds already does. int64 is the safe default. Change it by hand if you know the range is small.',
+        q: 'Why int64 and not int?',
+        a: '`int` is 32-bit on some platforms, and a Unix timestamp in milliseconds does not fit. Change it if you know the range is small.',
       },
       {
         q: 'When do I get a pointer type?',
-        a: 'When a value was sometimes null and nullable modeling is on. A `*string` lets you distinguish "absent or null" from "empty string", which a plain `string` cannot. Slices and maps are already nilable, so they are never wrapped in a pointer.',
+        a: 'When a value was sometimes null and nullable modeling is on. A `*string` can tell a missing value from an empty string. Slices and maps can already be nil.',
       },
       {
         q: 'What does omitempty do here?',
-        a: 'It is added to keys that were missing from some records, so when you marshal the struct back to JSON, those keys are left out and no zero value is written. Be careful: omitempty also drops legitimate zeros, empty strings and false, so remove it on fields where those values have meaning.',
+        a: 'It is added to keys that some records did not have, so they are left out when you marshal the struct. It also drops zeros, empty strings and false, so remove it where those values have a meaning.',
       },
     ],
     related: ['json-to-typescript', 'json-to-csharp', 'json-to-python-dataclass', 'json-validator'],
@@ -696,20 +684,20 @@ export const tools: Tool[] = [
     accepts: ['json'],
     faqs: [
       {
-        q: 'Why generate a Zod schema instead of a TypeScript interface?',
-        a: 'An interface disappears at runtime. A Zod schema is a runtime check. When you parse an API response through a schema, a contract change fails at the boundary, before it causes an undefined-property crash three functions later. `z.infer` still gives you the static type.',
+        q: 'Why use a Zod schema and not a TypeScript interface?',
+        a: 'An interface does not exist at runtime. A Zod schema checks the data when it arrives, so a change in the API gives a clear error. `z.infer` gives you the static type.',
       },
       {
         q: 'What does the generated code import?',
-        a: "Only `import { z } from 'zod'`. This page does not bundle Zod and does not need it to generate the schema. You install it in your own project.",
+        a: "Only `import { z } from 'zod'`. Install Zod in your project.",
       },
       {
         q: 'Are integers distinguished from floats?',
-        a: 'Yes. A value that was a whole number in the sample becomes `z.number().int()`. If the same field is sometimes fractional across your records, the merged type drops `.int()`. Review the strictness before you ship: a field that was integral in your sample may not always be.',
+        a: 'Yes. Whole numbers become `z.number().int()`. If the field is fractional in any record, `.int()` is left out.',
       },
       {
         q: 'How do I make the schema stricter?',
-        a: 'Add the constraints that the generator cannot infer: `.email()`, `.uuid()`, `.min()`, `.max()`, `.datetime()`, and `z.enum([...])` where a string only takes a few values. The generated file is a starting point.',
+        a: 'Add the rules that a sample cannot show: `.email()`, `.uuid()`, `.min()`, `.max()`, `.datetime()`, and `z.enum([...])` for fixed values.',
       },
     ],
     related: ['json-to-typescript', 'json-to-json-schema', 'json-validator', 'json-formatter'],
@@ -732,20 +720,20 @@ export const tools: Tool[] = [
     accepts: ['json'],
     faqs: [
       {
-        q: 'Which draft does it emit?',
-        a: 'Draft 2020-12, declared in `$schema`. It is the current release and the default of Ajv, python-jsonschema and most modern validators. Earlier drafts differ mainly in how `items` and `$defs` work. A change to an earlier draft is usually a small edit.',
+        q: 'Which draft does it use?',
+        a: 'Draft 2020-12, declared in `$schema`. Ajv and python-jsonschema support it.',
       },
       {
         q: 'Why is additionalProperties false?',
-        a: 'A schema made from a sample should be strict by default: an unexpected key is the kind of drift that a schema must catch. Delete the line if your API can add fields without notice.',
+        a: 'So that an unexpected key fails validation. Delete the line if your API can add fields without notice.',
       },
       {
         q: 'How is "required" decided?',
-        a: 'A key that appeared in each merged sample of that object is required. A key that appeared in only some is not. More sample records give a better answer than one.',
+        a: 'A key that is in every sample of an object is required. Paste several records for a better result.',
       },
       {
         q: 'What is not inferred?',
-        a: 'Formats (email, uri, date-time), enums, numeric ranges, string patterns, descriptions and titles. These encode intent, and no sample can show them. Add them by hand.',
+        a: 'Formats (email, uri, date-time), enums, ranges, patterns, titles and descriptions. Add them by hand.',
       },
     ],
     related: ['json-to-zod-schema', 'json-to-typescript', 'json-validator', 'json-lint'],
@@ -769,19 +757,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which Python version does the output target?',
-        a: 'Python 3.10 and later. It uses built-in generics (`list[str]` rather than `List[str]`) and the `X | None` union syntax, and includes `from __future__ import annotations` so the forward references between classes resolve regardless of definition order.',
+        a: 'Python 3.10 and later, because it uses `list[str]` and `X | None`.',
       },
       {
         q: 'What happens to a key that is not a valid identifier?',
-        a: 'It is converted to snake_case, and a trailing underscore is added if the result collides with a Python keyword (`class` becomes `class_`). The original JSON key is preserved in a comment on the same line so you can wire up an alias.',
+        a: 'It becomes snake_case, with a trailing underscore if it is a Python keyword (`class` becomes `class_`). A comment on the same line shows the original key.',
       },
       {
-        q: 'Will these classes deserialize JSON automatically?',
-        a: 'No. `SomeClass(**data)` works for a flat object, but nested dataclasses need construction by hand or a library such as dacite, pydantic or mashumaro. The generated file gives you the shape, and you choose the parsing strategy.',
+        q: 'Do these classes read JSON automatically?',
+        a: '`SomeClass(**data)` works for a flat object. For nested objects, build them yourself or use a library such as dacite, pydantic or mashumaro.',
       },
       {
         q: 'Why do optional fields come last?',
-        a: 'A dataclass field with a default cannot come before a field without one: Python raises a TypeError at class definition time. Required fields come first, then optional fields with `= None`.',
+        a: 'Python gives a TypeError if a field without a default comes after one with a default.',
       },
     ],
     related: ['json-to-typescript', 'json-to-go', 'json-to-csharp', 'json-validator'],
@@ -805,19 +793,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which serializer do the attributes target?',
-        a: 'System.Text.Json: `[JsonPropertyName("…")]` from `System.Text.Json.Serialization`. If your project uses Newtonsoft.Json, replace the attribute with `[JsonProperty("…")]` and the using directive with `Newtonsoft.Json`. Nothing else changes.',
+        a: 'System.Text.Json. For Newtonsoft.Json, replace `[JsonPropertyName("…")]` with `[JsonProperty("…")]` and change the using directive to `Newtonsoft.Json`.',
       },
       {
-        q: 'Why long and double instead of int and decimal?',
-        a: 'long, because JSON integers often exceed 32 bits. double, because a JSON number is an IEEE-754 double. For money, change the field to decimal by hand and make sure that the API sends it as a string. If not, you get the float rounding that you wanted to avoid.',
+        q: 'Why long and double, not int and decimal?',
+        a: 'JSON integers often exceed 32 bits, and most parsers read JSON numbers as doubles. For money, change the type to decimal, and if possible have the API send it as a string.',
       },
       {
         q: 'Do the properties handle nullable reference types?',
-        a: 'Values that were null in the sample, and keys that were missing from some records, get `?`. Reference-type properties that were always present are emitted without it, which will warn under `<Nullable>enable</Nullable>` until you add a constructor or `required`.',
+        a: 'Values that were null, and keys that some records did not have, get `?`. For the other reference types, the compiler warns under `<Nullable>enable</Nullable>` until you add `required` or a constructor.',
       },
       {
-        q: 'Can I get records instead of classes?',
-        a: 'Not automatically, but the change is mechanical: change `class X { … }` to `record X(…)` with the properties as positional parameters, or use `init` accessors in place of `set` for an immutable class.',
+        q: 'Can I get records and not classes?',
+        a: 'Not automatically. Change `class X { … }` to `record X(…)` with positional parameters, or change `set` to `init`.',
       },
     ],
     related: ['json-to-typescript', 'json-to-go', 'json-to-python-dataclass', 'json-validator'],
@@ -847,23 +835,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Where is my draft stored?',
-        a: 'Nowhere, unless you turn on autosave. Then it is only in the localStorage of this browser, on this device. There is no account and no sync. The panel shows the time of the last save, and a "delete saved draft" button is always next to it.',
+        a: 'Nowhere, unless you turn on autosave. Then it is only in the localStorage of this browser. The panel shows the time of the last save and a "delete saved draft" button.',
       },
       {
         q: 'Which Markdown flavor does the preview use?',
-        a: 'GitHub Flavored Markdown: pipe tables, task lists, strikethrough, fenced code blocks and autolinks, on top of CommonMark. An option treats a single newline as a line break. This matches GitHub comments, but CommonMark paragraphs do not work this way.',
+        a: 'GitHub Flavored Markdown: CommonMark plus pipe tables, task lists, strikethrough, fenced code blocks and autolinks. An option treats a single newline as a line break, as GitHub comments do.',
       },
       {
         q: 'Is raw HTML in my Markdown rendered?',
-        a: 'Only the safe parts. The preview goes through an allowlist sanitizer: script, style, iframe, form and similar elements are removed, each inline event handler is removed, and any URL that is not http, https, mailto, tel or a relative path is dropped. Your source does not change. The filter applies only to the preview.',
+        a: 'Only the safe parts. The preview removes scripts, styles, iframes, forms, event handlers and unsafe links. Your source does not change.',
       },
       {
         q: 'How do the two panes stay in sync?',
-        a: 'When you scroll one pane, the other scrolls in proportion. The sync uses a ratio and does not map line by line, so a document with a very tall image or code block drifts slightly.',
+        a: 'When you scroll one pane, the other scrolls in proportion. In a document with a very tall image or code block, they can drift apart slightly.',
       },
       {
         q: 'Can I export to Word or PDF?',
-        a: 'Download the HTML and open it in Word, or use the print button and choose "Save as PDF". For a real .docx there is a dedicated Markdown to Word tool elsewhere on the site.',
+        a: 'Use the print button and choose "Save as PDF", or use the Markdown to Word tool for a .docx file.',
       },
     ],
     related: [
@@ -897,23 +885,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Can I paste straight from Excel or Google Sheets?',
-        a: 'Yes. A spreadsheet copies as tab-separated text. The paste box detects it automatically, and also comma, semicolon and pipe separated values, HTML tables and existing Markdown tables. The detected format shows next to the box.',
+        a: 'Yes. The paste box detects tab, comma, semicolon and pipe separated values, HTML tables and Markdown tables, and shows the format next to the box.',
       },
       {
         q: 'How do I set column alignment?',
-        a: 'Click the alignment button above a column to cycle left, center and right. That writes the `:---`, `:---:` and `---:` markers into the separator row, which is what GitHub, GitLab and most Markdown renderers use.',
+        a: 'Click the alignment button above a column to switch between left, center and right. This writes `:---`, `:---:` or `---:` into the separator row.',
       },
       {
         q: 'What if a cell contains a pipe character?',
-        a: 'It is escaped as `\\|` automatically, which is the GFM rule. Newlines inside a cell become `<br>`, because a Markdown table row cannot span lines.',
+        a: 'It is escaped as `\\|`. A newline inside a cell becomes `<br>`, because a Markdown table row cannot have several lines.',
       },
       {
         q: 'Does the padding matter?',
-        a: 'Not to the renderer: a table with ragged pipes renders the same. It matters to people who read the source, and to your diffs. Padding is on by default. Turn it off for the smallest output.',
+        a: 'Only for people who read the source, because the table looks the same when it is rendered. Turn it off for the smallest output.',
       },
       {
         q: 'Is my data saved?',
-        a: 'Only if you turn on "keep this table on this device", which writes the grid to the localStorage of this browser. When you turn it off, the saved grid is deleted immediately. Nothing is sent anywhere.',
+        a: 'Only if you turn on "keep this table on this device", which saves it in the localStorage of this browser. When you turn it off, the saved table is deleted.',
       },
     ],
     related: [
@@ -942,19 +930,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does it handle quoted fields?',
-        a: 'Yes. The parser follows RFC 4180: a field in double quotes can contain commas, newlines and doubled quotes, and none of them break the column split. A naive split on commas, which most online converters use, mangles exactly those rows.',
+        a: 'Yes. A field in double quotes can contain commas, newlines and doubled quotes (RFC 4180).',
       },
       {
         q: 'How is the delimiter detected?',
-        a: 'The tool reads the first rows and picks the separator that gives a consistent column count. It recognizes comma, tab, semicolon and pipe. This covers CSV exported in European locales (semicolon) and data copied from a spreadsheet (tab).',
+        a: 'The tool picks the separator that gives the same number of columns in the first rows: comma, tab, semicolon or pipe.',
       },
       {
         q: 'My first row is data, not a header. What do I do?',
-        a: 'Turn off "first row is a header" in the output options. Markdown tables always render a header row, so a generic `Column 1`, `Column 2` header is emitted instead and all of your rows stay in the body.',
+        a: 'Turn off "first row is a header" in the output options. The table then gets the headers `Column 1`, `Column 2` and so on, because a Markdown table needs a header row.',
       },
       {
         q: 'Can I edit before exporting?',
-        a: 'Yes. The parsed data goes into an editable grid, so you can fix a typo, delete a column or set alignment before you copy the Markdown.',
+        a: 'Yes. Edit cells, delete columns or set the alignment in the grid before you copy the Markdown.',
       },
     ],
     related: [
@@ -982,20 +970,20 @@ export const tools: Tool[] = [
     icon: 'Table2',
     faqs: [
       {
-        q: 'What exactly should I paste?',
-        a: 'The HTML source of the table, starting at `<table>`. In a browser, right-click the table, choose Inspect, then copy the outer HTML of the `<table>` node. A copy of the rendered table usually arrives as tab-separated text. The CSV to Markdown Table tool handles that.',
+        q: 'What should I paste?',
+        a: 'The HTML source from `<table>`. In a browser, right-click the table, choose Inspect, and copy the outer HTML of the `<table>` element. If you copy the table from the page itself, use the CSV to Markdown Table tool.',
       },
       {
         q: 'What happens to formatting inside cells?',
-        a: 'It is flattened to text. Bold, links and spans inside a cell become their plain text content, and runs of whitespace collapse to a single space. Markdown tables cannot contain block elements, so a nested list or a second table cannot survive the trip.',
+        a: 'It becomes plain text. Bold, links and spans keep only their text, and a list or table inside a cell is not kept.',
       },
       {
         q: 'Are colspan and rowspan supported?',
-        a: 'No. No Markdown table format supports them, because GFM tables are strictly rectangular. A merged cell becomes a single cell in its own column and the rest of the row shifts, so check the grid before you export.',
+        a: 'No, because Markdown tables do not support them. A merged cell becomes a single cell and the rest of the row shifts, so check the grid.',
       },
       {
         q: 'Does it keep the alignment?',
-        a: 'Yes, when it is expressed as an `align` attribute on the header cells. Alignment set in CSS cannot be read from the markup alone, so set those columns manually in the grid.',
+        a: 'Yes, from an `align` attribute on the header cells. For alignment set in CSS, use the buttons in the grid.',
       },
     ],
     related: [
@@ -1023,19 +1011,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What counts as a valid Markdown table?',
-        a: 'A header row of pipe-separated cells, then a separator row where every cell is dashes with optional colons, then the body. Leading and trailing pipes are optional. If the separator row is missing or its cell count does not match the header, the tool tells you and does not guess.',
+        a: 'A header row with cells between pipes, then a separator row of dashes with optional colons, then the body. If the separator row is missing or has a different number of cells, the tool tells you.',
       },
       {
         q: 'How do I open the result in Excel?',
-        a: 'Download the CSV and open it. If your locale uses a comma as the decimal separator, choose the semicolon delimiter first, or Excel puts every row in one column. The delimiter switch is under the output.',
+        a: 'Download the CSV and open it. If your locale uses a comma as the decimal separator, choose the semicolon delimiter, or Excel puts every row in one column.',
       },
       {
         q: 'What happens to escaped pipes and <br> tags?',
-        a: '`\\|` becomes a literal pipe inside the CSV field, correctly quoted. `<br>` stays as text. A CSV field can contain a real newline, and a silent conversion would change your data. Replace it yourself if you want a newline.',
+        a: '`\\|` becomes a pipe inside the CSV field. `<br>` stays as text.',
       },
       {
         q: 'Can I get JSON instead?',
-        a: 'Yes. Switch the output format to JSON and each body row becomes an object keyed by the header cells. Use this to turn a documentation table into fixtures or seed data.',
+        a: 'Yes. Switch the output format to JSON, and each row becomes an object with the header cells as keys.',
       },
     ],
     related: [
@@ -1063,19 +1051,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How does hex map to RGB?',
-        a: 'Each pair of hex digits is one channel in base 16. `#2563eb` splits into 25, 63 and eb, which are 37, 99 and 235 in decimal, so `rgb(37, 99, 235)`. Three-digit shorthand doubles each digit: `#2ce` means `#22ccee`.',
+        a: 'Each pair of hex digits is one channel in base 16. `#2563eb` splits into 25, 63 and eb, which are 37, 99 and 235 in decimal. Three-digit shorthand doubles each digit: `#2ce` is `#22ccee`.',
       },
       {
         q: 'What does an eight-digit hex code mean?',
-        a: 'The last pair is alpha, from 00 (transparent) to ff (opaque). `#2563eb80` is about 50% opacity. Every current browser supports it. For very old browsers, use `rgba()`.',
+        a: 'The last pair is alpha, from 00 (transparent) to ff (opaque). `#2563eb80` is about 50% opacity.',
       },
       {
         q: 'Why does the page show contrast ratios?',
-        a: 'You usually convert a color because you want to put text on it. WCAG asks for 4.5:1 for body text and 3:1 for large text. The two figures show whether white or black text passes on this background.',
+        a: 'They show whether white or black text is legible on the color. WCAG asks for 4.5:1 for body text and 3:1 for large text.',
       },
       {
         q: 'Can I paste a color name?',
-        a: 'Yes. Any of the 148 CSS named colors works (`rebeccapurple`, `tomato`, `cornflowerblue`), and so do bare triples like `37 99 235`. The nearest named color is listed at the bottom of the table for any input.',
+        a: 'Yes, any of the 148 CSS named colors, such as `rebeccapurple` or `tomato`. The table also shows the nearest named color for any input.',
       },
     ],
     related: ['rgb-to-hex', 'hex-to-hsl', 'rgba-to-hex', 'color-converter', 'color-palette-generator'],
@@ -1093,19 +1081,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What input formats are accepted?',
-        a: '`rgb(37, 99, 235)`, the modern space syntax `rgb(37 99 235 / 50%)`, percentages, `rgba()` with a 0–1 alpha, and a bare triple such as `37, 99, 235`. The tool clamps out-of-range values to 0–255.',
+        a: '`rgb(37, 99, 235)`, the space syntax `rgb(37 99 235 / 50%)`, percentages, `rgba()` with a 0–1 alpha, and a bare triple such as `37, 99, 235`. Values outside 0–255 are limited to that range.',
       },
       {
         q: 'Why do designers still use hex?',
-        a: 'Habit and compactness. Six characters carry the same information as `rgb(37, 99, 235)` and paste more cleanly into a spreadsheet, a Figma field or a Slack message. To a browser the two are identical.',
+        a: 'It is shorter than `rgb(37, 99, 235)` and every design tool accepts it. Browsers treat the two the same.',
       },
       {
         q: 'Does converting lose precision?',
-        a: 'Not for whole-number channels: 0–255 maps exactly onto 00–ff. Percentages and alpha do round. An alpha of 0.5 becomes 80 in hex, which is 128/255, or 50.2%. The difference is invisible.',
+        a: 'Not for whole-number channels. Percentages and alpha are rounded: an alpha of 0.5 becomes 80 in hex, which is 50.2%.',
       },
       {
-        q: 'Where does the shorthand form come from?',
-        a: 'Three-digit hex is possible only when both digits of each channel match: `#2244cc` can be written `#24c`, but `#2563eb` cannot. The full form is always shown.',
+        q: 'When can I use three-digit hex?',
+        a: 'When both digits of each channel match: `#2244cc` can be `#24c`, but `#2563eb` has no short form.',
       },
     ],
     related: ['hex-to-rgb-converter', 'hsl-to-hex', 'rgba-to-hex', 'color-converter'],
@@ -1122,20 +1110,20 @@ export const tools: Tool[] = [
     icon: 'Droplet',
     faqs: [
       {
-        q: 'Why work in HSL at all?',
-        a: 'It maps onto the things that designers change. A darker version of a color has the same hue and saturation and a lower lightness. A muted version has the same hue and less saturation. In hex, both are guesswork.',
+        q: 'Why use HSL?',
+        a: 'It is easy to change by hand. For a darker color, lower the lightness. For a muted one, lower the saturation.',
       },
       {
         q: 'How do I build a tint and shade scale?',
-        a: 'Take the hue and saturation from the conversion and change the lightness in even steps: 95%, 90%, 80% and down to 15%. Reduce saturation slightly at the extremes, or the lightest tints look chalky and the darkest shades look muddy.',
+        a: 'Keep the hue and saturation and change the lightness in even steps, from 95% down to 15%. Lower the saturation slightly at both ends, where colors can look chalky or muddy.',
       },
       {
         q: 'What does the hue number mean?',
-        a: 'A position on the color wheel in degrees: 0 red, 60 yellow, 120 green, 180 cyan, 240 blue, 300 magenta. Adding 180 gives the complementary color; ±30 gives analogous colors.',
+        a: 'A position on the color wheel in degrees: 0 red, 60 yellow, 120 green, 180 cyan, 240 blue, 300 magenta. Add 180 for the complementary color, or ±30 for analogous colors.',
       },
       {
         q: 'Is HSL the same as HSB or HSV?',
-        a: 'No. HSL lightness goes from black through the pure hue at 50% to white at 100%. HSV/HSB brightness goes from black to the pure hue at 100% and never reaches white. The table shows both values.',
+        a: 'No. HSL gives the pure hue at 50% lightness and white at 100%. HSV/HSB gives the pure hue at 100% brightness. The table shows both.',
       },
     ],
     related: ['hsl-to-hex', 'hex-to-rgb-converter', 'color-palette-generator', 'css-gradient-generator'],
@@ -1153,19 +1141,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What input does it accept?',
-        a: '`hsl(221, 83%, 53%)`, the space syntax `hsl(221 83% 53% / 50%)`, `hsla()` with a 0–1 alpha, and a bare triple with percent signs such as `221 83% 53%`. Hue wraps, so 380 is treated as 20.',
+        a: '`hsl(221, 83%, 53%)`, the space syntax `hsl(221 83% 53% / 50%)`, `hsla()` with a 0–1 alpha, and a bare triple such as `221 83% 53%`. Hue wraps, so 380 is 20.',
       },
       {
-        q: 'Why does my hex look slightly different from the HSL I typed?',
-        a: 'Rounding. HSL is continuous and hex is a 24-bit grid, so the conversion snaps to the nearest color on the grid. A round trip hex → HSL → hex always returns the original byte. A round trip in the other direction can shift a hue by a fraction of a degree.',
+        q: 'Why is my hex slightly different from the HSL I typed?',
+        a: 'Hex has only whole-number channels, so the result is the nearest hex color. A hex color converted to HSL and back stays the same.',
       },
       {
-        q: 'Should I ship HSL or hex in my CSS?',
-        a: 'Either. Browsers treat them the same. HSL is easier to maintain in a design-token file, because one hue can give a whole scale. Hex is easier to paste between tools. Many teams store HSL channel values in a custom property and compose them where needed.',
+        q: 'Should I use HSL or hex in my CSS?',
+        a: 'Either. Browsers treat them the same. HSL is easier to change by hand, and hex is easier to copy between tools.',
       },
       {
-        q: 'What about oklch and other modern color spaces?',
-        a: 'They are better for perceptual uniformity. This converter does not output them, because a correct sRGB-to-Oklab conversion needs more care than this page can show. Convert to hex here and use a dedicated tool for wide-gamut work.',
+        q: 'Can I convert to OKLCH?',
+        a: 'Use the color converter on this site, which shows OKLCH for any color.',
       },
     ],
     related: ['hex-to-hsl', 'rgb-to-hex', 'color-converter', 'css-gradient-generator'],
@@ -1188,19 +1176,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How is alpha written in hex?',
-        a: 'As a fourth pair of digits appended to the six: `#RRGGBBAA`. An alpha of 1 is `ff`, 0.5 is `80`, 0 is `00`. Four-digit shorthand `#RGBA` works the same way as three-digit shorthand does for opaque colors.',
+        a: 'As a fourth pair of digits: `#RRGGBBAA`. An alpha of 1 is `ff`, 0.5 is `80` and 0 is `00`. The short form is `#RGBA`.',
       },
       {
         q: 'Is 8-digit hex safe to use?',
-        a: 'Yes in every current browser. If you need to support something very old, use `rgba()`, which has been supported far longer and expresses exactly the same color.',
+        a: 'Yes, in every current browser. For very old ones, use `rgba()`.',
       },
       {
         q: 'Why does my semi-transparent color look different over a dark background?',
-        a: 'Alpha is a blend instruction. `rgba(0, 0, 0, 0.5)` is gray on white and near-black on dark gray. For one fixed color that looks the same everywhere, composite it against your real background and use the opaque hex that results.',
+        a: 'Alpha blends the color with its background. For one fixed color, use the flat hex that this page shows for your background.',
       },
       {
         q: 'How do I convert a percentage opacity?',
-        a: 'Divide by 100 to get the 0–1 alpha, then multiply by 255 and convert to hex. Or type the percentage into the slider on this page and read the eight-digit value from the table.',
+        a: 'Divide by 100, multiply by 255 and convert to hex. Or set the percentage with the slider on this page.',
       },
     ],
     related: ['hex-to-rgb-converter', 'rgb-to-hex', 'hex-to-hsl', 'color-converter'],
@@ -1218,19 +1206,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How accurate is this conversion?',
-        a: 'It is the naive, device-independent formula, the same one that design software uses when color management is off. It is a reasonable starting point. It is not a press-ready separation. A real conversion depends on an ICC profile for the specific paper, ink and press.',
+        a: 'It uses the standard formula with no color profile, so it is a starting point. A real conversion depends on the ICC profile of the paper, ink and press.',
       },
       {
         q: 'Why does my bright screen color look dull in print?',
-        a: 'sRGB can display colors that CMYK ink cannot reproduce, especially saturated cyans, greens and oranges. These are "out of gamut": the conversion picks the closest printable color, which is duller. No formula can fix this. It is a physical limit of ink on paper.',
+        a: 'CMYK ink cannot print some colors that a screen shows, mostly bright cyans, greens and oranges. They come out duller.',
       },
       {
         q: 'What is the K channel for?',
-        a: 'Black. In theory, equal amounts of cyan, magenta and yellow make black. In practice they make a muddy brown, soak the paper and use three times as much ink. K prints black directly and is subtracted from the other three, so the formula calculates it first.',
+        a: 'Black. Equal amounts of cyan, magenta and yellow give a muddy brown and use three times as much ink, so black has its own ink.',
       },
       {
         q: 'What should I give my printer?',
-        a: 'Ask them. Most commercial printers want a PDF with a specific output intent, or they run the conversion themselves from your RGB file with the right profile. Use these numbers to set expectations and to match a brand color approximately. Do not use them as final artwork values.',
+        a: 'Ask them. Most commercial printers want a PDF with a specific output intent, or convert your RGB file themselves. Use these numbers only for an approximate match.',
       },
     ],
     related: ['hex-to-rgb-converter', 'hex-to-hsl', 'color-converter', 'color-palette-generator'],
@@ -1258,24 +1246,24 @@ export const tools: Tool[] = [
     popular: true,
     faqs: [
       {
-        q: 'What is the formula?',
-        a: 'rem = px ÷ root font size. With the browser default of 16 px, 24 px is 1.5 rem and 14 px is 0.875 rem. The page shows the division with your own numbers, so you can check it.',
+        q: 'What is the px to rem formula?',
+        a: 'rem = px ÷ root font size. With the browser default of 16 px, 24 px is 1.5 rem and 14 px is 0.875 rem.',
       },
       {
-        q: 'Why use rem instead of px?',
-        a: 'rem follows the font-size setting of the browser, and px does not. A person who sets the default to 20 px, because 16 px is hard to read, gets a proportionally larger interface. For most sites, this is the accessibility change with the largest effect.',
+        q: 'Why use rem and not px?',
+        a: 'rem follows the font size that a person sets in the browser, and px does not.',
       },
       {
-        q: 'What does the bulk rewrite skip, and why?',
-        a: 'By default: zero values, because `0rem` is noise; 1–2 px values, because they are usually hairline borders that must stay crisp at any zoom; and anything in a `@media` prelude, because breakpoints in rem behave differently from breakpoints in px. Each of these is a switch. Strings, comments and `url()` contents never change.',
+        q: 'What does the bulk rewrite skip?',
+        a: 'By default: zero values, 1–2 px values (usually thin borders), and `@media` queries. Each has a switch. Strings, comments and `url()` never change.',
       },
       {
         q: 'Should I set html { font-size: 62.5% } to make 1 rem = 10 px?',
-        a: 'It makes the arithmetic easier and is a common trick. But it changes the default text size for anyone who has not overridden it, and it breaks the link with the size that the user chose. If your project uses it, set the root font size field here to 10. If not, leave it at 16.',
+        a: 'It makes the arithmetic easier, but you must then set the body text back to 1.6rem. If your project uses it, set the root font size here to 10. If not, leave it at 16.',
       },
       {
-        q: 'Is rem right for everything?',
-        a: 'No. Use rem for type, spacing and radii. Use px for hairline borders and for things that must not scale. Use ch or ex for measure. Use % or fr for layout that must fill its container.',
+        q: 'Should I use rem for everything?',
+        a: 'Use rem for type and spacing, px for thin borders, ch for line length, and % or fr for layout that fills its container.',
       },
     ],
     related: ['rem-to-px', 'px-to-em', 'px-to-pt', 'px-to-percent', 'css-gradient-generator'],
@@ -1292,20 +1280,20 @@ export const tools: Tool[] = [
     icon: 'Ruler',
     faqs: [
       {
-        q: 'What is the formula?',
-        a: 'px = rem × root font size. At the 16 px default, 1.5 rem is 24 px and 0.875 rem is 14 px. Change the root field if your project sets `html { font-size }` to a different value, and each number on the page changes with it.',
+        q: 'What is the rem to px formula?',
+        a: 'px = rem × root font size. At the 16 px default, 1.5 rem is 24 px and 0.875 rem is 14 px. Change the root field if your project sets another size on `html`.',
       },
       {
-        q: 'Why would I convert back to px?',
-        a: 'To check a design against a mockup. Figma, Sketch and screenshots are in pixels, so when a stakeholder asks why the heading "looks small", you convert 1.75 rem to 28 px. It is also how you check that a hit target is at least the 44 px minimum.',
+        q: 'Why convert rem to px?',
+        a: 'To compare your CSS with a mockup in Figma or a screenshot, which use pixels, or to check that a button is large enough to tap.',
       },
       {
         q: 'Does the result change on a high-DPI screen?',
-        a: 'No. A CSS pixel is a logical unit. On a 2× display, 24 CSS px is 48 device pixels, but the physical size is the same. The device pixel ratio exists for this reason.',
+        a: 'No. On a 2× display, 24 CSS px are 48 device pixels with the same physical size.',
       },
       {
         q: 'What if a parent element sets a font size?',
-        a: 'It has no effect on rem. This is the difference between rem and em: rem is always relative to the root element, at any nesting depth. If nesting matters to you, use the em converter.',
+        a: 'It has no effect on rem, which always uses the root element. For em, use the em converter.',
       },
     ],
     related: ['px-to-rem-converter', 'em-to-px', 'px-to-pt', 'px-to-percent'],
@@ -1322,19 +1310,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is em relative to?',
-        a: "The font size of the element itself, except for the `font-size` property, where it is relative to the parent. This one exception causes most em confusion. Set the parent font size field on this page to the computed font size of the containing element.",
+        a: 'The font size of the element itself. Only the `font-size` property uses the size of the parent. Set the parent field on this page to the computed font size of the containing element.',
       },
       {
-        q: 'What is the compounding problem?',
-        a: 'em multiplies down the tree. If a list sets `font-size: 0.9em` and a nested list inherits the same rule, the second level is 0.81em, the third 0.729em, and by the fourth your text is unreadable. rem avoids this, because it is always relative to the root.',
+        q: 'Why does text get smaller in nested lists?',
+        a: 'em values multiply. If a list sets `font-size: 0.9em`, the second level is 0.81em and the third 0.729em. rem avoids this.',
       },
       {
-        q: 'So when should I use em?',
-        a: 'When you want something to scale with its own text. Padding inside a button, the gap between an icon and its label, and a border-radius on a chip all look right in em, because they follow the font size of the component wherever it is used. Global type scales belong in rem.',
+        q: 'When should I use em?',
+        a: 'For spacing that must scale with the text of a component, such as button padding or the gap between an icon and its label. Use rem for the type scale of a site.',
       },
       {
         q: 'Does the bulk rewrite know the parent size of each rule?',
-        a: 'No. That depends on where the element is in the DOM. The rewrite applies the one parent size that you set at the top. For a stylesheet with several nested contexts, convert one section at a time.',
+        a: 'No. It uses the one parent size that you set at the top. Convert a stylesheet with several nested sizes one section at a time.',
       },
     ],
     icon: 'Scaling',
@@ -1352,20 +1340,20 @@ export const tools: Tool[] = [
     icon: 'Scaling',
     faqs: [
       {
-        q: 'What is the formula?',
-        a: 'px = em × parent font size. At a 16 px parent, 1.25 em is 20 px. At a 14 px parent, the same 1.25 em is 17.5 px. For this reason you cannot read em values at a glance as you can rem values.',
+        q: 'What is the em to px formula?',
+        a: 'px = em × parent font size. At a 16 px parent, 1.25 em is 20 px. At a 14 px parent, it is 17.5 px.',
       },
       {
         q: 'How do I find the parent font size?',
-        a: 'In devtools, select the parent element and read `font-size` in the Computed panel. That is the resolved pixel value after inheritance. Type it into the field above.',
+        a: 'In your browser’s developer tools, select the parent element and read `font-size` in the Computed panel.',
       },
       {
-        q: 'Why does my padding measure something unexpected?',
-        a: 'Check whether the element sets its own `font-size`. Padding in em uses the computed size of the element itself, but a `font-size` in em on the same element uses the size of the parent. Two different bases in one rule surprise most developers at least once.',
+        q: 'Why is my padding a different size than I expect?',
+        a: 'The element probably sets its own `font-size`. Padding in em uses that size, but `font-size` in em uses the size of the parent.',
       },
       {
         q: 'Do media queries accept em?',
-        a: 'Yes. In a media query, em is always relative to the initial font size (the browser default or the user setting) and never to the declared size of the root element. For this reason em breakpoints are more predictable than rem breakpoints when a project changes the root size.',
+        a: 'Yes. In a media query, em uses the default font size of the browser or the user setting, never a size declared in your CSS.',
       },
     ],
     related: ['px-to-em', 'rem-to-px', 'px-to-rem-converter', 'px-to-pt'],
@@ -1387,20 +1375,20 @@ export const tools: Tool[] = [
     icon: 'Proportions',
     faqs: [
       {
-        q: 'What is the exact relationship?',
-        a: 'CSS fixes 1 inch = 96 px and 1 inch = 72 pt, so 1 pt = 96/72 px = 1.3333 px, and 1 px = 0.75 pt. 12 pt is exactly 16 px. This is why the browser default body size is 16 px: it matches the classic 12 pt of a printed page.',
+        q: 'How many px is 1 pt?',
+        a: '1.3333 px. CSS sets 1 inch to 96 px and to 72 pt, so 1 px is 0.75 pt and 12 pt is 16 px.',
       },
       {
         q: 'Is the pixel here a real screen pixel?',
-        a: 'No. The CSS "reference pixel" is a unit of angular measure, defined so that content looks the same size at a normal viewing distance on any device. For this reason 96 px per inch is true at any display density.',
+        a: 'No. A CSS pixel is a reference unit, so 96 px per inch is true in CSS at any display density.',
       },
       {
         q: 'When do I need points?',
-        a: 'Print stylesheets, PDF generation, and any place where you match a document made in Word or InDesign. Keep screen CSS in rem and px. Points give no benefit on a display and confuse the type scale.',
+        a: 'For print stylesheets, PDF files, and to match a document made in Word or InDesign. Use rem and px for screens.',
       },
       {
-        q: 'Why does my printed page not match?',
-        a: 'Printers scale. Most browsers apply shrink-to-fit and a default margin when they print, so a 12 pt heading can come out at 11 pt. If exact sizing matters, set explicit `@page` margins and turn off scaling in the print dialog.',
+        q: 'Why does my printed page have a different size?',
+        a: 'Most browsers shrink the page to fit the paper. Set `@page` margins and turn off scaling in the print dialog.',
       },
     ],
     related: ['px-to-rem-converter', 'px-to-percent', 'rem-to-px', 'length-converter'],
@@ -1423,19 +1411,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is a percentage relative to?',
-        a: 'It depends on the property, and this often causes errors. For `font-size` it is the font size of the parent, which is what this converter calculates. For `width` it is the width of the containing block. For `padding` and `margin` it is also the width of the containing block, even for top and bottom values. For `line-height` it is the font size of the element itself.',
+        a: 'For `font-size`, the font size of the parent, which this converter calculates. For `width`, `padding` and `margin`, the width of the containing block, even for top and bottom. For `line-height`, the font size of the element.',
       },
       {
         q: 'Where is percentage font sizing still used?',
-        a: 'Mostly on the root element. `html { font-size: 100% }` is the standard way to respect the size that the user chose, and `62.5%` is the known trick that makes 1 rem equal 10 px. Below the root, rem and em are easier to work with.',
+        a: 'Mostly on the root element. `html { font-size: 100% }` respects the size that the user chose, and `62.5%` makes 1 rem equal 10 px.',
       },
       {
         q: 'Do percentages compound like em?',
-        a: 'Yes, in the same way: a percentage font size is em in a different notation. Nested elements that each multiply by 90% shrink just as fast. Use rem to avoid this.',
+        a: 'Yes. Nested elements that each set 90% get smaller at each level. Use rem to avoid this.',
       },
       {
         q: 'How do I convert a pixel width to a percentage?',
-        a: 'Set the parent size field to the width of the container in pixels, then read the percentage. A 320 px column in a 1200 px container is 26.6667%. In a modern layout, grid or flex is usually a better choice.',
+        a: 'Set the parent size field to the width of the container in pixels. A 320 px column in a 1200 px container is 26.6667%.',
       },
     ],
     related: ['px-to-rem-converter', 'px-to-em', 'px-to-pt', 'percentage-calculator'],
@@ -1463,23 +1451,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What do the five classes mean?',
-        a: '1xx is informational handshake traffic. 2xx means the request succeeded. 3xx means you need to go somewhere else. 4xx means the request was wrong, and the same request will fail again. 5xx means the server failed and the request may have been correct, so retry an idempotent request with backoff.',
+        a: '1xx is informational. 2xx means success. 3xx means the client must go to another address. 4xx means the request was wrong. 5xx means the server failed, so a retry can work.',
       },
       {
         q: 'Which codes are not part of HTTP?',
-        a: 'Several of the most-searched ones. 499 is the "client closed request" code of nginx, and 520 through 526 are Cloudflare codes. They are marked "non-standard" here, because generic clients do not understand them if your own application sends them.',
+        a: '499 is a code of nginx, and 520 through 526 are Cloudflare codes. They are marked "non-standard" here.',
       },
       {
-        q: 'When should an API return 400 versus 422?',
-        a: '400 when the request itself is malformed: unparseable JSON, a bad header, an invalid percent-encoding. 422 when the syntax is correct but the data fails validation. The difference matters, because a 400 is a client bug and a 422 is usually a user-input problem that you can show in a form.',
+        q: 'When should an API return 400 or 422?',
+        a: '400 when the request cannot be parsed, such as invalid JSON. 422 when the syntax is correct but the data fails validation.',
       },
       {
-        q: 'Is 401 or 403 the right choice?',
-        a: '401 means "I do not know who you are" and must include a `WWW-Authenticate` header. 403 means "I know who you are and you still may not". Sending 401 for an authorization failure sends clients into a token-refresh loop that can never succeed.',
+        q: 'When should an API return 401 or 403?',
+        a: '401 when the client is not signed in, with a `WWW-Authenticate` header. 403 when the client is signed in but not allowed.',
       },
       {
         q: 'Where does this data come from?',
-        a: 'The RFCs (RFC 9110 for the core semantics, plus the extension RFCs cited on each code) and the IANA HTTP Status Code Registry. The causes and fixes are practitioner notes and are not part of a specification.',
+        a: 'From RFC 9110 and the extension RFCs cited on each code, and the IANA HTTP Status Code Registry. The causes and fixes are practical notes and not part of a specification.',
       },
     ],
     related: ['mime-types', 'json-validator', 'url-encoder-decoder', 'jwt-decoder'],
@@ -1501,20 +1489,20 @@ export const tools: Tool[] = [
     icon: 'FileType',
     faqs: [
       {
-        q: 'Why does the Content-Type header matter so much?',
-        a: 'It is the only thing that tells the browser what a response is. Serve JavaScript as `text/plain` with `X-Content-Type-Options: nosniff`, and the browser refuses to run it. Serve a font as `application/octet-stream` and it downloads and does not load. Almost every static-asset bug that "works locally but not in production" is a MIME type.',
+        q: 'Why does the Content-Type header matter?',
+        a: 'It tells the browser what a response is. With `X-Content-Type-Options: nosniff`, a browser refuses to run JavaScript that is served as `text/plain`.',
       },
       {
         q: 'Which types are most often wrong?',
-        a: 'Four come up often. `image/jpg` does not exist: it is `image/jpeg`. `audio/mp3` does not exist: it is `audio/mpeg`. WebAssembly must be `application/wasm` or streaming instantiation fails. And `text/javascript` replaces `application/javascript`, though both work.',
+        a: '`image/jpg` (use `image/jpeg`), `audio/mp3` (use `audio/mpeg`) and WebAssembly without `application/wasm`. `text/javascript` has replaced `application/javascript`, but both work.',
       },
       {
         q: 'Should I add a charset?',
-        a: 'For `text/*`, yes: `text/html; charset=utf-8`. Without it the default is not UTF-8, and older browsers decode accented characters incorrectly. For `application/json`, no: the JSON specification fixes the encoding as UTF-8 and defines no charset parameter.',
+        a: 'For `text/*`, yes: `text/html; charset=utf-8`. For `application/json`, no, because JSON is always UTF-8.',
       },
       {
-        q: 'How do I force a download instead of displaying inline?',
-        a: 'Keep the correct MIME type and add `Content-Disposition: attachment; filename="report.csv"`. A false `application/octet-stream` label also works, but it breaks anything that inspects the type.',
+        q: 'How do I make a file download and not open?',
+        a: 'Keep the correct MIME type and add `Content-Disposition: attachment; filename="report.csv"`.',
       },
     ],
     related: ['http-status-codes', 'ascii-table', 'image-metadata-viewer', 'file-hash-checker'],
@@ -1538,19 +1526,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What are the control characters for?',
-        a: 'They come from teletypes, and most are obsolete, but a few are still everywhere: 9 is tab, 10 is line feed (the newline on Unix and in every internet protocol), 13 is carriage return (paired with LF on Windows), 27 is escape, which begins every ANSI terminal color sequence, and 0 terminates a C string.',
+        a: 'Most are obsolete. Still in use: 9 is tab, 10 is line feed, 13 is carriage return, 27 is escape (it starts terminal color codes), and 0 ends a C string.',
       },
       {
         q: 'Why do codes 128–159 show as unassigned?',
-        a: 'In ISO-8859-1 they are a second block of control characters with no printable meaning. Windows-1252 puts curly quotes, the em dash and the euro sign there. For this reason a smart quote pasted from Word turns into â€œ when a page is declared as Latin-1 by mistake.',
+        a: 'In ISO-8859-1 they are control characters. Windows-1252 has curly quotes, the em dash and the euro sign there.',
       },
       {
         q: 'Is ASCII the same as UTF-8?',
-        a: 'For the first 128 characters, yes: UTF-8 was designed so that each ASCII byte encodes itself. Above 127 they are different: UTF-8 uses multi-byte sequences, and Latin-1 uses single bytes. This compatibility is the reason UTF-8 won.',
+        a: 'The first 128 characters are the same. Above 127, UTF-8 uses several bytes and Latin-1 uses one.',
       },
       {
-        q: 'How do I convert a character to its code in code?',
-        a: 'JavaScript: `"A".charCodeAt(0)` gives 65 and `String.fromCharCode(65)` reverses it. Python: `ord("A")` and `chr(65)`. For anything above U+FFFF, use `codePointAt` and `fromCodePoint` in JavaScript, because `charCodeAt` returns half a surrogate pair.',
+        q: 'How do I get the ASCII code of a character in code?',
+        a: 'JavaScript: `"A".charCodeAt(0)` gives 65 and `String.fromCharCode(65)` reverses it. Python: `ord("A")` and `chr(65)`. For emoji in JavaScript, use `codePointAt` and `fromCodePoint`.',
       },
     ],
     related: ['html-entity-reference', 'number-base-converter', 'mime-types', 'case-converter'],
@@ -1561,7 +1549,7 @@ export const tools: Tool[] = [
     title: 'HTML Entity Reference',
     h1: 'HTML entities reference',
     description:
-      'HTML entity reference: a searchable table of named, decimal and hexadecimal references for arrows, currency, maths, Greek letters, accents and dashes.',
+      'HTML entity reference: a searchable table of named, decimal and hexadecimal references for arrows, currency, math, Greek letters, accents and dashes.',
     keywords: [
       'html entities list',
       'html special characters',
@@ -1574,19 +1562,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which characters must I escape?',
-        a: 'In HTML text content, only `&` and `<` are strictly required. In an attribute value, also escape the quote that delimits it. Everything else is optional in a UTF-8 document: you can type é and the em dash (U+2014) directly.',
+        a: 'In HTML text, `&` and `<`. In an attribute value, also the quote around it. In a UTF-8 document you can type all other characters, such as é, directly.',
       },
       {
-        q: 'Named, decimal or hexadecimal?',
-        a: 'Named references are readable and safe in HTML, so use them. XML has only five names, so use numeric references there. Hexadecimal matches how the Unicode standard writes code points (U+2014 → `&#x2014;`), which makes it easier to check against a character chart.',
+        q: 'Should I use named, decimal or hexadecimal entities?',
+        a: 'Named entities are easy to read in HTML. XML has only five of them, so use numeric references there. The hexadecimal form matches Unicode notation (U+2014 → `&#x2014;`).',
       },
       {
-        q: 'When should I actually use &nbsp;?',
-        a: 'To stop a line break at a specific place: between a number and its unit ("10&nbsp;kg"), before a lone short word at the end of a heading, or in "Figure&nbsp;4". A run of them for indentation is a layout hack. Use CSS padding or margin.',
+        q: 'When should I use &nbsp;?',
+        a: 'To prevent a line break, for example between a number and its unit ("10&nbsp;kg"). For indentation, use CSS padding or margin.',
       },
       {
         q: 'Why does my entity show as literal text?',
-        a: 'There are two usual causes. The ampersand itself was escaped upstream, so the browser sees `&amp;nbsp;`. Or the context does not process entities: a `<pre>` block does, but a `<textarea>` value set from JavaScript, a JSON string and an XML document with an undeclared entity do not.',
+        a: 'Either the ampersand was escaped twice, so the browser gets `&amp;nbsp;`, or the text is in a place that does not read entities, such as a JSON string or a `<textarea>` value set from JavaScript.',
       },
     ],
     related: ['html-entity-encoder', 'ascii-table', 'xml-escape', 'url-encoder-decoder'],
