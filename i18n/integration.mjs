@@ -118,6 +118,7 @@ export default function i18n() {
     }
   }
 
+  // The dev server reads the translations once: watching them would restart it at each save.
   const refresh = (strict) => {
     strings = readStrings(root, { strict })
     books.clear()
@@ -126,7 +127,7 @@ export default function i18n() {
   return {
     name: 'otd-i18n',
     hooks: {
-      'astro:config:setup': ({ command, config, injectRoute, addMiddleware, updateConfig, addWatchFile }) => {
+      'astro:config:setup': ({ command, config, injectRoute, addMiddleware, updateConfig }) => {
         root = path.resolve(new URL(config.root).pathname)
         refresh(command === 'build')
         routes = pageRoutes(root)
@@ -135,7 +136,6 @@ export default function i18n() {
         for (const locale of TRANSLATED) {
           const file = path.join(root, 'i18n/messages', `${locale.code}.json`)
           if (!fs.existsSync(file)) continue
-          addWatchFile(file)
           for (const [entry, pattern] of routes) injectRoute({ pattern: pattern === '/' ? `/${locale.code}` : `/${locale.code}${pattern}`, entrypoint: path.join(root, entry), prerender: true })
         }
         updateConfig({
