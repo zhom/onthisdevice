@@ -25,6 +25,7 @@ export type CategoryId =
   | 'dev'
   | 'security'
   | 'generators'
+  | 'device'
   | 'everyday'
   | 'redact'
   | 'science'
@@ -90,7 +91,7 @@ export const GROUPS: { id: GroupId; title: string }[] = [
   { id: 'media', title: 'Images & Media' },
   { id: 'calculators', title: 'Calculators' },
   { id: 'text-code', title: 'Text & Code' },
-  { id: 'generators', title: 'Generators' },
+  { id: 'generators', title: 'Make & Test' },
 ]
 
 export const CATEGORIES: Category[] = [
@@ -280,6 +281,17 @@ export const CATEGORIES: Category[] = [
     icon: 'Sparkles',
     group: 'generators',
     accent: 'chart-4',
+  },
+  {
+    id: 'device',
+    title: 'Device Tests',
+    slug: 'device-tests',
+    tagline: 'Keyboard, screen, sound and sensors',
+    description:
+      'Test the keyboard, mouse, screen, speakers, microphone, camera and game controller of the device you are using, in your browser.',
+    icon: 'MonitorCheck',
+    group: 'generators',
+    accent: 'chart-2',
   },
   {
     id: 'everyday',

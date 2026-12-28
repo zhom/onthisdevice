@@ -39,6 +39,9 @@ import { tools as devEncodeTools } from './extra-dev-encode'
 import { tools as calcMoneyTools } from './extra-calc-money'
 import { tools as unitsLifeTools } from './extra-units-life'
 
+import { tools as filesTools } from './extra-files'
+import { tools as deviceTools } from './extra-device'
+
 // Round 3. Most of these pages come from src/pages/[slug].astro (see src/components/site/pages.ts).
 import { tools as aiTools } from './ai'
 import { tools as convertTools } from './convert'
@@ -79,6 +82,8 @@ export const TOOLS: Tool[] = [
   ...devEncodeTools,
   ...calcMoneyTools,
   ...unitsLifeTools,
+  ...filesTools,
+  ...deviceTools,
   ...aiTools,
   ...convertTools,
   ...calculatorTools,
