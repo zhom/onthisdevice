@@ -7,7 +7,7 @@ export default function PngToWebp() {
       fixedTarget="webp"
       defaultQuality={80}
       dropTitle="Drop PNG files here"
-      dropHint="or click to browse. Transparency is kept in the WebP output."
+      dropHint="or click to browse. Transparency is kept."
       zipName="png-to-webp"
     />
   )

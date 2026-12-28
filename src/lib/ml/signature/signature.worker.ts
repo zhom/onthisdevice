@@ -79,6 +79,6 @@ scope.onmessage = async (event: MessageEvent<SignatureRequest>) => {
       req.image.close()
     }
   } catch (err) {
-    post({ id: req.id, type: 'error', message: err instanceof Error && err.message ? err.message : 'Signature detection failed.' })
+    post({ id: req.id, type: 'error', message: err instanceof Error && err.message ? err.message : 'Signature detection failed. Reload the page and try again.' })
   }
 }

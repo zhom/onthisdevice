@@ -7,7 +7,7 @@ export default function JpgToWebp() {
       fixedTarget="webp"
       defaultQuality={80}
       dropTitle="Drop JPG files here"
-      dropHint="or click to browse. The libwebp encoder does the conversion."
+      dropHint="or click to browse"
       zipName="jpg-to-webp"
     />
   )

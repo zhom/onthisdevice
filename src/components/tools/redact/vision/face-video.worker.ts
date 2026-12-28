@@ -129,7 +129,7 @@ scope.onmessage = async (event: MessageEvent<FaceVideoRequest>) => {
     else await render(req.file, req.tracks, req.look, req.hold, controller.signal)
   } catch (err) {
     const canceled = controller.signal.aborted
-    const message = canceled ? 'Canceled.' : err instanceof Error && err.message ? err.message : 'The video could not be processed.'
+    const message = canceled ? 'Canceled.' : err instanceof Error && err.message ? err.message : 'The video could not be processed. Try a shorter clip or an MP4 copy.'
     post({ type: 'error', message, canceled })
   } finally {
     if (job === controller) job = null

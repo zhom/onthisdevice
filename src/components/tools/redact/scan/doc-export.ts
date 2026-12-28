@@ -54,7 +54,7 @@ function hidden(boxes: readonly EditorBox[]) {
 async function finishedPage(job: ExportJob, page: DocPage, maxSide: number): Promise<HTMLCanvasElement> {
   const canvas = await renderPage(page, { dpi: job.dpi, maxSide })
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('This browser blocked canvas access, so the page cannot be drawn.')
+  if (!ctx) throw new Error('Your browser blocked canvas drawing, so the page cannot be saved.')
   paintBoxes(ctx, hidden(job.boxesOf(page)), FILL, canvas.width, canvas.height)
   job.decorate?.(ctx, canvas.width, canvas.height)
   return canvas

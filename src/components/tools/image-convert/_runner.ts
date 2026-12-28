@@ -111,7 +111,7 @@ export function createJobRunner(): JobRunner {
     },
     dispose() {
       disposed = true
-      for (const entry of pending.values()) entry.reject(new Error('Conversion cancelled.'))
+      for (const entry of pending.values()) entry.reject(new Error('Conversion canceled.'))
       pending.clear()
       worker?.terminate()
       worker = null
