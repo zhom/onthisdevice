@@ -228,7 +228,7 @@ export default function WeekNumberCalculator() {
               </div>
 
               <div className="overflow-x-auto rounded-lg">
-                <table className="w-full min-w-[20rem] text-left text-sm">
+                <table className="w-full min-w-[20rem] text-start text-sm">
                   <thead className="bg-muted">
                     <tr>
                       <th scope="col" className="px-3 py-2 font-medium">Day</th>
@@ -274,7 +274,7 @@ export default function WeekNumberCalculator() {
                 {yearForTable} has {weekTable.length} ISO weeks.
               </p>
               <div className="max-h-[32rem] overflow-auto rounded-lg">
-                <table className="w-full min-w-[24rem] text-left text-sm">
+                <table className="w-full min-w-[24rem] text-start text-sm">
                   <thead className="sticky top-0 bg-muted">
                     <tr>
                       <th scope="col" className="px-3 py-2 font-medium">Week</th>
@@ -289,7 +289,7 @@ export default function WeekNumberCalculator() {
                         <tr key={w.week} className={isNow ? 'bg-muted font-semibold' : undefined}>
                           <td className="px-3 py-1.5 tabular-nums">
                             W{String(w.week).padStart(2, '0')}
-                            {isNow ? <span className="ml-2 text-xs">current</span> : null}
+                            {isNow ? <span className="ms-2 text-xs">current</span> : null}
                           </td>
                           <td className="px-3 py-1.5 tabular-nums">{format(w.start, 'd MMM yyyy')}</td>
                           <td className="px-3 py-1.5 tabular-nums">{format(w.end, 'd MMM yyyy')}</td>

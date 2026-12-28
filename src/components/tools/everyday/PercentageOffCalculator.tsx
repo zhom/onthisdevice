@@ -219,8 +219,8 @@ export default function PercentageOffCalculator() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Discount</TableHead>
-                  <TableHead className="text-right">You save</TableHead>
-                  <TableHead className="text-right">You pay</TableHead>
+                  <TableHead className="text-end">You save</TableHead>
+                  <TableHead className="text-end">You pay</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -233,8 +233,8 @@ export default function PercentageOffCalculator() {
                       className={percentValue !== null && Math.abs(percentValue - p) < 0.005 ? 'bg-background font-semibold' : undefined}
                     >
                       <TableCell className="font-medium">{formatNumber(p, 2)}% off</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(saved, currency)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(pay, currency)}</TableCell>
+                      <TableCell className="text-end tabular-nums">{money(saved, currency)}</TableCell>
+                      <TableCell className="text-end tabular-nums">{money(pay, currency)}</TableCell>
                     </TableRow>
                   )
                 })}
@@ -256,8 +256,8 @@ export default function PercentageOffCalculator() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Original</TableHead>
-                  <TableHead className="text-right">You save</TableHead>
-                  <TableHead className="text-right">You pay</TableHead>
+                  <TableHead className="text-end">You save</TableHead>
+                  <TableHead className="text-end">You pay</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -267,8 +267,8 @@ export default function PercentageOffCalculator() {
                   return (
                     <TableRow key={base}>
                       <TableCell className="font-medium">{money(base, currency)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(saved, currency)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(pay, currency)}</TableCell>
+                      <TableCell className="text-end tabular-nums">{money(saved, currency)}</TableCell>
+                      <TableCell className="text-end tabular-nums">{money(pay, currency)}</TableCell>
                     </TableRow>
                   )
                 })}

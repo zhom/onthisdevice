@@ -60,7 +60,7 @@ export default function AirportCodeLookup() {
           <div role="status" aria-live="polite" className="space-y-1">
             <p key={current[0]} className="reveal text-[2.5rem] leading-none font-[760] tabular-nums">
               {current[0]}
-              {current[1] ? <span className="ml-3 text-[1.25rem] font-[600] text-muted-foreground">{current[1]}</span> : null}
+              {current[1] ? <span className="ms-3 text-[1.25rem] font-[600] text-muted-foreground">{current[1]}</span> : null}
             </p>
             <p className="text-lg font-[650]">{current[2]}</p>
             <p className="text-sm text-muted-foreground">{[current[3], countryName(current[4])].filter(Boolean).join(', ')}</p>
@@ -79,7 +79,7 @@ export default function AirportCodeLookup() {
                 <button
                   type="button"
                   onClick={() => setPicked(a[0])}
-                  className={`grid w-full grid-cols-[3.25rem_minmax(0,1fr)] gap-x-3 rounded-md px-2 py-1 text-left hover:bg-background ${current?.[0] === a[0] ? 'bg-background' : ''}`}
+                  className={`grid w-full grid-cols-[3.25rem_minmax(0,1fr)] gap-x-3 rounded-md px-2 py-1 text-start hover:bg-background ${current?.[0] === a[0] ? 'bg-background' : ''}`}
                   aria-pressed={current?.[0] === a[0]}
                 >
                   <span className="font-[700] tabular-nums">{a[0]}</span>

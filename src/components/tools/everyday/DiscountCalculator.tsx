@@ -352,22 +352,22 @@ export default function DiscountCalculator() {
                       <TableHeader>
                         <TableRow>
                           <TableHead>Step</TableHead>
-                          <TableHead className="text-right">Price before</TableHead>
-                          <TableHead className="text-right">Taken off</TableHead>
-                          <TableHead className="text-right">Price after</TableHead>
+                          <TableHead className="text-end">Price before</TableHead>
+                          <TableHead className="text-end">Taken off</TableHead>
+                          <TableHead className="text-end">Price after</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {applied.steps.map((s, i) => (
                           <TableRow key={i}>
                             <TableCell className="font-medium">{s.label}</TableCell>
-                            <TableCell className="text-right tabular-nums">
+                            <TableCell className="text-end tabular-nums">
                               {money(cents(s.before), currency)}
                             </TableCell>
-                            <TableCell className="text-right tabular-nums text-destructive">
+                            <TableCell className="text-end tabular-nums text-destructive">
                               −{money(cents(s.off), currency)}
                             </TableCell>
-                            <TableCell className="text-right tabular-nums">
+                            <TableCell className="text-end tabular-nums">
                               {money(cents(s.after), currency)}
                             </TableCell>
                           </TableRow>

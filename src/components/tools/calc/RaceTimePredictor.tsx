@@ -153,10 +153,10 @@ export default function RaceTimePredictor() {
                     <caption className="sr-only">Predicted time and pace for each standard race</caption>
                     <thead>
                       <tr className="text-muted-foreground">
-                        <th scope="col" className="py-1.5 pr-3 text-left font-[560]">Race</th>
-                        <th scope="col" className="px-3 py-1.5 text-right font-[560]">Time</th>
-                        <th scope="col" className="px-3 py-1.5 text-right font-[560]">Per km</th>
-                        <th scope="col" className="py-1.5 pl-3 text-right font-[560]">Per mile</th>
+                        <th scope="col" className="py-1.5 pe-3 text-start font-[560]">Race</th>
+                        <th scope="col" className="px-3 py-1.5 text-end font-[560]">Time</th>
+                        <th scope="col" className="px-3 py-1.5 text-end font-[560]">Per km</th>
+                        <th scope="col" className="py-1.5 ps-3 text-end font-[560]">Per mile</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -164,13 +164,13 @@ export default function RaceTimePredictor() {
                         const strong = r.id === c.race.id
                         return (
                           <tr key={r.id} className={strong ? 'font-[650]' : undefined}>
-                            <th scope="row" className="py-1.5 pr-3 text-left font-[inherit] whitespace-nowrap">
+                            <th scope="row" className="py-1.5 pe-3 text-start font-[inherit] whitespace-nowrap">
                               {r.label}
                               {r.id === known ? <span className="font-normal text-muted-foreground"> (your race)</span> : null}
                             </th>
-                            <td className="px-3 py-1.5 text-right">{clock(r.t)}</td>
-                            <td className="px-3 py-1.5 text-right">{clock(r.perKm)}</td>
-                            <td className="py-1.5 pl-3 text-right">{clock(r.perMi)}</td>
+                            <td className="px-3 py-1.5 text-end">{clock(r.t)}</td>
+                            <td className="px-3 py-1.5 text-end">{clock(r.perKm)}</td>
+                            <td className="py-1.5 ps-3 text-end">{clock(r.perMi)}</td>
                           </tr>
                         )
                       })}

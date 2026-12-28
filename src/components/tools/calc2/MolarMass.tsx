@@ -102,7 +102,7 @@ function Atoms({ parts }: { parts: Part[] }) {
                   style={{ width: r * 2, height: r * 2, ['--i' as string]: Math.min(i++, 30) }}
                 />
               ))}
-              {x.count > shown ? <span className="pl-1 text-[0.8125rem] text-muted-foreground">+{x.count - shown}</span> : null}
+              {x.count > shown ? <span className="ps-1 text-[0.8125rem] text-muted-foreground">+{x.count - shown}</span> : null}
             </div>
             <span className="shrink-0 text-[0.8125rem] text-muted-foreground tabular-nums">× {x.count}</span>
           </div>

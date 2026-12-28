@@ -356,7 +356,7 @@ export function AnonymizeCsv() {
       {preview ? (
         <ToolPanel title="Preview" description={`The first ${Math.min(PREVIEW_ROWS, table.rows.length)} rows of the result.`}>
           <div className="overflow-x-auto rounded-lg bg-background">
-            <table className="w-max min-w-full border-collapse text-left text-[0.8125rem]">
+            <table className="w-max min-w-full border-collapse text-start text-[0.8125rem]">
               <thead>
                 <tr>
                   {preview.header.map((h, i) => (

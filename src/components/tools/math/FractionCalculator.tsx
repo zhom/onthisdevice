@@ -178,7 +178,7 @@ export default function FractionCalculator() {
                 aria-pressed={op === o.id}
                 onClick={() => setOp(o.id)}
               >
-                <span aria-hidden="true" className="mr-1.5 font-mono">
+                <span aria-hidden="true" className="me-1.5 font-mono">
                   {o.symbol}
                 </span>
                 {o.label}

@@ -390,21 +390,21 @@ export default function FindAndReplace() {
         {result.samples.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full min-w-80 border-collapse text-sm">
-              <caption className="mb-2 text-left text-xs text-muted-foreground">
+              <caption className="mb-2 text-start text-xs text-muted-foreground">
                 First {result.samples.length} of {formatNumber(result.matches, 0)} matches
               </caption>
               <thead>
-                <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                  <th scope="col" className="py-1.5 pr-3 font-medium">Line</th>
-                  <th scope="col" className="py-1.5 pr-3 font-medium">Match</th>
+                <tr className="border-b border-border text-start text-xs text-muted-foreground">
+                  <th scope="col" className="py-1.5 pe-3 font-medium">Line</th>
+                  <th scope="col" className="py-1.5 pe-3 font-medium">Match</th>
                   <th scope="col" className="py-1.5 font-medium">Becomes</th>
                 </tr>
               </thead>
               <tbody>
                 {result.samples.map((sample, i) => (
                   <tr key={i} className="border-b border-border last:border-0 align-top">
-                    <td className="py-1.5 pr-3 tabular-nums text-muted-foreground">{sample.line}</td>
-                    <td className="py-1.5 pr-3 font-mono text-xs break-all">{sample.found}</td>
+                    <td className="py-1.5 pe-3 tabular-nums text-muted-foreground">{sample.line}</td>
+                    <td className="py-1.5 pe-3 font-mono text-xs break-all">{sample.found}</td>
                     <td className={cn('py-1.5 font-mono text-xs break-all', sample.replaced === '' && 'text-muted-foreground')}>
                       {sample.replaced === '' ? '(removed)' : sample.replaced}
                     </td>

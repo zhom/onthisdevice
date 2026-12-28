@@ -277,7 +277,7 @@ export default function SalesTaxCalculator() {
           <Label htmlFor="state-search">Find a state</Label>
           <div className="relative">
             <Search
-              className="pointer-events-none absolute inset-y-0 left-3 my-auto size-4 text-muted-foreground"
+              className="pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-muted-foreground"
               aria-hidden="true"
             />
             <Input
@@ -285,7 +285,7 @@ export default function SalesTaxCalculator() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Texas, CA, Ohio…"
-              className="pl-9"
+              className="ps-9"
               autoComplete="off"
             />
           </div>
@@ -299,9 +299,9 @@ export default function SalesTaxCalculator() {
               <TableHeader>
                 <TableRow>
                   <TableHead>State</TableHead>
-                  <TableHead className="text-right">State rate</TableHead>
-                  <TableHead className="text-right">Typical local</TableHead>
-                  <TableHead className="text-right">Typical combined</TableHead>
+                  <TableHead className="text-end">State rate</TableHead>
+                  <TableHead className="text-end">Typical local</TableHead>
+                  <TableHead className="text-end">Typical combined</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -321,7 +321,7 @@ export default function SalesTaxCalculator() {
                     <TableCell>
                       <button
                         type="button"
-                        className="text-left font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        className="text-start font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                         onClick={(e) => {
                           e.stopPropagation()
                           setRateSource('state')
@@ -331,13 +331,13 @@ export default function SalesTaxCalculator() {
                       >
                         {s.name}
                       </button>
-                      <span className="ml-2 text-xs text-muted-foreground">{s.code}</span>
+                      <span className="ms-2 text-xs text-muted-foreground">{s.code}</span>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">{formatNumber(s.rate, 3)}%</TableCell>
-                    <TableCell className="text-right tabular-nums text-muted-foreground">
+                    <TableCell className="text-end tabular-nums">{formatNumber(s.rate, 3)}%</TableCell>
+                    <TableCell className="text-end tabular-nums text-muted-foreground">
                       {formatNumber(s.typicalLocal, 2)}%
                     </TableCell>
-                    <TableCell className="text-right tabular-nums font-medium">
+                    <TableCell className="text-end tabular-nums font-medium">
                       {formatNumber(s.rate + s.typicalLocal, 2)}%
                     </TableCell>
                   </TableRow>

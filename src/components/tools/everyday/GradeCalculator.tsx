@@ -280,18 +280,18 @@ export default function GradeCalculator() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Category</TableHead>
-                        <TableHead className="text-right">Score</TableHead>
-                        <TableHead className="text-right">Weight</TableHead>
-                        <TableHead className="text-right">Points contributed</TableHead>
+                        <TableHead className="text-end">Score</TableHead>
+                        <TableHead className="text-end">Weight</TableHead>
+                        <TableHead className="text-end">Points contributed</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {weighted.contributions.map((c, i) => (
                         <TableRow key={i}>
                           <TableCell className="font-medium">{c.name}</TableCell>
-                          <TableCell className="text-right tabular-nums">{formatNumber(c.score, 2)}%</TableCell>
-                          <TableCell className="text-right tabular-nums">{formatNumber(c.weight, 2)}%</TableCell>
-                          <TableCell className="text-right tabular-nums">{formatNumber(c.points, 2)}</TableCell>
+                          <TableCell className="text-end tabular-nums">{formatNumber(c.score, 2)}%</TableCell>
+                          <TableCell className="text-end tabular-nums">{formatNumber(c.weight, 2)}%</TableCell>
+                          <TableCell className="text-end tabular-nums">{formatNumber(c.points, 2)}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -396,18 +396,18 @@ export default function GradeCalculator() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Assignment</TableHead>
-                        <TableHead className="text-right">Score</TableHead>
-                        <TableHead className="text-right">Percent</TableHead>
+                        <TableHead className="text-end">Score</TableHead>
+                        <TableHead className="text-end">Percent</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {pointsResult.rows.map((p) => (
                         <TableRow key={p.id}>
                           <TableCell className="font-medium">{p.name.trim() || 'Assignment'}</TableCell>
-                          <TableCell className="text-right tabular-nums">
+                          <TableCell className="text-end tabular-nums">
                             {formatNumber(p.e as number, 2)} / {formatNumber(p.m as number, 2)}
                           </TableCell>
-                          <TableCell className="text-right tabular-nums">
+                          <TableCell className="text-end tabular-nums">
                             {formatNumber(((p.e as number) / (p.m as number)) * 100, 2)}%
                           </TableCell>
                         </TableRow>
@@ -502,16 +502,16 @@ export default function GradeCalculator() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>If you score…</TableHead>
-                        <TableHead className="text-right">Course grade</TableHead>
-                        <TableHead className="text-right">Letter</TableHead>
+                        <TableHead className="text-end">Course grade</TableHead>
+                        <TableHead className="text-end">Letter</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {needed.outcomes.map((o) => (
                         <TableRow key={o.score}>
                           <TableCell className="font-medium">{o.score}%</TableCell>
-                          <TableCell className="text-right tabular-nums">{formatNumber(o.finalGrade, 2)}%</TableCell>
-                          <TableCell className="text-right">{letterFor(o.finalGrade)}</TableCell>
+                          <TableCell className="text-end tabular-nums">{formatNumber(o.finalGrade, 2)}%</TableCell>
+                          <TableCell className="text-end">{letterFor(o.finalGrade)}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
@@ -537,8 +537,8 @@ export default function GradeCalculator() {
             <TableHeader>
               <TableRow>
                 <TableHead>Letter</TableHead>
-                <TableHead className="text-right">Percentage</TableHead>
-                <TableHead className="text-right">Typical GPA points</TableHead>
+                <TableHead className="text-end">Percentage</TableHead>
+                <TableHead className="text-end">Typical GPA points</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -548,10 +548,10 @@ export default function GradeCalculator() {
                 return (
                   <TableRow key={b.letter}>
                     <TableCell className="font-medium">{b.letter}</TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-end tabular-nums">
                       {b.letter === 'F' ? 'Below 60' : `${formatNumber(b.min, 0)}–${formatNumber(upper, 2)}`}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">{gpa.toFixed(1)}</TableCell>
+                    <TableCell className="text-end tabular-nums">{gpa.toFixed(1)}</TableCell>
                   </TableRow>
                 )
               })}

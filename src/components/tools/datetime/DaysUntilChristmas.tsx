@@ -167,7 +167,7 @@ export default function DaysUntilChristmas() {
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">{REGION_LABELS[h.region]}</p>
                   </div>
-                  <div className="shrink-0 text-right">
+                  <div className="shrink-0 text-end">
                     <div className="text-2xl font-bold tabular-nums text-foreground">
                       {formatNumber(h.daysAway, 0)}
                     </div>
@@ -213,8 +213,8 @@ export default function DaysUntilChristmas() {
           </div>
 
           <div className="overflow-x-auto rounded-xl">
-            <table className="w-full min-w-[36rem] text-left text-sm">
-              <caption className="px-3 py-2 text-left text-sm text-muted-foreground">
+            <table className="w-full min-w-[36rem] text-start text-sm">
+              <caption className="px-3 py-2 text-start text-sm text-muted-foreground">
                 Moving holiday dates for the next six years, computed from their rules
               </caption>
               <thead className="bg-muted">
@@ -229,7 +229,7 @@ export default function DaysUntilChristmas() {
               <tbody className="divide-y divide-border">
                 {multiYear.map((row) => (
                   <tr key={row.year}>
-                    <th scope="row" className="px-3 py-2 text-left font-medium">{row.year}</th>
+                    <th scope="row" className="px-3 py-2 text-start font-medium">{row.year}</th>
                     <td className="px-3 py-2 tabular-nums">{isoOf(row.easter)}</td>
                     <td className="px-3 py-2 tabular-nums">{isoOf(row.thanksgiving)}</td>
                     <td className="px-3 py-2 tabular-nums">{isoOf(row.blackFriday)}</td>

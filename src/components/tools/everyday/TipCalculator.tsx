@@ -328,14 +328,14 @@ export default function TipCalculator() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Person</TableHead>
-                        <TableHead className="text-right">Pays</TableHead>
+                        <TableHead className="text-end">Pays</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {shares.map((share, i) => (
                         <TableRow key={i}>
                           <TableCell>Person {i + 1}</TableCell>
-                          <TableCell className="text-right tabular-nums">
+                          <TableCell className="text-end tabular-nums">
                             {money(share, currency)}
                           </TableCell>
                         </TableRow>
@@ -370,9 +370,9 @@ export default function TipCalculator() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Tip</TableHead>
-                  <TableHead className="text-right">Tip amount</TableHead>
-                  <TableHead className="text-right">Total</TableHead>
-                  <TableHead className="text-right">Per person</TableHead>
+                  <TableHead className="text-end">Tip amount</TableHead>
+                  <TableHead className="text-end">Total</TableHead>
+                  <TableHead className="text-end">Per person</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -383,9 +383,9 @@ export default function TipCalculator() {
                   return (
                     <TableRow key={p} className={p === tipPct ? 'bg-background font-semibold' : undefined}>
                       <TableCell className="font-medium">{p}%</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(t, currency)}</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(tot, currency)}</TableCell>
-                      <TableCell className="text-right tabular-nums">
+                      <TableCell className="text-end tabular-nums">{money(t, currency)}</TableCell>
+                      <TableCell className="text-end tabular-nums">{money(tot, currency)}</TableCell>
+                      <TableCell className="text-end tabular-nums">
                         {money(cents(tot.div(people)), currency)}
                       </TableCell>
                     </TableRow>

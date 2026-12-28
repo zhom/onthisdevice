@@ -239,12 +239,12 @@ export default function CsvToExcel() {
             </p>
           ) : (
             <div className="min-w-0 overflow-x-auto rounded-lg bg-background">
-              <table className="w-full min-w-max border-collapse text-left text-xs">
+              <table className="w-full min-w-max border-collapse text-start text-xs">
                 <caption className="sr-only">Preview of the worksheet that will be written</caption>
                 {hasHeader && preview[0] ? (
                   <thead>
                     <tr className="bg-muted font-medium">
-                      <th scope="col" className="border px-2 py-1 text-right font-mono text-[10px] text-muted-foreground">
+                      <th scope="col" className="border px-2 py-1 text-end font-mono text-[10px] text-muted-foreground">
                         1
                       </th>
                       {preview[0].map((cell, c) => (
@@ -258,14 +258,14 @@ export default function CsvToExcel() {
                 <tbody>
                   {(hasHeader ? preview.slice(1) : preview).map((row, r) => (
                     <tr key={r}>
-                      <td className="border px-2 py-1 text-right font-mono text-[10px] text-muted-foreground">
+                      <td className="border px-2 py-1 text-end font-mono text-[10px] text-muted-foreground">
                         {r + 1 + (hasHeader ? 1 : 0)}
                       </td>
                       {row.map((cell, c) => (
                         <td
                           key={c}
                           className={`max-w-[14rem] truncate border px-2 py-1 align-top ${
-                            typeof cell === 'number' ? 'text-right tabular-nums' : ''
+                            typeof cell === 'number' ? 'text-end tabular-nums' : ''
                           }`}
                         >
                           {cell === null ? '' : String(cell)}

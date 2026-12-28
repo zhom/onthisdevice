@@ -295,7 +295,7 @@ export default function PasswordGenerator() {
                   aria-checked={active}
                   onClick={() => toggleClass(charClass.id)}
                   className={
-                    'flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background focus-visible:outline-none ' +
+                    'flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-start transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background focus-visible:outline-none ' +
                     (active
                       ? 'ring-2 ring-foreground'
                       : 'hover:bg-muted')
@@ -401,7 +401,7 @@ export default function PasswordGenerator() {
         >
           <CrackTimeTable bits={bits} />
           <p className="text-xs text-pretty text-muted-foreground">
-            <Info className="mr-1 inline size-3 align-[-0.1em]" aria-hidden="true" />
+            <Info className="me-1 inline size-3 align-[-0.1em]" aria-hidden="true" />
             These figures describe brute force only. A password that leaks (through a phishing
             page, a keylogger or reuse on a breached site) is compromised no matter how many bits
             it has.

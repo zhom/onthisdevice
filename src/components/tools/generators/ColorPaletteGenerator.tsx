@@ -360,7 +360,7 @@ export default function ColorPaletteGenerator() {
                   <span className="sr-only">
                     Select swatch {index + 1}, {names[index]} {swatch.hex}
                   </span>
-                  <span className="block px-2 text-left text-[11px] font-medium" style={{ color: text }}>
+                  <span className="block px-2 text-start text-[11px] font-medium" style={{ color: text }}>
                     {names[index]}
                   </span>
                 </button>
@@ -435,11 +435,11 @@ export default function ColorPaletteGenerator() {
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr>
-                <th className="border-b border-border px-2 py-2 text-left font-semibold">Text</th>
-                <th className="border-b border-border px-2 py-2 text-left font-semibold">Background</th>
-                <th className="border-b border-border px-2 py-2 text-right font-semibold">Ratio</th>
-                <th className="border-b border-border px-2 py-2 text-left font-semibold">Grade</th>
-                <th className="border-b border-border px-2 py-2 text-left font-semibold">Sample</th>
+                <th className="border-b border-border px-2 py-2 text-start font-semibold">Text</th>
+                <th className="border-b border-border px-2 py-2 text-start font-semibold">Background</th>
+                <th className="border-b border-border px-2 py-2 text-end font-semibold">Ratio</th>
+                <th className="border-b border-border px-2 py-2 text-start font-semibold">Grade</th>
+                <th className="border-b border-border px-2 py-2 text-start font-semibold">Sample</th>
               </tr>
             </thead>
             <tbody>
@@ -447,7 +447,7 @@ export default function ColorPaletteGenerator() {
                 <tr key={pair.key}>
                   <td className="border-b border-border px-2 py-2 font-mono text-xs">{pair.fg}</td>
                   <td className="border-b border-border px-2 py-2 font-mono text-xs">{pair.bg}</td>
-                  <td className="border-b border-border px-2 py-2 text-right tabular-nums">
+                  <td className="border-b border-border px-2 py-2 text-end tabular-nums">
                     {pair.ratio.toFixed(2)}
                   </td>
                   <td className="border-b border-border px-2 py-2">{pair.grade}</td>

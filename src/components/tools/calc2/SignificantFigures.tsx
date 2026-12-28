@@ -89,7 +89,7 @@ export default function SignificantFigures() {
                         ch.kind === 'sig' && 'bg-foreground text-background',
                         (ch.kind === 'lead' || ch.kind === 'trail') && 'bg-background text-muted-foreground',
                         (ch.kind === 'point' || ch.kind === 'sign') && 'text-foreground',
-                        ch.kind === 'exp' && 'pl-2 text-[1rem] text-muted-foreground sm:text-[1.25rem]',
+                        ch.kind === 'exp' && 'ps-2 text-[1rem] text-muted-foreground sm:text-[1.25rem]',
                       )}
                       style={{ ['--i' as string]: i }}
                     >

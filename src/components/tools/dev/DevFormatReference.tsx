@@ -180,7 +180,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
           </Label>
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-muted-foreground"
               aria-hidden="true"
             />
             <Input
@@ -188,7 +188,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={placeholder}
-              className="pl-9"
+              className="ps-9"
               type="search"
               autoComplete="off"
             />
@@ -198,7 +198,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
                 variant="ghost"
                 size="icon"
                 aria-label="Clear the filter"
-                className="absolute top-1/2 right-1 size-7 -translate-y-1/2"
+                className="absolute top-1/2 end-1 size-7 -translate-y-1/2"
                 onClick={() => setQuery('')}
               >
                 <X className="size-4" aria-hidden="true" />
@@ -225,13 +225,13 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
               <caption className="sr-only">HTTP status codes with their meaning</caption>
               <thead>
                 <tr className="bg-muted">
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Code
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Name
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     What it means
                   </th>
                 </tr>
@@ -239,7 +239,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
               <tbody>
                 {httpRows.map((status) => (
                   <tr key={status.code} className="border-t border-border align-top">
-                    <th scope="row" className="px-3 py-2 text-left">
+                    <th scope="row" className="px-3 py-2 text-start">
                       <a
                         href={`/http-status-codes/${status.code}`}
                         className="font-mono text-base font-semibold text-primary underline decoration-muted-foreground underline-offset-4 hover:decoration-primary"
@@ -269,16 +269,16 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
               <caption className="sr-only">MIME types and their file extensions</caption>
               <thead>
                 <tr className="bg-muted">
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Extension
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     MIME type
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Notes
                   </th>
-                  <th scope="col" className="px-3 py-2 text-right font-medium">
+                  <th scope="col" className="px-3 py-2 text-end font-medium">
                     <span className="sr-only">Copy</span>
                   </th>
                 </tr>
@@ -286,7 +286,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
               <tbody>
                 {mimeRows.map((entry) => (
                   <tr key={entry.mime + entry.extensions.join()} className="border-t border-border align-top">
-                    <th scope="row" className="px-3 py-2 text-left font-mono text-[13px] font-semibold">
+                    <th scope="row" className="px-3 py-2 text-start font-mono text-[13px] font-semibold">
                       {entry.extensions.length > 0
                         ? entry.extensions.map((ext) => `.${ext}`).join(' ')
                         : '–'}
@@ -298,7 +298,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
                       <span className="block text-foreground">{entry.name}</span>
                       {entry.note ? <span className="block text-xs">{entry.note}</span> : null}
                     </td>
-                    <td className="px-3 py-2 text-right">
+                    <td className="px-3 py-2 text-end">
                       <CopyButton value={entry.mime} label="Copy" size="sm" variant="ghost" />
                     </td>
                   </tr>
@@ -316,22 +316,22 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
               </caption>
               <thead>
                 <tr className="bg-muted">
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Dec
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Hex
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Oct
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Binary
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Char
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Description
                   </th>
                 </tr>
@@ -339,7 +339,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
               <tbody className="font-mono text-[13px]">
                 {asciiRows.map((row) => (
                   <tr key={row.dec} className="border-t border-border">
-                    <th scope="row" className="px-3 py-1.5 text-left font-semibold tabular-nums">
+                    <th scope="row" className="px-3 py-1.5 text-start font-semibold tabular-nums">
                       {row.dec}
                     </th>
                     <td className="px-3 py-1.5 tabular-nums">0x{row.hex}</td>
@@ -355,12 +355,12 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
                     <td className="px-3 py-1.5 font-sans text-pretty text-muted-foreground">
                       {row.description}
                       {row.escape ? (
-                        <span className="ml-2 rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
+                        <span className="ms-2 rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
                           {row.escape}
                         </span>
                       ) : null}
                       {row.htmlEntity ? (
-                        <span className="ml-2 rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
+                        <span className="ms-2 rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
                           {row.htmlEntity}
                         </span>
                       ) : null}
@@ -380,22 +380,22 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
               </caption>
               <thead>
                 <tr className="bg-muted">
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Char
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Named
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Decimal
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Hex
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left font-medium">
+                  <th scope="col" className="px-3 py-2 text-start font-medium">
                     Description
                   </th>
-                  <th scope="col" className="px-3 py-2 text-right font-medium">
+                  <th scope="col" className="px-3 py-2 text-end font-medium">
                     <span className="sr-only">Copy</span>
                   </th>
                 </tr>
@@ -403,7 +403,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
               <tbody>
                 {entityRows.map((row) => (
                   <tr key={row.names[0]} className="border-t border-border align-top">
-                    <th scope="row" className="px-3 py-2 text-left text-lg">
+                    <th scope="row" className="px-3 py-2 text-start text-lg">
                       {row.char}
                     </th>
                     <td className="px-3 py-2 font-mono text-[13px]">
@@ -417,7 +417,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
                     <td className="px-3 py-2 text-pretty text-muted-foreground">
                       {row.description}
                     </td>
-                    <td className="px-3 py-2 text-right">
+                    <td className="px-3 py-2 text-end">
                       <CopyButton
                         value={
                           row.names[0].startsWith('#') ? `&${row.names[0]};` : `&${row.names[0]};`

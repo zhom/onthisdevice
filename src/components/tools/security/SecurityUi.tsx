@@ -423,7 +423,7 @@ export function CrackTimeTable({ bits, className }: { bits: number; className?: 
           <TableRow>
             <TableHead className="min-w-[10rem]">Attack</TableHead>
             <TableHead className="min-w-[14rem]">Assumed rate</TableHead>
-            <TableHead className="min-w-[9rem] text-right">Average time to crack</TableHead>
+            <TableHead className="min-w-[9rem] text-end">Average time to crack</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -433,7 +433,7 @@ export function CrackTimeTable({ bits, className }: { bits: number; className?: 
               <TableCell className="text-xs text-pretty text-muted-foreground">
                 {scenario.detail}
               </TableCell>
-              <TableCell className="text-right font-mono text-sm tabular-nums whitespace-nowrap">
+              <TableCell className="text-end font-mono text-sm tabular-nums whitespace-nowrap">
                 {crackTimeFromBits(bits, scenario.guessesPerSecond)}
               </TableCell>
             </TableRow>
@@ -470,7 +470,7 @@ export function ValueList({ values, ariaLabel, className }: ValueListProps) {
           key={`${index}-${value}`}
           className="flex items-center gap-3 px-3 py-2 transition-colors hover:bg-muted"
         >
-          <span className="w-6 shrink-0 text-right font-mono text-xs tabular-nums text-muted-foreground">
+          <span className="w-6 shrink-0 text-end font-mono text-xs tabular-nums text-muted-foreground">
             {index + 1}
           </span>
           <code className="min-w-0 flex-1 font-mono text-sm break-all text-foreground">{value}</code>

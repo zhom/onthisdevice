@@ -103,7 +103,7 @@ export default function ScientificNotation() {
             {drawable ? (
               <>
                 <div className="relative flex font-mono text-[1.5rem] leading-none font-[650] sm:text-[2rem]">
-                  {d!.neg ? <span className="pr-1">−</span> : null}
+                  {d!.neg ? <span className="pe-1">−</span> : null}
                   <span className="relative inline-flex">
                     {cells.map((c, i) => (
                       <span
@@ -117,7 +117,7 @@ export default function ScientificNotation() {
                       </span>
                     ))}
                     <span
-                      className="absolute top-0 left-0 w-0 text-foreground transition-transform duration-200 ease-(--ease-out)"
+                      className="absolute top-0 start-0 w-0 text-foreground transition-transform duration-200 ease-(--ease-out)"
                       style={{ transform: `translateX(${pos * 1.25 - 0.5}ch)` }}
                     >
                       .

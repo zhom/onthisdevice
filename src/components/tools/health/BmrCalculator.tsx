@@ -247,11 +247,11 @@ export default function BmrCalculator() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[26rem] text-sm">
                   <thead>
-                    <tr className="border-b border-border text-left">
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                    <tr className="border-b border-border text-start">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Activity level
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         ×
                       </th>
                       <th scope="col" className="py-2 font-medium">
@@ -262,13 +262,13 @@ export default function BmrCalculator() {
                   <tbody>
                     {ACTIVITY_LEVELS.map((a) => (
                       <tr key={a.id} className="border-b border-border last:border-0 align-top">
-                        <th scope="row" className="py-2 pr-3 text-left font-normal">
+                        <th scope="row" className="py-2 pe-3 text-start font-normal">
                           <span className="font-medium">{a.label}</span>
                           <span className="mt-0.5 block text-xs text-muted-foreground">
                             {a.description}
                           </span>
                         </th>
-                        <td className="py-2 pr-3 tabular-nums text-muted-foreground">
+                        <td className="py-2 pe-3 tabular-nums text-muted-foreground">
                           {a.multiplier}
                         </td>
                         <td className="py-2 font-semibold tabular-nums whitespace-nowrap">

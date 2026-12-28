@@ -127,7 +127,7 @@ function MatrixView({ m }: { m: Mat }) {
           {m.map((r, i) => (
             <tr key={i}>
               {r.map((v, j) => (
-                <td key={j} className="text-right">
+                <td key={j} className="text-end">
                   {fmt(v, 6)}
                 </td>
               ))}

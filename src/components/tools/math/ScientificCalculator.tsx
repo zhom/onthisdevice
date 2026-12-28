@@ -355,7 +355,7 @@ export default function ScientificCalculator() {
               <li key={h.id}>
                 <button
                   type="button"
-                  className="flex w-full flex-wrap items-baseline justify-between gap-2 rounded px-1 py-2 text-left hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full flex-wrap items-baseline justify-between gap-2 rounded px-1 py-2 text-start hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={() => {
                     setExpr(h.expr)
                     setError(null)
@@ -365,7 +365,7 @@ export default function ScientificCalculator() {
                   <span className="min-w-0 break-all font-mono text-sm text-muted-foreground">{h.expr}</span>
                   <span className="font-mono text-sm font-semibold text-foreground">
                     = {h.result}
-                    <span className="ml-2 text-xs font-normal text-muted-foreground">{h.mode}</span>
+                    <span className="ms-2 text-xs font-normal text-muted-foreground">{h.mode}</span>
                   </span>
                 </button>
               </li>

@@ -384,7 +384,7 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
                           'h-9',
                           rowIndex === 0 && headerRow && 'font-semibold',
                           grid.aligns[columnIndex] === 'center' && 'text-center',
-                          grid.aligns[columnIndex] === 'right' && 'text-right',
+                          grid.aligns[columnIndex] === 'right' && 'text-end',
                         )}
                       />
                     </td>
@@ -416,7 +416,7 @@ export default function DevFormatMarkdownTable({ mode = 'grid' }: DevFormatMarkd
             <RotateCcw className="size-4" aria-hidden="true" />
             Reset grid
           </Button>
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ms-auto flex items-center gap-3">
             <Switch
               id="table-save"
               checked={saved}

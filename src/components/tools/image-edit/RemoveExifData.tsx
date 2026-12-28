@@ -279,7 +279,7 @@ export default function RemoveExifData() {
                               <tr key={field.key} className="border-b border-border last:border-0">
                                 <th
                                   scope="row"
-                                  className="w-1/2 py-1 pr-3 text-left font-normal text-muted-foreground"
+                                  className="w-1/2 py-1 pe-3 text-start font-normal text-muted-foreground"
                                 >
                                   {field.label}
                                 </th>

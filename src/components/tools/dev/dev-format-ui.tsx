@@ -403,7 +403,7 @@ export function DfProofPanel({ subject, className }: DfProofPanelProps) {
         </p>
 
         <h3 className="text-sm font-semibold text-foreground">Two ways to verify independently</h3>
-        <ol className="list-decimal space-y-1.5 pl-5">
+        <ol className="list-decimal space-y-1.5 ps-5">
           <li>
             <span className="inline-flex items-center gap-1.5">
               <WifiOff className="size-3.5 shrink-0" aria-hidden="true" />

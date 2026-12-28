@@ -72,14 +72,14 @@ function Timeline({ cycles, today, pick }: { cycles: Cycle[]; today: string; pic
                   className="absolute inset-y-0 origin-left motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-left-2 motion-safe:duration-500"
                   style={{ left: `${a0 * 100}%`, width: `${Math.max(0.5, (s1 - a0) * 100)}%`, animationDelay: `${i * 35}ms`, animationFillMode: 'both' }}
                 >
-                  <span className="absolute inset-y-0 left-0 rounded-l-sm bg-foreground" style={{ width: `${((a1 - a0) / Math.max(0.0001, s1 - a0)) * 100}%`, opacity: on || !pick ? 1 : 0.55 }} />
-                  <span className="absolute inset-y-0 right-0 rounded-r-sm bg-chart-3" style={{ width: `${((s1 - a1) / Math.max(0.0001, s1 - a0)) * 100}%`, opacity: on || !pick ? 1 : 0.55 }} />
+                  <span className="absolute inset-y-0 start-0 rounded-s-sm bg-foreground" style={{ width: `${((a1 - a0) / Math.max(0.0001, s1 - a0)) * 100}%`, opacity: on || !pick ? 1 : 0.55 }} />
+                  <span className="absolute inset-y-0 end-0 rounded-e-sm bg-chart-3" style={{ width: `${((s1 - a1) / Math.max(0.0001, s1 - a0)) * 100}%`, opacity: on || !pick ? 1 : 0.55 }} />
                 </div>
               </div>
             </div>
           )
         })}
-        <div className="pointer-events-none absolute inset-y-0 right-0 left-[calc(4.5rem+0.5rem)] sm:left-[calc(6rem+0.5rem)]">
+        <div className="pointer-events-none absolute inset-y-0 end-0 start-[calc(4.5rem+0.5rem)] sm:start-[calc(6rem+0.5rem)]">
           <span className="absolute inset-y-[-4px] w-0.5 -translate-x-1/2 rounded-full bg-foreground" style={{ left: `${todayX * 100}%` }} />
         </div>
       </div>
@@ -159,7 +159,7 @@ export default function EndOfLifeChecker() {
                   <li key={id}>
                     <button
                       type="button"
-                      className="flex w-full items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+                      className="flex w-full items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-start text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
                       onClick={() => {
                         setProductId(id)
                         setSearch('')
@@ -180,7 +180,7 @@ export default function EndOfLifeChecker() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-1 text-sm">
-          <span className="mr-1 text-muted-foreground">Popular:</span>
+          <span className="me-1 text-muted-foreground">Popular:</span>
           {['python', 'nodejs', 'ubuntu', 'postgresql', 'php', 'windows', 'eclipse-temurin', 'kubernetes'].map((id) => {
             const p = D.products.find((x) => x[0] === id)
             return p ? (
@@ -210,11 +210,11 @@ export default function EndOfLifeChecker() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-sm tabular-nums">
               <thead>
-                <tr className="text-left text-muted-foreground">
-                  <th className="py-1 pr-3 font-[560]">Version</th>
-                  <th className="py-1 pr-3 font-[560]">Released</th>
-                  <th className="py-1 pr-3 font-[560]">{product.labels.active}</th>
-                  <th className="py-1 pr-3 font-[560]">{product.labels.security}</th>
+                <tr className="text-start text-muted-foreground">
+                  <th className="py-1 pe-3 font-[560]">Version</th>
+                  <th className="py-1 pe-3 font-[560]">Released</th>
+                  <th className="py-1 pe-3 font-[560]">{product.labels.active}</th>
+                  <th className="py-1 pe-3 font-[560]">{product.labels.security}</th>
                   <th className="py-1 font-[560]">Latest</th>
                 </tr>
               </thead>
@@ -223,14 +223,14 @@ export default function EndOfLifeChecker() {
                   const st = cycleState(c, today)
                   return (
                     <tr key={c[0]} className={pick?.[0] === c[0] ? 'font-[700]' : st === 'eol' ? 'text-muted-foreground' : ''}>
-                      <td className="py-1 pr-3">
+                      <td className="py-1 pe-3">
                         {c[1] || c[0]}
                         {c[7] && !/lts/i.test(c[1]) ? ' LTS' : ''}
                         <span className="sr-only"> ({STATE_TEXT[st]})</span>
                       </td>
-                      <td className="py-1 pr-3">{c[2] ? formatDay(c[2]) : '–'}</td>
-                      <td className="py-1 pr-3">{untilText(c[3])}</td>
-                      <td className="py-1 pr-3">{untilText(c[4])}</td>
+                      <td className="py-1 pe-3">{c[2] ? formatDay(c[2]) : '–'}</td>
+                      <td className="py-1 pe-3">{untilText(c[3])}</td>
+                      <td className="py-1 pe-3">{untilText(c[4])}</td>
                       <td className="py-1">{c[5] || '–'}</td>
                     </tr>
                   )

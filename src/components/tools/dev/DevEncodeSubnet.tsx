@@ -276,7 +276,7 @@ function Row({ label, value, mono = true }: { label: string; value: string; mono
     <TableRow>
       <TableCell className="w-48 text-muted-foreground">{label}</TableCell>
       <TableCell className={mono ? 'font-mono break-all' : 'break-words'}>{value}</TableCell>
-      <TableCell className="w-16 text-right">
+      <TableCell className="w-16 text-end">
         <CopyButton value={value} label="Copy" variant="ghost" />
       </TableCell>
     </TableRow>
@@ -427,14 +427,14 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
                 <TableHeader>
                   <TableRow>
                     <TableHead>CIDR block</TableHead>
-                    <TableHead className="text-right">Addresses</TableHead>
+                    <TableHead className="text-end">Addresses</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {rangeResult.blocks.map((block) => (
                     <TableRow key={block.cidr}>
                       <TableCell className="font-mono">{block.cidr}</TableCell>
-                      <TableCell className="text-right font-mono tabular-nums">
+                      <TableCell className="text-end font-mono tabular-nums">
                         {formatNumber(block.count, 0)}
                       </TableCell>
                     </TableRow>

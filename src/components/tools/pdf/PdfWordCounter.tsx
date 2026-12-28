@@ -359,22 +359,22 @@ standard pages = words ÷ 250          = ${(report.words / 250).toFixed(2)}
                     <TableHeader>
                       <TableRow>
                         <TableHead>Page</TableHead>
-                        <TableHead className="text-right">Words</TableHead>
-                        <TableHead className="text-right">Characters</TableHead>
-                        <TableHead className="text-right">No spaces</TableHead>
+                        <TableHead className="text-end">Words</TableHead>
+                        <TableHead className="text-end">Characters</TableHead>
+                        <TableHead className="text-end">No spaces</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {report.pages.map((p) => (
                         <TableRow key={p.page}>
                           <TableCell className="tabular-nums">{p.page}</TableCell>
-                          <TableCell className="text-right tabular-nums">
+                          <TableCell className="text-end tabular-nums">
                             {formatNumber(p.words, 0)}
                           </TableCell>
-                          <TableCell className="text-right tabular-nums">
+                          <TableCell className="text-end tabular-nums">
                             {formatNumber(p.chars, 0)}
                           </TableCell>
-                          <TableCell className="text-right tabular-nums">
+                          <TableCell className="text-end tabular-nums">
                             {formatNumber(p.charsNoSpaces, 0)}
                           </TableCell>
                         </TableRow>

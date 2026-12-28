@@ -328,21 +328,21 @@ export default function WordCounter() {
             <table className="w-full min-w-100 border-collapse text-sm">
               <caption className="sr-only">Top keywords by frequency</caption>
               <thead>
-                <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                  <th scope="col" className="py-2 pr-3 font-medium">#</th>
-                  <th scope="col" className="py-2 pr-3 font-medium">Term</th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">Count</th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">Density</th>
+                <tr className="border-b border-border text-start text-xs text-muted-foreground">
+                  <th scope="col" className="py-2 pe-3 font-medium">#</th>
+                  <th scope="col" className="py-2 pe-3 font-medium">Term</th>
+                  <th scope="col" className="py-2 pe-3 text-end font-medium">Count</th>
+                  <th scope="col" className="py-2 pe-3 text-end font-medium">Density</th>
                   <th scope="col" className="w-1/3 py-2 font-medium">Share</th>
                 </tr>
               </thead>
               <tbody>
                 {stats.keywords.map((keyword, index) => (
                   <tr key={keyword.term} className="border-b border-border last:border-0">
-                    <td className="py-1.5 pr-3 tabular-nums text-muted-foreground">{index + 1}</td>
-                    <td className="py-1.5 pr-3 font-medium text-foreground break-all">{keyword.term}</td>
-                    <td className="py-1.5 pr-3 text-right tabular-nums">{formatNumber(keyword.count, 0)}</td>
-                    <td className="py-1.5 pr-3 text-right tabular-nums">{keyword.density.toFixed(2)}%</td>
+                    <td className="py-1.5 pe-3 tabular-nums text-muted-foreground">{index + 1}</td>
+                    <td className="py-1.5 pe-3 font-medium text-foreground break-all">{keyword.term}</td>
+                    <td className="py-1.5 pe-3 text-end tabular-nums">{formatNumber(keyword.count, 0)}</td>
+                    <td className="py-1.5 pe-3 text-end tabular-nums">{keyword.density.toFixed(2)}%</td>
                     <td className="py-1.5">
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                         <div

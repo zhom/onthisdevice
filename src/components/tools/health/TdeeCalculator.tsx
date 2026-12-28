@@ -253,14 +253,14 @@ export default function TdeeCalculator() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[30rem] text-sm">
                   <thead>
-                    <tr className="border-b border-border text-left">
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                    <tr className="border-b border-border text-start">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Goal
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Change
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Calories / day
                       </th>
                       <th scope="col" className="py-2 font-medium">
@@ -277,7 +277,7 @@ export default function TdeeCalculator() {
                           key={g.id}
                           className="border-b border-border align-top last:border-0"
                         >
-                          <th scope="row" className="py-2 pr-3 text-left font-normal">
+                          <th scope="row" className="py-2 pe-3 text-start font-normal">
                             <span className="flex items-center gap-2 font-medium">
                               {g.label}
                             </span>
@@ -285,12 +285,12 @@ export default function TdeeCalculator() {
                               {g.blurb}
                             </span>
                           </th>
-                          <td className="py-2 pr-3 tabular-nums whitespace-nowrap text-muted-foreground">
+                          <td className="py-2 pe-3 tabular-nums whitespace-nowrap text-muted-foreground">
                             {g.pct === 0
                               ? '±0%'
                               : `${g.pct > 0 ? '+' : ''}${Math.round(g.pct * 100)}%`}
                           </td>
-                          <td className="py-2 pr-3 font-semibold tabular-nums whitespace-nowrap">
+                          <td className="py-2 pe-3 font-semibold tabular-nums whitespace-nowrap">
                             {Math.round(target).toLocaleString('en-US')}
                           </td>
                           <td className="py-2 tabular-nums whitespace-nowrap text-muted-foreground">

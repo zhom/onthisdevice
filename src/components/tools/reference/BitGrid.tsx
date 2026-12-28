@@ -55,7 +55,7 @@ export function RangeBar({ position, startLabel, endLabel }: { position: number;
       </div>
       <div className="flex justify-between gap-2 text-xs text-muted-foreground tabular-nums">
         <span className="min-w-0 truncate">{startLabel}</span>
-        <span className="min-w-0 truncate text-right">{endLabel}</span>
+        <span className="min-w-0 truncate text-end">{endLabel}</span>
       </div>
     </div>
   )

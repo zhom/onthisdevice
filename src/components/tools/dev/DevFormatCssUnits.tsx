@@ -353,19 +353,19 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
             </caption>
             <thead>
               <tr className="bg-muted">
-                <th scope="col" className="px-3 py-2 text-left font-medium">
+                <th scope="col" className="px-3 py-2 text-start font-medium">
                   px
                 </th>
-                <th scope="col" className="px-3 py-2 text-left font-medium">
+                <th scope="col" className="px-3 py-2 text-start font-medium">
                   rem
                 </th>
-                <th scope="col" className="px-3 py-2 text-left font-medium">
+                <th scope="col" className="px-3 py-2 text-start font-medium">
                   em
                 </th>
-                <th scope="col" className="px-3 py-2 text-left font-medium">
+                <th scope="col" className="px-3 py-2 text-start font-medium">
                   pt
                 </th>
-                <th scope="col" className="px-3 py-2 text-left font-medium">
+                <th scope="col" className="px-3 py-2 text-start font-medium">
                   %
                 </th>
               </tr>
@@ -373,7 +373,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
             <tbody className="font-mono text-[13px] tabular-nums">
               {rows.map((row) => (
                 <tr key={row.px} className="border-t border-border">
-                  <th scope="row" className="px-3 py-1.5 text-left font-semibold text-foreground">
+                  <th scope="row" className="px-3 py-1.5 text-start font-semibold text-foreground">
                     {row.px}px
                   </th>
                   <td className="px-3 py-1.5">{row.rem}rem</td>

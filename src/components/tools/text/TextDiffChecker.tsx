@@ -108,7 +108,7 @@ const ROW_TONE: Record<DiffRow['type'], string> = {
 
 function LineNumber({ value }: { value: number | null }) {
   return (
-    <td className="w-12 select-none border-r border-border bg-muted px-2 py-0.5 text-right align-top font-mono text-[11px] tabular-nums text-muted-foreground">
+    <td className="w-12 select-none border-e border-border bg-muted px-2 py-0.5 text-end align-top font-mono text-[11px] tabular-nums text-muted-foreground">
       {value ?? ''}
     </td>
   )
@@ -266,7 +266,7 @@ export default function TextDiffChecker() {
           description="Removed text is marked with a minus, added text with a plus. Inside a changed line, added words are underlined and removed words are struck through."
         >
           <div className="overflow-x-auto rounded-lg bg-background">
-            <table className="w-full border-collapse text-left font-mono text-[13px] leading-relaxed">
+            <table className="w-full border-collapse text-start font-mono text-[13px] leading-relaxed">
               <caption className="sr-only">
                 Differences between the original and changed text
               </caption>
@@ -304,7 +304,7 @@ export default function TextDiffChecker() {
                           >
                             {item.row.aNumber !== null && (
                               <>
-                                <span aria-hidden="true" className="mr-1 select-none text-muted-foreground">
+                                <span aria-hidden="true" className="me-1 select-none text-muted-foreground">
                                   {item.row.type === 'equal' ? ' ' : '-'}
                                 </span>
                                 <Parts parts={item.row.aParts} text={item.row.aText} tone="remove" />
@@ -320,7 +320,7 @@ export default function TextDiffChecker() {
                           >
                             {item.row.bNumber !== null && (
                               <>
-                                <span aria-hidden="true" className="mr-1 select-none text-muted-foreground">
+                                <span aria-hidden="true" className="me-1 select-none text-muted-foreground">
                                   {item.row.type === 'equal' ? ' ' : '+'}
                                 </span>
                                 <Parts parts={item.row.bParts} text={item.row.bText} tone="add" />

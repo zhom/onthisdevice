@@ -199,7 +199,7 @@ export default function CryptoConverter() {
             const unit = COIN_BY.has(to) ? 'USD' : to
             return (
               <li key={c.symbol} className="flex items-baseline justify-between gap-3">
-                <button type="button" className="truncate text-left text-muted-foreground hover:text-foreground" onClick={() => setFrom(c.symbol)}>
+                <button type="button" className="truncate text-start text-muted-foreground hover:text-foreground" onClick={() => setFrom(c.symbol)}>
                   {c.symbol} · {c.name}
                 </button>
                 <span className="shrink-0 font-[600] tabular-nums">{fmt(c.usd / usdPer(unit), unit).replace(` ${unit}`, '')}</span>

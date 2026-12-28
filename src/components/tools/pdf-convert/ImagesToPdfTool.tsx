@@ -234,11 +234,11 @@ export default function ImagesToPdfTool({ mode }: Props) {
                     loading="lazy"
                     className="max-h-full max-w-full object-contain"
                   />
-                  <span className="absolute left-1.5 top-1.5 rounded bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
+                  <span className="absolute start-1.5 top-1.5 rounded bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
                     {index + 1}
                   </span>
                   <GripVertical
-                    className="absolute right-1.5 top-1.5 size-4 text-muted-foreground opacity-70"
+                    className="absolute end-1.5 top-1.5 size-4 text-muted-foreground opacity-70"
                     aria-hidden="true"
                   />
                 </div>
@@ -273,7 +273,7 @@ export default function ImagesToPdfTool({ mode }: Props) {
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="ml-auto size-7 text-destructive"
+                      className="ms-auto size-7 text-destructive"
                       aria-label={`Remove ${image.name}`}
                       disabled={building}
                       onClick={() => removeAt(index)}

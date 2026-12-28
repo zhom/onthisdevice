@@ -46,7 +46,7 @@ export function TypePicker({
               />
               <Label htmlFor={`${id}-${t.type}`} className="text-sm font-normal">
                 {t.name}
-                {n > 0 ? <span className="num ml-1.5 text-muted-foreground">{n}</span> : null}
+                {n > 0 ? <span className="num ms-1.5 text-muted-foreground">{n}</span> : null}
               </Label>
             </div>
           )
@@ -78,7 +78,7 @@ export function MaskPicker({
             <RadioGroupItem id={`${id}-${m.id}`} value={m.id} />
             <Label htmlFor={`${id}-${m.id}`} className="text-sm font-normal">
               {m.name}
-              <span className="ml-1.5 font-mono text-[0.8125rem] text-muted-foreground">{m.example}</span>
+              <span className="ms-1.5 font-mono text-[0.8125rem] text-muted-foreground">{m.example}</span>
             </Label>
           </div>
         ))}

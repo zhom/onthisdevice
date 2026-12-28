@@ -267,18 +267,18 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
               {predicted.headline}
             </p>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[22rem] text-left text-sm">
+              <table className="w-full min-w-[22rem] text-start text-sm">
                 <thead>
                   <tr className="text-xs text-muted-foreground">
-                    <th className="py-1 pr-3 font-medium">Stream</th>
-                    <th className="py-1 pr-3 font-medium">Found</th>
+                    <th className="py-1 pe-3 font-medium">Stream</th>
+                    <th className="py-1 pe-3 font-medium">Found</th>
                     <th className="py-1 font-medium">Action</th>
                   </tr>
                 </thead>
                 <tbody className="text-foreground">
                   <tr>
-                    <td className="py-1 pr-3">Video</td>
-                    <td className="py-1 pr-3">
+                    <td className="py-1 pe-3">Video</td>
+                    <td className="py-1 pe-3">
                       {codecLabel(probe.videoCodec)}
                       {probe.width > 0 ? ` · ${probe.width}×${probe.height}` : ''}
                     </td>
@@ -291,8 +291,8 @@ export default function VideoRemux({ from, target, hint }: VideoRemuxProps) {
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-1 pr-3">Audio</td>
-                    <td className="py-1 pr-3">
+                    <td className="py-1 pe-3">Audio</td>
+                    <td className="py-1 pe-3">
                       {codecLabel(probe.audioCodec)}
                       {probe.audioSampleRate ? ` · ${probe.audioSampleRate} Hz` : ''}
                       {probe.audioChannels ? ` · ${probe.audioChannels}` : ''}

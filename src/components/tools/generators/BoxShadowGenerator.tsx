@@ -193,7 +193,7 @@ export default function BoxShadowGenerator() {
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-medium text-foreground">
                   Layer {index + 1}
-                  <span className="ml-2 font-mono text-xs font-normal text-muted-foreground">
+                  <span className="ms-2 font-mono text-xs font-normal text-muted-foreground">
                     {layerCss(layer)}
                   </span>
                 </span>
@@ -353,22 +353,22 @@ export default function BoxShadowGenerator() {
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>
-                  <th className="border-b border-border px-2 py-2 text-left font-semibold">#</th>
-                  <th className="border-b border-border px-2 py-2 text-right font-semibold">X</th>
-                  <th className="border-b border-border px-2 py-2 text-right font-semibold">Y</th>
-                  <th className="border-b border-border px-2 py-2 text-right font-semibold">Blur</th>
-                  <th className="border-b border-border px-2 py-2 text-right font-semibold">Spread</th>
-                  <th className="border-b border-border px-2 py-2 text-left font-semibold">Colour</th>
+                  <th className="border-b border-border px-2 py-2 text-start font-semibold">#</th>
+                  <th className="border-b border-border px-2 py-2 text-end font-semibold">X</th>
+                  <th className="border-b border-border px-2 py-2 text-end font-semibold">Y</th>
+                  <th className="border-b border-border px-2 py-2 text-end font-semibold">Blur</th>
+                  <th className="border-b border-border px-2 py-2 text-end font-semibold">Spread</th>
+                  <th className="border-b border-border px-2 py-2 text-start font-semibold">Colour</th>
                 </tr>
               </thead>
               <tbody>
                 {layers.map((layer, index) => (
                   <tr key={layer.id}>
                     <td className="border-b border-border px-2 py-2 tabular-nums">{index + 1}</td>
-                    <td className="border-b border-border px-2 py-2 text-right tabular-nums">{layer.x}</td>
-                    <td className="border-b border-border px-2 py-2 text-right tabular-nums">{layer.y}</td>
-                    <td className="border-b border-border px-2 py-2 text-right tabular-nums">{layer.blur}</td>
-                    <td className="border-b border-border px-2 py-2 text-right tabular-nums">{layer.spread}</td>
+                    <td className="border-b border-border px-2 py-2 text-end tabular-nums">{layer.x}</td>
+                    <td className="border-b border-border px-2 py-2 text-end tabular-nums">{layer.y}</td>
+                    <td className="border-b border-border px-2 py-2 text-end tabular-nums">{layer.blur}</td>
+                    <td className="border-b border-border px-2 py-2 text-end tabular-nums">{layer.spread}</td>
                     <td className="border-b border-border px-2 py-2 font-mono text-xs">
                       {toRgbString({ ...(parseColor(layer.color) ?? { r: 0, g: 0, b: 0, a: 1 }), a: layer.alpha })}
                       {layer.inset ? ' · inset' : ''}

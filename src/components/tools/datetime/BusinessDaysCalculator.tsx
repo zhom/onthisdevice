@@ -223,7 +223,7 @@ export default function BusinessDaysCalculator() {
             />
           </div>
           <Button type="button" onClick={addHoliday}>
-            <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
+            <Plus className="me-2 h-4 w-4" aria-hidden="true" />
             Add holiday
           </Button>
         </div>
@@ -253,7 +253,7 @@ export default function BusinessDaysCalculator() {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-auto min-h-8 max-w-full shrink py-1.5 text-left whitespace-normal"
+                className="h-auto min-h-8 max-w-full shrink py-1.5 text-start whitespace-normal"
                 onClick={() => importSet(set.id)}
               >
                 Add {set.label}
@@ -274,7 +274,7 @@ export default function BusinessDaysCalculator() {
                   <li key={h.date} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
                     <span className="min-w-0">
                       <span className="font-medium tabular-nums text-foreground">{h.date}</span>
-                      <span className="ml-2 text-muted-foreground">{h.name}</span>
+                      <span className="ms-2 text-muted-foreground">{h.name}</span>
                     </span>
                     <Button
                       type="button"
@@ -348,7 +348,7 @@ export default function BusinessDaysCalculator() {
             <div className="mt-3 overflow-x-auto">
               <table className="w-full min-w-[22rem] text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-muted-foreground">
+                  <tr className="border-b border-border text-start text-muted-foreground">
                     {WEEKDAY_SHORT.map((d) => (
                       <th key={d} scope="col" className="px-2 py-1 font-medium">
                         {d}

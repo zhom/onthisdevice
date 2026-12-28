@@ -253,7 +253,7 @@ export default function CaseConverter() {
                   type="button"
                   onClick={() => setActiveId(caseDef.id)}
                   aria-pressed={selected}
-                  className="min-w-0 flex-1 rounded-md px-1 py-0.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="min-w-0 flex-1 rounded-md px-1 py-0.5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span className="flex items-center gap-2">
                     <span className="text-sm font-semibold text-foreground">{caseDef.label}</span>

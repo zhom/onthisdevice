@@ -49,10 +49,10 @@ function LineRow({ line }: { line: UnifiedLine }) {
   const tone = line.type === 'insert' || line.type === 'delete' ? 'bg-background' : ''
   return (
     <div className={`flex items-start ${tone}`}>
-      <span className="w-12 shrink-0 select-none border-r border-border px-2 text-right text-xs tabular-nums text-muted-foreground">
+      <span className="w-12 shrink-0 select-none border-e border-border px-2 text-end text-xs tabular-nums text-muted-foreground">
         {line.aNumber ?? ''}
       </span>
-      <span className="w-12 shrink-0 select-none border-r border-border px-2 text-right text-xs tabular-nums text-muted-foreground">
+      <span className="w-12 shrink-0 select-none border-e border-border px-2 text-end text-xs tabular-nums text-muted-foreground">
         {line.bNumber ?? ''}
       </span>
       <span
@@ -84,7 +84,7 @@ function SplitRowView({ row }: { row: SplitRow }) {
   return (
     <div className="grid grid-cols-2 divide-x divide-border">
       <div className={`flex items-start ${leftTone}`}>
-        <span className="w-12 shrink-0 select-none border-r border-border px-2 text-right text-xs tabular-nums text-muted-foreground">
+        <span className="w-12 shrink-0 select-none border-e border-border px-2 text-end text-xs tabular-nums text-muted-foreground">
           {row.left?.number ?? ''}
         </span>
         <span className="w-5 shrink-0 select-none text-center font-mono text-xs font-semibold text-foreground" aria-hidden="true">
@@ -99,7 +99,7 @@ function SplitRowView({ row }: { row: SplitRow }) {
         </span>
       </div>
       <div className={`flex items-start ${rightTone}`}>
-        <span className="w-12 shrink-0 select-none border-r border-border px-2 text-right text-xs tabular-nums text-muted-foreground">
+        <span className="w-12 shrink-0 select-none border-e border-border px-2 text-end text-xs tabular-nums text-muted-foreground">
           {row.right?.number ?? ''}
         </span>
         <span className="w-5 shrink-0 select-none text-center font-mono text-xs font-semibold text-foreground" aria-hidden="true">

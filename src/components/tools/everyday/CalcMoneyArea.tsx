@@ -448,7 +448,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
                 ])
               }
             >
-              <Plus className="mr-1.5 size-4" aria-hidden="true" />
+              <Plus className="me-1.5 size-4" aria-hidden="true" />
               Add an area
             </Button>
             <Button

@@ -96,14 +96,14 @@ function TreeBranch({ node, depth }: { node: XmlTreeNode; depth: number }) {
         </span>
       ))}
       <span className="text-muted-foreground">&gt;</span>
-      {node.text ? <span className="ml-2 text-foreground">{node.text}</span> : null}
+      {node.text ? <span className="ms-2 text-foreground">{node.text}</span> : null}
     </span>
   )
 
   if (!hasChildren) {
     return (
       <li className="py-0.5" style={{ paddingLeft: `${depth * 12}px` }}>
-        <span className="inline-block pl-[22px]">{label}</span>
+        <span className="inline-block ps-[22px]">{label}</span>
       </li>
     )
   }
@@ -119,7 +119,7 @@ function TreeBranch({ node, depth }: { node: XmlTreeNode; depth: number }) {
             ▶
           </span>
           {label}
-          <span className="ml-1 shrink-0 text-[11px] tabular-nums text-muted-foreground">
+          <span className="ms-1 shrink-0 text-[11px] tabular-nums text-muted-foreground">
             {node.children.length}
           </span>
         </summary>

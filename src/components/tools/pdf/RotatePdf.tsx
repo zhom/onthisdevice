@@ -150,11 +150,11 @@ export default function RotatePdf() {
                 Rotate {selected.size > 0 ? `${selected.size} selected` : 'all pages'}
               </span>
               <Button variant="outline" size="sm" onClick={() => rotateBy(-90)}>
-                <RotateCcw className="mr-2 size-4" aria-hidden="true" />
+                <RotateCcw className="me-2 size-4" aria-hidden="true" />
                 90° left
               </Button>
               <Button variant="outline" size="sm" onClick={() => rotateBy(90)}>
-                <RotateCw className="mr-2 size-4" aria-hidden="true" />
+                <RotateCw className="me-2 size-4" aria-hidden="true" />
                 90° right
               </Button>
               <Button variant="outline" size="sm" onClick={() => rotateBy(180)}>

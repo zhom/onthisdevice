@@ -472,7 +472,7 @@ export default function GifAudioJoiner() {
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-foreground">
-                    <span className="mr-2 tabular-nums text-muted-foreground">{index + 1}.</span>
+                    <span className="me-2 tabular-nums text-muted-foreground">{index + 1}.</span>
                     {track.file.name}
                   </p>
                   <p className="text-xs text-muted-foreground">

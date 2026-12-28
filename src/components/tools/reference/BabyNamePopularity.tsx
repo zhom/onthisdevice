@@ -125,7 +125,7 @@ export default function BabyNamePopularity() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-1 text-sm">
-          <span className="mr-1 text-muted-foreground">Top {sexWord} in {D.last}:</span>
+          <span className="me-1 text-muted-foreground">Top {sexWord} in {D.last}:</span>
           {D.top[sex].slice(0, 6).map((n) => (
             <Button key={n} type="button" variant="ghost" size="sm" onClick={() => setText(n)}>
               {n}
@@ -183,24 +183,24 @@ export default function BabyNamePopularity() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[480px] text-sm tabular-nums" role="status" aria-live="polite">
               <thead>
-                <tr className="text-left text-muted-foreground">
-                  <th className="py-1 pr-3 font-[560]">Name</th>
-                  <th className="py-1 pr-3 text-right font-[560]">Rank in {D.last}</th>
-                  <th className="py-1 pr-3 text-right font-[560]">Babies in {D.last}</th>
-                  <th className="py-1 pr-3 text-right font-[560]">Best rank</th>
-                  <th className="py-1 text-right font-[560]">Since {D.first}</th>
+                <tr className="text-start text-muted-foreground">
+                  <th className="py-1 pe-3 font-[560]">Name</th>
+                  <th className="py-1 pe-3 text-end font-[560]">Rank in {D.last}</th>
+                  <th className="py-1 pe-3 text-end font-[560]">Babies in {D.last}</th>
+                  <th className="py-1 pe-3 text-end font-[560]">Best rank</th>
+                  <th className="py-1 text-end font-[560]">Since {D.first}</th>
                 </tr>
               </thead>
               <tbody>
                 {stats.map((s) => (
                   <tr key={s.name}>
-                    <td className="py-1 pr-3 font-[650]">{s.name}</td>
-                    <td className="py-1 pr-3 text-right">{s.lastRank ? `#${s.lastRank.toLocaleString('en-US')}` : '–'}</td>
-                    <td className="py-1 pr-3 text-right">{s.lastCount ? s.lastCount.toLocaleString('en-US') : '–'}</td>
-                    <td className="py-1 pr-3 text-right">
+                    <td className="py-1 pe-3 font-[650]">{s.name}</td>
+                    <td className="py-1 pe-3 text-end">{s.lastRank ? `#${s.lastRank.toLocaleString('en-US')}` : '–'}</td>
+                    <td className="py-1 pe-3 text-end">{s.lastCount ? s.lastCount.toLocaleString('en-US') : '–'}</td>
+                    <td className="py-1 pe-3 text-end">
                       #{s.peakRank} ({s.peakYear})
                     </td>
-                    <td className="py-1 text-right">{s.total.toLocaleString('en-US')}</td>
+                    <td className="py-1 text-end">{s.total.toLocaleString('en-US')}</td>
                   </tr>
                 ))}
               </tbody>

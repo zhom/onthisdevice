@@ -149,7 +149,7 @@ export function WarningList({ warnings }: { warnings: string[] }) {
         <TriangleAlert className="size-4 shrink-0 text-foreground" aria-hidden="true" />
         {warnings.length === 1 ? 'One thing to check' : `${warnings.length} things to check`}
       </p>
-      <ul className="list-disc space-y-0.5 pl-8 text-muted-foreground">
+      <ul className="list-disc space-y-0.5 ps-8 text-muted-foreground">
         {warnings.map((w) => (
           <li key={w}>{w}</li>
         ))}

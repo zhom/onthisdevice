@@ -278,14 +278,14 @@ export default function OneRepMaxCalculator() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[28rem] text-sm">
                   <thead>
-                    <tr className="border-b border-border text-left">
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                    <tr className="border-b border-border text-start">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         % of 1RM
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Weight
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Approx. reps
                       </th>
                       <th scope="col" className="py-2 font-medium">
@@ -296,13 +296,13 @@ export default function OneRepMaxCalculator() {
                   <tbody>
                     {PERCENTS.map((p) => (
                       <tr key={p} className="border-b border-border last:border-0">
-                        <th scope="row" className="py-2 pr-3 text-left font-medium tabular-nums">
+                        <th scope="row" className="py-2 pe-3 text-start font-medium tabular-nums">
                           {p}%
                         </th>
-                        <td className="py-2 pr-3 font-semibold tabular-nums whitespace-nowrap">
+                        <td className="py-2 pe-3 font-semibold tabular-nums whitespace-nowrap">
                           {fmt(roundTo((average * p) / 100), 1)} {unitLabel}
                         </td>
-                        <td className="py-2 pr-3 tabular-nums">{repsAt(p / 100)}</td>
+                        <td className="py-2 pe-3 tabular-nums">{repsAt(p / 100)}</td>
                         <td className="py-2 text-muted-foreground">{PURPOSE[p]}</td>
                       </tr>
                     ))}
@@ -318,11 +318,11 @@ export default function OneRepMaxCalculator() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[26rem] text-sm">
                   <thead>
-                    <tr className="border-b border-border text-left">
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                    <tr className="border-b border-border text-start">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Reps
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Weight
                       </th>
                       <th scope="col" className="py-2 font-medium">
@@ -336,15 +336,15 @@ export default function OneRepMaxCalculator() {
                         key={r.reps}
                         className={`border-b border-border last:border-0 ${r.reps === reps ? 'bg-background font-semibold' : ''}`}
                       >
-                        <th scope="row" className="py-2 pr-3 text-left font-medium tabular-nums">
+                        <th scope="row" className="py-2 pe-3 text-start font-medium tabular-nums">
                           {r.reps} RM
                           {r.reps === reps ? (
-                            <span className="ml-2 text-xs font-medium text-muted-foreground">
+                            <span className="ms-2 text-xs font-medium text-muted-foreground">
                               your set
                             </span>
                           ) : null}
                         </th>
-                        <td className="py-2 pr-3 tabular-nums whitespace-nowrap">
+                        <td className="py-2 pe-3 tabular-nums whitespace-nowrap">
                           {fmt(roundTo(r.weight), 1)} {unitLabel}
                         </td>
                         <td className="py-2 tabular-nums text-muted-foreground">

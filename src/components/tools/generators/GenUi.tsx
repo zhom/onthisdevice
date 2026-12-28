@@ -238,7 +238,7 @@ export function NumberSlider({
               const next = Number.parseFloat(event.target.value)
               if (Number.isFinite(next)) onChange(next)
             }}
-            className="h-8 w-20 px-2 text-right text-sm tabular-nums"
+            className="h-8 w-20 px-2 text-end text-sm tabular-nums"
           />
           {unit ? <span className="text-xs text-muted-foreground">{unit}</span> : null}
         </div>

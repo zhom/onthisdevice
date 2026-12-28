@@ -189,7 +189,7 @@ export default function DateDifferenceCalculator() {
         </div>
 
         <Button type="button" variant="outline" onClick={swap} className="mt-3 w-full sm:hidden">
-          <ArrowLeftRight className="mr-2 h-4 w-4" aria-hidden="true" />
+          <ArrowLeftRight className="me-2 h-4 w-4" aria-hidden="true" />
           Swap dates
         </Button>
 

@@ -683,7 +683,7 @@ export default function DevEncodeCrontab() {
                 <TableRow>
                   <TableHead className="w-12">#</TableHead>
                   <TableHead>Local time in {timeZone}</TableHead>
-                  <TableHead className="text-right">In</TableHead>
+                  <TableHead className="text-end">In</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -699,7 +699,7 @@ export default function DevEncodeCrontab() {
                     <TableRow key={run.timestamp}>
                       <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                       <TableCell className="font-mono">{run.label}</TableCell>
-                      <TableCell className="text-right text-muted-foreground">{inText}</TableCell>
+                      <TableCell className="text-end text-muted-foreground">{inText}</TableCell>
                     </TableRow>
                   )
                 })}
@@ -756,7 +756,7 @@ export default function DevEncodeCrontab() {
             <Button
               key={preset.expression}
               variant="outline"
-              className="h-auto justify-start gap-2 py-2 text-left"
+              className="h-auto justify-start gap-2 py-2 text-start"
               onClick={() => {
                 setExpression(preset.expression)
               }}

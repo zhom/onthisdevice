@@ -144,7 +144,7 @@ export default function TimezoneConverter() {
         <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
           <ZonePicker value={candidate} onChange={setCandidate} label="Add a timezone" />
           <Button type="button" onClick={addZone}>
-            <Plus className="mr-2 h-4 w-4" aria-hidden="true" />
+            <Plus className="me-2 h-4 w-4" aria-hidden="true" />
             Add
           </Button>
         </div>
@@ -157,7 +157,7 @@ export default function TimezoneConverter() {
           {zones.map((z) => (
             <span
               key={z}
-              className="inline-flex items-center gap-1 rounded-md bg-muted py-1 pl-3 pr-1 text-sm text-foreground"
+              className="inline-flex items-center gap-1 rounded-md bg-muted py-1 ps-3 pe-1 text-sm text-foreground"
             >
               {zoneLabel(z)}
               <Button
@@ -190,7 +190,7 @@ export default function TimezoneConverter() {
       ) : (
         <div className="space-y-6" role="status" aria-live="polite">
           <div className="overflow-x-auto rounded-xl">
-            <table className="w-full min-w-[34rem] text-left text-sm">
+            <table className="w-full min-w-[34rem] text-start text-sm">
               <caption className="sr-only">The same instant expressed in each selected timezone</caption>
               <thead className="bg-muted">
                 <tr>
@@ -204,7 +204,7 @@ export default function TimezoneConverter() {
               <tbody className="divide-y divide-border">
                 {rows.map((r) => (
                   <tr key={r.zone} className={r.zone === refZone ? 'bg-muted font-semibold' : undefined}>
-                    <th scope="row" className="px-3 py-2 text-left font-medium text-foreground">
+                    <th scope="row" className="px-3 py-2 text-start font-medium text-foreground">
                       {zoneLabel(r.zone)}
                       <span className="block text-xs font-normal text-muted-foreground">{r.zone}</span>
                     </th>
@@ -289,7 +289,7 @@ export default function TimezoneConverter() {
                       key={row.zone}
                       className="grid grid-cols-[8rem_repeat(24,minmax(0,1fr))] gap-px border-b border-border py-1 last:border-b-0"
                     >
-                      <div className="truncate pr-2 text-xs font-medium text-foreground" title={row.zone}>
+                      <div className="truncate pe-2 text-xs font-medium text-foreground" title={row.zone}>
                         {zoneLabel(row.zone)}
                       </div>
                       {row.cells.map((cell, i) => (

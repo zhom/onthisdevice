@@ -303,8 +303,8 @@ export default function RomanNumeralConverter() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Symbol</TableHead>
-                        <TableHead className="text-right">Worth</TableHead>
-                        <TableHead className="text-right">Running total</TableHead>
+                        <TableHead className="text-end">Worth</TableHead>
+                        <TableHead className="text-end">Running total</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -313,8 +313,8 @@ export default function RomanNumeralConverter() {
                         return (
                           <TableRow key={i}>
                             <TableCell className="font-mono font-medium">{s.glyph}</TableCell>
-                            <TableCell className="text-right tabular-nums">{formatNumber(s.amount, 0)}</TableCell>
-                            <TableCell className="text-right tabular-nums text-muted-foreground">
+                            <TableCell className="text-end tabular-nums">{formatNumber(s.amount, 0)}</TableCell>
+                            <TableCell className="text-end tabular-nums text-muted-foreground">
                               {formatNumber(running, 0)}
                             </TableCell>
                           </TableRow>
@@ -406,16 +406,16 @@ export default function RomanNumeralConverter() {
             <TableHeader>
               <TableRow>
                 <TableHead>Symbol</TableHead>
-                <TableHead className="text-right">Value</TableHead>
-                <TableHead className="text-right">With a vinculum (×1,000)</TableHead>
+                <TableHead className="text-end">Value</TableHead>
+                <TableHead className="text-end">With a vinculum (×1,000)</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {BASIC.map((b) => (
                 <TableRow key={b.symbol}>
                   <TableCell className="font-mono text-base font-semibold">{b.symbol}</TableCell>
-                  <TableCell className="text-right tabular-nums">{formatNumber(b.value, 0)}</TableCell>
-                  <TableCell className="text-right tabular-nums">{formatNumber(b.value * 1000, 0)}</TableCell>
+                  <TableCell className="text-end tabular-nums">{formatNumber(b.value, 0)}</TableCell>
+                  <TableCell className="text-end tabular-nums">{formatNumber(b.value * 1000, 0)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -449,7 +449,7 @@ export default function RomanNumeralConverter() {
                       {parts.thousands && <span className="[text-decoration:overline]">{parts.thousands}</span>}
                       {parts.rest}
                       {parts.thousands && (
-                        <span className="ml-2 text-xs text-muted-foreground">({withParens(parts)})</span>
+                        <span className="ms-2 text-xs text-muted-foreground">({withParens(parts)})</span>
                       )}
                     </TableCell>
                   </TableRow>

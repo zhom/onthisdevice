@@ -349,7 +349,7 @@ export default function JwtDecoder() {
                         value={secret}
                         onChange={(event) => setSecret(event.target.value)}
                         placeholder="your-256-bit-secret"
-                        className="pr-10 font-mono"
+                        className="pe-10 font-mono"
                         autoComplete="off"
                         spellCheck={false}
                       />
@@ -357,7 +357,7 @@ export default function JwtDecoder() {
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="absolute right-0 top-0"
+                        className="absolute end-0 top-0"
                         aria-label={showSecret ? 'Hide secret' : 'Show secret'}
                         onClick={() => setShowSecret((v) => !v)}
                       >

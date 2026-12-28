@@ -127,19 +127,19 @@ export default function MacAddressLookup() {
           <div className="overflow-x-auto" role="status" aria-live="polite">
             <table className="w-full min-w-[520px] text-sm">
               <thead>
-                <tr className="text-left text-muted-foreground">
-                  <th className="py-1 pr-3 font-[560]">MAC</th>
-                  <th className="py-1 pr-3 font-[560]">Vendor</th>
-                  <th className="py-1 pr-3 font-[560]">Country</th>
+                <tr className="text-start text-muted-foreground">
+                  <th className="py-1 pe-3 font-[560]">MAC</th>
+                  <th className="py-1 pe-3 font-[560]">Vendor</th>
+                  <th className="py-1 pe-3 font-[560]">Country</th>
                   <th className="py-1 font-[560]">Note</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r, i) => (
                   <tr key={i} className="align-top">
-                    <td className="py-1 pr-3 font-mono whitespace-nowrap">{r.hex ? formatMac(r.hex) : r.input}</td>
-                    <td className="py-1 pr-3 font-[600]">{r.vendor || '–'}</td>
-                    <td className="py-1 pr-3">{r.country || '–'}</td>
+                    <td className="py-1 pe-3 font-mono whitespace-nowrap">{r.hex ? formatMac(r.hex) : r.input}</td>
+                    <td className="py-1 pe-3 font-[600]">{r.vendor || '–'}</td>
+                    <td className="py-1 pe-3">{r.country || '–'}</td>
                     <td className="py-1 text-muted-foreground">{r.note}</td>
                   </tr>
                 ))}

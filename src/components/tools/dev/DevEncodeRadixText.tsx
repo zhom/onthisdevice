@@ -266,7 +266,7 @@ export default function DevEncodeRadixText({
 
         <div className="flex justify-center">
           <Button variant="outline" size="sm" onClick={swap} disabled={result.output.length === 0}>
-            <ArrowUpDown className="mr-1.5 size-4" aria-hidden="true" />
+            <ArrowUpDown className="me-1.5 size-4" aria-hidden="true" />
             Swap direction
           </Button>
         </div>

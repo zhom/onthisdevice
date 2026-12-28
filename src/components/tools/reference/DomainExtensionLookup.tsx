@@ -149,7 +149,7 @@ export default function DomainExtensionLookup() {
           <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
             {filtered.length.toLocaleString('en-US')} match{filtered.length === 1 ? '' : 'es'}
           </p>
-          <ul className="max-h-[28rem] space-y-1.5 overflow-y-auto pr-1 text-sm">
+          <ul className="max-h-[28rem] space-y-1.5 overflow-y-auto pe-1 text-sm">
             {filtered.slice(0, 300).map((t) => (
               <li key={t[0]} className="grid grid-cols-[minmax(5rem,auto)_minmax(0,1fr)] gap-x-3">
                 <span className="font-[680]">.{t[1]}</span>

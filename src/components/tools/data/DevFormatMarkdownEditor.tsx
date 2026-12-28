@@ -362,7 +362,7 @@ export default function DevFormatMarkdownEditor() {
               }}
             />
             <Label htmlFor="md-autosave" className="text-sm">
-              <Save className="mr-1.5 inline size-3.5" aria-hidden="true" />
+              <Save className="me-1.5 inline size-3.5" aria-hidden="true" />
               Autosave to this device
             </Label>
           </div>

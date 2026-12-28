@@ -399,7 +399,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
               }}
               disabled={natoOutput.length === 0}
             >
-              <ArrowUpDown className="mr-1.5 size-4" aria-hidden="true" />
+              <ArrowUpDown className="me-1.5 size-4" aria-hidden="true" />
               Swap direction
             </Button>
           </div>
@@ -496,7 +496,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
             }}
             disabled={!morse?.output}
           >
-            <ArrowUpDown className="mr-1.5 size-4" aria-hidden="true" />
+            <ArrowUpDown className="me-1.5 size-4" aria-hidden="true" />
             Swap direction
           </Button>
         </div>
@@ -570,9 +570,9 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={playing ? stop : play} disabled={!timeline}>
             {playing ? (
-              <Pause className="mr-1.5 size-4" aria-hidden="true" />
+              <Pause className="me-1.5 size-4" aria-hidden="true" />
             ) : (
-              <Play className="mr-1.5 size-4" aria-hidden="true" />
+              <Play className="me-1.5 size-4" aria-hidden="true" />
             )}
             {playing ? 'Stop' : 'Play Morse'}
           </Button>

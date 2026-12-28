@@ -303,7 +303,7 @@ export function PdfEditSignaturePad({ onCreate, noun = 'signature' }: Props) {
               <Eraser className="size-4" aria-hidden="true" />
               Clear
             </Button>
-            <Button type="button" size="sm" className="ml-auto" onClick={() => void useDrawn()}>
+            <Button type="button" size="sm" className="ms-auto" onClick={() => void useDrawn()}>
               Use this {noun}
             </Button>
           </div>

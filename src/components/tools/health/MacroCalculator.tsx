@@ -298,7 +298,7 @@ export default function MacroCalculator() {
                         setCustomF(p.fat)
                       }
                     }}
-                    className={`rounded-lg p-2.5 text-left text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
+                    className={`rounded-lg p-2.5 text-start text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
                       p.id === presetId
                         ? 'font-medium ring-2 ring-foreground'
                         : 'hover:bg-muted'
@@ -450,14 +450,14 @@ export default function MacroCalculator() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[24rem] text-sm">
                   <thead>
-                    <tr className="border-b border-border text-left">
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                    <tr className="border-b border-border text-start">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Macro
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Per meal
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Per day
                       </th>
                       <th scope="col" className="py-2 font-medium">
@@ -468,13 +468,13 @@ export default function MacroCalculator() {
                   <tbody>
                     {MACRO_META.map((m) => (
                       <tr key={m.key} className="border-b border-border last:border-0">
-                        <th scope="row" className="py-2 pr-3 text-left font-normal">
+                        <th scope="row" className="py-2 pe-3 text-start font-normal">
                           {m.label}
                         </th>
-                        <td className="py-2 pr-3 font-medium tabular-nums">
+                        <td className="py-2 pe-3 font-medium tabular-nums">
                           {Math.round(grams[m.key] / meals)} g
                         </td>
-                        <td className="py-2 pr-3 tabular-nums">{Math.round(grams[m.key])} g</td>
+                        <td className="py-2 pe-3 tabular-nums">{Math.round(grams[m.key])} g</td>
                         <td className="py-2 tabular-nums text-muted-foreground">
                           {Math.round(cals[m.key])}
                         </td>

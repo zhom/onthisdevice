@@ -313,7 +313,7 @@ export function RedactionEditor({ image, boxes, onChange, look, names, wholeImag
         <Button type="button" variant="secondary" size="sm" onClick={addBox} disabled={wholeImage}>
           <SquarePlus aria-hidden="true" /> Add box
         </Button>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ms-auto flex items-center gap-1">
           <Button type="button" variant="ghost" size="icon" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.5)} disabled={zoom <= MIN_ZOOM}>
             <Minus aria-hidden="true" />
           </Button>

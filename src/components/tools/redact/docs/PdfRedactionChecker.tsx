@@ -20,13 +20,13 @@ function Section({ title, items, empty }: { title: string; items: string[]; empt
         <span className="num font-normal text-muted-foreground">{items.length || ''}</span>
       </h3>
       {items.length ? (
-        <ul className="space-y-0.5 pl-6 text-sm break-words text-foreground">
+        <ul className="space-y-0.5 ps-6 text-sm break-words text-foreground">
           {items.map((t, i) => (
             <li key={i}>{t}</li>
           ))}
         </ul>
       ) : (
-        <p className="pl-6 text-sm text-muted-foreground">{empty}</p>
+        <p className="ps-6 text-sm text-muted-foreground">{empty}</p>
       )}
     </div>
   )

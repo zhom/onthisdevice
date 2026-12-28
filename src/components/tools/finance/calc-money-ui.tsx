@@ -186,8 +186,8 @@ export function CmField({
   type = 'text',
   className,
 }: CmFieldProps) {
-  const padLeft = prefix ? (prefix.length > 2 ? 'pl-12' : prefix.length > 1 ? 'pl-10' : 'pl-7') : ''
-  const padRight = suffix ? (suffix.length > 3 ? 'pr-16' : suffix.length > 1 ? 'pr-12' : 'pr-7') : ''
+  const padLeft = prefix ? (prefix.length > 2 ? 'ps-12' : prefix.length > 1 ? 'ps-10' : 'ps-7') : ''
+  const padRight = suffix ? (suffix.length > 3 ? 'pe-16' : suffix.length > 1 ? 'pe-12' : 'pe-7') : ''
   const numeric = type === 'text'
   return (
     <div className={cn('space-y-1.5', className)}>
@@ -201,7 +201,7 @@ export function CmField({
         {prefix ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground"
+            className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground"
           >
             {prefix}
           </span>
@@ -223,7 +223,7 @@ export function CmField({
         {suffix ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground"
+            className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground"
           >
             {suffix}
           </span>
@@ -534,7 +534,7 @@ export function CmBreakdown({
             <span className="shrink-0 tabular-nums text-muted-foreground">
               {((i.value / total) * 100).toFixed(1)}%
             </span>
-            <span className="w-24 shrink-0 text-right font-medium tabular-nums sm:w-28">
+            <span className="w-24 shrink-0 text-end font-medium tabular-nums sm:w-28">
               {format(i.value)}
             </span>
           </li>
@@ -787,7 +787,7 @@ export function CmDataTable<R>({
                   scope="col"
                   className={cn(
                     'whitespace-nowrap px-3 py-2 font-medium text-muted-foreground',
-                    c.align === 'right' ? 'text-right' : 'text-left',
+                    c.align === 'right' ? 'text-end' : 'text-start',
                     c.hideOnMobile && 'hidden sm:table-cell',
                   )}
                 >
@@ -810,7 +810,7 @@ export function CmDataTable<R>({
                     key={c.key}
                     className={cn(
                       'whitespace-nowrap px-3 py-1.5 tabular-nums',
-                      c.align === 'right' ? 'text-right' : 'text-left',
+                      c.align === 'right' ? 'text-end' : 'text-start',
                       c.hideOnMobile && 'hidden sm:table-cell',
                     )}
                   >
@@ -851,7 +851,7 @@ export function CmDataTable<R>({
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="size-4" aria-hidden="true" />
-                  <span className="sr-only sm:not-sr-only sm:ml-1">Prev</span>
+                  <span className="sr-only sm:not-sr-only sm:ms-1">Prev</span>
                 </Button>
                 <span className="text-xs tabular-nums text-muted-foreground">
                   {page + 1} / {pageCount}
@@ -864,7 +864,7 @@ export function CmDataTable<R>({
                   disabled={page >= pageCount - 1}
                   aria-label="Next page"
                 >
-                  <span className="sr-only sm:not-sr-only sm:mr-1">Next</span>
+                  <span className="sr-only sm:not-sr-only sm:me-1">Next</span>
                   <ChevronRight className="size-4" aria-hidden="true" />
                 </Button>
               </>
@@ -930,7 +930,7 @@ export function CmExportBar({ spec, disabled }: { spec: CmExportSpec; disabled?:
             downloadBlob(csvBlob(first.headers, first.rows), `${spec.filename}.csv`)
           }}
         >
-          <Download className="mr-1.5 size-4" aria-hidden="true" />
+          <Download className="me-1.5 size-4" aria-hidden="true" />
           CSV
         </Button>
         <Button
@@ -940,7 +940,7 @@ export function CmExportBar({ spec, disabled }: { spec: CmExportSpec; disabled?:
           disabled={empty || busy !== null}
           onClick={() => void run('xlsx')}
         >
-          <FileSpreadsheet className="mr-1.5 size-4" aria-hidden="true" />
+          <FileSpreadsheet className="me-1.5 size-4" aria-hidden="true" />
           {busy === 'xlsx' ? 'Building…' : 'Excel'}
         </Button>
         <Button
@@ -950,11 +950,11 @@ export function CmExportBar({ spec, disabled }: { spec: CmExportSpec; disabled?:
           disabled={empty || busy !== null}
           onClick={() => void run('pdf')}
         >
-          <FileText className="mr-1.5 size-4" aria-hidden="true" />
+          <FileText className="me-1.5 size-4" aria-hidden="true" />
           {busy === 'pdf' ? 'Building…' : 'PDF'}
         </Button>
         <Button type="button" variant="ghost" size="sm" onClick={() => window.print()}>
-          <Printer className="mr-1.5 size-4" aria-hidden="true" />
+          <Printer className="me-1.5 size-4" aria-hidden="true" />
           Print
         </Button>
       </div>

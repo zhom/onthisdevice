@@ -444,21 +444,21 @@ export default function CompressImageToTarget({
                     Show the {r.attempts.length}-step search
                   </summary>
                   <div className="mt-2 overflow-x-auto">
-                    <table className="w-full min-w-[18rem] text-left">
+                    <table className="w-full min-w-[18rem] text-start">
                       <thead>
                         <tr>
-                          <th scope="col" className="py-1 pr-2">#</th>
-                          <th scope="col" className="py-1 pr-2">Quality</th>
-                          <th scope="col" className="py-1 pr-2">Scale</th>
+                          <th scope="col" className="py-1 pe-2">#</th>
+                          <th scope="col" className="py-1 pe-2">Quality</th>
+                          <th scope="col" className="py-1 pe-2">Scale</th>
                           <th scope="col" className="py-1">Result</th>
                         </tr>
                       </thead>
                       <tbody>
                         {r.attempts.map((a, i) => (
                           <tr key={`${a.quality}-${a.scale}-${i}`} className="border-t border-border">
-                            <td className="py-1 pr-2">{i + 1}</td>
-                            <td className="py-1 pr-2">{r.format === 'png' ? '–' : a.quality}</td>
-                            <td className="py-1 pr-2">{Math.round(a.scale * 100)}%</td>
+                            <td className="py-1 pe-2">{i + 1}</td>
+                            <td className="py-1 pe-2">{r.format === 'png' ? '–' : a.quality}</td>
+                            <td className="py-1 pe-2">{Math.round(a.scale * 100)}%</td>
                             <td className="py-1">
                               {formatBytes(a.bytes)} {a.bytes <= target * 1024 * SAFETY ? '✓ fits' : '✗ too big'}
                             </td>

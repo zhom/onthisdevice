@@ -293,9 +293,9 @@ export default function FileIntegrityComparison() {
                   <TableRow>
                     <TableHead className="w-16">File</TableHead>
                     <TableHead className="min-w-[10rem]">Name</TableHead>
-                    <TableHead className="w-28 text-right">Size</TableHead>
+                    <TableHead className="w-28 text-end">Size</TableHead>
                     <TableHead className="min-w-[18rem]">SHA-256</TableHead>
-                    <TableHead className="w-20 text-right">
+                    <TableHead className="w-20 text-end">
                       <span className="sr-only">Copy</span>
                     </TableHead>
                   </TableRow>
@@ -312,13 +312,13 @@ export default function FileIntegrityComparison() {
                       <TableCell className="align-top text-sm break-all">
                         {row.file?.name ?? '–'}
                       </TableCell>
-                      <TableCell className="align-top text-right text-sm tabular-nums whitespace-nowrap">
+                      <TableCell className="align-top text-end text-sm tabular-nums whitespace-nowrap">
                         {formatBytes(row.size)}
                       </TableCell>
                       <TableCell className="align-top">
                         <code className="font-mono text-[13px] break-all">{row.hash}</code>
                       </TableCell>
-                      <TableCell className="text-right align-top">
+                      <TableCell className="text-end align-top">
                         <CopyButton value={row.hash} label="Copy" />
                       </TableCell>
                     </TableRow>

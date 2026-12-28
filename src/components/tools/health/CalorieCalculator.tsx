@@ -381,14 +381,14 @@ export default function CalorieCalculator() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[24rem] text-sm">
                     <thead>
-                      <tr className="border-b border-border text-left">
-                        <th scope="col" className="py-2 pr-3 font-medium">
+                      <tr className="border-b border-border text-start">
+                        <th scope="col" className="py-2 pe-3 font-medium">
                           Week
                         </th>
-                        <th scope="col" className="py-2 pr-3 font-medium">
+                        <th scope="col" className="py-2 pe-3 font-medium">
                           Date
                         </th>
-                        <th scope="col" className="py-2 pr-3 font-medium">
+                        <th scope="col" className="py-2 pe-3 font-medium">
                           Weight
                         </th>
                         <th scope="col" className="py-2 font-medium">
@@ -399,11 +399,11 @@ export default function CalorieCalculator() {
                     <tbody>
                       {milestoneRows.map((p) => (
                         <tr key={p.week} className="border-b border-border last:border-0">
-                          <td className="py-2 pr-3 tabular-nums">{p.week}</td>
-                          <td className="py-2 pr-3 whitespace-nowrap text-muted-foreground">
+                          <td className="py-2 pe-3 tabular-nums">{p.week}</td>
+                          <td className="py-2 pe-3 whitespace-nowrap text-muted-foreground">
                             {today ? format(addDays(today, p.week * 7), 'd MMM yyyy') : '–'}
                           </td>
-                          <td className="py-2 pr-3 font-medium tabular-nums whitespace-nowrap">
+                          <td className="py-2 pe-3 font-medium tabular-nums whitespace-nowrap">
                             {showW(p.kg)}
                           </td>
                           <td className="py-2 tabular-nums whitespace-nowrap text-muted-foreground">

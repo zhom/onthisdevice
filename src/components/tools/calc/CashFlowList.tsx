@@ -74,7 +74,7 @@ export function CashFlowList({
     onChange([...rows, { id: next, value: toNum(last) > 0 ? last : '0' }])
     setFocusId(next)
   }
-  const pad = symbol.length > 2 ? 'pl-12' : symbol.length > 1 ? 'pl-10' : 'pl-7'
+  const pad = symbol.length > 2 ? 'ps-12' : symbol.length > 1 ? 'ps-10' : 'ps-7'
 
   return (
     <fieldset className="space-y-2">
@@ -87,7 +87,7 @@ export function CashFlowList({
               Year {i}
             </Label>
             <div className="relative">
-              <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+              <span aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
                 {symbol}
               </span>
               <Input

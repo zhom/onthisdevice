@@ -202,10 +202,10 @@ function SplitCompare({
           />
         </div>
 
-        <span className="pointer-events-none absolute left-2 top-2 rounded bg-background/85 px-2 py-1 text-xs font-medium">
+        <span className="pointer-events-none absolute start-2 top-2 rounded bg-background/85 px-2 py-1 text-xs font-medium">
           Compressed · {formatBytes(afterSize)}
         </span>
-        <span className="pointer-events-none absolute right-2 top-2 rounded bg-background/85 px-2 py-1 text-xs font-medium">
+        <span className="pointer-events-none absolute end-2 top-2 rounded bg-background/85 px-2 py-1 text-xs font-medium">
           Original · {formatBytes(beforeSize)}
         </span>
 

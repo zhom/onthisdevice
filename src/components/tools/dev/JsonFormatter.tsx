@@ -404,7 +404,7 @@ export default function JsonFormatter() {
             </Label>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 sm:ml-auto">
+          <div className="flex flex-wrap gap-1.5 sm:ms-auto">
             <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={escapeString}>
               <Quote className="size-4" aria-hidden="true" />
               Escape

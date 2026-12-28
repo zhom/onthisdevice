@@ -510,11 +510,11 @@ export default function GifAudioImagesToGif() {
                   alt={`Frame ${index + 1}: ${frame.file.name}`}
                   className="size-full object-contain"
                 />
-                <span className="absolute left-1.5 top-1.5 rounded bg-background/85 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-foreground">
+                <span className="absolute start-1.5 top-1.5 rounded bg-background/85 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-foreground">
                   {index + 1}
                 </span>
                 <span
-                  className="absolute right-1.5 top-1.5 rounded bg-background/85 p-1 text-muted-foreground"
+                  className="absolute end-1.5 top-1.5 rounded bg-background/85 p-1 text-muted-foreground"
                   aria-hidden="true"
                 >
                   <GripVertical className="size-3.5" />
@@ -524,7 +524,7 @@ export default function GifAudioImagesToGif() {
                   variant="ghost"
                   size="icon"
                   aria-label={`Remove frame ${index + 1}`}
-                  className="absolute bottom-1.5 right-1.5 size-7 bg-background/85"
+                  className="absolute bottom-1.5 end-1.5 size-7 bg-background/85"
                   onClick={() => removeFrame(index)}
                 >
                   <X className="size-3.5" aria-hidden="true" />

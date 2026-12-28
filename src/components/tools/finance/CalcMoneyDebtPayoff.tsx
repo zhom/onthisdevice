@@ -418,7 +418,7 @@ export default function CalcMoneyDebtPayoff() {
               size="sm"
               onClick={() => setDebts((rows) => [...rows, NEW_DEBT(rows.length + 1)])}
             >
-              <Plus className="mr-1.5 size-4" aria-hidden="true" />
+              <Plus className="me-1.5 size-4" aria-hidden="true" />
               Add a debt
             </Button>
             <Button

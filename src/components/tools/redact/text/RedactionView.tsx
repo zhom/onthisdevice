@@ -54,7 +54,7 @@ export const RedactionView = memo(function RedactionView({ pieces, spans, kept, 
             aria-label={isKept ? `${p.original}, ${describe(span)}, kept. Press to hide.` : `${describe(span)} hidden as ${p.text}. Press to keep.`}
             aria-pressed={isKept}
             className={cn(
-              'cursor-pointer rounded-[3px] text-left break-words whitespace-pre-wrap outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
+              'cursor-pointer rounded-[3px] text-start break-words whitespace-pre-wrap outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
               isKept
                 ? 'underline decoration-dotted decoration-1 underline-offset-4 hover:bg-muted'
                 : 'bg-foreground px-0.5 font-[600] text-background',

@@ -324,11 +324,11 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
       <Tabs value={tab} onValueChange={(value) => setTab(value as 'encode' | 'decode')}>
         <TabsList className="w-full">
           <TabsTrigger value="encode" className="flex-1">
-            <FileUp className="mr-1.5 size-4" aria-hidden="true" />
+            <FileUp className="me-1.5 size-4" aria-hidden="true" />
             File → Base64
           </TabsTrigger>
           <TabsTrigger value="decode" className="flex-1">
-            <FileImage className="mr-1.5 size-4" aria-hidden="true" />
+            <FileImage className="me-1.5 size-4" aria-hidden="true" />
             Base64 → File
           </TabsTrigger>
         </TabsList>
@@ -423,7 +423,7 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
                   onClick={() => setEncoded(null)}
                   className="text-muted-foreground"
                 >
-                  <Trash2 className="mr-1.5 size-4" aria-hidden="true" />
+                  <Trash2 className="me-1.5 size-4" aria-hidden="true" />
                   Clear
                 </Button>
               </div>

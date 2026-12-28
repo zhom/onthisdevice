@@ -423,7 +423,7 @@ export default function WatermarkPdf() {
             footer={
               <div className="flex flex-wrap items-center gap-2">
                 <Button onClick={() => void apply()} disabled={busy || targetPages.pages.length === 0}>
-                  <Droplets className="mr-2 size-4" aria-hidden="true" />
+                  <Droplets className="me-2 size-4" aria-hidden="true" />
                   Apply to {targetPages.pages.length} page
                   {targetPages.pages.length === 1 ? '' : 's'}
                 </Button>

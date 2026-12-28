@@ -320,7 +320,7 @@ export default function NumberBaseConverter() {
                 <TableRow>
                   <TableHead className="w-36">Base</TableHead>
                   <TableHead className="min-w-[14rem]">Value</TableHead>
-                  <TableHead className="w-24 text-right">
+                  <TableHead className="w-24 text-end">
                     <span className="sr-only">Copy</span>
                   </TableHead>
                 </TableRow>
@@ -338,12 +338,12 @@ export default function NumberBaseConverter() {
                     <TableRow key={row.base}>
                       <TableCell className="whitespace-nowrap font-medium">
                         {row.label}
-                        <span className="ml-1 text-xs text-muted-foreground">({row.base})</span>
+                        <span className="ms-1 text-xs text-muted-foreground">({row.base})</span>
                       </TableCell>
                       <TableCell>
                         <code className="break-all font-mono text-[13px]">{display}</code>
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-end">
                         <CopyButton value={row.text} label="Copy" />
                       </TableCell>
                     </TableRow>
@@ -494,7 +494,7 @@ export default function NumberBaseConverter() {
                 <TableRow>
                   <TableCell className="w-36 font-medium">Result (decimal)</TableCell>
                   <TableCell className="font-mono text-[13px]">{bitwise.result.toString()}</TableCell>
-                  <TableCell className="w-24 text-right">
+                  <TableCell className="w-24 text-end">
                     <CopyButton value={bitwise.result.toString()} label="Copy" />
                   </TableCell>
                 </TableRow>
@@ -503,7 +503,7 @@ export default function NumberBaseConverter() {
                   <TableCell className="font-mono text-[13px] break-all">
                     0x{bitwise.result.toString(16).toUpperCase().padStart(bitwise.bits / 4, '0')}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <CopyButton
                       value={bitwise.result.toString(16).toUpperCase().padStart(bitwise.bits / 4, '0')}
                       label="Copy"
@@ -515,7 +515,7 @@ export default function NumberBaseConverter() {
                   <TableCell className="font-mono text-[13px] break-all">
                     {group(bitwise.result.toString(2).padStart(bitwise.bits, '0'), 8)}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <CopyButton
                       value={bitwise.result.toString(2).padStart(bitwise.bits, '0')}
                       label="Copy"

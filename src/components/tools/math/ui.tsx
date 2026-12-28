@@ -200,5 +200,5 @@ export function ScrollTable({ children, caption }: { children: ReactNode; captio
 }
 
 export const thClass =
-  'border-b border-border bg-muted px-3 py-2 text-left text-xs font-semibold text-muted-foreground'
+  'border-b border-border bg-muted px-3 py-2 text-start text-xs font-semibold text-muted-foreground'
 export const tdClass = 'border-b border-border px-3 py-2 font-mono text-sm text-foreground'

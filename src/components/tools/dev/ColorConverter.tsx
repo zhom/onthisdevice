@@ -51,7 +51,7 @@ function FormatRow({ label, value, hint }: { label: string; value: string; hint?
         <code className="break-all font-mono text-[13px]">{value}</code>
         {hint ? <div className="text-xs text-muted-foreground">{hint}</div> : null}
       </TableCell>
-      <TableCell className="text-right align-middle">
+      <TableCell className="text-end align-middle">
         <CopyButton value={value} label="Copy" />
       </TableCell>
     </TableRow>
@@ -210,7 +210,7 @@ export default function ColorConverter() {
                   className="flex-1"
                   aria-label={`${key.toUpperCase()} channel`}
                 />
-                <span className="w-10 text-right font-mono text-xs tabular-nums">{color[key]}</span>
+                <span className="w-10 text-end font-mono text-xs tabular-nums">{color[key]}</span>
               </div>
             ))}
             <div className="flex items-center gap-3">
@@ -224,7 +224,7 @@ export default function ColorConverter() {
                 className="flex-1"
                 aria-label="Alpha channel"
               />
-              <span className="w-10 text-right font-mono text-xs tabular-nums">
+              <span className="w-10 text-end font-mono text-xs tabular-nums">
                 {color.a.toFixed(2)}
               </span>
             </div>
@@ -243,7 +243,7 @@ export default function ColorConverter() {
                 className="flex-1"
                 aria-label="Hue"
               />
-              <span className="w-10 text-right font-mono text-xs tabular-nums">
+              <span className="w-10 text-end font-mono text-xs tabular-nums">
                 {Math.round(hsl.h)}°
               </span>
             </div>
@@ -258,7 +258,7 @@ export default function ColorConverter() {
                 className="flex-1"
                 aria-label="Saturation"
               />
-              <span className="w-10 text-right font-mono text-xs tabular-nums">
+              <span className="w-10 text-end font-mono text-xs tabular-nums">
                 {Math.round(hsl.s * 100)}%
               </span>
             </div>
@@ -273,7 +273,7 @@ export default function ColorConverter() {
                 className="flex-1"
                 aria-label="Lightness"
               />
-              <span className="w-10 text-right font-mono text-xs tabular-nums">
+              <span className="w-10 text-end font-mono text-xs tabular-nums">
                 {Math.round(hsl.l * 100)}%
               </span>
             </div>
@@ -288,7 +288,7 @@ export default function ColorConverter() {
               <TableRow>
                 <TableHead className="w-28">Format</TableHead>
                 <TableHead>Value</TableHead>
-                <TableHead className="w-24 text-right">
+                <TableHead className="w-24 text-end">
                   <span className="sr-only">Copy</span>
                 </TableHead>
               </TableRow>

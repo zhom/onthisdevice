@@ -228,7 +228,7 @@ export function NumField({
         {prefix ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 grid w-9 place-items-center text-sm text-muted-foreground"
+            className="pointer-events-none absolute inset-y-0 start-0 grid w-9 place-items-center text-sm text-muted-foreground"
           >
             {prefix}
           </span>
@@ -244,12 +244,12 @@ export function NumField({
           aria-invalid={invalid || undefined}
           aria-describedby={hintId}
           onChange={(e) => onChange(e.target.value)}
-          className={cn('tabular-nums', prefix && 'pl-9', suffix && 'pr-12', inputClassName)}
+          className={cn('tabular-nums', prefix && 'ps-9', suffix && 'pe-12', inputClassName)}
         />
         {suffix ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 grid w-12 place-items-center text-sm text-muted-foreground"
+            className="pointer-events-none absolute inset-y-0 end-0 grid w-12 place-items-center text-sm text-muted-foreground"
           >
             {suffix}
           </span>

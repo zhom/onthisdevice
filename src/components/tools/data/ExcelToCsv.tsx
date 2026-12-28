@@ -271,13 +271,13 @@ export default function ExcelToCsv() {
           <header className="flex items-center gap-2 px-3 py-2">
             <FileSpreadsheet className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             <h2 className="truncate text-sm font-semibold">Sheet preview</h2>
-            <span className="ml-auto shrink-0 text-xs text-muted-foreground">first 12 rows</span>
+            <span className="ms-auto shrink-0 text-xs text-muted-foreground">first 12 rows</span>
           </header>
           <div className="min-w-0 overflow-x-auto p-3">
             {preview.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">This sheet is empty.</p>
             ) : (
-              <table className="w-full min-w-max border-collapse bg-background text-left text-xs">
+              <table className="w-full min-w-max border-collapse bg-background text-start text-xs">
                 <caption className="sr-only">First rows of the selected worksheet</caption>
                 <tbody>
                   {preview.map((row, r) => (

@@ -425,7 +425,7 @@ function BlockPreview({ block }: { block: RichBlock }) {
       )
     case 'quote':
       return (
-        <blockquote className="border-l-2 border-border pl-3 text-sm text-muted-foreground">
+        <blockquote className="border-s-2 border-border ps-3 text-sm text-muted-foreground">
           {block.runs.map((run) => run.text).join('')}
         </blockquote>
       )

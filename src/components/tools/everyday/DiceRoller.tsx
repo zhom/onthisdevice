@@ -455,7 +455,7 @@ export default function DiceRoller() {
           <ul className="space-y-1">
             {distribution.rows.map((row) => (
               <li key={row.total} className="flex items-center gap-3">
-                <span className="w-12 shrink-0 text-right font-mono text-xs tabular-nums text-muted-foreground">
+                <span className="w-12 shrink-0 text-end font-mono text-xs tabular-nums text-muted-foreground">
                   {row.total}
                 </span>
                 <span className="h-4 flex-1 overflow-hidden rounded-sm bg-muted">
@@ -464,7 +464,7 @@ export default function DiceRoller() {
                     style={{ width: `${(row.count / distribution.maxCount) * 100}%` }}
                   />
                 </span>
-                <span className="w-20 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+                <span className="w-20 shrink-0 text-end text-xs tabular-nums text-muted-foreground">
                   {row.count} ({formatNumber(row.share * 100, 1)}%)
                 </span>
               </li>

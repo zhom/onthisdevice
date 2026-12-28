@@ -133,7 +133,7 @@ export function Timeline({
             const past = nowN !== undefined && ev.n <= nowN
             return (
               <li key={`${ev.label}${ev.n}`} className={cn('flex gap-2', past ? 'text-muted-foreground' : 'text-foreground', j === nextIdx && 'font-[650]')}>
-                <span className="w-4 shrink-0 text-right tabular-nums text-muted-foreground">{j + 1}</span>
+                <span className="w-4 shrink-0 text-end tabular-nums text-muted-foreground">{j + 1}</span>
                 <span className="min-w-0">
                   <span className="tabular-nums">{formatAt(ev.n)}</span> {ev.label}
                   {ev.detail ? <span className="block font-normal text-muted-foreground">{ev.detail}</span> : null}

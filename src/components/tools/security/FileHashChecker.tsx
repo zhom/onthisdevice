@@ -331,7 +331,7 @@ export default function FileHashChecker() {
                 <TableRow>
                   <TableHead className="w-28">Algorithm</TableHead>
                   <TableHead className="min-w-[18rem]">Digest (hex, lowercase)</TableHead>
-                  <TableHead className="w-24 text-right">
+                  <TableHead className="w-24 text-end">
                     <span className="sr-only">Copy</span>
                   </TableHead>
                 </TableRow>
@@ -359,7 +359,7 @@ export default function FileHashChecker() {
                             </span>
                           )}
                         </TableCell>
-                        <TableCell className="text-right align-top">
+                        <TableCell className="text-end align-top">
                           <CopyButton value={value} label="Copy" />
                         </TableCell>
                       </TableRow>

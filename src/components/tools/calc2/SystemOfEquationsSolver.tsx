@@ -271,7 +271,7 @@ function RowOps({ sol, start }: { sol: SystemSolution; start: Mat }) {
             {f.m.map((row, r) => (
               <tr key={r} className="relative">
                 {row.map((v, c) => (
-                  <td key={c} className={cn('relative min-w-12 rounded-md px-2 py-1.5 text-right', c === n && 'pl-4')}>
+                  <td key={c} className={cn('relative min-w-12 rounded-md px-2 py-1.5 text-end', c === n && 'ps-4')}>
                     <span
                       aria-hidden="true"
                       className={cn('absolute inset-0 rounded-md bg-foreground transition-opacity duration-300', r === f.row ? 'opacity-100' : 'opacity-0')}

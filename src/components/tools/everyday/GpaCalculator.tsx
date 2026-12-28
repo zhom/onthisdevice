@@ -295,10 +295,10 @@ export default function GpaCalculator() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Course</TableHead>
-                    <TableHead className="text-right">Credits</TableHead>
-                    <TableHead className="text-right">Grade</TableHead>
-                    <TableHead className="text-right">Points</TableHead>
-                    <TableHead className="text-right">Quality points</TableHead>
+                    <TableHead className="text-end">Credits</TableHead>
+                    <TableHead className="text-end">Grade</TableHead>
+                    <TableHead className="text-end">Points</TableHead>
+                    <TableHead className="text-end">Quality points</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -310,16 +310,16 @@ export default function GpaCalculator() {
                         <TableCell className="font-medium">
                           {c.name.trim() || 'Course'}
                           {bonus > 0 && (
-                            <span className="ml-2 text-xs text-muted-foreground">{LEVEL_LABEL[c.level]}</span>
+                            <span className="ms-2 text-xs text-muted-foreground">{LEVEL_LABEL[c.level]}</span>
                           )}
                         </TableCell>
-                        <TableCell className="text-right tabular-nums">{formatNumber(c.cr as number, 2)}</TableCell>
-                        <TableCell className="text-right">{c.letter}</TableCell>
-                        <TableCell className="text-right tabular-nums">
+                        <TableCell className="text-end tabular-nums">{formatNumber(c.cr as number, 2)}</TableCell>
+                        <TableCell className="text-end">{c.letter}</TableCell>
+                        <TableCell className="text-end tabular-nums">
                           {base.toFixed(1)}
                           {bonus > 0 ? ` + ${bonus.toFixed(1)}` : ''}
                         </TableCell>
-                        <TableCell className="text-right tabular-nums">
+                        <TableCell className="text-end tabular-nums">
                           {(base * (c.cr as number)).toFixed(2)}
                         </TableCell>
                       </TableRow>
@@ -444,9 +444,9 @@ export default function GpaCalculator() {
             <TableHeader>
               <TableRow>
                 <TableHead>Letter</TableHead>
-                <TableHead className="text-right">Standard points</TableHead>
-                <TableHead className="text-right">Honours (+0.5)</TableHead>
-                <TableHead className="text-right">AP / IB (+1.0)</TableHead>
+                <TableHead className="text-end">Standard points</TableHead>
+                <TableHead className="text-end">Honours (+0.5)</TableHead>
+                <TableHead className="text-end">AP / IB (+1.0)</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -455,9 +455,9 @@ export default function GpaCalculator() {
                 return (
                   <TableRow key={g.letter}>
                     <TableCell className="font-medium">{g.letter}</TableCell>
-                    <TableCell className="text-right tabular-nums">{base.toFixed(1)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{(base + 0.5).toFixed(1)}</TableCell>
-                    <TableCell className="text-right tabular-nums">{(base + 1).toFixed(1)}</TableCell>
+                    <TableCell className="text-end tabular-nums">{base.toFixed(1)}</TableCell>
+                    <TableCell className="text-end tabular-nums">{(base + 0.5).toFixed(1)}</TableCell>
+                    <TableCell className="text-end tabular-nums">{(base + 1).toFixed(1)}</TableCell>
                   </TableRow>
                 )
               })}

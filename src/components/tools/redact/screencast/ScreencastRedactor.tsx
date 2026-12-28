@@ -366,7 +366,7 @@ export default function ScreencastRedactor() {
                     {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
                   </Button>
                   <Slider aria-label="Time" min={0} max={Math.max(0.1, duration)} step={0.05} value={[time]} onValueChange={(v) => seek(v[0] ?? 0)} className="flex-1" />
-                  <span className="num w-24 text-right text-sm text-muted-foreground">
+                  <span className="num w-24 text-end text-sm text-muted-foreground">
                     {clock(time)} / {clock(duration)}
                   </span>
                 </div>
@@ -391,7 +391,7 @@ export default function ScreencastRedactor() {
                     const hidden = g.tracks.some((tr) => !kept.has(tr.id))
                     return (
                       <li key={g.key} className="flex items-center gap-3 rounded-lg bg-background px-3 py-2">
-                        <button type="button" className="min-w-0 flex-1 text-left" onClick={() => seek(g.start + 0.01)}>
+                        <button type="button" className="min-w-0 flex-1 text-start" onClick={() => seek(g.start + 0.01)}>
                           <span className="block truncate text-sm font-[600]">
                             {g.label}: {g.value}
                           </span>
@@ -407,7 +407,7 @@ export default function ScreencastRedactor() {
                   {faces &&
                     scan?.faces.map((f) => (
                       <li key={`face-${f.id}`} className="flex items-center gap-3 rounded-lg bg-background px-3 py-2">
-                        <button type="button" className="min-w-0 flex-1 text-left" onClick={() => seek(f.keys[0].t + 0.01)}>
+                        <button type="button" className="min-w-0 flex-1 text-start" onClick={() => seek(f.keys[0].t + 0.01)}>
                           <span className="block text-sm font-[600]">Face {f.id}</span>
                           <span className="num text-[0.8125rem] text-muted-foreground">
                             {clock(f.keys[0].t)} to {clock(f.keys[f.keys.length - 1].t)}
@@ -445,7 +445,7 @@ export default function ScreencastRedactor() {
                         onChange={(e) => setManual((prev) => prev.map((x) => (x.id === m.id ? { ...x, end: Math.min(duration, Number(e.target.value) || 0) } : x)))}
                         className="num h-8 w-20"
                       />
-                      <Button type="button" variant="ghost" size="icon" aria-label={`Remove box ${i + 1}`} onClick={() => setManual((prev) => prev.filter((x) => x.id !== m.id))} className="ml-auto">
+                      <Button type="button" variant="ghost" size="icon" aria-label={`Remove box ${i + 1}`} onClick={() => setManual((prev) => prev.filter((x) => x.id !== m.id))} className="ms-auto">
                         <Trash2 aria-hidden="true" />
                       </Button>
                     </li>

@@ -422,7 +422,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
               placeholder="JBSWY3DPEHPK3PXP or otpauth://…"
             />
             <Button variant="outline" onClick={() => setSecret(randomSecret(20))}>
-              <RefreshCw className="mr-1.5 size-4" aria-hidden="true" />
+              <RefreshCw className="me-1.5 size-4" aria-hidden="true" />
               New secret
             </Button>
           </div>
@@ -573,7 +573,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
             />
           </EncodeField>
           <Button onClick={() => void verify()} disabled={!keyBytes.bytes}>
-            <KeyRound className="mr-1.5 size-4" aria-hidden="true" />
+            <KeyRound className="me-1.5 size-4" aria-hidden="true" />
             Verify
           </Button>
         </div>

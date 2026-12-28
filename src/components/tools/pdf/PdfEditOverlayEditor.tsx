@@ -934,7 +934,7 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
             ) : null}
           </div>
 
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ms-auto flex items-center gap-1">
             <Button
               type="button"
               size="icon"

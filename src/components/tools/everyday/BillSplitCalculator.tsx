@@ -337,14 +337,14 @@ export default function BillSplitCalculator() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Person</TableHead>
-                        <TableHead className="text-right">Pays</TableHead>
+                        <TableHead className="text-end">Pays</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {evenResult.shares.map((s, i) => (
                         <TableRow key={i}>
                           <TableCell>Person {i + 1}</TableCell>
-                          <TableCell className="text-right tabular-nums">{money(s, currency)}</TableCell>
+                          <TableCell className="text-end tabular-nums">{money(s, currency)}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>

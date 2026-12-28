@@ -174,9 +174,9 @@ export function ProofPanel({ what, className }: ProofPanelProps) {
           This page has no upload step and no server behind it. Two ways to confirm that yourself,
           neither of which requires trusting us:
         </p>
-        <ul className="list-disc space-y-1.5 pl-5">
+        <ul className="list-disc space-y-1.5 ps-5">
           <li className="text-pretty">
-            <WifiOff className="mr-1 inline size-3.5 align-[-2px]" aria-hidden="true" />
+            <WifiOff className="me-1 inline size-3.5 align-[-2px]" aria-hidden="true" />
             Turn off Wi-Fi or put the device in aeroplane mode after this page has loaded, then run
             the tool. It still works.
           </li>

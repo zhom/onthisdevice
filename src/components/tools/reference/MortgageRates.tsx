@@ -178,18 +178,18 @@ export default function MortgageRates() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[300px] text-sm tabular-nums">
               <thead>
-                <tr className="text-left text-muted-foreground">
-                  <th className="py-1 pr-4 font-[560]">Week of</th>
-                  <th className="py-1 pr-4 text-right font-[560]">30-year</th>
-                  <th className="py-1 text-right font-[560]">15-year</th>
+                <tr className="text-start text-muted-foreground">
+                  <th className="py-1 pe-4 font-[560]">Week of</th>
+                  <th className="py-1 pe-4 text-end font-[560]">30-year</th>
+                  <th className="py-1 text-end font-[560]">15-year</th>
                 </tr>
               </thead>
               <tbody>
                 {view.recent.map((w) => (
                   <tr key={w.date}>
-                    <td className="py-1 pr-4">{formatDay(w.date)}</td>
-                    <td className="py-1 pr-4 text-right font-[600]">{w.r30.toFixed(2)}%</td>
-                    <td className="py-1 text-right font-[600]">{w.r15 === null ? '–' : `${w.r15.toFixed(2)}%`}</td>
+                    <td className="py-1 pe-4">{formatDay(w.date)}</td>
+                    <td className="py-1 pe-4 text-end font-[600]">{w.r30.toFixed(2)}%</td>
+                    <td className="py-1 text-end font-[600]">{w.r15 === null ? '–' : `${w.r15.toFixed(2)}%`}</td>
                   </tr>
                 ))}
               </tbody>

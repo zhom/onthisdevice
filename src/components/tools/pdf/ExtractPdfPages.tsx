@@ -158,7 +158,7 @@ export default function ExtractPdfPages() {
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void extract()} disabled={busy || selection.length === 0}>
-                <FileOutput className="mr-2 size-4" aria-hidden="true" />
+                <FileOutput className="me-2 size-4" aria-hidden="true" />
                 Extract {selection.length} page{selection.length === 1 ? '' : 's'}
               </Button>
               <span className="text-sm text-muted-foreground" role="status" aria-live="polite">
@@ -232,7 +232,7 @@ export default function ExtractPdfPages() {
                     <div className="relative">
                       <PageThumb thumb={thumbs.pages[page - 1]} muted={!picked && selection.length > 0} />
                       {picked && (
-                        <span className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                        <span className="absolute -end-1 -top-1 flex size-6 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
                           {order + 1}
                         </span>
                       )}

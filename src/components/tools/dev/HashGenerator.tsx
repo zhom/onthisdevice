@@ -71,7 +71,7 @@ function HashTable({
           <TableRow>
             <TableHead className="w-28">Algorithm</TableHead>
             <TableHead className="min-w-[16rem]">Digest (hex)</TableHead>
-            <TableHead className="w-24 text-right">
+            <TableHead className="w-24 text-end">
               <span className="sr-only">Copy</span>
             </TableHead>
           </TableRow>
@@ -102,7 +102,7 @@ function HashTable({
                     <span className="text-sm text-muted-foreground">–</span>
                   )}
                 </TableCell>
-                <TableCell className="text-right align-top">
+                <TableCell className="text-end align-top">
                   {value ? <CopyButton value={value} label="Copy" /> : null}
                 </TableCell>
               </TableRow>
@@ -261,7 +261,7 @@ export default function HashGenerator() {
                   variant="ghost"
                   size="icon"
                   aria-label="Remove file"
-                  className="ml-auto"
+                  className="ms-auto"
                   onClick={() => {
                     runId.current += 1
                     setFile(null)

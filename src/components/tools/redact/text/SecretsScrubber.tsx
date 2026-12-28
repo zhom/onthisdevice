@@ -207,19 +207,19 @@ export function SecretsScrubber() {
         {findings.length > 0 ? (
           <ToolPanel title="Findings" description="Line number and type of each value. The values are not shown here.">
             <div className="max-h-96 overflow-auto">
-              <table className="w-full min-w-[22rem] border-collapse text-left text-sm">
+              <table className="w-full min-w-[22rem] border-collapse text-start text-sm">
                 <thead className="sticky top-0 bg-card text-muted-foreground">
                   <tr>
-                    <th scope="col" className="py-1.5 pr-3 font-[560]">Line</th>
-                    <th scope="col" className="py-1.5 pr-3 font-[560]">Type</th>
+                    <th scope="col" className="py-1.5 pe-3 font-[560]">Line</th>
+                    <th scope="col" className="py-1.5 pe-3 font-[560]">Type</th>
                     <th scope="col" className="py-1.5 font-[560]">Tag</th>
                   </tr>
                 </thead>
                 <tbody>
                   {findings.slice(0, MAX_LISTED).map((f) => (
                     <tr key={f.i}>
-                      <td className="num py-1 pr-3 align-top">{f.line}</td>
-                      <td className="py-1 pr-3 align-top">
+                      <td className="num py-1 pe-3 align-top">{f.line}</td>
+                      <td className="py-1 pe-3 align-top">
                         {f.label}
                         {f.kept ? <span className="text-muted-foreground">, kept</span> : null}
                       </td>
@@ -247,7 +247,7 @@ export function SecretsScrubber() {
                 <RadioGroupItem id={`${id}-${s.id}`} value={s.id} />
                 <Label htmlFor={`${id}-${s.id}`} className="text-sm font-normal">
                   {s.name}
-                  <span className="ml-1.5 font-mono text-[0.8125rem] text-muted-foreground">{s.example}</span>
+                  <span className="ms-1.5 font-mono text-[0.8125rem] text-muted-foreground">{s.example}</span>
                 </Label>
               </div>
             ))}

@@ -499,7 +499,7 @@ export default function BatesNumberingPdf() {
                   <TableHead>Pages</TableHead>
                   <TableHead>First</TableHead>
                   <TableHead>Last</TableHead>
-                  <TableHead className="text-right">Download</TableHead>
+                  <TableHead className="text-end">Download</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -511,7 +511,7 @@ export default function BatesNumberingPdf() {
                     <TableCell className="tabular-nums">{item.pages}</TableCell>
                     <TableCell className="font-mono text-xs">{item.first}</TableCell>
                     <TableCell className="font-mono text-xs">{item.last}</TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-end">
                       <DownloadButton
                         blob={item.blob}
                         filename={item.name}

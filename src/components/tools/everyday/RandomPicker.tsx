@@ -405,16 +405,16 @@ export default function RandomPicker() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Entry</TableHead>
-                  <TableHead className="text-right">Weight</TableHead>
-                  <TableHead className="text-right">Chance</TableHead>
+                  <TableHead className="text-end">Weight</TableHead>
+                  <TableHead className="text-end">Chance</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {entries.map((e, i) => (
                   <TableRow key={`${e.label}-${i}`}>
                     <TableCell className="font-medium">{e.label}</TableCell>
-                    <TableCell className="text-right tabular-nums">{formatNumber(e.weight, 2)}</TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-end tabular-nums">{formatNumber(e.weight, 2)}</TableCell>
+                    <TableCell className="text-end tabular-nums">
                       {totalWeight > 0 ? `${formatNumber((e.weight / totalWeight) * 100, 2)}%` : '–'}
                     </TableCell>
                   </TableRow>

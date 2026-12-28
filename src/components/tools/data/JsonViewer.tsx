@@ -107,7 +107,7 @@ function TreeRow({ label, value, path, depth, expanded, visible, selected, onTog
     <>
       <div
         style={indent}
-        className={`flex items-start gap-1 rounded py-0.5 pr-2 ${
+        className={`flex items-start gap-1 rounded py-0.5 pe-2 ${
           selected === path ? 'bg-muted font-semibold text-foreground' : 'hover:bg-muted'
         }`}
       >
@@ -131,7 +131,7 @@ function TreeRow({ label, value, path, depth, expanded, visible, selected, onTog
         <button
           type="button"
           onClick={() => onSelect(path)}
-          className="min-w-0 flex-1 text-left font-mono text-xs leading-5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="min-w-0 flex-1 text-start font-mono text-xs leading-5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           {label !== null ? <span className="text-foreground">{label}</span> : <span className="text-muted-foreground">root</span>}
           {label !== null ? <span className="text-muted-foreground">: </span> : <span className="text-muted-foreground"> </span>}
@@ -319,13 +319,13 @@ export default function JsonViewer() {
           <Field id="jv-search" label="Find a key or value">
             <div className="relative">
               <Search
-                className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground"
                 aria-hidden="true"
               />
               <Input
                 id="jv-search"
                 value={query}
-                className="pl-8"
+                className="ps-8"
                 placeholder="e.g. price"
                 onChange={(e) => setQuery(e.currentTarget.value)}
               />

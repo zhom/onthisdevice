@@ -141,10 +141,10 @@ export function NumField({ label, value, onChange, unit, hint, error, slider, in
           aria-invalid={error ? true : undefined}
           aria-describedby={hint || error ? noteId : undefined}
           onChange={(e) => onChange(e.target.value)}
-          className={cn('tabular-nums', unit ? 'pr-14' : undefined)}
+          className={cn('tabular-nums', unit ? 'pe-14' : undefined)}
         />
         {unit ? (
-          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground">{unit}</span>
+          <span className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-sm text-muted-foreground">{unit}</span>
         ) : null}
       </div>
       {slider ? (
@@ -349,11 +349,11 @@ export function Result({
           <div className="min-w-0">
             <div className="flex items-start justify-between gap-3">
               <p className="text-[0.875rem] font-[560] text-muted-foreground">{label}</p>
-              {copy ? <CopyButton value={copy} label="Copy" size="sm" variant="ghost" className="-mt-1.5 -mr-2" /> : null}
+              {copy ? <CopyButton value={copy} label="Copy" size="sm" variant="ghost" className="-mt-1.5 -me-2" /> : null}
             </div>
             <p className="mt-1 text-[2.25rem] leading-[1.1] font-[740] break-words text-foreground tabular-nums sm:text-[2.5rem]">
               {typeof value === 'number' ? <AnimatedNumber value={value} format={format ?? String} /> : value}
-              {unit ? <span className={cn('text-[1.25rem] font-[620] text-muted-foreground', unit !== '°' && unit !== '%' && 'ml-2')}>{unit}</span> : null}
+              {unit ? <span className={cn('text-[1.25rem] font-[620] text-muted-foreground', unit !== '°' && unit !== '%' && 'ms-2')}>{unit}</span> : null}
             </p>
             {sub ? <div className="mt-1.5 text-[0.9375rem] text-pretty text-muted-foreground">{sub}</div> : null}
           </div>
@@ -371,7 +371,7 @@ export function Stat({ label, value, format, unit }: { label: ReactNode; value: 
       <dt className="text-[0.8125rem] text-muted-foreground">{label}</dt>
       <dd className="mt-0.5 text-[1.0625rem] font-[650] break-words text-foreground tabular-nums">
         {typeof value === 'number' ? <AnimatedNumber value={value} format={format ?? String} /> : value}
-        {unit ? <span className={cn('font-[560] text-muted-foreground', unit !== '°' && unit !== '%' && 'ml-1')}>{unit}</span> : null}
+        {unit ? <span className={cn('font-[560] text-muted-foreground', unit !== '°' && unit !== '%' && 'ms-1')}>{unit}</span> : null}
       </dd>
     </div>
   )
@@ -441,7 +441,7 @@ export function SimBar({
           ) : null}
         </>
       )}
-      <span className="ml-auto flex items-center gap-3 px-1 text-[0.8125rem] font-[560] text-muted-foreground tabular-nums">
+      <span className="ms-auto flex items-center gap-3 px-1 text-[0.8125rem] font-[560] text-muted-foreground tabular-nums">
         {clock ? <span ref={clock} aria-hidden="true" /> : null}
         <span>{reduced ? 'Still frame' : scale}</span>
       </span>

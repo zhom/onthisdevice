@@ -251,7 +251,7 @@ export default function CompressPdf() {
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void run()} disabled={busy}>
-                <Shrink className="mr-2 size-4" aria-hidden="true" />
+                <Shrink className="me-2 size-4" aria-hidden="true" />
                 Compress PDF
               </Button>
               {busy && (
@@ -277,13 +277,13 @@ export default function CompressPdf() {
                   Quality presets: large size reduction
                 </Label>
               </div>
-              <p className="mt-1 pl-6 text-xs text-muted-foreground">
+              <p className="mt-1 ps-6 text-xs text-muted-foreground">
                 Each page is re-rendered as a JPEG at the chosen resolution. Best for scans and
                 image-heavy files. Text becomes part of the picture.
               </p>
 
               {mode === 'raster' && (
-                <div className="mt-3 space-y-3 pl-6">
+                <div className="mt-3 space-y-3 ps-6">
                   <RadioGroup
                     value={preset}
                     onValueChange={(v) => {
@@ -372,12 +372,12 @@ export default function CompressPdf() {
                   Lossless clean-up: keeps text selectable
                 </Label>
               </div>
-              <p className="mt-1 pl-6 text-xs text-muted-foreground">
+              <p className="mt-1 ps-6 text-xs text-muted-foreground">
                 Rebuilds the file with compressed object streams and drops unreferenced objects.
                 Nothing is re-rendered, so quality is identical. Savings are typically 2-20%.
               </p>
               {mode === 'lossless' && (
-                <div className="mt-3 flex items-center gap-2 pl-6">
+                <div className="mt-3 flex items-center gap-2 ps-6">
                   <Checkbox
                     id="strip-meta"
                     checked={stripMeta}

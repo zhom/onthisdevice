@@ -49,7 +49,7 @@ export function ChartTable({ table, label = 'Show the data table' }: { table: Da
                 <th
                   key={c}
                   scope="col"
-                  className={cn('whitespace-nowrap px-3 py-1.5 font-[560] text-muted-foreground', i === 0 ? 'text-left' : 'text-right')}
+                  className={cn('whitespace-nowrap px-3 py-1.5 font-[560] text-muted-foreground', i === 0 ? 'text-start' : 'text-end')}
                 >
                   {c}
                 </th>
@@ -60,7 +60,7 @@ export function ChartTable({ table, label = 'Show the data table' }: { table: Da
             {table.rows.map((r, i) => (
               <tr key={i}>
                 {r.map((cell, j) => (
-                  <td key={j} className={cn('whitespace-nowrap px-3 py-1', j === 0 ? 'text-left' : 'text-right')}>
+                  <td key={j} className={cn('whitespace-nowrap px-3 py-1', j === 0 ? 'text-start' : 'text-end')}>
                     {cell}
                   </td>
                 ))}

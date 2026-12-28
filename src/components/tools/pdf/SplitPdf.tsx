@@ -173,7 +173,7 @@ export default function SplitPdf() {
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void split()} disabled={busy || plan.groups.length === 0}>
-                <Scissors className="mr-2 size-4" aria-hidden="true" />
+                <Scissors className="me-2 size-4" aria-hidden="true" />
                 Split into {plan.groups.length || 0} file{plan.groups.length === 1 ? '' : 's'}
               </Button>
               {plan.error && (
@@ -201,7 +201,7 @@ export default function SplitPdf() {
                 </Label>
               </div>
               {mode === 'ranges' && (
-                <div className="mt-3 space-y-2 pl-6">
+                <div className="mt-3 space-y-2 ps-6">
                   <Label htmlFor="split-ranges" className="text-xs text-muted-foreground">
                     Ranges (comma separated)
                   </Label>
@@ -232,7 +232,7 @@ export default function SplitPdf() {
                 </Label>
               </div>
               {mode === 'fixed' && (
-                <div className="mt-3 space-y-2 pl-6">
+                <div className="mt-3 space-y-2 ps-6">
                   <Label htmlFor="split-chunk" className="text-xs text-muted-foreground">
                     Pages per file
                   </Label>
@@ -261,7 +261,7 @@ export default function SplitPdf() {
                 </Label>
               </div>
               {mode === 'each' && (
-                <p className="mt-2 pl-6 text-xs text-muted-foreground">
+                <p className="mt-2 ps-6 text-xs text-muted-foreground">
                   Produces {formatNumber(pageCount, 0)} single-page PDFs, delivered as one ZIP.
                 </p>
               )}
@@ -322,16 +322,16 @@ export default function SplitPdf() {
           </div>
 
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[420px] text-left text-sm">
+            <table className="w-full min-w-[420px] text-start text-sm">
               <thead>
                 <tr className="border-b border-border text-xs text-muted-foreground">
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  <th scope="col" className="py-2 pe-3 font-medium">
                     File
                   </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  <th scope="col" className="py-2 pe-3 font-medium">
                     Pages
                   </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  <th scope="col" className="py-2 pe-3 font-medium">
                     Size
                   </th>
                   <th scope="col" className="py-2 font-medium">
@@ -342,11 +342,11 @@ export default function SplitPdf() {
               <tbody>
                 {parts.map((part) => (
                   <tr key={part.name} className="border-b border-border">
-                    <td className="max-w-[220px] truncate py-2 pr-3 font-mono text-xs">
+                    <td className="max-w-[220px] truncate py-2 pe-3 font-mono text-xs">
                       {part.name}
                     </td>
-                    <td className="py-2 pr-3 tabular-nums">{pagesToRangeString(part.pages)}</td>
-                    <td className="py-2 pr-3 tabular-nums">{formatBytes(part.blob.size)}</td>
+                    <td className="py-2 pe-3 tabular-nums">{pagesToRangeString(part.pages)}</td>
+                    <td className="py-2 pe-3 tabular-nums">{formatBytes(part.blob.size)}</td>
                     <td className="py-2">
                       <DownloadButton blob={part.blob} filename={part.name} label="Save" />
                     </td>

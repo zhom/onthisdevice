@@ -240,7 +240,7 @@ export default function CountdownTimer() {
 
         <div className="mt-4 flex items-center justify-between gap-3 rounded-lg bg-muted p-3">
           <Label htmlFor="cd-alarm" className="cursor-pointer text-sm font-normal">
-            <BellRing className="mr-2 inline h-4 w-4 align-text-bottom" aria-hidden="true" />
+            <BellRing className="me-2 inline h-4 w-4 align-text-bottom" aria-hidden="true" />
             Play an alarm when the countdown reaches zero
           </Label>
           <Switch

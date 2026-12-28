@@ -372,7 +372,7 @@ export default function ImageColorPicker() {
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                <Pipette className="mr-1 inline size-4" aria-hidden="true" />
+                <Pipette className="me-1 inline size-4" aria-hidden="true" />
                 Hover the image, then click to lock a colour in.
               </p>
             )}
@@ -409,7 +409,7 @@ export default function ImageColorPicker() {
                     <span className="text-xs text-muted-foreground">
                       {(swatch.share * 100).toFixed(1)}%
                     </span>
-                    <CopyButton value={swatch.hex} size="icon" label={`Copy ${swatch.hex}`} className="ml-auto" />
+                    <CopyButton value={swatch.hex} size="icon" label={`Copy ${swatch.hex}`} className="ms-auto" />
                   </li>
                 ))}
               </ul>
@@ -431,7 +431,7 @@ export default function ImageColorPicker() {
                     <span className="text-xs text-muted-foreground">
                       {h.x}, {h.y}
                     </span>
-                    <CopyButton value={h.hex} size="icon" label={`Copy ${h.hex}`} className="ml-auto" />
+                    <CopyButton value={h.hex} size="icon" label={`Copy ${h.hex}`} className="ms-auto" />
                   </li>
                 ))}
               </ul>

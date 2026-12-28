@@ -473,7 +473,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
                 <TableRow>
                   <TableHead className="w-28">Algorithm</TableHead>
                   <TableHead>Digest</TableHead>
-                  <TableHead className="w-16 text-right">Hex length</TableHead>
+                  <TableHead className="w-16 text-end">Hex length</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -528,7 +528,7 @@ function AllAlgorithmRows({ text, uppercase }: { text: string; uppercase: boolea
               <CopyButton value={row.digest} label="Copy" variant="ghost" />
             </div>
           </TableCell>
-          <TableCell className="text-right font-mono text-xs text-muted-foreground">
+          <TableCell className="text-end font-mono text-xs text-muted-foreground">
             {row.digest.length}
           </TableCell>
         </TableRow>

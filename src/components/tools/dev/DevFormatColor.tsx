@@ -235,13 +235,13 @@ export default function DevFormatColor({ from, to }: DevFormatColorProps) {
                 </caption>
                 <thead>
                   <tr className="bg-muted">
-                    <th scope="col" className="px-3 py-2 text-left font-medium">
+                    <th scope="col" className="px-3 py-2 text-start font-medium">
                       Format
                     </th>
-                    <th scope="col" className="px-3 py-2 text-left font-medium">
+                    <th scope="col" className="px-3 py-2 text-start font-medium">
                       Value
                     </th>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">
+                    <th scope="col" className="px-3 py-2 text-end font-medium">
                       <span className="sr-only">Copy</span>
                     </th>
                   </tr>
@@ -249,25 +249,25 @@ export default function DevFormatColor({ from, to }: DevFormatColorProps) {
                 <tbody>
                   {rows.map((row) => (
                     <tr key={row.label} className="border-t border-border">
-                      <th scope="row" className="px-3 py-2 text-left font-normal text-muted-foreground">
+                      <th scope="row" className="px-3 py-2 text-start font-normal text-muted-foreground">
                         {row.label}
                       </th>
                       <td className="px-3 py-2 font-mono text-[13px] break-all text-foreground">
                         {row.value}
                       </td>
-                      <td className="px-3 py-2 text-right">
+                      <td className="px-3 py-2 text-end">
                         <CopyButton value={row.value} label="Copy" size="sm" variant="ghost" />
                       </td>
                     </tr>
                   ))}
                   <tr className="border-t border-border">
-                    <th scope="row" className="px-3 py-2 text-left font-normal text-muted-foreground">
+                    <th scope="row" className="px-3 py-2 text-start font-normal text-muted-foreground">
                       Nearest CSS name
                     </th>
                     <td className="px-3 py-2 font-mono text-[13px] text-foreground">
                       {strings.nearestName}
                     </td>
-                    <td className="px-3 py-2 text-right">
+                    <td className="px-3 py-2 text-end">
                       <CopyButton
                         value={strings.nearestName.replace(' (closest match)', '')}
                         label="Copy"

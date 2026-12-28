@@ -111,7 +111,7 @@ export default function DeletePdfPages() {
                 disabled={busy || toDelete.size === 0 || keptPages.length === 0}
                 variant="destructive"
               >
-                <Trash2 className="mr-2 size-4" aria-hidden="true" />
+                <Trash2 className="me-2 size-4" aria-hidden="true" />
                 Delete {toDelete.size} page{toDelete.size === 1 ? '' : 's'}
               </Button>
               <span className="text-sm text-muted-foreground" role="status" aria-live="polite">

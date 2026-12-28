@@ -103,7 +103,7 @@ export default function CommissionCalculator() {
                   })
                 }
               >
-                <Plus className="mr-1.5 size-4" aria-hidden="true" />
+                <Plus className="me-1.5 size-4" aria-hidden="true" />
                 Add a tier
               </Button>
             </fieldset>

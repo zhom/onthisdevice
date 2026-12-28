@@ -729,10 +729,10 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
               <div className="overflow-x-auto border-t border-border">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-left text-xs text-muted-foreground">
+                    <tr className="text-start text-xs text-muted-foreground">
                       <th className="px-3 py-2 font-medium">#</th>
                       <th className="px-3 py-2 font-medium">Settings</th>
-                      <th className="px-3 py-2 text-right font-medium">Result</th>
+                      <th className="px-3 py-2 text-end font-medium">Result</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -740,10 +740,10 @@ export default function GifAudioCompressGif({ mode = 'compress' }: { mode?: GifM
                       <tr key={`${attempt.index}-${i}`} className="border-t border-border">
                         <td className="px-3 py-2 tabular-nums text-muted-foreground">{i + 1}</td>
                         <td className="px-3 py-2">{attempt.label}</td>
-                        <td className="px-3 py-2 text-right tabular-nums">
+                        <td className="px-3 py-2 text-end tabular-nums">
                           {formatBytes(attempt.bytes)}
                           {task.result && task.result.targetBytes > 0 ? (
-                            <span className="ml-2 text-xs text-muted-foreground">
+                            <span className="ms-2 text-xs text-muted-foreground">
                               {attempt.bytes <= task.result.targetBytes ? 'fits' : 'too big'}
                             </span>
                           ) : null}

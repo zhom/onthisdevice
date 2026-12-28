@@ -342,7 +342,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void run()} disabled={busy || target <= 0}>
-                <Gauge className="mr-2 size-4" aria-hidden="true" />
+                <Gauge className="me-2 size-4" aria-hidden="true" />
                 Compress to {target > 0 ? formatBytes(target) : 'target'}
               </Button>
               {busy && (
@@ -592,7 +592,7 @@ export default function PdfSecureCompressToSize({ targetBytes }: PdfSecureCompre
               <div className="overflow-x-auto border-t border-border">
                 <table className="w-full min-w-[26rem] text-sm">
                   <thead>
-                    <tr className="border-b border-border text-left text-muted-foreground">
+                    <tr className="border-b border-border text-start text-muted-foreground">
                       <th scope="col" className="px-4 py-2 font-medium">Page</th>
                       <th scope="col" className="px-4 py-2 font-medium">JPEG quality</th>
                       <th scope="col" className="px-4 py-2 font-medium">Scale</th>

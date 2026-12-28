@@ -405,9 +405,9 @@ function DiceMode() {
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>
-                  <th className="border-b border-border px-2 py-2 text-left font-semibold">Notation</th>
-                  <th className="border-b border-border px-2 py-2 text-left font-semibold">Dice</th>
-                  <th className="border-b border-border px-2 py-2 text-right font-semibold">Total</th>
+                  <th className="border-b border-border px-2 py-2 text-start font-semibold">Notation</th>
+                  <th className="border-b border-border px-2 py-2 text-start font-semibold">Dice</th>
+                  <th className="border-b border-border px-2 py-2 text-end font-semibold">Total</th>
                 </tr>
               </thead>
               <tbody>
@@ -418,7 +418,7 @@ function DiceMode() {
                       {item.modifier ? (item.modifier > 0 ? `+${item.modifier}` : item.modifier) : ''}
                     </td>
                     <td className="border-b border-border px-2 py-2 font-mono text-xs">{item.dice.join(', ')}</td>
-                    <td className="border-b border-border px-2 py-2 text-right tabular-nums">{item.total}</td>
+                    <td className="border-b border-border px-2 py-2 text-end tabular-nums">{item.total}</td>
                   </tr>
                 ))}
               </tbody>

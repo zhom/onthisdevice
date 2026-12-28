@@ -269,7 +269,7 @@ export default function DevEncodeChmod() {
                     {entry.label} ({entry.symbol})
                   </TableHead>
                 ))}
-                <TableHead className="w-20 text-right">Digit</TableHead>
+                <TableHead className="w-20 text-end">Digit</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -296,7 +296,7 @@ export default function DevEncodeChmod() {
                       </TableCell>
                     )
                   })}
-                  <TableCell className="text-right font-mono text-lg font-semibold">
+                  <TableCell className="text-end font-mono text-lg font-semibold">
                     {WHAT.reduce(
                       (sum, entry) => sum + (mode.bits[who.id][entry.id] ? entry.value : 0),
                       0,
@@ -475,7 +475,7 @@ export default function DevEncodeChmod() {
             <Button
               key={preset.octal}
               variant="outline"
-              className="h-auto justify-start gap-3 py-2.5 text-left"
+              className="h-auto justify-start gap-3 py-2.5 text-start"
               onClick={() => {
                 const next = fromOctal(preset.octal)
                 if (next) apply(next)

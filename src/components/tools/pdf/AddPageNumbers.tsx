@@ -234,7 +234,7 @@ export default function AddPageNumbers() {
                   onClick={() => void stamp()}
                   disabled={busy || targetPages.pages.length === 0}
                 >
-                  <ListOrdered className="mr-2 size-4" aria-hidden="true" />
+                  <ListOrdered className="me-2 size-4" aria-hidden="true" />
                   Add numbers to {targetPages.pages.length} page
                   {targetPages.pages.length === 1 ? '' : 's'}
                 </Button>

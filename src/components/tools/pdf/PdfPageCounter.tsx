@@ -328,7 +328,7 @@ export default function PdfPageCounter() {
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[420px] text-left text-sm">
+                  <table className="w-full min-w-[420px] text-start text-sm">
                     <caption className="sr-only">Document metadata</caption>
                     <tbody>
                       {(
@@ -347,7 +347,7 @@ export default function PdfPageCounter() {
                         ] as [string, string | undefined][]
                       ).map(([label, value]) => (
                         <tr key={label} className="border-b border-border">
-                          <th scope="row" className="w-40 py-2 pr-3 font-medium text-muted-foreground">
+                          <th scope="row" className="w-40 py-2 pe-3 font-medium text-muted-foreground">
                             {label}
                           </th>
                           <td className="break-words py-2">{value || '–'}</td>
@@ -360,19 +360,19 @@ export default function PdfPageCounter() {
                 <div>
                   <h3 className="mb-2 text-sm font-medium">Page sizes</h3>
                   <div className="overflow-x-auto">
-                    <table className="w-full min-w-[520px] text-left text-sm">
+                    <table className="w-full min-w-[520px] text-start text-sm">
                       <thead>
                         <tr className="border-b border-border text-xs text-muted-foreground">
-                          <th scope="col" className="py-2 pr-3 font-medium">
+                          <th scope="col" className="py-2 pe-3 font-medium">
                             Size
                           </th>
-                          <th scope="col" className="py-2 pr-3 font-medium">
+                          <th scope="col" className="py-2 pe-3 font-medium">
                             Points
                           </th>
-                          <th scope="col" className="py-2 pr-3 font-medium">
+                          <th scope="col" className="py-2 pe-3 font-medium">
                             Millimetres
                           </th>
-                          <th scope="col" className="py-2 pr-3 font-medium">
+                          <th scope="col" className="py-2 pe-3 font-medium">
                             Inches
                           </th>
                           <th scope="col" className="py-2 font-medium">
@@ -383,17 +383,17 @@ export default function PdfPageCounter() {
                       <tbody>
                         {report.groups.map((group) => (
                           <tr key={group.key} className="border-b border-border">
-                            <td className="py-2 pr-3">
+                            <td className="py-2 pe-3">
                               {dimensionLabel(group.widthPt, group.heightPt)}
                             </td>
-                            <td className="py-2 pr-3 tabular-nums">
+                            <td className="py-2 pe-3 tabular-nums">
                               {formatNumber(group.widthPt, 1)} × {formatNumber(group.heightPt, 1)}
                             </td>
-                            <td className="py-2 pr-3 tabular-nums">
+                            <td className="py-2 pe-3 tabular-nums">
                               {formatNumber(ptToMm(group.widthPt), 1)} ×{' '}
                               {formatNumber(ptToMm(group.heightPt), 1)}
                             </td>
-                            <td className="py-2 pr-3 tabular-nums">
+                            <td className="py-2 pe-3 tabular-nums">
                               {formatNumber(ptToIn(group.widthPt), 2)} ×{' '}
                               {formatNumber(ptToIn(group.heightPt), 2)}
                             </td>
@@ -415,7 +415,7 @@ export default function PdfPageCounter() {
                         disabled={report.measuring || report.encrypted}
                         onClick={() => void measureWeights(report)}
                       >
-                        <Scale className="mr-2 size-4" aria-hidden="true" />
+                        <Scale className="me-2 size-4" aria-hidden="true" />
                         {report.measuring ? 'Measuring…' : 'Measure page weights'}
                       </Button>
                     )}
@@ -440,7 +440,7 @@ export default function PdfPageCounter() {
                                 style={{ width: `${Math.max(2, (weight / maxWeight) * 100)}%` }}
                               />
                             </span>
-                            <span className="w-20 shrink-0 text-right tabular-nums">
+                            <span className="w-20 shrink-0 text-end tabular-nums">
                               {formatBytes(weight)}
                             </span>
                           </li>

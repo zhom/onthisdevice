@@ -265,7 +265,7 @@ export default function TimeDurationCalculator() {
               </div>
 
               <div className="overflow-x-auto rounded-lg">
-                <table className="w-full min-w-[24rem] text-left text-sm">
+                <table className="w-full min-w-[24rem] text-start text-sm">
                   <thead className="bg-muted">
                     <tr>
                       <th scope="col" className="px-3 py-2 font-medium">Entry</th>
@@ -294,7 +294,7 @@ export default function TimeDurationCalculator() {
                   </tbody>
                   <tfoot className="border-t-2 border-border bg-muted">
                     <tr>
-                      <th scope="row" className="px-3 py-2 text-left font-semibold">Total</th>
+                      <th scope="row" className="px-3 py-2 text-start font-semibold">Total</th>
                       <td className="px-3 py-2 font-semibold tabular-nums">{formatClock(sheetTotal)}</td>
                       <td className="px-3 py-2 font-semibold tabular-nums">{(sheetTotal / 3600).toFixed(2)}</td>
                     </tr>

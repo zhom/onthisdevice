@@ -212,7 +212,7 @@ export default function CommandPalette() {
         ref={panelRef}
         className="mx-auto flex h-full w-full max-w-2xl flex-col px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pt-[9vh]"
       >
-        <div className="flex items-center gap-3 pl-3">
+        <div className="flex items-center gap-3 ps-3">
           <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
           <GhostInput
             ref={inputRef}
@@ -249,7 +249,7 @@ export default function CommandPalette() {
           </button>
         </div>
 
-        <div className="min-h-6 pl-11 text-[0.875rem] text-muted-foreground" aria-live="polite">
+        <div className="min-h-6 ps-11 text-[0.875rem] text-muted-foreground" aria-live="polite">
           {didYouMean && (
             <>
               Did you mean{' '}

@@ -209,7 +209,7 @@ export default function SleepCalculator() {
             {settings}
             <div className="mt-3">
               <Button type="button" variant="outline" size="sm" onClick={() => setBedTime(formatClock(new Date()))}>
-                <Bed className="mr-2 h-4 w-4" aria-hidden="true" />
+                <Bed className="me-2 h-4 w-4" aria-hidden="true" />
                 Copy this time into the bedtime tab
               </Button>
             </div>

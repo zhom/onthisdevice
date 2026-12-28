@@ -223,7 +223,7 @@ export default function RedactIdCard() {
                 />
                 <Label htmlFor={`id-field-${f.id}`} className="font-normal">
                   {f.name}
-                  {results.size > 0 && !counts.has(f.id) ? <span className="ml-1.5 text-muted-foreground">not found</span> : null}
+                  {results.size > 0 && !counts.has(f.id) ? <span className="ms-1.5 text-muted-foreground">not found</span> : null}
                 </Label>
               </div>
             ))}

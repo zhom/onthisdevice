@@ -325,12 +325,12 @@ export function NumberField({
           placeholder={placeholder}
           aria-label={ariaLabel}
           onChange={(e) => handle(e.target.value)}
-          className={cn(unit && 'pr-14')}
+          className={cn(unit && 'pe-14')}
         />
         {unit ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground"
+            className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-sm text-muted-foreground"
           >
             {unit}
           </span>
@@ -402,11 +402,11 @@ function ConvertedField({
           step={step}
           placeholder={placeholder}
           onChange={(e) => handle(e.target.value)}
-          className="pr-12"
+          className="pe-12"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground"
+          className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-sm text-muted-foreground"
         >
           {unit}
         </span>
@@ -466,11 +466,11 @@ function FeetInchesField({
             placeholder="5"
             aria-label={`${label} in feet`}
             onChange={(e) => emit(e.target.value, inch)}
-            className="pr-10"
+            className="pe-10"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground"
+            className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-sm text-muted-foreground"
           >
             ft
           </span>
@@ -487,11 +487,11 @@ function FeetInchesField({
             placeholder="9"
             aria-label={`${label} in inches`}
             onChange={(e) => emit(ft, e.target.value)}
-            className="pr-10"
+            className="pe-10"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground"
+            className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-sm text-muted-foreground"
           >
             in
           </span>
@@ -746,12 +746,12 @@ export function BandTable({
     <div className="overflow-x-auto rounded-xl">
       <table className="w-full min-w-[20rem] text-sm">
         {caption ? (
-          <caption className="px-4 pt-3 pb-2 text-left text-xs text-muted-foreground">
+          <caption className="px-4 pt-3 pb-2 text-start text-xs text-muted-foreground">
             {caption}
           </caption>
         ) : null}
         <thead>
-          <tr className="border-b border-border bg-muted text-left">
+          <tr className="border-b border-border bg-muted text-start">
             <th scope="col" className="px-4 py-2 font-medium">
               Category
             </th>
@@ -768,7 +768,7 @@ export function BandTable({
                 key={b.label}
                 className={cn('border-b border-border last:border-0', isActive && 'bg-background')}
               >
-                <th scope="row" className="px-4 py-2 text-left font-normal">
+                <th scope="row" className="px-4 py-2 text-start font-normal">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className={cn(isActive && 'font-semibold')}>{b.label}</span>
                     {isActive ? (

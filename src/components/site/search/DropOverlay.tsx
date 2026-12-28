@@ -216,7 +216,7 @@ function Picker({ state }: { state: Extract<DropState, { phase: 'pick' }> }) {
         <button type="button" onClick={close} className="font-[650] underline decoration-1 underline-offset-[0.22em]">
           Cancel
         </button>
-        <span className="basis-full sm:ml-auto sm:basis-auto">The file stays on this device.</span>
+        <span className="basis-full sm:ms-auto sm:basis-auto">The file stays on this device.</span>
       </div>
     </div>
   )

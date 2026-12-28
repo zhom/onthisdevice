@@ -271,7 +271,7 @@ export default function PdfSecurePasswordProtect() {
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void run()} disabled={busy || !userPassword || mismatch}>
-                <Lock className="mr-2 size-4" aria-hidden="true" />
+                <Lock className="me-2 size-4" aria-hidden="true" />
                 Encrypt with AES-256
               </Button>
               {busy && (

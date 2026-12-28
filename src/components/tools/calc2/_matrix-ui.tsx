@@ -39,7 +39,7 @@ export function MatrixInput({
               inputMode="decimal"
               autoComplete="off"
               aria-label={`${name} row ${r + 1} column ${c + 1}`}
-              className={cn('px-1.5 text-center tabular-nums', bar !== undefined && c === bar && 'ml-2')}
+              className={cn('px-1.5 text-center tabular-nums', bar !== undefined && c === bar && 'ms-2')}
             />
           )),
         )}

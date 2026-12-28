@@ -185,7 +185,7 @@
     min-inline-size: 0;
   }
   .sr-only {
-    left: 0;
+    inset-inline-start: 0;
   }
   ::selection {
     background: var(--foreground);

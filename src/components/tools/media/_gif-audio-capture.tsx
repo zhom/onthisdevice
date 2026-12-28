@@ -276,7 +276,7 @@ export function AudioVisualiser({
         </div>
         <span
           ref={readoutRef}
-          className="w-16 shrink-0 text-right font-mono text-xs tabular-nums text-muted-foreground"
+          className="w-16 shrink-0 text-end font-mono text-xs tabular-nums text-muted-foreground"
         >
           silent
         </span>

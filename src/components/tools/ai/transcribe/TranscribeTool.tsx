@@ -279,7 +279,7 @@ export default function TranscribeTool({ slug }: { slug: TranscribeSlug }) {
               </Label>
             </div>
           )}
-          <ol className="max-h-[28rem] space-y-1.5 overflow-y-auto pr-1" aria-label="Transcript">
+          <ol className="max-h-[28rem] space-y-1.5 overflow-y-auto pe-1" aria-label="Transcript">
             {cues.map((c, i) => (
               <li key={`${c.start}-${i}`} className="flex gap-3 text-[0.9375rem] leading-relaxed">
                 <button

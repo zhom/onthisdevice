@@ -23,7 +23,7 @@ const EXAMPLES = [
   '0xff',
 ]
 
-const TEXT = 'h-14 pl-12 pr-4 text-[1.125rem] max-md:text-[16px] pointer-coarse:text-[16px]'
+const TEXT = 'h-14 ps-12 pe-4 text-[1.125rem] max-md:text-[16px] pointer-coarse:text-[16px]'
 
 /**
  * The search field for the home page hero. Suggestions, answers and completion come from the
@@ -125,7 +125,7 @@ export default function HeroSearch() {
           Search tools
         </label>
         <div className="relative rounded-lg border border-input bg-background transition-shadow focus-within:ring-2 focus-within:ring-ring">
-          <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+          <Search className="pointer-events-none absolute top-1/2 start-4 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           {query === '' && <TypedExample paused={focused} />}
           <GhostInput
             ref={inputRef}
@@ -252,12 +252,12 @@ function TypedExample({ paused }: { paused: boolean }) {
       ref={ref}
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute inset-y-0 left-12 flex items-center text-[1.125rem] whitespace-pre text-muted-foreground',
+        'pointer-events-none absolute inset-y-0 start-12 flex items-center text-[1.125rem] whitespace-pre text-muted-foreground',
         'max-md:text-[16px] pointer-coarse:text-[16px]',
       )}
     >
       Try {text}
-      {!paused && <span ref={caret} className="ml-px inline-block h-[1.1em] w-px bg-muted-foreground" />}
+      {!paused && <span ref={caret} className="ms-px inline-block h-[1.1em] w-px bg-muted-foreground" />}
     </span>
   )
 }

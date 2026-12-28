@@ -416,7 +416,7 @@ export default function RegexTester() {
           <div className="flex items-stretch gap-0 rounded-md border border-input bg-transparent focus-within:ring-2 focus-within:ring-ring">
             <span
               aria-hidden="true"
-              className="flex items-center border-r border-border px-2 font-mono text-sm text-muted-foreground"
+              className="flex items-center border-e border-border px-2 font-mono text-sm text-muted-foreground"
             >
               /
             </span>
@@ -432,7 +432,7 @@ export default function RegexTester() {
             />
             <span
               aria-hidden="true"
-              className="flex items-center border-l border-border px-2 font-mono text-sm text-muted-foreground"
+              className="flex items-center border-s border-border px-2 font-mono text-sm text-muted-foreground"
             >
               /{flags}
             </span>
@@ -670,7 +670,7 @@ export default function RegexTester() {
                     <tbody>
                       {section.rows.map(([token, meaning]) => (
                         <tr key={token} className="border-b border-border last:border-b-0">
-                          <td className="w-32 py-1.5 pr-3 align-top font-mono text-[13px] text-foreground">
+                          <td className="w-32 py-1.5 pe-3 align-top font-mono text-[13px] text-foreground">
                             {token}
                           </td>
                           <td className="py-1.5 text-muted-foreground text-pretty">{meaning}</td>

@@ -371,7 +371,7 @@ export default function UnixTimestampConverter() {
                 </span>
               </div>
               <div className="overflow-x-auto rounded-lg">
-                <table className="w-full min-w-[46rem] text-left text-sm">
+                <table className="w-full min-w-[46rem] text-start text-sm">
                   <thead className="bg-muted">
                     <tr>
                       <th scope="col" className="px-3 py-2 font-medium">Input</th>

@@ -260,21 +260,21 @@ export default function ChangeImageDpi() {
                     How this image's pixel dimensions translate to print size at common resolutions
                   </caption>
                   <thead>
-                    <tr className="text-left text-xs text-muted-foreground">
-                      <th scope="col" className="py-1.5 pr-3">DPI</th>
-                      <th scope="col" className="py-1.5 pr-3">Inches</th>
-                      <th scope="col" className="py-1.5 pr-3">Centimetres</th>
+                    <tr className="text-start text-xs text-muted-foreground">
+                      <th scope="col" className="py-1.5 pe-3">DPI</th>
+                      <th scope="col" className="py-1.5 pe-3">Inches</th>
+                      <th scope="col" className="py-1.5 pe-3">Centimetres</th>
                       <th scope="col" className="py-1.5">Typical use</th>
                     </tr>
                   </thead>
                   <tbody>
                     {DPI_PRESETS.map((d) => (
                       <tr key={d} className="border-t border-border">
-                        <th scope="row" className="py-1.5 pr-3 text-left font-medium">{d}</th>
-                        <td className="py-1.5 pr-3">
+                        <th scope="row" className="py-1.5 pe-3 text-start font-medium">{d}</th>
+                        <td className="py-1.5 pe-3">
                           {physical(size.w, d, 'in').toFixed(2)} × {physical(size.h, d, 'in').toFixed(2)}
                         </td>
-                        <td className="py-1.5 pr-3">
+                        <td className="py-1.5 pe-3">
                           {physical(size.w, d, 'cm').toFixed(2)} × {physical(size.h, d, 'cm').toFixed(2)}
                         </td>
                         <td className="py-1.5 text-muted-foreground">
@@ -334,7 +334,7 @@ export default function ChangeImageDpi() {
                 </div>
 
                 <p className="rounded-md bg-muted p-3 text-xs text-muted-foreground">
-                  <Ruler className="mr-1 inline size-3.5" aria-hidden="true" />
+                  <Ruler className="me-1 inline size-3.5" aria-hidden="true" />
                   Nothing is re-encoded: we rewrite the density field in the header, so the image
                   quality, the pixel count and even the JPEG coefficients stay byte-for-byte
                   identical.

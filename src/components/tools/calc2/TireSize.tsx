@@ -55,10 +55,10 @@ export default function TireSize() {
 
   const row = (name: string, a: number, b: number, unit: string, dp = 1) => (
     <tr key={name}>
-      <td className="py-1.5 pr-3 text-muted-foreground">{name}</td>
-      <td className="py-1.5 pr-3 text-right">{dec(a, dp)}</td>
-      <td className="py-1.5 pr-3 text-right">{dec(b, dp)}</td>
-      <td className="py-1.5 text-right">
+      <td className="py-1.5 pe-3 text-muted-foreground">{name}</td>
+      <td className="py-1.5 pe-3 text-end">{dec(a, dp)}</td>
+      <td className="py-1.5 pe-3 text-end">{dec(b, dp)}</td>
+      <td className="py-1.5 text-end">
         {b - a >= 0 ? '+' : '−'}
         {dec(Math.abs(b - a), dp)} {unit}
       </td>
@@ -101,11 +101,11 @@ export default function TireSize() {
               <table className="w-full min-w-[22rem] text-[0.875rem] tabular-nums">
                 <caption className="sr-only">Tire sizes compared</caption>
                 <thead>
-                  <tr className="text-left">
+                  <tr className="text-start">
                     <th className="pb-2 font-[600]" />
-                    <th className="pb-2 pr-3 text-right font-[600]">Current</th>
-                    <th className="pb-2 pr-3 text-right font-[600]">New</th>
-                    <th className="pb-2 text-right font-[600]">Change</th>
+                    <th className="pb-2 pe-3 text-end font-[600]">Current</th>
+                    <th className="pb-2 pe-3 text-end font-[600]">New</th>
+                    <th className="pb-2 text-end font-[600]">Change</th>
                   </tr>
                 </thead>
                 <tbody>

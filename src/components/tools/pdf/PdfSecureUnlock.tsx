@@ -316,7 +316,7 @@ export default function PdfSecureUnlock() {
           footer={
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={() => void run()} disabled={busy}>
-                <LockOpen className="mr-2 size-4" aria-hidden="true" />
+                <LockOpen className="me-2 size-4" aria-hidden="true" />
                 Remove protection
               </Button>
               {busy && (

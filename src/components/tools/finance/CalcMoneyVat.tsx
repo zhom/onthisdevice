@@ -401,7 +401,7 @@ export default function CalcMoneyVat({ variant = 'vat' }: { variant?: TaxVariant
                 ])
               }
             >
-              <Plus className="mr-1.5 size-4" aria-hidden="true" />
+              <Plus className="me-1.5 size-4" aria-hidden="true" />
               Add a line
             </Button>
             <CmExportBar spec={exportSpec} />

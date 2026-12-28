@@ -344,7 +344,7 @@ export default function Base64EncoderDecoder() {
                 variant="ghost"
                 size="icon"
                 aria-label="Remove file"
-                className="ml-auto"
+                className="ms-auto"
                 onClick={() => {
                   runId.current += 1
                   setFile(null)

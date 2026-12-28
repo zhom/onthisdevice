@@ -188,7 +188,7 @@ export default function CurrencyConverter() {
         <ul className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
           {CODES.filter((c) => c !== from).map((c) => (
             <li key={c} className="flex items-baseline justify-between gap-3">
-              <button type="button" className="truncate text-left text-muted-foreground hover:text-foreground" onClick={() => setTo(c)}>
+              <button type="button" className="truncate text-start text-muted-foreground hover:text-foreground" onClick={() => setTo(c)}>
                 {c} · {nameOf(c)}
               </button>
               <span className="shrink-0 font-[600] tabular-nums">{money(value * crossRate(FX.rates, from, c), c).replace(` ${c}`, '')}</span>

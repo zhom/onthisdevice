@@ -281,7 +281,7 @@ export default function DevEncodeBinary({
               onClick={swap}
               disabled={textResult.output.length === 0}
             >
-              <ArrowUpDown className="mr-1.5 size-4" aria-hidden="true" />
+              <ArrowUpDown className="me-1.5 size-4" aria-hidden="true" />
               Swap direction
             </Button>
           </div>
@@ -418,7 +418,7 @@ export default function DevEncodeBinary({
             />
           </EncodeField>
           <Button variant="outline" onClick={swap} disabled={!number}>
-            <ArrowUpDown className="mr-1.5 size-4" aria-hidden="true" />
+            <ArrowUpDown className="me-1.5 size-4" aria-hidden="true" />
             Swap
           </Button>
         </div>
@@ -523,7 +523,7 @@ export default function DevEncodeBinary({
                       <TableRow>
                         <TableHead>Value</TableHead>
                         <TableHead>÷ 2</TableHead>
-                        <TableHead className="text-right">Remainder (bit)</TableHead>
+                        <TableHead className="text-end">Remainder (bit)</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -533,7 +533,7 @@ export default function DevEncodeBinary({
                           <TableCell className="font-mono text-muted-foreground">
                             {step.quotient.toString()}
                           </TableCell>
-                          <TableCell className="text-right font-mono font-semibold">
+                          <TableCell className="text-end font-mono font-semibold">
                             {step.remainder.toString()}
                           </TableCell>
                         </TableRow>

@@ -33,8 +33,8 @@ function PortBar({ port }: { port: number | null }) {
         ))}
         {zone ? (
           <div className="pointer-events-none absolute inset-0 overflow-x-clip">
-            <div className="absolute inset-y-0 left-0.5 right-0.5 transition-transform duration-500 ease-[var(--ease-out)] motion-reduce:transition-none" style={{ transform: `translateX(${pos * 100}%)` }}>
-              <span className="absolute top-1/2 left-0 h-5 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground" />
+            <div className="absolute inset-y-0 start-0.5 end-0.5 transition-transform duration-500 ease-[var(--ease-out)] motion-reduce:transition-none" style={{ transform: `translateX(${pos * 100}%)` }}>
+              <span className="absolute top-1/2 start-0 h-5 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground" />
             </div>
           </div>
         ) : null}
@@ -64,7 +64,7 @@ export default function PortNumberLookup() {
           <Input id="port-q" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="443 or https" className="text-base" autoComplete="off" autoCapitalize="off" spellCheck={false} />
         </div>
         <div className="flex flex-wrap items-center gap-1 text-sm">
-          <span className="mr-1 text-muted-foreground">Examples:</span>
+          <span className="me-1 text-muted-foreground">Examples:</span>
           {EXAMPLES.map((ex) => (
             <Button key={ex} type="button" variant="ghost" size="sm" onClick={() => setQuery(ex)}>
               {ex}

@@ -391,9 +391,9 @@ export default function FaviconGenerator() {
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr>
-                  <th className="border-b border-border px-3 py-2 text-left font-semibold">File</th>
-                  <th className="border-b border-border px-3 py-2 text-left font-semibold">Size</th>
-                  <th className="border-b border-border px-3 py-2 text-left font-semibold">Used by</th>
+                  <th className="border-b border-border px-3 py-2 text-start font-semibold">File</th>
+                  <th className="border-b border-border px-3 py-2 text-start font-semibold">Size</th>
+                  <th className="border-b border-border px-3 py-2 text-start font-semibold">Used by</th>
                 </tr>
               </thead>
               <tbody>
@@ -606,22 +606,22 @@ export default function FaviconGenerator() {
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr>
-                    <th className="border-b border-border px-3 py-2 text-left font-semibold">File</th>
-                    <th className="border-b border-border px-3 py-2 text-right font-semibold">Size</th>
-                    <th className="border-b border-border px-3 py-2 text-left font-semibold">Used by</th>
+                    <th className="border-b border-border px-3 py-2 text-start font-semibold">File</th>
+                    <th className="border-b border-border px-3 py-2 text-end font-semibold">Size</th>
+                    <th className="border-b border-border px-3 py-2 text-start font-semibold">Used by</th>
                     <th className="border-b border-border px-3 py-2" />
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td className="border-b border-border px-3 py-2 font-mono text-[13px]">favicon.ico</td>
-                    <td className="border-b border-border px-3 py-2 text-right tabular-nums">
+                    <td className="border-b border-border px-3 py-2 text-end tabular-nums">
                       {icoBlob ? formatBytes(icoBlob.size) : '–'}
                     </td>
                     <td className="border-b border-border px-3 py-2 text-muted-foreground">
                       16, 32 and 48 px in one legacy container
                     </td>
-                    <td className="border-b border-border px-3 py-2 text-right">
+                    <td className="border-b border-border px-3 py-2 text-end">
                       <Button
                         type="button"
                         variant="ghost"
@@ -638,11 +638,11 @@ export default function FaviconGenerator() {
                   {icons.map((icon) => (
                     <tr key={icon.filename}>
                       <td className="border-b border-border px-3 py-2 font-mono text-[13px]">{icon.filename}</td>
-                      <td className="border-b border-border px-3 py-2 text-right tabular-nums">
+                      <td className="border-b border-border px-3 py-2 text-end tabular-nums">
                         {formatBytes(icon.blob.size)}
                       </td>
                       <td className="border-b border-border px-3 py-2 text-muted-foreground">{icon.purpose}</td>
-                      <td className="border-b border-border px-3 py-2 text-right">
+                      <td className="border-b border-border px-3 py-2 text-end">
                         <Button
                           type="button"
                           variant="ghost"

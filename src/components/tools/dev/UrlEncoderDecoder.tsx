@@ -352,7 +352,7 @@ export default function UrlEncoderDecoder() {
                 <TableRow>
                   <TableHead className="w-[35%] min-w-[8rem]">Key</TableHead>
                   <TableHead className="min-w-[10rem]">Value (decoded)</TableHead>
-                  <TableHead className="w-12 text-right">
+                  <TableHead className="w-12 text-end">
                     <span className="sr-only">Remove</span>
                   </TableHead>
                 </TableRow>
@@ -391,7 +391,7 @@ export default function UrlEncoderDecoder() {
                           spellCheck={false}
                         />
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-end">
                         <Button
                           type="button"
                           variant="ghost"
@@ -422,7 +422,7 @@ export default function UrlEncoderDecoder() {
                 { value: 'component', label: '%20' },
                 { value: 'form', label: '+' },
               ]}
-              className="sm:ml-auto"
+              className="sm:ms-auto"
             />
           </div>
 

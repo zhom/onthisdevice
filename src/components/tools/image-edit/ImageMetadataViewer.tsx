@@ -131,7 +131,7 @@ export default function ImageMetadataViewer() {
               <dl className="space-y-1 text-sm">
                 <div className="flex justify-between gap-2">
                   <dt className="text-muted-foreground">Name</dt>
-                  <dd className="min-w-0 truncate text-right font-medium" title={current.file.name}>
+                  <dd className="min-w-0 truncate text-end font-medium" title={current.file.name}>
                     {current.file.name}
                   </dd>
                 </div>
@@ -246,7 +246,7 @@ export default function ImageMetadataViewer() {
                           <tr key={field.key} className="border-b border-border last:border-0">
                             <th
                               scope="row"
-                              className="w-2/5 py-1.5 pr-4 text-left font-normal text-muted-foreground"
+                              className="w-2/5 py-1.5 pe-4 text-start font-normal text-muted-foreground"
                             >
                               {field.label}
                             </th>
@@ -268,7 +268,7 @@ export default function ImageMetadataViewer() {
                         <tr key={field.key} className="border-b border-border last:border-0">
                           <th
                             scope="row"
-                            className="w-2/5 py-1.5 pr-4 text-left font-normal text-muted-foreground"
+                            className="w-2/5 py-1.5 pe-4 text-start font-normal text-muted-foreground"
                           >
                             {field.label}
                           </th>

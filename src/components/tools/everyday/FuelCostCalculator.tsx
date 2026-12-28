@@ -347,29 +347,29 @@ export default function FuelCostCalculator() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>If you drive this every week</TableHead>
-                      <TableHead className="text-right">Fuel cost</TableHead>
-                      <TableHead className="text-right">Per person</TableHead>
+                      <TableHead className="text-end">Fuel cost</TableHead>
+                      <TableHead className="text-end">Per person</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     <TableRow>
                       <TableCell>Per week</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(result.weekly.perWeek, currency)}</TableCell>
-                      <TableCell className="text-right tabular-nums">
+                      <TableCell className="text-end tabular-nums">{money(result.weekly.perWeek, currency)}</TableCell>
+                      <TableCell className="text-end tabular-nums">
                         {money(cents(result.weekly.perWeek.div(result.headcount)), currency)}
                       </TableCell>
                     </TableRow>
                     <TableRow>
                       <TableCell>Per month</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(result.weekly.perMonth, currency)}</TableCell>
-                      <TableCell className="text-right tabular-nums">
+                      <TableCell className="text-end tabular-nums">{money(result.weekly.perMonth, currency)}</TableCell>
+                      <TableCell className="text-end tabular-nums">
                         {money(cents(result.weekly.perMonth.div(result.headcount)), currency)}
                       </TableCell>
                     </TableRow>
                     <TableRow>
                       <TableCell>Per year</TableCell>
-                      <TableCell className="text-right tabular-nums">{money(result.weekly.perYear, currency)}</TableCell>
-                      <TableCell className="text-right tabular-nums">
+                      <TableCell className="text-end tabular-nums">{money(result.weekly.perYear, currency)}</TableCell>
+                      <TableCell className="text-end tabular-nums">
                         {money(cents(result.weekly.perYear.div(result.headcount)), currency)}
                       </TableCell>
                     </TableRow>
@@ -386,29 +386,29 @@ export default function FuelCostCalculator() {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Vehicle</TableHead>
-                        <TableHead className="text-right">Economy</TableHead>
-                        <TableHead className="text-right">Fuel used</TableHead>
-                        <TableHead className="text-right">Trip cost</TableHead>
+                        <TableHead className="text-end">Economy</TableHead>
+                        <TableHead className="text-end">Fuel used</TableHead>
+                        <TableHead className="text-end">Trip cost</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       <TableRow>
                         <TableCell className="font-medium">Vehicle A</TableCell>
-                        <TableCell className="text-right tabular-nums">
+                        <TableCell className="text-end tabular-nums">
                           {formatNumber(num(economy), 2)} {economyUnit === 'l100' ? 'L/100km' : economyUnit === 'kml' ? 'km/L' : 'mpg'}
                         </TableCell>
-                        <TableCell className="text-right tabular-nums">{formatNumber(result.litresTotal, 2)} L</TableCell>
-                        <TableCell className="text-right tabular-nums">{money(result.costTotal, currency)}</TableCell>
+                        <TableCell className="text-end tabular-nums">{formatNumber(result.litresTotal, 2)} L</TableCell>
+                        <TableCell className="text-end tabular-nums">{money(result.costTotal, currency)}</TableCell>
                       </TableRow>
                       <TableRow>
                         <TableCell className="font-medium">Vehicle B</TableCell>
-                        <TableCell className="text-right tabular-nums">
+                        <TableCell className="text-end tabular-nums">
                           {formatNumber(num(economyB), 2)} {economyUnit === 'l100' ? 'L/100km' : economyUnit === 'kml' ? 'km/L' : 'mpg'}
                         </TableCell>
-                        <TableCell className="text-right tabular-nums">
+                        <TableCell className="text-end tabular-nums">
                           {formatNumber(result.comparison.litres, 2)} L
                         </TableCell>
-                        <TableCell className="text-right tabular-nums">{money(result.comparison.cost, currency)}</TableCell>
+                        <TableCell className="text-end tabular-nums">{money(result.comparison.cost, currency)}</TableCell>
                       </TableRow>
                     </TableBody>
                   </Table>

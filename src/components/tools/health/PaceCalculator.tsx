@@ -328,7 +328,7 @@ export default function PaceCalculator() {
                 <div className="max-h-[26rem] overflow-auto rounded-lg">
                   <table className="w-full min-w-[22rem] text-sm">
                     <thead className="sticky top-0 bg-card">
-                      <tr className="border-b border-border text-left">
+                      <tr className="border-b border-border text-start">
                         <th scope="col" className="px-3 py-2 font-medium">
                           Split
                         </th>
@@ -343,7 +343,7 @@ export default function PaceCalculator() {
                     <tbody>
                       {splits.map((s) => (
                         <tr key={s.label} className="border-b border-border last:border-0">
-                          <th scope="row" className="px-3 py-1.5 text-left font-normal tabular-nums">
+                          <th scope="row" className="px-3 py-1.5 text-start font-normal tabular-nums">
                             {s.label}
                           </th>
                           <td className="px-3 py-1.5 font-medium tabular-nums">
@@ -367,14 +367,14 @@ export default function PaceCalculator() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[26rem] text-sm">
                   <thead>
-                    <tr className="border-b border-border text-left">
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                    <tr className="border-b border-border text-start">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Race
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Predicted time
                       </th>
-                      <th scope="col" className="py-2 pr-3 font-medium">
+                      <th scope="col" className="py-2 pe-3 font-medium">
                         Pace / km
                       </th>
                       <th scope="col" className="py-2 font-medium">
@@ -385,13 +385,13 @@ export default function PaceCalculator() {
                   <tbody>
                     {equivalents.map((e) => (
                       <tr key={e.label} className="border-b border-border last:border-0">
-                        <th scope="row" className="py-2 pr-3 text-left font-medium">
+                        <th scope="row" className="py-2 pe-3 text-start font-medium">
                           {e.label}
                         </th>
-                        <td className="py-2 pr-3 font-semibold tabular-nums whitespace-nowrap">
+                        <td className="py-2 pe-3 font-semibold tabular-nums whitespace-nowrap">
                           {hms(e.seconds, true)}
                         </td>
-                        <td className="py-2 pr-3 tabular-nums text-muted-foreground">
+                        <td className="py-2 pe-3 tabular-nums text-muted-foreground">
                           {hms(e.pacePerKm)}
                         </td>
                         <td className="py-2 tabular-nums text-muted-foreground">

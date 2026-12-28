@@ -127,10 +127,10 @@ export default function TargetHeartRateCalculator() {
                   <caption className="sr-only">Heart rate zones by the Karvonen method</caption>
                   <thead>
                     <tr className="text-muted-foreground">
-                      <th scope="col" className="px-3 py-2 text-left font-[560]">Zone</th>
-                      <th scope="col" className="px-3 py-2 text-right font-[560]">Reserve</th>
-                      <th scope="col" className="px-3 py-2 text-right font-[560]">Heart rate</th>
-                      <th scope="col" className="px-3 py-2 text-left font-[560]">Use</th>
+                      <th scope="col" className="px-3 py-2 text-start font-[560]">Zone</th>
+                      <th scope="col" className="px-3 py-2 text-end font-[560]">Reserve</th>
+                      <th scope="col" className="px-3 py-2 text-end font-[560]">Heart rate</th>
+                      <th scope="col" className="px-3 py-2 text-start font-[560]">Use</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -138,14 +138,14 @@ export default function TargetHeartRateCalculator() {
                       const mine = zone === z
                       return (
                         <tr key={z.label} className={cn(mine ? 'font-[650] text-foreground' : 'text-muted-foreground')}>
-                          <th scope="row" className="px-3 py-2 text-left font-[inherit]">
+                          <th scope="row" className="px-3 py-2 text-start font-[inherit]">
                             {zoneName(z.label)}
                             {mine ? <span className="block text-xs font-normal">your target</span> : null}
                           </th>
-                          <td className="px-3 py-2 text-right whitespace-nowrap">
+                          <td className="px-3 py-2 text-end whitespace-nowrap">
                             {num(z.from * 100, 0)}–{num(z.to * 100, 0)}%
                           </td>
-                          <td className="px-3 py-2 text-right whitespace-nowrap">
+                          <td className="px-3 py-2 text-end whitespace-nowrap">
                             {num(at(z.from), 0)}–{num(at(z.to), 0)} bpm
                           </td>
                           <td className="px-3 py-2">{z.use}</td>

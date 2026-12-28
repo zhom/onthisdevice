@@ -61,7 +61,7 @@ export function TableView({ table }: { table: DataTable }) {
           <thead className="sticky top-0 bg-background">
             <tr>
               {table.head.map((h) => (
-                <th key={h} scope="col" className="px-3 py-2 text-left text-xs font-medium whitespace-nowrap text-muted-foreground">
+                <th key={h} scope="col" className="px-3 py-2 text-start text-xs font-medium whitespace-nowrap text-muted-foreground">
                   {h}
                 </th>
               ))}
@@ -71,7 +71,7 @@ export function TableView({ table }: { table: DataTable }) {
             {shown.map((row, i) => (
               <tr key={i}>
                 {row.map((cell, j) => (
-                  <td key={j} className={typeof cell === 'number' ? 'num px-3 py-1.5 text-right' : 'px-3 py-1.5 break-words'}>
+                  <td key={j} className={typeof cell === 'number' ? 'num px-3 py-1.5 text-end' : 'px-3 py-1.5 break-words'}>
                     {typeof cell === 'number' ? formatNumber(cell, 2) : cell}
                   </td>
                 ))}

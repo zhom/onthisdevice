@@ -139,18 +139,18 @@ export default function LifeExpectancyCalculator() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[320px] text-sm tabular-nums">
             <thead>
-              <tr className="text-left text-muted-foreground">
-                <th className="py-1 pr-3 font-[560]">Age</th>
-                <th className="py-1 pr-3 text-right font-[560]">Chance to reach it</th>
-                <th className="py-1 text-right font-[560]">Then years left</th>
+              <tr className="text-start text-muted-foreground">
+                <th className="py-1 pe-3 font-[560]">Age</th>
+                <th className="py-1 pe-3 text-end font-[560]">Chance to reach it</th>
+                <th className="py-1 text-end font-[560]">Then years left</th>
               </tr>
             </thead>
             <tbody>
               {milestones.map((m) => (
                 <tr key={m}>
-                  <td className="py-1 pr-3">{m}</td>
-                  <td className="py-1 pr-3 text-right font-[600]">{pct(survival(t, a, m))}</td>
-                  <td className="py-1 text-right">{t.e[m].toFixed(1)}</td>
+                  <td className="py-1 pe-3">{m}</td>
+                  <td className="py-1 pe-3 text-end font-[600]">{pct(survival(t, a, m))}</td>
+                  <td className="py-1 text-end">{t.e[m].toFixed(1)}</td>
                 </tr>
               ))}
             </tbody>

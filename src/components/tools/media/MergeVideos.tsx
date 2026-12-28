@@ -348,27 +348,27 @@ export default function MergeVideos() {
 
           {clips ? (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[30rem] text-left text-sm">
+              <table className="w-full min-w-[30rem] text-start text-sm">
                 <thead>
                   <tr className="text-xs text-muted-foreground">
-                    <th className="py-1 pr-3 font-medium">#</th>
-                    <th className="py-1 pr-3 font-medium">Clip</th>
-                    <th className="py-1 pr-3 font-medium">Video</th>
-                    <th className="py-1 pr-3 font-medium">Size</th>
-                    <th className="py-1 pr-3 font-medium">Audio</th>
+                    <th className="py-1 pe-3 font-medium">#</th>
+                    <th className="py-1 pe-3 font-medium">Clip</th>
+                    <th className="py-1 pe-3 font-medium">Video</th>
+                    <th className="py-1 pe-3 font-medium">Size</th>
+                    <th className="py-1 pe-3 font-medium">Audio</th>
                     <th className="py-1 font-medium">Length</th>
                   </tr>
                 </thead>
                 <tbody className="text-foreground">
                   {clips.map((clip, i) => (
                     <tr key={`${clip.name}-${i}`} className="border-t border-border">
-                      <td className="py-1 pr-3 tabular-nums">{i + 1}</td>
-                      <td className="max-w-[12rem] truncate py-1 pr-3">{clip.name}</td>
-                      <td className="py-1 pr-3">{codecLabel(clip.videoCodec)}</td>
-                      <td className="py-1 pr-3 tabular-nums">
+                      <td className="py-1 pe-3 tabular-nums">{i + 1}</td>
+                      <td className="max-w-[12rem] truncate py-1 pe-3">{clip.name}</td>
+                      <td className="py-1 pe-3">{codecLabel(clip.videoCodec)}</td>
+                      <td className="py-1 pe-3 tabular-nums">
                         {clip.width > 0 ? `${clip.width}×${clip.height}` : '–'}
                       </td>
-                      <td className="py-1 pr-3">{codecLabel(clip.audioCodec)}</td>
+                      <td className="py-1 pe-3">{codecLabel(clip.audioCodec)}</td>
                       <td className="py-1 tabular-nums">
                         {clip.duration > 0 ? formatTimecode(clip.duration) : '–'}
                       </td>

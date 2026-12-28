@@ -441,11 +441,11 @@ export default function CropPdf() {
                         className={cn(
                           'absolute size-4 rounded-full border-2 border-background bg-primary',
                           h === 'nw' && '-left-2 -top-2 cursor-nwse-resize',
-                          h === 'n' && 'left-1/2 -top-2 -ml-2 cursor-ns-resize',
+                          h === 'n' && 'left-1/2 -top-2 -ms-2 cursor-ns-resize',
                           h === 'ne' && '-right-2 -top-2 cursor-nesw-resize',
                           h === 'e' && '-right-2 top-1/2 -mt-2 cursor-ew-resize',
                           h === 'se' && '-right-2 -bottom-2 cursor-nwse-resize',
-                          h === 's' && 'left-1/2 -bottom-2 -ml-2 cursor-ns-resize',
+                          h === 's' && 'left-1/2 -bottom-2 -ms-2 cursor-ns-resize',
                           h === 'sw' && '-left-2 -bottom-2 cursor-nesw-resize',
                           h === 'w' && '-left-2 top-1/2 -mt-2 cursor-ew-resize',
                         )}

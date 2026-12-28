@@ -198,7 +198,7 @@ export default function OrganizePdf() {
                 Export PDF
               </Button>
               <Button variant="ghost" onClick={resetAll} disabled={!dirty}>
-                <Undo2 className="mr-2 size-4" aria-hidden="true" />
+                <Undo2 className="me-2 size-4" aria-hidden="true" />
                 Reset
               </Button>
               <Button
@@ -330,7 +330,7 @@ export default function OrganizePdf() {
                 onClick={() => restore(item.key)}
                 aria-label={`Restore source page ${item.source}`}
               >
-                <Undo2 className="mr-2 size-3.5" aria-hidden="true" />
+                <Undo2 className="me-2 size-3.5" aria-hidden="true" />
                 Page {item.source}
               </Button>
             ))}

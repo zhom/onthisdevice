@@ -207,20 +207,20 @@ export function PdfEditFlattenPdf() {
         {subtypes.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[320px] text-sm">
-              <caption className="pb-2 text-left text-xs text-muted-foreground">
+              <caption className="pb-2 text-start text-xs text-muted-foreground">
                 Annotation types found, by PDF subtype name
               </caption>
               <thead>
-                <tr className="border-b border-border text-left">
+                <tr className="border-b border-border text-start">
                   <th scope="col" className="py-2 font-medium">Subtype</th>
-                  <th scope="col" className="py-2 text-right font-medium">Count</th>
+                  <th scope="col" className="py-2 text-end font-medium">Count</th>
                 </tr>
               </thead>
               <tbody>
                 {subtypes.map(([name, count]) => (
                   <tr key={name} className="border-b border-border last:border-0">
                     <td className="py-1.5">{name}</td>
-                    <td className="py-1.5 text-right tabular-nums">{count}</td>
+                    <td className="py-1.5 text-end tabular-nums">{count}</td>
                   </tr>
                 ))}
               </tbody>

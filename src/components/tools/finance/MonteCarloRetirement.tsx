@@ -164,11 +164,11 @@ function SuccessGrid({ ages, spends, cells, retire, spending, onPick }: { ages: 
         <table className="w-full min-w-[38rem] table-fixed border-separate border-spacing-1 text-[0.875rem] tabular-nums">
           <thead>
             <tr>
-              <th scope="col" className="w-20 px-2 py-1 text-left font-[600] text-muted-foreground">
+              <th scope="col" className="w-20 px-2 py-1 text-start font-[600] text-muted-foreground">
                 Retire at
               </th>
               {spends.map((s) => (
-                <th key={s} scope="col" className="px-1 py-1 text-right font-[600] text-muted-foreground">
+                <th key={s} scope="col" className="px-1 py-1 text-end font-[600] text-muted-foreground">
                   {money(s)}
                 </th>
               ))}
@@ -177,7 +177,7 @@ function SuccessGrid({ ages, spends, cells, retire, spending, onPick }: { ages: 
           <tbody>
             {ages.map((a, row) => (
               <tr key={a}>
-                <th scope="row" className="px-2 py-1 text-left font-[600] text-foreground">
+                <th scope="row" className="px-2 py-1 text-start font-[600] text-foreground">
                   {a}
                 </th>
                 {spends.map((s, col) => {
@@ -191,7 +191,7 @@ function SuccessGrid({ ages, spends, cells, retire, spending, onPick }: { ages: 
                         aria-label={`Retire at ${a}, spend ${money(s)} a month: ${(chance * 100).toFixed(0)}% chance`}
                         aria-pressed={mine}
                         className={cn(
-                          'block h-9 w-full rounded-md px-1 text-right font-[600] transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95',
+                          'block h-9 w-full rounded-md px-1 text-end font-[600] transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95',
                           chance >= SAFE ? 'bg-foreground text-background' : chance >= MARGINAL ? 'bg-muted text-foreground' : 'text-muted-foreground',
                           mine && 'outline-2 outline-offset-1 outline-foreground',
                         )}

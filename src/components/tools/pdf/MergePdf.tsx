@@ -184,7 +184,7 @@ export default function MergePdf() {
                 Merge {totalPages > 0 ? `${formatNumber(totalPages, 0)} ${totalPages === 1 ? 'page' : 'pages'}` : 'PDFs'}
               </Button>
               <Button variant="ghost" onClick={reset} disabled={busy}>
-                <RotateCcw className="mr-2 size-4" aria-hidden="true" />
+                <RotateCcw className="me-2 size-4" aria-hidden="true" />
                 Start over
               </Button>
               <Button

@@ -347,7 +347,7 @@ export default function GraphingCalculator() {
                 <Maximize aria-hidden="true" />
                 Reset view
               </Button>
-              <span ref={rangeText} className="ml-auto px-1 text-[0.8125rem] font-[560] text-muted-foreground tabular-nums" />
+              <span ref={rangeText} className="ms-auto px-1 text-[0.8125rem] font-[560] text-muted-foreground tabular-nums" />
             </div>
           }
         >

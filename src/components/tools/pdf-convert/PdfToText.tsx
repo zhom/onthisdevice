@@ -192,7 +192,7 @@ export default function PdfToText() {
                   <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
                     <h3 className="text-sm font-medium text-foreground">
                       Page {page.pageNumber}
-                      <span className="ml-2 font-normal text-muted-foreground">
+                      <span className="ms-2 font-normal text-muted-foreground">
                         {page.chars === 0 ? 'no text layer' : `${formatNumber(page.chars, 0)} characters`}
                       </span>
                     </h3>

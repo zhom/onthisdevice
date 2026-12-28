@@ -228,7 +228,7 @@ export function ProofPanel({ subject = 'this input' }: { subject?: string }) {
         aria-expanded={open}
         aria-controls={contentId}
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         <ShieldCheck className="size-4 shrink-0 text-foreground" aria-hidden="true" />
         <span className="min-w-0 flex-1 text-sm font-medium text-foreground">
@@ -251,7 +251,7 @@ export function ProofPanel({ subject = 'this input' }: { subject?: string }) {
             This page makes no network requests while it works. Three ways to check this for
             yourself:
           </p>
-          <ol className="list-decimal space-y-1.5 pl-5">
+          <ol className="list-decimal space-y-1.5 ps-5">
             <li>
               Open DevTools → Network, clear it, then run the tool. Nothing new appears.
             </li>

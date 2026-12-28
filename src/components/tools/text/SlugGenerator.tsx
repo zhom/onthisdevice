@@ -210,10 +210,10 @@ export default function SlugGenerator() {
             <table className="w-full min-w-120 border-collapse text-sm">
               <caption className="sr-only">Generated slugs</caption>
               <thead>
-                <tr className="border-b border-border bg-muted text-left text-xs text-muted-foreground">
+                <tr className="border-b border-border bg-muted text-start text-xs text-muted-foreground">
                   <th scope="col" className="px-3 py-2 font-medium">Title</th>
                   <th scope="col" className="px-3 py-2 font-medium">Slug</th>
-                  <th scope="col" className="px-3 py-2 text-right font-medium">Copy</th>
+                  <th scope="col" className="px-3 py-2 text-end font-medium">Copy</th>
                 </tr>
               </thead>
               <tbody>
@@ -230,14 +230,14 @@ export default function SlugGenerator() {
                         <>
                           {row.slug}
                           {row.duplicate && (
-                            <span className="ml-2 font-sans text-xs text-muted-foreground">
+                            <span className="ms-2 font-sans text-xs text-muted-foreground">
                               was a duplicate
                             </span>
                           )}
                         </>
                       )}
                     </td>
-                    <td className="px-3 py-1 text-right">
+                    <td className="px-3 py-1 text-end">
                       <CopyButton value={row.slug} label="Copy" variant="ghost" />
                     </td>
                   </tr>
