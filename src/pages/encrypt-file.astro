@@ -1,0 +1,48 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import EncryptFile from '@/components/tools/files/crypt/EncryptFile.tsx'
+import unlockScript from '@/components/tools/files/crypt/unlock.py?raw'
+---
+
+<ToolLayout slug="encrypt-file">
+  <EncryptFile client:load />
+  <Fragment slot="explainer">
+    <h2>How to lock a file with a password</h2>
+    <ol>
+      <li>Drop one or more files. Each one becomes a separate file with <code>.locked</code> at the end of its name.</li>
+      <li>Type a password twice, or let the page make one, and save it in a password manager.</li>
+      <li>Download the locked file, open it once here to test it, and only then delete the original.</li>
+    </ol>
+    <p>
+      To unlock, drop the <code>.locked</code> file on this page. The other person needs the page and the password. Send the password on a
+      different channel than the file, for example by phone.
+    </p>
+    <h2>What protects the file</h2>
+    <p>
+      Argon2id turns the password into a key. It uses 64 MB of memory and about half a second for each guess, which slows down
+      a computer that tries many passwords. AES-256-GCM then encrypts the file in pieces of 1 MB and marks each piece, so a
+      changed, missing or moved piece is found. The original name is inside the encrypted part. The size of the file stays
+      visible.
+    </p>
+    <p>A short or common password is still the weak point. Five random words take far longer to guess than a word with a number at the end.</p>
+    <h2>The file format</h2>
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th scope="col">Byte</th><th scope="col">Length</th><th scope="col">Content</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0</td><td>8</td><td>The text OTDFILE1</td></tr>
+          <tr><td>8</td><td>12</td><td>Argon2id memory in KiB, passes and lanes, 4 bytes each, big-endian</td></tr>
+          <tr><td>20</td><td>4</td><td>Plain bytes in each chunk</td></tr>
+          <tr><td>24</td><td>16</td><td>Random salt</td></tr>
+          <tr><td>40</td><td>8</td><td>Nonce prefix of 7 bytes, then a zero</td></tr>
+          <tr><td>48</td><td>16</td><td>Password check: bytes 32 to 47 of the Argon2id output</td></tr>
+          <tr><td>64</td><td>rest</td><td>Chunks, each with a tag of 16 bytes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>You can open the file without this site. This Python script does it with the packages <code>argon2-cffi</code> and <code>cryptography</code>:</p>
+    <pre translate="no"><code>{unlockScript}</code></pre>
+  </Fragment>
+</ToolLayout>
