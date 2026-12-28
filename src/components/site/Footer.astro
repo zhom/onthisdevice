@@ -57,12 +57,12 @@ const columns = GROUPS.map((group) => ({
       </div>
     </div>
 
-    <nav aria-label="Language" class="mt-6" translate="no">
+    <nav aria-label="Language" class="languages mt-6" translate="no">
       <ul class="flex flex-wrap gap-x-5 gap-y-2 text-[0.8125rem]">
         {
           LOCALES.map((l) => (
             <li>
-              <a href={inLocale(path, l)} hreflang={l.tag} lang={l.tag} aria-current={l.code === locale.code ? 'true' : undefined} class="link-quiet aria-[current=true]:font-[650] aria-[current=true]:text-foreground">
+              <a href={inLocale(path, l)} hreflang={l.tag} lang={l.tag} aria-current={l.code === locale.code ? 'true' : undefined}>
                 {l.name}
               </a>
             </li>

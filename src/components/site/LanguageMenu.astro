@@ -31,12 +31,10 @@ const { path, locale } = Astro.props
             href={inLocale(path, l)}
             hreflang={l.tag}
             lang={l.tag}
-            dir={l.dir}
             data-language={l.code}
             aria-current={l.code === locale.code ? 'true' : undefined}
-            class="block rounded-md px-3 py-2 text-[0.9375rem] text-start text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-0 aria-[current=true]:font-[680] aria-[current=true]:text-foreground"
           >
-            {l.name}
+            <bdi>{l.name}</bdi>
           </a>
         </li>
       ))

@@ -89,6 +89,31 @@
     transform: translateY(-6px);
   }
 }
+/* The menu and the footer list. */
+.language-menu a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+}
+:is(.language-menu, .languages) a {
+  color: var(--muted-foreground);
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+:is(.language-menu, .languages) a:is(:hover, [aria-current]) {
+  color: var(--foreground);
+}
+:is(.language-menu, .languages) a[aria-current] {
+  font-weight: 680;
+}
+:is(.language-menu, .languages) a:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.language-menu a:hover {
+  background: var(--muted);
+}
 .language-offer {
   position: fixed;
   inset-inline: 1rem;

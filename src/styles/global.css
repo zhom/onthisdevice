@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './motion.css';
+@import './explainer.css';
 
 @custom-variant dark (&:is(.dark *));
 
