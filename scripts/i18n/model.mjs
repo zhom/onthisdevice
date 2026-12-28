@@ -51,6 +51,12 @@ const placeholders = (text) => {
   return list.sort().join(' ')
 }
 
+/** A closing tag without its opening tag stays in the text and would be shown. */
+const strayTags = (text) => {
+  const loose = (tokens) => tokens.some((t) => (typeof t === 'string' ? /<\/?\d+>/.test(t) : t.inner !== null && loose(t.inner)))
+  return loose(parseMessage(text))
+}
+
 /** Why a translation cannot be used, or null. */
 export function fault(source, target, locale) {
   if (typeof target !== 'string' || !target.trim()) return 'empty'
@@ -65,6 +71,7 @@ export function fault(source, target, locale) {
     }
   }
   if (placeholders(source) !== placeholders(target)) return 'placeholders differ'
+  if (strayTags(target) && !strayTags(source)) return 'a tag without its partner'
   const s = source.length
   if (target.length > s * 4 + 40) return 'far too long'
   if (s > 60 && target.length < s * 0.2) return 'far too short'

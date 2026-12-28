@@ -101,7 +101,7 @@ eq('build', [inLocale('/', es), inLocale('/merge-pdf', es)], ['/es', '/es/merge-
 eq('links', ['/a?q=1#b', '//x.y', 'mailto:a@b.c', '#top', '/og/a.png', '/es/a', '/search-index.json?v=1'].map((u) => localUrl(u, es, 'https://onthisdevice.com')), ['/es/a?q=1#b', '//x.y', 'mailto:a@b.c', '#top', '/og/a.png', '/es/a', '/es/search-index.json?v=1'])
 
 /* ── answers of the model ── */
-eq('placeholders must match', [fault('Use {0} of <1>{2}</1>', '<1>{2}</1> de {0}', es), fault('Use {0}', 'Usa', es), fault('See <0>this</0>', 'Mira esto', es)], [null, 'placeholders differ', 'placeholders differ'])
+eq('placeholders must match', [fault('Use {0} of <1>{2}</1>', '<1>{2}</1> de {0}', es), fault('Use {0}', 'Usa', es), fault('See <0>this</0>', 'Mira esto', es), fault('{0} <1>Press</1>', '{0}Pulsa</2> <1>ya</1>', es)], [null, 'placeholders differ', 'placeholders differ', 'a tag without its partner'])
 eq('plural forms must be complete', [fault('# page | # pages', '{"one":"# a","few":"# b","many":"# c","other":"# d"}', ru), Boolean(fault('# page | # pages', '{"one":"# a","other":"# d"}', ru))], [null, true])
 
 /* ── the stored translations can be read by the page ── */

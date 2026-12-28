@@ -65,7 +65,8 @@ const state = new Map()
 for (const locale of locales) {
   const saved = loadMessages(locale.code)
   const messages = prune ? Object.fromEntries(Object.entries(saved).filter(([id]) => used.has(id))) : saved
-  const todo = [...texts].filter(([text]) => messages[idOf(text)] === undefined)
+  // Also the ones that an older, weaker check let through.
+  const todo = [...texts].filter(([text]) => messages[idOf(text)] === undefined || fault(text, messages[idOf(text)], locale))
   state.set(locale.code, { locale, messages, todo, cost: 0, failed: [] })
   console.log(`${locale.code}: ${todo.length} of ${texts.size} texts to translate, ${Object.keys(saved).filter((id) => !used.has(id)).length} unused${prune ? ' and dropped' : ''}`)
 }
