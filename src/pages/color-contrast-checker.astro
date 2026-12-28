@@ -1,0 +1,32 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ColorContrastChecker from '@/components/tools/maker/color/ColorContrastChecker.tsx'
+---
+
+<ToolLayout slug="color-contrast-checker">
+  <ColorContrastChecker client:load />
+  <Fragment slot="explainer">
+    <h2>What the ratio says</h2>
+    <p>
+      The ratio compares the brightness of two colors, from 1:1 (the same) to 21:1 (black on white). Low contrast is hard to
+      read for people with weak eyesight, and for everyone on a phone in the sun. The formula uses brightness only, so a
+      red and a green can look very different and still fail.
+    </p>
+
+    <h2>How to use the result</h2>
+    <ol>
+      <li>Enter the text color and the background, as hex, rgb() or hsl().</li>
+      <li>Read the list. AA for normal text is the usual goal.</li>
+      <li>If it fails, press one of the suggested colors.</li>
+      <li>Copy the link and add it to the ticket or the design file.</li>
+    </ol>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>Only the normal state is checked. Hover, focus and visited links need contrast too.</li>
+      <li>Text on a photo: check it against the lightest and the darkest place behind the letters.</li>
+      <li>Transparent text: the page mixes it with the background first, as a browser does.</li>
+      <li>Thin fonts pass the test and are still hard to read. Raise the weight or the size.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

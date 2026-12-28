@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ColorBlindnessSimulator from '@/components/tools/maker/color/ColorBlindnessSimulator.tsx'
+---
+
+<ToolLayout slug="color-blindness-simulator">
+  <ColorBlindnessSimulator client:load />
+  <Fragment slot="explainer">
+    <h2>How to check a design</h2>
+    <ol>
+      <li>Take a screenshot of your page, chart or map and drop it above.</li>
+      <li>Drag the line across the parts where color carries a meaning.</li>
+      <li>Go through deuteranopia and protanopia first. They cover almost all cases.</li>
+    </ol>
+    <p>Before you add an image, the page shows a sample with a ring that disappears for people without green cones.</p>
+
+    <h2>Check a palette</h2>
+    <p>
+      Write the colors of your chart below. For each type, the page lists the pairs that are clear in normal vision and
+      nearly equal in the simulation. Two colors on the list can still work when they never touch and carry a label.
+    </p>
+
+    <h2>Limits</h2>
+    <p>
+      The result depends on your screen, and color weakness has many degrees. The simulation is no eye test: if
+      you suspect a color weakness, ask an eye doctor for an Ishihara or Farnsworth test. The download has the full size of
+      your image as a PNG file, without its metadata.
+    </p>
+  </Fragment>
+</ToolLayout>

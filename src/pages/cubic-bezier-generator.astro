@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import CubicBezierGenerator from '@/components/tools/maker/color/CubicBezierGenerator.tsx'
+---
+
+<ToolLayout slug="cubic-bezier-generator">
+  <CubicBezierGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>How to read the curve</h2>
+    <p>
+      A steep part is fast, and a flat part is slow. A curve that starts steep and ends flat feels quick and lands softly. The
+      ghosts behind the moving block show the same thing: they are far apart when the block is fast.
+    </p>
+
+    <h2>Choose a duration</h2>
+    <ul>
+      <li>Buttons and small changes: 100 to 160 ms</li>
+      <li>Menus and tooltips: 150 to 250 ms</li>
+      <li>Dialogs and panels: 200 to 400 ms</li>
+    </ul>
+    <p>Leaving should be faster than entering. A longer way needs a little more time.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><code>ease-in</code> for a menu: it starts slowly, so the page seems late.</li>
+      <li>Overshoot on large panels: they show a gap at the edge when they pass the end.</li>
+      <li>Motion for everyone: respect <code>prefers-reduced-motion</code> and show the end state at once.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

@@ -1,0 +1,35 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ColorShadesGenerator from '@/components/tools/maker/color/ColorShadesGenerator.tsx'
+---
+
+<ToolLayout slug="color-shades-generator">
+  <ColorShadesGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>Which kind to choose</h2>
+    <p>
+      For an app or a website, take the scale from 50 to 950. It gives you a background, a border, a hover state and a text
+      color that belong together. Tints, shades and tones suit illustrations, print and charts, where you want an exact
+      mix with white, black or gray.
+    </p>
+
+    <h2>Use the steps</h2>
+    <ul>
+      <li>50 and 100: backgrounds of panels and selected rows</li>
+      <li>200 and 300: borders and lines</li>
+      <li>500 and 600: buttons and links</li>
+      <li>700 to 950: text and dark backgrounds</li>
+    </ul>
+    <p>
+      Each row shows the contrast of black or white text on it. Steps that are 500 apart, such as 100 and 600, usually
+      give enough contrast for text. Check the pair with the{' '}
+      <a href="/color-contrast-checker">contrast checker</a>.
+    </p>
+
+    <h2>Limits</h2>
+    <p>
+      All values are sRGB hex colors. A very vivid base cannot keep its strength in light and dark steps, because screens do
+      not have such colors. The page then lowers the color and keeps the hue.
+    </p>
+  </Fragment>
+</ToolLayout>

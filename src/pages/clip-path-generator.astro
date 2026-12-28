@@ -1,0 +1,31 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import ClipPathGenerator from '@/components/tools/maker/color/ClipPathGenerator.tsx'
+---
+
+<ToolLayout slug="clip-path-generator">
+  <ClipPathGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>How to cut a shape</h2>
+    <ol>
+      <li>Pick the shape that is closest to your idea.</li>
+      <li>Drag the corners. With "Snap to 5% steps" they land on round numbers.</li>
+      <li>Load an image to see the cut on real content. It stays in this tab.</li>
+      <li>Copy the line into the rule of your element.</li>
+    </ol>
+    <p>With the keyboard, Tab goes from corner to corner, the arrow keys move it, and Delete removes it.</p>
+
+    <h2>Percent values</h2>
+    <p>
+      All positions are percent of the element, so the shape stretches with it. A hexagon on a wide box becomes a wide
+      hexagon. For a regular shape, set <code>aspect-ratio</code> on the element, or replace the values with pixels.
+    </p>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li>The focus ring of a link is cut as well. Put the clip on an inner element.</li>
+      <li>Text that runs into a cut corner cannot be read. Add padding.</li>
+      <li>All current browsers support the four shapes on this page.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

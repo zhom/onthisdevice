@@ -531,7 +531,74 @@ for (const t of tools) {
   })
 }
 
-/* ── more engines ───────────────────────────────────────────── */
+/* ── color and CSS ──────────────────────────────────────────── */
+{
+  const c = await import(`${T}/maker/color/colortools.ts`)
+  const { contrastRatio, parseColor, rgbToOklch } = await import(`${T}/dev/colorlib.ts`)
+  const hex = (h) => parseColor(h)
+  await test('contrast: ratio is cut, not rounded', () => {
+    assert.equal(c.showRatio(4.4999), '4.49')
+    assert.equal(c.showRatio(contrastRatio(hex('#767676'), hex('#ffffff'))), '4.54')
+    assert.equal(c.showRatio(21), '21.00')
+  })
+  await test('contrast fix: reaches the limit with a small change', () => {
+    for (const [f, b] of [['#777777', '#ffffff'], ['#ff8800', '#ffffff'], ['#3366ff', '#000000'], ['#88aa00', '#223344'], ['#ff0000', '#00ff00'], ['#808080', '#808080']])
+      for (const r of [3, 4.5, 7]) {
+        const fix = c.fixContrast(hex(f), hex(b), r)
+        const most = Math.max(contrastRatio(hex('#000'), hex(b)), contrastRatio(hex('#fff'), hex(b)))
+        if (most < r) {
+          assert.equal(fix, null)
+          continue
+        }
+        const got = contrastRatio(fix, hex(b))
+        assert.ok(got >= r, `${f} on ${b}: ${got}`)
+        if (contrastRatio(hex(f), hex(b)) < r) assert.ok(got < r * 1.06, `${f} on ${b} goes too far: ${got} for ${r}`)
+        else assert.equal(c.hexOf(fix), f)
+      }
+  })
+  await test('color vision: grays stay, red and green meet', () => {
+    for (const id of ['protan', 'deutan', 'tritan', 'achroma']) {
+      const m = c.visionMatrix(id)
+      for (const g of ['#000000', '#808080', '#ffffff']) assert.ok(c.colorDistance(c.simulateColor(hex(g), m), hex(g)) < 0.01, `${id} ${g}`)
+      assert.equal(c.hexOf(c.simulateColor(hex('#d62728'), c.visionMatrix(id, 0))), '#d62728')
+    }
+    const red = hex('#b0603a')
+    const green = hex('#7f8a32')
+    assert.ok(c.colorDistance(red, green) > 0.08)
+    const list = [red, green, hex('#1f77b4')]
+    assert.deepEqual(c.confusedPairs(list, c.visionMatrix('deutan')), [[0, 1]])
+    assert.deepEqual(c.confusedPairs(list, c.visionMatrix('tritan')), [])
+  })
+  await test('shades: base exact, order of lightness, all in sRGB', () => {
+    for (const h of ['#2563eb', '#ffee00', '#00ff00', '#0a0a23', '#fafafa', '#ff0055', '#808080', '#000000', '#ffffff', '#7a5c3e']) {
+      const s = c.shadeScale(hex(h))
+      assert.equal(s.length, 11)
+      assert.equal(c.hexOf(s.find((x) => x.base).rgb), h)
+      const l = s.map((x) => rgbToOklch(x.rgb).l)
+      l.slice(1).forEach((v, i) => assert.ok(v < l[i] + 0.002, `${h} step ${s[i + 1].name}: ${l.map((x) => x.toFixed(2))}`))
+    }
+    assert.deepEqual(c.mixSteps(hex('#ff0000'), 'tints', 2).map(c.hexOf), ['#ff0000', '#ff8080'])
+    assert.ok(c.exportShades('My Blue', [{ name: 50, hex: '#fff' }], 'tailwind').includes('--color-my-blue-50: #fff;'))
+  })
+  await test('curves', () => {
+    near(c.bezierAt([0, 0, 1, 1], 0.3), 0.3, 1e-6)
+    near(c.bezierAt([0.25, 0.1, 0.25, 1], 0.5), 0.8024, 0.001)
+    near(c.bezierAt([0.42, 0, 0.58, 1], 0.5), 0.5, 1e-6)
+    assert.ok(Math.max(...Array.from({ length: 50 }, (_, i) => c.bezierAt([0.34, 1.56, 0.64, 1], i / 50))) > 1.05)
+    assert.deepEqual(c.parseCurve('cubic-bezier(.4, 0, 0.2, 1);'), [0.4, 0, 0.2, 1])
+    assert.equal(c.parseCurve('1.2, 0, 0, 1'), null)
+    assert.equal(c.curveCss([0.25, 0.1, 0.25, 1]), 'cubic-bezier(0.25, 0.1, 0.25, 1)')
+  })
+  await test('radius and polygon code', () => {
+    assert.equal(c.radiusCss([10, 10, 10, 10, 10, 10, 10, 10], 'px'), '10px')
+    assert.equal(c.radiusCss([20, 20, 0, 0, 20, 20, 0, 0], '%'), '20% 20% 0 0')
+    assert.equal(c.radiusCss([0, 70, 0, 70, 0, 70, 0, 70], '%'), '0 70%')
+    assert.equal(c.radiusCss([50, 50, 50, 50, 60, 60, 40, 40], '%'), '50% / 60% 60% 40% 40%')
+    assert.equal(c.polygonCss([[50, 0], [100, 33.33], [0, 100]]), 'polygon(50% 0%, 100% 33.3%, 0% 100%)')
+    assert.equal(c.regular(5, 0.4).length, 10)
+  })
+}
+
 
 console.log(`device tools: ${passed} passed, ${failed} failed`)
 process.exit(failed ? 1 : 0)

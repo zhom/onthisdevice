@@ -1,0 +1,30 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import BorderRadiusGenerator from '@/components/tools/maker/color/BorderRadiusGenerator.tsx'
+---
+
+<ToolLayout slug="border-radius-generator">
+  <BorderRadiusGenerator client:load />
+  <Fragment slot="explainer">
+    <h2>How to shape a box</h2>
+    <p>
+      Drag the small squares on the edges. The ones on the top and bottom set how far a corner reaches along the width, and
+      the ones on the sides set how far it reaches along the height. The arrow keys move a selected handle by one percent, and
+      with Shift by ten. Turn off "Width and height apart" for plain round corners.
+    </p>
+
+    <h2>Read the code</h2>
+    <p>
+      <code>border-radius: 50% / 60% 60% 40% 40%</code> makes an egg: all corners reach half of the width, the upper ones 60
+      percent of the height and the lower ones 40 percent. When all values are equal, the page writes only one.
+    </p>
+
+    <h2>Tips</h2>
+    <ul>
+      <li>For a box inside a box, the inner radius is the outer radius minus the space between them.</li>
+      <li>An image inside a rounded box needs <code>overflow: hidden</code> on the box.</li>
+      <li>Animate a blob between two sets of eight percent values. Keep the changes small.</li>
+    </ul>
+    <p>For shapes with straight cuts, use the <a href="/clip-path-generator">clip-path generator</a>.</p>
+  </Fragment>
+</ToolLayout>
