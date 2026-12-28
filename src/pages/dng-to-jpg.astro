@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import RawToJpg from '@/components/tools/files/image/RawToJpg.tsx'
+---
+
+<ToolLayout slug="dng-to-jpg">
+  <RawToJpg accept=".dng" title="Drop DNG photos here" client:load />
+  <Fragment slot="explainer">
+    <h2>What is inside a DNG file</h2>
+    <p>
+      DNG is a RAW format that many phones, drones and photo programs write. The size of the JPG inside is up to the program that
+      made the file. Adobe software lets you choose a medium or a full-size preview, phones often store a full one, and some
+      drones store only a thumbnail. The page takes the largest preview and shows its size.
+    </p>
+    <p>
+      Some DNG files also store their sensor data as many small JPG tiles. The page knows those from the directory of the file and
+      leaves them out, because one tile is only a part of the photo and has the wrong colors.
+    </p>
+    <p>
+      The page does not develop the sensor data. If you want to change exposure or white balance, recover bright skies, or get
+      the last bit of detail, open the RAW file in a photo editor.
+    </p>
+    <h2>No preview in the file</h2>
+    <p>
+      If the page finds no JPG, open the DNG in a photo editor and export it. In Adobe DNG Converter you can add a full-size
+      preview under the preferences and convert the file again.
+    </p>
+  </Fragment>
+</ToolLayout>

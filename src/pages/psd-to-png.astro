@@ -1,0 +1,27 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import PsdConvert from '@/components/tools/files/image/PsdConvert.tsx'
+---
+
+<ToolLayout slug="psd-to-png">
+  <PsdConvert to="png" client:load />
+  <Fragment slot="explainer">
+    <h2>Which picture you get</h2>
+    <p>
+      Photoshop can store a merged picture next to the layers, which is how other programs show a PSD. The page reads that
+      picture, so the result looks like the file did when it was last saved: with its masks, effects, fonts and smart objects.
+      Hidden layers stay hidden. You cannot turn single layers on or off here.
+    </p>
+    <h2>If the page finds no merged picture</h2>
+    <p>
+      The picture is missing when Maximize Compatibility was off. Open the file in Photoshop, turn the option on under Preferences,
+      File Handling, and save the file again. PSD files from Photopea, Affinity Photo, GIMP and Krita have the picture.
+    </p>
+    <h2>Transparency and color</h2>
+    <p>
+      A transparent background stays transparent in the PNG. An RGB color profile, such as Adobe RGB or Display P3, is copied into
+      the file. The PNG has 8 bits per channel, also when the PSD has 16. CMYK files are changed to RGB without a print profile, so
+      ask the designer for an RGB export when the exact brand color matters.
+    </p>
+  </Fragment>
+</ToolLayout>

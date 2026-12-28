@@ -1,0 +1,26 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import RawToJpg from '@/components/tools/files/image/RawToJpg.tsx'
+---
+
+<ToolLayout slug="nef-to-jpg">
+  <RawToJpg accept=".nef,.nrw" title="Drop NEF photos here" client:load />
+  <Fragment slot="explainer">
+    <h2>What is inside a Nikon NEF file</h2>
+    <p>
+      Nikon cameras store a small thumbnail, a preview of 640 × 424 or 1632 × 1080 pixels and, on most D and Z models, a JPG in
+      full size at medium compression. The page takes the largest one. It has the Picture Control and the Active D-Lighting
+      setting of the camera, so it looks like the photo on the camera screen.
+    </p>
+    <p>NRW files from Coolpix cameras are built the same way.</p>
+    <p>
+      The page does not develop the sensor data. If you want to change exposure or white balance, recover bright skies, or get
+      the last bit of detail, open the RAW file in a photo editor.
+    </p>
+    <h2>If the JPG is smaller than you expect</h2>
+    <p>
+      A NEF file that was changed by another program can lose the large JPG. In that case export a new JPG from Nikon NX Studio,
+      which is free, or from another RAW editor.
+    </p>
+  </Fragment>
+</ToolLayout>

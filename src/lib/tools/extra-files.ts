@@ -1,8 +1,9 @@
 /** Archives, camera and design files, subtitles, video and data files. One registry file per feature. */
 import { tools as archive } from '@/lib/files/registry/archive'
+import { tools as camera } from '@/lib/files/registry/camera'
 import { tools as codes } from '@/lib/files/registry/codes'
 import { tools as crypt } from '@/lib/files/registry/crypt'
 import { tools as pdf } from '@/lib/files/registry/pdf'
 import type { Tool } from './types'
 
-export const tools: Tool[] = [...codes, ...archive, ...crypt, ...pdf]
+export const tools: Tool[] = [...codes, ...archive, ...crypt, ...pdf, ...camera]

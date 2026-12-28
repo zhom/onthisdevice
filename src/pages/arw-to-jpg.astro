@@ -1,0 +1,25 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import RawToJpg from '@/components/tools/files/image/RawToJpg.tsx'
+---
+
+<ToolLayout slug="arw-to-jpg">
+  <RawToJpg accept=".arw,.sr2,.srf" title="Drop ARW photos here" client:load />
+  <Fragment slot="explainer">
+    <h2>What is inside a Sony ARW file</h2>
+    <p>
+      Older Alpha and RX cameras store a preview of 1616 × 1080 pixels, which is enough for a screen, an email or a social post, but
+      not for a large print. Many models since about 2021 store a JPG in full size too. The page takes the largest one it finds
+      and shows its size next to the file name.
+    </p>
+    <p>
+      The page does not develop the sensor data. If you want to change exposure or white balance, recover bright skies, or get
+      the last bit of detail, open the RAW file in a photo editor.
+    </p>
+    <h2>How to get the full size from an older camera</h2>
+    <p>
+      Export the photo from Sony Imaging Edge Desktop, darktable or RawTherapee. All three are free. For the next shoot, set the
+      camera to RAW + JPEG, and it writes a full JPG next to every ARW file.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -1,0 +1,26 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import RawToJpg from '@/components/tools/files/image/RawToJpg.tsx'
+---
+
+<ToolLayout slug="cr2-to-jpg">
+  <RawToJpg accept=".cr2,.cr3,.crw" title="Drop CR2 or CR3 photos here" client:load />
+  <Fragment slot="explainer">
+    <h2>What is inside a Canon CR2 file</h2>
+    <p>
+      A CR2 file holds the sensor data and up to three JPG pictures: a thumbnail of 160 × 120 pixels, sometimes a medium one, and
+      a large one. On most EOS models the large JPG has the full size of the photo. The page takes the large one out as it is,
+      with the Picture Style that was set on the camera.
+    </p>
+    <p>CR3 files from newer EOS R and EOS M models work too. They use another container with the same kind of JPG inside.</p>
+    <p>
+      The page does not develop the sensor data. If you want to change exposure or white balance, recover bright skies, or get
+      the last bit of detail, open the RAW file in a photo editor.
+    </p>
+    <h2>Portrait photos</h2>
+    <p>
+      Canon stores the picture in landscape and notes the rotation next to it. The page keeps that note, and photo programs and
+      phones turn the picture. If a website shows it on its side, choose <strong>Turn the pixels and save again</strong>.
+    </p>
+  </Fragment>
+</ToolLayout>

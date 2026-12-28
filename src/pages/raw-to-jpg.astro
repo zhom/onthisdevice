@@ -1,0 +1,40 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import RawToJpg from '@/components/tools/files/image/RawToJpg.tsx'
+---
+
+<ToolLayout slug="raw-to-jpg">
+  <RawToJpg accept=".cr2,.cr3,.crw,.nef,.nrw,.arw,.sr2,.srf,.dng,.raf,.orf,.rw2,.pef,.srw,.3fr,.iiq,.erf,.mef,.mos,.rwl,.kdc,.dcr,.raw,.x3f" title="Drop RAW photos here" client:load />
+  <Fragment slot="explainer">
+    <h2>Where the JPG comes from</h2>
+    <p>
+      When a camera takes a RAW photo, it also stores a finished JPG in the same file, which it uses for its own screen. The page
+      finds the largest one and saves it without compressing it again. The colors, contrast and noise reduction are those of
+      the camera. This takes about a second for each photo, because nothing is developed.
+    </p>
+    <p>
+      The page does not develop the sensor data. If you want to change exposure or white balance, recover bright skies, or get
+      the last bit of detail, open the RAW file in a photo editor.
+    </p>
+    <h2>What size to expect</h2>
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th scope="col">Camera files</th><th scope="col">Usual JPG inside</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Canon CR2 and CR3, Nikon NEF</td><td>Full size on most models</td></tr>
+          <tr><td>Sony ARW</td><td>1616 × 1080 on older models, full size on many newer ones</td></tr>
+          <tr><td>DNG</td><td>Depends on the program or phone that wrote it, from 256 pixels to full size</td></tr>
+          <tr><td>Fujifilm RAF, Olympus ORF, Panasonic RW2, Pentax PEF</td><td>From about 1600 pixels to full size</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The result line shows the real size, and a note appears when the preview is much smaller than the sensor.</p>
+    <h2>Date, camera and place stay</h2>
+    <p>
+      The JPG gets the date, camera, lens, exposure and GPS data of the RAW file. To take them out before you share the photo, use
+      <a href="/remove-exif-data">Remove EXIF Data</a>.
+    </p>
+  </Fragment>
+</ToolLayout>
