@@ -11,15 +11,17 @@ import { fileURLToPath } from 'node:url'
 import satori from 'satori'
 import { Resvg } from '@resvg/resvg-js'
 import { glyphSvg } from '../../src/lib/glyphs.ts'
+import { markSvg } from '../../src/lib/mark.ts'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../..')
 const CACHE = path.join(ROOT, 'node_modules/.cache/otd-og')
-// Any change to this file or to the glyphs makes new cards.
+// Any change to this file, the glyphs or the mark makes new cards.
 const VERSION = crypto
   .createHash('sha1')
   .update(fs.readFileSync(fileURLToPath(import.meta.url)))
   .update(fs.readFileSync(path.join(ROOT, 'src/lib/glyphs.ts')))
+  .update(fs.readFileSync(path.join(ROOT, 'src/lib/mark.ts')))
   .digest('hex')
 
 const PAPER = '#000000'
@@ -36,9 +38,9 @@ const FONTS = Object.entries(FONT_FILES).map(([weight, file]) => ({
 
 const svgUri = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
 
-/** The site mark (frame and core), for pages without a category. */
+/** The site mark, for pages without a category. */
 const MARK = (size) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}"><rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5" fill="none" stroke="${INK}" stroke-width="2.5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="${INK}"/></svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 20 20" width="${size}" height="${size}">${markSvg(size, ` fill="${INK}"`)}</svg>`
 
 const h = (type, style, children) => ({ type, props: { style, children } })
 

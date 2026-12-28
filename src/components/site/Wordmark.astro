@@ -1,8 +1,9 @@
 ---
 /**
- * The mark: your file (the square) held inside the device (the frame).
- * Ink only, so it follows the theme.
+ * The mark (src/lib/mark.ts) and the site name. Ink only, so it follows the theme. Inside a link
+ * the doors open and fall shut on hover and on focus (src/styles/motion.css).
  */
+import { markGap, markParts } from '@/lib/mark'
 import { cn } from '@/lib/utils'
 
 interface Props {
@@ -13,12 +14,14 @@ interface Props {
 const { markOnly = false, class: className, size = 'md' } = Astro.props
 const markSize = size === 'lg' ? 'size-8' : size === 'sm' ? 'size-5' : 'size-6'
 const textSize = size === 'lg' ? 'text-[1.375rem]' : size === 'sm' ? 'text-[0.9375rem]' : 'text-[1.0625rem]'
+const { left, right, ball } = markParts(markGap(size === 'lg' ? 32 : 24))
 ---
 
-<span class={cn('inline-flex items-center gap-2 text-foreground', className)}>
-  <svg viewBox="0 0 24 24" class={cn('shrink-0', markSize)} aria-hidden="true" focusable="false">
-    <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"></rect>
-    <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" class="mark-core"></rect>
+<span class={cn('mark inline-flex items-center gap-2 text-foreground', className)} translate="no">
+  <svg viewBox="2 2 20 20" class={cn('shrink-0 overflow-visible', markSize)} fill="currentColor" aria-hidden="true" focusable="false">
+    <path class="mark-door mark-left" d={left}></path>
+    <path class="mark-door mark-right" d={right}></path>
+    <circle class="mark-ball" cx={ball.cx} cy={ball.cy} r={ball.r}></circle>
   </svg>
   {!markOnly && <span class={cn('font-[720] leading-none', textSize)}>onthisdevice</span>}
 </span>

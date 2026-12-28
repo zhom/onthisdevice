@@ -154,6 +154,78 @@ details.faq[open] > p {
   animation: reveal 420ms var(--ease-out) backwards;
 }
 
+/* ── The mark (Wordmark.astro): the doors open on their outer edge and fall shut with a knock ── */
+.mark-door,
+.mark-ball {
+  transform-box: fill-box;
+}
+.mark-left {
+  transform-origin: left center;
+}
+.mark-right {
+  transform-origin: right center;
+}
+.mark-ball {
+  transform-origin: center;
+}
+@keyframes mark-left {
+  0%,
+  100% {
+    transform: none;
+  }
+  34%,
+  46% {
+    transform: scaleX(0.42) skewY(-16deg);
+  }
+  72% {
+    transform: none;
+  }
+  82% {
+    transform: scaleX(0.95) skewY(-1.5deg);
+  }
+}
+@keyframes mark-right {
+  0%,
+  100% {
+    transform: none;
+  }
+  34%,
+  46% {
+    transform: scaleX(0.42) skewY(16deg);
+  }
+  72% {
+    transform: none;
+  }
+  82% {
+    transform: scaleX(0.95) skewY(1.5deg);
+  }
+}
+@keyframes mark-ball {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+  40%,
+  50% {
+    transform: scale(1.18);
+  }
+  76% {
+    transform: scale(0.94);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .mark .mark-left {
+    animation: mark-left 900ms var(--ease-in-out);
+  }
+  a:hover > .mark .mark-right {
+    animation: mark-right 900ms var(--ease-in-out);
+  }
+  a:hover > .mark .mark-ball {
+    animation: mark-ball 900ms var(--ease-in-out);
+  }
+}
+
 /* ── Category glyphs (src/lib/glyphs.ts) ─────────────────────── */
 .glyph .g {
   transform-box: fill-box;
