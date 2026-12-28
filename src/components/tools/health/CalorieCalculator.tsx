@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { addDays, format } from 'date-fns'
+import { addDays } from 'date-fns'
 import { AlertTriangle } from 'lucide-react'
+import { formatDate } from '@/lib/dates'
 import { countOf } from '@/lib/i18n/count'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { ResultStat } from '@/components/shared/ResultStat'
@@ -216,7 +217,7 @@ export default function CalorieCalculator() {
         direction === 'maintain' ? '' : `Rate: ${showRate}`,
         `Daily calorie target: ${Math.round(target)} kcal`,
         reachedWeek !== null
-          ? `Projected to reach ${showW(goalKg)} in ${countOf(reachedWeek ?? 0, 'week', 'weeks')}${targetDate ? `, around ${format(targetDate, 'd MMMM yyyy')}` : ''}`
+          ? `Projected to reach ${showW(goalKg)} in ${countOf(reachedWeek ?? 0, 'week', 'weeks')}${targetDate ? `, around ${formatDate(targetDate, 'd MMMM yyyy')}` : ''}`
           : '',
         '',
         'Calculated at onthisdevice.com/calorie-calculator',
@@ -351,7 +352,7 @@ export default function CalorieCalculator() {
                             <>
                               , around{' '}
                               <strong className="font-semibold">
-                                {format(targetDate, 'd MMMM yyyy')}
+                                {formatDate(targetDate, 'd MMMM yyyy')}
                               </strong>
                             </>
                           ) : null}
@@ -397,7 +398,7 @@ export default function CalorieCalculator() {
                         <tr key={p.week} className="border-b border-border last:border-0">
                           <td className="py-2 pe-3 tabular-nums">{p.week}</td>
                           <td className="py-2 pe-3 whitespace-nowrap text-muted-foreground">
-                            {today ? format(addDays(today, p.week * 7), 'd MMM yyyy') : '–'}
+                            {today ? formatDate(addDays(today, p.week * 7), 'd MMM yyyy') : '–'}
                           </td>
                           <td className="py-2 pe-3 font-medium tabular-nums whitespace-nowrap">
                             {showW(p.kg)}

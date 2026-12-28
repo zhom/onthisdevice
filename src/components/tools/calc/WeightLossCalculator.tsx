@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { format } from 'date-fns'
+import { formatDate } from '@/lib/dates'
 import { LineChart } from '@/components/viz'
 import { useToday } from '@/components/tools/finance/hooks'
 import { CALORIE_FLOOR, HeightField, NumberField, SexToggle, UnitToggle, WeightField, kgToLb, useUnitSystem } from '@/components/tools/health/common'
@@ -71,7 +71,7 @@ export default function WeightLossCalculator() {
     }
   }, [sex, age, cm, kg, goal, activity, pace])
 
-  const goalDate = (d: number) => format(addDays(today, d), 'd MMM yyyy')
+  const goalDate = (d: number) => formatDate(addDays(today, d), 'd MMM yyyy')
 
   return (
     <CalcGrid

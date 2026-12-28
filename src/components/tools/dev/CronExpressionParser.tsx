@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { format, formatDistanceStrict, formatDistanceToNowStrict } from 'date-fns'
 import { AlarmClock, CheckCircle2, XCircle } from 'lucide-react'
+import { formatDate, relativeTime, timeBetween } from '@/lib/dates'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
@@ -191,10 +191,10 @@ export default function CronExpressionParser() {
                       <TableRow key={run.toISOString()}>
                         <TableCell className="tabular-nums text-muted-foreground">{index + 1}</TableCell>
                         <TableCell className="font-mono text-[13px]">
-                          {format(run, 'EEE d MMM yyyy, HH:mm:ss')}
+                          {formatDate(run, 'EEE d MMM yyyy, HH:mm:ss')}
                         </TableCell>
                         <TableCell className="text-sm text-muted-foreground">
-                          {formatDistanceToNowStrict(run, { addSuffix: true })}
+                          {relativeTime(run)}
                         </TableCell>
                       </TableRow>
                     ))}
@@ -204,16 +204,16 @@ export default function CronExpressionParser() {
               <div className="flex flex-wrap items-center gap-2">
                 <StatChips
                   items={[
-                    { label: 'Next run', value: format(runs[0], 'HH:mm:ss') },
+                    { label: 'Next run', value: formatDate(runs[0], 'HH:mm:ss') },
                     {
                       label: 'Interval',
-                      value: runs.length > 1 ? formatDistanceStrict(runs[1], runs[0]) : '–',
+                      value: runs.length > 1 ? timeBetween(runs[1], runs[0]) : '–',
                     },
                     { label: 'Timezone', value: timezone },
                   ]}
                 />
                 <CopyButton
-                  value={runs.map((r) => format(r, "yyyy-MM-dd'T'HH:mm:ssXXX")).join('\n')}
+                  value={runs.map((r) => formatDate(r, "yyyy-MM-dd'T'HH:mm:ssXXX")).join('\n')}
                   label="Copy run times"
                 />
               </div>

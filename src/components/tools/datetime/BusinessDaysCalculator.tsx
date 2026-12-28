@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { format } from 'date-fns'
 import { Briefcase, Plus, Trash2 } from 'lucide-react'
+import { formatDate } from '@/lib/dates'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -323,8 +323,8 @@ export default function BusinessDaysCalculator() {
               </span>
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              {format(localNoon(...dateParts(result.from)), 'EEEE, d MMMM yyyy')} →{' '}
-              {format(localNoon(...dateParts(result.to)), 'EEEE, d MMMM yyyy')}, both included
+              {formatDate(localNoon(...dateParts(result.from)), 'EEEE, d MMMM yyyy')} →{' '}
+              {formatDate(localNoon(...dateParts(result.to)), 'EEEE, d MMMM yyyy')}, both included
               {result.reversed ? ' (dates were swapped into order)' : ''}.
             </p>
             <div className="mt-4">

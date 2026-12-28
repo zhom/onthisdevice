@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { format } from 'date-fns'
 import { CheckCircle2, Dices, RefreshCw, XCircle } from 'lucide-react'
+import { formatDate } from '@/lib/dates'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -175,16 +175,16 @@ function inspect(input: string): Inspection | null {
       const timeHigh = BigInt(`0x${hex.slice(13, 16)}`)
       const ticks = (timeHigh << 48n) | (timeMid << 32n) | timeLow
       const ms = Number(ticks / 10000n) - GREGORIAN_OFFSET_MS
-      timestamp = format(new Date(ms), "d MMM yyyy, HH:mm:ss.SSS 'UTC'XXX")
+      timestamp = formatDate(new Date(ms), "d MMM yyyy, HH:mm:ss.SSS 'UTC'XXX")
     } else if (version === 6) {
       const high = BigInt(`0x${hex.slice(0, 12)}`)
       const low = BigInt(`0x${hex.slice(13, 16)}`)
       const ticks = (high << 12n) | low
       const ms = Number(ticks / 10000n) - GREGORIAN_OFFSET_MS
-      timestamp = format(new Date(ms), "d MMM yyyy, HH:mm:ss.SSS 'UTC'XXX")
+      timestamp = formatDate(new Date(ms), "d MMM yyyy, HH:mm:ss.SSS 'UTC'XXX")
     } else if (version === 7) {
       const ms = Number(BigInt(`0x${hex.slice(0, 12)}`))
-      timestamp = format(new Date(ms), "d MMM yyyy, HH:mm:ss.SSS 'UTC'XXX")
+      timestamp = formatDate(new Date(ms), "d MMM yyyy, HH:mm:ss.SSS 'UTC'XXX")
     }
   } catch {
     timestamp = 'Embedded timestamp is out of range'

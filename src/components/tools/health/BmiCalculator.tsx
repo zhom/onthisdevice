@@ -232,7 +232,7 @@ export default function BmiCalculator() {
                       label={delta === 0 ? 'Inside the range by' : kg < lowKg ? 'To reach 18.5' : 'To reach 24.9'}
                       value={
                         delta === 0
-                          ? `${w(Math.min(kg - lowKg, highKg - kg))} of headroom`
+                          ? `${w(Math.min(kg - lowKg, highKg - kg))} of room left`
                           : `${w(delta)} to ${kg < lowKg ? 'gain' : 'lose'}`
                       }
                       hint="to the nearest edge of the healthy range"

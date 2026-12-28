@@ -5,13 +5,13 @@ import {
   differenceInCalendarDays,
   eachDayOfInterval,
   endOfMonth,
-  format,
   isValid,
   parseISO,
   startOfMonth,
   subDays,
 } from 'date-fns'
 import { Printer, Trash2 } from 'lucide-react'
+import { formatDate } from '@/lib/dates'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -87,7 +87,7 @@ const MARKER_LABEL: Record<Marker, string> = {
 }
 
 function key(d: Date): string {
-  return format(d, 'yyyy-MM-dd')
+  return formatDate(d, 'yyyy-MM-dd')
 }
 
 function buildMarkers(cycles: Cycle[]): Map<string, Marker> {
@@ -114,7 +114,7 @@ function MonthGrid({ month, markers }: { month: Date; markers: Map<string, Marke
 
   return (
     <div className="rounded-lg bg-card p-3 break-inside-avoid">
-      <div className="mb-2 text-sm font-semibold text-foreground">{format(month, 'MMMM yyyy')}</div>
+      <div className="mb-2 text-sm font-semibold text-foreground">{formatDate(month, 'MMMM yyyy')}</div>
       <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-muted-foreground">
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
           <div key={`${d}-${i}`} aria-hidden="true">
@@ -135,13 +135,13 @@ function MonthGrid({ month, markers }: { month: Date; markers: Map<string, Marke
                 'grid aspect-square place-items-center rounded text-[12px] tabular-nums',
                 marker ? MARKER_STYLE[marker] : 'text-muted-foreground',
               )}
-              title={marker ? `${format(d, 'd MMMM')}: ${MARKER_LABEL[marker]}` : format(d, 'd MMMM')}
+              title={marker ? `${formatDate(d, 'd MMMM')}: ${MARKER_LABEL[marker]}` : formatDate(d, 'd MMMM')}
             >
               <span className="sr-only">
-                {format(d, 'd MMMM yyyy')}
+                {formatDate(d, 'd MMMM yyyy')}
                 {marker ? `, ${MARKER_LABEL[marker]}` : ''}
               </span>
-              <span aria-hidden="true">{format(d, 'd')}</span>
+              <span aria-hidden="true">{formatDate(d, 'd')}</span>
             </div>
           )
         })}
@@ -165,8 +165,8 @@ export default function UnitsLifeCycleCalculator({ mode }: Props) {
 function CycleCalculator({ mode, today }: Props & { today: Date }) {
   const uid = useId()
 
-  const [lmpText, setLmpText] = useState(() => format(subDays(today, 7), 'yyyy-MM-dd'))
-  const [dueText, setDueText] = useState(() => format(addDays(today, 200), 'yyyy-MM-dd'))
+  const [lmpText, setLmpText] = useState(() => formatDate(subDays(today, 7), 'yyyy-MM-dd'))
+  const [dueText, setDueText] = useState(() => formatDate(addDays(today, 200), 'yyyy-MM-dd'))
   const [cycleLength, setCycleLength] = useState('28')
   const [luteal, setLuteal] = useState('14')
   const [periodLength, setPeriodLength] = useState('5')
@@ -297,22 +297,22 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
   const summaryText = useMemo(() => {
     if (mode === 'conception' && conception) {
       return [
-        `Estimated conception: ${format(conception.conceptionDate, LONG)}`,
-        `Likely conception window: ${format(conception.windowStart, SHORT)} to ${format(conception.windowEnd, SHORT)}`,
-        `First day of last period: ${format(conception.lmp, SHORT)}`,
-        `Estimated due date: ${format(conception.due, SHORT)}`,
+        `Estimated conception: ${formatDate(conception.conceptionDate, LONG)}`,
+        `Likely conception window: ${formatDate(conception.windowStart, SHORT)} to ${formatDate(conception.windowEnd, SHORT)}`,
+        `First day of last period: ${formatDate(conception.lmp, SHORT)}`,
+        `Estimated due date: ${formatDate(conception.due, SHORT)}`,
       ].join('\n')
     }
     if (!first) return ''
     if (mode === 'period') {
       return cycles
-        .map((c, i) => `Period ${i + 1}: ${format(c.start, SHORT)} to ${format(c.periodEnd, SHORT)}`)
+        .map((c, i) => `Period ${i + 1}: ${formatDate(c.start, SHORT)} to ${formatDate(c.periodEnd, SHORT)}`)
         .join('\n')
     }
     return cycles
       .map(
         (c, i) =>
-          `Cycle ${i + 1}: fertile ${format(c.fertileStart, SHORT)}–${format(c.fertileEnd, SHORT)}, ovulation ${format(
+          `Cycle ${i + 1}: fertile ${formatDate(c.fertileStart, SHORT)}–${formatDate(c.fertileEnd, SHORT)}, ovulation ${formatDate(
             c.ovulation,
             SHORT,
           )}`,
@@ -460,7 +460,7 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
             <div className="grid gap-3 sm:grid-cols-2">
               <ResultStat
                 label="Estimated ovulation"
-                value={format(first.ovulation, 'd MMM yyyy')}
+                value={formatDate(first.ovulation, 'd MMM yyyy')}
                 hint={
                   daysToOvulation === 0
                     ? 'That is today.'
@@ -472,15 +472,15 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
               />
               <ResultStat
                 label="Fertile window"
-                value={`${format(first.fertileStart, 'd MMM')} – ${format(first.fertileEnd, 'd MMM')}`}
+                value={`${formatDate(first.fertileStart, 'd MMM')} – ${formatDate(first.fertileEnd, 'd MMM')}`}
                 hint="The five days before ovulation and the day itself."
                 emphasis
               />
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              <ResultStat label="Most fertile days" value={`${format(subDays(first.ovulation, 2), 'd MMM')} – ${format(first.ovulation, 'd MMM')}`} hint="Conception rates peak in the two days before ovulation." />
-              <ResultStat label="Next period expected" value={format(first.nextStart, 'd MMM yyyy')} hint={`${countOf(cycleN, 'day', 'days')} after the last one started.`} />
-              <ResultStat label="Due date if you conceive now" value={format(first.dueDate, 'd MMM yyyy')} hint="266 days from ovulation." />
+              <ResultStat label="Most fertile days" value={`${formatDate(subDays(first.ovulation, 2), 'd MMM')} – ${formatDate(first.ovulation, 'd MMM')}`} hint="Conception rates peak in the two days before ovulation." />
+              <ResultStat label="Next period expected" value={formatDate(first.nextStart, 'd MMM yyyy')} hint={`${countOf(cycleN, 'day', 'days')} after the last one started.`} />
+              <ResultStat label="Due date if you conceive now" value={formatDate(first.dueDate, 'd MMM yyyy')} hint="266 days from ovulation." />
             </div>
           </>
         ) : null}
@@ -489,20 +489,20 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
           <div className="grid gap-3 sm:grid-cols-3">
             <ResultStat
               label="Next period starts"
-              value={format(first.nextStart, 'd MMM yyyy')}
+              value={formatDate(first.nextStart, 'd MMM yyyy')}
               hint={`${countOf(differenceInCalendarDays(first.nextStart, today), 'day', 'days')} from today.`}
               emphasis
             />
             <ResultStat
               label="Premenstrual week"
-              value={`${format(first.pmsStart, 'd MMM')} – ${format(subDays(first.nextStart, 1), 'd MMM')}`}
+              value={`${formatDate(first.pmsStart, 'd MMM')} – ${formatDate(subDays(first.nextStart, 1), 'd MMM')}`}
               hint="The seven days before the next period, when PMS is most common."
               emphasis
             />
             <ResultStat
               label="Period length"
               value={countOf(periodN, 'day', 'days')}
-              hint={`So the next one runs to about ${format(addDays(first.nextStart, periodN - 1), 'd MMM')}.`}
+              hint={`So the next one runs to about ${formatDate(addDays(first.nextStart, periodN - 1), 'd MMM')}.`}
               emphasis
             />
           </div>
@@ -513,20 +513,20 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
             <div className="grid gap-3 sm:grid-cols-2">
               <ResultStat
                 label="Estimated conception date"
-                value={format(conception.conceptionDate, 'd MMM yyyy')}
+                value={formatDate(conception.conceptionDate, 'd MMM yyyy')}
                 hint="266 days before the due date. This is the day of ovulation. Sex can be up to five days earlier."
                 emphasis
               />
               <ResultStat
                 label="Likely conception window"
-                value={`${format(conception.windowStart, 'd MMM')} – ${format(conception.windowEnd, 'd MMM')}`}
+                value={`${formatDate(conception.windowStart, 'd MMM')} – ${formatDate(conception.windowEnd, 'd MMM')}`}
                 hint="Sex on any of these six days could have led to this pregnancy."
                 emphasis
               />
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <ResultStat label="First day of last period" value={format(conception.lmp, 'd MMM yyyy')} hint="280 days before the due date (Naegele's rule)." />
-              <ResultStat label="Estimated due date" value={format(conception.due, 'd MMM yyyy')} hint="Only about 4% of babies arrive on it." />
+              <ResultStat label="First day of last period" value={formatDate(conception.lmp, 'd MMM yyyy')} hint="280 days before the due date (Naegele's rule)." />
+              <ResultStat label="Estimated due date" value={formatDate(conception.due, 'd MMM yyyy')} hint="Only about 4% of babies arrive on it." />
             </div>
           </>
         ) : null}
@@ -542,14 +542,14 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
           <Formula caption="This is a calendar prediction. Basal body temperature, cervical mucus and LH test strips show ovulation better.">
             {[
               'ovulation = first day of last period + (cycle length − luteal phase)',
-              `ovulation = ${format(cycles[0].start, 'd MMM yyyy')} + (${cycleN} − ${lutealN}) days`,
-              `ovulation = ${format(cycles[0].start, 'd MMM yyyy')} + ${countOf(cycleN - lutealN, 'day', 'days')} = ${format(cycles[0].ovulation, 'd MMM yyyy')}`,
+              `ovulation = ${formatDate(cycles[0].start, 'd MMM yyyy')} + (${cycleN} − ${lutealN}) days`,
+              `ovulation = ${formatDate(cycles[0].start, 'd MMM yyyy')} + ${countOf(cycleN - lutealN, 'day', 'days')} = ${formatDate(cycles[0].ovulation, 'd MMM yyyy')}`,
               '',
               'fertile window = ovulation − 5 days … ovulation day',
-              `fertile window = ${format(cycles[0].fertileStart, 'd MMM')} … ${format(cycles[0].fertileEnd, 'd MMM')}`,
+              `fertile window = ${formatDate(cycles[0].fertileStart, 'd MMM')} … ${formatDate(cycles[0].fertileEnd, 'd MMM')}`,
               '',
               'next period = first day of last period + cycle length',
-              `next period = ${format(cycles[0].start, 'd MMM yyyy')} + ${countOf(cycleN, 'day', 'days')} = ${format(cycles[0].nextStart, 'd MMM yyyy')}`,
+              `next period = ${formatDate(cycles[0].start, 'd MMM yyyy')} + ${countOf(cycleN, 'day', 'days')} = ${formatDate(cycles[0].nextStart, 'd MMM yyyy')}`,
             ].join('\n')}
           </Formula>
         </ToolPanel>
@@ -576,18 +576,18 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
                 {cycles.map((c) => (
                   <TableRow key={key(c.start)}>
                     <TableCell className="font-medium">{c.index + 1}</TableCell>
-                    <TableCell className="tabular-nums">{format(c.start, SHORT)}</TableCell>
+                    <TableCell className="tabular-nums">{formatDate(c.start, SHORT)}</TableCell>
                     {mode === 'period' ? (
-                      <TableCell className="tabular-nums">{format(c.periodEnd, SHORT)}</TableCell>
+                      <TableCell className="tabular-nums">{formatDate(c.periodEnd, SHORT)}</TableCell>
                     ) : null}
                     <TableCell className="tabular-nums">
-                      {format(c.fertileStart, 'd MMM')} – {format(c.fertileEnd, 'd MMM')}
+                      {formatDate(c.fertileStart, 'd MMM')} – {formatDate(c.fertileEnd, 'd MMM')}
                     </TableCell>
-                    <TableCell className="tabular-nums">{format(c.ovulation, SHORT)}</TableCell>
+                    <TableCell className="tabular-nums">{formatDate(c.ovulation, SHORT)}</TableCell>
                     {mode === 'period' ? (
-                      <TableCell className="tabular-nums text-muted-foreground">{format(c.pmsStart, SHORT)}</TableCell>
+                      <TableCell className="tabular-nums text-muted-foreground">{formatDate(c.pmsStart, SHORT)}</TableCell>
                     ) : (
-                      <TableCell className="tabular-nums text-muted-foreground">{format(c.dueDate, SHORT)}</TableCell>
+                      <TableCell className="tabular-nums text-muted-foreground">{formatDate(c.dueDate, SHORT)}</TableCell>
                     )}
                   </TableRow>
                 ))}

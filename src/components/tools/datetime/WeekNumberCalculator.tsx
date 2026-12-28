@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import {
   addDays,
   endOfISOWeek,
-  format,
   getDayOfYear,
   getISOWeek,
   getISOWeekYear,
@@ -13,6 +12,7 @@ import {
   startOfISOWeek,
 } from 'date-fns'
 import { CalendarSearch, Info } from 'lucide-react'
+import { formatDate } from '@/lib/dates'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -91,9 +91,9 @@ export default function WeekNumberCalculator() {
   const summary =
     info && date
       ? [
-        `Date: ${format(date, 'EEEE, d MMMM yyyy')}`,
+        `Date: ${formatDate(date, 'EEEE, d MMMM yyyy')}`,
         `ISO 8601 week: ${info.isoWeek} of ${info.isoYear} (${info.isoYear}-W${String(info.isoWeek).padStart(2, '0')})`,
-        `Week runs: ${format(info.start, 'EEE d MMM yyyy')} to ${format(info.end, 'EEE d MMM yyyy')}`,
+        `Week runs: ${formatDate(info.start, 'EEE d MMM yyyy')} to ${formatDate(info.end, 'EEE d MMM yyyy')}`,
         `US week number: ${info.usWeek}`,
         `Day of year: ${info.dayOfYear} · Quarter: Q${info.quarter}`,
         ].join('\n')
@@ -109,7 +109,7 @@ export default function WeekNumberCalculator() {
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             {todayDate
-              ? `${format(startOfISOWeek(todayDate), 'EEE d MMM')} to ${format(endOfISOWeek(todayDate), 'EEE d MMM yyyy')} · ${zone}`
+              ? `${formatDate(startOfISOWeek(todayDate), 'EEE d MMM')} to ${formatDate(endOfISOWeek(todayDate), 'EEE d MMM yyyy')} · ${zone}`
               : null}
           </p>
         </div>
@@ -149,8 +149,8 @@ export default function WeekNumberCalculator() {
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {format(date, 'EEEE, d MMMM yyyy')} falls in the week of{' '}
-                  {format(info.start, 'EEE d MMM')} to {format(info.end, 'EEE d MMM yyyy')}.
+                  {formatDate(date, 'EEEE, d MMMM yyyy')} falls in the week of{' '}
+                  {formatDate(info.start, 'EEE d MMM')} to {formatDate(info.end, 'EEE d MMM yyyy')}.
                 </p>
                 {info.differsFromCalendarYear ? (
                   <p className="mt-2 flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-sm text-foreground">
@@ -166,7 +166,7 @@ export default function WeekNumberCalculator() {
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <ResultStat label="US week number" value={String(info.usWeek)} hint="Sunday start, week 1 holds 1 Jan" />
-                <MiniStat label="Day of year" value={info.dayOfYear} hint={`of ${format(date, 'yyyy')}`} />
+                <MiniStat label="Day of year" value={info.dayOfYear} hint={`of ${formatDate(date, 'yyyy')}`} />
                 <MiniStat label="Quarter" value={`Q${info.quarter}`} />
                 <MiniStat label="Weeks in ISO year" value={info.weeksInIsoYear} hint={`${info.isoYear} has ${info.weeksInIsoYear} ISO weeks`} />
               </div>
@@ -214,14 +214,14 @@ export default function WeekNumberCalculator() {
                   Week {lookupWeek} of {lookupYear}
                 </div>
                 <div className="mt-1 text-2xl font-bold text-foreground sm:text-3xl">
-                  {format(lookup.start, 'd MMM')} to {format(lookup.end, 'd MMM yyyy')}
+                  {formatDate(lookup.start, 'd MMM')} to {formatDate(lookup.end, 'd MMM yyyy')}
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Monday {format(lookup.start, 'd MMMM yyyy')} to Sunday {format(lookup.end, 'd MMMM yyyy')}
+                  Monday {formatDate(lookup.start, 'd MMMM yyyy')} to Sunday {formatDate(lookup.end, 'd MMMM yyyy')}
                 </p>
                 <div className="mt-4">
                   <CopyButton
-                    value={`${lookupYear}-W${String(lookupWeek).padStart(2, '0')}: ${format(lookup.start, 'EEE d MMM yyyy')} to ${format(lookup.end, 'EEE d MMM yyyy')}`}
+                    value={`${lookupYear}-W${String(lookupWeek).padStart(2, '0')}: ${formatDate(lookup.start, 'EEE d MMM yyyy')} to ${formatDate(lookup.end, 'EEE d MMM yyyy')}`}
                     label="Copy range"
                   />
                 </div>
@@ -239,9 +239,9 @@ export default function WeekNumberCalculator() {
                   <tbody className="divide-y divide-border">
                     {lookup.days.map((d) => (
                       <tr key={d.toISOString()}>
-                        <td className="px-3 py-2">{format(d, 'EEEE')}</td>
-                        <td className="px-3 py-2">{format(d, 'd MMMM yyyy')}</td>
-                        <td className="px-3 py-2 tabular-nums text-muted-foreground">{format(d, 'yyyy-MM-dd')}</td>
+                        <td className="px-3 py-2">{formatDate(d, 'EEEE')}</td>
+                        <td className="px-3 py-2">{formatDate(d, 'd MMMM yyyy')}</td>
+                        <td className="px-3 py-2 tabular-nums text-muted-foreground">{formatDate(d, 'yyyy-MM-dd')}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -291,8 +291,8 @@ export default function WeekNumberCalculator() {
                             W{String(w.week).padStart(2, '0')}
                             {isNow ? <span className="ms-2 text-xs">current</span> : null}
                           </td>
-                          <td className="px-3 py-1.5 tabular-nums">{format(w.start, 'd MMM yyyy')}</td>
-                          <td className="px-3 py-1.5 tabular-nums">{format(w.end, 'd MMM yyyy')}</td>
+                          <td className="px-3 py-1.5 tabular-nums">{formatDate(w.start, 'd MMM yyyy')}</td>
+                          <td className="px-3 py-1.5 tabular-nums">{formatDate(w.end, 'd MMM yyyy')}</td>
                         </tr>
                       )
                     })}
@@ -303,7 +303,7 @@ export default function WeekNumberCalculator() {
                 value={[
                   `ISO weeks of ${yearForTable}`,
                   ...weekTable.map(
-                    (w) => `W${String(w.week).padStart(2, '0')}  ${format(w.start, 'yyyy-MM-dd')} → ${format(w.end, 'yyyy-MM-dd')}`,
+                    (w) => `W${String(w.week).padStart(2, '0')}  ${formatDate(w.start, 'yyyy-MM-dd')} → ${formatDate(w.end, 'yyyy-MM-dd')}`,
                   ),
                 ].join('\n')}
                 label="Copy the whole year"

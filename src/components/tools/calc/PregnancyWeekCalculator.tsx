@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { format, isValid, parseISO } from 'date-fns'
+import { isValid, parseISO } from 'date-fns'
+import { formatDate } from '@/lib/dates'
 import { Timeline } from '@/components/viz'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -14,7 +15,7 @@ import { countOf } from '@/lib/i18n/count'
 type Mode = 'lmp' | 'due'
 
 const TRIMESTER = ['first', 'second', 'third'] as const
-const TRIMESTER_WEEKS = ['weeks 0 to 13', 'weeks 14 to 27', 'weeks 28 to 40'] as const
+const TRIMESTER_WEEKS = ['Weeks 0 to 13', 'Weeks 14 to 27', 'Weeks 28 to 40'] as const
 
 /** Milestones in weeks from the start of the last period: [from, to] (to inclusive). */
 const MILESTONES = [
@@ -26,9 +27,9 @@ const MILESTONES = [
   { from: 40, to: 40, label: 'Due date' },
 ] as const
 
-const iso = (d: Date) => format(d, 'yyyy-MM-dd')
-const long = (d: Date) => format(d, 'EEE d MMM yyyy')
-const short = (d: Date) => format(d, 'd MMM yyyy')
+const iso = (d: Date) => formatDate(d, 'yyyy-MM-dd')
+const long = (d: Date) => formatDate(d, 'EEE d MMM yyyy')
+const short = (d: Date) => formatDate(d, 'd MMM yyyy')
 
 function parseDate(s: string): Date | null {
   if (!s) return null
@@ -129,7 +130,7 @@ export default function PregnancyWeekCalculator() {
         detail:
           m.from === m.to
             ? short(addDays(start, m.from * 7))
-            : `Weeks ${m.from} to ${m.to}: ${format(addDays(start, m.from * 7), 'd MMM')} to ${short(addDays(start, m.to * 7 + 6))}`,
+            : `Weeks ${m.from} to ${m.to}: ${formatDate(addDays(start, m.from * 7), 'd MMM')} to ${short(addDays(start, m.to * 7 + 6))}`,
       }))
     : []
   const next = g ? MILESTONES.find((m) => m.from * 7 > g.days) : undefined
@@ -232,7 +233,7 @@ export default function PregnancyWeekCalculator() {
               <Stats
                 items={[
                   { label: 'Trimester', value: `${g.trimester}`, hint: TRIMESTER_WEEKS[g.trimester - 1] },
-                  { label: 'Due date', value: short(g.due), hint: format(g.due, 'EEEE') },
+                  { label: 'Due date', value: short(g.due), hint: formatDate(g.due, 'EEEE') },
                   g.daysLeft >= 0
                     ? { label: 'Days to go', value: num(g.daysLeft), hint: weeksDays(g.daysLeft) }
                     : { label: 'Days past the due date', value: num(-g.daysLeft) },

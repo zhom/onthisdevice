@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { addDays, addMonths, addWeeks, addYears, format, getDayOfYear, getISOWeek } from 'date-fns'
+import { addDays, addMonths, addWeeks, addYears, getDayOfYear, getISOWeek } from 'date-fns'
 import { CalendarPlus } from 'lucide-react'
+import { formatDate } from '@/lib/dates'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -92,9 +93,9 @@ export default function DateCalculator() {
         endDate,
         calendarDays: endNum - startNum,
         steps: [
-          `Start: ${format(start, 'EEEE, d MMMM yyyy')}`,
+          `Start: ${formatDate(start, 'EEEE, d MMMM yyyy')}`,
           `${direction === 'add' ? 'Skip forward' : 'Skip back'} ${countOf(Math.abs(n), 'working day', 'working days')}, ignoring Saturdays and Sundays`,
-          `Result: ${format(endDate, 'EEEE, d MMMM yyyy')} (${countOf(Math.abs(endNum - startNum), 'calendar day', 'calendar days')} away)`,
+          `Result: ${formatDate(endDate, 'EEEE, d MMMM yyyy')} (${countOf(Math.abs(endNum - startNum), 'calendar day', 'calendar days')} away)`,
         ],
         weekendsSkipped: span.weekendDays,
         startNum,
@@ -108,23 +109,23 @@ export default function DateCalculator() {
     const d = toInt(days)
     if (outOfRange(startDate, sign, y, mo, w, d)) return null
 
-    const steps: string[] = [`Start: ${format(start, 'EEEE, d MMMM yyyy')}`]
+    const steps: string[] = [`Start: ${formatDate(start, 'EEEE, d MMMM yyyy')}`]
     let cursor = start
     if (y !== 0) {
       cursor = addYears(cursor, sign * y)
-      steps.push(`${sign * y >= 0 ? '+' : '−'}${countOf(Math.abs(y), 'year', 'years')} → ${format(cursor, 'd MMM yyyy')}`)
+      steps.push(`${sign * y >= 0 ? '+' : '−'}${countOf(Math.abs(y), 'year', 'years')} → ${formatDate(cursor, 'd MMM yyyy')}`)
     }
     if (mo !== 0) {
       cursor = addMonths(cursor, sign * mo)
-      steps.push(`${sign * mo >= 0 ? '+' : '−'}${countOf(Math.abs(mo), 'month', 'months')} → ${format(cursor, 'd MMM yyyy')}`)
+      steps.push(`${sign * mo >= 0 ? '+' : '−'}${countOf(Math.abs(mo), 'month', 'months')} → ${formatDate(cursor, 'd MMM yyyy')}`)
     }
     if (w !== 0) {
       cursor = addWeeks(cursor, sign * w)
-      steps.push(`${sign * w >= 0 ? '+' : '−'}${countOf(Math.abs(w), 'week', 'weeks')} → ${format(cursor, 'd MMM yyyy')}`)
+      steps.push(`${sign * w >= 0 ? '+' : '−'}${countOf(Math.abs(w), 'week', 'weeks')} → ${formatDate(cursor, 'd MMM yyyy')}`)
     }
     if (d !== 0) {
       cursor = addDays(cursor, sign * d)
-      steps.push(`${sign * d >= 0 ? '+' : '−'}${countOf(Math.abs(d), 'day', 'days')} → ${format(cursor, 'd MMM yyyy')}`)
+      steps.push(`${sign * d >= 0 ? '+' : '−'}${countOf(Math.abs(d), 'day', 'days')} → ${formatDate(cursor, 'd MMM yyyy')}`)
     }
 
     const endNum = toDayNumber({
@@ -151,8 +152,8 @@ export default function DateCalculator() {
     return [
       ...result.steps,
       '',
-      `Result: ${format(result.endDate, 'EEEE, d MMMM yyyy')}`,
-      `ISO date: ${format(result.endDate, 'yyyy-MM-dd')}`,
+      `Result: ${formatDate(result.endDate, 'EEEE, d MMMM yyyy')}`,
+      `ISO date: ${formatDate(result.endDate, 'yyyy-MM-dd')}`,
       `${Math.abs(result.calendarDays)} calendar days from the start date`,
     ].join('\n')
   }, [result])
@@ -256,10 +257,10 @@ export default function DateCalculator() {
           <div className="rounded-xl bg-card p-5 sm:p-6">
             <div className="text-sm font-medium text-muted-foreground">Resulting date</div>
             <div className="mt-1 text-3xl font-bold text-foreground sm:text-4xl">
-              {format(result.endDate, 'EEEE, d MMMM yyyy')}
+              {formatDate(result.endDate, 'EEEE, d MMMM yyyy')}
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              {format(result.endDate, 'yyyy-MM-dd')} ·{' '}
+              {formatDate(result.endDate, 'yyyy-MM-dd')} ·{' '}
               {Math.abs(result.calendarDays) === 0
                 ? 'the same day'
                 : `${countOf(Math.abs(result.calendarDays), 'calendar day', 'calendar days')} ${result.calendarDays >= 0 ? 'later' : 'earlier'}`}
@@ -271,8 +272,8 @@ export default function DateCalculator() {
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <ResultStat label="Day of week" value={WEEKDAY_LABELS[weekdayOfDayNumber(result.endNum)] ?? ''} emphasis />
-            <MiniStat label="ISO 8601" value={format(result.endDate, 'yyyy-MM-dd')} />
-            <MiniStat label="US format" value={format(result.endDate, 'MM/dd/yyyy')} />
+            <MiniStat label="ISO 8601" value={formatDate(result.endDate, 'yyyy-MM-dd')} />
+            <MiniStat label="US format" value={formatDate(result.endDate, 'MM/dd/yyyy')} />
             <MiniStat
               label="Day of year"
               value={getDayOfYear(result.endDate)}

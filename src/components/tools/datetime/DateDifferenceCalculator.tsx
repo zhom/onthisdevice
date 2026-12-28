@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { differenceInCalendarDays, format } from 'date-fns'
+import { differenceInCalendarDays } from 'date-fns'
 import { ArrowLeftRight, CalendarRange } from 'lucide-react'
+import { formatDate } from '@/lib/dates'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -110,8 +111,8 @@ export default function DateDifferenceCalculator() {
       minutes,
       seconds,
       timeError,
-      fromLabel: format(fromDate, 'EEEE, d MMMM yyyy'),
-      toLabel: format(toDate, 'EEEE, d MMMM yyyy'),
+      fromLabel: formatDate(fromDate, 'EEEE, d MMMM yyyy'),
+      toLabel: formatDate(toDate, 'EEEE, d MMMM yyyy'),
       fromWeekday: WEEKDAY_LABELS[weekdayOfDayNumber(fromNum)] ?? '',
       toWeekday: WEEKDAY_LABELS[weekdayOfDayNumber(toNum)] ?? '',
       calendarDaysCheck: differenceInCalendarDays(toDate, fromDate),

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { format, formatDistanceToNowStrict } from 'date-fns'
 import { CheckCircle2, Eye, EyeOff, KeyRound, ShieldAlert, ShieldCheck, XCircle } from 'lucide-react'
+import { formatDate, relativeTime } from '@/lib/dates'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -97,8 +97,8 @@ function humanTime(seconds: number): { absolute: string; relative: string } {
   const date = new Date(seconds * 1000)
   if (Number.isNaN(date.getTime())) return { absolute: 'Invalid date', relative: '' }
   return {
-    absolute: format(date, "d MMM yyyy, HH:mm:ss 'UTC'XXX"),
-    relative: formatDistanceToNowStrict(date, { addSuffix: true }),
+    absolute: formatDate(date, "d MMM yyyy, HH:mm:ss 'UTC'XXX"),
+    relative: relativeTime(date),
   }
 }
 
@@ -151,18 +151,18 @@ export default function JwtDecoder() {
     const nbf = typeof jwt.payload.nbf === 'number' ? jwt.payload.nbf : null
     const nowSeconds = now / 1000
     if (exp !== null && nowSeconds >= exp) {
-      return { kind: 'expired' as const, label: `Expired ${formatDistanceToNowStrict(new Date(exp * 1000), { addSuffix: true })}` }
+      return { kind: 'expired' as const, label: `Expired ${relativeTime(new Date(exp * 1000))}` }
     }
     if (nbf !== null && nowSeconds < nbf) {
       return {
         kind: 'early' as const,
-        label: `Not valid until ${formatDistanceToNowStrict(new Date(nbf * 1000), { addSuffix: true })}`,
+        label: `Not valid until ${relativeTime(new Date(nbf * 1000))}`,
       }
     }
     if (exp !== null) {
       return {
         kind: 'active' as const,
-        label: `Expires ${formatDistanceToNowStrict(new Date(exp * 1000), { addSuffix: true })}`,
+        label: `Expires ${relativeTime(new Date(exp * 1000))}`,
       }
     }
     return { kind: 'noexp' as const, label: 'No expiry claim: this token does not expire' }

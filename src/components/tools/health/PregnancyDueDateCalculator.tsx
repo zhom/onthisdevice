@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { TriangleAlert } from 'lucide-react'
-import { addDays, differenceInCalendarDays, format, isValid, parseISO, startOfDay } from 'date-fns'
+import { addDays, differenceInCalendarDays, isValid, parseISO, startOfDay } from 'date-fns'
+import { formatDate } from '@/lib/dates'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { ResultStat } from '@/components/shared/ResultStat'
 import { CopyButton } from '@/components/shared/CopyButton'
@@ -99,7 +100,7 @@ export default function PregnancyDueDateCalculator() {
 }
 
 function DueDateCalculator({ today }: { today: Date }) {
-  const iso = (d: Date) => format(d, 'yyyy-MM-dd')
+  const iso = (d: Date) => formatDate(d, 'yyyy-MM-dd')
 
   const [method, setMethod] = useState<Method>('lmp')
   const [lmp, setLmp] = useState(() => iso(addDays(today, -70)))
@@ -140,8 +141,8 @@ function DueDateCalculator({ today }: { today: Date }) {
           { label: "Naegele's rule", expr: 'due date = first day of last period + 280 days' },
           {
             label: 'Cycle adjustment',
-            expr: `${format(d, 'd MMM yyyy')} + 280 days ${adjust >= 0 ? '+' : '−'} ${countOf(Math.abs(adjust), 'day', 'days')} (cycle ${cycle} vs 28)`,
-            result: format(due, 'd MMM yyyy'),
+            expr: `${formatDate(d, 'd MMM yyyy')} + 280 days ${adjust >= 0 ? '+' : '−'} ${countOf(Math.abs(adjust), 'day', 'days')} (cycle ${cycle} vs 28)`,
+            result: formatDate(due, 'd MMM yyyy'),
           },
         ],
       }
@@ -156,7 +157,7 @@ function DueDateCalculator({ today }: { today: Date }) {
         error: null,
         working: [
           { label: 'From conception', expr: 'due date = conception date + 266 days (38 weeks)' },
-          { expr: `${format(d, 'd MMM yyyy')} + 266 days`, result: format(due, 'd MMM yyyy') },
+          { expr: `${formatDate(d, 'd MMM yyyy')} + 266 days`, result: formatDate(due, 'd MMM yyyy') },
         ],
       }
     }
@@ -173,8 +174,8 @@ function DueDateCalculator({ today }: { today: Date }) {
         working: [
           { label: 'IVF transfer', expr: 'due date = transfer date + 280 − 14 − embryo age in days' },
           {
-            expr: `${format(d, 'd MMM yyyy')} + 280 − 14 − ${age} = + ${offset} days`,
-            result: format(due, 'd MMM yyyy'),
+            expr: `${formatDate(d, 'd MMM yyyy')} + 280 − 14 − ${age} = + ${offset} days`,
+            result: formatDate(due, 'd MMM yyyy'),
           },
         ],
       }
@@ -197,8 +198,8 @@ function DueDateCalculator({ today }: { today: Date }) {
       working: [
         { label: 'From a dating scan', expr: 'due date = scan date + (280 − gestational age in days at the scan)' },
         {
-          expr: `${format(d, 'd MMM yyyy')} + (280 − ${gaAtScan}) = + ${GESTATION_DAYS - gaAtScan} days`,
-          result: format(due, 'd MMM yyyy'),
+          expr: `${formatDate(d, 'd MMM yyyy')} + (280 − ${gaAtScan}) = + ${GESTATION_DAYS - gaAtScan} days`,
+          result: formatDate(due, 'd MMM yyyy'),
         },
       ],
     }
@@ -214,14 +215,14 @@ function DueDateCalculator({ today }: { today: Date }) {
   const summary =
     edd && startDay
       ? [
-          `Estimated due date: ${format(edd, 'EEEE d MMMM yyyy')}`,
+          `Estimated due date: ${formatDate(edd, 'EEEE d MMMM yyyy')}`,
           `Gestational age today: ${weeksDays(gaDays)} (${countOf(gaDays, 'day', 'days')})`,
           `Trimester: ${trimester}`,
           `Days to go: ${daysToGo}`,
-          conceptionEstimate ? `Estimated conception: around ${format(conceptionEstimate, 'd MMMM yyyy')}` : '',
+          conceptionEstimate ? `Estimated conception: around ${formatDate(conceptionEstimate, 'd MMMM yyyy')}` : '',
           '',
           'Key dates:',
-          ...MILESTONES.map((ms) => `  ${ms.label}: ${format(addDays(startDay, ms.day), 'd MMM yyyy')}`),
+          ...MILESTONES.map((ms) => `  ${ms.label}: ${formatDate(addDays(startDay, ms.day), 'd MMM yyyy')}`),
           '',
           'Calculated at onthisdevice.com/pregnancy-due-date-calculator',
         ]
@@ -365,8 +366,8 @@ function DueDateCalculator({ today }: { today: Date }) {
                 <StatGrid cols={3}>
                   <ResultStat
                     label="Estimated due date"
-                    value={format(edd, 'd MMM yyyy')}
-                    hint={format(edd, 'EEEE')}
+                    value={formatDate(edd, 'd MMM yyyy')}
+                    hint={formatDate(edd, 'EEEE')}
                     emphasis
                   />
                   <ResultStat
@@ -392,12 +393,12 @@ function DueDateCalculator({ today }: { today: Date }) {
                   />
                   <ResultStat
                     label="Estimated conception"
-                    value={conceptionEstimate ? format(conceptionEstimate, 'd MMM yyyy') : '–'}
+                    value={conceptionEstimate ? formatDate(conceptionEstimate, 'd MMM yyyy') : '–'}
                     hint="about two weeks after the start of the last cycle"
                   />
                   <ResultStat
                     label="Full term window"
-                    value={`${format(addDays(startDay, 273), 'd MMM')} – ${format(addDays(startDay, 286), 'd MMM')}`}
+                    value={`${formatDate(addDays(startDay, 273), 'd MMM')} – ${formatDate(addDays(startDay, 286), 'd MMM')}`}
                     hint="39+0 to 40+6 weeks"
                   />
                 </StatGrid>
@@ -470,7 +471,7 @@ function DueDateCalculator({ today }: { today: Date }) {
                             </span>
                           </th>
                           <td className="py-2 pe-3 whitespace-nowrap tabular-nums">
-                            {format(d, 'd MMM yyyy')}
+                            {formatDate(d, 'd MMM yyyy')}
                           </td>
                           <td className="py-2">{ms.note}</td>
                         </tr>
@@ -486,7 +487,7 @@ function DueDateCalculator({ today }: { today: Date }) {
                 ...working,
                 {
                   label: 'Gestational age',
-                  expr: `${format(today, 'd MMM yyyy')} − ${format(startDay, 'd MMM yyyy')} = ${countOf(gaDays, 'day', 'days')}`,
+                  expr: `${formatDate(today, 'd MMM yyyy')} − ${formatDate(startDay, 'd MMM yyyy')} = ${countOf(gaDays, 'day', 'days')}`,
                   result: weeksDays(gaDays),
                 },
               ]}
@@ -498,12 +499,12 @@ function DueDateCalculator({ today }: { today: Date }) {
                 <strong>
                   You are {weeksDays(gaDays)} pregnant, in the{' '}
                   {trimester === 1 ? 'first' : trimester === 2 ? 'second' : 'third'} trimester, with
-                  an estimated due date of {format(edd, 'EEEE d MMMM yyyy')}.
+                  an estimated due date of {formatDate(edd, 'EEEE d MMMM yyyy')}.
                 </strong>
               </p>
               <p>
-                Most babies arrive between 37 and 42 weeks: {format(addDays(startDay, 259), 'd MMM')} to{' '}
-                {format(addDays(startDay, 294), 'd MMM')} for you.
+                Most babies arrive between 37 and 42 weeks: {formatDate(addDays(startDay, 259), 'd MMM')} to{' '}
+                {formatDate(addDays(startDay, 294), 'd MMM')} for you.
               </p>
               <p>
                 If you had an early scan, use the ultrasound option. It is more accurate than a remembered period date.

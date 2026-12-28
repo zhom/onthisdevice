@@ -1,9 +1,10 @@
+import { formatDate } from '@/lib/dates'
 /**
  * EXIF / IPTC / XMP reading and presentation helpers, shared by
  * `remove-exif-data` and `image-metadata-viewer`. Parsing is done by `exifr`,
  * entirely in the browser.
  */
-import { format as formatDate, isValid as isValidDate } from 'date-fns'
+import { isValid as isValidDate } from 'date-fns'
 
 export interface MetaField {
   key: string
