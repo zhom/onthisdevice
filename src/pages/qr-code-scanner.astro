@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import CodeScanner from '@/components/tools/files/codes/CodeScanner.tsx'
+---
+
+<ToolLayout slug="qr-code-scanner">
+  <CodeScanner variant="qr" client:load />
+  <Fragment slot="explainer">
+    <h2>How to scan a QR code on a computer</h2>
+    <p>
+      Take a screenshot of the code and paste it into the page, or drop an image file. To scan a printed code, start the camera
+      and hold the code in front of it. One picture can hold up to 64 codes, and each one gets a number in the preview.
+    </p>
+    <h2>What happens to a link</h2>
+    <p>
+      The page shows the site name and the full address first. A link opens only when you press the button, in a new tab. The
+      page points out addresses without encryption, link shorteners, bare IP numbers, user names that hide the real site, and
+      domains with letters that look like others. It does not check the site itself, so read the domain name before you open a
+      code from a parking meter, a poster or an email.
+    </p>
+    <h2>When a code does not read</h2>
+    <ul>
+      <li>The white edge around the code is missing. Leave a margin when you crop.</li>
+      <li>The picture is blurred or has glare. Move the camera back a little and tilt the page away from the lamp.</li>
+      <li>A logo or a sticker covers too much. A QR code can lose 7% to 30% of its area, depending on how it was made.</li>
+      <li>The photo is an HEIC file and the browser cannot open it. Convert it with <a href="/heic-to-jpg">HEIC to JPG</a>.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

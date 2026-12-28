@@ -1,0 +1,40 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import CodeScanner from '@/components/tools/files/codes/CodeScanner.tsx'
+---
+
+<ToolLayout slug="barcode-scanner">
+  <CodeScanner variant="barcode" client:load />
+  <Fragment slot="explainer">
+    <h2>Which barcodes it reads</h2>
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th scope="col">Where you see it</th><th scope="col">Formats</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Products in shops</td><td>EAN-13, EAN-8, UPC-A, UPC-E, GS1 DataBar</td></tr>
+          <tr><td>Books and magazines</td><td>EAN-13 that starts with 978, 979 or 977</td></tr>
+          <tr><td>Parcels and stock labels</td><td>Code 128, Code 39, Code 93, Interleaved 2 of 5, ITF-14, Codabar, MaxiCode</td></tr>
+          <tr><td>Tickets, ID cards and boarding passes</td><td>PDF417, Aztec, QR code</td></tr>
+          <tr><td>Medicine and small parts</td><td>Data Matrix, Code 32, PZN</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Scan many items in one go</h2>
+    <p>
+      Start the camera and turn on <strong>Keep scanning</strong>. Each new code goes to the list once, and the list downloads
+      as a CSV file with the format and the text of every code.
+    </p>
+    <h2>What a product barcode does not say</h2>
+    <p>
+      An EAN or UPC barcode holds a number. The product name and the price are in the shop's own database, so no scanner can
+      read them from the bars. The first digits show which GS1 office gave out the number, which can differ from the country
+      where the product was made.
+    </p>
+    <p>
+      A laptop camera often cannot focus closer than about 15 cm. If a small barcode stays blurred, take a photo with a phone
+      and drop the file here.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -68,6 +68,17 @@ Licence:       LGPL-3.0, full text in /licenses/libheif-LGPL-3.0.txt. The site l
                same version.
 
 
+ZXing-C++ (QR code and barcode reader)
+--------------------------------------
+
+Files served:  the WebAssembly build of the ZXing-C++ reader (zxing_reader.wasm, 959 KB), a
+               separate file under /_astro/ that only the QR code and barcode scanners load
+Source package: zxing-wasm 3.1.9 (https://github.com/Sec-ant/zxing-wasm), MIT, a build of
+               ZXing-C++ (https://github.com/zxing-cpp/zxing-cpp)
+Licence:       ZXing-C++ is Apache-2.0, full text in /licenses/zxing-cpp-Apache-2.0.txt. The
+               site serves the package's build unchanged.
+
+
 3. Data tables embedded in the site
 -----------------------------------
 
