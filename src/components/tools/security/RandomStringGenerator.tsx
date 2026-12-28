@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Download, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -35,38 +36,38 @@ const PRESETS: Preset[] = [
     id: 'alphanumeric',
     label: 'Alphanumeric (A–Z a–z 0–9)',
     chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',
-    note: 'The safe default: survives URLs, filenames, shell arguments and spreadsheets untouched.',
+    note: 'Works in URLs, file names, shell arguments and spreadsheets.',
   },
   {
     id: 'lower-alnum',
     label: 'Lowercase alphanumeric (a–z 0–9)',
     chars: 'abcdefghijklmnopqrstuvwxyz0123456789',
-    note: 'Case-insensitive systems: DNS labels, some databases, coupon codes read over the phone.',
+    note: 'For DNS names, some databases and codes that people read aloud.',
   },
   {
     id: 'upper-alnum',
     label: 'Uppercase alphanumeric (A–Z 0–9)',
     chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
-    note: 'License keys and vouchers, where uppercase is easier to transcribe.',
+    note: 'For license keys and vouchers.',
   },
-  { id: 'letters', label: 'Letters only (A–Z a–z)', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', note: 'When digits would be mistaken for a quantity or an ID.' },
-  { id: 'digits', label: 'Digits (0–9)', chars: '0123456789', note: 'Numeric codes. Ten symbols is only 3.32 bits per character, so use plenty of them.' },
-  { id: 'hex-lower', label: 'Hex lowercase (0–9 a–f)', chars: '0123456789abcdef', note: 'Matches the output of hashing tools and most config formats. Four bits per character.' },
-  { id: 'hex-upper', label: 'Hex uppercase (0–9 A–F)', chars: '0123456789ABCDEF', note: 'Same as hex lowercase, in the style used by Windows tooling and MAC addresses.' },
+  { id: 'letters', label: 'Letters only (A–Z a–z)', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', note: 'For IDs that must not look like a number.' },
+  { id: 'digits', label: 'Digits (0–9)', chars: '0123456789', note: 'For numeric codes. Only 3.32 bits per character, so make them long.' },
+  { id: 'hex-lower', label: 'Hex lowercase (0–9 a–f)', chars: '0123456789abcdef', note: 'The format of hashes and many config files. 4 bits per character.' },
+  { id: 'hex-upper', label: 'Hex uppercase (0–9 A–F)', chars: '0123456789ABCDEF', note: 'The style of Windows tools and MAC addresses. 4 bits per character.' },
   {
     id: 'base64url',
     label: 'Base64URL (A–Z a–z 0–9 - _)',
     chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',
-    note: 'RFC 4648 §5 alphabet: exactly 6 bits per character and safe inside a URL path or query.',
+    note: '6 bits per character, safe in a URL path or query.',
   },
   {
     id: 'strong',
     label: 'Full printable ASCII (94 characters)',
     chars:
       'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~',
-    note: 'Maximum density at 6.55 bits per character. Expect to quote it when used in shell scripts.',
+    note: '6.55 bits per character. Put it in quotes in shell scripts.',
   },
-  { id: 'custom', label: 'Custom character set', chars: '', note: 'Type the exact alphabet you need. Duplicate characters are collapsed so the entropy stays honest.' },
+  { id: 'custom', label: 'Custom character set', chars: '', note: 'Type the characters to use. Duplicates are removed.' },
 ]
 
 const AMBIGUOUS = 'iIlL1|oO0'
@@ -113,7 +114,7 @@ export default function RandomStringGenerator() {
       return 'The character set is empty. Add some characters, or turn off “Exclude ambiguous characters”.'
     }
     if (charset.length === 1) {
-      return 'A single-character alphabet produces the same string every time. Add at least one more character.'
+      return 'With one character, every string is the same. Add at least one more.'
     }
     return null
   }, [charset.length])
@@ -157,10 +158,9 @@ export default function RandomStringGenerator() {
   return (
     <div className="flex flex-col gap-6">
       <PrivacyNotice>
-        Strings are generated on your device. Every character comes from{' '}
-        <code className="font-mono text-[0.85em]">crypto.getRandomValues</code> with rejection
-        sampling, so each symbol in your alphabet is equally likely. There is no modulo bias and no{' '}
-        <code className="font-mono text-[0.85em]">Math.random</code> in this page.
+        Every character comes from{' '}
+        <code className="font-mono text-[0.85em]">crypto.getRandomValues</code> , and each one in your set is equally likely. The tool does not use{' '}
+        <code className="font-mono text-[0.85em]">Math.random</code> .
       </PrivacyNotice>
 
       <ToolPanel title="Options">
@@ -187,7 +187,7 @@ export default function RandomStringGenerator() {
           <Field
             label="Your characters"
             htmlFor="custom-charset"
-            hint="Every distinct character becomes one symbol in the alphabet. Order does not matter."
+            hint="The order does not matter."
           >
             <Input
               id="custom-charset"
@@ -204,7 +204,7 @@ export default function RandomStringGenerator() {
 
         <div className="rounded-lg bg-muted px-3 py-2">
           <p className="text-xs font-medium text-muted-foreground">
-            Effective alphabet: {charset.length} characters
+            {countOf(charset.length, 'different character', 'different characters')}
           </p>
           <code className="mt-1 block font-mono text-xs break-all text-foreground">
             {charset || '–'}
@@ -255,7 +255,7 @@ export default function RandomStringGenerator() {
               className="tabular-nums"
             />
           </Field>
-          <Field label="Prefix" htmlFor="string-prefix" hint="Added before, not random.">
+          <Field label="Prefix" htmlFor="string-prefix" hint="Fixed text at the start.">
             <Input
               id="string-prefix"
               value={prefix}
@@ -266,7 +266,7 @@ export default function RandomStringGenerator() {
               spellCheck={false}
             />
           </Field>
-          <Field label="Suffix" htmlFor="string-suffix" hint="Added after, not random.">
+          <Field label="Suffix" htmlFor="string-suffix" hint="Fixed text at the end.">
             <Input
               id="string-suffix"
               value={suffix}
@@ -282,13 +282,13 @@ export default function RandomStringGenerator() {
         <div className="grid gap-2">
           <ToggleRow
             label="Exclude ambiguous characters"
-            description={`Drops ${AMBIGUOUS.split('').join(' ')} so the string can be read off a screen or dictated without mistakes. It shrinks the alphabet, so the entropy figure updates too.`}
+            description={`Leaves out ${AMBIGUOUS.split('').join(' ')}, which are easy to misread.`}
             checked={noAmbiguous}
             onCheckedChange={setNoAmbiguous}
           />
           <ToggleRow
-            label="No duplicates in the batch"
-            description="Discards a string if it repeats one already generated. Only matters for short strings over a small alphabet."
+            label="No duplicates"
+            description="Matters only for short strings from few characters."
             checked={uniqueOnly}
             onCheckedChange={setUniqueOnly}
           />
@@ -299,7 +299,7 @@ export default function RandomStringGenerator() {
         <ErrorNote title="Nothing to generate from" message={error} />
       ) : (
         <ToolPanel
-          title={values.length === 1 ? 'Your random string' : `${values.length} random strings`}
+          title={values.length === 1 ? 'Your random string' : `${countOf(values.length, 'random string', 'random strings')}`}
           footer={
             <>
               <SecretCopyButton
@@ -333,8 +333,7 @@ export default function RandomStringGenerator() {
 
           {shortfall && (
             <p role="status" className="text-sm text-foreground">
-              Only {values.length} unique strings were possible with this alphabet and length. Make
-              the strings longer, widen the alphabet, or turn off “No duplicates in the batch”.
+              Only {countOf(values.length, 'unique string is', 'unique strings are')} possible with these characters and this length. Make the strings longer, add characters, or turn off “No duplicates”.
             </p>
           )}
 

@@ -40,21 +40,21 @@ interface Props {
 }
 
 const NOTES: Record<HashAlgorithm, string> = {
-  MD5: '128-bit · fast, and broken for anything security-related since 2004',
+  MD5: '128-bit · fast, broken for security since 2004',
   'SHA-1': '160-bit · practical collisions demonstrated in 2017 (SHAttered)',
-  'SHA-256': '256-bit · the current default for signatures and integrity',
+  'SHA-256': '256-bit · the usual default for signatures and integrity',
   'SHA-384': '384-bit · SHA-2 family, a truncated SHA-512',
-  'SHA-512': '512-bit · SHA-2, usually faster than SHA-256 on 64-bit CPUs',
+  'SHA-512': '512-bit · SHA-2, often faster than SHA-256 on 64-bit CPUs',
   CRC32: '32-bit checksum · detects accidental corruption, not tampering',
-  HMAC: 'Keyed authentication code · proves both integrity and origin',
+  HMAC: 'Keyed code · shows that the message is unchanged and from someone with the key',
 }
 
 const BROKEN: Partial<Record<HashAlgorithm, string>> = {
-  MD5: 'MD5 has been broken since 2004: two different files can be made to share a digest in seconds on a laptop. It is still good for detecting accidental corruption (a truncated download, a bad disk), and that is what most published MD5 checksums are for. Never use it for passwords, signatures or deduplicating files an attacker can influence.',
+  MD5: 'MD5 has been broken since 2004: anyone can make two different files with the same digest in seconds. It still finds accidental damage, such as a truncated download. Do not use it for passwords, signatures or untrusted files.',
   'SHA-1':
-    'SHA-1 fell in 2017 when Google and CWI produced two PDFs with the same digest, and a chosen-prefix attack followed in 2020. Git and some legacy protocols still use it for non-adversarial identification. Choose SHA-256 for anything new.',
+    'Google and CWI made two PDFs with the same SHA-1 digest in 2017, and a chosen-prefix attack followed in 2020. Git and some old protocols still use it where nobody attacks. Use SHA-256 for anything new.',
   CRC32:
-    'CRC-32 is a checksum, not a hash: it is trivial to craft a different file with the same value. It is the right tool for spotting a corrupted zip entry or a flipped bit on a wire, and the wrong tool for anything an attacker touches.',
+    'CRC-32 is a checksum and not a hash, because it is easy to make a different file with the same value. Use it to find a corrupted ZIP entry or a transfer error, not to detect tampering.',
 }
 
 const OTHER_ALGORITHMS: SubtleAlgorithm[] = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512']
@@ -66,7 +66,7 @@ const OTHER_ALGORITHMS: SubtleAlgorithm[] = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA
 async function hashBytes(algorithm: HashAlgorithm, bytes: Uint8Array): Promise<string> {
   if (algorithm === 'MD5') return new Md5().update(bytes).hex()
   if (algorithm === 'CRC32') return crc32Hex(crc32Update(bytes))
-  if (algorithm === 'HMAC') throw new Error('HMAC needs a key.')
+  if (algorithm === 'HMAC') throw new Error('HMAC needs a key. Enter one above.')
   return digestHex(algorithm, bytes)
 }
 
@@ -84,7 +84,7 @@ function decodeKey(value: string, format: KeyFormat): Uint8Array {
   try {
     return Uint8Array.from(atob(value.replace(/\s+/g, '')), (char) => char.charCodeAt(0))
   } catch {
-    throw new Error('The key is not valid Base64. Check for stray characters or a missing pad.')
+    throw new Error('The key is not valid Base64. Check for wrong characters or missing padding.')
   }
 }
 
@@ -144,7 +144,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
         if (cancelled) return
         setTextDigest('')
         setTextError(
-          error instanceof Error ? error.message : 'That input could not be hashed.',
+          error instanceof Error ? error.message : 'This input could not be hashed.',
         )
       }
     }
@@ -171,7 +171,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
         } else {
           if (file.size > 1024 * 1024 * 1024) {
             throw new Error(
-              `${file.name} is ${formatBytes(file.size)}. HMAC in WebCrypto has no streaming interface, so the whole file has to sit in memory at once. Beyond about 1 GB the tab runs out of memory.`,
+              `${file.name} is ${formatBytes(file.size)}. For HMAC the whole file must fit in memory, and above about 1 GB the tab can run out. Use a smaller file.`,
             )
           }
           const bytes = new Uint8Array(file.size)
@@ -197,7 +197,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
         setFileError(
           error instanceof Error
             ? error.message
-            : 'That file could not be read. Try re-selecting it.',
+            : 'This file could not be read. Choose it again.',
         )
       } finally {
         setProgress(null)
@@ -240,7 +240,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
           {isHmac ? (
             <ToolPanel
               title="Key"
-              description="The shared secret. Both sides of an HMAC must hold the same key, so nobody without the key can forge the code."
+              description="The shared secret. Only someone with this key can make the code."
             >
               <div className="grid gap-4 sm:grid-cols-[1fr_10rem]">
                 <EncodeField label="Secret key" htmlFor="hmac-key">
@@ -309,8 +309,8 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
             title={isHmac ? 'Message' : 'Input'}
             description={
               isHmac
-                ? 'The exact bytes the sender signed. A single trailing newline changes the code completely, which is the usual cause of a webhook signature mismatch.'
-                : `Hashed with ${heading} as you type. UTF-8 bytes are used, so “café” hashes as six bytes, not five.`
+                ? 'The bytes that the sender signed. An extra newline at the end changes the code and often causes a webhook signature mismatch.'
+                : `Hashed with ${heading}. The text becomes UTF-8 bytes, so “café” has five bytes.`
             }
           >
             <EncodePane
@@ -330,22 +330,22 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
             title="Hash a file"
             description={
               algorithm === 'MD5' || algorithm === 'CRC32'
-                ? 'Streamed in 4 MB slices, so the file size is limited only by your disk. Memory use stays low.'
-                : 'Read in 8 MB slices with live progress. WebCrypto has no streaming SHA, so the file is held in memory while it is digested.'
+                ? 'The file is read in slices, so memory use stays low.'
+                : 'The file is read in slices, so memory use stays low.'
             }
           >
             <FileDropzone
               onFiles={handleFiles}
               icon={Fingerprint}
-              title="Drop a file to hash"
-              hint="Any size, any type. The file stays on your device."
+              title="Drop a file here"
+              hint="Any size and type."
             />
 
             {progress !== null ? (
               <ProgressPanel
                 label={`Hashing with ${heading}…`}
                 value={Math.round(progress * 100)}
-                sublabel="Reading locally in slices"
+                sublabel="Reading the file in slices"
               />
             ) : null}
 
@@ -389,7 +389,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
             <span className="text-sm text-muted-foreground">
               {isHmac
                 ? 'Enter a key and a message to see the authentication code.'
-                : 'The digest appears here as soon as there is something to hash.'}
+                : 'The digest appears here.'}
             </span>
           )}
         </div>
@@ -421,7 +421,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
         <EncodeField
           label="Compare with an expected value"
           htmlFor="expected-hash"
-          hint="Paste the checksum published next to a download. Comparison ignores case and any spaces."
+          hint="Paste the published checksum. Case and spaces are ignored."
         >
           <Input
             id="expected-hash"
@@ -437,8 +437,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
             <CheckCircle2 aria-hidden="true" />
             <AlertTitle>Match</AlertTitle>
             <AlertDescription>
-              The computed digest is identical to the value you pasted. The bytes are exactly what
-              the publisher hashed.
+              The digest is the same as the value you pasted.
             </AlertDescription>
           </Alert>
         ) : null}
@@ -447,8 +446,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
             <XCircle aria-hidden="true" />
             <AlertTitle>No match</AlertTitle>
             <AlertDescription>
-              The values differ. Check that you compared the same algorithm (a SHA-256 digest is 64
-              hex characters, MD5 is 32) and that the download completed.
+              The values differ. Check that you use the same algorithm (SHA-256 has 64 hex characters, MD5 has 32) and that the download is complete.
             </AlertDescription>
           </Alert>
         ) : null}
@@ -457,7 +455,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
       {BROKEN[algorithm] ? (
         <Alert role="note" variant="warning">
           <TriangleAlert aria-hidden="true" />
-          <AlertTitle>Where {algorithm} is and is not appropriate</AlertTitle>
+          <AlertTitle>When to use {algorithm}</AlertTitle>
           <AlertDescription>{BROKEN[algorithm]}</AlertDescription>
         </Alert>
       ) : null}
@@ -465,7 +463,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
       {!isHmac && tab === 'text' && text.length > 0 ? (
         <ToolPanel
           title="The same text in every algorithm"
-          description="Use this when a checksum is published without the name of its function. Match on length first."
+          description="If a checksum does not name its function, find the one with the same length."
         >
           <div className="overflow-x-auto">
             <Table>

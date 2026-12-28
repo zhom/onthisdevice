@@ -137,14 +137,13 @@ export default function PassphraseGenerator() {
   return (
     <div className="flex flex-col gap-6">
       <PrivacyNotice>
-        The 1 024-word list is in the page, and your browser’s{' '}
-        <code className="font-mono text-[0.85em]">crypto.getRandomValues</code> picks the words. The
-        passphrase is not sent, logged or stored.
+        The word list has 1,024 words, and your browser’s{' '}
+        <code className="font-mono text-[0.85em]">crypto.getRandomValues</code> picks from it at random. The page does not save the passphrase.
       </PrivacyNotice>
 
       <ToolPanel
         title="Your passphrase"
-        description="Diceware-style: several unrelated words, chosen uniformly at random, easy to type and remember."
+        description="Random words that are easy to type and remember."
       >
         <SecretOutput
           value={primary}
@@ -175,12 +174,12 @@ export default function PassphraseGenerator() {
 
         <div className="grid gap-3 sm:grid-cols-3">
           <ResultStat label="Entropy" value={`${formatNumber(bits, 1)} bits`} emphasis />
-          <ResultStat label="Word list size" value={formatNumber(PASSPHRASE_WORDS.length, 0)} hint="exactly 2¹⁰ words" />
+          <ResultStat label="Word list size" value={formatNumber(PASSPHRASE_WORDS.length, 0)} hint="2¹⁰ words" />
           <ResultStat label="Bits per word" value={BITS_PER_WORD.toFixed(2)} hint="log2 of the list size" />
         </div>
 
         <Formula
-          caption="Every word is an independent uniform draw, so the bits add up. Capitalization adds no bits, because it is a rule and has no random choice."
+          caption="Every word is an independent random choice, so the bits add up. Capital letters follow a rule and add none."
         >
           {`${BITS_PER_WORD.toFixed(2)} bits/word × ${wordCount} words${extras.length > 0 ? ` + ${extras.join(' + ')}` : ''} = ${bits.toFixed(2)} bits`}
         </Formula>
@@ -189,7 +188,7 @@ export default function PassphraseGenerator() {
       <ToolPanel title="Options">
         <Field
           label={`Words: ${wordCount}`}
-          hint="Four words is the usual minimum; six or more if it protects a password manager, a disk or a backup."
+          hint="Four words is the minimum. Use six or more for a password manager, a disk or a backup."
         >
           <Slider
             min={MIN_WORDS}
@@ -235,13 +234,13 @@ export default function PassphraseGenerator() {
         <div className="grid gap-2">
           <ToggleRow
             label="Add a digit"
-            description={`Appends one random digit to one random word. Worth ${Math.log2(10 * wordCount).toFixed(1)} bits, and satisfies “must contain a number” rules.`}
+            description={`Adds one random digit to one random word. Worth ${Math.log2(10 * wordCount).toFixed(1)} bits, for forms that require a number.`}
             checked={addNumber}
             onCheckedChange={setAddNumber}
           />
           <ToggleRow
             label="Add a symbol"
-            description={`Appends one character from ${SYMBOL_CHARS} to one random word. Worth ${Math.log2(SYMBOL_CHARS.length * wordCount).toFixed(1)} bits.`}
+            description={`Adds one character from ${SYMBOL_CHARS} to one random word. Worth ${Math.log2(SYMBOL_CHARS.length * wordCount).toFixed(1)} bits.`}
             checked={addSymbol}
             onCheckedChange={setAddSymbol}
           />
@@ -286,8 +285,8 @@ export default function PassphraseGenerator() {
       )}
 
       <ToolPanel
-        title="How long would this take to crack?"
-        description="Assumes that the attacker knows the word list, the word count and the separator. This is the correct assumption."
+        title="Time to crack"
+        description="For an attacker who knows the word list, the word count and the separator."
         footer={
           <Button type="button" variant="outline" className="gap-2" onClick={downloadWordlist}>
             <Download className="size-4" aria-hidden="true" />
@@ -297,9 +296,7 @@ export default function PassphraseGenerator() {
       >
         <CrackTimeTable bits={bits} />
         <p className="text-xs text-pretty text-muted-foreground">
-          Kerckhoffs’s principle: the security comes from the randomness of the choice, not from
-          keeping the list secret. That is why the whole list is downloadable: you can verify it
-          has 1 024 entries and that each word therefore carries exactly 10 bits.
+          The strength comes from the random choice, so the word list does not have to be secret. It has 1,024 words, which gives 10 bits for each.
         </p>
       </ToolPanel>
     </div>

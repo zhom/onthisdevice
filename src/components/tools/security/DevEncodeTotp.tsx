@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CheckCircle2, KeyRound, Minus, Plus, RefreshCw, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -28,7 +29,7 @@ interface Props {
 type OtpAlgorithm = Extract<SubtleAlgorithm, 'SHA-1' | 'SHA-256' | 'SHA-512'>
 
 const ALGORITHM_LABEL: Record<OtpAlgorithm, string> = {
-  'SHA-1': 'SHA1 (the universal default)',
+  'SHA-1': 'SHA1 (the usual default)',
   'SHA-256': 'SHA256',
   'SHA-512': 'SHA512',
 }
@@ -163,7 +164,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
         error:
           caught instanceof Error
             ? caught.message
-            : 'That secret is not valid Base32.',
+            : 'This secret is not valid Base32. Use A-Z and 2-7.',
       }
     }
   }, [secret])
@@ -209,7 +210,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
       setError(null)
     } catch (caught) {
       setError(
-        caught instanceof Error ? caught.message : 'The code could not be generated.',
+        caught instanceof Error ? caught.message : 'The code could not be made. Check the secret.',
       )
     }
   }, [keyBytes.bytes, mode, counter, digits, algorithm, period])
@@ -277,14 +278,14 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
             detail:
               look === 0
                 ? `Matches counter ${base}.`
-                : `Matches counter ${base + BigInt(look)}, ${look} step${look === 1 ? '' : 's'} ahead, inside the usual look-ahead window. Resynchronize the server counter to ${base + BigInt(look) + 1n}.`,
+                : `Matches counter ${base + BigInt(look)}, ${countOf(look, 'step', 'steps')} ahead. Set the server counter to ${base + BigInt(look) + 1n}.`,
           })
           return
         }
       }
       setVerdict({
         ok: false,
-        detail: `No match for counters ${base} to ${base + 10n}. Either the secret differs or the token has drifted further than a ten-step window.`,
+        detail: `No match for counters ${base} to ${base + 10n}. The secret is different, or the token is more than ten steps ahead.`,
       })
       return
     }
@@ -298,7 +299,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
           detail:
             offset === 0n
               ? 'Matches the current time step.'
-              : `Matches the ${offset === -1n ? 'previous' : 'next'} time step. Servers normally accept ±1 step to allow for clock skew.`,
+              : `Matches the ${offset === -1n ? 'previous' : 'next'} time step. Servers normally accept it, because clocks differ a little.`,
         })
         return
       }
@@ -306,7 +307,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
     setVerdict({
       ok: false,
       detail:
-        'No match in the current step or the one either side. Check the secret, the digit count, the algorithm and your device clock.',
+        'No match in the current, previous or next step. Check the secret, the digits, the algorithm and your device clock.',
     })
   }, [keyBytes.bytes, candidate, mode, counter, digits, algorithm, period])
 
@@ -318,11 +319,11 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
         title={mode === 'totp' ? 'Live code' : 'Code for this counter'}
         description={
           mode === 'totp'
-            ? 'Calculated again each time step from your device clock. Nothing is stored or sent. Reload the page and it is gone.'
-            : 'HOTP codes advance on an event, not a clock. The counter is yours to move.'
+            ? 'The time comes from your device clock. The page does not save the secret.'
+            : 'An HOTP code changes when the counter changes, not with time.'
         }
       >
-        {seeded && keyBytes.error ? <ErrorNote title="Secret problem" message={keyBytes.error} /> : null}
+        {seeded && keyBytes.error ? <ErrorNote title="Check the secret" message={keyBytes.error} /> : null}
         {error ? <ErrorNote message={error} /> : null}
 
         <div className="flex flex-col items-center gap-3 rounded-lg bg-muted p-6">
@@ -337,7 +338,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
             <div className="w-full max-w-xs space-y-1.5">
               <Progress value={percent} aria-label="Time remaining in this step" />
               <p className="text-center text-sm text-muted-foreground" role="status">
-                Valid for {Math.ceil(remaining)} more second{Math.ceil(remaining) === 1 ? '' : 's'}
+                Valid for {countOf(Math.ceil(remaining), 'more second', 'more seconds')}
               </p>
             </div>
           ) : null}
@@ -353,7 +354,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
             <EncodeField
               label="Counter"
               htmlFor="hotp-counter"
-              hint="An unsigned 64-bit integer. Both sides must agree on it."
+              hint="A whole number that your device and the server share."
               className="max-w-40"
             >
               <Input
@@ -390,12 +391,12 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
 
       <ToolPanel
         title="Secret and parameters"
-        description="Paste an existing secret or an otpauth:// URI, or generate a fresh one. Everything below is derived locally."
+        description="Paste a secret or an otpauth:// URI, or make a new secret."
       >
         <EncodeField
           label="Base32 secret"
           htmlFor="otp-secret"
-          hint="What an authenticator app stores. 160 bits (32 characters) is the RFC 4226 recommendation."
+          hint="RFC 4226 recommends 160 bits (32 characters)."
         >
           <div className="flex flex-wrap gap-2">
             <Input
@@ -442,7 +443,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <EncodeField label="Issuer" htmlFor="otp-issuer" hint="Shown as the account provider.">
+          <EncodeField label="Issuer" htmlFor="otp-issuer" hint="The name of the service.">
             <Input
               id="otp-issuer"
               value={issuer}
@@ -459,7 +460,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
           <EncodeField
             label="Algorithm"
             htmlFor="otp-algorithm"
-            hint="Google Authenticator and most hardware tokens only implement SHA1."
+            hint="Google Authenticator and most hardware tokens support only SHA1."
           >
             <Select
               value={algorithm}
@@ -477,7 +478,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
               </SelectContent>
             </Select>
           </EncodeField>
-          <EncodeField label="Digits" htmlFor="otp-digits" hint="Six is near-universal.">
+          <EncodeField label="Digits" htmlFor="otp-digits" hint="Most services use 6.">
             <Select value={String(digits)} onValueChange={(value) => setDigits(Number(value))}>
               <SelectTrigger id="otp-digits">
                 <SelectValue />
@@ -493,7 +494,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
             <EncodeField
               label="Time step"
               htmlFor="otp-period"
-              hint="RFC 6238 recommends 30 seconds; some banks use 60."
+              hint="Most services use 30 seconds. Some banks use 60."
             >
               <Select value={String(period)} onValueChange={(value) => setPeriod(Number(value))}>
                 <SelectTrigger id="otp-period">
@@ -511,7 +512,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
 
       <ToolPanel
         title="Enrollment"
-        description="Scan this with any authenticator app, or copy the URI into your provisioning system."
+        description="Scan this with an authenticator app, or copy the URI."
       >
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
           <div className="rounded-lg bg-card p-3">
@@ -539,8 +540,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
               />
             </div>
             <p className="text-sm text-muted-foreground">
-              The QR image is drawn on this page from the URI above. This string is the entire
-              second factor, so do not share a screenshot of it.
+              This QR code contains the whole secret, so do not share a screenshot of it.
             </p>
           </div>
         </div>
@@ -550,8 +550,8 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
         title="Verify a code"
         description={
           mode === 'totp'
-            ? 'Check a code from a phone against this secret, with the ±1 step tolerance a real server allows.'
-            : 'Check a token code against a ten-step look-ahead window, the way a server resynchronizes a drifted HOTP token.'
+            ? 'Checks a code from a phone in the current, previous and next step, as a server does.'
+            : 'Checks a code against the current counter and the next ten.'
         }
       >
         <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">

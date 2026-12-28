@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Download, Info, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -169,10 +170,10 @@ export default function PasswordGenerator() {
 
   const error = useMemo(() => {
     if (setup.pools.length === 0) {
-      return 'Turn on at least one character type. With everything excluded there is nothing to build a password from.'
+      return 'No characters are left. Turn on at least one character type.'
     }
     if (requireEach && length < setup.pools.length) {
-      return `A password of ${length} characters cannot contain one of each of the ${setup.pools.length} selected types. Increase the length or turn off “Include one of each type”.`
+      return `A password of ${length} characters cannot have one of each of the ${setup.pools.length} selected types. Make it longer or turn off “Include one of each type”.`
     }
     return null
   }, [length, requireEach, setup.pools.length])
@@ -206,21 +207,20 @@ export default function PasswordGenerator() {
   return (
     <div className="flex flex-col gap-6">
       <PrivacyNotice>
-        Every password comes from your browser’s own <code className="font-mono text-[0.85em]">crypto.getRandomValues</code>{' '}
-        generator. It is not written to the URL, local storage or your browser history, and this
-        page makes no network requests after it loads.
+        The passwords come from <code className="font-mono text-[0.85em]">crypto.getRandomValues</code>{' '}
+        , the secure random generator of your browser. The page does not save them.
       </PrivacyNotice>
 
       <ToolPanel
         title="Your password"
         description={
           count > 1
-            ? `Showing the first of ${count} generated passwords.`
-            : 'Each new password is independent of the last.'
+            ? `The first of ${countOf(count, 'password', 'passwords')}.`
+            : 'Press Regenerate for a new one.'
         }
       >
         {error ? (
-          <ErrorNote title="Check the options" message={error} />
+          <ErrorNote title="Change the options" message={error} />
         ) : (
           <>
             <SecretOutput
@@ -240,9 +240,7 @@ export default function PasswordGenerator() {
               <StrengthMeter bits={bits} band={band} />
             </div>
             <p className="text-xs text-muted-foreground">
-              Pool of {setup.combined.length} characters × {length} positions ={' '}
-              {formatNumber(bits, 1)} bits. Copying uses the clipboard only, and the clipboard is
-              overwritten again after 45 seconds.
+              {countOf(setup.combined.length, 'possible character', 'possible characters')} × {length} positions ={' '} {formatNumber(bits, 1)} bits. The clipboard is overwritten 45 seconds after you copy.
             </p>
           </>
         )}
@@ -252,7 +250,7 @@ export default function PasswordGenerator() {
         <Field
           label={`Length: ${length} characters`}
           htmlFor="password-length-value"
-          hint={`Anything from ${MIN_LENGTH} to ${MAX_LENGTH}. Sixteen or more is the sensible floor for an account you care about.`}
+          hint={`From ${MIN_LENGTH} to ${MAX_LENGTH}. Use 16 or more for an important account.`}
         >
           <div className="flex items-center gap-4">
             <Slider
@@ -321,19 +319,19 @@ export default function PasswordGenerator() {
         <div className="grid gap-2">
           <ToggleRow
             label="Include one of each type"
-            description="Guarantees the password satisfies “must contain a digit and a symbol” rules. The password is drawn uniformly from the strings that qualify, so the entropy shown above stays exact."
+            description="For sites with rules such as “must contain a digit and a symbol”. The entropy above includes the effect."
             checked={requireEach}
             onCheckedChange={setRequireEach}
           />
           <ToggleRow
             label="Exclude similar characters"
-            description={`Drops ${SIMILAR_CHARS.split('').join(' ')}. Use this when the password will be read off a screen or written down.`}
+            description={`Leaves out ${SIMILAR_CHARS.split('').join(' ')}, which are easy to misread.`}
             checked={excludeSimilar}
             onCheckedChange={setExcludeSimilar}
           />
           <ToggleRow
             label="Exclude ambiguous punctuation"
-            description={`Drops ${AMBIGUOUS_CHARS.split('').join(' ')}: brackets and quotes that break shell commands, CSV files and some legacy login forms.`}
+            description={`Leaves out ${AMBIGUOUS_CHARS.split('').join(' ')}, which can break shell commands, CSV files and some login forms.`}
             checked={excludeAmbiguous}
             onCheckedChange={setExcludeAmbiguous}
           />
@@ -342,7 +340,7 @@ export default function PasswordGenerator() {
         <Field
           label="How many to generate"
           htmlFor="password-count"
-          hint={`Up to ${MAX_COUNT} at once, for seeding a set of service accounts or a team.`}
+          hint={`Up to ${MAX_COUNT} at once.`}
         >
           <Input
             id="password-count"
@@ -363,7 +361,7 @@ export default function PasswordGenerator() {
       {passwords.length > 1 && (
         <ToolPanel
           title={`${passwords.length} passwords`}
-          description="Each one is generated independently, with no shared seed or counter between them."
+          description="Each password is independent."
           footer={
             <>
               <SecretCopyButton
@@ -396,15 +394,13 @@ export default function PasswordGenerator() {
 
       {!error && (
         <ToolPanel
-          title="How long would this take to crack?"
-          description="Assuming the attacker knows exactly which options you chose, and has to search the whole space."
+          title="Time to crack"
+          description="For an attacker who knows your options and tries every password."
         >
           <CrackTimeTable bits={bits} />
           <p className="text-xs text-pretty text-muted-foreground">
             <Info className="me-1 inline size-3 align-[-0.1em]" aria-hidden="true" />
-            These figures describe brute force only. A password that leaks (through a phishing
-            page, a keylogger or reuse on a breached site) is compromised no matter how many bits
-            it has.
+            This is brute force only. A phished, stolen or reused password is not safe, whatever its strength.
           </p>
         </ToolPanel>
       )}

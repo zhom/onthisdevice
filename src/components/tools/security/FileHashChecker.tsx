@@ -91,8 +91,8 @@ export default function FileHashChecker() {
         if (cause instanceof CancelledError) return
         setError(
           cause instanceof Error
-            ? `Could not read the file: ${cause.message}. If it is on a network drive or an unplugged device, copy it locally first.`
-            : 'Could not read the file.',
+            ? `The file could not be read: ${cause.message}. If it is on a network or removable drive, copy it to this device first.`
+            : 'The file could not be read. Choose it again.',
         )
       } finally {
         if (abortRef.current === controller) {
@@ -158,9 +158,7 @@ export default function FileHashChecker() {
   return (
     <div className="flex flex-col gap-6">
       <PrivacyNotice>
-        The file stays on your device. It is read from your disk in 4 MB slices and hashed in this
-        tab, so a 40 GB disk image works the same as a 40 KB text file. An upload-based checker
-        would have to receive the file whose integrity you want to prove.
+        The file is read from your disk in slices, so even a 40 GB disk image works. No copy goes to a server.
       </PrivacyNotice>
 
       {!file ? (
@@ -168,7 +166,7 @@ export default function FileHashChecker() {
           onFiles={onFiles}
           icon={FileCheck2}
           title="Drop a file to hash"
-          hint="or click to browse. Any size, any type."
+          hint="or click to browse. Any size and type."
         />
       ) : (
         <ToolPanel
@@ -261,7 +259,7 @@ export default function FileHashChecker() {
       {file && (
         <ToolPanel
           title="Compare with a published checksum"
-          description="Paste the value from the download page. A whole sha256sum line, a BSD-style line or a bare hex string all work. The algorithm is detected from the length."
+          description="Paste a bare hex string, a whole sha256sum line or a BSD-style line. The tool finds the algorithm from the length."
         >
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="expected-checksum">Expected checksum</Label>
@@ -277,8 +275,7 @@ export default function FileHashChecker() {
             />
             {expected.trim().length > 0 && !expectedDigest && (
               <p className="text-sm text-foreground">
-                No 32, 40, 64 or 128-character hex value found in that text. Those are the lengths of
-                an MD5, SHA-1, SHA-256 and SHA-512 digest respectively.
+                This text has no hex value with 32, 40, 64 or 128 characters, the lengths of MD5, SHA-1, SHA-256 and SHA-512.
               </p>
             )}
             {expectedDigest && expectedAlgorithm && (
@@ -307,8 +304,8 @@ export default function FileHashChecker() {
                 </p>
                 <p className="mt-0.5 text-sm text-pretty text-muted-foreground">
                   {verdict.ok
-                    ? 'The file on your disk is byte-for-byte the file the publisher hashed. It is not truncated, not corrupted and not swapped.'
-                    : 'Not one byte of this file can be trusted. Either the download was corrupted or interrupted, or the file is not the one the checksum describes. Download it again from the original source before opening it.'}
+                    ? 'The file is the same as the one that was hashed.'
+                    : 'Do not open this file. The download may be incomplete or damaged, or it is a different file. Download it again from the original source.'}
                 </p>
               </div>
             </div>

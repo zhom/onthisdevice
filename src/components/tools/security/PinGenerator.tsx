@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useEffect, useMemo, useState } from 'react'
 import { Download, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -59,37 +60,37 @@ const WEAK_RULES: WeakRule[] = [
     id: 'same',
     name: 'One digit repeated',
     applies: (pin) => /^(\d)\1*$/.test(pin),
-    detail: '0000, 1111, 8888: ten possibilities in total, and always tried first.',
+    detail: '0000, 1111, 8888: only ten codes, always tried first.',
   },
   {
     id: 'run',
     name: 'Straight run',
     applies: isRun,
-    detail: '1234, 4321, 6789: a keypad walk in either direction.',
+    detail: '1234, 4321, 6789: digits in a row, in either direction.',
   },
   {
     id: 'block',
     name: 'Repeated block',
     applies: (pin) => /^(\d+?)\1+$/.test(pin),
-    detail: '1212, 123123, 112112: the attacker guesses the block, then the length.',
+    detail: '1212, 123123, 112112: the attacker only has to guess the block.',
   },
   {
     id: 'palindrome',
     name: 'Palindrome',
     applies: (pin) => pin === [...pin].reverse().join(''),
-    detail: '1221, 45654: memorable, and a tenth of the search space of a random PIN.',
+    detail: '1221, 45654: easy to remember, and far fewer than random codes.',
   },
   {
     id: 'notorious',
     name: 'Known common PIN',
     applies: (pin) => NOTORIOUS_PINS.has(pin),
-    detail: 'The thirty four-digit codes that dominate every leaked PIN dataset.',
+    detail: 'The thirty most common four-digit codes in leaked PIN data.',
   },
   {
     id: 'year',
     name: 'Looks like a year',
     applies: (pin) => pin.length === 4 && /^(?:19|20)\d{2}$/.test(pin),
-    detail: 'Birth and graduation years cover 1900–2099: 200 of the 10 000 four-digit codes.',
+    detail: 'Years from 1900 to 2099: 200 of the 10,000 four-digit codes.',
   },
   {
     id: 'date4',
@@ -100,7 +101,7 @@ const WEAK_RULES: WeakRule[] = [
       const b = Number(pin.slice(2))
       return isValidMonthDay(a, b) || isValidMonthDay(b, a)
     },
-    detail: 'DDMM and MMDD birthdays. Roughly 700 codes, and the first thing a thief tries.',
+    detail: 'Birthdays as DDMM and MMDD: about 700 codes, which thieves try first.',
   },
   {
     id: 'date6',
@@ -117,7 +118,7 @@ const WEAK_RULES: WeakRule[] = [
         isValidMonthDay(second, last)
       )
     },
-    detail: 'DDMMYY, MMDDYY and YYMMDD patterns, which is how most people pick a six-digit code.',
+    detail: 'Dates as DDMMYY, MMDDYY and YYMMDD.',
   },
   {
     id: 'date8',
@@ -134,7 +135,7 @@ const WEAK_RULES: WeakRule[] = [
       }
       return false
     },
-    detail: 'DDMMYYYY and YYYYMMDD. An eight-digit birthday has under 40 000 possibilities.',
+    detail: 'Dates as DDMMYYYY and YYYYMMDD: under 40,000 codes.',
   },
 ]
 
@@ -211,15 +212,14 @@ export default function PinGenerator() {
   return (
     <div className="flex flex-col gap-6">
       <PrivacyNotice>
-        Your PIN is generated in this tab. The digits come from your browser’s{' '}
-        <code className="font-mono text-[0.85em]">crypto.getRandomValues</code>, not from{' '}
-        <code className="font-mono text-[0.85em]">Math.random</code>, and are never sent to a server,
-        written to storage or added to your browser history.
+        The digits come from{' '}
+        <code className="font-mono text-[0.85em]">crypto.getRandomValues</code>, the secure random generator of your browser, and not from{' '}
+        <code className="font-mono text-[0.85em]">Math.random</code>. The page does not save the PIN.
       </PrivacyNotice>
 
       <ToolPanel
         title={pins.length === 1 ? 'Your PIN' : `${pins.length} PINs`}
-        description="Rejection sampling is used for the weak-pattern filter, so every remaining code is still exactly as likely as any other."
+        description="When a code matches a weak pattern, the tool draws a new one, so every allowed code is equally likely."
       >
         {pins.length === 1 ? (
           <SecretOutput
@@ -280,8 +280,8 @@ export default function PinGenerator() {
 
         {exhausted && (
           <ErrorNote
-            title="Could not avoid every weak pattern"
-            message="Almost every code of this length trips one of the rules, so some of the PINs above may still match a pattern. Use more digits, or turn the filter off."
+            title="Some PINs can still match a weak pattern"
+            message="Almost every code of this length matches one of the rules. Use more digits, or turn the filter off."
           />
         )}
 
@@ -304,7 +304,7 @@ export default function PinGenerator() {
           <ResultStat
             label="Filter cost"
             value={avoidWeak ? `−${formatNumber((1 - space.fraction) * 100, 1)}%` : '–'}
-            hint={avoidWeak ? 'of the raw space removed' : 'filter is off'}
+            hint={avoidWeak ? 'of all codes removed' : 'filter is off'}
           />
         </div>
       </ToolPanel>
@@ -312,7 +312,7 @@ export default function PinGenerator() {
       <ToolPanel title="Options">
         <Field
           label={`Digits: ${digits}`}
-          hint="Four digits is the banking standard. Six is the phone standard. Anything you type on a touchscreen leaves smudges, so more digits genuinely help."
+          hint="Banks usually use four digits and phones six."
         >
           <Slider
             min={MIN_DIGITS}
@@ -326,7 +326,7 @@ export default function PinGenerator() {
 
         <ToggleRow
           label="Avoid weak patterns"
-          description="Rejects the code and draws again if it matches any of the rules below. Because rejected codes are simply redrawn, the survivors stay uniformly distributed."
+          description="Draws a new code if one matches a rule below."
           checked={avoidWeak}
           onCheckedChange={setAvoidWeak}
         />
@@ -350,14 +350,14 @@ export default function PinGenerator() {
 
       <ToolPanel
         title="What counts as a weak pattern"
-        description={`Rules applied at ${digits} digits. Together they remove ${space.exact ? '' : 'about '}${formatNumber((1 - space.fraction) * 100, 1)}% of the raw space.`}
+        description={`The rules for ${countOf(digits, 'digit', 'digits')}. Together they remove ${space.exact ? '' : 'about '}${formatNumber((1 - space.fraction) * 100, 1)}% of all codes.`}
       >
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead className="min-w-[11rem]">Pattern</TableHead>
-                <TableHead className="min-w-[18rem]">Why it is rejected</TableHead>
+                <TableHead className="min-w-[18rem]">Reason</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -375,8 +375,8 @@ export default function PinGenerator() {
       </ToolPanel>
 
       <ToolPanel
-        title="How long would this take to guess?"
-        description="A PIN is safe only because something limits the number of attempts: three tries at a cash machine, ten on a phone. The offline rows show what happens when that limit is missing."
+        title="Time to guess"
+        description="A PIN is safe only where something limits the attempts, such as three tries at a cash machine. The offline rows show the time without a limit."
       >
         <CrackTimeTable bits={bits} />
       </ToolPanel>

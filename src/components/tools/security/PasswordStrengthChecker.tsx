@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { CircleCheck, CircleX, Eye, EyeOff, Info, TriangleAlert, X, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -54,9 +55,7 @@ export default function PasswordStrengthChecker() {
   return (
     <div className="flex flex-col gap-6">
       <PrivacyNotice>
-        Your password is not sent anywhere. The analysis below runs in JavaScript inside this tab,
-        against dictionaries in the page itself. Nothing is stored, and closing the tab discards
-        everything.
+        The page does not send or save the password. The word lists it uses are part of the page.
       </PrivacyNotice>
 
       <ToolPanel title="Password to check">
@@ -101,8 +100,7 @@ export default function PasswordStrengthChecker() {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            You can paste a real password. If you prefer not to, type something with the same
-            shape: same length, same mix of words, digits and symbols.
+            You can also type a password with the same length and the same mix of words, digits and symbols.
           </p>
         </div>
 
@@ -113,17 +111,14 @@ export default function PasswordStrengthChecker() {
               <p className="flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-sm text-foreground">
                 <CircleX className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  <strong className="font-semibold">This exact password is on the list.</strong> It
-                  appears verbatim among the most common breached passwords, which means it is tried
-                  in the first fraction of a second of any attack.
+                  <strong className="font-semibold">This password is on the list of breached passwords.</strong> Attackers try the passwords on this list first.
                 </span>
               </p>
             )}
           </div>
         ) : (
           <p className="rounded-lg bg-muted px-4 py-8 text-center text-sm text-muted-foreground">
-            Enter a password to see its entropy, the patterns inside it and how long each kind of
-            attack would take.
+            Enter a password to see its entropy, its patterns and the time to crack it.
           </p>
         )}
       </ToolPanel>
@@ -131,15 +126,15 @@ export default function PasswordStrengthChecker() {
       {hasInput && (
         <>
           <ToolPanel
-            title="The numbers"
-            description="A naive meter multiplies the alphabet by the length. A real attacker looks for structure first, which is what the adjusted figure prices in."
+            title="Entropy"
+            description="The naive figure assumes random characters. The adjusted figure takes patterns into account."
           >
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <ResultStat label="Length" value={analysis.length} hint="characters" />
               <ResultStat
                 label="Alphabet"
                 value={analysis.poolSize}
-                hint="characters implied by the classes used"
+                hint="number of possible characters"
               />
               <ResultStat
                 label="Naive entropy"
@@ -154,14 +149,13 @@ export default function PasswordStrengthChecker() {
               />
             </div>
             <p className="text-xs text-pretty text-muted-foreground">
-              {unpredictable} of {analysis.length} characters could not be explained by any pattern.
-              That unpredictable part is what actually does the work.
+              {unpredictable} of {countOf(analysis.length, 'character', 'characters')} did not match a pattern. These give the password its strength.
             </p>
           </ToolPanel>
 
           <ToolPanel
             title="How an attacker reads your password"
-            description="The cheapest way to cover the whole string, left to right. Segments marked Unpredictable are the parts a cracker would still have to brute force."
+            description="The cheapest way to build the password from known parts. An attacker needs brute force only for the parts marked Unpredictable."
           >
             <div className="flex flex-wrap items-start gap-1.5">
               {analysis.matches.map((match) => (
@@ -193,8 +187,7 @@ export default function PasswordStrengthChecker() {
               <p className="flex items-start gap-2 rounded-lg bg-muted px-3 py-2 text-sm text-foreground">
                 <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  No dictionary words, keyboard runs, sequences, repeats or dates were found. The
-                  whole string is priced at full brute-force cost.
+                  The tool found no words, keyboard runs, sequences, repeats or dates, so the whole password needs brute force.
                 </span>
               </p>
             )}
@@ -202,24 +195,20 @@ export default function PasswordStrengthChecker() {
             <p className="flex items-start gap-2 text-xs text-pretty text-muted-foreground">
               <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
               <span>
-                The embedded dictionaries hold about {formatNumber(DICTIONARY_SIZE, 0)} entries: the
-                most common breached passwords plus everyday English words, names, months and teams.
-                A real cracking rig loads tens of millions. Treat the adjusted number as a best
-                case: your password is never
-                stronger than this, and often weaker.
+                The dictionaries here have about {formatNumber(DICTIONARY_SIZE, 0)} entries, and an attacker uses tens of millions. Your password is never stronger than this figure, and often weaker.
               </span>
             </p>
           </ToolPanel>
 
           <ToolPanel
             title="Time to crack"
-            description="Based on the adjusted guess count, assuming the attacker already holds the password database."
+            description="From the adjusted guess count, for an attacker who has the password database."
           >
             <CrackTimeTable bits={analysis.guessBits} />
           </ToolPanel>
 
           {analysis.advice.length > 0 && (
-            <ToolPanel title="What to do about it">
+            <ToolPanel title="How to improve it">
               <ul className="flex flex-col gap-2">
                 {analysis.advice.map((item) => (
                   <li

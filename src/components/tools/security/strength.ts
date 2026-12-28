@@ -21,6 +21,7 @@
  * errs on the side of telling you a password is weaker than you hoped.
  */
 
+import { countOf } from '@/lib/i18n/count'
 import { bandForBits, type StrengthBand } from './seclib'
 import {
   COMMON_PASSWORDS,
@@ -262,7 +263,7 @@ function dictionaryMatches(password: string): PatternMatch[] {
                 token,
                 bits,
                 label: 'Breached password',
-                detail: `“${candidate.word}” is #${rank} in the embedded list of the most common breached passwords${suffix}.`,
+                detail: `“${candidate.word}” is number ${rank} on the list of common breached passwords${suffix}.`,
               }
             : {
                 kind: 'dictionary',
@@ -271,7 +272,7 @@ function dictionaryMatches(password: string): PatternMatch[] {
                 token,
                 bits,
                 label: 'Dictionary word',
-                detail: `“${candidate.word}” is a common English word${suffix}. Word lists are the very first thing a cracker tries.`,
+                detail: `“${candidate.word}” is a common English word${suffix}. Crackers try word lists first.`,
               }
 
         if (best === null || match.bits < best.bits) best = match
@@ -308,7 +309,7 @@ function sequenceMatches(password: string): PatternMatch[] {
         token,
         bits: Math.log2(guesses),
         label: delta === 1 ? 'Ascending run' : 'Descending run',
-        detail: `“${token}” walks straight through the ${base === 10 ? 'digits' : 'alphabet'}. Sequence rules are built into every cracking tool.`,
+        detail: `“${token}” is a sequence of ${base === 10 ? 'digits' : 'letters'}. Every cracking tool tries these.`,
       })
     }
     start = end - 1
@@ -336,8 +337,8 @@ function repeatMatches(password: string): PatternMatch[] {
       label: 'Repeated block',
       detail:
         unit.length === 1
-          ? `“${unit}” repeated ${repeats} times adds almost nothing. The attacker guesses only one character plus a length.`
-          : `“${unit}” repeated ${repeats} times costs barely more than “${unit}” on its own.`,
+          ? `“${unit}” repeated ${repeats} times adds almost nothing, because the attacker guesses only the character and the length.`
+          : `“${unit}” repeated ${repeats} times is hardly stronger than “${unit}” alone.`,
     })
     // Re-scan from just after the start so overlapping repeats are still seen.
     pattern.lastIndex = found.index + 1
@@ -369,7 +370,7 @@ function keyboardMatches(password: string): PatternMatch[] {
         token,
         bits: Math.log2(guesses),
         label: 'Keyboard run',
-        detail: `“${token}” is adjacent keys on the keyboard. Runs like qwerty, asdf and 12345 are in every wordlist.`,
+        detail: `“${token}” is a row of keys on the keyboard. Runs such as qwerty, asdf and 12345 are in every wordlist.`,
       })
     }
   }
@@ -394,8 +395,8 @@ function dateMatches(password: string): PatternMatch[] {
       bits: Math.log2(guesses),
       label: isYear ? 'Year' : 'Date',
       detail: isYear
-        ? `“${token}” is a plausible year. There are only about 200 of those, and birth years are guessed first.`
-        : `“${token}” looks like a date. Full dates are a search space of roughly 75 000, which a cracker tries in no time.`,
+        ? `“${token}” looks like a year. There are only about 200 of these, and attackers try birth years early.`
+        : `“${token}” looks like a date. There are only about 75,000 dates.`,
     })
   }
   return out
@@ -458,7 +459,7 @@ function segment(password: string, matches: PatternMatch[], poolSize: number): P
         token,
         bits: bruteforceBitsPerChar,
         label: 'Unpredictable',
-        detail: `No pattern found. Priced at the full ${Math.round(poolSize)}-character alphabet.`,
+        detail: `No pattern found. It needs brute force over ${countOf(Math.round(poolSize), 'character', 'characters')}.`,
       })
     }
     cursor = previous
@@ -499,84 +500,84 @@ function buildAdvice(
     advice.push({
       id: 'breached',
       tone: 'critical',
-      text: 'Part of this password appears in public breach lists. Attackers start there, so this is effectively a known password. Replace it; do not patch it.',
+      text: 'Part of this password is on public breach lists, which attackers try first. Replace the whole password.',
     })
   }
   if (kinds.has('dictionary')) {
     advice.push({
       id: 'dictionary',
       tone: 'improve',
-      text: 'A dictionary word is doing most of the work here. Four or five unrelated random words are far stronger than one word plus decorations.',
+      text: 'Most of this password is a dictionary word. Four or five random words are far stronger.',
     })
   }
   if (matches.some((m) => m.detail.includes('leetspeak'))) {
     advice.push({
       id: 'leet',
       tone: 'improve',
-      text: 'Swapping a → @ and o → 0 costs a cracker roughly one extra guess per substitution. It feels clever but adds only a bit or two.',
+      text: 'Changes such as a → @ and o → 0 add only a bit or two, because crackers try them too.',
     })
   }
   if (kinds.has('keyboard')) {
     advice.push({
       id: 'keyboard',
       tone: 'improve',
-      text: 'Keyboard runs such as qwerty, asdf or 1qaz2wsx are enumerated by every cracking tool before it tries anything random.',
+      text: 'Replace keyboard runs such as qwerty, asdf or 1qaz2wsx. Every cracking tool tries them early.',
     })
   }
   if (kinds.has('sequence')) {
     advice.push({
       id: 'sequence',
       tone: 'improve',
-      text: 'Straight runs like abc or 4567 are cheap to generate. Replace the run with characters chosen at random.',
+      text: 'Replace runs such as abc or 4567 with random characters.',
     })
   }
   if (kinds.has('repeat')) {
     advice.push({
       id: 'repeat',
       tone: 'improve',
-      text: 'Repeating a character or block does not multiply the search space. The attacker guesses the block once, then a length.',
+      text: 'A repeated character or block adds almost nothing. Use different characters.',
     })
   }
   if (kinds.has('date')) {
     advice.push({
       id: 'date',
       tone: 'improve',
-      text: 'Years and dates come from a space of a few hundred to a few tens of thousands, and personal dates are tried first.',
+      text: 'Remove years and dates. There are few of them, and attackers try personal dates first.',
     })
   }
   if (password.length > 0 && password.length < 12) {
     advice.push({
       id: 'length',
       tone: guessBits < 60 ? 'critical' : 'improve',
-      text: `At ${password.length} characters this is short. Length is the only lever that keeps scaling: each extra random character multiplies the work by the size of your alphabet.`,
+      text: `${countOf(password.length, 'character is', 'characters are')} not many. Each extra random character multiplies the work of an attacker by the size of your alphabet.`,
     })
   }
   if (unpredictable < 8 && password.length >= 8) {
     advice.push({
       id: 'unpredictable',
       tone: 'improve',
-      text: `Only ${unpredictable} character${unpredictable === 1 ? '' : 's'} of this password could not be explained by a pattern. That unpredictable core is what actually protects you.`,
+      text: `Only ${countOf(unpredictable, 'character', 'characters')} of this password did not match a pattern. Add more random characters.`,
     })
   }
   if (!classes.uppercase && !classes.digits && !classes.symbols && password.length > 0) {
     advice.push({
       id: 'classes',
       tone: 'improve',
-      text: 'This uses lowercase letters only. Mixing in other character classes widens the alphabet, though adding four more characters helps more than adding one symbol.',
+      text: 'This password has only lowercase letters. Other character types help, but four more characters help more than one symbol.',
     })
   }
   if (guessBits >= 80 && advice.length === 0) {
     advice.push({
       id: 'strong',
       tone: 'good',
-      text: 'No patterns found and the search space is far past any realistic brute-force budget. Nothing here needs fixing.',
+      text: 'No patterns found. This password is too strong for brute force.',
     })
   }
   if (password.length > 0) {
     advice.push({
       id: 'reuse',
       tone: guessBits >= 80 ? 'good' : 'improve',
-      text: 'Strength only matters if the password is unique. A perfect password reused on a site that leaks it is a compromised password everywhere else.',
+      text: 'Use this password on one site only. If a site leaks it, attackers try it on other sites.',
     })
   }
   return advice

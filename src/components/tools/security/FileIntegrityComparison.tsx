@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CircleCheck, CircleX, Files, RefreshCw, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -47,7 +48,7 @@ function FileSlot({
         </span>
         <span className="mt-0.5 block font-medium break-all text-foreground">{file.name}</span>
         <span className="block text-sm tabular-nums text-muted-foreground">
-          {formatBytes(file.size)} · {formatNumber(file.size, 0)} bytes
+          {formatBytes(file.size)} · {countOf(file.size, 'byte', 'bytes')}
         </span>
       </span>
       <Button
@@ -99,8 +100,8 @@ export default function FileIntegrityComparison() {
       if (cause instanceof CancelledError) return
       setError(
         cause instanceof Error
-          ? `Could not read both files: ${cause.message}. If either lives on a network share or removable drive, copy it locally and try again.`
-          : 'Could not read both files.',
+          ? `The files could not be read: ${cause.message}. If one is on a network or removable drive, copy it to this device and try again.`
+          : 'The files could not be read. Choose them again.',
       )
     } finally {
       if (abortRef.current === controller) {
@@ -138,9 +139,7 @@ export default function FileIntegrityComparison() {
   return (
     <div className="flex flex-col gap-6">
       <PrivacyNotice>
-        Both files stay on your device. They are read side by side in 4 MB slices, hashed with
-        SHA-256 and compared byte by byte in this tab, so two multi-gigabyte backups cost only local
-        disk reads.
+        Both files are read from your disk in slices and compared byte by byte, so files of many gigabytes also work.
       </PrivacyNotice>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -217,8 +216,7 @@ export default function FileIntegrityComparison() {
 
       {!fileA || !fileB ? (
         <p className="rounded-lg bg-muted px-4 py-6 text-center text-sm text-muted-foreground">
-          Add both files to compare them. A useful pair: the file you just downloaded and the copy
-          you already had, or the original and the one that came back off a backup.
+          Add both files to compare them.
         </p>
       ) : null}
 
@@ -240,10 +238,10 @@ export default function FileIntegrityComparison() {
               </p>
               <p className="mt-1 text-sm text-pretty text-muted-foreground">
                 {result.identical
-                  ? 'Same length and the same SHA-256 digest, confirmed by a byte-by-byte pass over both files. Filenames, timestamps and folder locations are ignored. Only the contents were compared.'
+                  ? 'Every byte is the same. File names, timestamps and folders are not compared.'
                   : sizesDiffer
-                    ? `The files differ in length by ${formatBytes(Math.abs(result.sizeA - result.sizeB))}, so they cannot be the same file.`
-                    : 'Same length, different contents. Even a single flipped bit produces a completely different SHA-256 digest.'}
+                    ? `The lengths differ by ${formatBytes(Math.abs(result.sizeA - result.sizeB))}.`
+                    : 'The length is the same, but the contents differ.'}
               </p>
             </div>
           </div>
@@ -258,12 +256,12 @@ export default function FileIntegrityComparison() {
               }
               hint={
                 result.sizeA === result.sizeB
-                  ? `both ${formatNumber(result.sizeA, 0)} bytes`
-                  : `${formatNumber(result.sizeA, 0)} vs ${formatNumber(result.sizeB, 0)} bytes`
+                  ? `both ${countOf(result.sizeA, 'byte', 'bytes')}`
+                  : `${formatNumber(result.sizeA, 0)} and ${formatNumber(result.sizeB, 0)} bytes`
               }
             />
             <ResultStat
-              label="First differing byte"
+              label="First different byte"
               value={
                 result.firstDifference === null
                   ? result.identical
@@ -274,15 +272,15 @@ export default function FileIntegrityComparison() {
               hint={
                 result.firstDifference === null
                   ? result.identical
-                    ? 'contents match end to end'
-                    : 'one file is a prefix of the other'
+                    ? 'no difference'
+                    : 'one file ends where the other continues'
                   : `at 0x${result.firstDifference.toString(16).toUpperCase()}`
               }
             />
             <ResultStat
               label="Read in"
               value={`${formatNumber(elapsed / 1000, 2)} s`}
-              hint={`${formatBytes(result.sizeA + result.sizeB)} across both files`}
+              hint={`${formatBytes(result.sizeA + result.sizeB)} in both files`}
             />
           </div>
 
@@ -327,9 +325,7 @@ export default function FileIntegrityComparison() {
               </Table>
             </div>
             <p className="text-xs text-pretty text-muted-foreground">
-              The verdict above does not rely on the digests alone. The files were also compared
-              byte for byte during the same pass. Two files with the same SHA-256 are identical for
-              every practical purpose, and the byte comparison shows where they diverge.
+              The result comes from the byte comparison. The digests are for your notes.
             </p>
           </ToolPanel>
         </>

@@ -166,35 +166,35 @@ const BANDS: StrengthBand[] = [
     label: 'Very weak',
     barClass: 'bg-foreground',
     textClass: 'text-foreground',
-    summary: 'Guessable in seconds by anyone with a copy of the password hash.',
+    summary: 'Can be guessed in seconds by anyone with the password hash.',
   },
   {
     score: 1,
     label: 'Weak',
     barClass: 'bg-foreground',
     textClass: 'text-foreground',
-    summary: 'Falls to a normal offline cracking rig in minutes to hours.',
+    summary: 'Can be cracked offline in minutes to hours.',
   },
   {
     score: 2,
     label: 'Fair',
     barClass: 'bg-foreground',
     textClass: 'text-foreground',
-    summary: 'Fine for low-value accounts, not for email, banking or a password manager.',
+    summary: 'Good enough for unimportant accounts, not for email, banking or a password manager.',
   },
   {
     score: 3,
     label: 'Strong',
     barClass: 'bg-foreground',
     textClass: 'text-foreground',
-    summary: 'Resists offline cracking with today’s hardware.',
+    summary: 'Resists offline cracking with current hardware.',
   },
   {
     score: 4,
     label: 'Excellent',
     barClass: 'bg-foreground',
     textClass: 'text-foreground',
-    summary: 'Far beyond any realistic brute-force budget.',
+    summary: 'Cannot be cracked by brute force in practice.',
   },
 ]
 
@@ -245,7 +245,7 @@ function plural(value: number, unit: string): string {
 
 /** Human crack times, deliberately vague at the extremes rather than falsely precise. */
 export function formatDuration(seconds: number): string {
-  if (!Number.isFinite(seconds)) return 'effectively forever'
+  if (!Number.isFinite(seconds)) return 'practically never'
   if (seconds < 1e-3) return 'instantly'
   if (seconds < 1) return 'under a second'
   if (seconds < MINUTE) return plural(seconds, 'second')
@@ -285,25 +285,25 @@ export const ATTACK_SCENARIOS: AttackScenario[] = [
   {
     id: 'online-throttled',
     name: 'Online, rate limited',
-    detail: '100 guesses per hour: a login form that locks out after repeated failures',
+    detail: '100 guesses per hour: a login form that locks after repeated failures',
     guessesPerSecond: 100 / 3600,
   },
   {
     id: 'online-unthrottled',
     name: 'Online, no throttling',
-    detail: '1 000 guesses per second: credential stuffing against an unprotected API',
+    detail: '1,000 guesses per second: an API without a limit',
     guessesPerSecond: 1e3,
   },
   {
     id: 'offline-slow',
     name: 'Offline, slow hash',
-    detail: '20 000 guesses per second: bcrypt or PBKDF2 on a rented GPU box',
+    detail: '20,000 guesses per second: bcrypt or PBKDF2 on a rented GPU server',
     guessesPerSecond: 2e4,
   },
   {
     id: 'offline-fast',
     name: 'Offline, fast hash',
-    detail: '100 billion guesses per second: unsalted SHA-1/MD5 on an eight-GPU rig',
+    detail: '100 billion guesses per second: unsalted SHA-1 or MD5 on eight GPUs',
     guessesPerSecond: 1e11,
   },
 ]
@@ -855,21 +855,21 @@ export const ALGORITHM_INFO: Record<HashAlgorithm, AlgorithmInfo> = {
     id: 'MD5',
     bits: 128,
     hexLength: 32,
-    note: 'Broken against deliberate collisions. Still fine for spotting a corrupted download.',
+    note: 'Broken for security. Fine for finding a corrupted download.',
     secure: false,
   },
   'SHA-1': {
     id: 'SHA-1',
     bits: 160,
     hexLength: 40,
-    note: 'Collisions demonstrated in 2017. Legacy checksums only, never for signatures.',
+    note: 'Broken since 2017. Use it for old checksums only.',
     secure: false,
   },
   'SHA-256': {
     id: 'SHA-256',
     bits: 256,
     hexLength: 64,
-    note: 'The default for release checksums, signatures and integrity checks.',
+    note: 'The usual choice for release checksums and signatures.',
     secure: true,
   },
   'SHA-512': {
@@ -1117,21 +1117,21 @@ export function parseEnvelope(encoded: string): EnvelopeHeader {
   try {
     bytes = base64ToBytes(encoded)
   } catch {
-    throw new Error('That does not look like base64. Check for missing or extra characters.')
+    throw new Error('This is not Base64 text. Check for missing or extra characters.')
   }
   if (bytes.length < ENVELOPE_HEADER_BYTES + 16) {
-    throw new Error('The message is too short to be a valid encrypted envelope.')
+    throw new Error('The message is too short. Copy all of the encrypted text.')
   }
   for (let i = 0; i < ENVELOPE_MAGIC.length; i += 1) {
     if (bytes[i] !== ENVELOPE_MAGIC[i]) {
       throw new Error(
-        'Missing the “OTD1” header. This text was not made by the encrypt mode of this tool.',
+        'The “OTD1” header is missing. This text does not come from the encrypt mode of this tool, or its start is missing.',
       )
     }
   }
   const iterations = new DataView(bytes.buffer, bytes.byteOffset).getUint32(4, false)
   if (iterations < 1000 || iterations > 10_000_000) {
-    throw new Error('The envelope declares an implausible iteration count and was likely corrupted.')
+    throw new Error('The iteration count is not plausible, so the text is probably damaged. Copy it again.')
   }
   return {
     iterations,
@@ -1154,7 +1154,7 @@ export async function decryptText(encoded: string, password: string): Promise<st
     )
   } catch {
     throw new Error(
-      'Decryption failed. Either the password is wrong or the message was altered. AES-GCM cannot tell you which.',
+      'Decryption failed. The password is wrong or the message was changed. AES-GCM cannot tell which.',
     )
   }
   return utf8Decode(new Uint8Array(plaintext))

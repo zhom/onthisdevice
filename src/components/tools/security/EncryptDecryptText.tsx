@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useState } from 'react'
 import { CircleX, Download, Eye, EyeOff, Lock, TriangleAlert, Unlock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -28,11 +29,11 @@ import { downloadBlob, formatBytes, formatNumber, nextFrame } from '@/lib/utils'
 type Mode = 'encrypt' | 'decrypt'
 
 const ENVELOPE_LAYOUT = [
-  { offset: '0', size: '4 bytes', field: 'Magic', detail: 'The ASCII letters OTD1, so a wrong paste is caught before any key derivation happens.' },
-  { offset: '4', size: '4 bytes', field: 'Iterations', detail: 'PBKDF2 iteration count, big-endian. Stored so the count can be raised later without breaking old messages.' },
-  { offset: '8', size: `${SALT_BYTES} bytes`, field: 'Salt', detail: 'Random per message. Makes precomputed rainbow tables useless and gives two identical messages different keys.' },
-  { offset: String(8 + SALT_BYTES), size: `${IV_BYTES} bytes`, field: 'Nonce (IV)', detail: 'Random per message, 96 bits (the size AES-GCM is specified for). Never reused, because reuse breaks GCM.' },
-  { offset: String(ENVELOPE_HEADER_BYTES), size: 'rest', field: 'Ciphertext + tag', detail: 'AES-256-GCM output with its 16-byte authentication tag appended, exactly as WebCrypto returns it.' },
+  { offset: '0', size: '4 bytes', field: 'Magic', detail: 'The letters OTD1, which mark the format.' },
+  { offset: '4', size: '4 bytes', field: 'Iterations', detail: 'PBKDF2 iteration count, big-endian.' },
+  { offset: '8', size: `${SALT_BYTES} bytes`, field: 'Salt', detail: 'Random for each message, so equal passwords give different keys.' },
+  { offset: String(8 + SALT_BYTES), size: `${IV_BYTES} bytes`, field: 'Nonce (IV)', detail: 'Random for each message, 96 bits. A nonce must not be used twice with one key.' },
+  { offset: String(ENVELOPE_HEADER_BYTES), size: 'rest', field: 'Ciphertext + tag', detail: 'AES-256-GCM output with the 16-byte authentication tag at the end.' },
 ]
 
 function PasswordInput({
@@ -127,15 +128,15 @@ export default function EncryptDecryptText() {
     setError(null)
     setEnvelope('')
     if (plaintext.length === 0) {
-      setError('There is nothing to encrypt. Type or paste some text first.')
+      setError('There is no text to encrypt. Type or paste some first.')
       return
     }
     if (encryptPassword.length === 0) {
-      setError('Choose a password. Without one there is no key, and no encryption.')
+      setError('Enter a password.')
       return
     }
     if (encryptPassword !== confirmPassword) {
-      setError('The two passwords do not match. Since a mistyped password is unrecoverable, both must agree.')
+      setError('The two passwords do not match. Type them again.')
       return
     }
     setBusy(true)
@@ -148,7 +149,7 @@ export default function EncryptDecryptText() {
       setError(
         cause instanceof Error
           ? cause.message
-          : 'Encryption failed unexpectedly. Try a shorter message.',
+          : 'The encryption failed. Try a shorter message.',
       )
     } finally {
       setBusy(false)
@@ -163,7 +164,7 @@ export default function EncryptDecryptText() {
       return
     }
     if (decryptPassword.length === 0) {
-      setError('Enter the password the message was encrypted with.')
+      setError('Enter the password of this message.')
       return
     }
     setBusy(true)
@@ -180,17 +181,14 @@ export default function EncryptDecryptText() {
   return (
     <div className="flex flex-col gap-6">
       <PrivacyNotice>
-        The encryption happens in this tab. Your text and password go only to the built-in{' '}
-        <code className="font-mono text-[0.85em]">crypto.subtle</code> of your browser. To confirm
-        that nothing is sent, watch the network panel while you press Encrypt.
+        The encryption uses the{' '}
+        <code className="font-mono text-[0.85em]">crypto.subtle</code> functions of your browser. To see that nothing is sent, watch the network panel while you press Encrypt.
       </PrivacyNotice>
 
       <div className="flex items-start gap-3 rounded-xl bg-muted px-4 py-3">
         <TriangleAlert className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
         <p className="text-sm leading-relaxed text-pretty text-foreground">
-          If you lose the password, the text is gone. There is no reset link, no recovery key and
-          no back door. Write the password down somewhere safe, or store it in a password manager,
-          before you close this page.
+          If you lose the password, the text is lost. There is no reset link or recovery key, so save the password in a password manager first.
         </p>
       </div>
 
@@ -223,12 +221,12 @@ export default function EncryptDecryptText() {
                 value={plaintext}
                 onChange={(event) => setPlaintext(event.target.value)}
                 rows={7}
-                placeholder="Anything you do not want to send in the clear: recovery codes, a private note, credentials for a colleague."
+                placeholder="For example recovery codes, a private note or a login for a colleague."
                 spellCheck={false}
                 className="font-mono text-[13px]"
               />
               <p className="text-xs text-muted-foreground tabular-nums">
-                {formatNumber(plaintext.length, 0)} characters
+                {countOf(plaintext.length, 'character', 'characters')}
               </p>
             </div>
 
@@ -239,7 +237,7 @@ export default function EncryptDecryptText() {
                 value={encryptPassword}
                 onChange={setEncryptPassword}
                 autoComplete="new-password"
-                hint="A passphrase of several random words is stronger than a short mangled word. The key is only as strong as this."
+                hint="Several random words make a strong password."
               />
               <PasswordInput
                 id="encrypt-password-confirm"
@@ -247,7 +245,7 @@ export default function EncryptDecryptText() {
                 value={confirmPassword}
                 onChange={setConfirmPassword}
                 autoComplete="new-password"
-                hint="Typed twice on purpose: a typo here is unrecoverable."
+                hint="You need this exact password to read the text again."
               />
             </div>
 
@@ -264,7 +262,7 @@ export default function EncryptDecryptText() {
                   ({formatNumber(passwordStrength.guessBits, 0)} bits)
                 </span>
                 {passwordStrength.guessBits < 60 &&
-                  '. AES-256 cannot protect a password that a cracker can guess.'}
+                  '. An attacker can guess this password.'}
               </p>
             )}
           </ToolPanel>
@@ -272,7 +270,7 @@ export default function EncryptDecryptText() {
           {busy && (
             <ProgressPanel
               label="Deriving the key…"
-              sublabel={`PBKDF2-HMAC-SHA256 with ${formatNumber(PBKDF2_ITERATIONS, 0)} iterations. The delay is deliberate: it costs an attacker the same time on every single guess.`}
+              sublabel={`PBKDF2-HMAC-SHA256 with ${formatNumber(PBKDF2_ITERATIONS, 0)} iterations. This takes a moment, and an attacker needs the same time for each guess.`}
             />
           )}
 
@@ -281,7 +279,7 @@ export default function EncryptDecryptText() {
           {envelope && (
             <ToolPanel
               title="Encrypted message"
-              description="Self-contained base64: salt, nonce and ciphertext together. Send it any way you like. It is useless without the password."
+              description="You can send this Base64 text by email or chat. It cannot be read without the password."
               footer={
                 <>
                   <CopyButton value={envelope} label="Copy encrypted text" variant="default" />
@@ -310,9 +308,7 @@ export default function EncryptDecryptText() {
                 className="bg-muted font-mono text-[13px]"
               />
               <p className="text-xs text-muted-foreground">
-                {formatNumber(envelope.replace(/\n/g, '').length, 0)} base64 characters ·{' '}
-                {formatBytes(Math.ceil((envelope.replace(/\n/g, '').length * 3) / 4))} of binary ·
-                line breaks are cosmetic and are ignored on decryption.
+                {countOf(envelope.replace(/\n/g, '').length, 'Base64 character', 'Base64 characters')} ·{' '} {formatBytes(Math.ceil((envelope.replace(/\n/g, '').length * 3) / 4))} of data · line breaks do not matter.
               </p>
             </ToolPanel>
           )}
@@ -329,13 +325,13 @@ export default function EncryptDecryptText() {
             }
           >
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="ciphertext">Base64 envelope</Label>
+              <Label htmlFor="ciphertext">Encrypted text</Label>
               <Textarea
                 id="ciphertext"
                 value={cipherInput}
                 onChange={(event) => setCipherInput(event.target.value)}
                 rows={7}
-                placeholder="Paste the OTD1 envelope here. Whitespace and line breaks are fine."
+                placeholder="Paste the encrypted text here. Spaces and line breaks do not matter."
                 spellCheck={false}
                 autoCapitalize="off"
                 autoCorrect="off"
@@ -352,7 +348,7 @@ export default function EncryptDecryptText() {
                   <dl className="grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr]">
                     <dt className="text-xs font-medium text-muted-foreground">Header</dt>
                     <dd className="text-foreground">
-                      Valid OTD1 envelope · {formatNumber(inspected.iterations, 0)} PBKDF2 iterations
+                      Valid OTD1 format · {countOf(inspected.iterations, 'PBKDF2 iteration', 'PBKDF2 iterations')}
                     </dd>
                     <dt className="text-xs font-medium text-muted-foreground">Salt</dt>
                     <dd className="font-mono text-xs break-all text-foreground">{inspected.salt}</dd>
@@ -360,7 +356,7 @@ export default function EncryptDecryptText() {
                     <dd className="font-mono text-xs break-all text-foreground">{inspected.iv}</dd>
                     <dt className="text-xs font-medium text-muted-foreground">Payload</dt>
                     <dd className="text-foreground tabular-nums">
-                      {formatNumber(inspected.ciphertextBytes, 0)} bytes, including the 16-byte tag
+                      {countOf(inspected.ciphertextBytes, 'byte', 'bytes')}, including the 16-byte tag
                     </dd>
                   </dl>
                 ) : (
@@ -378,14 +374,14 @@ export default function EncryptDecryptText() {
               value={decryptPassword}
               onChange={setDecryptPassword}
               autoComplete="current-password"
-              hint="The same password that was used to encrypt. No other password works."
+              hint="The password that was used to encrypt."
             />
           </ToolPanel>
 
           {busy && (
             <ProgressPanel
               label="Deriving the key…"
-              sublabel="Same PBKDF2 work as encryption. A wrong password takes exactly as long as the right one."
+              sublabel="This takes as long as the encryption."
             />
           )}
 
@@ -394,7 +390,7 @@ export default function EncryptDecryptText() {
           {decrypted && (
             <ToolPanel
               title="Decrypted message"
-              description="The authentication tag verified, so this is byte-for-byte what was encrypted."
+              description="The text is the same as before the encryption."
               footer={<CopyButton value={decrypted} label="Copy plaintext" variant="default" />}
             >
               <Textarea
@@ -410,8 +406,8 @@ export default function EncryptDecryptText() {
       </Tabs>
 
       <ToolPanel
-        title="What the envelope contains"
-        description="Published so the format is verifiable rather than magic. Any AES-GCM implementation can read it once you know the layout."
+        title="Format of the encrypted text"
+        description="With this layout, you can decrypt the text with any AES-GCM software."
       >
         <div className="overflow-x-auto">
           <Table>
@@ -438,9 +434,7 @@ export default function EncryptDecryptText() {
           </Table>
         </div>
         <p className="text-xs text-pretty text-muted-foreground">
-          The whole structure is then base64-encoded. Header overhead is{' '}
-          {ENVELOPE_HEADER_BYTES} bytes plus the 16-byte tag, so a short note grows by about 90
-          base64 characters.
+          The whole structure is then Base64-encoded. The header is{' '} {ENVELOPE_HEADER_BYTES} bytes and the tag 16 bytes, so a short note grows by about 90 characters.
         </p>
       </ToolPanel>
     </div>
