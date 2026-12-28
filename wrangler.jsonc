@@ -1,8 +1,8 @@
 // onthisdevice.com on Cloudflare Workers, static assets only (no Worker code).
 // Headers come from public/_headers, path redirects from public/_redirects.
 // www.onthisdevice.com is redirected to the apex by a Cloudflare redirect rule.
-// Deploys: Cloudflare Workers Builds runs `npm run build:ci` and `npx wrangler deploy` on each push
-// to main. By hand: npm run deploy.
+// Deploys: .github/workflows/ci.yml, after the tests of each push to main and each data refresh.
+// By hand: npm run deploy.
 {
   "name": "onthisdevice",
   "compatibility_date": "2026-10-01",

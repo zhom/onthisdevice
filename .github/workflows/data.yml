@@ -1,8 +1,8 @@
 name: Data refresh
 
-# Fetches public data sets on a schedule, validates them and commits the result to main.
-# A push to main makes Cloudflare build and deploy the site. A fetcher that fails a check
-# writes nothing, so only complete, validated data sets are committed; the run then fails.
+# Fetches public data sets on a schedule, validates them, commits the result to main and puts it
+# live through ci.yml. A fetcher that fails a check writes nothing, so only complete, validated
+# data sets are committed; the run then fails.
 
 on:
   schedule:
@@ -33,6 +33,8 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      commit: ${{ steps.push.outputs.commit }}
     env:
       TIER: ${{ inputs.tier || (github.event.schedule == '30 16 * * *' && 'daily') || (github.event.schedule == '0 18 * * 4' && 'weekly') || (github.event.schedule == '0 6 2 * *' && 'monthly') || 'yearly' }}
       ONLY: ${{ inputs.only }}
@@ -50,6 +52,7 @@ jobs:
         continue-on-error: true
         run: node scripts/data/refresh.mjs --tier "$TIER" ${ONLY:+--only "$ONLY"}
       - name: Commit and push
+        id: push
         run: |
           git add -A src/data public/data
           if git diff --cached --quiet; then
@@ -60,7 +63,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: refresh $TIER data"
           for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             sleep $((attempt * 10))
           done
           exit 1
@@ -69,3 +75,15 @@ jobs:
         run: |
           echo "::error::One or more ${TIER} fetchers failed. Their previous data is unchanged; see the refresh step."
           exit 1
+
+  # Also when one fetcher failed: the data of the others is committed and valid.
+  live:
+    name: Test and deploy
+    needs: refresh
+    if: ${{ !cancelled() && needs.refresh.outputs.commit != '' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.refresh.outputs.commit }}
+    secrets: inherit

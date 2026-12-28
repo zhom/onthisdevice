@@ -1,12 +1,22 @@
 name: CI
 
+# Tests every change. On main, the build that passed the tests then goes live.
+# data.yml calls this workflow for its own commits, because a push by a workflow starts no other.
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to test and deploy
+        required: true
+        type: string
 
+# The newest commit of a branch wins. It contains the older ones, so nothing is lost.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -21,6 +31,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
@@ -28,15 +40,16 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-      # The build embeds the tool list with the search model. The other models are not needed
-      # to build pages, so CI fetches only this one (7 MB, cut from a 128 MB download).
+      # The detection models and engines that the site serves itself (420 MB, not in git).
       - uses: actions/cache@v6
         with:
-          path: public/models/minishlab
-          key: search-model-${{ hashFiles('src/lib/search/semantic/*.ts') }}
-      - run: node scripts/vendor-models.mjs --only /models/minishlab
+          path: |
+            public/models
+            public/ort
+            public/ocr
+          key: models-${{ hashFiles('scripts/vendor-models.mjs', 'scripts/models/checksums.json', 'src/lib/search/semantic/*.ts', 'package-lock.json') }}
       # A broken page, a missing registry entry or a file over the host's size limit fails here.
-      - run: npm run build
+      - run: npm run build:ci
       # Opens every built page in Chromium: page errors, hydration errors, CSP violations and
       # failed requests fail the job.
       - uses: actions/cache@v6
@@ -47,6 +60,16 @@ jobs:
       - run: npm run smoke:pages
       # Page errors, English left on the page and layout faults, on a sample in each language.
       - run: npm run smoke:languages
+      - name: Pack the build
+        if: github.ref == 'refs/heads/main'
+        run: tar -C dist -cf - . | zstd -T0 -3 -o dist.tar.zst
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: dist
+          path: dist.tar.zst
+          compression-level: 0
+          retention-days: 1
 
   engine:
     name: Rust engine
@@ -58,6 +81,8 @@ jobs:
         working-directory: rust
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: rust
@@ -66,3 +91,30 @@ jobs:
         run: |
           sh ../scripts/build-engine.sh
           git diff --exit-code ../src/lib/engine/engine.wasm
+
+  deploy:
+    name: Deploy
+    if: github.ref == 'refs/heads/main'
+    needs: [site, engine]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Holds CLOUDFLARE_API_TOKEN, which can change this one Worker and its domain only.
+    environment:
+      name: production
+      url: https://onthisdevice.com
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+      - run: mkdir dist && tar -C dist --zstd -xf dist.tar.zst && rm dist.tar.zst
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

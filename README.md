@@ -46,7 +46,9 @@ The scripts need `OPENROUTER_ONTHISDEVICE_KEY`. Write whole sentences in one ele
 
 ## Deployment
 
-`npm run deploy` publishes `dist/` to Cloudflare Workers static assets. `npm run build:ci` also fetches the detection models. The host serves no file above 25 MiB, and `scripts/postbuild.mjs` fails the build on one. `.github/workflows/data.yml` refreshes the data sets on a schedule.
+Each push to `main` goes live on Cloudflare Workers static assets when its tests pass (`.github/workflows/ci.yml`). `.github/workflows/data.yml` refreshes the data sets on a schedule and deploys them the same way. By hand: `npm run deploy`.
+
+`npm run build:ci` also fetches the detection models and compares them with `scripts/models/checksums.json`. The host serves no file above 25 MiB, and `scripts/postbuild.mjs` fails the build on one.
 
 ## License
 

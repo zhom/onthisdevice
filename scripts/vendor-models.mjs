@@ -5,14 +5,18 @@
  *
  *   node scripts/vendor-models.mjs            # download what is missing, rewrite the manifest
  *   node scripts/vendor-models.mjs --force    # download everything again
+ *   node scripts/vendor-models.mjs --trust    # record the checksums of new or changed files
  *   node scripts/vendor-models.mjs --only /models/minishlab   # only paths with this prefix; the
  *                                             manifest stays as it is (CI builds need just this)
  *
  * The host serves no file over 25 MiB. A larger file is stored gzip-compressed when that
  * brings it under the limit (`<path>.gz`), otherwise as numbered parts (`<path>.partN`).
  * src/lib/ml/manifest.json records each logical file; src/lib/ml/assets.ts reads it.
+ * Each push deploys the site, so a download must match scripts/models/checksums.json: a file that
+ * changed at its source stops the build until somebody looked at it and ran --trust.
  * Licences of everything vendored here: public/licenses/models.txt.
  */
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
@@ -22,6 +26,7 @@ import { SEARCH_MODEL, SEARCH_MODEL_DIMS, SEARCH_MODEL_REPO, SEARCH_MODEL_TOKENS
 const ROOT = path.resolve('public')
 const LIMIT = 24 * 1024 * 1024
 const force = process.argv.includes('--force')
+const trust = process.argv.includes('--trust')
 const onlyAt = process.argv.indexOf('--only')
 const only = onlyAt > -1 ? process.argv[onlyAt + 1] : null
 
@@ -269,6 +274,19 @@ async function fetchTo(url, dest) {
   return buf.length
 }
 
+const sumsPath = path.resolve('scripts/models/checksums.json')
+const sums = JSON.parse(fs.readFileSync(sumsPath, 'utf8'))
+
+/** Stops on a download that is not the known file. Files from node_modules are pinned by the lockfile. */
+function verify(f, abs) {
+  if (f.local) return
+  const sum = createHash('sha256').update(fs.readFileSync(abs)).digest('hex')
+  if (trust) sums[f.to] = sum
+  if (sums[f.to] === sum) return
+  fs.rmSync(abs)
+  throw new Error(`sha256 is ${sum}, expected ${sums[f.to] ?? 'an entry in checksums.json'}`)
+}
+
 /** Writes the stored form next to the logical file and returns the manifest entry. */
 function store(abs) {
   const bytes = fs.statSync(abs).size
@@ -312,6 +330,7 @@ for (const f of FILES) {
         else throw err
       }
     }
+    verify(f, abs)
   } catch (err) {
     if (f.optional) {
       delete manifest[f.to]
@@ -324,6 +343,7 @@ for (const f of FILES) {
   console.log(`${f.to}  ${(m.bytes / 1048576).toFixed(2)} MiB${m.gzip ? ` (gz ${(m.wire / 1048576).toFixed(2)})` : ''}${m.parts ? ` (${m.parts} parts)` : ''}`)
 }
 
+if (trust) fs.writeFileSync(sumsPath, JSON.stringify(Object.fromEntries(Object.entries(sums).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n')
 if (only) process.exit(0)
 
 // Drop entries (and their files) that are no longer in the list, for example an old ORT version.
