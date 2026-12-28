@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import SplitCsv from '@/components/tools/files/csv/SplitCsv.tsx'
+---
+
+<ToolLayout slug="split-csv">
+  <SplitCsv client:load />
+  <Fragment slot="explainer">
+    <h2>Four ways to split a CSV</h2>
+    <ul>
+      <li>A number of files, with the rows shared out evenly.</li>
+      <li>A number of rows for each file. Excel stops at 1,048,576 rows, and many import forms accept only 10,000 or 50,000.</li>
+      <li>A largest size, for an upload limit such as 25 MB.</li>
+      <li>The values in a column, for example one file for each country, customer or month.</li>
+    </ul>
+    <p>Each new file gets the row with the column names, so it can be opened and imported by itself.</p>
+    <h2>Rows are never cut</h2>
+    <p>
+      A cell can hold a line break when it is inside quotation marks, as in an address or a comment. Tools that count lines cut such
+      a row in half. This page follows the quotation marks and cuts only at the end of a row. The rows are copied as they are,
+      so quotes, spaces, leading zeros and dates do not change.
+    </p>
+    <h2>Large files</h2>
+    <p>
+      The page reads the file in pieces of 4 MB and remembers only where each row starts. A file of 1 GB takes some seconds, and
+      it does not have to fit in memory. Files in UTF-16 or Windows-1252 become UTF-8.
+    </p>
+  </Fragment>
+</ToolLayout>

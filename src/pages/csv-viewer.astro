@@ -1,0 +1,28 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import CsvViewer from '@/components/tools/files/csv/CsvViewer.tsx'
+---
+
+<ToolLayout slug="csv-viewer">
+  <CsvViewer client:load />
+  <Fragment slot="explainer">
+    <h2>Look at a CSV without a spreadsheet</h2>
+    <p>
+      Excel changes a CSV when it opens it: long numbers turn into 1.23E+15, leading zeros go, and some codes become dates. This page
+      shows every cell as it is in the file and never writes to it. It also opens files with more rows than Excel can hold.
+    </p>
+    <h2>Search, sort and save</h2>
+    <ul>
+      <li>Type a text to see only the rows that contain it, in all columns or in one.</li>
+      <li>Press a column name to sort it, press again for the other direction, and once more for the original order. Numbers sort by value, and empty cells go last.</li>
+      <li>Save the rows that you see as a new CSV.</li>
+    </ul>
+    <p>The number at the left is the row number in the file, also after sorting, so you can find the row again in another program.</p>
+    <h2>If everything is in one column</h2>
+    <p>
+      The page tests commas, semicolons, tabs and vertical bars and takes the one that gives even rows. If a file has only a few rows,
+      the guess can be wrong. Choose another one under <strong>Delimiter and characters</strong>, and do the same with the characters when
+      letters such as ü look like Ã¼.
+    </p>
+  </Fragment>
+</ToolLayout>

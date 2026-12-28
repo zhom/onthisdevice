@@ -1,0 +1,36 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import HarSanitizer from '@/components/tools/files/har/HarSanitizer.tsx'
+---
+
+<ToolLayout slug="har-sanitizer">
+  <HarSanitizer client:load />
+  <Fragment slot="explainer">
+    <h2>Why a HAR file is sensitive</h2>
+    <p>
+      A HAR file records everything that a browser tab sent and received. Support teams ask for it to find an error. It also
+      holds your session cookies, and someone who has them can use your account without the password. In 2023, attackers took
+      session tokens out of HAR files that customers had uploaded to a support system and used them to enter those accounts.
+    </p>
+    <h2>What stays in the clean file</h2>
+    <p>
+      The order and timing of the requests, the methods, status codes, sizes, content types, addresses without secret values,
+      and all harmless headers. That is enough to find slow requests, failed calls, redirects and wrong headers. Cookie names
+      stay, because a missing cookie is a common cause of errors.
+    </p>
+    <p>
+      If support needs the text of an error message, switch off <strong>Everything that was received</strong>. Read the file in a text editor before you send it.
+    </p>
+    <h2>Sign out as well</h2>
+    <p>
+      The page finds secrets by their names and by known patterns. An unusual token under a harmless name can stay, so add it to
+      your own words when you know it. After you send a HAR file, sign out on that site. This ends the session, and old cookies in
+      the file stop working.
+    </p>
+    <h2>How to record a HAR file</h2>
+    <p>
+      Open the developer tools with F12, go to Network, reload the page and repeat the problem. Then use the export button, or right-click
+      the list and save all as HAR.
+    </p>
+  </Fragment>
+</ToolLayout>

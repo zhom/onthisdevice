@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import MergeCsv from '@/components/tools/files/csv/MergeCsv.tsx'
+---
+
+<ToolLayout slug="merge-csv-files">
+  <MergeCsv client:load />
+  <Fragment slot="explainer">
+    <h2>How the columns are matched</h2>
+    <p>
+      The page compares the column names without looking at capital letters or spaces around them. If one file has
+      <code>name, email</code> and the next has <code>Email, Name, Phone</code>, the result has the three columns name, email and
+      Phone, and every value is in the right place. Where a file has no such column, the cell stays empty. The order comes from the
+      first file, so put the most complete one on top.
+    </p>
+    <h2>Common mistakes this avoids</h2>
+    <ul>
+      <li>Joining files in a text editor repeats the column names in the middle of the data.</li>
+      <li>A file without a line end at the bottom glues its last row to the first row of the next one.</li>
+      <li>Files with semicolons and files with commas do not fit together. Here each file is read with its own delimiter, and the result has one.</li>
+      <li>Old Excel exports use Windows-1252, so letters such as é break when they are mixed with UTF-8. The result is always UTF-8.</li>
+    </ul>
+    <h2>Find out where a row came from</h2>
+    <p>
+      Turn on <strong>Add a column with the file name</strong> before you merge monthly exports or answers from different forms. You can
+      filter by that column later, or split the file again with <a href="/split-csv">Split CSV</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

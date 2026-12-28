@@ -28,7 +28,8 @@ export const ENCODINGS = [
 
 export const encodingLabel = (id: string): string => ENCODINGS.find((e) => e.value === id)?.label ?? id
 
-export function detectEncoding(bytes: Uint8Array): { encoding: string; guessed: boolean } {
+/** `partial` means that the bytes are only the start of a file, so a letter can be cut at the end. */
+export function detectEncoding(bytes: Uint8Array, partial = false): { encoding: string; guessed: boolean } {
   if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) return { encoding: 'utf-8', guessed: false }
   if (bytes[0] === 0xff && bytes[1] === 0xfe) return { encoding: 'utf-16le', guessed: false }
   if (bytes[0] === 0xfe && bytes[1] === 0xff) return { encoding: 'utf-16be', guessed: false }
@@ -42,7 +43,7 @@ export function detectEncoding(bytes: Uint8Array): { encoding: string; guessed: 
   if (odd > sample.length * 0.1 && even < odd / 10) return { encoding: 'utf-16le', guessed: false }
   if (even > sample.length * 0.1 && odd < even / 10) return { encoding: 'utf-16be', guessed: false }
   try {
-    new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+    new TextDecoder('utf-8', { fatal: true }).decode(bytes, { stream: partial })
     return { encoding: 'utf-8', guessed: false }
   } catch {
     return { encoding: 'windows-1252', guessed: true }
