@@ -10,17 +10,14 @@ import OrganizePdf from '@/components/tools/pdf/OrganizePdf.tsx'
     <section>
       <h2>How to reorder pages in a PDF</h2>
       <ol>
-        <li>Drop the PDF onto the box above. Each page shows as a thumbnail card.</li>
-        <li>
-          Drag a card to a new position, or use the ◀ and ▶ buttons on the card. The buttons work with
-          the keyboard, so the whole tool works without a mouse.
-        </li>
-        <li>Rotate, duplicate or delete individual pages with the buttons underneath each thumbnail.</li>
-        <li>Press <strong>Export PDF</strong> to build the reorganised document and download it.</li>
+        <li>Drop the PDF onto the box above. Each page shows as a thumbnail.</li>
+        <li>Drag a page to a new position, or use its ◀ and ▶ buttons.</li>
+        <li>Rotate, duplicate or delete pages with the buttons under each thumbnail.</li>
+        <li>Press <strong>Export PDF</strong> and download.</li>
       </ol>
       <p>
-        Deleted pages go to a restore strip and are not discarded. Before you export,
-        <strong>Reset</strong> returns the document to its original state at any time.
+        Deleted pages go to a strip where you can restore them. <strong>Reset</strong> returns the
+        document to its original state.
       </p>
     </section>
 
@@ -63,33 +60,24 @@ import OrganizePdf from '@/components/tools/pdf/OrganizePdf.tsx'
         </table>
       </div>
       <p>
-        The small grey label under each card (for example <code class="font-mono">p7</code>) is the
-        page's number in the original file, so you can always see where a card came from.
+        The small label under each card (for example <code class="font-mono">p7</code>) is the page
+        number in the original file.
       </p>
     </section>
 
     <section>
-      <h2>Fixing a badly scanned document</h2>
+      <h2>Fronts and backs in two scans</h2>
       <p>
-        A sheet-feed scanner without duplex gives all the fronts, then all the backs in reverse order.
-        To fix it here: scan the fronts, scan the backs, merge the two files, then use this tool to
-        interleave them. Drag the last back page after the first front page and work inwards. For a
-        small document that takes under a minute. The page content is not rendered again, so nothing
-        degrades.
-      </p>
-      <p>
-        Export copies page objects exactly, so you can organise the same PDF many times with no
-        generational loss: the tenth export is byte-for-byte as sharp as the first.
+        If your scanner reads one side at a time, use <a href="/merge-alternate-pdf-pages">Merge
+        Alternate PDF Pages</a> to put the fronts and backs in order.
       </p>
     </section>
 
     <section>
-      <h2>Large documents</h2>
+      <h2>Quality and size</h2>
       <p>
-        Thumbnails render one page at a time, so the interface stays responsive, and a progress bar
-        shows the progress. A few hundred pages is fine on a laptop. On a phone, the previews take
-        longer and memory is the limit. Nothing is uploaded, so a confidential document stays
-        confidential.
+        Pages are copied unchanged, so you can export the same PDF many times without loss. A few
+        hundred pages work well on a laptop. On a phone, the previews take longer.
       </p>
     </section>
   </Fragment>

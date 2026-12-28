@@ -8,14 +8,8 @@ import PdfSecureToMarkdown from '@/components/tools/pdf-convert/PdfSecureToMarkd
 
   <Fragment slot="explainer">
     <section>
-      <h2>A PDF does not contain paragraphs</h2>
-      <p>
-        A PDF page is a list of drawing instructions: put this glyph at this coordinate in this font
-        at this size, then the next one. The file has no paragraphs, headings, lists or tables, only
-        positions. So a PDF to Markdown tool must rebuild structure that was never recorded, and the
-        question is how well it does that.
-      </p>
-      <p>Here is what this one infers, and from what:</p>
+      <h2>How the structure is detected</h2>
+      <p>A PDF stores letters at positions, without headings or lists. The tool works them out:</p>
       <div class="overflow-x-auto">
         <table>
           <thead>
@@ -25,10 +19,7 @@ import PdfSecureToMarkdown from '@/components/tools/pdf-convert/PdfSecureToMarkd
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Lines</td>
-              <td>Glyph runs clustered by baseline, within 40% of the local font size</td>
-            </tr>
+            <tr> <td>Lines</td> <td>Text at the same height, within 40% of the font size</td> </tr>
             <tr>
               <td>Word spaces</td>
               <td>Horizontal gaps wider than about 0.28 of the font size</td>
@@ -37,17 +28,8 @@ import PdfSecureToMarkdown from '@/components/tools/pdf-convert/PdfSecureToMarkd
               <td>Paragraph breaks</td>
               <td>A vertical gap more than 1.75× the line height</td>
             </tr>
-            <tr>
-              <td>Headings</td>
-              <td>
-                Font sizes more than 12% above the size that carries the most characters, ranked
-                descending into levels 1–4
-              </td>
-            </tr>
-            <tr>
-              <td>Bold</td>
-              <td>The embedded font's own bold flag, or "Bold/Black/Semibold" in its name</td>
-            </tr>
+            <tr> <td>Headings</td> <td> Font sizes more than 12% above the size that carries the most characters, as levels 1–4 </td> </tr>
+            <tr> <td>Bold</td> <td>A bold font</td> </tr>
             <tr>
               <td>Bullets</td>
               <td>A leading •, ‣, ▪, –, - or * followed by a space</td>
@@ -70,88 +52,47 @@ import PdfSecureToMarkdown from '@/components/tools/pdf-convert/PdfSecureToMarkd
     </section>
 
     <section>
-      <h2>Why Markdown is the right format for feeding an LLM</h2>
+      <h2>Using the Markdown with an AI chatbot</h2>
       <p>
-        Language models read structure. Given a wall of undifferentiated text they will find the
-        answer eventually; given headings, bullets and tables they follow the document's own
-        hierarchy, which measurably improves retrieval and summarisation. Markdown is also the
-        markup they saw most during training, and it is compact: no closing tags use up your context
-        window.
-      </p>
-      <p>
-        The character count under the result includes a rough token estimate at four characters per
-        token, which is close enough to tell you whether a document will fit in a given context
-        window before you paste it.
-      </p>
-      <p>
-        One thing to be clear about: the <strong>conversion</strong> happens here and goes nowhere.
-        The <strong>paste</strong> afterwards goes to whoever runs the chatbot. If the document is
-        one you would not upload to a converter, think about that second step too.
+        Headings, lists and tables help a language model follow the document. The result shows an
+        estimate of the tokens, at four characters per token. When you paste the text into a chatbot,
+        it goes to the company that runs it.
       </p>
     </section>
 
     <section>
-      <h2>Running heads, page numbers and other noise</h2>
+      <h2>Headers, footers and page numbers</h2>
       <p>
-        Printed documents repeat things that make no sense in a Markdown file: the document title at
-        the top of every page, a page number at the bottom, a confidentiality notice in the footer.
-        With "strip running heads" enabled, the tool normalises the top two and bottom two lines of
-        every page (replacing digits with a placeholder so "Page 4" and "Page 5" count as the same
-        line), and drops anything that appears on 60 per cent or more of the pages.
-      </p>
-      <p>
-        Turn it off if your document is short, or if an important line repeats, for example a
-        recurring section label in a form.
+        "Strip running heads" removes lines that repeat at the top or bottom of 60 percent or more of
+        the pages. Turn it off if your document is short or if a repeated line is important.
       </p>
     </section>
 
     <section>
-      <h2>What will not convert well</h2>
+      <h2>What does not convert well</h2>
       <ul>
+        <li>Scans have no text. Run <a href="/ocr-pdf">OCR PDF</a> first.</li>
+        <li>Pages with several columns: lines from two columns can alternate.</li>
         <li>
-          Scans: with no text layer, there is nothing to read. The tool tells you so and does not
-          give an empty file. Reading pixels needs OCR, which this tool does not include, because
-          OCR engines small enough for a browser are not accurate enough.
+          Tables with merged cells or several header rows. Turn table detection off if the result is
+          wrong.
         </li>
-        <li>
-          Multi-column layouts. Academic papers and newspapers interleave columns
-          in reading order that geometry alone cannot always recover. Expect lines from two columns
-          to alternate.
-        </li>
-        <li>
-          Complex tables. Merged cells, nested headers and ragged alignment defeat
-          the column detector. Turn table detection off if it is producing nonsense.
-        </li>
-        <li>
-          Mathematics. Equations are laid out as individually positioned glyphs,
-          often in a symbol font. They come out as scrambled characters, not LaTeX.
-        </li>
-        <li>
-          Ligatures and hyphenation. Some PDFs encode "fi" as one glyph with no
-          Unicode mapping, and hyphenated line breaks are rejoined only when the previous line ends
-          in a hyphen.
-        </li>
+        <li>Equations come out as scrambled characters.</li>
+        <li>Some PDFs store "fi" as one symbol, which can be lost.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Where to go instead</h2>
+      <h2>Related tools</h2>
       <ul>
+        <li><a href="/pdf-to-text">PDF to Text</a> for the words without structure.</li>
+        <li><a href="/pdf-to-word">PDF to Word</a> for an editable document.</li>
         <li>
-          Want the words with no structure at all? <a href="/pdf-to-text">PDF to text</a> is faster
-          and has fewer ways to be wrong.
+          <a href="/pdf-to-excel">PDF to Excel</a> or <a href="/pdf-to-csv">PDF to CSV</a> for tables.
         </li>
         <li>
-          Want an editable document? <a href="/pdf-to-word">PDF to Word</a>.
-        </li>
-        <li>
-          Want the tables as data? <a href="/pdf-to-excel">PDF to Excel</a> or
-          <a href="/pdf-to-csv">PDF to CSV</a> use the same column clustering with a control for the
-          snapping tolerance.
-        </li>
-        <li>
-          Going the other way? <a href="/markdown-to-pdf">Markdown to PDF</a> and
-          <a href="/markdown-to-word">Markdown to Word</a>.
+          <a href="/markdown-to-pdf">Markdown to PDF</a> and <a href="/markdown-to-word">Markdown to
+          Word</a> for the other direction.
         </li>
       </ul>
     </section>

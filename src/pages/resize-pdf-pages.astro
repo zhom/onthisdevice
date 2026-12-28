@@ -8,26 +8,28 @@ import ResizePdfPages from '@/components/tools/pdf/ResizePdfPages.tsx'
 
   <Fragment slot="explainer">
     <section>
-      <h2>Changing the paper size of a PDF</h2>
-      <p>
-        A PDF page has no fixed &ldquo;size&rdquo; the way a photo has a pixel count. It has a rectangle
-        measured in PostScript points (72 to the inch) and drawing instructions placed inside it. To resize
-        PDF pages, you decide how big the new rectangle is and what happens to the drawing instructions.
-      </p>
-      <p>
-        This tool lets you set both. You choose the sheet, and you choose whether the content is scaled to
-        fit it or kept at its original size and centred. The content stays vector, so nothing is rasterised
-        and no quality is lost.
-      </p>
+      <h2>Scale to fit or keep the original size?</h2>
+      <ul>
+        <li>
+          <strong>Scale to fit</strong> makes the content fill the new sheet. The proportions stay the
+          same, so nothing is stretched or cut off.
+        </li>
+        <li>
+          <strong>Keep original size and center</strong> leaves the content at 100%. Use it to put an
+          A5 page on A4, or to make the paper smaller around a small drawing. Content larger than the
+          sheet is cut off in print.
+        </li>
+      </ul>
+      <p>The results table shows the scale for the first pages.</p>
     </section>
 
     <section>
-      <h2>Standard paper sizes in points</h2>
+      <h2>Paper sizes</h2>
       <table>
         <thead>
           <tr>
             <th scope="col">Size</th>
-            <th scope="col">Millimetres</th>
+            <th scope="col">Millimeters</th>
             <th scope="col">Inches</th>
             <th scope="col">Points (portrait)</th>
           </tr>
@@ -42,54 +44,25 @@ import ResizePdfPages from '@/components/tools/pdf/ResizePdfPages.tsx'
         </tbody>
       </table>
       <p>
-        A4 and Letter are the difficult pair. Letter is 6 mm wider and 18 mm shorter, so neither contains
-        the other. A4 content scaled onto Letter is at about 94%, with white bands at the top and bottom;
-        Letter onto A4 is at about 97%, with bands at the sides. A conversion between the two without bands
-        must crop or stretch the content.
-      </p>
-    </section>
-
-    <section>
-      <h2>Scale to fit versus keep original size</h2>
-      <ul>
-        <li>
-          <strong>Scale to fit</strong> multiplies the content by the smaller of the width and height ratios
-          and centres it. The aspect ratio stays the same, so nothing is stretched or cut off. This is almost
-          always the right choice.
-        </li>
-        <li>
-          <strong>Keep original size and centre</strong> keeps the content at 100% on the new sheet. Use it to
-          shrink the paper around a small drawing, or to put an A5 page on A4 for printing. Content larger
-          than the sheet overhangs and is clipped when printed.
-        </li>
-      </ul>
-      <p>
-        The results table shows the exact scale factor for each of the first pages, so you can see whether
-        a document was shrunk by 3% or by 30%.
+        A4 on Letter is scaled to about 94%, with white bands at the sides. Letter on A4 is scaled to
+        about 97%, with bands at the top and bottom.
       </p>
     </section>
 
     <section>
       <h2>What is lost</h2>
       <p>
-        The tool draws each page onto a new sheet, so it rebuilds the page object. Link annotations,
-        bookmark destinations, form fields and comment markers belong to the old page object and are not
-        copied. Text, fonts, images and vector art are copied.
-      </p>
-      <p>
-        If your document needs its links or form fields and you only need more white space, use
-        <a href="/add-margins-to-pdf">Add Margins to PDF</a> in its lossless mode. It enlarges only the page
-        rectangle and leaves each object where it was.
+        Links, bookmarks, form fields and comments are not copied. Text, fonts and images are, and
+        text stays sharp. To keep links and fields and only add white space, use <a
+        href="/add-margins-to-pdf">Add Margins to PDF</a>.
       </p>
     </section>
 
     <section>
-      <h2>Mixed-size documents</h2>
+      <h2>Mixed page sizes</h2>
       <p>
-        Reports assembled from several sources often mix page sizes, which shows when the printer starts to
-        alternate trays. Set the orientation to <strong>match each page</strong> and each page goes on the
-        same sheet size in its own orientation. The document then uses one tray and landscape tables stay
-        landscape.
+        Set the orientation to <strong>match each page</strong>. All pages get the same paper size,
+        and wide tables stay landscape.
       </p>
     </section>
   </Fragment>

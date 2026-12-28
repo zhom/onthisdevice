@@ -10,26 +10,18 @@ import PdfPageCounter from '@/components/tools/pdf/PdfPageCounter.tsx'
     <section>
       <h2>How to count the pages in a PDF</h2>
       <ol>
-        <li>Drop one PDF, or a whole folder of them, onto the box above.</li>
-        <li>Each file gets a card with its page count, metadata and page-size breakdown.</li>
-        <li>The summary at the top adds everything up; copy it as text or download a CSV.</li>
-        <li>
-          Press <strong>Measure page weights</strong> on any file to see which pages carry the bulk
-          of the file size.
-        </li>
+        <li>Drop one or more PDFs onto the box above.</li>
+        <li>Each file gets a card with its page count, metadata and page sizes.</li>
+        <li>Copy the total as text or download a CSV.</li>
+        <li>Press <strong>Measure page weights</strong> to see which pages take the most space.</li>
       </ol>
-      <p>
-        The PDF page counter is fast because a PDF stores its page count in the document catalogue, so
-        the tool does not need to render anything.
-      </p>
     </section>
 
     <section>
-      <h2>Standard paper sizes in points</h2>
+      <h2>Paper sizes in points</h2>
       <p>
-        PDF measures everything in PostScript points: 1 point = 1/72 inch = 0.3528 mm. The tool
-        matches each page against these sizes with a small tolerance and reports anything else as a
-        custom size.
+        One PDF point is 1/72 inch or 0.3528 mm. Pages that match none of these sizes are listed as
+        custom.
       </p>
       <div class="overflow-x-auto">
         <table class="min-w-[560px]">
@@ -37,7 +29,7 @@ import PdfPageCounter from '@/components/tools/pdf/PdfPageCounter.tsx'
             <tr>
               <th scope="col">Size</th>
               <th scope="col">Points</th>
-              <th scope="col">Millimetres</th>
+              <th scope="col">Millimeters</th>
               <th scope="col">Inches</th>
             </tr>
           </thead>
@@ -66,32 +58,34 @@ import PdfPageCounter from '@/components/tools/pdf/PdfPageCounter.tsx'
     </section>
 
     <section>
-      <h2>Reading the metadata</h2>
+      <h2>Reading the details</h2>
       <ul>
-        <li><strong>Producer</strong> is the library that wrote the file; <strong>Creator</strong> is the application the content came from. Together they usually show how a document was made: a scanner driver, a word processor, a LaTeX toolchain.</li>
-        <li><strong>PDF version</strong> tells you which feature set the file relies on. 1.4 is the old universal baseline, 1.7 is the ISO standard used by most current software, 2.0 is the newest revision.</li>
-        <li><strong>Linearized</strong> means the file is arranged so a reader can display page one before the rest has downloaded. This is common for documents published on the web.</li>
-        <li><strong>Contains a form</strong> flags an AcroForm, which is worth knowing before you flatten or rasterise the file and lose the fields.</li>
+        <li>
+          <strong>Creator</strong> is the program the document was written in, and
+          <strong>Producer</strong> is the software that wrote the PDF.
+        </li>
+        <li>
+          <strong>PDF version</strong>: 1.7 is what most current software writes, and 2.0 is the
+          newest.
+        </li>
+        <li>
+          <strong>Linearized</strong> means that a browser can show page one before the whole file has
+          loaded.
+        </li>
+        <li><strong>Contains a form</strong> means that the file has form fields.</li>
       </ul>
       <p>
-        Metadata is stored in plain text inside the file. If you are sending a document outside your
-        organisation, check the Author and Title fields. They often still hold the name of a
-        template's original owner.
+        To change or remove the author and title, use the <a href="/pdf-metadata-editor">PDF metadata
+        editor</a>.
       </p>
     </section>
 
     <section>
-      <h2>How per-page weight is measured</h2>
+      <h2>How page weight is measured</h2>
       <p>
-        No field in a PDF says how many bytes a page uses, because content is shared, compressed and
-        interleaved. To get a usable number, each page is exported on its own into a
-        minimal one-page document and that document is measured. Pages carrying a big scan or photo
-        stand out immediately.
-      </p>
-      <p>
-        Two caveats: resources shared between pages (fonts, logos) are counted once per page, so the
-        individual figures add up to more than the file size, and the measurement re-saves every page,
-        which takes a moment on long documents. Use it as a relative ranking, not an audit.
+        The tool saves each page as its own PDF and measures it. Shared fonts and logos count for
+        every page, so the figures add up to more than the file size. Use them to find the largest
+        pages. For a smaller file, use <a href="/compress-pdf">Compress PDF</a>.
       </p>
     </section>
   </Fragment>

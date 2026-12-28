@@ -8,11 +8,11 @@ import ResizeVideo from '@/components/tools/media/ResizeVideo.tsx'
   <Fragment slot="explainer">
     <h2>How to resize a video</h2>
     <ol>
-      <li>Drop the video in. The tool reads its current resolution from the file.</li>
-      <li>Pick a preset such as 1080p, 720p or 480p. Presets keep the original aspect ratio, so the tool calculates the width.</li>
-      <li>Choose <strong>Custom size…</strong> when you need an exact frame, then decide whether to letterbox, crop or stretch to reach it.</li>
-      <li>Change the quality under advanced options if the default CRF 23 does not suit you.</li>
-      <li>Press <strong>Resize video</strong> and download the result.</li>
+      <li>Drop the video in. The tool shows its resolution.</li>
+      <li>Pick a preset such as 1080p, 720p or 480p. The proportions stay the same.</li>
+      <li>For an exact frame, choose <strong>Custom size…</strong> and then pad, crop or stretch.</li>
+      <li>Change the quality under advanced options if you want.</li>
+      <li>Press <strong>Resize video</strong> and download.</li>
     </ol>
 
     <h2>Standard video resolutions</h2>
@@ -67,14 +67,18 @@ import ResizeVideo from '@/components/tools/media/ResizeVideo.tsx'
       </table>
     </div>
 
-    <h2>Letterbox, crop or stretch?</h2>
-    <p>
-      These options apply only when the target frame has a different shape from the source.
-    </p>
+    <h2>Pad, crop or stretch?</h2>
+    <p>These options matter only when the new frame has another shape.</p>
     <ul>
-      <li><strong>Fit inside and pad</strong> (letterbox) keeps the whole picture and fills the gap with bars. The filter chain is <code>scale=W:H:force_original_aspect_ratio=decrease</code> followed by <code>pad</code>. It is the safest default and the right choice for footage you did not shoot.</li>
-      <li><strong>Fill and crop</strong> scales the picture until it covers the frame, then trims the overflow equally from both sides. Use it to turn 16:9 into a 9:16 vertical clip when the subject is centred. When the subject is off centre, it gets cut.</li>
-      <li><strong>Stretch</strong> forces the picture into the frame and distorts it. Use it only to correct footage that was squashed to begin with, such as anamorphic material with a broken aspect flag.</li>
+      <li><strong>Fit inside and pad</strong> keeps the whole picture and adds bars.</li>
+      <li>
+        <strong>Fill and crop</strong> fills the frame and cuts the edges equally. It suits a 9:16
+        vertical clip with the subject in the center.
+      </li>
+      <li>
+        <strong>Stretch</strong> distorts the picture. Use it only to correct a video that is already
+        squashed.
+      </li>
     </ul>
 
     <h2>Common video sizes</h2>
@@ -112,20 +116,13 @@ import ResizeVideo from '@/components/tools/media/ResizeVideo.tsx'
       </table>
     </div>
 
-    <h2>Why widths and heights must be even</h2>
-    <p>
-      H.264 and VP9 store colour information at half the resolution of brightness (the 4:2:0 chroma
-      layout), so each chroma sample covers a 2 × 2 block of pixels. An odd dimension leaves a half-block
-      the encoder cannot represent, and the encoder refuses the job. The tool rounds each value you type
-      down to the nearest even number.
-    </p>
+    <h2>Even numbers</h2>
+    <p>H.264 and VP9 need an even width and height, so an odd number is rounded down.</p>
 
-    <h2>Resizing always re-encodes</h2>
+    <h2>Quality</h2>
     <p>
-      A new pixel grid means each frame is decoded, rescaled with a Lanczos filter and encoded again.
-      There is no lossless shortcut, so pick CRF 18-21 if the result must look identical to the source.
-      If you only need a smaller file and not a specific resolution, <a href="/compress-video">compress
-      video</a> has finer controls.
+      The video is always encoded again. For a result that looks the same as the source, pick CRF
+      18–21. If you only need a smaller file, use <a href="/compress-video">compress video</a>.
     </p>
   </Fragment>
 </ToolLayout>

@@ -9,10 +9,13 @@ import RemoveExifData from '@/components/tools/image-edit/RemoveExifData.tsx'
   <Fragment slot="explainer">
     <h2>How to remove EXIF and other metadata</h2>
     <ol>
-      <li>Drop in the photos you want to share. The tool parses each one and lists every tag it found.</li>
-      <li>Expand a file to read the full list: camera body, lens, serial number, exposure, timestamps, captions, and GPS coordinates if present.</li>
-      <li>Press <strong>Remove metadata</strong>. The tool decodes each image to raw pixels and encodes a new file from them, so no metadata can carry over.</li>
-      <li>The tool parses the cleaned file again and shows the tag count. A green “verified clean” badge means the second parse found nothing.</li>
+      <li>Drop in your photos. The tool lists the tags it finds in each one.</li>
+      <li>Open a file to see the full list, with the camera, serial number, times and GPS position.</li>
+      <li>Press <strong>Remove metadata</strong>. The tool writes a new file from the pixels.</li>
+      <li>
+        Check the result. The green “verified clean” badge means that the tool read the new file and
+        found no tags.
+      </li>
     </ol>
 
     <h2>What EXIF data a photo holds</h2>
@@ -22,35 +25,24 @@ import RemoveExifData from '@/components/tools/image-edit/RemoveExifData.tsx'
         <tbody>
           <tr><td>EXIF: camera</td><td>Make, model, body and lens serial numbers, firmware</td><td>Links each photo you post to the same physical camera</td></tr>
           <tr><td>EXIF: exposure</td><td>Shutter, aperture, ISO, focal length, flash</td><td>Low, but shows your gear and habits</td></tr>
-          <tr><td>EXIF: timestamps</td><td>Original, digitised and modified dates, timezone offset</td><td>Puts you at a location at a specific minute</td></tr>
-          <tr><td>GPS IFD</td><td>Latitude, longitude, altitude, heading, accuracy</td><td>High: the exact spot where the shutter fired, to a few metres</td></tr>
+          <tr><td>EXIF: timestamps</td><td>Original, digitized and modified dates, timezone offset</td><td>Puts you at a location at a specific minute</td></tr>
+          <tr><td>GPS IFD</td><td>Latitude, longitude, altitude, heading, accuracy</td><td>High: the exact spot where the shutter fired, to a few meters</td></tr>
           <tr><td>IPTC</td><td>Caption, headline, byline, credit, city, country, keywords</td><td>Names, employers and locations added by editing software</td></tr>
-          <tr><td>XMP</td><td>Editing history, software used, ratings, catalogue IDs</td><td>Shows your workflow and sometimes local file paths</td></tr>
+          <tr><td>XMP</td><td>Editing history, software used, ratings, catalog IDs</td><td>Shows your workflow and sometimes local file paths</td></tr>
           <tr><td>Maker note</td><td>Vendor-specific data, sometimes face-detection results</td><td>Undocumented and unpredictable</td></tr>
-          <tr><td>Thumbnail</td><td>A small JPEG preview embedded in the file</td><td>Can still show the uncropped original image</td></tr>
+          <tr><td>Thumbnail</td><td>A small JPEG preview embedded in the file</td><td>Can still show the photo before it was cropped</td></tr>
         </tbody>
       </table>
     </div>
+
+    <h2>Does the quality change?</h2>
     <p>
-      Some editors update the main image but not the embedded thumbnail, so a cropped photo can still
-      hold a small copy of what you cropped out. Re-encoding from pixels removes the thumbnail with
-      everything else.
+      A JPEG is compressed once more at quality 95, which you cannot see. PNG output is identical and
+      larger. To remove metadata without a new encode, use <a href="/remove-metadata">Remove
+      Metadata</a>, which also works for PDFs, Office files and videos.
     </p>
 
-    <h2>Why re-encoding is the reliable method</h2>
-    <p>
-      There are two ways to strip metadata. One is to walk the file structure and delete the segments the
-      parser recognises. It is fast and keeps the compressed data exactly, but it removes only what the
-      parser knows. Vendor extensions, unusual XMP packets and application-specific segments can get through.
-    </p>
-    <p>
-      The other is to decode the image to a raw pixel buffer and write a new file from it. Only pixels go
-      into the new file, so no other data can remain. This tool uses that method. The cost is one
-      re-compression pass for JPEG output, and at quality 95 that generation loss is invisible. PNG output
-      is pixel-perfect but larger.
-    </p>
-
-    <h2>Which channels strip metadata</h2>
+    <h2>Which apps remove metadata?</h2>
     <div class="overflow-x-auto">
       <table>
         <thead><tr><th>Channel</th><th>Metadata removed?</th></tr></thead>
@@ -67,23 +59,22 @@ import RemoveExifData from '@/components/tools/image-edit/RemoveExifData.tsx'
       </table>
     </div>
 
-    <h2>When you should keep the metadata</h2>
+    <h2>When to keep the metadata</h2>
     <p>
-      Metadata is a problem only when it goes further than you intended. Keep it in your own archive: dates
-      and camera settings make a library searchable, GPS gives a map view, and IPTC credit fields are how
-      photographers get paid. Keep full metadata on the master copy and strip it from the copy you publish.
-      To read all the tags first, use the <a href="/image-metadata-viewer">metadata viewer</a>.
+      Keep it in your own archive, because dates, GPS and credit fields make photos easy to find.
+      Remove it from the copies you share. To read all tags, use the <a
+      href="/image-metadata-viewer">metadata viewer</a>.
     </p>
 
-    <h2>Turning geotagging off at the source</h2>
+    <h2>Turning off location in the camera</h2>
     <ul>
-      <li>iPhone: Settings → Privacy &amp; Security → Location Services → Camera → Never. Or, when you share, tap Options at the top of the share sheet and turn off Location.</li>
+      <li>
+        iPhone: Settings → Privacy &amp; Security → Location Services → Camera → Never. Or, when you
+        share, tap Options at the top of the share sheet and turn off Location.
+      </li>
       <li>Android: open the Camera app → Settings → turn off “Save location” or “Location tags”.</li>
-      <li>Dedicated cameras: turn off the built-in GPS, and unpair phone-based location logging in the companion app.</li>
+      <li>Dedicated cameras: turn off the built-in GPS and the location link to your phone.</li>
     </ul>
-    <p>
-      These settings affect only new photos. Photos already in your library still hold their coordinates;
-      use this tool to remove them.
-    </p>
+    <p>Photos you already took keep their coordinates.</p>
   </Fragment>
 </ToolLayout>
