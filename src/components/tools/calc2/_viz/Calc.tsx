@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { CopyButton } from '@/components/shared/CopyButton'
 import { Formula } from '@/components/shared/Formula'
 import { AnimatedNumber } from '@/components/viz/AnimatedNumber'
+import { d } from '@/lib/i18n/text'
 import { cn } from '@/lib/utils'
 import { parseNum } from './format'
 
@@ -379,7 +380,7 @@ export function Stat({ label, value, format, unit }: { label: ReactNode; value: 
 
 /** The formula with the visitor's numbers, one step per line. */
 export function Working({ lines, caption, title = 'Formula and working' }: { lines: string[]; caption?: ReactNode; title?: string }) {
-  const text = lines.join('\n')
+  const text = lines.map((line) => d(line)).join('\n')
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between gap-3">

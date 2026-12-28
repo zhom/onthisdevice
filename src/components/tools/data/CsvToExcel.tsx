@@ -248,7 +248,7 @@ export default function CsvToExcel() {
                         1
                       </th>
                       {preview[0].map((cell, c) => (
-                        <th key={c} scope="col" className="max-w-[14rem] truncate border px-2 py-1 align-top">
+                        <th key={c} scope="col" translate="no" className="max-w-[14rem] truncate border px-2 py-1 align-top">
                           {cell === null ? '' : String(cell)}
                         </th>
                       ))}
@@ -263,6 +263,7 @@ export default function CsvToExcel() {
                       </td>
                       {row.map((cell, c) => (
                         <td
+                          translate="no"
                           key={c}
                           className={`max-w-[14rem] truncate border px-2 py-1 align-top ${
                             typeof cell === 'number' ? 'text-end tabular-nums' : ''

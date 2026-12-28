@@ -246,8 +246,8 @@ export function AnonymizeCsv() {
                   <p className="truncate font-mono text-xs text-muted-foreground" title={sample}>
                     {sample ? (
                       <>
-                        {sample.slice(0, 40)}
-                        {p.action !== 'keep' ? <> → {p.action === 'drop' ? 'removed' : (examples[i] ?? '').slice(0, 40)}</> : null}
+                        <span translate="no">{sample.slice(0, 40)}</span>
+                        {p.action === 'keep' ? null : p.action === 'drop' ? <> → <span>removed</span></> : <> → <span translate="no">{(examples[i] ?? '').slice(0, 40)}</span></>}
                       </>
                     ) : (
                       'empty'

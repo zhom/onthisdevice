@@ -339,7 +339,7 @@ export default function WordCounter() {
                 {stats.keywords.map((keyword, index) => (
                   <tr key={keyword.term} className="border-b border-border last:border-0">
                     <td className="py-1.5 pe-3 tabular-nums text-muted-foreground">{index + 1}</td>
-                    <td className="py-1.5 pe-3 font-medium text-foreground break-all">{keyword.term}</td>
+                    <td className="py-1.5 pe-3 font-medium text-foreground break-all" translate="no">{keyword.term}</td>
                     <td className="py-1.5 pe-3 text-end tabular-nums">{formatNumber(keyword.count, 0)}</td>
                     <td className="py-1.5 pe-3 text-end tabular-nums">{keyword.density.toFixed(2)}%</td>
                     <td className="py-1.5">

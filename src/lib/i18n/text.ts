@@ -98,12 +98,22 @@ function otherCase(value: string): string | undefined {
   return (small ? text.charAt(0).toLocaleLowerCase(intl) : text.charAt(0).toLocaleUpperCase(intl)) + text.slice(1)
 }
 
+/** "12 kg", "5 ft 7 in" or "3 years": the units are messages of their own. */
+function amount(value: string): string | undefined {
+  if (value.length > 60 || !/^[^\p{L}]*\d[^\p{L}]*\p{L}/u.test(value)) return undefined
+  // Numbers with the signs around them, and the words between them.
+  const parts = value.split(/([^\p{L}]*\d[^\p{L}]*)/u)
+  const said = parts.map((part, i) => (i % 2 || !part ? part : find(part)))
+  for (const [i, part] of parts.entries()) if (i % 2 === 0) store.__otdUnsaid?.delete(part)
+  return said.includes(null) ? undefined : said.join('')
+}
+
 /** Text whose English comes from data: translated when the page has a message for it. */
 export function d<T>(value: T): T {
   if (typeof value !== 'string' || !value || isLoading()) return value
   const known = find(value)
   if (known !== null) return known as T
-  const text = current() === ENGLISH ? undefined : (built.get(value)?.() ?? otherCase(value))
+  const text = current() === ENGLISH ? undefined : (built.get(value)?.() ?? otherCase(value) ?? amount(value))
   if (text === undefined) return value
   store.__otdUnsaid?.delete(value)
   // The browser may get this text from the page and never load the module that built it.

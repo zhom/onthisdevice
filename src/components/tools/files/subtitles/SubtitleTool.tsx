@@ -71,7 +71,7 @@ function CueList({ cues, format }: { cues: readonly Cue[]; format: SubtitleForma
                 {formatTime(c.start, format)}
                 <span className="hidden sm:inline"> – {formatTime(c.end, format)}</span>
               </td>
-              <td className="py-1.5 pe-3 whitespace-pre-wrap [overflow-wrap:anywhere]">{c.text}</td>
+              <td className="py-1.5 pe-3 whitespace-pre-wrap [overflow-wrap:anywhere]" translate="no">{c.text}</td>
             </tr>
           ))}
         </tbody>

@@ -49,7 +49,7 @@ function Table({ page, columns, names, header, sort, onSort, wrap }: { page: Csv
                 {formatNumber(page.numbers[r] + 1)}
               </th>
               {list.map((i) => (
-                <td key={i} title={wrap ? undefined : row[i]} className={cn('px-3 py-1.5 align-top group-hover:bg-muted', wrap ? 'min-w-40 whitespace-pre-wrap [overflow-wrap:anywhere]' : 'max-w-80 truncate whitespace-nowrap')}>
+                <td key={i} translate="no" title={wrap ? undefined : row[i]} className={cn('px-3 py-1.5 align-top group-hover:bg-muted', wrap ? 'min-w-40 whitespace-pre-wrap [overflow-wrap:anywhere]' : 'max-w-80 truncate whitespace-nowrap')}>
                   {row[i] ?? ''}
                 </td>
               ))}

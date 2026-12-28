@@ -61,7 +61,7 @@ export const WORD_SPECS: Specs = {
           ...(hit.lemma !== w ? [{ label: 'Base form', value: hit.lemma }] : []),
           ...(pron ? [{ label: 'Pronunciation (ARPAbet)', value: pron }, { label: 'Syllables', value: String(syllablesOf(pron)) }] : []),
         ],
-        table: { head: ['#', 'Part of speech', 'Meaning', 'Example'], rows: hit.entry.s.map((s, i) => [i + 1, s[0], s[1], s[2][0] ?? '']) },
+        table: { head: ['#', 'Part of speech', 'Meaning', 'Example'], said: [1], rows: hit.entry.s.map((s, i) => [i + 1, s[0], s[1], s[2][0] ?? '']) },
         text: `${hit.lemma}\n\n${hit.entry.s.map((s, i) => `${i + 1}. (${s[0]}) ${s[1]}${s[2][0] ? `\n   "${s[2][0]}"` : ''}${s[3].length ? `\n   Synonyms: ${s[3].join(', ')}` : ''}`).join('\n')}`,
       }
     },

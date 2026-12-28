@@ -4,6 +4,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Mic, RotateCcw, Square } from 'lucide-react'
+import { nameOf } from '@/lib/names'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
@@ -43,7 +44,6 @@ interface Source {
 
 type Phase = { kind: 'idle' } | { kind: 'reading' } | { kind: 'download'; d: Download } | { kind: 'run'; done: number; total: number } | { kind: 'done' }
 
-const LANGUAGE_NAMES = new Intl.DisplayNames(['en'], { type: 'language' })
 const MODEL_OPTIONS = (Object.keys(SPEECH_MODELS) as SpeechModel[]).map((m) => ({ value: m, label: `${SPEECH_MODELS[m].label} (${mb(transcribeDownloadBytes(m))})` }))
 
 export default function TranscribeTool({ slug }: { slug: TranscribeSlug }) {
@@ -259,7 +259,7 @@ export default function TranscribeTool({ slug }: { slug: TranscribeSlug }) {
           description={
             phase.kind === 'done' && !words.length
               ? 'No speech was found in this file.'
-              : `${heard && language === 'auto' ? `Spoken language: ${LANGUAGE_NAMES.of(heard) ?? heard}. ` : ''}Press a time to play from there.`
+              : `${heard && language === 'auto' ? `Spoken language: ${nameOf('language', heard)}. ` : ''}Press a time to play from there.`
           }
           footer={
             words.length > 0 && (

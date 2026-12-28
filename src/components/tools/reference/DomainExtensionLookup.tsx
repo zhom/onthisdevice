@@ -1,3 +1,4 @@
+import { nameOf } from '@/lib/names'
 import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { Input } from '@/components/ui/input'
@@ -21,7 +22,6 @@ interface TldManifest {
 /** [ascii, unicode, type, manager] */
 type Tld = [string, string, string, string]
 const D = tldData as unknown as TldManifest
-const regions = new Intl.DisplayNames(['en'], { type: 'region' })
 
 type Kind = 'all' | 'generic' | 'country' | 'sponsored' | 'other'
 const KINDS: { id: Kind; label: string }[] = [
@@ -42,7 +42,7 @@ const toAscii = (h: string) => {
 function countryName(tld: Tld): string {
   if (!/^[a-z]{2}$/.test(tld[0])) return ''
   try {
-    const name = regions.of(tld[0].toUpperCase())
+    const name = nameOf('region', tld[0].toUpperCase())
     return name && name.toLowerCase() !== tld[0] ? name : ''
   } catch {
     return ''

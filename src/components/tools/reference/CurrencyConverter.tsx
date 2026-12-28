@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ArrowLeftRight } from 'lucide-react'
+import { nameOf } from '@/lib/names'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -24,14 +25,6 @@ interface FxManifest {
 const FX = fxData as unknown as FxManifest
 const CODES = ['EUR', ...Object.keys(FX.rates)].sort()
 
-const names = new Intl.DisplayNames(['en'], { type: 'currency' })
-const nameOf = (code: string) => {
-  try {
-    return names.of(code) ?? code
-  } catch {
-    return code
-  }
-}
 
 type Range = '1m' | '1y' | '5y' | '10y' | 'all'
 const RANGES: { id: Range; label: string; days: number }[] = [
@@ -53,7 +46,7 @@ function CurrencyPicker({ id, label, value, onChange }: { id: string; label: str
         <SelectContent>
           {CODES.map((c) => (
             <SelectItem key={c} value={c}>
-              {c} · {nameOf(c)}
+              {c} · {nameOf('currency', c)}
             </SelectItem>
           ))}
         </SelectContent>
@@ -189,7 +182,7 @@ export default function CurrencyConverter() {
           {CODES.filter((c) => c !== from).map((c) => (
             <li key={c} className="flex items-baseline justify-between gap-3">
               <button type="button" className="truncate text-start text-muted-foreground hover:text-foreground" onClick={() => setTo(c)}>
-                {c} · {nameOf(c)}
+                {c} · {nameOf('currency', c)}
               </button>
               <span className="shrink-0 font-[600] tabular-nums">{money(value * crossRate(FX.rates, from, c), c).replace(` ${c}`, '')}</span>
             </li>

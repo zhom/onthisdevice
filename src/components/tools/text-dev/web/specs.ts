@@ -186,7 +186,7 @@ export const WEB_SPECS: Specs = {
           { label: 'HTML meta tag', text: `<meta http-equiv="Content-Security-Policy" content="${policy.replace(/"/g, '&quot;')}">`, filename: 'csp-meta.html' },
           { label: '.htaccess line', text: `Header always set Content-Security-Policy "${policy.replace(/"/g, '\\"')}"`, filename: 'csp.htaccess' },
         ],
-        table: findings.length ? { head: ['Severity', 'Directive', 'Check'], rows: findings.map((f) => [f.severity, f.directive, f.text]) } : undefined,
+        table: findings.length ? { head: ['Severity', 'Directive', 'Check'], said: [0, 2], rows: findings.map((f) => [f.severity, f.directive, f.text]) } : undefined,
       }
     },
   },

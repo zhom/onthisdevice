@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { nameOf } from '@/lib/names'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -38,15 +39,7 @@ export default function PrintableCalendar() {
     [kind, start, months, first, weekNumbers, neighbors, language, paper, landscape, dates],
   )
   const pdf = usePdf(start ? build : null)
-  const names = useMemo(() => {
-    let show: Intl.DisplayNames | null = null
-    try {
-      show = new Intl.DisplayNames(['en'], { type: 'language' })
-    } catch {
-      /* codes only */
-    }
-    return LANGUAGES.map((l) => ({ value: l, label: show?.of(l) ?? l }))
-  }, [])
+  const names = useMemo(() => LANGUAGES.map((code) => ({ value: code, label: nameOf('language', code) })), [])
 
   return (
     <div className="space-y-4">

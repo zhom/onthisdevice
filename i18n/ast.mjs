@@ -44,6 +44,15 @@ const CODE_KEYS = new Set([
 /** Data keys whose value is shown even when it is one lowercase word, such as a unit or a column name. */
 const WORD_KEYS = new Set(['caption', 'heading', 'label', 'noun', 'sub', 'suffix', 'title', 'unit', 'what'])
 const ONE_WORD = /^(?:\d+ )?\p{L}[\p{L}’'-]{2,}$/u
+/** Keys and names of the lines of a calculation. */
+const LINES = /^(?:steps|working)$/
+/** A whole word between the values of a built string: not a unit such as "km", a call or an id. */
+const WORD = /(?<![\p{L}\d_./@-])\p{L}\p{Ll}{2,}(?![\p{L}\d_/(-])/u
+/** `${a.label} → ${b.label}`: only signs between names that are shown. */
+const isJoin = (n) => {
+  const fixed = n.quasis.map((q) => q.value.cooked ?? '').join('')
+  return / /.test(fixed) && /^[ ,.:;·→=()+–-]+$/.test(fixed) && n.expressions.some((e) => /^(?:label|name|plural|symbol|title)$/.test(e.type === 'MemberExpression' && !e.computed ? e.property.name : e.type === 'Identifier' ? e.name : ''))
+}
 /** Formulas in words, such as 'rate × regular hours'. Those in symbols stay as they are. */
 const FORMULA_KEYS = new Set(['expr', 'formula', 'general'])
 /** Of these, the ones that code never compares: a plain string becomes a message at once. */
@@ -188,7 +197,8 @@ export function transform(file, source, { slugs = new Set() } = {}) {
     const literal = list.filter((p) => typeof p === 'string').join('')
     if (list.length > 1 || typeof list[0] === 'string') {
       if (!LETTER.test(literal)) {
-        for (const p of list) if (typeof p !== 'string') shown(p, ctx, dynamic)
+        const each = dynamic || (n.type === 'TemplateLiteral' && ctx.fn && isJoin(n))
+        for (const p of list) if (typeof p !== 'string') shown(p, ctx, each)
         return
       }
       if (!ctx.fn) return visit(n, ctx)
@@ -340,7 +350,10 @@ export function transform(file, source, { slugs = new Set() } = {}) {
       if (!v) continue
       if (name === 'href' && tag === 'a' && ctx.fn && link(v)) continue
       const attrCtx = CODE_ATTRS.test(name) ? { ...ctx, code: true } : ctx
-      if (name === 'value' && !ctx.verbatim && v.type === 'JSXExpressionContainer') answers(v.expression, ctx)
+      if (name === 'value' && !ctx.verbatim && v.type === 'JSXExpressionContainer') {
+        const e = unwrap(v.expression)
+        if (/Stat|Tile$/.test(tag) || e.type !== 'TemplateLiteral') answers(e, ctx)
+      }
       if (ctx.verbatim || !TEXT_ATTRS.has(name)) {
         visit(v, attrCtx)
         continue
@@ -448,9 +461,7 @@ export function transform(file, source, { slugs = new Set() } = {}) {
     else if ((n.type === 'TemplateLiteral' && n.expressions.length) || n.type === 'BinaryExpression') {
       const list = parts(n)
       const words = list.filter((p) => typeof p === 'string').join(' ')
-      // `${label} (5 kW)` holds no word of its own, but the label is one.
-      const named = n.type === 'TemplateLiteral' && n.expressions.some((e) => e.type === 'Identifier' && /^(?:label|name|title)$/.test(e.name))
-      if (list.length > 1 && (named || /\p{L}{2,}/u.test(words)) && !/[<>{};]|=>/.test(words)) shown(n, ctx, false)
+      if (list.length > 1 && (/\p{L}{2,}/u.test(words) || (n.type === 'TemplateLiteral' && isJoin(n))) && !/[<>{};]|=>/.test(words)) shown(n, ctx, false)
       else visit(n, ctx)
     } else visit(n, ctx)
   }
@@ -461,6 +472,29 @@ export function transform(file, source, { slugs = new Set() } = {}) {
     if (n?.type === 'ConditionalExpression') for (const side of [n.consequent, n.alternate]) answers(side, ctx)
     else if (n?.type === 'LogicalExpression') answers(n.right, ctx)
     else if (n?.type === 'Literal' && typeof n.value === 'string' && /^\p{Lu}.*\s/u.test(n.value) && isProse(n.value)) say(n.value, 'data', ctx)
+    else if (ctx.fn && hasWord(n)) shown(n, ctx, false)
+  }
+
+  const hasWord = (n) => {
+    if (n?.type !== 'TemplateLiteral' || !n.expressions.length || done.has(n)) return false
+    const words = n.quasis.map((q) => q.value.cooked ?? '').join(' ')
+    return WORD.test(words) && / /.test(words) && !/[<>{};\\]|=>/.test(words)
+  }
+
+  /** The lines of a calculation: each is a message of its own. */
+  function lines(node, ctx) {
+    const n = unwrap(node)
+    if (n?.type === 'ArrayExpression') for (const e of n.elements) lines(e?.type === 'SpreadElement' ? e.argument : e, ctx)
+    else if (n?.type === 'ConditionalExpression') {
+      visit(n.test, ctx)
+      lines(n.consequent, ctx)
+      lines(n.alternate, ctx)
+    } else if (n?.type === 'LogicalExpression') {
+      visit(n.left, ctx)
+      lines(n.right, ctx)
+    } else if (ctx.fn && !ctx.code && hasWord(n)) shown(n, ctx, false)
+    else if (n?.type === 'Literal' && typeof n.value === 'string' && !ctx.code && !done.has(n) && WORD.test(n.value)) say(n.value, 'data', ctx)
+    else visit(n, ctx)
   }
 
   function visit(n, ctx) {
@@ -490,7 +524,7 @@ export function transform(file, source, { slugs = new Set() } = {}) {
         if (!n.expressions.length) {
           const text = n.quasis[0].value.cooked ?? ''
           if (!ctx.code && !done.has(n) && isProse(text)) say(text, 'data', ctx)
-        } else if (ctx.fn && !ctx.code && isSentence(n.quasis.map((q) => q.value.cooked ?? ''))) shown(n, ctx, false)
+        } else if (ctx.fn && !ctx.code && !done.has(n) && (isSentence(n.quasis.map((q) => q.value.cooked ?? '')) || isJoin(n))) shown(n, ctx, false)
         else visit(n.expressions, ctx)
         return
       case 'ArrayExpression': {
@@ -508,6 +542,7 @@ export function transform(file, source, { slugs = new Set() } = {}) {
         if (n.computed) visit(n.key, ctx)
         const inner = typeof key === 'string' && slugs.has(key) && n.value.type === 'ObjectExpression' ? { ...ctx, slug: key } : ctx
         if (key === 'value' && !ctx.code) answers(n.value, inner)
+        if (LINES.test(key)) return lines(n.value, inner)
         if (FORMULA_KEYS.has(key) && !ctx.code && unwrap(n.value).type === 'Literal' && /(?<!\p{L})\p{Ll}{4,}/u.test(String(unwrap(n.value).value))) return say(unwrap(n.value).value, 'data', inner)
         // `html: { title: … }` is a setting for HTML, not code.
         if (CODE_KEYS.has(key) && (unwrap(n.value).type !== 'ObjectExpression' || /^(?:className|css|font|style)$/.test(key))) return visit(n.value, { ...inner, code: true })
@@ -554,6 +589,14 @@ export function transform(file, source, { slugs = new Set() } = {}) {
           return visit(n.arguments, { ...ctx, code: true })
         }
         visit(n.callee, ctx)
+        // parts.map((p) => p.label).join(', ')
+        const mapped = name.endsWith('.join') ? unwrap(n.callee.object) : null
+        const pick = mapped?.type === 'CallExpression' && mapped.callee.property?.name === 'map' ? unwrap(mapped.arguments[0]) : null
+        if (ctx.fn && !ctx.code && pick?.type === 'ArrowFunctionExpression' && pick.body.type === 'MemberExpression' && /^(?:label|title)$/.test(pick.body.property.name)) shown(pick.body, ctx, true)
+        if (/^(?:steps|working)\.push$/.test(name)) {
+          for (const a of n.arguments) lines(a.type === 'SpreadElement' ? a.argument : a, ctx)
+          return
+        }
         if (ctx.fn && SINK.test(name) && n.arguments[0]) {
           // A word like 'cancelled-by-user' is a signal between two parts of the code.
           const [first] = n.arguments
@@ -579,6 +622,7 @@ export function transform(file, source, { slugs = new Set() } = {}) {
         return visit(n.consequent, ctx)
       case 'VariableDeclarator': {
         const init = unwrap(n.init)
+        if (n.id.type === 'Identifier' && LINES.test(n.id.name) && init && !/Function/.test(init.type)) return lines(init, ctx)
         if (ctx.fn && n.id.type === 'Identifier' && TEXT_FUNCTION.test(n.id.name) && init && init.type !== 'ArrowFunctionExpression') return templates(init, ctx)
         if (n.id.type === 'Identifier' && TEXT_FUNCTION.test(n.id.name) && init?.type === 'ArrowFunctionExpression') return textFunction(init, ctx)
         return visit(n.init, ctx)

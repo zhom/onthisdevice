@@ -1,3 +1,4 @@
+import { nameOf } from '@/lib/names'
 import { countOf } from '@/lib/i18n/count'
 import { useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -25,7 +26,6 @@ interface IpManifest {
 }
 const D = ipData as unknown as IpManifest
 const INDEX = decodeIndex(D.v4, D.v6)
-const regions = new Intl.DisplayNames(['en'], { type: 'region' })
 const EXAMPLES = ['8.8.8.8', '1.1.1.1', '2a00:1450:4001:80b::200e', '192.168.1.10']
 
 interface Found {
@@ -88,7 +88,7 @@ export default function IpAddressLookup() {
   const key = found ? toBig(found.ip) : 0n
   const block = cidrs.find((c) => key >= c.base && key < c.base + (1n << BigInt(width - c.bits)))
   const [handle, org] = found?.name.includes(' - ') ? [found.name.split(' - ')[0], found.name.split(' - ').slice(1).join(' - ')] : [found?.name ?? '', '']
-  const countryName = found?.country ? `${regions.of(found.country) ?? found.country} (${found.country})` : 'Not given'
+  const countryName = found?.country ? `${nameOf('region', found.country)} (${found.country})` : 'Not given'
   const size = found?.range ? found.range.end - found.range.start + 1n : 0n
   const position = found?.range && size > 1n ? Number(((key - found.range.start) * 10_000n) / (size - 1n)) / 10_000 : 0.5
 

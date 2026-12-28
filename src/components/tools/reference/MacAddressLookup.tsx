@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { nameOf } from '@/lib/names'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { CopyButton } from '@/components/shared/CopyButton'
@@ -18,7 +19,6 @@ interface MacManifest {
   files: string
 }
 const D = macData as unknown as MacManifest
-const regions = new Intl.DisplayNames(['en'], { type: 'region' })
 
 interface Row {
   input: string
@@ -114,7 +114,7 @@ export default function MacAddressLookup() {
               {first.vendor || (first.local ? 'No vendor (local address)' : 'Unknown vendor')}
             </p>
             <p className="text-sm text-muted-foreground">
-              {first.vendor ? `${first.country ? `${regions.of(first.country) ?? first.country} · ` : ''}${blockName(first.prefix.length)} ${formatMac(first.prefix)}` : first.note}
+              {first.vendor ? `${first.country ? `${nameOf('region', first.country)} · ` : ''}${blockName(first.prefix.length)} ${formatMac(first.prefix)}` : first.note}
             </p>
           </div>
           <div className="space-y-2">

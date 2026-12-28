@@ -284,7 +284,7 @@ export default function ExcelToCsv() {
                   {preview.map((row, r) => (
                     <tr key={r} className={r === 0 ? 'bg-muted font-medium' : undefined}>
                       {row.map((cell, c) => (
-                        <td key={c} className="max-w-[16rem] truncate border px-2 py-1 align-top">
+                        <td key={c} translate="no" className="max-w-[16rem] truncate border px-2 py-1 align-top">
                           {cell}
                         </td>
                       ))}

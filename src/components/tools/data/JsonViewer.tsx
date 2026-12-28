@@ -67,11 +67,11 @@ function summarise(value: unknown): string {
 function ScalarValue({ value }: { value: unknown }) {
   if (value === null) return <span className="text-muted-foreground">null</span>
   if (typeof value === 'string') {
-    return <span className="text-foreground break-all">"{value}"</span>
+    return <span className="text-foreground break-all" translate="no">"{value}"</span>
   }
   if (typeof value === 'number') return <span className="font-semibold text-foreground tabular-nums">{String(value)}</span>
-  if (typeof value === 'boolean') return <span className="font-semibold text-foreground">{String(value)}</span>
-  return <span className="text-muted-foreground">{String(value)}</span>
+  if (typeof value === 'boolean') return <span className="font-semibold text-foreground" translate="no">{String(value)}</span>
+  return <span className="text-muted-foreground" translate="no">{String(value)}</span>
 }
 
 interface RowProps {
@@ -134,7 +134,7 @@ function TreeRow({ label, value, path, depth, expanded, visible, selected, onTog
           onClick={() => onSelect(path)}
           className="min-w-0 flex-1 text-start font-mono text-xs leading-5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
-          {label !== null ? <span className="text-foreground">{label}</span> : <span className="text-muted-foreground">root</span>}
+          {label !== null ? <span className="text-foreground" translate="no">{label}</span> : <span className="text-muted-foreground">root</span>}
           {label !== null ? <span className="text-muted-foreground">: </span> : <span className="text-muted-foreground"> </span>}
           {container ? (
             <span className="text-muted-foreground">{summarise(value)}</span>

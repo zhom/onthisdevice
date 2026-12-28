@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { nameOf } from '@/lib/names'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import airportsData from '@/data/airports.json'
@@ -29,14 +30,7 @@ export function useAirportData() {
   })
 }
 
-const regions = new Intl.DisplayNames(['en'], { type: 'region' })
-export const countryName = (cc: string) => {
-  try {
-    return regions.of(cc) ?? cc
-  } catch {
-    return cc
-  }
-}
+export const countryName = (cc: string) => nameOf('region', cc)
 export const airportLine = (a: Airport) => `${a[0]} · ${a[2]}${a[3] ? `, ${a[3]}` : ''}, ${countryName(a[4])}`
 
 /** Text field with airport suggestions (code, name or city). */

@@ -88,6 +88,7 @@ speak(null)
   eq('a label inside a sentence', word('es', { Water: 'Agua', PDF: 'PDF' }, 'water', 'Water', 'pDF'), ['agua', 'Agua', 'PDF'])
   eq('a word as a label', word('ru', { meters: 'метры' }, 'Meters', 'METERS'), ['Метры', 'METERS'])
   eq('German nouns', word('de', { Water: 'Wasser' }, 'water'), ['Wasser'])
+  eq('an amount', word('ru', { kg: 'кг', ft: 'фут', in: 'дюйм', years: 'лет', 'fl oz': 'жидк. унц.' }, '12 kg', '5 ft 7 in', '−3 years', '1 kg = 2 fl oz', '3 cats', 'kg 3'), ['12 кг', '5 фут 7 дюйм', '−3 лет', '1 кг = 2 жидк. унц.', '3 cats', 'kg 3'])
   eq('symbols keep their case', word('ru', { m: 'м' }, 'M'), ['M'])
   globalThis.__otdMessages = keep
 }
@@ -139,6 +140,9 @@ eq('no plural forms for a plain text', fault('tons of refrigeration', '{"other":
 /* ── words that look like code, but are shown ── */
 const words = (source) => transform('a.ts', source).messages.map((m) => m.text)
 eq('names of a unit', words("const u = { id: 'm', name: 'meter', plural: 'meters', symbol: 'm', factor: '1' }"), ['meter', 'meters', 'm'])
+eq('lines of a calculation', words("const s = (n) => ({ working: ['pay = hours × rate', `Annual = ${n} × 12`, `= ${n} V`] })"), ['pay = hours × rate', 'Annual = {0} × 12'])
+eq('names around a sign', /x: `\$\{__d\(a\.label\)\} → \$\{__d\(b\.label\)\}`, id: `\$\{a\.label\} \$\{b\}`, y: `\$\{a\.x\}-\$\{b\.name\}`/.test(transform('a.ts', "const s = (a, b) => ({ x: `${a.label} → ${b.label}`, id: `${a.label} ${b}`, y: `${a.x}-${b.name}` })").code), true)
+eq('a list of labels', transform('a.ts', "const s = (p) => `Bar of ${p.map((x) => x.label).join(', ')}`").code.includes('(x) => __d(x.label)'), true)
 eq('a label of one word', words("const c = [{ id: 'x', label: 'lines', sort: 'lines' }]"), ['lines'])
 eq('a sentence in place of a value', words("const r = (v) => ({ label: 'Total', value: v ? `${v} A` : 'Add a voltage', state: v ? 'Not set' : 'x' })").includes('Add a voltage'), true)
 

@@ -49,13 +49,14 @@ type ViewMode = (typeof VIEW_OPTIONS)[number]['value']
 
 function Parts({ parts, text, tone }: { parts: WordPart[] | null; text: string; tone: 'add' | 'remove' }) {
   if (text === '') return <span className="text-muted-foreground">(empty line)</span>
-  if (!parts) return <>{text}</>
+  if (!parts) return <span translate="no">{text}</span>
   return (
     <>
       {parts.map((part, i) =>
         part.changed ? (
           <mark
             key={i}
+            translate="no"
             className={cn(
               'rounded-sm bg-transparent px-0.5 font-semibold text-foreground decoration-2',
               tone === 'add' ? 'underline underline-offset-2' : 'line-through',
@@ -64,7 +65,7 @@ function Parts({ parts, text, tone }: { parts: WordPart[] | null; text: string; 
             {part.text}
           </mark>
         ) : (
-          <Fragment key={i}>{part.text}</Fragment>
+          <span key={i} translate="no">{part.text}</span>
         ),
       )}
     </>

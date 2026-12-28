@@ -370,7 +370,7 @@ export const GENERATE_SPECS: Specs = {
       names.forEach((n, i) => groups[i % teams].push(n))
       return {
         text: groups.map((g, i) => `Team ${i + 1}\n${g.join('\n')}`).join('\n\n'),
-        table: { head: ['Team', 'Members'], rows: groups.map((g, i) => [`Team ${i + 1}`, g.join(', ')]) },
+        table: { head: ['Team', 'Members'], said: [0], rows: groups.map((g, i) => [`Team ${i + 1}`, g.join(', ')]) },
         stats: [{ label: 'Teams', value: teams }, { label: 'People', value: names.length }],
       }
     },

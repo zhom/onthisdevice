@@ -72,7 +72,7 @@ export const ANALYZE_SPECS: Specs = {
           { label: 'Most frequent', value: items[0] ? shown(items[0].term) : '–' },
         ],
         bars: { items: items.slice(0, 26).map((c) => ({ label: shown(c.term), value: c.count })), summary: items[0] ? `${shown(items[0].term)} is the most frequent character: ${pct(items[0].share)}.` : 'No characters counted.' },
-        table: { head: ['Character', 'Code point', 'Count', 'Share'], rows: items.map((c) => [shown(c.term), `U+${c.term.codePointAt(0)?.toString(16).toUpperCase().padStart(4, '0')}`, c.count, pct(c.share)]) },
+        table: { head: ['Character', 'Code point', 'Count', 'Share'], said: [0], rows: items.map((c) => [shown(c.term), `U+${c.term.codePointAt(0)?.toString(16).toUpperCase().padStart(4, '0')}`, c.count, pct(c.share)]) },
         text: csv([['character', 'count', 'share'], ...items.map((c) => [c.term, c.count, round(c.share, 3)])]),
       }
     },
@@ -164,7 +164,7 @@ export const ANALYZE_SPECS: Specs = {
           { label: 'Words per sentence', value: round(r.words / Math.max(1, r.sentences)) },
           { label: 'Syllables per word', value: round(r.syllables / r.words, 2) },
         ],
-        table: { head: ['Index', 'Score', 'Meaning'], rows: indices.map(([n, s, m]) => [n, round(s), m]) },
+        table: { head: ['Index', 'Score', 'Meaning'], said: [0, 2], rows: indices.map(([n, s, m]) => [n, round(s), m]) },
         rows: r.longest.slice(0, 3).map((l, i) => ({ label: `Long sentence ${i + 1} (${countOf(l.words, 'word', 'words')})`, value: l.sentence })),
         text: [
           ...indices.map(([n, s, m]) => `${n}: ${round(s)} (${m})`),
@@ -199,7 +199,7 @@ export const ANALYZE_SPECS: Specs = {
           { label: 'Speaking time', value: time(speak) },
           { label: 'Words', value: n },
         ],
-        table: { head: ['Pace', 'Words per minute', 'Time'], rows: speeds.map(([p, s]) => [p, s, time(s)]) },
+        table: { head: ['Pace', 'Words per minute', 'Time'], said: [0], rows: speeds.map(([p, s]) => [p, s, time(s)]) },
         text: `Words: ${n}\nReading time at ${wpm} wpm: ${time(wpm)}\nSpeaking time at ${speak} wpm: ${time(speak)}`,
       }
     },
@@ -220,7 +220,7 @@ export const ANALYZE_SPECS: Specs = {
           results.length === 1
             ? { ok: first.ok, title: first.ok ? 'This is a palindrome.' : 'This is not a palindrome.', detail: first.ok ? 'It reads the same backwards.' : `Read backwards: ${[...first.line].reverse().join('')}` }
             : { ok: yes > 0, title: `${countOf(yes, 'line is a palindrome', 'lines are palindromes')} out of ${results.length}.` },
-        table: results.length > 1 ? { head: ['Line', 'Palindrome'], rows: results.map((r) => [r.line, r.ok ? 'Yes' : 'No']) } : undefined,
+        table: results.length > 1 ? { head: ['Line', 'Palindrome'], said: [1], rows: results.map((r) => [r.line, r.ok ? 'Yes' : 'No']) } : undefined,
         rows: longest.length > 2 ? [{ label: 'Longest palindrome inside', value: longest }] : undefined,
         text: results.map((r) => `${r.ok ? 'yes' : 'no'}\t${r.line}`).join('\n'),
       }

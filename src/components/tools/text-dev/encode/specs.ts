@@ -437,6 +437,7 @@ export const ENCODE_SPECS: Specs = {
         ],
         table: {
           head: ['Change', 'Path', 'Before', 'After'],
+          said: [0],
           rows: changes.map((c) => [c.kind, c.path, c.kind === 'added' ? '' : short(c.before), c.kind === 'removed' ? '' : short(c.after)]),
         },
         text: JSON.stringify(toPatch(changes), null, 2),
@@ -642,7 +643,7 @@ docker run -d --name web -p 8080:80 --network backend \\
       const medium = findings.filter((x) => x.severity === 'Medium').length
       return {
         verdict: { ok: high === 0, title: high ? `${countOf(high, 'high-risk problem', 'high-risk problems')} found.` : medium ? `No high-risk problems. ${countOf(medium, 'medium-risk problem', 'medium-risk problems')} to review.` : 'No serious problems found.', detail: 'One weak script source can defeat the whole policy.' },
-        table: { head: ['Severity', 'Directive', 'Finding'], rows: findings.map((x) => [x.severity, x.directive, x.text]) },
+        table: { head: ['Severity', 'Directive', 'Finding'], said: [0, 2], rows: findings.map((x) => [x.severity, x.directive, x.text]) },
         rows: [...csp].map(([k, vals]) => ({ label: k, value: vals.join(' ') })),
         text: findings.map((x) => `[${x.severity}] ${x.directive}: ${x.text}`).join('\n'),
       }

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ArrowLeftRight } from 'lucide-react'
+import { nameOf } from '@/lib/names'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -32,8 +33,7 @@ const CRYPTO = cryptoData as unknown as CryptoManifest
 const FX = fxData as unknown as FxManifest
 const FIATS = ['EUR', ...Object.keys(FX.rates)].sort()
 const COIN_BY = new Map(CRYPTO.coins.map((c) => [c.symbol, c]))
-const currencyNames = new Intl.DisplayNames(['en'], { type: 'currency' })
-const nameOf = (code: string) => COIN_BY.get(code)?.name ?? currencyNames.of(code) ?? code
+const labelOf = (code: string) => COIN_BY.get(code)?.name ?? nameOf('currency', code)
 
 /** US dollars for one unit of a coin or a currency. */
 function usdPer(code: string): number {
@@ -71,7 +71,7 @@ function UnitPicker({ id, label, value, onChange }: { id: string; label: string;
             <SelectLabel>Currencies</SelectLabel>
             {FIATS.map((c) => (
               <SelectItem key={c} value={c}>
-                {c} · {nameOf(c)}
+                {c} · {labelOf(c)}
               </SelectItem>
             ))}
           </SelectGroup>
@@ -167,7 +167,7 @@ export default function CryptoConverter() {
       </ToolPanel>
 
       {chartCoin ? (
-        <ToolPanel title={`${nameOf(chartCoin)} price in US dollars`}>
+        <ToolPanel title={`${labelOf(chartCoin)} price in US dollars`}>
           <Segmented value={range} onChange={setRange} options={RANGES} label="Time range" />
           {history.state === 'error' ? <ErrorNote message={history.message} /> : null}
           {view ? (

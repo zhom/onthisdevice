@@ -53,7 +53,7 @@ function EntryRow({ entry, extract, busy, onError }: { entry: ArchiveEntry; extr
     <li className="py-1 ps-4 pe-2 [contain-intrinsic-size:auto_3.25rem] [content-visibility:auto] sm:ps-5 sm:pe-3">
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1" translate="no">
-          <p className="truncate text-[0.9375rem]" title={entry.path}>
+          <p className="truncate text-[0.9375rem]" title={entry.path} translate="no">
             <span className="text-muted-foreground">{entry.path.slice(0, slash + 1)}</span>
             {name}
           </p>

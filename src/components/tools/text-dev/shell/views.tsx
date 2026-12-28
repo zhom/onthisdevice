@@ -72,7 +72,7 @@ export function TableView({ table }: { table: DataTable }) {
               <tr key={i}>
                 {row.map((cell, j) => (
                   <td key={j} className={typeof cell === 'number' ? 'num px-3 py-1.5 text-end' : 'px-3 py-1.5 break-words'}>
-                    {typeof cell === 'number' ? formatNumber(cell, 2) : cell}
+                    {typeof cell === 'number' ? formatNumber(cell, 2) : table.said?.includes(j) ? cell : <span translate="no">{cell}</span>}
                   </td>
                 ))}
               </tr>

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2 } from 'lucide-react'
+import { nameOf } from '@/lib/names'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -141,15 +142,7 @@ export default function InvoiceGenerator() {
   const pdf = usePdf(ready ? build : null, 350)
   const name = `${inv.title}-${inv.number}`.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase() || 'invoice'
 
-  const names = useMemo(() => {
-    let show: Intl.DisplayNames | null = null
-    try {
-      show = new Intl.DisplayNames(['en'], { type: 'currency' })
-    } catch {
-      /* codes only */
-    }
-    return CURRENCIES.map((c) => ({ value: c, label: show ? `${c}, ${show.of(c) ?? c}` : c }))
-  }, [])
+  const names = useMemo(() => CURRENCIES.map((c) => ({ value: c, label: `${c}, ${nameOf('currency', c)}` })), [])
 
   return (
     <div className="space-y-4">

@@ -1,4 +1,4 @@
-import { Fragment, memo } from 'react'
+import { memo } from 'react'
 import type { Piece } from '@/lib/ml/text/placeholders'
 import type { Span } from '@/lib/ml/text/types'
 import { TYPE_BY_ID } from '@/lib/ml/text/types'
@@ -41,7 +41,7 @@ export const RedactionView = memo(function RedactionView({ pieces, spans, kept, 
       )}
     >
       {pieces.map((p, i) => {
-        if (p.span < 0) return <Fragment key={i}>{p.text}</Fragment>
+        if (p.span < 0) return <span key={i} translate="no">{p.text}</span>
         const span = spans[p.span]
         const key = keepKey(span, p.original)
         const isKept = kept.has(key)
@@ -60,7 +60,7 @@ export const RedactionView = memo(function RedactionView({ pieces, spans, kept, 
                 : 'bg-foreground px-0.5 font-[600] text-background',
             )}
           >
-            {p.text}
+            <span translate="no">{p.text}</span>
           </button>
         )
       })}

@@ -93,6 +93,8 @@ export interface Verdict {
 export interface DataTable {
   head: readonly string[]
   rows: readonly (readonly (string | number)[])[]
+  /** Columns whose words are the tool's own ("Valid"). The others hold the visitor's text or data. */
+  said?: readonly number[]
 }
 
 export interface Bar {

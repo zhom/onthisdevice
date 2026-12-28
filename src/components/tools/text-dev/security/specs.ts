@@ -325,7 +325,7 @@ export const SECURITY_SPECS: Specs = {
       const lines = input.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
       const all = lines.map((l) => ({ hash: l, types: identifyHash(l) }))
       return {
-        table: { head: ['Hash', 'Possible type', 'Note'], rows: all.flatMap((a) => (a.types.length ? a.types.map((t, i) => [i === 0 ? (a.hash.length > 24 ? `${a.hash.slice(0, 22)}…` : a.hash) : '', t.name, t.note]) : [[a.hash.slice(0, 22), 'Unknown', `${a.hash.length} characters`]])) },
+        table: { head: ['Hash', 'Possible type', 'Note'], said: [1, 2], rows: all.flatMap((a) => (a.types.length ? a.types.map((t, i) => [i === 0 ? (a.hash.length > 24 ? `${a.hash.slice(0, 22)}…` : a.hash) : '', t.name, t.note]) : [[a.hash.slice(0, 22), 'Unknown', `${a.hash.length} characters`]])) },
         text: all.map((a) => `${a.hash}\t${a.types.map((t) => t.name).join(' or ') || 'unknown'}`).join('\n'),
       }
     },
@@ -545,7 +545,7 @@ export const SECURITY_SPECS: Specs = {
       const r = results[0]
       return {
         verdict: results.length === 1 ? { ok: r.valid, title: r.valid ? `Valid ${r.network} number.` : 'Not a valid card number.', detail: r.problems.join(' ') || 'The format and check digit are correct. Only the issuer can say whether the card exists.' } : undefined,
-        table: { head: ['Number', 'Network', 'Length', 'Luhn', 'Result'], rows: results.map((x) => [x.masked, x.network, x.length, x.luhn ? 'Pass' : 'Fail', x.valid ? 'Valid' : 'Invalid']) },
+        table: { head: ['Number', 'Network', 'Length', 'Luhn', 'Result'], said: [3, 4], rows: results.map((x) => [x.masked, x.network, x.length, x.luhn ? 'Pass' : 'Fail', x.valid ? 'Valid' : 'Invalid']) },
         text: results.map((x) => `${x.masked}\t${x.network}\t${x.valid ? 'valid' : 'invalid'}`).join('\n'),
       }
     },
@@ -567,7 +567,7 @@ export const SECURITY_SPECS: Specs = {
       return {
         verdict: results.length === 1 ? { ok: r.valid, title: r.valid ? 'Valid IBAN.' : 'Not a valid IBAN.', detail: r.problems.join(' ') || 'The length and check digits are correct. Only the bank can say whether the account exists.' } : undefined,
         rows: results.length === 1 ? rows : undefined,
-        table: results.length > 1 ? { head: ['IBAN', 'Country', 'Result'], rows: results.map((x) => [formatIban(x.iban), x.country, x.valid ? 'Valid' : x.problems[0] ?? 'Invalid']) } : undefined,
+        table: results.length > 1 ? { head: ['IBAN', 'Country', 'Result'], said: [1, 2], rows: results.map((x) => [formatIban(x.iban), x.country, x.valid ? 'Valid' : x.problems[0] ?? 'Invalid']) } : undefined,
         text: results.map((x) => `${formatIban(x.iban)}\t${x.valid ? 'valid' : 'invalid'}`).join('\n'),
       }
     },
