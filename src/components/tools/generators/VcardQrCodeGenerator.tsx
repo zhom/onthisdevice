@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { Download, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -129,7 +130,7 @@ export default function VcardQrCodeGenerator() {
         <div className="flex flex-col gap-6">
           <ToolPanel
             title="Contact details"
-            description="Blank fields are left out of the card. Each extra field makes the QR code denser and harder to scan."
+            description="Blank fields are left out. Each extra field makes the code denser and harder to scan."
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="First name" htmlFor="vc-first">
@@ -168,7 +169,7 @@ export default function VcardQrCodeGenerator() {
                   placeholder="Head of Computation"
                 />
               </Field>
-              <Field label="Mobile phone" htmlFor="vc-mobile" hint="Use the +country format so it dials from anywhere.">
+              <Field label="Mobile phone" htmlFor="vc-mobile" hint="Start with + and the country code, so it works from any country.">
                 <Input
                   id="vc-mobile"
                   type="tel"
@@ -264,7 +265,7 @@ export default function VcardQrCodeGenerator() {
                 />
               </Field>
             </div>
-            <Field label="Note" htmlFor="vc-note" hint="A short line that shows up under the contact once saved.">
+            <Field label="Note" htmlFor="vc-note" hint="A short line saved with the contact.">
               <Textarea
                 id="vc-note"
                 rows={2}
@@ -285,7 +286,7 @@ export default function VcardQrCodeGenerator() {
               value={ecc}
               options={ECC_OPTIONS}
               onChange={setEcc}
-              hint="A vCard is a lot of data. Level L keeps the symbol smaller and easier to scan; only raise it if the code will be printed small or on a rough surface."
+              hint="Level L keeps the code small and easy to scan. Raise it only for a small print or a rough surface."
             />
           </ToolPanel>
         </div>
@@ -300,7 +301,7 @@ export default function VcardQrCodeGenerator() {
             light={toHex(lightRgb)}
             filename={`${filename}-vcard`}
             payloadLabel="vCard 3.0 source"
-            emptyHint="Enter at least a name or an organization and the contact QR code appears here."
+            emptyHint="Enter a name or an organization to get the QR code."
           />
 
           {vcard.length > 0 ? (
@@ -323,14 +324,12 @@ export default function VcardQrCodeGenerator() {
                 <p className="flex items-start gap-1.5 text-xs text-pretty text-foreground">
                   <TriangleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    This card is {byteLength} bytes, which makes a dense symbol. Print it at 3 cm or
-                    larger, or remove a field or two. The address and note are usually the first to go.
+                    This card has {countOf(byteLength, 'byte', 'bytes')}, so the code is dense. Print it at 3 cm or larger, or remove the address or the note.
                   </span>
                 </p>
               ) : (
                 <p className="text-xs text-muted-foreground">
-                  {byteLength} bytes encoded. Anything under about 300 bytes scans comfortably from a
-                  business card.
+                  {countOf(byteLength, 'byte', 'bytes')} encoded. Under about 300 bytes, the code scans easily from a business card.
                 </p>
               )}
             </div>

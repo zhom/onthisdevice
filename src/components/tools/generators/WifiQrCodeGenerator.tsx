@@ -14,10 +14,10 @@ import type { EccLevel } from './qrlib'
 type Encryption = 'WPA' | 'SAE' | 'WEP' | 'nopass'
 
 const ENCRYPTION_OPTIONS: { value: Encryption; label: string; title: string }[] = [
-  { value: 'WPA', label: 'WPA/WPA2', title: 'The setting almost every home router uses' },
-  { value: 'SAE', label: 'WPA3', title: 'WPA3-Personal (SAE): newer routers and phones' },
-  { value: 'WEP', label: 'WEP', title: 'Obsolete and insecure; only for very old hardware' },
-  { value: 'nopass', label: 'Open', title: 'No password at all' },
+  { value: 'WPA', label: 'WPA/WPA2', title: 'For almost every home router' },
+  { value: 'SAE', label: 'WPA3', title: 'WPA3-Personal, for newer routers and phones' },
+  { value: 'WEP', label: 'WEP', title: 'Old and insecure. Only for very old hardware' },
+  { value: 'nopass', label: 'Open', title: 'No password' },
 ]
 
 const ECC_OPTIONS: { value: EccLevel; label: string }[] = [
@@ -93,12 +93,12 @@ export default function WifiQrCodeGenerator() {
         <div className="flex flex-col gap-6">
           <ToolPanel
             title="Network details"
-            description="Exactly what you would type when joining the network by hand. The credentials never leave this tab."
+            description="Enter what you would type to join the network by hand."
           >
             <Field
               label="Network name (SSID)"
               htmlFor="wifi-ssid"
-              hint="Case sensitive, and it must match the router exactly, including any trailing space."
+              hint="Upper and lower case count, and so does a space at the end."
             >
               <Input
                 id="wifi-ssid"
@@ -158,8 +158,7 @@ export default function WifiQrCodeGenerator() {
                   Hidden network
                 </Label>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Turn this on only if the router does not broadcast its SSID. Getting it wrong stops
-                  the code working on some Android builds.
+                  Turn this on only if the router hides its name. If it is wrong, some Android phones do not connect.
                 </p>
               </div>
               <Switch id="wifi-hidden" checked={hidden} onCheckedChange={setHidden} />
@@ -170,9 +169,7 @@ export default function WifiQrCodeGenerator() {
                 <TriangleAlert aria-hidden="true" />
                 <AlertTitle>No password entered</AlertTitle>
                 <AlertDescription>
-                  You picked an encrypted security type but left the password blank, so the code will
-                  prompt for one instead of joining automatically. Choose “Open” if the network really
-                  has no password.
+                  The security type needs a password. Enter it, or choose “Open” if the network has no password.
                 </AlertDescription>
               </Alert>
             ) : null}
@@ -180,10 +177,9 @@ export default function WifiQrCodeGenerator() {
             {weakPassword ? (
               <Alert role="status" variant="warning">
                 <TriangleAlert aria-hidden="true" />
-                <AlertTitle>That password looks too short</AlertTitle>
+                <AlertTitle>The password is too short</AlertTitle>
                 <AlertDescription>
-                  WPA and WPA2 passphrases must be at least 8 characters. A shorter one cannot be a
-                  valid key, so the join will fail.
+                  WPA and WPA2 passwords have at least 8 characters, so a phone cannot join with this one.
                 </AlertDescription>
               </Alert>
             ) : null}
@@ -206,7 +202,7 @@ export default function WifiQrCodeGenerator() {
               min={0}
               max={10}
               unit="modules"
-              hint="Four modules of blank border is the specification minimum. Keep it if the code is going on a printed card."
+              hint="Four modules is the minimum. Keep them on a printed card."
             />
             <ColorField label="Foreground" value={dark} onChange={setDark} />
             <ColorField label="Background" value={light} onChange={setLight} />
@@ -215,14 +211,13 @@ export default function WifiQrCodeGenerator() {
               value={ecc}
               options={ECC_OPTIONS}
               onChange={setEcc}
-              hint="Level M is right for a card on a fridge. Raise it to Q or H if the code will be laminated, curved or printed small."
+              hint="Level M is good for most cards. Use Q or H if the code will be laminated, curved or printed small."
             />
             {ratio < 4 ? (
               <p className="flex items-start gap-1.5 text-xs text-foreground">
                 <TriangleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  Contrast is only {ratio.toFixed(2)}:1. Darken the foreground or lighten the
-                  background before printing.
+                  The contrast is only {ratio.toFixed(2)}:1. Make the foreground darker or the background lighter before you print.
                 </span>
               </p>
             ) : null}
@@ -238,13 +233,12 @@ export default function WifiQrCodeGenerator() {
             dark={toHex(darkRgb)}
             light={toHex(lightRgb)}
             filename={ssid.trim().length > 0 ? `wifi-${ssid.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : 'wifi-qr-code'}
-            payloadLabel="Wi-Fi payload"
-            emptyHint="Enter the network name and the QR code appears here."
+            payloadLabel="Encoded Wi-Fi text"
+            emptyHint="Enter the network name to get the QR code."
           />
           {payload.length > 0 ? (
             <p className="mt-4 text-xs text-pretty text-muted-foreground">
-              Anyone who can see this image can join the network. Treat a printed copy the same way
-              you would treat the password written on a sticky note.
+              Anyone who can see this image can join the network.
             </p>
           ) : null}
         </ToolPanel>

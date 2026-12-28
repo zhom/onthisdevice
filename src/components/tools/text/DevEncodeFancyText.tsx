@@ -130,7 +130,7 @@ const STYLES: Style[] = [
     id: 'bold',
     name: 'Bold',
     group: 'Fonts',
-    note: 'Mathematical Bold. Works in Instagram bios and LinkedIn headlines',
+    note: 'Works in Instagram bios and LinkedIn headlines',
     transform: offsetStyle({ upper: 0x1d400, lower: 0x1d41a, digits: 0x1d7ce }),
   },
   {
@@ -225,7 +225,7 @@ const STYLES: Style[] = [
     id: 'fullwidth',
     name: 'Fullwidth (aesthetic)',
     group: 'Fonts',
-    note: 'The vaporwave look: CJK-width Latin letters',
+    note: 'Wide letters for the vaporwave look',
     transform: offsetStyle({ upper: 0xff21, lower: 0xff41, digits: 0xff10, exceptions: { ' ': '　' } }),
   },
 
@@ -279,7 +279,7 @@ const STYLES: Style[] = [
     id: 'regional',
     name: 'Regional indicator',
     group: 'Boxed',
-    note: 'Renders as flag-style letter tiles on most phones',
+    note: 'Shows as flag-style letters on most phones',
     transform: offsetStyle({ upper: 0x1f1e6, uppercaseFirst: true }),
   },
 
@@ -316,7 +316,7 @@ const STYLES: Style[] = [
     id: 'upside-down',
     name: 'Upside down',
     group: 'Small & shifted',
-    note: 'Flipped characters, then the whole string reversed',
+    note: 'Flipped characters in reverse order',
     transform: (input) => {
       const flip = tableStyle(LOWER + UPPER + DIGITS, 'ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz' + '∀𐐒ƆpƎℲפHIſʞ˥WNOԀQɹS┴∩ΛMX⅄Z' + '0ƖᄅƐㄣϛ9ㄥ86', {
         '.': '˙', ',': "'", '?': '¿', '!': '¡', "'": ',', '"': '„',
@@ -399,7 +399,7 @@ const STYLES: Style[] = [
     id: 'cursed-heavy',
     name: 'Cursed (heavy)',
     group: 'Lines & marks',
-    note: 'Enough combining marks to bleed into the lines above and below',
+    note: 'Enough marks to reach the lines above and below',
     transform: zalgoStyle(6),
   },
 
@@ -485,7 +485,7 @@ export default function DevEncodeFancyText({ featured = [], sample = 'onthisdevi
     <div className="space-y-5">
       <ToolPanel
         title="Your text"
-        description="Every style below updates as you type. Each one is real Unicode, so it pastes into any app that accepts text without images or fonts."
+        description="The styles are Unicode characters, so you can paste them into any app that accepts text."
       >
         <div className="flex flex-col gap-2">
           <Label htmlFor="fancy-input">Text to restyle</Label>
@@ -544,12 +544,7 @@ export default function DevEncodeFancyText({ featured = [], sample = 'onthisdevi
       <Alert role="note">
         <AlertTitle>Why some styles look plain on some devices</AlertTitle>
         <AlertDescription className={cn('text-pretty')}>
-          These characters are substitutes drawn from the Unicode maths, enclosed-alphanumeric and
-          phonetic blocks. They are not a font. If a device has no glyph for one of them you see a box or a
-          plain letter instead. Bold, italic, script, monospace and fullwidth are the safest across
-          iOS, Android, Windows and the major social apps. Screen readers will usually read
-          mathematical letters out character by character, so avoid them for anything that matters,
-          such as your actual name.
+          These characters come from several Unicode blocks and are not a font. A device without one of them shows a box or a plain letter. Bold, italic, script, monospace and fullwidth work on most devices. Screen readers often read them letter by letter, so do not use them for your name or for important information.
         </AlertDescription>
       </Alert>
     </div>

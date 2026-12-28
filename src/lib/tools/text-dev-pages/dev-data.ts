@@ -1,11 +1,6 @@
 import type { Def, Section } from './types'
 import { def } from './types'
 
-const LOCAL: Section = {
-  h: 'Your data stays on this device',
-  p: ['The conversion runs in this tab. Nothing is uploaded, so exports with customer data, keys or internal configuration stay private. Files open from your disk with Open file or by drag and drop.'],
-}
-
 const FLATTEN: Section = {
   h: 'How nested JSON becomes columns',
   p: ['The input must be an array of objects, or an object that holds one such array. Nested objects are flattened into dotted column names: {"role": {"title": "Analyst"}} gives the column role.title. Arrays inside a row are written as JSON text in one cell.'],
@@ -41,7 +36,6 @@ export const DATA_DEFS: Def[] = [
           ],
         },
       },
-      LOCAL,
     ],
   }),
   def({
@@ -61,7 +55,6 @@ export const DATA_DEFS: Def[] = [
     related: ['toml-to-json', 'json-to-yaml', 'json-formatter', 'json-to-env'],
     explainer: [
       { h: 'How the conversion works', p: ['Simple values are written first as key = value lines. Each nested object becomes a [section] with a dotted name, and each array of objects becomes a series of [[section]] blocks. Strings are quoted and escaped as TOML requires.'] },
-      LOCAL,
     ],
   }),
   def({
@@ -81,7 +74,6 @@ export const DATA_DEFS: Def[] = [
     related: ['xml-to-csv', 'csv-to-json', 'json-to-xml', 'xml-formatter'],
     explainer: [
       { h: 'Elements or attributes', table: { head: ['Option', 'One row becomes'], rows: [['Elements', '<row><id>1</id><name>Ada</name></row>'], ['Attributes', '<row id="1" name="Ada"/>']] } },
-      LOCAL,
     ],
   }),
   def({
@@ -108,7 +100,6 @@ export const DATA_DEFS: Def[] = [
           'Inside a row, each attribute and each leaf element becomes a column. Nested elements give dotted names (address.city). A child that repeats gets a number (phone.2).',
         ],
       },
-      LOCAL,
     ],
   }),
   def({
@@ -123,10 +114,10 @@ export const DATA_DEFS: Def[] = [
     faqs: [
       { q: 'What does the result look like?', a: 'A list where each row is a mapping of column name to value: "- id: 1" followed by "name: Ada" on the next line.' },
       { q: 'Are numbers quoted?', a: 'With detection on, numbers and true or false are written as YAML numbers and booleans. Turn it off to keep every value a string.' },
-      { q: 'What happens to empty cells?', a: 'With detection on they become null; with it off, an empty string.' },
+      { q: 'What happens to empty cells?', a: 'With detection on, they become null. With it off, they become an empty string.' },
     ],
     related: ['yaml-to-json', 'csv-to-json', 'yaml-formatter', 'csv-to-xml'],
-    explainer: [{ h: 'Example', code: 'id,name\n1,Ada\n\nbecomes\n\n- id: 1\n  name: Ada' }, LOCAL],
+    explainer: [{ h: 'Example', code: 'id,name\n1,Ada\n\nbecomes\n\n- id: 1\n  name: Ada' }],
   }),
   def({
     slug: 'xml-to-yaml',
@@ -145,7 +136,6 @@ export const DATA_DEFS: Def[] = [
     related: ['xml-to-json', 'yaml-to-json', 'xml-formatter', 'xml-to-csv'],
     explainer: [
       { h: 'Mapping rules', table: { head: ['XML', 'YAML'], rows: [['<a>1</a>', 'a: 1'], ['<a id="x">1</a>', 'a: {"@id": x, "#text": 1}'], ['<a/><a/>', 'a: [ ... , ... ]']] } },
-      LOCAL,
     ],
   }),
   def({
@@ -158,12 +148,12 @@ export const DATA_DEFS: Def[] = [
     icon: 'Table',
     family: 'code',
     faqs: [
-      { q: 'Is the HTML safe to paste into a page?', a: 'Yes. <, >, & and quotes in values are escaped, so data cannot inject markup.' },
+      { q: 'Is the HTML safe to paste into a page?', a: 'Yes. <, >, & and quotes in values are escaped.' },
       { q: 'Does it add styles?', a: 'No. The table is plain semantic HTML with thead and tbody, ready for your own CSS.' },
-      { q: 'What if objects have different keys?', a: 'The columns are the union of all keys in order of appearance; missing values give empty cells.' },
+      { q: 'What if objects have different keys?', a: 'The table gets a column for every key. Missing values give empty cells.' },
     ],
     related: ['csv-to-html-table', 'json-to-markdown-table', 'json-to-csv', 'html-table-to-csv'],
-    explainer: [FLATTEN, LOCAL],
+    explainer: [FLATTEN],
   }),
   def({
     slug: 'csv-to-html-table',
@@ -180,7 +170,7 @@ export const DATA_DEFS: Def[] = [
       { q: 'Can I get a Markdown table instead?', a: 'Use CSV to Markdown table.' },
     ],
     related: ['json-to-html-table', 'csv-to-markdown-table', 'html-table-to-csv', 'csv-to-json'],
-    explainer: [{ h: 'The HTML structure', code: '<table>\n  <thead>\n    <tr><th>id</th><th>name</th></tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>1</td>\n      <td>Ada Lovelace</td>\n    </tr>\n  </tbody>\n</table>' }, LOCAL],
+    explainer: [{ h: 'The HTML structure', code: '<table>\n  <thead>\n    <tr><th>id</th><th>name</th></tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>1</td>\n      <td>Ada Lovelace</td>\n    </tr>\n  </tbody>\n</table>' }],
   }),
   def({
     slug: 'html-table-to-csv',
@@ -194,12 +184,11 @@ export const DATA_DEFS: Def[] = [
     faqs: [
       { q: 'How do I get the HTML of a page?', a: 'Open the page, choose View source in your browser, select all and copy. Or select the table on the page, copy it and paste it into an HTML file.' },
       { q: 'What happens to merged cells?', a: 'A cell with colspan or rowspan is copied into every column and row it covers, so each row of the CSV has the same number of cells.' },
-      { q: 'Is the page loaded from the web?', a: 'No. Only the HTML you paste is read. Nothing is fetched.' },
+      { q: 'Is the page loaded from the web?', a: 'No. The tool reads only the HTML you paste.' },
     ],
     related: ['csv-to-html-table', 'html-table-to-markdown', 'csv-to-excel', 'csv-to-json'],
     explainer: [
       { h: 'How tables are read', p: ['The HTML is parsed by your browser without running scripts or loading images. Each table element is read row by row. The first row is the header when the table has a thead or th cells; otherwise columns are named Column 1, Column 2 and so on.'] },
-      LOCAL,
     ],
   }),
   def({
@@ -217,7 +206,7 @@ export const DATA_DEFS: Def[] = [
       { q: 'Can I convert the other way?', a: 'Use CSV to TSV.' },
     ],
     related: ['csv-to-tsv', 'csv-to-json', 'csv-to-excel', 'comma-separated-to-list'],
-    explainer: [{ h: 'Quoting rules', p: ['A CSV cell is quoted when it contains a comma, a double quote or a line break. A quote inside a quoted cell is written twice: say "hi" becomes "say ""hi""".'] }, LOCAL],
+    explainer: [{ h: 'Quoting rules', p: ['A CSV cell is quoted when it contains a comma, a double quote or a line break. A quote inside a quoted cell is written twice: say "hi" becomes "say ""hi""".'] }],
   }),
   def({
     slug: 'csv-to-tsv',
@@ -229,12 +218,12 @@ export const DATA_DEFS: Def[] = [
     icon: 'ArrowLeftRight',
     family: 'code',
     faqs: [
-      { q: 'Why convert CSV to TSV?', a: 'Pasted TSV lands in separate spreadsheet cells, and tabs rarely appear in data, so TSV needs no quoting.' },
+      { q: 'Why convert CSV to TSV?', a: 'Pasted TSV goes into separate spreadsheet cells. Tabs are rare in data, so TSV needs no quotes.' },
       { q: 'What happens to line breaks inside a cell?', a: 'TSV cannot hold them, so they become spaces.' },
       { q: 'Does it handle semicolon CSV files?', a: 'Yes. The delimiter is detected, or you can set it.' },
     ],
     related: ['tsv-to-csv', 'csv-to-json', 'csv-to-markdown-table', 'csv-to-excel'],
-    explainer: [{ h: 'How it works', p: ['The CSV is parsed by the RFC 4180 rules, so quoted cells with commas stay whole. Each row is then joined with tab characters. Cell contents are written without quotes.'] }, LOCAL],
+    explainer: [{ h: 'How it works', p: ['The CSV is parsed by the RFC 4180 rules, so quoted cells with commas stay whole. Each row is then joined with tab characters. Cell contents are written without quotes.'] }],
   }),
   def({
     slug: 'json-to-markdown-table',
@@ -268,7 +257,7 @@ export const DATA_DEFS: Def[] = [
       { q: 'Does it support tables?', a: 'Yes. Table cells are separated by tabs.' },
     ],
     related: ['markdown-to-html', 'remove-html-tags', 'html-to-markdown', 'word-counter'],
-    explainer: [{ h: 'How it works', p: ['The Markdown is rendered to HTML with a CommonMark and GitHub Flavored Markdown parser, then the tags are removed: block elements become line breaks, list items get a dash, and entities are decoded. The HTML is never shown or run as a page.'] }, LOCAL],
+    explainer: [{ h: 'How it works', p: ['The Markdown is rendered to HTML with a CommonMark and GitHub Flavored Markdown parser, then the tags are removed: block elements become line breaks, list items get a dash, and entities are decoded. The HTML is never shown or run as a page.'] }],
   }),
   def({
     slug: 'env-to-json',
@@ -281,8 +270,8 @@ export const DATA_DEFS: Def[] = [
     family: 'code',
     faqs: [
       { q: 'Which .env syntax is supported?', a: 'KEY=value lines, comments starting with #, an optional export prefix, single, double and backtick quotes, \\n escapes in double quotes and quoted values over several lines.' },
-      { q: 'Are values converted to numbers?', a: 'Not by default, because environment variables are always strings. Turn on detection to write 5432 and true as JSON types.' },
-      { q: 'Is it safe to paste secrets?', a: 'The file is parsed in this tab and never sent anywhere. Still, clear the page when you are done.' },
+      { q: 'Are values converted to numbers?', a: 'Not by default, because environment variables are always strings. Turn on detection to write 5432 and true as a number and a boolean.' },
+      { q: 'Is it safe to paste secrets?', a: 'The tool reads the file in this tab. Clear the page when you are done, so nobody else sees the values.' },
     ],
     related: ['json-to-env', 'toml-to-json', 'yaml-to-json', 'constant-case-converter'],
     explainer: [
@@ -299,7 +288,6 @@ export const DATA_DEFS: Def[] = [
           ],
         },
       },
-      LOCAL,
     ],
   }),
   def({
@@ -317,7 +305,7 @@ export const DATA_DEFS: Def[] = [
       { q: 'What happens to arrays?', a: 'An array is written as JSON text in one value, such as HOSTS="[\\"a\\",\\"b\\"]".' },
     ],
     related: ['env-to-json', 'json-to-toml', 'constant-case-converter', 'json-formatter'],
-    explainer: [{ h: 'Naming rules', p: ['Each nested key path is joined with _, characters other than letters, digits and _ become _, and names are uppercased. A name that would start with a digit gets a leading underscore, because shells do not accept it otherwise.'] }, LOCAL],
+    explainer: [{ h: 'Naming rules', p: ['Each nested key path is joined with _, characters other than letters, digits and _ become _, and names are uppercased. A name that would start with a digit gets a leading underscore, because shells do not accept it otherwise.'] }],
   }),
   def({
     slug: 'jsonl-to-json',
@@ -334,7 +322,7 @@ export const DATA_DEFS: Def[] = [
       { q: 'How large a file can I convert?', a: 'Files of tens of megabytes work. The limit is the memory of your browser.' },
     ],
     related: ['json-to-jsonl', 'json-formatter', 'json-to-csv', 'json-validator'],
-    explainer: [{ h: 'Example', code: '{"id": 1}\n{"id": 2}\n\nbecomes\n\n[\n  { "id": 1 },\n  { "id": 2 }\n]' }, LOCAL],
+    explainer: [{ h: 'Example', code: '{"id": 1}\n{"id": 2}\n\nbecomes\n\n[\n  { "id": 1 },\n  { "id": 2 }\n]' }],
   }),
   def({
     slug: 'json-to-jsonl',
@@ -348,10 +336,10 @@ export const DATA_DEFS: Def[] = [
     faqs: [
       { q: 'What if the input is not an array?', a: 'A single object or value becomes one line.' },
       { q: 'Are line breaks inside strings a problem?', a: 'No. They are written as \\n escapes, so each record stays on one line.' },
-      { q: 'Which file extension should I use?', a: '.jsonl is the most common; .ndjson is also used. The content is the same.' },
+      { q: 'Which file extension should I use?', a: '.jsonl is the most common. .ndjson has the same content.' },
     ],
     related: ['jsonl-to-json', 'json-minify', 'json-to-one-line', 'json-formatter'],
-    explainer: [{ h: 'How it works', p: ['Each element of the array is serialized with JSON.stringify without spaces and written on its own line. The result has no enclosing brackets or commas between records.'] }, LOCAL],
+    explainer: [{ h: 'How it works', p: ['Each element of the array is serialized with JSON.stringify without spaces and written on its own line. The result has no enclosing brackets or commas between records.'] }],
   }),
   def({
     slug: 'csv-to-sql',
@@ -366,13 +354,12 @@ export const DATA_DEFS: Def[] = [
     faqs: [
       { q: 'How are column types chosen?', a: 'A column with only whole numbers is INTEGER, with decimals REAL, with only true and false BOOLEAN, and anything else TEXT. Check them before running the script.' },
       { q: 'Are quotes in values safe?', a: "Yes. Single quotes inside values are doubled ('O''Brien'), the standard SQL escape." },
-      { q: 'Why insert in batches?', a: 'One INSERT with many rows is much faster than one statement per row, but databases limit the size of a statement. 100 to 1,000 rows per statement is safe for most.' },
+      { q: 'Why insert in batches?', a: 'One INSERT with many rows is much faster than one statement per row, but databases limit the size of a statement. Most accept 100 to 1,000 rows.' },
     ],
     related: ['json-to-sql', 'sql-formatter', 'csv-to-json', 'csv-to-excel'],
     explainer: [
       { h: 'Example output', code: 'CREATE TABLE "people" (\n  "id" INTEGER,\n  "name" TEXT\n);\n\nINSERT INTO "people" ("id", "name") VALUES\n(1, \'Ada Lovelace\'),\n(2, \'Hopper, Grace\');' },
       { h: 'Quoting names', table: { head: ['Option', 'Column name'], rows: [['Standard SQL', '"first name"'], ['MySQL', '`first name`'], ['SQL Server', '[first name]']] } },
-      LOCAL,
     ],
   }),
   def({
@@ -390,6 +377,6 @@ export const DATA_DEFS: Def[] = [
       { q: 'Is a string of digits kept as a string?', a: 'Yes. Only JSON numbers are written as numbers, so codes such as "007" keep their quotes.' },
     ],
     related: ['csv-to-sql', 'sql-formatter', 'json-to-csv', 'json-formatter'],
-    explainer: [FLATTEN, LOCAL],
+    explainer: [FLATTEN],
   }),
 ]

@@ -230,8 +230,7 @@ function StopBar({ stops, selectedId, onSelect, onMove, onAdd, previewCss }: Sto
         ))}
       </div>
       <p className="text-xs text-muted-foreground">
-        Drag a handle to move it, or click anywhere on the bar to add a stop. With a handle focused,
-        the arrow keys nudge by 1% and Shift + arrow by 10%.
+        Drag a handle to move it, or click the bar to add a stop. The arrow keys move a selected handle by 1%, and Shift + arrow by 10%.
       </p>
     </div>
   )
@@ -529,9 +528,9 @@ export default function CssGradientGenerator() {
             <>
               <SegmentedField label="Shape" value={shape} options={SHAPE_OPTIONS} onChange={setShape} />
               <Field
-                label="Size keyword"
+                label="Size"
                 htmlFor="grad-extent"
-                hint="Where the last stop lands: the farthest corner of the box, the nearest side, and so on."
+                hint="Where the last stop ends, such as the farthest corner or the closest side of the box."
               >
                 <Select value={extent} onValueChange={(value) => setExtent(value as RadialExtent)}>
                   <SelectTrigger id="grad-extent" className="w-full">
@@ -562,8 +561,7 @@ export default function CssGradientGenerator() {
                 Repeating
               </Label>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Tiles the stop list past the last stop. Useful for stripes, but only if your last stop
-                sits well below 100%.
+                Repeats the stops after the last one. Put the last stop well below 100% to get stripes.
               </p>
             </div>
             <Switch id="grad-repeat" checked={repeating} onCheckedChange={setRepeating} />
@@ -604,7 +602,7 @@ export default function CssGradientGenerator() {
 
       <ToolPanel
         title="CSS"
-        description="The first line is a flat fallback for anything that cannot paint a gradient at all; the -webkit- line covers old Safari and Android browsers, where the angle convention was measured from the east rather than the north."
+        description="The first line is a flat color for browsers without gradients. The -webkit- line is for old Safari and Android browsers, which measure the angle in another way."
         footer={<CopyButton value={declaration} label="Copy CSS" />}
       >
         <CodeBlock code={declaration} />

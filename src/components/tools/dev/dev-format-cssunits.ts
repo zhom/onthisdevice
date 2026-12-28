@@ -24,31 +24,31 @@ export const CSS_UNITS: Record<CssUnit, CssUnitSpec> = {
     id: 'px',
     label: 'Pixels (px)',
     suffix: 'px',
-    basis: 'A CSS pixel: an absolute unit in CSS terms, independent of the device pixel ratio.',
+    basis: 'A CSS pixel, which can be several device pixels.',
   },
   rem: {
     id: 'rem',
     label: 'Root em (rem)',
     suffix: 'rem',
-    basis: "Relative to the root element's font size, which the browser defaults to 16 px.",
+    basis: 'Uses the font size of the root element, 16 px by default.',
   },
   em: {
     id: 'em',
     label: 'Em (em)',
     suffix: 'em',
-    basis: "Relative to the font size of the element itself (or its parent, for the font-size property).",
+    basis: 'Uses the font size of the element (or of its parent, for the font-size property).',
   },
   pt: {
     id: 'pt',
     label: 'Points (pt)',
     suffix: 'pt',
-    basis: 'A print unit. CSS fixes 1 in = 96 px = 72 pt, so 1 pt = 4/3 px exactly.',
+    basis: 'A print unit. In CSS, 1 in = 96 px = 72 pt, so 1 pt = 4/3 px.',
   },
   percent: {
     id: 'percent',
     label: 'Percent (%)',
     suffix: '%',
-    basis: 'For font-size, a percentage of the parent font size: 100% = the parent size.',
+    basis: 'For font-size, a percentage of the font size of the parent.',
   },
 }
 
@@ -328,9 +328,9 @@ export function rewriteCss(input: string, options: BulkOptions): BulkResult {
       let reason: string | null = null
       if (options.skipZero && value === 0) reason = 'zero values'
       else if (options.skipHairlines && options.from === 'px' && Math.abs(value) <= 2) {
-        reason = 'hairlines (1–2 px)'
-      } else if (options.skipMediaQueries && inMediaPrelude) reason = 'media query preludes'
-      else if (filter.length > 0 && !filter.includes(property)) reason = 'filtered-out properties'
+        reason = 'thin borders (1–2 px)'
+      } else if (options.skipMediaQueries && inMediaPrelude) reason = 'media queries'
+      else if (filter.length > 0 && !filter.includes(property)) reason = 'other properties'
 
       if (reason) {
         skip(reason)

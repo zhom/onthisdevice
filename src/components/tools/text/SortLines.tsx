@@ -40,14 +40,14 @@ type Direction = (typeof DIRECTIONS)[number]['value']
 
 const METHOD_HELP: Record<Method, string> = {
   alphabetical:
-    'Plain A→Z. With case sensitivity on, uppercase letters sort before lowercase ones (code-point order), which matches most command-line sorts.',
+    'A to Z. With case sensitivity on, uppercase letters come before lowercase ones.',
   natural:
-    'Digits inside a line are compared as numbers, so “item2” comes before “item10”. Best for filenames, versions and chapter lists.',
+    'Reads digits as numbers, so “item2” comes before “item10”. Use it for file names, versions and chapters.',
   numeric:
-    'Sorts by the first number found on each line. Lines without a number are kept together at the end, in their original order.',
-  length: 'Sorts by character count, shortest first. Ties keep their original order.',
-  random: 'Fisher–Yates shuffle with a fresh seed each time you press Reshuffle.',
-  reverse: 'No sorting. Reverses the current order of the lines.',
+    'Sorts by the first number on each line. Lines without a number go to the end.',
+  length: 'Shortest line first. Equal lengths keep their order.',
+  random: 'A random order. Press Reshuffle for a new one.',
+  reverse: 'Turns the list upside down without sorting.',
 }
 
 interface Result {
@@ -179,7 +179,7 @@ export default function SortLines() {
           rows={12}
           mono
           sample={SAMPLE}
-          hint="One item per line. Sorting happens in this tab, so even a 100,000-line list never leaves your device."
+          hint="One item per line."
         />
         <BusyNote busy={busy} progress={progress} label="Sorting…" />
 
@@ -215,25 +215,25 @@ export default function SortLines() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <ToggleRow
             label="Case sensitive"
-            description="Off sorts “apple” and “Apple” together."
+            description="When off, “apple” and “Apple” sort together."
             checked={caseSensitive}
             onChange={setCaseSensitive}
           />
           <ToggleRow
             label="Remove blank lines"
-            description="Drops empty lines before sorting."
+            description="Removes empty lines first."
             checked={removeBlank}
             onChange={setRemoveBlank}
           />
           <ToggleRow
             label="Trim each line"
-            description="Strips leading and trailing spaces."
+            description="Removes spaces at the start and end."
             checked={trimLines}
             onChange={setTrimLines}
           />
           <ToggleRow
             label="Remove duplicates"
-            description="Keeps the first occurrence of each line."
+            description="Keeps the first copy of each line."
             checked={dedupe}
             onChange={setDedupe}
           />
@@ -252,7 +252,7 @@ export default function SortLines() {
           value={result.text}
           filename="sorted-lines.txt"
           rows={12}
-          empty="Paste a list above and it will be sorted instantly."
+          empty="Paste a list above to sort it."
         />
       </ToolPanel>
     </div>

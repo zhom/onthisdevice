@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { ArrowLeftRight, GitCompare } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -167,7 +168,7 @@ export default function DiffCheckerCode() {
     <div className="flex flex-col gap-4">
       <ToolPanel
         title="Paste the two versions"
-        description="Both sides stay in your browser, so unreleased or proprietary source is safe to compare here."
+        description="Paste or type two versions of a file. The differences show below."
       >
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="flex flex-col gap-3">
@@ -188,7 +189,7 @@ export default function DiffCheckerCode() {
               wrap={false}
               copyable
               placeholder="Paste the original code…"
-              footer={`${formatNumber(aLines.length, 0)} lines`}
+              footer={`${countOf(aLines.length, 'line', 'lines')}`}
             />
           </div>
           <div className="flex flex-col gap-3">
@@ -209,7 +210,7 @@ export default function DiffCheckerCode() {
               wrap={false}
               copyable
               placeholder="Paste the changed code…"
-              footer={`${formatNumber(bLines.length, 0)} lines`}
+              footer={`${countOf(bLines.length, 'line', 'lines')}`}
             />
           </div>
         </div>
@@ -269,13 +270,13 @@ export default function DiffCheckerCode() {
 
       {tooLarge ? (
         <ErrorNote
-          title="That is a lot of code"
-          message={`Each side is capped at ${formatNumber(MAX_LINES, 0)} lines so the diff stays fast. Compare a smaller region, or split the files first.`}
+          title="Too many lines"
+          message={`Each side can have at most ${formatNumber(MAX_LINES, 0)} lines. Compare a smaller part, or split the files.`}
         />
       ) : (
         <ToolPanel
           title="Differences"
-          description="Line numbers are shown for both sides. Additions and deletions are marked with + and − as well as color."
+          description="Added lines have a + and removed lines a −, with line numbers for both sides."
           footer={
             patch ? (
               <>
@@ -318,7 +319,7 @@ export default function DiffCheckerCode() {
             {identical ? (
               <p className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
                 <GitCompare className="size-4 shrink-0" aria-hidden="true" />
-                The two versions are identical under the current options
+                The two versions are the same with these options
               </p>
             ) : (
               <StatChips

@@ -106,7 +106,7 @@ export default function DevFormatColor({ from, to }: DevFormatColorProps) {
     <div className="space-y-6">
       <ToolPanel
         title={`${sourceSpec.label} to ${targetSpec.label}`}
-        description="Type in either box and the other updates immediately. Every other notation is listed underneath with its own copy button."
+        description="Type in either box and the other one changes. The table has every other notation."
       >
         <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
           <DfField label={sourceSpec.label} htmlFor="color-input" hint={sourceSpec.hint}>
@@ -231,7 +231,7 @@ export default function DevFormatColor({ from, to }: DevFormatColorProps) {
             <div className="overflow-x-auto rounded-lg">
               <table className="w-full min-w-[28rem] border-collapse text-sm">
                 <caption className="sr-only">
-                  Every notation for the color you entered, each with a copy button
+                  Every notation for the color you entered
                 </caption>
                 <thead>
                   <tr className="bg-muted">
@@ -321,7 +321,7 @@ export default function DevFormatColor({ from, to }: DevFormatColorProps) {
         </div>
       </ToolPanel>
 
-      <DfProofPanel subject="color values" />
+      <DfProofPanel />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 /**
  * SQL tokenizer + whitespace-only formatter for the `dev-format` batch.
  *
@@ -26,7 +27,7 @@ export interface SqlDialectInfo {
 }
 
 export const SQL_DIALECTS: SqlDialectInfo[] = [
-  { id: 'standard', label: 'Standard SQL', note: 'ANSI keywords, double-quoted identifiers.' },
+  { id: 'standard', label: 'Standard SQL', note: 'Standard keywords, double-quoted identifiers.' },
   {
     id: 'postgresql',
     label: 'PostgreSQL',
@@ -504,8 +505,8 @@ export function formatSql(input: string, options: SqlFormatOptions): SqlFormatRe
   if (balance !== 0) {
     notes.push(
       balance > 0
-        ? `${balance} unclosed “(” in this input. The layout below is a best effort. Check your parentheses.`
-        : `${-balance} unmatched “)” in this input. The layout below is a best effort. Check your parentheses.`,
+        ? `${countOf(balance, '“(” is', '“(” are')} not closed in this input, so the layout can be wrong. Check your parentheses.`
+        : `${countOf(-balance, '“)” has', '“)” have')} no opening parenthesis in this input, so the layout can be wrong. Check your parentheses.`,
     )
   }
 

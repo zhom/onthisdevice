@@ -24,23 +24,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How are words counted?',
-        a: 'A word is any run of non-space characters with at least one letter or digit. Most word processors use the same rule. "Rock-solid" and "isn\'t" each count as one word. A lone dash or bullet does not count.',
+        a: 'A word is a run of characters without spaces that has at least one letter or digit. "Rock-solid" and "isn\'t" each count as one word. A dash on its own does not count.',
       },
       {
         q: 'How is reading time calculated?',
-        a: 'The word count is divided by a reading speed, then rounded. The default of 238 words per minute comes from Brysbaert\'s 2019 meta-analysis of adult silent reading. You can switch to 150 wpm for technical material or 350 wpm for skimming. Speaking time uses 140 wpm, a comfortable presentation pace.',
+        a: "The word count is divided by a reading speed. The default of 238 words per minute comes from Brysbaert's 2019 meta-analysis of adult silent reading. You can choose 150 for technical text or 350 for skimming. Speaking time uses 140.",
       },
       {
         q: 'What counts as a sentence?',
-        a: 'A sentence ends at a full stop, question mark, exclamation mark or ellipsis followed by whitespace or the end of the text, and also at a blank line. Common abbreviations such as "Dr." and initials such as "J. R. R." are not treated as sentence endings.',
+        a: 'A sentence ends at a period, question mark, exclamation mark or ellipsis, and also at a blank line. Abbreviations such as "Dr." and initials such as "J. R. R." do not end a sentence.',
       },
       {
         q: 'What is a good keyword density?',
-        a: 'For SEO copy, 0.5–2.5% for your main phrase reads naturally. Above about 4%, it looks like keyword stuffing. Set the phrase length to two or three words to see the multi-word phrases that search engines match.',
-      },
-      {
-        q: 'Is my text uploaded anywhere?',
-        a: 'No. Every count is computed by JavaScript in this tab. There is no server call, no analytics event containing your text, and the page keeps working with the network switched off.',
+        a: 'For SEO copy, 0.5–2.5% for your main phrase reads naturally, and above about 4% it looks like keyword stuffing. Set the phrase length to two or three words to see phrases.',
       },
     ],
     related: [
@@ -74,19 +70,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Do spaces count as characters?',
-        a: 'Usually, yes. Twitter/X, SMS gateways and HTML meta tags all count spaces. The tool shows both counts, and you choose if spaces count towards the limit you set.',
+        a: 'Usually, yes. X, SMS and HTML meta tags all count spaces. The tool shows both counts, and you choose if spaces count toward your limit.',
       },
       {
         q: 'Why is the byte count higher than the character count?',
-        a: 'UTF-8 uses one byte for plain ASCII, two for most accented Latin and Greek letters, three for most CJK characters and four for emoji. Database columns and HTTP headers usually measure bytes, so a 200-character bio can exceed a 255-byte column.',
+        a: 'UTF-8 uses one byte for plain ASCII, two for most accented Latin and Greek letters, three for most CJK characters and four for most emoji. HTTP headers and some database columns count bytes.',
       },
       {
         q: 'How are SMS segments worked out?',
-        a: 'If every character fits the GSM-7 alphabet, a single message holds 160 characters and each part of a longer message holds 153. One character outside that alphabet, such as a curly quote or an emoji, forces UCS-2 encoding, which drops the limits to 70 and 67.',
+        a: 'A single message holds 160 characters of the GSM-7 alphabet, and each part of a longer message holds 153. One character outside that alphabet, such as a curly quote or an emoji, lowers the limits to 70 and 67.',
       },
       {
         q: 'How long should a meta description be?',
-        a: 'Google truncates around 155–160 characters on desktop and closer to 120 on mobile, so aim for 150 with the important words first. The tool marks the 155-character line for you.',
+        a: 'Google cuts it at about 155–160 characters on desktop and closer to 120 on mobile. Aim for 150 with the important words first.',
       },
     ],
     related: [
@@ -122,23 +118,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between Title Case and Capitalize Each Word?',
-        a: 'Title Case follows editorial style: articles, conjunctions and short prepositions such as "a", "of" and "the" stay lowercase unless they open or close the line. Capitalize Each Word capitalizes everything, which is what you want for names and menu labels.',
+        a: 'Title Case keeps articles, conjunctions and short prepositions such as "a", "of" and "the" lowercase unless they open or close the line. Capitalize Each Word capitalizes every word.',
       },
       {
-        q: 'Are acronyms preserved?',
-        a: 'Yes. Title Case and Capitalize Each Word leave a fully uppercase word of two or more letters, such as NASA, API or PDF, as it is. NASA does not become "Nasa".',
+        q: 'Do acronyms stay uppercase?',
+        a: 'Yes, in Title Case and Capitalize Each Word. NASA does not become "Nasa".',
       },
       {
         q: 'How does it handle multi-line input?',
-        a: 'Each line is converted separately. A list of headings stays a list of headings, and a list of labels becomes a list of separate camelCase or snake_case identifiers.',
+        a: 'Each line is converted separately, so a list stays a list.',
       },
       {
         q: 'What is iNVERSE case for?',
-        a: 'It swaps the case of every letter. This repairs a sentence typed with Caps Lock on while holding Shift, such as "hELLO wORLD".',
-      },
-      {
-        q: 'Does it work offline?',
-        a: 'Yes. All the conversion code loads with the page. After it loads, you can disconnect and it keeps working. Nothing you paste is sent.',
+        a: 'It swaps the case of every letter. This repairs text typed with Caps Lock on, such as "hELLO wORLD".',
       },
     ],
     related: [
@@ -172,7 +164,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which diff algorithm is used?',
-        a: 'Myers\' O(ND) greedy algorithm, the same family that git uses, with a patience-style pass that anchors on lines that appear exactly once in both texts. This keeps large, heavily edited files fast and still gives a minimal edit script.',
+        a: "Myers' O(ND) algorithm, the same family that git uses. For large files, the tool first matches lines that appear once in both texts.",
       },
       {
         q: 'Can I compare files instead of pasting?',
@@ -180,15 +172,15 @@ export const tools: Tool[] = [
       },
       {
         q: 'What does "ignore whitespace" ignore?',
-        a: 'It collapses runs of spaces and tabs to one space and trims each line before comparing, so re-indented code or re-wrapped prose stops showing as a change. The output still shows the original text.',
+        a: 'Runs of spaces and tabs count as one space, and spaces at the ends of a line are ignored. The output still shows the original text.',
       },
       {
         q: 'Can I use the result in git?',
-        a: 'Yes. "Download .diff" produces a standard unified patch with @@ hunk headers and three lines of context, which git apply and most review tools accept.',
+        a: 'Yes. "Download .diff" gives a standard unified patch with three lines of context for git apply.',
       },
       {
         q: 'How large a file can it handle?',
-        a: 'A few megabytes. Above about 6,000 changed lines, the tool skips word-level highlighting to keep the page responsive and caps the on-screen table. The downloaded diff always contains every change.',
+        a: 'A few megabytes. Above about 6,000 changed lines, the tool does not highlight single words and shows only part of the table. The downloaded diff always contains every change.',
       },
     ],
     related: [
@@ -220,19 +212,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does it keep the original order?',
-        a: 'Yes. Unlike sort-based deduplication, the remaining lines stay where they were. Choose "keep first" to keep the earliest occurrence or "keep last" to keep the most recent one.',
+        a: 'Yes. Choose "keep first" to keep the earliest copy of a line or "keep last" to keep the latest.',
       },
       {
         q: 'How do I see which lines were duplicated?',
-        a: 'Switch to "Show only duplicates". You get one entry per repeated value, and the count prefix option adds the number of occurrences before each line, separated by a tab so it pastes cleanly into a spreadsheet.',
+        a: 'Switch to "Show only duplicates". The count option adds the number of occurrences before each line, separated by a tab for a spreadsheet.',
       },
       {
         q: 'Are trailing spaces treated as a difference?',
-        a: 'Only if you turn "Trim each line" off. With trimming on (the default), "apple" and "apple " are the same line. This is usually correct for lists exported from spreadsheets.',
+        a: 'Only if you turn "Trim each line" off. With it on (the default), "apple" and "apple " are the same line.',
       },
       {
         q: 'How many lines can it handle?',
-        a: 'Hundreds of thousands. The tool reads lines in chunks with a pause between them, so the browser stays responsive.',
+        a: 'Hundreds of thousands.',
       },
     ],
     related: ['sort-lines', 'text-diff-checker', 'remove-line-breaks', 'find-and-replace', 'word-counter'],
@@ -259,19 +251,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is natural sort?',
-        a: 'Natural sort compares digit runs as numbers, so "file2" comes before "file10". Plain alphabetical sorting compares character by character and puts "file10" first, because "1" is lower than "2".',
+        a: 'It reads digits as numbers, so "file2" comes before "file10". Alphabetical sorting puts "file10" first, because "1" comes before "2".',
       },
       {
         q: 'What happens to lines without a number in numeric mode?',
-        a: 'They are grouped at the end in their original order, so nothing disappears. Numeric mode reads the first number on the line, including negatives and decimals.',
+        a: 'They go to the end in their original order. Numeric mode reads the first number on the line, including negatives and decimals.',
       },
       {
-        q: 'Is the sort stable?',
-        a: 'Yes. Lines that compare as equal keep their original relative order, which matters when you sort by length or by a leading number.',
+        q: 'Do equal lines keep their order?',
+        a: 'Yes. This matters when you sort by length or by a leading number.',
       },
       {
         q: 'Does case sensitivity change the result?',
-        a: 'With case sensitivity on, uppercase letters sort before lowercase ones (code-point order), matching the Unix sort command in the C locale. With it off, "apple" and "Apple" sort together using your browser locale rules.',
+        a: 'With it on, uppercase letters come before lowercase ones, as in the Unix sort command in the C locale. With it off, "apple" and "Apple" sort together by the rules of your browser language.',
       },
     ],
     related: ['remove-duplicate-lines', 'remove-line-breaks', 'find-and-replace', 'word-counter', 'csv-to-json'],
@@ -297,23 +289,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do capture groups work?',
-        a: 'Wrap part of your pattern in parentheses, then reference it in the replacement with $1, $2 and so on. For example, matching "Invoice (\\d+)" and replacing with "INV-$1" turns "Invoice 1042" into "INV-1042". Named groups work too, via $<name>.',
+        a: 'Put part of the pattern in parentheses and use it in the replacement as $1, $2 and so on. For example, "Invoice (\\d+)" and "INV-$1" turn "Invoice 1042" into "INV-1042". Named groups use $<name>.',
       },
       {
         q: 'Which regex flavor is supported?',
-        a: 'JavaScript regular expressions, including lookahead, lookbehind, named groups and Unicode property escapes such as \\p{L}. Global matching is always on; case-insensitivity, multiline anchors and dot-matches-newline are toggles.',
+        a: 'JavaScript regular expressions, with lookahead, lookbehind, named groups and Unicode property escapes such as \\p{L}. Switches set case, multiline and dot-matches-newline.',
       },
       {
         q: 'Can I replace a tab or a line break?',
-        a: 'Yes. Both fields understand \\n, \\r, \\t and \\uXXXX escapes even in plain-text mode, so you can replace every tab with a comma without touching regular expressions.',
+        a: 'Yes. Both fields accept \\n, \\r, \\t and \\uXXXX, also in plain-text mode.',
       },
       {
         q: 'What does whole words only do?',
-        a: 'It wraps your pattern in boundaries so "cat" matches the word cat but not "category" or "concatenate". The boundary is Unicode-aware, so accented words behave correctly.',
+        a: '"cat" then matches the word cat but not "category" or "concatenate". It also works with accented words.',
       },
       {
         q: 'Is there an undo?',
-        a: 'The original text stays in the input box until you press "Apply to input". If you clear the Find field, the result box shows the original text again.',
+        a: 'The original text stays in the input box until you press "Apply to input". Clear the Find field to see it again in the result box.',
       },
     ],
     related: ['text-diff-checker', 'case-converter', 'remove-line-breaks', 'sort-lines', 'regex-tester'],
@@ -338,19 +330,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Where does lorem ipsum come from?',
-        a: 'It is scrambled Latin from Cicero\'s De Finibus Bonorum et Malorum, written in 45 BC. Typesetters have used it since the 1500s because its word shapes and letter frequencies resemble Latin-alphabet prose without being readable.',
+        a: "It is altered Latin from Cicero's De Finibus Bonorum et Malorum, written in 45 BC.",
       },
       {
-        q: 'Why use placeholder text at all?',
-        a: 'Real copy pulls attention to the wording; placeholder text keeps reviewers focused on layout, type size and rhythm. If a design only looks good with perfect copy, the design is not finished.',
+        q: 'Why use placeholder text?',
+        a: 'With real text, reviewers read the words. With placeholder text, they look at the layout and type.',
       },
       {
         q: 'Can I get HTML-ready output?',
-        a: 'Yes. Turn on "Wrap in HTML tags" to get each paragraph inside <p> tags, or a full <ul> with <li> items when you generate list items. The markup is escaped and ready to paste into a template.',
+        a: 'Yes. Turn on "Wrap in HTML tags" to get <p> tags, or a <ul> with <li> items when you generate list items.',
       },
       {
         q: 'Is each generation different?',
-        a: 'Yes. Press "Generate new text" for a new random draw. The generator is seeded, so the same options and seed always give the same text until you regenerate.',
+        a: 'Yes. Press "Generate new text" for new text.',
       },
     ],
     related: ['word-counter', 'character-counter', 'case-converter', 'text-repeater', 'password-generator'],
@@ -377,19 +369,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I keep my paragraphs when removing line breaks?',
-        a: 'Use "Unwrap paragraphs". It joins the hard-wrapped lines inside a paragraph but keeps the blank line between paragraphs. Text copied out of a PDF or an email client needs this.',
+        a: 'Use "Unwrap paragraphs". It joins the lines inside a paragraph and keeps the blank line between paragraphs.',
       },
       {
         q: 'What is the difference between LF and CRLF?',
-        a: 'Unix, macOS and the web use a single line-feed character (LF, \\n). Windows tools traditionally use carriage return plus line feed (CRLF, \\r\\n). Mixing them causes stray ^M characters in editors and doubled lines in some parsers.',
+        a: 'Unix, macOS and the web end a line with one character (LF, \\n). Windows uses two (CRLF, \\r\\n). A file with both can show stray ^M characters.',
       },
       {
         q: 'Will it remove double spaces too?',
-        a: 'Yes, if "Collapse repeated spaces" is on. Runs of spaces and tabs become a single space, and trailing spaces at the end of each line are removed. Turn it off to keep your original spacing.',
+        a: 'Yes, if "Collapse repeated spaces" is on. Spaces at the end of each line are also removed.',
       },
       {
         q: 'Can I join lines with something other than a space?',
-        a: 'Yes. Pick a comma, a pipe or nothing, or type your own separator. A comma turns a column of values into a comma-separated list that you can paste into a query.',
+        a: 'Yes. Pick a comma, a pipe or nothing, or type your own separator.',
       },
     ],
     related: ['word-counter', 'remove-duplicate-lines', 'sort-lines', 'find-and-replace', 'case-converter'],
@@ -414,19 +406,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many copies can I make?',
-        a: 'Up to 100,000 repetitions, with a cap of about eight million characters of output so the page stays usable. If you reach the cap, download what you have. The file on disk has no such limit.',
+        a: 'Up to 100,000, with a limit of about eight million characters of output.',
       },
       {
         q: 'Can I number each copy?',
-        a: 'Yes. Turn on numbering and edit the template: {n} inserts the counter and {text} inserts your text, so "{n}. {text}" produces a numbered list and "row-{n}" produces sequential identifiers.',
+        a: 'Yes. Turn on numbering and edit the template: {n} is the counter and {text} is your text, so "{n}. {text}" gives a numbered list.',
       },
       {
         q: 'Can I use it to build test data?',
-        a: 'Yes. Combine numbering with a custom separator to make SQL value lists, CSV rows or padded strings of an exact length for testing field limits.',
+        a: 'Yes. Use numbering and a custom separator to make SQL value lists, CSV rows or text of a known length.',
       },
       {
         q: 'Does multi-line text work?',
-        a: 'Yes. The whole block is treated as one unit, so a three-line template repeated five times gives fifteen lines, separated by whatever separator you choose.',
+        a: 'Yes. The whole block is one unit, so a three-line text repeated five times gives fifteen lines.',
       },
     ],
     related: ['lorem-ipsum-generator', 'character-counter', 'reverse-text', 'case-converter', 'word-counter'],
@@ -452,19 +444,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Does reversing break emoji and accented letters?',
-        a: 'No. The tool splits text into user-perceived characters using the browser\'s grapheme segmenter, so emoji with skin-tone modifiers, flags and letters with combining accents survive the reversal intact.',
+        a: 'No. The tool reverses whole visible characters, so emoji with skin tones, flags and accented letters stay intact.',
       },
       {
         q: 'What is the difference between mirror and upside-down text?',
-        a: 'Mirror text swaps each character for its left-right reflection, so it reads correctly when held up to a mirror. Upside-down text rotates each character 180°, which is what people paste into chat and social bios.',
+        a: 'Mirror text reads correctly in a mirror. Upside-down text looks turned by 180°, for chat and social bios.',
       },
       {
         q: 'Will upside-down text work everywhere?',
-        a: 'It is ordinary Unicode, so it works anywhere that accepts Unicode: most chat apps, social profiles and documents. Some fonts do not have all the substitute glyphs and show a box instead.',
+        a: 'In most chat apps, social profiles and documents, because it is ordinary Unicode. Some fonts do not have all the characters and show a box.',
       },
       {
         q: 'How does the palindrome check work?',
-        a: 'It compares the text with its reverse after removing everything that is not a letter or digit and lowercasing the rest, so "A man, a plan, a canal: Panama" is correctly reported as a palindrome.',
+        a: 'It compares the letters and digits with their reverse and ignores case, spaces and punctuation, so "A man, a plan, a canal: Panama" is a palindrome.',
       },
     ],
     related: ['case-converter', 'text-repeater', 'word-counter', 'find-and-replace', 'character-counter'],
@@ -491,23 +483,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What makes a good URL slug?',
-        a: 'Lowercase, hyphen-separated, ASCII only, and short enough to read in a search result. Three to six meaningful words is a good target. Keep the words people search for and drop the filler.',
+        a: 'Lowercase letters, hyphens between words, ASCII only, and three to six words. Keep the words people search for.',
       },
       {
         q: 'How are accents and non-Latin scripts handled?',
-        a: 'Transliteration maps characters to ASCII before slugging: café becomes cafe, Zürich becomes zuerich, ß becomes ss, and Cyrillic and Greek letters are romanised. Turn it off if you deliberately want Unicode URLs.',
+        a: 'They become ASCII: café becomes cafe, Zürich becomes zuerich, ß becomes ss, and Cyrillic and Greek letters are romanized. Turn this off if you want Unicode URLs.',
       },
       {
         q: 'Should I remove stop words?',
-        a: 'It shortens URLs and is safe for most posts, but it can make a slug harder to read: "how-to-fix-404-error" reads better than "fix-404-error". Use it only when a title is long.',
+        a: 'Only in long titles. "how-to-fix-404-error" is easier to read than "fix-404-error".',
       },
       {
         q: 'Can I convert a whole list of titles?',
-        a: 'Yes. Paste one title per line, or drop a text file, and every line becomes its own slug. Duplicate slugs get -2, -3 suffixes, so URLs do not collide. You can export the result as CSV.',
+        a: 'Yes. Paste one title per line, or drop a text file. Duplicate slugs get -2, -3 suffixes, and you can export the result as CSV.',
       },
       {
         q: 'Does the separator matter for SEO?',
-        a: 'Hyphens are the safe choice: Google treats them as word separators, while underscores are treated as joiners. Dots and no separator at all make words run together and should be avoided in public URLs.',
+        a: 'Use hyphens. Google reads them as spaces between words, and underscores as part of a word.',
       },
     ],
     related: ['case-converter', 'word-counter', 'find-and-replace', 'remove-duplicate-lines', 'qr-code-generator'],

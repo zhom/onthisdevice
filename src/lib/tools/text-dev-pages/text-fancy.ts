@@ -9,7 +9,7 @@ const HOW: Section = {
   ],
 }
 
-const faqPaste = { q: 'Where can I paste it?', a: 'Anywhere that accepts text: social media bios and posts, chat apps, user names and documents. The styling is in the characters themselves, so no font or formatting is needed.' }
+const faqPaste = { q: 'Where can I paste it?', a: 'Anywhere that accepts text: social media bios and posts, chat apps, user names and documents. The styling is in the characters, so it needs no formatting.' }
 const faqAccess = { q: 'Is styled text accessible?', a: 'Not fully. Screen readers may read each styled letter by its Unicode name or skip it, and search does not match it to normal words. Keep it short and decorative.' }
 
 export const FANCY_DEFS: Def[] = [
@@ -36,7 +36,7 @@ export const FANCY_DEFS: Def[] = [
     icon: 'Underline',
     family: 'fancy',
     faqs: [
-      { q: 'How does the underline survive pasting?', a: 'Each character is followed by a combining low line (U+0332), a mark that draws under the character before it. It is part of the text, not formatting.' },
+      { q: 'How does the underline survive pasting?', a: 'Each character is followed by a combining low line (U+0332), a mark that draws under the character before it. So the line is part of the text.' },
       faqPaste,
       { q: 'Why are there gaps in the line?', a: 'Each mark is drawn under one character, so some fonts leave small gaps or draw the line at a different height. The look depends on the app font.' },
     ],

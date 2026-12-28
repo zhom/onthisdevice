@@ -126,12 +126,12 @@ function inspect(input: string): Inspection | null {
       const bad = [...hexOnly].find((c) => !/[0-9a-f]/i.test(c))
       return {
         valid: false,
-        message: `“${bad}” is not a hexadecimal digit. A UUID contains only 0-9 and a-f, plus hyphens.`,
+        message: `“${bad}” is not a hexadecimal digit. A UUID has only 0-9, a-f and hyphens.`,
       }
     }
     return {
       valid: false,
-      message: `A UUID has 32 hexadecimal digits in an 8-4-4-4-12 layout; this has ${hexOnly.length}.`,
+      message: `A UUID has 32 hexadecimal digits in an 8-4-4-4-12 layout. This text has ${hexOnly.length}.`,
     }
   }
 
@@ -139,10 +139,10 @@ function inspect(input: string): Inspection | null {
   const canonical = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
 
   if (/^0+$/.test(hex)) {
-    return { valid: true, message: 'Valid nil UUID.', canonical, special: 'Nil UUID: all 128 bits zero, used as a “no value” placeholder.' }
+    return { valid: true, message: 'Valid nil UUID.', canonical, special: 'Nil UUID: all bits are 0. It means “no value”.' }
   }
   if (/^f+$/i.test(hex)) {
-    return { valid: true, message: 'Valid max UUID.', canonical, special: 'Max UUID: all 128 bits set, the sort-order counterpart of the nil UUID.' }
+    return { valid: true, message: 'Valid max UUID.', canonical, special: 'Max UUID: all bits are 1.' }
   }
 
   const version = Number.parseInt(hex[12], 16)
@@ -158,7 +158,7 @@ function inspect(input: string): Inspection | null {
 
   const versionNames: Record<number, string> = {
     1: 'v1: time based (100-ns Gregorian timestamp + MAC address)',
-    2: 'v2: DCE security, rarely seen in the wild',
+    2: 'v2: DCE security, rare',
     3: 'v3: name based, MD5 hash of a namespace and name',
     4: 'v4: random',
     5: 'v5: name based, SHA-1 hash of a namespace and name',
@@ -195,7 +195,7 @@ function inspect(input: string): Inspection | null {
     message: 'Valid UUID.',
     canonical,
     version,
-    versionName: versionNames[version] ?? `v${version}: unrecognized version nibble`,
+    versionName: versionNames[version] ?? `v${version}: unknown version`,
     variant,
     timestamp,
   }
@@ -246,7 +246,7 @@ export default function UuidGenerator() {
       <TabsContent value="generate" className="mt-4 flex flex-col gap-4">
         <ToolPanel
           title="Generate UUIDs"
-          description="Randomness comes from crypto.getRandomValues, your browser's cryptographically secure generator."
+          description="Random bits come from crypto.getRandomValues."
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
@@ -262,15 +262,15 @@ export default function UuidGenerator() {
               />
               <p className="text-xs text-muted-foreground text-pretty">
                 {version === 'v4'
-                  ? '122 random bits. Unpredictable, but scatters across a database index.'
-                  : '48-bit millisecond timestamp first, then a monotonic counter and randomness. Consecutive values sort in creation order.'}
+                  ? '122 random bits. The values go to random places in a database index.'
+                  : 'Starts with the time in milliseconds, so values sort in creation order.'}
               </p>
             </div>
 
             <Field
               label="How many"
               htmlFor="uuid-count"
-              hint="Between 1 and 1000 at a time."
+              hint="From 1 to 1,000."
             >
               <Input
                 id="uuid-count"
@@ -345,7 +345,7 @@ export default function UuidGenerator() {
       <TabsContent value="inspect" className="mt-4 flex flex-col gap-4">
         <ToolPanel
           title="Validate a UUID"
-          description="Paste any UUID, with or without hyphens or braces, to check it and read its version, variant and embedded timestamp."
+          description="Paste a UUID, with or without hyphens or braces, to read its version, variant and timestamp."
         >
           <Field label="UUID to inspect" htmlFor="uuid-check">
             <Input

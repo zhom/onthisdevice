@@ -39,17 +39,17 @@ const HARMONY_OPTIONS: { value: Harmony; label: string }[] = [
 
 const HARMONY_NOTES: Record<Harmony, string> = {
   complementary:
-    'Two hues opposite each other on the wheel. The highest possible contrast between colors, which is why it is the default for a call-to-action against a brand color. It also looks shouty if you use both at full saturation.',
+    'Two opposite hues with strong contrast. Good for a button that must stand out, but loud if you use both at full saturation.',
   analogous:
-    'Neighboring hues within about 60°. Calm and cohesive, with no color fighting another; pick one as the dominant and let the rest support it.',
+    'Neighboring hues within about 60°. Calm. Use one as the main color.',
   triadic:
-    'Three hues evenly spaced 120° apart. Vibrant and balanced, but it needs one clear lead color and two accents or it turns into a circus.',
+    'Three hues, 120° apart. Use one as the main color and two as accents.',
   tetradic:
-    'Two complementary pairs, 90° apart. The richest scheme and the hardest to control. Keep three of the four muted.',
+    'Two complementary pairs, 90° apart. Hard to control, so keep three of the four muted.',
   'split-complementary':
-    'The base plus the two hues either side of its complement. Nearly all the contrast of a complementary scheme with far less tension.',
+    'The base plus the two hues on each side of its complement. Strong contrast with less tension than a complementary palette.',
   monochromatic:
-    'One hue at several lightness levels. Impossible to get wrong, and the reason so many product interfaces read as calm. Add a single accent hue if it feels flat.',
+    'One hue at several lightness levels. Calm and easy to use. Add one accent hue if it looks flat.',
 }
 
 /** Hue, saturation and lightness deltas from the base for each of the five slots. */
@@ -334,7 +334,7 @@ export default function ColorPaletteGenerator() {
 
       <ToolPanel
         title="Palette"
-        description="Lock a swatch to keep it while the rest reshuffle. Click a swatch to load its shade scale below."
+        description="Lock a swatch to keep it. Click a swatch to see its shades below."
       >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {swatches.map((swatch, index) => {
@@ -405,7 +405,7 @@ export default function ColorPaletteGenerator() {
 
       <ToolPanel
         title={`Shades and tints: ${names[selected] ?? 'swatch'}`}
-        description="A ten-step scale at fixed lightness values, the way design systems normally name them. Handy for hover states, borders and disabled text."
+        description="Ten steps at fixed lightness values, for hover states, borders and disabled text."
       >
         <div className="overflow-x-auto">
           <div className="flex min-w-max">
@@ -429,7 +429,7 @@ export default function ColorPaletteGenerator() {
 
       <ToolPanel
         title="Contrast pairs"
-        description="Every combination of two palette colors as text on background, graded against WCAG 2.1. 4.5:1 passes AA for body text, 3:1 for large text and interface elements."
+        description="Each palette color as text on each other color, with its WCAG 2.1 grade. Body text needs 4.5:1 for AA. Large text and interface parts need 3:1."
       >
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
@@ -465,9 +465,7 @@ export default function ColorPaletteGenerator() {
           </table>
         </div>
         <p className="text-xs text-muted-foreground">
-          Only pairs reaching 3:1 are listed. If nothing appears, the palette is too uniform in
-          lightness to use one color on another. Pair the swatches with white or near-black
-          instead.
+          Only pairs with at least 3:1 are listed. If the list is empty, the colors are too similar in lightness. Use them with white or near-black.
         </p>
       </ToolPanel>
 

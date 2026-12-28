@@ -80,7 +80,7 @@ export default function LoremIpsumGenerator() {
 
   return (
     <div className="space-y-6">
-      <ToolPanel title="What do you need?">
+      <ToolPanel title="Type of text">
         <div className="grid gap-4 lg:grid-cols-2">
           <Segmented label="Generate" value={unit} options={UNITS} onChange={setUnit} />
 
@@ -150,8 +150,8 @@ export default function LoremIpsumGenerator() {
             />
             <p className="text-xs text-muted-foreground">
               {unit === 'paragraphs'
-                ? 'Paragraph length varies by one sentence either side of this figure.'
-                : 'Only applies when generating paragraphs.'}
+                ? 'Each paragraph can have one sentence more or fewer.'
+                : 'Only for paragraphs.'}
             </p>
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function LoremIpsumGenerator() {
           />
           <ToggleRow
             label="Wrap in HTML tags"
-            description={unit === 'list' ? 'Outputs a <ul> with <li> items.' : 'Wraps each block in <p> tags.'}
+            description={unit === 'list' ? 'A <ul> with <li> items.' : 'A <p> tag around each block.'}
             checked={html}
             onChange={setHtml}
           />
@@ -195,7 +195,7 @@ export default function LoremIpsumGenerator() {
           filename={html ? 'lorem-ipsum.html' : 'lorem-ipsum.txt'}
           rows={14}
           mono={html}
-          empty="Choose your options above to generate placeholder text."
+          empty="Choose your options above to get placeholder text."
         />
       </ToolPanel>
     </div>

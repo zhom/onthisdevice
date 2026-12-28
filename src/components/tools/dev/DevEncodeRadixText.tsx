@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useState } from 'react'
 import { ArrowUpDown, FileUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -67,7 +68,7 @@ function textToBytes(text: string, charset: Charset): Uint8Array {
     const code = text.codePointAt(i) ?? 0
     if (code > 255) {
       throw new Error(
-        `“${text[i]}” (U+${code.toString(16).toUpperCase().padStart(4, '0')}) does not fit in one byte. Switch the character set to UTF-8 to encode it.`,
+        `“${text[i]}” (U+${code.toString(16).toUpperCase().padStart(4, '0')}) does not fit in one byte. Switch the character set to UTF-8.`,
       )
     }
     out[i] = code
@@ -127,7 +128,7 @@ function radixToBytes(
 
   if (!separated && cleaned.length % width !== 0) {
     throw new Error(
-      `Without separators every value must be exactly ${width} digits, so the total length has to be a multiple of ${width}. This input is ${cleaned.length} characters. Add spaces between the numbers, or pad the short ones with leading zeros.`,
+      `Without separators, every value needs ${width} digits, so the length must be a multiple of ${width}. This input has ${cleaned.length}. Add spaces between the numbers, or add leading zeros to the short ones.`,
     )
   }
 
@@ -142,7 +143,7 @@ function radixToBytes(
     const value = Number.parseInt(token, base)
     if (!Number.isFinite(value) || value > 255) {
       throw new Error(
-        `“${token}” is ${value}, which is larger than one byte (max ${radix === 'octal' ? '377' : '255'}). Each value here represents a single byte.`,
+        `“${token}” is ${value}, which is larger than one byte (max ${radix === 'octal' ? '377' : '255'}). Each value here is one byte.`,
       )
     }
     out[index] = value
@@ -195,7 +196,7 @@ export default function DevEncodeRadixText({
       return {
         output: '',
         bytes: 0,
-        error: error instanceof Error ? error.message : 'That input could not be converted.',
+        error: error instanceof Error ? error.message : 'This input could not be converted.',
       }
     }
   }, [input, direction, charset, radix, delimiter, prefix, uppercase, pad, base32Variant])
@@ -240,7 +241,7 @@ export default function DevEncodeRadixText({
     <div className="space-y-5">
       <ToolPanel
         title={`${inputLabel} → ${outputLabel}`}
-        description="Conversion runs as you type. Use Swap to send the result back into the input and reverse the direction."
+        description="Use Swap to turn the result into the input and change the direction."
       >
         <EncodePane
           label={inputLabel}
@@ -278,7 +279,7 @@ export default function DevEncodeRadixText({
           rows={6}
           footer={
             result.output.length > 0
-              ? `${formatNumber(result.output.length, 0)} characters`
+              ? `${countOf(result.output.length, 'character', 'characters')}`
               : 'The converted value appears here.'
           }
         />
@@ -309,8 +310,8 @@ export default function DevEncodeRadixText({
             htmlFor="charset"
             hint={
               charset === 'utf-8'
-                ? 'Accents, CJK and emoji become multiple bytes each, exactly as they are stored on disk.'
-                : 'One byte per character, 0-255. Anything above U+00FF is rejected rather than mangled.'
+                ? 'Accents, CJK and emoji become several bytes each.'
+                : 'One byte per character, 0-255. Characters above U+00FF give an error.'
             }
           >
             <Select value={charset} onValueChange={(value) => setCharset(value as Charset)}>
@@ -330,8 +331,8 @@ export default function DevEncodeRadixText({
               htmlFor="b32-variant"
               hint={
                 base32Variant === 'rfc4648'
-                  ? `Standard RFC 4648 (${BASE32_ALPHABETS.rfc4648.slice(0, 8)}…). It has no 0, 1 or 8, so it survives being read aloud.`
-                  : 'Extended hex alphabet (RFC 4648 §7): sorts in the same order as the underlying bytes.'
+                  ? `Standard RFC 4648 (${BASE32_ALPHABETS.rfc4648.slice(0, 8)}…), without 0, 1 and 8.`
+                  : 'Extended hex alphabet (RFC 4648 §7). It sorts in the same order as the bytes.'
               }
             >
               <Select
@@ -351,7 +352,7 @@ export default function DevEncodeRadixText({
             <EncodeField
               label="Separator between values"
               htmlFor="delimiter"
-              hint="Applies to the generated output. Input is parsed with or without separators."
+              hint="For the output only. The input can have any separator or none."
             >
               <Select value={delimiter} onValueChange={(value) => setDelimiter(value as Delimiter)}>
                 <SelectTrigger id="delimiter">
@@ -402,8 +403,8 @@ export default function DevEncodeRadixText({
         title={direction === 'encode' ? 'Dump a file' : 'Load a text file'}
         description={
           direction === 'encode'
-            ? 'Drop a binary file to see its bytes. Large files are truncated to the first 512 KB.'
-            : `Drop a .txt containing ${codedLabel.toLowerCase()} values and they are parsed straight away.`
+            ? 'See the bytes of a file, up to the first 512 KB.'
+            : `Load a .txt file with ${codedLabel.toLowerCase()} values.`
         }
       >
         <FileDropzone
@@ -436,7 +437,7 @@ export default function DevEncodeRadixText({
         </div>
       </ToolPanel>
 
-      <ProofPanel subject="Your text" />
+      <ProofPanel />
     </div>
   )
 }

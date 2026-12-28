@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { AlignLeft, Braces, CheckCircle2, FileUp, Quote, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -58,13 +59,13 @@ function diagnose(text: string, index: number | null): string | null {
     return 'There is a trailing comma before this closing bracket. JSON does not allow one.'
   }
   if (ch === "'") {
-    return 'JSON strings must use double quotes. Replace the single quotes with double quotes.'
+    return 'Use double quotes. JSON strings cannot have single quotes.'
   }
   if (ch === '/' && (text[index + 1] === '/' || text[index + 1] === '*')) {
-    return 'Comments are not part of JSON. Strip the // or /* */ block before parsing.'
+    return 'JSON has no comments. Remove the // or /* */ block.'
   }
   if (/[A-Za-z_$]/.test(ch ?? '') && /[{,]\s*$/.test(trimmedBefore)) {
-    return 'Object keys must be wrapped in double quotes, even when they look like identifiers.'
+    return 'Put object keys in double quotes.'
   }
   return null
 }
@@ -329,7 +330,7 @@ export default function JsonFormatter() {
           wrap={false}
           copyable
           placeholder='{ "hello": "world" }'
-          footer={`${formatNumber(input.length, 0)} characters · ${formatBytes(byteSize)}`}
+          footer={`${countOf(input.length, 'character', 'characters')} · ${formatBytes(byteSize)}`}
           actions={
             <>
               <input
@@ -478,10 +479,10 @@ export default function JsonFormatter() {
         }
         description={
           mode === 'ts'
-            ? 'One interface per nested object. Fields missing from some array elements are marked optional.'
+            ? 'One interface per nested object. Fields that some array elements do not have are optional.'
             : mode === 'minify'
               ? `Whitespace removed${output ? `: ${formatBytes(outputSize)}, ${byteSize > 0 ? Math.max(0, Math.round((1 - outputSize / byteSize) * 100)) : 0}% smaller` : ''}.`
-              : 'Re-indented with your chosen indentation. Object key order is preserved unless sorting is on.'
+              : 'Key order stays the same unless sorting is on.'
         }
         footer={
           output ? (
@@ -509,14 +510,14 @@ export default function JsonFormatter() {
           <p className="flex items-center gap-2 rounded-lg bg-muted p-6 text-sm text-muted-foreground">
             <Braces className="size-4 shrink-0" aria-hidden="true" />
             {input.trim()
-              ? 'Fix the error above and the formatted output will appear here.'
+              ? 'Fix the error above to see the formatted output.'
               : 'Paste JSON above to beautify, minify, validate or convert it.'}
           </p>
         )}
       </ToolPanel>
 
       <p className="text-xs text-muted-foreground">
-        Tip: press{' '}
+        Press{' '}
         <kbd className="rounded bg-muted px-1 py-0.5 font-mono text-[11px]">
           Tab
         </kbd>{' '}

@@ -150,7 +150,7 @@ export function parseColor(input: string): ColorParse {
       }
     }
     if (name === 'hsb' || name === 'hsv') {
-      if (parts.length < 3) return { ok: false, message: 'hsv() needs three values.' }
+      if (parts.length < 3) return { ok: false, message: 'hsv() needs three values, e.g. hsv(221, 84%, 92%).' }
       return { ok: true, rgba: hsvToRgba(parts[0], parts[1], parts[2]), format: 'hsv()' }
     }
     if (name === 'cmyk') {
@@ -163,7 +163,7 @@ export function parseColor(input: string): ColorParse {
         format: 'cmyk()',
       }
     }
-    return { ok: false, message: `“${name}()” is not a color function this converter understands.` }
+    return { ok: false, message: `“${name}()” is not supported here. Use a hex code, rgb(), hsl(), hsv() or cmyk().` }
   }
 
   // bare numbers: "37 99 235", "37, 99, 235", "221 83% 53%"
@@ -192,7 +192,7 @@ export function parseColor(input: string): ColorParse {
 
   return {
     ok: false,
-    message: `“${raw}” is not a color this converter recognizes. Try #2563eb, rgb(37 99 235), hsl(221 83% 53%) or a CSS color name.`,
+    message: `“${raw}” is not a color. Use a form such as #2563eb, rgb(37 99 235), hsl(221 83% 53%) or a CSS color name.`,
   }
 }
 
@@ -463,21 +463,21 @@ export const COLOR_FORMATS: Record<ColorFormatId, ColorFormatSpec> = {
     label: 'HEX',
     placeholder: '#2563eb',
     render: (rgba) => (rgba.a < 1 ? rgbaToHex(rgba, { alpha: true }) : rgbaToHex(rgba)),
-    hint: 'Three, four, six or eight hex digits, with or without the leading #.',
+    hint: 'Three, four, six or eight hex digits, with or without the #.',
   },
   rgb: {
     id: 'rgb',
     label: 'RGB',
     placeholder: 'rgb(37, 99, 235)',
     render: (rgba) => formatColor(rgba).rgb,
-    hint: 'Three channels, 0–255 each. Commas or spaces both work.',
+    hint: 'Three channels from 0 to 255, with commas or spaces.',
   },
   rgba: {
     id: 'rgba',
     label: 'RGBA',
     placeholder: 'rgba(37, 99, 235, 0.5)',
     render: (rgba) => formatColor(rgba).rgba,
-    hint: 'Three channels plus an alpha between 0 and 1.',
+    hint: 'Three channels and an alpha from 0 to 1.',
   },
   hsl: {
     id: 'hsl',
@@ -491,6 +491,6 @@ export const COLOR_FORMATS: Record<ColorFormatId, ColorFormatSpec> = {
     label: 'CMYK',
     placeholder: 'cmyk(84%, 58%, 0%, 8%)',
     render: (rgba) => formatColor(rgba).cmyk,
-    hint: 'Four ink percentages. Device-independent, so it is not a press-ready separation.',
+    hint: 'Four ink percentages. Approximate, because a printer uses its own color profile.',
   },
 }

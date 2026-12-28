@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 /**
  * Structural type inference from a JSON sample, plus six code emitters, for the
  * `dev-format` batch.
@@ -355,21 +356,21 @@ function collectWarnings(root: Shape, named: NamedShape[]): string[] {
   walk(root)
   if (emptyArrays > 0) {
     warnings.push(
-      `${emptyArrays} array${emptyArrays === 1 ? ' was' : 's were'} empty in this sample, so the element type is unknown. Paste a sample that includes at least one element.`,
+      `${countOf(emptyArrays, 'array is', 'arrays are')} empty in this sample, so the element type is unknown. Paste a sample with at least one element.`,
     )
   }
   if (mixedArrays > 0) {
     warnings.push(
-      `${mixedArrays} array${mixedArrays === 1 ? ' mixes' : 's mix'} more than one shape, so the element type is a union. Check that this is intentional and not two different responses pasted together.`,
+      `${countOf(mixedArrays, 'array has', 'arrays have')} elements of different shapes, so the element type is a union. Check that you did not paste two different responses together.`,
     )
   }
   if (named.length > 40) {
     warnings.push(
-      `${named.length} types were generated. Large samples produce large output. Generate from one typical record instead of a full page of results.`,
+      `${named.length} types were generated. For less output, paste one typical record.`,
     )
   }
   warnings.push(
-    'Generated types describe the sample you pasted, not the contract the API promises. A field that happens to be non-null here may be nullable in production. Check the API documentation before you commit.',
+    'The types describe the sample you pasted. A field that has a value here can be null in production, so check the API documentation.',
   )
   return warnings
 }

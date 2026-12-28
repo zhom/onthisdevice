@@ -4,7 +4,7 @@ import { def } from './types'
 const NOT_SECURE: Section = {
   h: 'Not for secrets',
   p: [
-    'Classical ciphers are puzzles, not protection. Each can be broken by hand or by trying every key in a fraction of a second. To protect a message, use encrypt and decrypt text, which uses AES-256-GCM.',
+    'These ciphers are for puzzles. A computer breaks each of them in a fraction of a second. To protect a message, use the encrypt and decrypt text tool, which uses AES-256-GCM.',
   ],
 }
 
@@ -21,7 +21,7 @@ export const CIPHER_DEFS: Def[] = [
     faqs: [
       { q: 'Why is there no separate decode button?', a: 'The alphabet has 26 letters, so moving 13 places twice brings each letter back. Encoding and decoding are the same operation.' },
       { q: 'Are numbers changed?', a: 'No. ROT13 changes only the letters A to Z. Use ROT47 to also rotate digits and punctuation.' },
-      { q: 'Is ROT13 encryption?', a: 'No. It hides text from a casual glance, such as a spoiler or a puzzle answer, but anyone can reverse it.' },
+      { q: 'Is ROT13 encryption?', a: 'No. Anyone can reverse it. Use it to hide a spoiler or a puzzle answer.' },
     ],
     related: ['rot47-encoder-decoder', 'caesar-cipher', 'atbash-cipher', 'vigenere-cipher'],
     explainer: [

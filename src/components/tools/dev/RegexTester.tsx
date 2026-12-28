@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { BookOpen, CircleAlert, Regex as RegexIcon, TimerReset } from 'lucide-react'
@@ -81,12 +82,12 @@ const TIMEOUT_MS = 2000
 /* ------------------------------------------------------------------ */
 
 const FLAGS: { flag: string; name: string; description: string }[] = [
-  { flag: 'g', name: 'global', description: 'Find every match, not just the first' },
+  { flag: 'g', name: 'global', description: 'Find every match and not only the first' },
   { flag: 'i', name: 'ignore case', description: 'Match regardless of upper or lower case' },
   { flag: 'm', name: 'multiline', description: '^ and $ match at every line break' },
   { flag: 's', name: 'dotAll', description: '. also matches newline characters' },
-  { flag: 'u', name: 'unicode', description: 'Treat the pattern as Unicode code points; enables \\p{…}' },
-  { flag: 'y', name: 'sticky', description: 'Each attempt must start exactly at lastIndex' },
+  { flag: 'u', name: 'unicode', description: 'Treat the pattern as Unicode code points. Needed for \\p{…}' },
+  { flag: 'y', name: 'sticky', description: 'Each match must start at lastIndex' },
 ]
 
 const PRESETS: { label: string; pattern: string; flags: string; sample?: string }[] = [
@@ -160,10 +161,10 @@ const CHEATSHEET: { title: string; rows: [string, string][] }[] = [
       ['^', 'Start of the string, or of a line with the m flag'],
       ['$', 'End of the string, or of a line with the m flag'],
       ['\\b \\B', 'A word boundary / a position that is not a word boundary'],
-      ['(?=…)', 'Lookahead: the next text must match, but is not consumed'],
-      ['(?!…)', 'Negative lookahead: the next text must not match'],
-      ['(?<=…)', 'Lookbehind: the preceding text must match'],
-      ['(?<!…)', 'Negative lookbehind'],
+      ['(?=…)', 'Lookahead: this text must follow, but is not part of the match'],
+      ['(?!…)', 'Negative lookahead: this text must not follow'],
+      ['(?<=…)', 'Lookbehind: this text must come before'],
+      ['(?<!…)', 'Negative lookbehind: this text must not come before'],
     ],
   },
   {
@@ -182,8 +183,8 @@ const CHEATSHEET: { title: string; rows: [string, string][] }[] = [
     title: 'Groups and references',
     rows: [
       ['(…)', 'Capture group, numbered from 1 in order of opening bracket'],
-      ['(?:…)', 'Non-capturing group: groups without allocating a number'],
-      ['(?<name>…)', 'Named capture group, read back as groups.name'],
+      ['(?:…)', 'Non-capturing group, without a number'],
+      ['(?<name>…)', 'Named capture group, read as groups.name'],
       ['\\1', 'Backreference to capture group 1'],
       ['\\k<name>', 'Backreference to a named group'],
       ['a|b', 'Alternation: a or b'],
@@ -252,7 +253,7 @@ function highlightMatches(text: string, matches: MatchInfo[]): ReactNode[] {
 
 const DEFAULT_PATTERN = '(?<word>\\b\\w{5,}\\b)'
 const DEFAULT_TEXT =
-  'Regular expressions are compact, powerful, and occasionally infuriating.\nTest them here before shipping them into production code.'
+  'A regular expression can contain letters, digits and symbols.\nTest it here before you use it in your code.'
 
 export default function RegexTester() {
   const [pattern, setPattern] = useState(DEFAULT_PATTERN)
@@ -319,7 +320,7 @@ export default function RegexTester() {
     try {
       worker = getWorker()
     } catch {
-      setError('This browser blocked the background worker, so patterns cannot be run safely here.')
+      setError('This browser blocked the background worker, so the tool cannot run patterns.')
       setRunning(false)
       return
     }
@@ -359,7 +360,7 @@ export default function RegexTester() {
       if (requestId.current !== id) return
       if (timerRef.current !== null) window.clearTimeout(timerRef.current)
       setRunning(false)
-      setError('The pattern crashed the matcher. Simplify it and try again.')
+      setError('The pattern stopped the matcher with an error. Simplify it and try again.')
     }
 
     worker.postMessage({ id, pattern, flags, text, replacement, doReplace: showReplace })
@@ -407,7 +408,7 @@ export default function RegexTester() {
     <div className="flex flex-col gap-4">
       <ToolPanel
         title="Pattern"
-        description="Written the way you would pass it to new RegExp(), without surrounding slashes."
+        description="Without slashes around it."
       >
         <div className="flex flex-col gap-2">
           <Label htmlFor="regex-pattern" className="text-sm font-medium">
@@ -506,11 +507,9 @@ export default function RegexTester() {
             title="Stopped after 2 seconds"
             message={
               <>
-                This pattern is backtracking catastrophically on the test string. It was canceled
-                before it could freeze the page. Nested quantifiers such as{' '}
+                This pattern takes too long on the test string because of backtracking. Nested quantifiers such as{' '}
                 <code className="font-mono">(a+)+</code> or <code className="font-mono">{'(\\s*\\w+)*'}</code>{' '}
-                are the usual cause. Rewrite the inner quantifier so it cannot match the same text two
-                ways. For example, replace <code className="font-mono">{'(\\s*\\w+)*'}</code> with a single
+                are the usual cause. Change the inner part so it can match a text in only one way. For example, replace <code className="font-mono">{'(\\s*\\w+)*'}</code> with a single
                 character class such as <code className="font-mono">{'[\\s\\w]*'}</code>.
               </>
             }
@@ -521,7 +520,7 @@ export default function RegexTester() {
 
       <ToolPanel
         title="Test string"
-        description="Matches are highlighted live. Everything runs inside a background worker in your own browser."
+        description="Matches are highlighted as you type."
       >
         <CodePane
           label="Text to match against"
@@ -537,7 +536,7 @@ export default function RegexTester() {
             <RegexIcon className="size-3.5" aria-hidden="true" />
             {running
               ? 'Matching…'
-              : `${formatNumber(matches.length, 0)} match${matches.length === 1 ? '' : 'es'}`}
+              : `${countOf(matches.length, 'match', 'matches')}`}
           </span>
           {truncated ? (
             <span className="inline-flex items-center gap-1.5 text-foreground">
@@ -572,8 +571,7 @@ export default function RegexTester() {
           </div>
           {matches.length > HIGHLIGHT_LIMIT ? (
             <p className="text-xs text-muted-foreground">
-              Only the first {formatNumber(HIGHLIGHT_LIMIT, 0)} matches are highlighted to keep the page
-              responsive; the count above is complete.
+              Only the first {formatNumber(HIGHLIGHT_LIMIT, 0)} matches are highlighted. The count above includes all of them.
             </p>
           ) : null}
         </div>
@@ -582,7 +580,7 @@ export default function RegexTester() {
       {matches.length > 0 ? (
         <ToolPanel
           title="Matches"
-          description="Every match with its position and captured groups. Long lists are capped at 200 rows."
+          description="Position and captured groups of each match, up to 200 rows."
         >
           <div className="overflow-x-auto rounded-lg">
             <Table>
@@ -654,7 +652,7 @@ export default function RegexTester() {
         </ToolPanel>
       ) : null}
 
-      <ToolPanel title="Cheatsheet" description="The syntax you look up most often, in one place.">
+      <ToolPanel title="Cheatsheet" description="Common syntax.">
         <Accordion type="multiple" className="w-full">
           {CHEATSHEET.map((section) => (
             <AccordionItem key={section.title} value={section.title}>

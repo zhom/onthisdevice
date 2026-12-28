@@ -50,7 +50,7 @@ export function parseHex(input: string): Uint8Array {
   const bad = cleaned.match(/[^0-9a-fA-F]/)
   if (bad) {
     throw new Error(
-      `“${bad[0]}” is not a hex digit. Hex only uses 0-9 and A-F. Separators such as spaces, commas or colons are fine.`,
+      `“${bad[0]}” is not a hex digit. Use 0-9 and A-F, with spaces, commas or colons between bytes if you like.`,
     )
   }
   if (cleaned.length % 2 !== 0) {
@@ -327,7 +327,7 @@ export function base64ToBytes(input: string): Uint8Array {
     binary = atob(padded)
   } catch {
     throw new Error(
-      'That is not valid Base64. Check for stray characters. A copied data URI must include everything after the comma, and nothing before it.',
+      'This is not valid Base64. Remove other characters, and copy a data URI completely.',
     )
   }
   const out = new Uint8Array(binary.length)

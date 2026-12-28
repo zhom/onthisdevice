@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CheckCircle2, Fingerprint, ShieldAlert, X, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -21,11 +22,11 @@ const ALGORITHMS = ['MD5', 'SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'] as const
 type Algorithm = (typeof ALGORITHMS)[number]
 
 const ALGORITHM_NOTES: Record<Algorithm, string> = {
-  MD5: '128-bit · broken for security, still common for download checksums',
+  MD5: '128-bit · broken for security, still used for download checksums',
   'SHA-1': '160-bit · collisions demonstrated in 2017, legacy use only',
-  'SHA-256': '256-bit · the current default for integrity and signatures',
+  'SHA-256': '256-bit · the usual default for integrity and signatures',
   'SHA-384': '384-bit · SHA-2 family, truncated SHA-512',
-  'SHA-512': '512-bit · SHA-2 family, faster than SHA-256 on 64-bit CPUs',
+  'SHA-512': '512-bit · SHA-2 family, often faster than SHA-256 on 64-bit CPUs',
 }
 
 
@@ -179,8 +180,8 @@ export default function HashGenerator() {
         if (runId.current !== id) return
         setError(
           caught instanceof Error
-            ? `Could not hash that file: ${caught.message}.`
-            : 'Could not hash that file.',
+            ? `Could not hash this file: ${caught.message}. Choose the file again.`
+            : 'Could not hash this file. Choose it again.',
         )
       } finally {
         if (runId.current === id) {
@@ -225,7 +226,7 @@ export default function HashGenerator() {
         <TabsContent value="text" className="mt-4 flex flex-col gap-4">
           <ToolPanel
             title="Hash text"
-            description="The tool hashes the exact UTF-8 bytes in the box below and adds no newline. All five digests update as you type."
+            description="The tool hashes the UTF-8 bytes in the box and adds no newline."
           >
             <CodePane
               label="Text to hash"
@@ -234,7 +235,7 @@ export default function HashGenerator() {
               rows={7}
               copyable
               placeholder="The quick brown fox jumps over the lazy dog"
-              footer={`${formatNumber(text.length, 0)} characters · ${formatBytes(utf8Encode(text).length)} of UTF-8`}
+              footer={`${countOf(text.length, 'character', 'characters')} · ${formatBytes(utf8Encode(text).length)} of UTF-8`}
             />
             <HashTable
               hashes={textHashes}
@@ -248,7 +249,7 @@ export default function HashGenerator() {
         <TabsContent value="file" className="mt-4 flex flex-col gap-4">
           <ToolPanel
             title="Hash a file"
-            description="Files are read in 4 MB slices with a progress bar. MD5 is calculated slice by slice. The SHA digests need the whole file in memory. Nothing is uploaded, so you can verify a download without trusting a server."
+            description="The file is read in slices, so its size does not matter."
           >
             {file ? (
               <div className="flex flex-wrap items-center gap-2 rounded-lg bg-muted p-3">
@@ -279,7 +280,7 @@ export default function HashGenerator() {
                 accept="*/*"
                 onFiles={onFiles}
                 maxSizeMb={4096}
-                title="Drop a file to checksum"
+                title="Drop a file here"
                 hint="or click to browse"
               />
             )}
@@ -332,7 +333,7 @@ export default function HashGenerator() {
                 value={progress ?? undefined}
                 sublabel={
                   file
-                    ? `${formatBytes(file.size)} · every byte is read on a background core.`
+                    ? `${formatBytes(file.size)} · runs in the background`
                     : undefined
                 }
               />
@@ -354,7 +355,7 @@ export default function HashGenerator() {
 
       <ToolPanel
         title="Options and verification"
-        description="Paste the checksum a publisher gave you and the matching row is flagged automatically."
+        description="Paste the published checksum to mark the row that matches."
       >
         <div className="flex items-center gap-2">
           <Switch id="hash-uppercase" checked={uppercase} onCheckedChange={setUppercase} />
@@ -366,7 +367,7 @@ export default function HashGenerator() {
         <Field
           label="Expected hash to compare against"
           htmlFor="hash-expected"
-          hint="Case and surrounding whitespace are ignored. The comparison runs over the whole string, so it does not leak where a mismatch starts."
+          hint="Case and spaces at the ends are ignored."
         >
           <Input
             id="hash-expected"
@@ -385,7 +386,7 @@ export default function HashGenerator() {
             !expectedLooksHex ? (
               <p className="inline-flex items-center gap-1.5 text-sm text-foreground">
                 <ShieldAlert className="size-4 shrink-0" aria-hidden="true" />
-                That does not look like a hex digest. Checksums contain only 0-9 and a-f.
+                This is not a hex digest. A checksum has only 0-9 and a-f.
               </p>
             ) : anyMatch ? (
               <p className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
@@ -395,7 +396,7 @@ export default function HashGenerator() {
             ) : (
               <p className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
                 <XCircle className="size-4 shrink-0" aria-hidden="true" />
-                No match against any computed digest
+                No digest matches
               </p>
             )
           ) : null}

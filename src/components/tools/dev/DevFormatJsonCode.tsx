@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { FileUp, RotateCcw, Wand2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -77,7 +78,7 @@ export default function DevFormatJsonCode({
     try {
       setInput(await readTextFile(file, 16 * 1024 * 1024))
     } catch (caught) {
-      setFileError(caught instanceof Error ? caught.message : 'That file could not be read.')
+      setFileError(caught instanceof Error ? caught.message : 'This file could not be read.')
     }
   }, [])
 
@@ -93,7 +94,7 @@ export default function DevFormatJsonCode({
     <div className="space-y-6">
       <ToolPanel
         title={`JSON to ${info?.label ?? 'code'}`}
-        description="Paste a real API response and get types that match its actual shape: nested objects become named types, keys missing from some array elements become optional, and values that vary become unions."
+        description="Paste an API response. Nested objects become named types, keys missing from some array elements become optional, and values with several types become unions."
       >
         {!lockTarget ? (
           <DfSegmented
@@ -142,7 +143,7 @@ export default function DevFormatJsonCode({
           <DfField
             label="Root type name"
             htmlFor="cg-root"
-            hint="The name given to the outermost type."
+            hint="The name of the outermost type."
           >
             <Input
               id="cg-root"
@@ -178,7 +179,7 @@ export default function DevFormatJsonCode({
               <div className="flex items-center gap-3">
                 <Switch id="cg-alias" checked={useTypeAlias} onCheckedChange={setUseTypeAlias} />
                 <Label htmlFor="cg-alias" className="text-sm">
-                  Use <code className="font-mono text-xs">type</code> instead of{' '}
+                  Use <code className="font-mono text-xs">type</code> , not{' '}
                   <code className="font-mono text-xs">interface</code>
                 </Label>
               </div>
@@ -234,8 +235,7 @@ export default function DevFormatJsonCode({
                 size="sm"
                 onClick={() => setInput((current) => repairJson(current).text)}
               >
-                Repair {validation.repairs.length} problem
-                {validation.repairs.length === 1 ? '' : 's'} and try again
+                Repair {countOf(validation.repairs.length, 'problem', 'problems')} and try again
               </Button>
             ) : null}
           </div>
@@ -262,7 +262,7 @@ export default function DevFormatJsonCode({
         ) : null}
       </ToolPanel>
 
-      <DfProofPanel subject="JSON" />
+      <DfProofPanel />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useState } from 'react'
 import { ArrowUpDown, FileUp, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -56,7 +57,7 @@ function textToBinary(
       const max = bits === 7 ? 127 : 255
       if (code > max) {
         throw new Error(
-          `“${char}” is character number ${code}, which does not fit in ${bits} bits (max ${max}). Switch the character set to UTF-8 to encode it.`,
+          `“${char}” has the character code ${code}, which does not fit in ${bits} bits (max ${max}). Switch the character set to UTF-8.`,
         )
       }
       parts.push(code.toString(2).padStart(bits, '0'))
@@ -72,7 +73,7 @@ function binaryToText(input: string, charset: Charset, bits: 7 | 8): string {
   if (cleaned.length % groupSize !== 0) {
     const spare = cleaned.length % groupSize
     throw new Error(
-      `This is ${formatNumber(cleaned.length, 0)} bits, which is not a whole number of ${groupSize}-bit groups: ${spare} bit${spare === 1 ? '' : 's'} left over. Check for a missing digit, or switch the group size.`,
+      `This is ${countOf(cleaned.length, 'bit', 'bits')}, not a whole number of ${groupSize}-bit groups (${spare} left over). Check for a missing digit, or change the group size.`,
     )
   }
   const bytes = new Uint8Array(cleaned.length / groupSize)
@@ -108,7 +109,7 @@ function parseIntegerInput(input: string, from: 'decimal' | 'binary'): bigint {
   if (from === 'decimal') {
     if (!/^[0-9]+$/.test(digits)) {
       throw new Error(
-        `“${input.trim()}” is not a whole decimal number. Use digits 0-9 only. This converter works on integers, so 12.5 has no exact binary form here.`,
+        `“${input.trim()}” is not a whole decimal number. Use only the digits 0-9. For fractions, use the number base converter.`,
       )
     }
     return negative ? -BigInt(digits) : BigInt(digits)
@@ -116,7 +117,7 @@ function parseIntegerInput(input: string, from: 'decimal' | 'binary'): bigint {
   if (!/^[01]+$/.test(digits)) {
     const bad = digits.match(/[^01]/)
     throw new Error(
-      `Binary uses only 0 and 1, so “${bad?.[0]}” is not allowed. Spaces, commas and underscores are ignored, so 1010 1101 is fine.`,
+      `Binary has only 0 and 1, so “${bad?.[0]}” is not allowed. Spaces, commas and underscores are ignored.`,
     )
   }
   const value = BigInt(`0b${digits}`)
@@ -195,7 +196,7 @@ export default function DevEncodeBinary({
       return {
         output: '',
         bits: 0,
-        error: error instanceof Error ? error.message : 'That input could not be converted.',
+        error: error instanceof Error ? error.message : 'This input could not be converted.',
       }
     }
   }, [kind, input, direction, charset, bits, delimiter])
@@ -209,7 +210,7 @@ export default function DevEncodeBinary({
     } catch (error) {
       return {
         value: null,
-        error: error instanceof Error ? error.message : 'That number could not be converted.',
+        error: error instanceof Error ? error.message : 'This number could not be converted.',
       }
     }
   }, [kind, input, direction, width])
@@ -243,7 +244,7 @@ export default function DevEncodeBinary({
     if (!file) return
     if (file.size > 64 * 1024) {
       setFileNote(
-        `${file.name} is ${formatBytes(file.size)}. Only the first 64 KB were loaded. A binary dump is eight characters per byte, so a bigger file would produce megabytes of digits.`,
+        `${file.name} is ${formatBytes(file.size)}. Only the first 64 KB were loaded, because each byte becomes eight digits.`,
       )
     } else {
       setFileNote(null)
@@ -263,7 +264,7 @@ export default function DevEncodeBinary({
       <div className="space-y-5">
         <ToolPanel
           title={`${inputLabel} → ${outputLabel}`}
-          description="Translation happens as you type. Swap sends the result back into the input and reverses the direction."
+          description="Use Swap to turn the result into the input and change the direction."
         >
           <EncodePane
             label={inputLabel}
@@ -293,7 +294,7 @@ export default function DevEncodeBinary({
             rows={6}
             footer={
               textResult.output.length > 0
-                ? `${formatNumber(textResult.bits, 0)} bits · ${formatNumber(textResult.bits / 8, 0)} bytes`
+                ? `${countOf(textResult.bits, 'bit', 'bits')} · ${countOf(textResult.bits / 8, 'byte', 'bytes')}`
                 : 'The translation appears here.'
             }
           />
@@ -320,8 +321,8 @@ export default function DevEncodeBinary({
               htmlFor="binary-charset"
               hint={
                 charset === 'utf-8'
-                  ? 'Always eight bits per byte. Accented letters, CJK and emoji take two to four bytes each, the same bits that a file on disk holds.'
-                  : 'One group per character. Choose 7-bit for classic ASCII tables or 8-bit for extended Latin-1.'
+                  ? 'Eight bits per byte. Accented letters, CJK and emoji have two to four bytes each.'
+                  : 'One group per character. Choose 7-bit for the original ASCII table or 8-bit for Latin-1.'
               }
             >
               <Select value={charset} onValueChange={(value) => setCharset(value as Charset)}>
@@ -338,7 +339,7 @@ export default function DevEncodeBinary({
             <EncodeField
               label="Separator"
               htmlFor="binary-delimiter"
-              hint="Applies to generated output. Input is parsed with any spacing, and each non-binary character is ignored."
+              hint="For the output only. The input can have any spacing."
             >
               <Select value={delimiter} onValueChange={(value) => setDelimiter(value as Delimiter)}>
                 <SelectTrigger id="binary-delimiter">
@@ -370,7 +371,7 @@ export default function DevEncodeBinary({
 
         <ToolPanel
           title="Load from a file"
-          description="Drop a .txt file to translate its contents."
+          description="Convert the contents of a .txt file."
         >
           <FileDropzone
             accept=".txt,.log,.csv,.md,text/plain"
@@ -383,7 +384,7 @@ export default function DevEncodeBinary({
           {fileNote ? <p className="text-sm text-muted-foreground">{fileNote}</p> : null}
         </ToolPanel>
 
-        <ProofPanel subject="Your text" />
+        <ProofPanel />
       </div>
     )
   }
@@ -395,7 +396,7 @@ export default function DevEncodeBinary({
     <div className="space-y-5">
       <ToolPanel
         title={`${inputLabel} → ${outputLabel}`}
-        description="Arbitrary precision: numbers larger than 2⁵³ are handled exactly using BigInt, so a 200-digit value converts without rounding."
+        description="Any size of whole number, without rounding."
       >
         <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
           <EncodeField
@@ -404,7 +405,7 @@ export default function DevEncodeBinary({
             hint={
               direction === 'encode'
                 ? 'Whole numbers only. Spaces, commas and underscores are ignored.'
-                : 'Binary digits only. Grouping like 1010 1101 is fine.'
+                : 'Only 0 and 1. You can use groups such as 1010 1101.'
             }
           >
             <Input
@@ -461,7 +462,7 @@ export default function DevEncodeBinary({
               <div className="flex items-center gap-2">
                 <Switch id="group-bits" checked={grouped} onCheckedChange={setGrouped} />
                 <label htmlFor="group-bits" className="text-sm text-foreground">
-                  Group binary in nibbles
+                  Group binary in fours
                 </label>
               </div>
               <CopyButton value={number.binary} label="Copy binary" />
@@ -489,8 +490,7 @@ export default function DevEncodeBinary({
                     </Select>
                   </EncodeField>
                   <p className="text-sm text-muted-foreground">
-                    Negative numbers have no sign bit of their own in memory. They are stored as
-                    two's complement.
+                    Computers store negative numbers as two's complement.
                   </p>
                 </div>
                 {number.twosComplement ? (
@@ -501,7 +501,7 @@ export default function DevEncodeBinary({
                   <p className="flex items-start gap-2 text-sm text-foreground">
                     <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                     <span>
-                      {number.decimal.toString()} does not fit in {width} bits. Choose a wider size.
+                      {number.decimal.toString()} does not fit in {width} bits. Choose a larger width.
                     </span>
                   </p>
                 )}
@@ -511,11 +511,10 @@ export default function DevEncodeBinary({
             {direction === 'encode' && number.steps.length > 0 ? (
               <div className="space-y-2">
                 <h3 className="text-sm font-semibold text-foreground">
-                  The working: repeated division by 2
+                  Steps: division by 2
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Divide by two, write down the remainder, repeat until the quotient is zero. Read
-                  the remainders bottom to top and you have the binary number.
+                  Divide by two, write down the remainder, and repeat until the quotient is zero. Read the remainders from bottom to top.
                 </p>
                 <div className="max-h-80 overflow-auto">
                   <Table>
@@ -542,14 +541,14 @@ export default function DevEncodeBinary({
                   </Table>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Reading the remainder column from the bottom row upwards gives{' '}
+                  From bottom to top, the remainders are{' '}
                   <code className="font-mono">{number.binary.replace('-', '')}</code>.
                 </p>
               </div>
             ) : null}
 
             {direction === 'decode' ? (
-              <Formula caption="Each 1 contributes its place value; the places are powers of two.">
+              <Formula caption="Each 1 adds its place value.">
                 {(() => {
                   const digits = number.binary.replace('-', '')
                   const terms: string[] = []
@@ -569,13 +568,12 @@ export default function DevEncodeBinary({
           </>
         ) : (
           <p className="text-sm text-muted-foreground">
-            Enter a value above. Binary, decimal, hexadecimal, octal and the full working appear
-            here.
+            Enter a value above to see it in binary, decimal, hexadecimal and octal, with the steps.
           </p>
         )}
       </ToolPanel>
 
-      <ProofPanel subject="Your numbers" />
+      <ProofPanel />
     </div>
   )
 }

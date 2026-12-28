@@ -65,7 +65,7 @@ function makeCanvas(size: number): HTMLCanvasElement {
 
 function context(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('Your browser would not give this page a 2D canvas, which it needs to redraw the icon.')
+  if (!ctx) throw new Error('Your browser does not let this page draw images (2D canvas). Try another browser.')
   ctx.imageSmoothingEnabled = true
   ctx.imageSmoothingQuality = 'high'
   return ctx
@@ -141,7 +141,7 @@ function toPng(canvas: HTMLCanvasElement): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {
       if (blob) resolve(blob)
-      else reject(new Error('The browser could not encode one of the PNG sizes.'))
+      else reject(new Error('The browser could not make one of the PNG sizes.'))
     }, 'image/png')
   })
 }
@@ -231,7 +231,7 @@ export default function FaviconGenerator() {
         const img = new Image()
         img.onload = () => resolve(img)
         img.onerror = () =>
-          reject(new Error(`“${file.name}” could not be decoded. PNG, JPG, WebP, GIF and SVG all work.`))
+          reject(new Error(`“${file.name}” could not be opened. Use PNG, JPG, WebP, GIF or SVG.`))
         img.src = url
       })
       const width = image.naturalWidth || MASTER
@@ -242,7 +242,7 @@ export default function FaviconGenerator() {
       })
     } catch (err) {
       URL.revokeObjectURL(url)
-      setError(err instanceof Error ? err.message : 'That image could not be read.')
+      setError(err instanceof Error ? err.message : 'This image could not be read. Try another file.')
     }
   }, [])
 
@@ -269,7 +269,7 @@ export default function FaviconGenerator() {
 
     const build = async () => {
       setError(null)
-      setProgress({ value: 0, label: 'Preparing the master image…' })
+      setProgress({ value: 0, label: 'Preparing the image…' })
       const produced: GeneratedIcon[] = []
       try {
         const master = buildMaster(source, {
@@ -301,7 +301,7 @@ export default function FaviconGenerator() {
         const { buildIco } = await import('./ico')
         const icoEntries = ICO_SIZES.map((size) => {
           const png = pngBytes.get(size)
-          if (!png) throw new Error(`The ${size} px image is missing from the ICO build.`)
+          if (!png) throw new Error(`The ${size} px image is missing, so favicon.ico could not be made.`)
           return { size, png }
         })
         const ico = new Blob([buildIco(icoEntries) as BlobPart], { type: 'image/x-icon' })
@@ -318,7 +318,7 @@ export default function FaviconGenerator() {
         }
         if (stale() || err instanceof CancelledBuild) return
         setProgress(null)
-        setError(err instanceof Error ? err.message : 'The favicon pack could not be generated.')
+        setError(err instanceof Error ? err.message : 'The favicon pack could not be made. Try again.')
       }
     }
 
@@ -383,7 +383,7 @@ export default function FaviconGenerator() {
           maxSizeMb={25}
           icon={ImagePlus}
           title="Drop your logo or icon"
-          hint="PNG, SVG, JPG, WebP or GIF. A square image of 512 px or more gives the best result"
+          hint="PNG, SVG, JPG, WebP or GIF, square, 512 px or larger"
         />
         {error ? <ErrorNote message={error} /> : null}
         <ToolPanel title="What you get">
@@ -401,7 +401,7 @@ export default function FaviconGenerator() {
                   <td className="border-b border-border px-3 py-2 font-mono text-[13px]">favicon.ico</td>
                   <td className="border-b border-border px-3 py-2 tabular-nums">16, 32, 48</td>
                   <td className="border-b border-border px-3 py-2 text-muted-foreground">
-                    Legacy browsers, Windows shortcuts, the default lookup at /favicon.ico
+                    Older browsers, Windows shortcuts, requests to /favicon.ico
                   </td>
                 </tr>
                 {OUTPUTS.map((output) => (
@@ -453,8 +453,7 @@ export default function FaviconGenerator() {
               <p className="flex items-start gap-1.5 mt-1 text-xs text-pretty text-foreground">
                 <TriangleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  This image is smaller than 256 px, so the 512 px icon will be upscaled and look soft.
-                  Re-export the logo at 512 px or larger, or supply an SVG.
+                  This image is smaller than 256 px, so the 512 px icon will look soft. Use a logo of 512 px or more, or an SVG.
                 </span>
               </p>
             ) : null}
@@ -463,15 +462,14 @@ export default function FaviconGenerator() {
       </ToolPanel>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <ToolPanel title="Composition">
+        <ToolPanel title="Background and shape">
           <div className="flex items-center justify-between gap-3 rounded-lg bg-muted p-3">
             <div className="min-w-0">
               <Label htmlFor="fav-bg-toggle" className="text-sm">
                 Add a background
               </Label>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                iOS ignores transparency on the home-screen icon and paints it black, so a solid
-                background is usually the right choice.
+                iOS shows transparency as black on the home screen, so a solid background is usually better.
               </p>
             </div>
             <Switch id="fav-bg-toggle" checked={useBackground} onCheckedChange={setUseBackground} />
@@ -488,7 +486,7 @@ export default function FaviconGenerator() {
             min={0}
             max={30}
             unit="%"
-            hint="Breathing room around the logo. Around 10% looks right for a wordmark or a dense glyph."
+            hint="Empty space around the logo, usually about 10%."
           />
 
           <NumberSlider
@@ -498,7 +496,7 @@ export default function FaviconGenerator() {
             min={0}
             max={100}
             unit="%"
-            hint="100% is a perfect circle. iOS and Android apply their own mask on top, so keep this at 0 unless you want rounded corners inside the browser tab too."
+            hint="100% is a circle. iOS and Android round the corners themselves, so keep 0 unless you want round corners in the browser tab."
           />
         </ToolPanel>
 
@@ -509,7 +507,7 @@ export default function FaviconGenerator() {
           <Field
             label="Short name"
             htmlFor="fav-short"
-            hint="What appears under the icon on an Android home screen. Twelve characters or fewer avoids truncation."
+            hint="Shown under the icon on an Android home screen. Use 12 characters or fewer."
           >
             <Input id="fav-short" value={shortName} onChange={(event) => setShortName(event.target.value)} />
           </Field>
@@ -517,7 +515,7 @@ export default function FaviconGenerator() {
             label="Theme color"
             value={themeColor}
             onChange={setThemeColor}
-            hint="Tints the Android address bar and the PWA title bar."
+            hint="The color of the Android address bar and the PWA title bar."
           />
         </ToolPanel>
       </div>
@@ -527,7 +525,7 @@ export default function FaviconGenerator() {
 
       {icons.length > 0 ? (
         <>
-          <ToolPanel title="How it will look">
+          <ToolPanel title="Preview">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-lg bg-card p-3">
                 <p className="mb-2 text-xs font-medium text-muted-foreground">Browser tab</p>
@@ -570,8 +568,7 @@ export default function FaviconGenerator() {
                 )
               })}
               <p className="min-w-0 flex-1 text-xs text-pretty text-muted-foreground">
-                These are shown at their real pixel size. If the 16 px version is an unreadable
-                smudge, simplify the mark: at that size only a bold letter or a single shape reads.
+                Real pixel sizes. If the 16 px version is not clear, simplify the logo to one letter or shape.
               </p>
             </div>
           </ToolPanel>
@@ -619,7 +616,7 @@ export default function FaviconGenerator() {
                       {icoBlob ? formatBytes(icoBlob.size) : '–'}
                     </td>
                     <td className="border-b border-border px-3 py-2 text-muted-foreground">
-                      16, 32 and 48 px in one legacy container
+                      16, 32 and 48 px in one file
                     </td>
                     <td className="border-b border-border px-3 py-2 text-end">
                       <Button
@@ -661,7 +658,7 @@ export default function FaviconGenerator() {
 
           <ToolPanel
             title="Paste this into your <head>"
-            description="Every path assumes the files sit in your site root. Adjust the prefix if you serve them from a sub-folder."
+            description="The paths are for files in the root of your site. Change them if you use a subfolder."
             footer={<CopyButton value={snippet} label="Copy the HTML" />}
           >
             <CodeBlock code={snippet} />

@@ -12,8 +12,8 @@ export const WEB_DEFS: Def[] = [
     icon: 'ArrowRightLeft',
     family: 'encode',
     faqs: [
-      { q: '301 or 302?', a: '301 (and 308) are permanent: search engines move the ranking to the new URL. 302 (and 307) are temporary, for a page that will come back.' },
-      { q: 'Redirect or RewriteRule?', a: 'Redirect is simpler and also moves every page below the old path. RewriteRule matches only the exact path, and it is needed for https and www rules.' },
+      { q: 'Should I use 301 or 302?', a: '301 (and 308) are permanent: search engines move the ranking to the new URL. 302 (and 307) are temporary, for a page that will come back.' },
+      { q: 'Should I use Redirect or RewriteRule?', a: 'Redirect is simpler and also moves every page below the old path. RewriteRule matches only the exact path, and it is needed for https and www rules.' },
       { q: 'Where does the file go?', a: 'In the folder the rules apply to, usually the web root. The server must allow overrides for that folder and have the alias and rewrite modules on.' },
     ],
     related: ['robots-txt-generator', 'csp-generator', 'http-status-codes', 'url-parser'],
@@ -53,7 +53,7 @@ export const WEB_DEFS: Def[] = [
     family: 'encode',
     faqs: [
       { q: 'Where do I start?', a: "With the defaults: everything from your own origin, no plugins, no framing. Then add the hosts your pages load scripts, styles, fonts and images from. Test with Content-Security-Policy-Report-Only first." },
-      { q: 'Is the meta tag as good as the header?', a: 'Almost. A meta tag cannot set frame-ancestors, report-uri or sandbox, so use the header when you can.' },
+      { q: 'Is the meta tag as good as the header?', a: 'Mostly. A meta tag cannot set frame-ancestors, report-uri or sandbox, so use the header when you can.' },
       { q: 'How do I allow inline scripts safely?', a: "Give each inline script a nonce or list its hash in script-src instead of using 'unsafe-inline'." },
     ],
     related: ['csp-evaluator', 'htaccess-redirect-generator', 'meta-tag-generator', 'hash-generator'],
@@ -90,9 +90,9 @@ export const WEB_DEFS: Def[] = [
     icon: 'Scale',
     family: 'encode',
     faqs: [
-      { q: 'Which license should I pick?', a: 'MIT or ISC for the fewest conditions. Apache 2.0 adds an explicit patent grant. GPL 3.0 requires that changed versions stay open source. MPL 2.0 sits between: changes to your files stay open.' },
+      { q: 'Which license should I pick?', a: 'MIT or ISC for the fewest conditions. Apache 2.0 adds an explicit patent grant. GPL 3.0 requires that changed versions stay open source. MPL 2.0 requires that only for changes to its own files.' },
       { q: 'Where does the text come from?', a: 'From the SPDX License List data, the reference texts that package managers and license scanners use.' },
-      { q: 'Is this legal advice?', a: 'No. The texts are the standard ones; ask a lawyer about your situation.' },
+      { q: 'Is this legal advice?', a: 'No. Ask a lawyer about your situation.' },
     ],
     related: ['gitignore-generator', 'lorem-ipsum-generator', 'text-diff-checker', 'markdown-editor'],
     explainer: [
@@ -116,7 +116,7 @@ export const WEB_DEFS: Def[] = [
     family: 'encode',
     faqs: [
       { q: 'Which parameters are required?', a: 'utm_source, utm_medium and utm_campaign. Most analytics tools ignore a link without them.' },
-      { q: 'Why lowercase?', a: 'Values are case sensitive in reports, so Email and email count as two sources. Lowercase everything to keep reports clean.' },
+      { q: 'Why lowercase?', a: 'Values are case sensitive in reports, so Email and email count as two sources. Lowercase values prevent that.' },
       { q: 'Are existing query parameters kept?', a: 'Yes. Only utm_ parameters are added or replaced.' },
     ],
     related: ['url-parser', 'qr-code-generator', 'json-to-query-string', 'url-encoder-decoder'],

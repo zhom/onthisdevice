@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useState } from 'react'
 import { TriangleAlert } from 'lucide-react'
 import { Input } from '@/components/ui/input'
@@ -102,7 +103,7 @@ export default function TextRepeater() {
           onChange={setText}
           rows={6}
           sample={SAMPLE}
-          hint="Multi-line text also works. The whole block is repeated as one unit."
+          hint="Text with several lines repeats as one block."
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -185,13 +186,13 @@ export default function TextRepeater() {
         <div className="grid gap-3 sm:grid-cols-2">
           <ToggleRow
             label="Number each copy"
-            description="Applies the template above to every repetition."
+            description="Uses the template above for each copy."
             checked={numbered}
             onChange={setNumbered}
           />
           <ToggleRow
             label="Separator after the last copy"
-            description="Useful when you are building a CSV row or a padded block."
+            description="For example, for a CSV row."
             checked={trailing}
             onChange={setTrailing}
           />
@@ -204,15 +205,13 @@ export default function TextRepeater() {
           <StatTile label="Copies" value={formatNumber(result.copies, 0)} accent />
           <StatTile label="Characters" value={formatNumber(result.text.length, 0)} />
           <StatTile label="Lines" value={formatNumber(result.text === '' ? 0 : result.text.split('\n').length, 0)} />
-          <StatTile label="Size" value={formatBytes(bytes)} hint={`${formatNumber(bytes, 0)} bytes`} />
+          <StatTile label="Size" value={formatBytes(bytes)} hint={`${countOf(bytes, 'byte', 'bytes')}`} />
         </div>
         {result.truncated && (
           <p className="flex items-start gap-2 rounded-md bg-muted px-3 py-2 text-sm text-foreground">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span>
-              Output stopped at {formatNumber(MAX_OUTPUT_CHARS, 0)} characters so the page stays
-              usable. Reduce the number of copies, or download what you have and repeat the file
-              instead.
+              The output stopped at {formatNumber(MAX_OUTPUT_CHARS, 0)} characters, the limit of this page. Use fewer copies, or download this and repeat the file.
             </span>
           </p>
         )}
@@ -221,7 +220,7 @@ export default function TextRepeater() {
           value={result.text}
           filename="repeated-text.txt"
           rows={14}
-          empty="Enter some text above and choose how many copies you need."
+          empty="Enter some text above and choose the number of copies."
         />
       </ToolPanel>
     </div>

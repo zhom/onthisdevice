@@ -153,29 +153,29 @@ class Scanner {
   private guessHint(at: number): string | undefined {
     const ch = this.text[at]
     const before = this.text.slice(0, at).replace(/\s+$/, '')
-    if (ch === undefined) return 'The document ends before every bracket is closed.'
+    if (ch === undefined) return 'The document ends before every bracket is closed. Add the missing brackets.'
     if ((before.endsWith(',') && (ch === '}' || ch === ']')) || ch === ',') {
-      return 'This looks like a trailing comma. JSON does not allow a comma before a closing bracket.'
+      return 'This looks like a trailing comma. Delete the comma before the closing bracket.'
     }
     if (ch === "'") return 'JSON strings must use double quotes ("), not single quotes.'
     if (ch === '“' || ch === '”' || ch === '‘' || ch === '’') {
-      return 'These are typographic “smart quotes”, usually pasted from a word processor or a chat app. JSON needs straight ASCII quotes.'
+      return 'These are typographic “smart quotes”, usually from a word processor or a chat app. Use straight quotes.'
     }
     if (ch === '/' && (this.text[at + 1] === '/' || this.text[at + 1] === '*')) {
-      return 'JSON has no comments. Strip the // or /* … */ block.'
+      return 'JSON has no comments. Remove the // or /* … */ block.'
     }
-    if (ch === '#') return 'JSON has no comments. That # line is not valid JSON.'
+    if (ch === '#') return 'JSON has no comments. Remove the # line.'
     if (/^NaN|^Infinity|^-Infinity|^undefined/.test(this.text.slice(at))) {
-      return 'NaN, Infinity and undefined are JavaScript values, not JSON values. Use null or a string.'
+      return 'NaN, Infinity and undefined are not JSON values. Use null or a string.'
     }
     if (/[A-Za-z_$]/.test(ch ?? '') && /[{,]$/.test(before)) {
-      return 'Object keys must be wrapped in double quotes, even when they look like plain identifiers.'
+      return 'Put object keys in double quotes.'
     }
     if (ch === '<') {
-      return 'The input starts with markup. This is usually an HTML error page returned instead of JSON.'
+      return 'The input starts with markup, so it is probably an HTML error page and not JSON.'
     }
     if (before.endsWith('}') || before.endsWith(']')) {
-      return 'There is more content after the end of the document. JSON allows exactly one top-level value; for newline-delimited JSON, validate one line at a time.'
+      return 'There is more content after the end of the document. JSON allows only one top-level value. For JSON Lines, validate one line at a time.'
     }
     return undefined
   }
@@ -238,7 +238,7 @@ class Scanner {
       if (seen.has(key)) {
         const pos = positionAt(this.text, keyStart)
         this.warnings.push(
-          `Duplicate key "${key}" at line ${pos.line}. JSON parsers keep the last one and silently discard the earlier value.`,
+          `Duplicate key "${key}" at line ${pos.line}. JSON parsers keep the last value and discard the earlier one.`,
         )
       }
       seen.add(key)
@@ -255,7 +255,7 @@ class Scanner {
           this.fail(
             'a key',
             this.index,
-            'This is a trailing comma before "}". JSON does not allow one. Delete it.',
+            'This is a trailing comma before "}". Delete it.',
           )
         }
         continue
@@ -288,7 +288,7 @@ class Scanner {
           this.fail(
             'a value',
             this.index,
-            'This is a trailing comma before "]". JSON does not allow one. Delete it.',
+            'This is a trailing comma before "]". Delete it.',
           )
         }
         continue
@@ -345,7 +345,7 @@ class Scanner {
               this.fail(
                 'four hexadecimal digits after \\u',
                 this.index,
-                'A \\u escape must be followed by exactly four hex digits, e.g. \\u00e9.',
+                'A \\u escape needs four hex digits, e.g. \\u00e9.',
               )
             }
             out += String.fromCharCode(parseInt(hex, 16))
@@ -356,7 +356,7 @@ class Scanner {
             this.fail(
               'a valid escape (\\" \\\\ \\/ \\b \\f \\n \\r \\t \\uXXXX)',
               this.index - 2,
-              `\\${esc ?? ''} is not a JSON escape sequence. A literal backslash must be written as \\\\.`,
+              `\\${esc ?? ''} is not a JSON escape sequence. Write a backslash as \\\\.`,
             )
         }
         continue
@@ -387,7 +387,7 @@ class Scanner {
         this.fail(
           'a fraction, exponent or delimiter',
           this.index,
-          'JSON numbers may not have a leading zero. Write 7, not 07.',
+          'A JSON number cannot start with a zero. Write 7, not 07.',
         )
       }
     } else if (/[1-9]/.test(this.text[this.index] ?? '')) {
@@ -413,7 +413,7 @@ class Scanner {
     this.stats.numbers += 1
     if (/^-?\d{16,}$/.test(raw) && !Number.isSafeInteger(value)) {
       this.warnings.push(
-        `The integer ${raw} is larger than JavaScript can represent exactly; it will round to ${value}. Send large IDs as strings.`,
+        `The integer ${raw} is too large for a JavaScript number and becomes ${value}. Send large IDs as strings.`,
       )
     }
     return value
@@ -707,14 +707,14 @@ export function unescapeJsonString(text: string): { ok: true; value: string } | 
   try {
     const parsed: unknown = JSON.parse(candidate)
     if (typeof parsed !== 'string') {
-      return { ok: false, message: 'That parsed to a JSON value, not a JSON string. Use the validator instead.' }
+      return { ok: false, message: 'This is a JSON value and not a JSON string. Use the validator.' }
     }
     return { ok: true, value: parsed }
   } catch {
     return {
       ok: false,
       message:
-        'This is not a valid escaped JSON string. Check for a stray backslash, or a quote that was never closed.',
+        'This is not a valid escaped JSON string. Check for a single backslash or a missing end quote.',
     }
   }
 }

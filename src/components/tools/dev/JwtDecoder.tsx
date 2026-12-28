@@ -15,17 +15,17 @@ const SAMPLE_TOKEN =
 const CLAIM_NOTES: Record<string, string> = {
   iss: 'Issuer: who created and signed the token',
   sub: 'Subject: the principal the token is about, usually a user id',
-  aud: 'Audience: the recipient the token is intended for',
-  exp: 'Expiration time: the token must be rejected at or after this moment',
+  aud: 'Audience: who the token is for',
+  exp: 'Expiration time: the token must be rejected from this moment on',
   nbf: 'Not before: the token must be rejected before this moment',
   iat: 'Issued at: when the token was created',
-  jti: 'JWT ID: a unique identifier, used to prevent replay',
+  jti: 'JWT ID: a unique identifier, used to detect a replay',
   azp: 'Authorized party: the client the token was issued to',
   scope: 'OAuth scopes granted to this token',
   scp: 'OAuth scopes granted to this token',
   typ: 'Token type, almost always JWT',
   alg: 'Signing algorithm used to produce the signature',
-  kid: 'Key ID: tells the verifier which key to use',
+  kid: 'Key ID: which key the verifier must use',
   cty: 'Content type of a nested token',
 }
 
@@ -53,14 +53,14 @@ function decodeSegment(segment: string, name: string): { json: string; value: Re
     text = utf8Decode(base64ToBytes(segment))
   } catch (error) {
     throw new Error(
-      `The ${name} is not valid Base64url. ${error instanceof Error ? error.message : ''}`.trim(),
+      `The ${name} is not valid Base64url. Check that you copied the whole token. ${error instanceof Error ? error.message : ''}`.trim(),
     )
   }
   let parsed: unknown
   try {
     parsed = JSON.parse(text) as unknown
   } catch {
-    throw new Error(`The ${name} decoded, but it is not JSON. Decoded value: ${text.slice(0, 120)}`)
+    throw new Error(`The ${name} is not JSON. Decoded value: ${text.slice(0, 120)}`)
   }
   if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new Error(`The ${name} must be a JSON object.`)
@@ -74,8 +74,8 @@ function decodeJwt(token: string): DecodedJwt {
   const parts = trimmed.split('.')
   if (parts.length !== 3) {
     throw new Error(
-      `A JWS-format JWT has exactly three dot-separated parts (header.payload.signature); this has ${parts.length}.${
-        parts.length === 5 ? ' Five parts means a JWE: an encrypted token, which cannot be read without the decryption key.' : ''
+      `A JWT has three parts separated by dots (header.payload.signature). This text has ${parts.length}.${
+        parts.length === 5 ? ' Five parts mean a JWE, an encrypted token that you cannot read without its key.' : ''
       }`,
     )
   }
@@ -165,7 +165,7 @@ export default function JwtDecoder() {
         label: `Expires ${formatDistanceToNowStrict(new Date(exp * 1000), { addSuffix: true })}`,
       }
     }
-    return { kind: 'noexp' as const, label: 'No expiry claim: this token never times out' }
+    return { kind: 'noexp' as const, label: 'No expiry claim: this token does not expire' }
   }, [jwt, now])
 
   const runVerify = useCallback(async () => {
@@ -192,7 +192,7 @@ export default function JwtDecoder() {
         message:
           error instanceof Error
             ? `Verification failed: ${error.message}`
-            : 'Verification failed for an unknown reason.',
+            : 'Verification failed. Check the secret and its format.',
       })
     }
   }, [jwt, hmacHash, secret, secretFormat])
@@ -206,14 +206,13 @@ export default function JwtDecoder() {
     <div className="flex flex-col gap-4">
       <Alert role="note">
         <ShieldCheck className="size-4" aria-hidden="true" />
-        <AlertTitle>Your token stays in this tab</AlertTitle>
+        <AlertTitle>Treat a token like a password</AlertTitle>
         <AlertDescription>
-          This page is static HTML and JavaScript with no network code. Decoding and signature
-          verification run in your browser, so a production access token is not sent anywhere.
+          Decoding and verification run in this tab. Do not share a token that is still valid.
         </AlertDescription>
       </Alert>
 
-      <ToolPanel title="JSON Web Token" description="Paste the token, with or without a “Bearer ” prefix.">
+      <ToolPanel title="JSON Web Token" description="With or without a “Bearer ” prefix.">
         <CodePane
           label="Encoded token"
           value={token}
@@ -276,17 +275,17 @@ export default function JwtDecoder() {
       {jwt ? (
         <>
           <div className="grid gap-4 lg:grid-cols-2">
-            <ToolPanel title="Header" description="Algorithm and key metadata.">
+            <ToolPanel title="Header" description="The algorithm and the key ID.">
               <CodePane label="Decoded header JSON" value={jwt.headerJson} readOnly rows={8} />
             </ToolPanel>
-            <ToolPanel title="Payload" description="The claims carried by the token.">
+            <ToolPanel title="Payload" description="The claims of the token.">
               <CodePane label="Decoded payload JSON" value={jwt.payloadJson} readOnly rows={8} />
             </ToolPanel>
           </div>
 
           <ToolPanel
-            title="Claims in plain English"
-            description="Registered claims are annotated; NumericDate values are shown as local times."
+            title="What the claims mean"
+            description="Times are in your local timezone."
           >
             <div className="overflow-x-auto">
               <dl className="min-w-0">
@@ -321,7 +320,7 @@ export default function JwtDecoder() {
 
           <ToolPanel
             title="Signature"
-            description="The signature proves the token was issued by someone holding the key. Decoding alone proves nothing."
+            description="A matching signature shows that the token comes from someone with the key."
           >
             <dl>
               <DataRow label="Base64url" value={<span className="break-all">{jwt.rawSignature}</span>} />
@@ -339,7 +338,7 @@ export default function JwtDecoder() {
                 <Field
                   label={`Shared secret for ${alg}`}
                   htmlFor="jwt-secret"
-                  hint="The secret is used with WebCrypto and is never stored."
+                  hint="The secret is not saved."
                 >
                   <div className="flex flex-col gap-2 sm:flex-row">
                     <div className="relative flex-1">
@@ -419,8 +418,8 @@ export default function JwtDecoder() {
                 </AlertTitle>
                 <AlertDescription>
                   {alg === 'none'
-                    ? 'This token declares no signature at all. Any verifier that accepts alg "none" has a critical vulnerability.'
-                    : 'Only the HMAC family (HS256, HS384, HS512) is verifiable with a shared secret. RS, PS and ES algorithms need the issuer public key in JWK or PEM form, which this page deliberately does not fetch.'}
+                    ? 'This token has no signature, so anyone can change it. A server must not accept alg "none".'
+                    : 'This page can verify only HS256, HS384 and HS512, which use a shared secret. RS, PS and ES tokens need the public key of the issuer.'}
                 </AlertDescription>
               </Alert>
             )}

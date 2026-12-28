@@ -484,7 +484,7 @@ export default function DevEncodeHash({ algorithm = 'SHA-256' }: Props) {
         </ToolPanel>
       ) : null}
 
-      <ProofPanel subject="Your input" />
+      <ProofPanel />
     </div>
   )
 }

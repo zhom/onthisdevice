@@ -1,10 +1,5 @@
-import type { Def, Section } from './types'
+import type { Def } from './types'
 import { def } from './types'
-
-const OFFLINE: Section = {
-  h: 'Nothing leaves your device',
-  p: ['The text is searched by JavaScript in this tab. It is not uploaded, so you can paste customer lists, logs and exports that must stay private.'],
-}
 
 export const EXTRACT_DEFS: Def[] = [
   def({
@@ -19,7 +14,7 @@ export const EXTRACT_DEFS: Def[] = [
     popular: true,
     faqs: [
       { q: 'Which addresses are found?', a: 'Any address with a local part, an @ and a domain with a dot and a top-level domain of at least two letters, such as name+tag@mail.example.co.uk.' },
-      { q: 'Does it check that the address exists?', a: 'No. That would need a network request to the mail server. The tool only checks the format.' },
+      { q: 'Does it check that the address exists?', a: 'No. The tool checks only the format.' },
       { q: 'Can I paste HTML or a CSV file?', a: 'Yes. Addresses inside mailto links, table cells and quoted fields are found the same way.' },
     ],
     related: ['extract-urls', 'extract-phone-numbers', 'remove-duplicate-lines', 'sort-lines'],
@@ -31,7 +26,6 @@ export const EXTRACT_DEFS: Def[] = [
           'Rare forms such as quoted local parts ("john doe"@example.com) or IP literals are not matched, because they almost never appear in real lists.',
         ],
       },
-      OFFLINE,
     ],
   }),
   def({
@@ -44,7 +38,7 @@ export const EXTRACT_DEFS: Def[] = [
     icon: 'Link',
     family: 'text',
     faqs: [
-      { q: 'Is the full stop at the end of a sentence removed?', a: 'Yes. Trailing punctuation such as . , ; : ! ? and quotes is not part of the URL.' },
+      { q: 'Is the period at the end of a sentence removed?', a: 'Yes. Trailing punctuation such as . , ; : ! ? and quotes is not part of the URL.' },
       { q: 'What about links that end in a bracket?', a: 'A closing bracket stays when the URL contains a matching opening bracket, as in many wiki links. Otherwise it is treated as punctuation.' },
       { q: 'Are links without http found?', a: 'Links that start with www. are found when the option is on.' },
     ],
@@ -57,7 +51,6 @@ export const EXTRACT_DEFS: Def[] = [
           'To see the parts of a link (host, path, query parameters), paste it into the URL parser.',
         ],
       },
-      OFFLINE,
     ],
   }),
   def({
@@ -79,11 +72,10 @@ export const EXTRACT_DEFS: Def[] = [
       {
         h: 'What counts as a number',
         p: [
-          'A number is an optional sign, digits with optional groups of three separated by commas, an optional decimal part and an optional exponent such as e3. A number glued to letters, as in "Q3" or "mp4", is not counted, so product names and codes do not pollute the list.',
+          'A number is an optional sign, digits with optional groups of three separated by commas, an optional decimal part and an optional exponent such as e3. A number glued to letters, as in "Q3" or "mp4", is not counted, so product names and codes stay out of the list.',
           'Each number is converted to a value for the sum and average. With duplicates removed, equal values count once even when they are written differently (1,000 and 1000).',
         ],
       },
-      OFFLINE,
     ],
   }),
   def({
@@ -108,7 +100,6 @@ export const EXTRACT_DEFS: Def[] = [
           'International numbers have at most 15 digits (ITU-T E.164) and real numbers rarely have fewer than 7. The tool finds digit groups joined by separators, counts the digits and keeps groups of 7 to 15. With digits only on, the result keeps a leading + for international numbers and drops everything else.',
         ],
       },
-      OFFLINE,
     ],
   }),
   def({
@@ -134,7 +125,6 @@ export const EXTRACT_DEFS: Def[] = [
           'Most networks treat tags as case insensitive, so the lowercase option merges #Sunset and #sunset.',
         ],
       },
-      OFFLINE,
     ],
   }),
   def({
@@ -149,7 +139,7 @@ export const EXTRACT_DEFS: Def[] = [
     faqs: [
       { q: 'Are invalid addresses skipped?', a: 'Yes. Each IPv4 octet must be 0 to 255, so 999.1.1.1 and version strings such as 1.2.3.4.5 are not matched.' },
       { q: 'Are CIDR ranges kept?', a: 'Yes. 192.0.2.0/24 is found with its prefix length.' },
-      { q: 'How do I find out who owns an address?', a: 'Use the IP address lookup, which looks up the network and country in a local copy of public registry data.' },
+      { q: 'How do I find out who owns an address?', a: 'Use the IP address lookup, which shows the network and country.' },
     ],
     related: ['ip-address-lookup', 'ipv6-expander', 'ip-to-decimal', 'cidr-to-ip-range'],
     explainer: [
@@ -159,7 +149,6 @@ export const EXTRACT_DEFS: Def[] = [
           'IPv4: four decimal numbers from 0 to 255 joined by dots, with an optional /0 to /32 prefix, not part of a longer dotted number. IPv6: groups of up to four hex digits joined by colons, with at most one :: and an optional zone (%eth0) or prefix. Each IPv6 candidate is then checked for the right number of groups.',
         ],
       },
-      OFFLINE,
     ],
   }),
 ]

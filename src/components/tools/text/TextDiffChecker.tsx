@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { Fragment, useMemo, useState } from 'react'
 import { ArrowLeftRight, Check, Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -213,19 +214,19 @@ export default function TextDiffChecker() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <ToggleRow
             label="Ignore whitespace"
-            description="Indentation and repeated spaces are not treated as changes."
+            description="Indentation and repeated spaces do not count as changes."
             checked={ignoreWhitespace}
             onChange={setIgnoreWhitespace}
           />
           <ToggleRow
             label="Ignore case"
-            description="“Total” and “total” count as the same line."
+            description="“Total” and “total” are the same."
             checked={ignoreCase}
             onChange={setIgnoreCase}
           />
           <ToggleRow
             label="Collapse unchanged"
-            description={`Keep ${CONTEXT_LINES} lines of context around each change.`}
+            description={`Shows ${countOf(CONTEXT_LINES, 'line', 'lines')} around each change.`}
             checked={collapse}
             onChange={setCollapse}
           />
@@ -254,7 +255,7 @@ export default function TextDiffChecker() {
             <p className="flex items-center gap-2 rounded-md bg-muted px-3 py-2 text-sm text-foreground">
               <Check className="size-4" aria-hidden="true" />
               The two texts are identical
-              {(ignoreCase || ignoreWhitespace) && ' under the comparison options you selected'}.
+              {(ignoreCase || ignoreWhitespace) && ' with the options you selected'}.
             </p>
           )}
         </ToolPanel>
@@ -263,7 +264,7 @@ export default function TextDiffChecker() {
       {result.rows.length > 0 && (
         <ToolPanel
           title={view === 'split' ? 'Side-by-side comparison' : 'Unified comparison'}
-          description="Removed text is marked with a minus, added text with a plus. Inside a changed line, added words are underlined and removed words are struck through."
+          description="Removed text has a minus and added text a plus. In a changed line, added words are underlined and removed words are struck through."
         >
           <div className="overflow-x-auto rounded-lg bg-background">
             <table className="w-full border-collapse text-start font-mono text-[13px] leading-relaxed">
@@ -287,8 +288,7 @@ export default function TextDiffChecker() {
                       item.kind === 'gap' ? (
                         <tr key={`gap-${index}`} className="border-y border-border bg-muted">
                           <td colSpan={4} className="px-3 py-1 text-center text-xs text-muted-foreground">
-                            ⋯ {formatNumber(item.count, 0)} unchanged line
-                            {item.count === 1 ? '' : 's'} hidden
+                            ⋯ {countOf(item.count, 'unchanged line', 'unchanged lines')} hidden
                           </td>
                         </tr>
                       ) : (
@@ -339,8 +339,7 @@ export default function TextDiffChecker() {
                       return (
                         <tr key={`gap-${index}`} className="border-y border-border bg-muted">
                           <td colSpan={3} className="px-3 py-1 text-center text-xs text-muted-foreground">
-                            ⋯ {formatNumber(item.count, 0)} unchanged line
-                            {item.count === 1 ? '' : 's'} hidden
+                            ⋯ {countOf(item.count, 'unchanged line', 'unchanged lines')} hidden
                           </td>
                         </tr>
                       )
@@ -379,8 +378,7 @@ export default function TextDiffChecker() {
           </div>
           {truncated && (
             <p className="text-xs text-muted-foreground">
-              Showing the first {formatNumber(MAX_RENDERED_ROWS, 0)} rows so the page stays
-              responsive. Download the unified diff above to see everything.
+              Showing the first {countOf(MAX_RENDERED_ROWS, 'row', 'rows')}. Download the unified diff above to see everything.
             </p>
           )}
         </ToolPanel>

@@ -46,27 +46,27 @@ const COPY: Record<XmlToolMode, { title: string; description: string }> = {
   format: {
     title: 'Format XML',
     description:
-      'Pretty-print any XML, SOAP envelope, WSDL or config file with real indentation. Elements that mix text and children are left untouched, because their whitespace is significant.',
+      'Indent XML, SOAP, WSDL and config files. Elements that mix text and child elements stay as they are, because their whitespace has a meaning.',
   },
   validate: {
     title: 'Validate XML',
     description:
-      "Check well-formedness with the browser's own XML parser and get the line, column and a plain-English explanation of the first error.",
+      'Check that XML is well-formed. You get the line, the column and an explanation of the first error.',
   },
   minify: {
     title: 'Minify XML',
     description:
-      'Remove insignificant whitespace and, optionally, comments. The document is parsed first, so a result means the input was well-formed.',
+      'Remove whitespace between elements and, if you choose, comments. The document must be well-formed.',
   },
   viewer: {
     title: 'XML tree viewer',
     description:
-      'Explore a large document as a collapsible tree: element names, attributes and text values, with everything expandable from the keyboard.',
+      'See a large document as a tree of element names, attributes and text.',
   },
   escape: {
     title: 'Escape XML',
     description:
-      'Convert &, <, > and quotes into their entity references so a fragment can be embedded safely in element text or an attribute value.',
+      'Change &, <, > and quotes into entity references for element text or an attribute value.',
   },
   unescape: {
     title: 'Unescape XML',
@@ -211,7 +211,7 @@ export default function DevFormatXml({ mode = 'format' }: DevFormatXmlProps) {
     try {
       setInput(await readTextFile(file, 24 * 1024 * 1024))
     } catch (caught) {
-      setFileError(caught instanceof Error ? caught.message : 'That file could not be read.')
+      setFileError(caught instanceof Error ? caught.message : 'This file could not be read.')
     }
   }, [])
 
@@ -370,8 +370,7 @@ export default function DevFormatXml({ mode = 'format' }: DevFormatXmlProps) {
                   </ul>
                 ) : (
                   <p className="p-4 text-sm text-muted-foreground">
-                    Paste or load an XML document to explore it here. Every branch is a native
-                    disclosure element, so Tab and Enter expand it without a mouse.
+                    Paste or load an XML document to see its tree. Use Tab and Enter to open branches from the keyboard.
                   </p>
                 )}
               </div>
@@ -435,7 +434,7 @@ export default function DevFormatXml({ mode = 'format' }: DevFormatXmlProps) {
             {outcome.error.raw ? (
               <details className="rounded-lg bg-card px-4 py-2 text-sm">
                 <summary className="cursor-pointer font-medium text-foreground">
-                  Raw parser message
+                  Original parser message
                 </summary>
                 <p className="mt-2 font-mono text-xs break-words text-muted-foreground">
                   {outcome.error.raw}
@@ -446,7 +445,7 @@ export default function DevFormatXml({ mode = 'format' }: DevFormatXmlProps) {
         ) : null}
 
         {outcome && outcome.kind !== 'error' && !isTextMode ? (
-          <DfStatus ok>Well-formed XML. The browser&rsquo;s own parser accepted this document.</DfStatus>
+          <DfStatus ok>The XML is well-formed.</DfStatus>
         ) : null}
 
         {outcome?.kind === 'xml' && outcome.notes.length > 0 ? (
@@ -469,7 +468,7 @@ export default function DevFormatXml({ mode = 'format' }: DevFormatXmlProps) {
         ) : null}
       </ToolPanel>
 
-      <DfProofPanel subject="XML" />
+      <DfProofPanel />
     </div>
   )
 }

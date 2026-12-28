@@ -42,7 +42,7 @@ const SECOND_FIELD: FieldSpec = {
   label: 'Seconds',
   min: 0,
   max: 59,
-  hint: 'Quartz only. Standard Unix cron has no seconds field.',
+  hint: 'Quartz only. Unix cron has no seconds field.',
 }
 
 const BASE_FIELDS: FieldSpec[] = [
@@ -72,7 +72,7 @@ const BASE_FIELDS: FieldSpec[] = [
 /** Expands one cron field to the sorted set of values it matches. */
 function expandField(raw: string, spec: FieldSpec): number[] {
   const text = raw.trim()
-  if (text.length === 0) throw new Error(`The ${spec.label.toLowerCase()} field is empty.`)
+  if (text.length === 0) throw new Error(`The ${spec.label.toLowerCase()} field is empty. Use * for every value.`)
   const out = new Set<number>()
   for (const part of text.split(',')) {
     const [rangePart, stepPart] = part.split('/')
@@ -91,7 +91,7 @@ function expandField(raw: string, spec: FieldSpec): number[] {
       to = resolveValue(b, spec)
       if (to < from) {
         throw new Error(
-          `${rangePart} counts backwards in the ${spec.label.toLowerCase()} field. Write two entries instead, like ${b}-${spec.max},${spec.min}-${a}.`,
+          `${rangePart} counts backwards in the ${spec.label.toLowerCase()} field. Write two ranges, such as ${b}-${spec.max},${spec.min}-${a}.`,
         )
       }
     } else {
@@ -115,7 +115,7 @@ function resolveValue(token: string, spec: FieldSpec): number {
   if (spec.key === 'dow' && value === 7) value = 0
   if (value < spec.min || value > spec.max) {
     throw new Error(
-      `${value} is out of range for the ${spec.label.toLowerCase()} field (${spec.min}–${spec.max}).`,
+      `${value} is out of range for the ${spec.label.toLowerCase()} field. Use ${spec.min} to ${spec.max}.`,
     )
   }
   return value
@@ -341,7 +341,7 @@ const PRESETS: { expression: string; label: string }[] = [
   { expression: '0 9 * * 1-5', label: 'Weekdays at 09:00' },
   { expression: '0 0 * * 0', label: 'Every Sunday at midnight' },
   { expression: '0 0 1 * *', label: 'First of the month' },
-  { expression: '0 0 1 1 *', label: 'Once a year, 1 January' },
+  { expression: '0 0 1 1 *', label: 'Once a year, January 1' },
   { expression: '0 */6 * * *', label: 'Every six hours' },
   { expression: '15 3 * * 6', label: 'Saturdays at 03:15' },
 ]
@@ -586,7 +586,7 @@ export default function DevEncodeCrontab() {
       return {
         description: '',
         runs: [],
-        error: error instanceof Error ? error.message : 'That expression could not be parsed.',
+        error: error instanceof Error ? error.message : 'This expression could not be read.',
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -598,7 +598,7 @@ export default function DevEncodeCrontab() {
     <div className="space-y-5">
       <ToolPanel
         title="Your expression"
-        description="Build it below, or type one in. The builders follow what you paste."
+        description="Build it below, or type or paste one."
       >
         <div className="flex flex-col gap-2 rounded-lg bg-muted p-4">
           <Label htmlFor="cron-expression" className="text-sm">
@@ -653,7 +653,7 @@ export default function DevEncodeCrontab() {
 
       <ToolPanel
         title="Next 10 runs"
-        description="Computed from your device clock in the timezone you choose. cron on a server uses that machine's timezone, which is the most common reason a job fires an hour early or late."
+        description="Calculated for the timezone you choose. cron uses the timezone of the server, so choose that one here."
         footer={
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Clock className="size-3.5" aria-hidden="true" />
@@ -709,20 +709,20 @@ export default function DevEncodeCrontab() {
         ) : (
           <p className="text-sm text-muted-foreground">
             {analysis.error
-              ? 'Fix the expression to see the schedule.'
-              : 'This expression has no run times in the next four years. Check the day-of-month and month combination (31 February never happens).'}
+              ? 'Fix the expression to see the run times.'
+              : 'This expression has no run times in the next four years. Check the day and month: February 31, for example, never comes.'}
           </p>
         )}
       </ToolPanel>
 
       <ToolPanel
         title="The crontab line"
-        description="Paste this under crontab -e. Redirecting output is what stops cron emailing you on every run."
+        description="Paste this under crontab -e. With the output sent to a log, cron does not email you on every run."
       >
         <EncodeField
           label="Command to run"
           htmlFor="cron-command"
-          hint="Use absolute paths. Cron runs with a minimal PATH and no shell profile."
+          hint="Use absolute paths, because cron runs with a minimal PATH and no shell profile."
         >
           <Input
             id="cron-command"
@@ -739,18 +739,15 @@ export default function DevEncodeCrontab() {
         </div>
         {quartz ? (
           <Alert role="note">
-            <AlertTitle>Quartz is not Unix cron</AlertTitle>
+            <AlertTitle>Quartz and Unix cron are different</AlertTitle>
             <AlertDescription>
-              Quartz expressions have six or seven fields and use <code>?</code> in whichever of
-              day-of-month or day-of-week you are not constraining. Quartz also numbers days of the
-              week 1–7 with 1 = Sunday, unlike Unix cron's 0–6. This page computes the schedule with
-              Unix semantics, so treat the run times as a guide when Quartz mode is on.
+              Quartz expressions have six or seven fields and use <code>?</code> in one of the two day fields. Quartz numbers weekdays 1–7 from Sunday, and Unix cron 0–6. This page uses the Unix rules, so the run times are only a guide for Quartz.
             </AlertDescription>
           </Alert>
         ) : null}
       </ToolPanel>
 
-      <ToolPanel title="Presets" description="Click to load.">
+      <ToolPanel title="Presets" description="Click a preset to load it.">
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {PRESETS.map((preset) => (
             <Button

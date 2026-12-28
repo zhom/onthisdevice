@@ -132,7 +132,7 @@ export default function SlugGenerator() {
           onChange={setText}
           rows={8}
           sample={SAMPLE}
-          hint="One title per line. Each line becomes its own slug, so you can convert a whole content plan at once."
+          hint="One title per line. Each line becomes its own slug."
         />
         <BusyNote busy={busy} progress={progress} label="Building slugs…" />
 
@@ -155,7 +155,7 @@ export default function SlugGenerator() {
               }}
             />
             <p className="text-xs text-muted-foreground">
-              Truncation happens on a word boundary, never mid-word.
+              The slug is cut between words.
             </p>
           </div>
         </div>
@@ -163,7 +163,7 @@ export default function SlugGenerator() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <ToggleRow
             label="Lowercase"
-            description="Recommended, because URLs are case sensitive on most servers."
+            description="Recommended, because most servers treat URLs as case sensitive."
             checked={lowercase}
             onChange={setLowercase}
           />
@@ -175,7 +175,7 @@ export default function SlugGenerator() {
           />
           <ToggleRow
             label="Remove stop words"
-            description="Drops “the”, “a”, “of” and similar filler words."
+            description="Removes words such as “the”, “a” and “of”."
             checked={removeStopWords}
             onChange={setRemoveStopWords}
           />
@@ -187,7 +187,7 @@ export default function SlugGenerator() {
           />
           <ToggleRow
             label="Make duplicates unique"
-            description="Adds -2, -3 to repeated slugs so URLs never collide."
+            description="Adds -2, -3 to repeated slugs."
             checked={enforceUnique}
             onChange={setEnforceUnique}
           />
@@ -258,7 +258,7 @@ export default function SlugGenerator() {
           value={result.output}
           filename={format === 'csv' ? 'slugs.csv' : 'slugs.txt'}
           rows={10}
-          empty="Enter one or more titles above to generate URL-safe slugs."
+          empty="Enter one or more titles above."
         />
       </ToolPanel>
     </div>

@@ -591,7 +591,7 @@ export default function DevEncodeTotp({ mode = 'totp' }: Props) {
         ) : null}
       </ToolPanel>
 
-      <ProofPanel subject="Your 2FA secret" />
+      <ProofPanel />
     </div>
   )
 }

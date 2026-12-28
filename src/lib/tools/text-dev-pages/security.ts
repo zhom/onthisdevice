@@ -1,18 +1,13 @@
 import type { Def, Section } from './types'
 import { def } from './types'
 
-const LOCAL: Section = {
-  h: 'Secrets stay on this device',
-  p: ['Hashing and key generation run in this tab with WebAssembly and the WebCrypto API. Passwords, keys and tokens are never uploaded, and nothing is stored after you close the page.'],
-}
-
 const DIGEST_TABLE: Section = {
   h: 'Hash functions compared',
   table: {
     head: ['Function', 'Digest', 'Use today'],
     rows: [
-      ['MD5', '128 bits', 'Checksums only; broken'],
-      ['SHA-1', '160 bits', 'Legacy only; broken for signatures'],
+      ['MD5', '128 bits', 'Broken, checksums only'],
+      ['SHA-1', '160 bits', 'Broken for signatures, legacy use only'],
       ['SHA-224 / SHA-256', '224 / 256 bits', 'General purpose, signatures, TLS'],
       ['SHA-384 / SHA-512', '384 / 512 bits', 'General purpose, faster on 64-bit CPUs'],
       ['SHA-3', '224 to 512 bits', 'General purpose, different design from SHA-2'],
@@ -28,7 +23,7 @@ const passwordHashing: Section = {
 }
 
 const digest = (slug: string, title: string, h1: string, description: string, keywords: string[], faqs: Def['faqs'], explainer: Section, related: string[]) =>
-  def({ slug, title, h1, description, keywords, category: 'security', icon: 'Hash', family: 'security', faqs, related, explainer: [explainer, DIGEST_TABLE, LOCAL] })
+  def({ slug, title, h1, description, keywords, category: 'security', icon: 'Hash', family: 'security', faqs, related, explainer: [explainer, DIGEST_TABLE] })
 
 export const SECURITY_DEFS: Def[] = [
   digest(
@@ -94,7 +89,7 @@ export const SECURITY_DEFS: Def[] = [
     'Compute BLAKE2b or BLAKE2s hashes of text with any digest size from 128 to 512 bits, with an optional key for keyed hashing (MAC). Runs in your browser.',
     ['blake2b', 'blake2s', 'blake2 hash online', 'blake2b-512'],
     [
-      { q: 'BLAKE2b or BLAKE2s?', a: 'BLAKE2b is tuned for 64-bit processors and gives up to 512 bits. BLAKE2s is for 8 to 32-bit devices and gives up to 256 bits.' },
+      { q: 'Should I use BLAKE2b or BLAKE2s?', a: 'BLAKE2b is tuned for 64-bit processors and gives up to 512 bits. BLAKE2s is for 8 to 32-bit devices and gives up to 256 bits.' },
       { q: 'What does the key do?', a: 'With a key, BLAKE2 works as a message authentication code, like HMAC but faster and in one pass.' },
       { q: 'Is BLAKE2 secure?', a: 'Yes. It was derived from a SHA-3 finalist, is faster than MD5 and has no known practical attacks.' },
     ],
@@ -110,7 +105,7 @@ export const SECURITY_DEFS: Def[] = [
     [
       { q: 'Why is BLAKE3 fast?', a: 'It splits the input into 1 KiB chunks hashed as a tree, so it uses SIMD and many cores, and it uses fewer rounds than BLAKE2.' },
       { q: 'Can the output be longer than 256 bits?', a: 'Yes. BLAKE3 is an extendable-output function: longer outputs extend the shorter ones, so the first 256 bits are the same.' },
-      { q: 'Is it a password hash?', a: 'No. It is designed to be fast. Use Argon2 for passwords.' },
+      { q: 'Is it a password hash?', a: 'No. It is too fast for that. Use Argon2 for passwords.' },
     ],
     { h: 'Example', code: 'BLAKE3("")\n= af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262' },
     ['blake2-hash-generator', 'sha256-hash-generator', 'xxhash-generator', 'file-hash-checker'],
@@ -124,7 +119,7 @@ export const SECURITY_DEFS: Def[] = [
     [
       { q: 'Is RIPEMD-160 secure?', a: 'No practical collision attacks are known, but 160 bits is a thin margin. Use SHA-256 or SHA-3 for new designs.' },
       { q: 'Where is it used?', a: 'In some cryptocurrency address formats, often as RIPEMD-160 of a SHA-256 hash, and in older PGP fingerprints.' },
-      { q: 'Is the input hashed as UTF-8?', a: 'Yes, exactly as typed.' },
+      { q: 'Is the input hashed as UTF-8?', a: 'Yes, as you type it.' },
     ],
     { h: 'Example', code: 'RIPEMD-160("The quick brown fox jumps over the lazy dog")\n= 37f332f68db77bd9d7edd4969571ad671cf9dd3b' },
     ['sha256-hash-generator', 'keccak-256-hash-generator', 'sha1-hash-generator', 'hash-identifier'],
@@ -184,14 +179,13 @@ export const SECURITY_DEFS: Def[] = [
     faqs: [
       { q: 'Which cost should I use?', a: 'The highest your server can afford, usually 10 to 12. Aim for about 250 ms per hash on your server. Each step up doubles the time.' },
       { q: 'Why is the hash different every time?', a: 'A new random 16-byte salt is made for each hash and stored inside it, so equal passwords give different hashes. The checker reads the salt back from the hash.' },
-      { q: 'What do $2a$, $2b$ and $2y$ mean?', a: 'Versions of the format. They hash the same way for normal passwords; $2b$ is current, $2y$ is used by some web servers.' },
+      { q: 'What do $2a$, $2b$ and $2y$ mean?', a: 'Versions of the format. They hash normal passwords the same way. $2b$ is current, and some web servers use $2y$.' },
     ],
     related: ['argon2-hash-generator', 'scrypt-hash-generator', 'htpasswd-generator', 'password-generator'],
     explainer: [
       { h: 'Reading a bcrypt hash', code: '$2b$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW\n \\/ \\/ \\____________________/\\_____________________________/\n alg cost       salt (22)              hash (31)' },
       passwordHashing,
       { h: 'The 72-byte limit', p: ['bcrypt uses only the first 72 bytes of a password. Longer passwords are refused here so the limit does not surprise you.'] },
-      LOCAL,
     ],
   }),
   def({
@@ -205,14 +199,13 @@ export const SECURITY_DEFS: Def[] = [
     family: 'security',
     faqs: [
       { q: 'Which settings should I use?', a: 'Argon2id with 19 MiB of memory, 2 iterations and parallelism 1 is the minimum recommended for web logins. Raise memory first if your server can afford it.' },
-      { q: 'Argon2id, Argon2i or Argon2d?', a: 'Argon2id for passwords. It mixes the side-channel resistance of Argon2i with the GPU resistance of Argon2d.' },
+      { q: 'Should I use Argon2id, Argon2i or Argon2d?', a: 'Argon2id for passwords. It mixes the side-channel resistance of Argon2i with the GPU resistance of Argon2d.' },
       { q: 'What is the $argon2id$ string?', a: 'The PHC string format: algorithm, version, memory, iterations and parallelism, then the salt and hash in Base64. It holds everything needed to check a password.' },
     ],
     related: ['bcrypt-generator', 'scrypt-hash-generator', 'pbkdf2-generator', 'password-generator'],
     explainer: [
       { h: 'The parameters', table: { head: ['Parameter', 'Meaning'], rows: [['m (memory)', 'KiB of memory per hash. Makes GPU attacks expensive.'], ['t (iterations)', 'Passes over the memory.'], ['p (parallelism)', 'Lanes that can run in parallel.'], ['salt', '16 random bytes, new for each hash.']] } },
       passwordHashing,
-      LOCAL,
     ],
   }),
   def({
@@ -226,11 +219,11 @@ export const SECURITY_DEFS: Def[] = [
     family: 'security',
     faqs: [
       { q: 'How much memory does scrypt use?', a: '128 × N × r bytes: 16 MiB with N = 16384 and r = 8.' },
-      { q: 'Which values should I use?', a: 'N = 2^17 (131072), r = 8, p = 1 for logins if the server can take it; N = 2^14 is the common minimum.' },
+      { q: 'Which values should I use?', a: 'N = 2^17 (131072), r = 8, p = 1 for logins if the server has enough memory. N = 2^14 is the common minimum.' },
       { q: 'How do I reproduce a result?', a: 'Use the same password, salt (as hex), N, r, p and key length.' },
     ],
     related: ['argon2-hash-generator', 'bcrypt-generator', 'pbkdf2-generator', 'hash-generator'],
-    explainer: [{ h: 'How scrypt works', p: ['scrypt runs PBKDF2-HMAC-SHA256 to make a block, then fills a large table with a chain of Salsa20/8 mixes and reads it back in a data-dependent order. An attacker must store the whole table for each guess, which makes custom hardware expensive.'] }, passwordHashing, LOCAL],
+    explainer: [{ h: 'How scrypt works', p: ['scrypt runs PBKDF2-HMAC-SHA256 to make a block, then fills a large table with a chain of Salsa20/8 mixes and reads it back in a data-dependent order. An attacker must store the whole table for each guess, which makes custom hardware expensive.'] }, passwordHashing],
   }),
   def({
     slug: 'pbkdf2-generator',
@@ -247,7 +240,7 @@ export const SECURITY_DEFS: Def[] = [
       { q: 'Which implementation is used?', a: 'The WebCrypto PBKDF2 of your browser.' },
     ],
     related: ['scrypt-hash-generator', 'argon2-hash-generator', 'hmac-generator', 'encrypt-decrypt-text'],
-    explainer: [{ h: 'The formula', code: 'DK = PBKDF2(HMAC-Hash, password, salt, iterations, length)\nT_i = F(password, salt, c, i), F = U_1 xor U_2 xor ... xor U_c\nU_1 = HMAC(password, salt || i), U_j = HMAC(password, U_(j-1))' }, passwordHashing, LOCAL],
+    explainer: [{ h: 'The formula', code: 'DK = PBKDF2(HMAC-Hash, password, salt, iterations, length)\nT_i = F(password, salt, c, i), F = U_1 xor U_2 xor ... xor U_c\nU_1 = HMAC(password, salt || i), U_j = HMAC(password, U_(j-1))' }, passwordHashing],
   }),
   def({
     slug: 'htpasswd-generator',
@@ -264,7 +257,7 @@ export const SECURITY_DEFS: Def[] = [
       { q: 'Is basic authentication safe?', a: 'Only over https. The browser sends the password with every request, encoded but not encrypted.' },
     ],
     related: ['bcrypt-generator', 'htaccess-redirect-generator', 'password-generator', 'base64-encoder-decoder'],
-    explainer: [{ h: 'Line format', code: 'user:$2y$10$...  (bcrypt)\nuser:{SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=  (SHA-1, unsalted)' }, LOCAL],
+    explainer: [{ h: 'Line format', code: 'user:$2y$10$...  (bcrypt)\nuser:{SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=  (SHA-1, unsalted)' }],
   }),
   def({
     slug: 'hash-identifier',
@@ -277,7 +270,7 @@ export const SECURITY_DEFS: Def[] = [
     family: 'security',
     faqs: [
       { q: 'How does it know the type?', a: 'Formats with a prefix, such as $2b$ or $argon2id$, name their algorithm. Plain hex hashes are matched by length, so a 32-digit hex string could be MD5, NTLM or MD4.' },
-      { q: 'Can it reverse the hash?', a: 'No. It only reads the format. A hash cannot be reversed; it can only be guessed.' },
+      { q: 'Can it reverse the hash?', a: 'No. It only reads the format. Nobody can reverse a hash. An attacker can only guess the input.' },
       { q: 'Why are several types listed?', a: 'Different functions give hashes of the same length. The most common one is listed first.' },
     ],
     related: ['hash-generator', 'bcrypt-generator', 'jwt-decoder', 'ntlm-hash-generator'],
@@ -295,14 +288,13 @@ export const SECURITY_DEFS: Def[] = [
     popular: true,
     faqs: [
       { q: 'Which key type should I choose?', a: 'Ed25519: short keys, fast and secure. Choose RSA 3072 or 4096 only for old servers that do not accept Ed25519.' },
-      { q: 'Is it safe to make a key in a browser?', a: 'The key is made by the WebCrypto API from the system random source and never leaves this tab. For keys that guard production systems, ssh-keygen on the machine that uses them is still the standard advice.' },
+      { q: 'Is it safe to make a key in a browser?', a: 'The WebCrypto API makes the key, and it stays in this tab. For production systems, run ssh-keygen on the machine that uses the key.' },
       { q: 'How do I add a passphrase?', a: 'Save the private key, then run ssh-keygen -p -f <file> and type a passphrase. The file here is unencrypted so that no passphrase passes through a web page.' },
     ],
     related: ['ssh-key-fingerprint', 'rsa-key-generator', 'password-generator', 'jwk-to-pem'],
     explainer: [
       { h: 'Using the keys', list: ['Save the private key as ~/.ssh/id_ed25519 and run chmod 600 on it.', 'Save the public key as ~/.ssh/id_ed25519.pub.', 'Add the public key line to ~/.ssh/authorized_keys on the server, or paste it into your Git host settings.'] },
       { h: 'File formats', p: ['The public key is one line: the key type, the key in Base64 and a comment. The private key uses the OpenSSH format (openssh-key-v1), which every current SSH client reads.'] },
-      LOCAL,
     ],
   }),
   def({
@@ -315,12 +307,12 @@ export const SECURITY_DEFS: Def[] = [
     icon: 'KeyRound',
     family: 'security',
     faqs: [
-      { q: 'Which size should I choose?', a: '2048 bits is the minimum accepted today and fine until about 2030. 3072 bits matches 128-bit security. 4096 bits is slower for little extra benefit.' },
-      { q: 'PKCS #8 or PKCS #1?', a: 'PKCS #8 (BEGIN PRIVATE KEY) is the modern, algorithm-neutral format. PKCS #1 (BEGIN RSA PRIVATE KEY) is the older RSA-only format some tools still expect.' },
+      { q: 'Which size should I choose?', a: '2048 bits is the minimum accepted today and fine until about 2030. 3072 bits matches 128-bit security. 4096 bits is slower.' },
+      { q: 'Should I use PKCS #8 or PKCS #1?', a: 'PKCS #8 (BEGIN PRIVATE KEY) is the modern, algorithm-neutral format. PKCS #1 (BEGIN RSA PRIVATE KEY) is the older RSA-only format some tools still expect.' },
       { q: 'Is the private key encrypted?', a: 'No. Store it securely, or encrypt it with a passphrase after saving it.' },
     ],
     related: ['ssh-key-generator', 'jwk-to-pem', 'x509-certificate-decoder', 'jwt-encoder'],
-    explainer: [{ h: 'PEM labels', table: { head: ['Label', 'Contains'], rows: [['PRIVATE KEY', 'PKCS #8 private key (any algorithm)'], ['PUBLIC KEY', 'SubjectPublicKeyInfo (any algorithm)'], ['RSA PRIVATE KEY', 'PKCS #1 RSA private key'], ['RSA PUBLIC KEY', 'PKCS #1 RSA public key']] } }, LOCAL],
+    explainer: [{ h: 'PEM labels', table: { head: ['Label', 'Contains'], rows: [['PRIVATE KEY', 'PKCS #8 private key (any algorithm)'], ['PUBLIC KEY', 'SubjectPublicKeyInfo (any algorithm)'], ['RSA PRIVATE KEY', 'PKCS #1 RSA private key'], ['RSA PUBLIC KEY', 'PKCS #1 RSA public key']] } }],
   }),
   def({
     slug: 'ssh-key-fingerprint',
@@ -334,16 +326,16 @@ export const SECURITY_DEFS: Def[] = [
     faqs: [
       { q: 'How is the fingerprint computed?', a: 'SHA-256 of the key data (the Base64 part, decoded), written in Base64 without padding after SHA256:. The MD5 form is the old colon-separated hex style.' },
       { q: 'Why check a fingerprint?', a: 'To confirm that a key in authorized_keys or on a Git host is the one you made, without comparing hundreds of characters.' },
-      { q: 'Can I paste a private key?', a: 'No, and you should never paste one into a web page. Only public keys are accepted here.' },
+      { q: 'Can I paste a private key?', a: 'No. The tool accepts only public keys. Do not paste a private key into a web page.' },
     ],
     related: ['ssh-key-generator', 'hash-generator', 'base64-encoder-decoder', 'x509-certificate-decoder'],
-    explainer: [{ h: 'Example', code: 'ssh-keygen -lf id_ed25519.pub\n256 SHA256:lhZFbg61ea6tALQOmD0qLTcX3sJXeHNgk1XNB/XHBxw user@example (ED25519)' }, LOCAL],
+    explainer: [{ h: 'Example', code: 'ssh-keygen -lf id_ed25519.pub\n256 SHA256:lhZFbg61ea6tALQOmD0qLTcX3sJXeHNgk1XNB/XHBxw user@example (ED25519)' }],
   }),
   def({
     slug: 'x509-certificate-decoder',
     title: 'X.509 Certificate Decoder',
     h1: 'SSL certificate decoder',
-    description: 'Decode a PEM certificate or chain: subject, issuer, validity, SANs, key type and size, key usage, extensions and SHA-256 fingerprint. Nothing is uploaded.',
+    description: 'Decode a PEM certificate or chain: subject, issuer, validity, SANs, key type and size, key usage, extensions and SHA-256 fingerprint.',
     keywords: ['ssl certificate decoder', 'pem decoder', 'x509 parser', 'certificate viewer', 'decode crt'],
     category: 'security',
     icon: 'FileBadge',
@@ -394,7 +386,6 @@ export const SECURITY_DEFS: Def[] = [
     explainer: [
       { h: 'Token structure', code: 'base64url(header) . base64url(payload) . base64url(signature)\nsignature = sign(alg, key, base64url(header) + "." + base64url(payload))' },
       { h: 'Algorithms', table: { head: ['alg', 'Signature', 'Key'], rows: [['HS256/384/512', 'HMAC with SHA-2', 'Shared secret'], ['RS256/384/512', 'RSA PKCS #1 v1.5', 'RSA private key'], ['PS256', 'RSA-PSS', 'RSA private key'], ['ES256/384', 'ECDSA', 'P-256 / P-384 private key'], ['EdDSA', 'Ed25519', 'Ed25519 private key']] } },
-      LOCAL,
     ],
   }),
   def({
@@ -412,7 +403,7 @@ export const SECURITY_DEFS: Def[] = [
       { q: 'What is the thumbprint?', a: 'An ID for the key computed from its required members (RFC 7638), often used as the kid.' },
     ],
     related: ['jwt-encoder', 'jwt-decoder', 'rsa-key-generator', 'x509-certificate-decoder'],
-    explainer: [{ h: 'JWK members', table: { head: ['kty', 'Members'], rows: [['RSA', 'n (modulus), e (exponent); d, p, q, dp, dq, qi when private'], ['EC', 'crv, x, y; d when private'], ['OKP', 'crv (Ed25519), x; d when private']] } }, LOCAL],
+    explainer: [{ h: 'JWK members', table: { head: ['kty', 'Members'], rows: [['RSA', 'n (modulus), e (exponent); d, p, q, dp, dq, qi when private'], ['EC', 'crv, x, y; d when private'], ['OKP', 'crv (Ed25519), x; d when private']] } }],
   }),
   def({
     slug: 'luhn-checker',

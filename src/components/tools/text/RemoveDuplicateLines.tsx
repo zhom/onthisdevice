@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useState } from 'react'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { cn, formatNumber } from '@/lib/utils'
@@ -151,7 +152,7 @@ export default function RemoveDuplicateLines() {
           rows={12}
           mono
           sample={SAMPLE}
-          hint="One item per line. Works on email lists, log files, keyword exports and other line-based text."
+          hint="One item per line."
         />
         <BusyNote busy={busy} progress={progress} label="Scanning lines…" />
 
@@ -169,25 +170,25 @@ export default function RemoveDuplicateLines() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <ToggleRow
             label="Case sensitive"
-            description="Off treats “Apple” and “apple” as the same line."
+            description="When off, “Apple” and “apple” are the same line."
             checked={caseSensitive}
             onChange={setCaseSensitive}
           />
           <ToggleRow
             label="Trim each line"
-            description="Ignores leading and trailing spaces when comparing."
+            description="Ignores spaces at the start and end."
             checked={trim}
             onChange={setTrim}
           />
           <ToggleRow
             label="Remove blank lines"
-            description="Drops empty lines before comparing."
+            description="Removes empty lines first."
             checked={removeBlank}
             onChange={setRemoveBlank}
           />
           <ToggleRow
-            label="Prefix duplicate counts"
-            description="Adds “3⇥line” in duplicates-only mode."
+            label="Show how often each line repeats"
+            description="Adds “3⇥line” when you show only duplicates."
             checked={showCounts}
             onChange={setShowCounts}
             disabled={mode !== 'duplicates'}
@@ -206,13 +207,12 @@ export default function RemoveDuplicateLines() {
           <StatTile
             label="Repeated values"
             value={formatNumber(result.duplicateGroups, 0)}
-            hint="distinct lines seen more than once"
+            hint="different lines seen more than once"
           />
         </div>
         {result.blanksRemoved > 0 && (
           <p className="text-xs text-muted-foreground">
-            {formatNumber(result.blanksRemoved, 0)} blank line
-            {result.blanksRemoved === 1 ? '' : 's'} removed.
+            {countOf(result.blanksRemoved, 'blank line', 'blank lines')} removed.
           </p>
         )}
 
@@ -223,10 +223,10 @@ export default function RemoveDuplicateLines() {
           rows={12}
           empty={
             text.trim() === ''
-              ? 'Paste a list above to remove its duplicate lines.'
+              ? 'Paste a list above.'
               : mode === 'duplicates'
-                ? 'No line appears more than once with the current comparison settings.'
-                : 'Nothing is left after filtering. Try less strict options.'
+                ? 'No line appears more than once with these options.'
+                : 'No lines are left. Change the options.'
           }
         />
       </ToolPanel>

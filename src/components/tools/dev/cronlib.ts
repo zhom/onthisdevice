@@ -82,7 +82,7 @@ function parseValue(token: string, spec: FieldSpec): number {
   }
   if (!/^\d+$/.test(token)) {
     throw new CronError(
-      `${spec.label}: “${token}” is not a number${spec.names ? ' or a recognised three-letter name' : ''}.`,
+      `${spec.label}: “${token}” is not a number${spec.names ? ' or a three-letter name' : ''}.`,
       spec.label,
     )
   }
@@ -98,11 +98,11 @@ function parseValue(token: string, spec: FieldSpec): number {
 
 function parseField(raw: string, spec: FieldSpec): CronField {
   const trimmed = raw.trim()
-  if (!trimmed) throw new CronError(`${spec.label}: the field is empty.`, spec.label)
+  if (!trimmed) throw new CronError(`${spec.label}: the field is empty. Use * for every value.`, spec.label)
 
   if (/[LW#]/i.test(trimmed)) {
     throw new CronError(
-      `${spec.label}: the Quartz extensions L, W and # are not supported here. Use explicit values, ranges or steps instead.`,
+      `${spec.label}: the Quartz extensions L, W and # are not supported. Use values, ranges or steps.`,
       spec.label,
     )
   }
@@ -336,7 +336,7 @@ export function describeCron(cron: ParsedCron): string {
   if (dayParts.length === 0) {
     days = 'every day'
   } else if (dayParts.length === 2) {
-    days = `${dayParts[0]} or ${dayParts[1]} (classic cron treats a restricted day-of-month and day-of-week as OR, so it runs on either)`
+    days = `${dayParts[0]} or ${dayParts[1]} (cron runs when either day field matches)`
   } else {
     days = dayParts[0]
   }
@@ -366,17 +366,17 @@ export const PRESETS: { label: string; expression: string }[] = [
   { label: 'Weekdays at 09:00', expression: '0 9 * * 1-5' },
   { label: 'Every Sunday at midnight', expression: '0 0 * * 0' },
   { label: 'First day of the month', expression: '0 0 1 * *' },
-  { label: 'Last-ish: 28th of every month', expression: '0 0 28 * *' },
+  { label: '28th of every month', expression: '0 0 28 * *' },
   { label: 'Quarterly (Jan, Apr, Jul, Oct)', expression: '0 0 1 1,4,7,10 *' },
-  { label: 'Once a year on 1 January', expression: '0 0 1 1 *' },
+  { label: 'Once a year on January 1', expression: '0 0 1 1 *' },
   { label: 'Every 30 seconds (6-field)', expression: '*/30 * * * * *' },
 ]
 
 export const FIELD_HELP: { label: string; range: string; note: string }[] = [
-  { label: 'Second', range: '0-59', note: 'Only in 6-field expressions (Quartz, Spring, node-cron)' },
+  { label: 'Second', range: '0-59', note: 'Only in 6-field expressions' },
   { label: 'Minute', range: '0-59', note: '' },
   { label: 'Hour', range: '0-23', note: '24-hour clock, 0 is midnight' },
-  { label: 'Day of month', range: '1-31', note: '? behaves like *' },
-  { label: 'Month', range: '1-12', note: 'JAN-DEC also accepted' },
-  { label: 'Day of week', range: '0-7', note: '0 and 7 are both Sunday; SUN-SAT also accepted' },
+  { label: 'Day of month', range: '1-31', note: '? is the same as *' },
+  { label: 'Month', range: '1-12', note: 'You can use JAN-DEC' },
+  { label: 'Day of week', range: '0-7', note: '0 and 7 are both Sunday. You can use SUN-SAT' },
 ]

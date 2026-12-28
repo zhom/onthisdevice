@@ -3,12 +3,12 @@ import { def } from './types'
 
 const DATA: Section = {
   h: 'The word data',
-  p: ['The words, pronunciations, meanings and quotes are open datasets stored on this site: an English word list ranked by frequency, the CMU Pronouncing Dictionary, Open English WordNet 2023 and two public quote collections. The page downloads them once and searches them on your device, so it also works offline. Sources and licenses are in /licenses/data.txt.'],
+  p: ['The words, pronunciations, meanings and quotes are open datasets stored on this site: an English word list ranked by frequency, the CMU Pronouncing Dictionary, Open English WordNet 2023 and two public quote collections. The page downloads them once, so it also works offline. Sources and licenses are in /licenses/data.txt.'],
 }
 
 const SOLVER: Section = {
   h: 'How words are ranked',
-  p: ['Results come from a list of about 171,000 English words, each with a frequency from a large book corpus. Common words come first, so the answer you need is usually near the top. The list includes some names and rare words; turn off Common words only to see them.'],
+  p: ['Results come from a list of about 171,000 English words, each with a frequency from a large book corpus. Common words come first. The list includes some names and rare words; turn off Common words only to see them.'],
 }
 
 export const WORD_DEFS: Def[] = [
@@ -97,7 +97,7 @@ export const WORD_DEFS: Def[] = [
     family: 'words',
     faqs: [
       { q: 'How accurate is it?', a: 'Words in the pronouncing dictionary (about 135,000) are counted from their sounds, which is exact for the listed pronunciation. Other words are estimated from vowel groups and marked.' },
-      { q: 'Can I check a haiku?', a: 'Yes. Put each line on its own line; the count for each line is in the result, so you can check 5, 7, 5.' },
+      { q: 'Can I check a haiku?', a: 'Yes. Type each line of the poem on its own line and check that the counts are 5, 7, 5.' },
       { q: 'Why do some words count differently in my accent?', a: 'Words such as fire or family are said with one or two syllables by different speakers. The dictionary lists the common US pronunciation.' },
     ],
     related: ['rhyme-finder', 'readability-checker', 'dictionary', 'word-counter'],
@@ -116,7 +116,7 @@ export const WORD_DEFS: Def[] = [
     faqs: [
       { q: 'How do blanks work?', a: 'Each ? stands for any letter, like a blank tile. Two blanks can be any two letters.' },
       { q: 'Does a letter count twice?', a: 'Only if you type it twice. Each letter you type can be used once per word.' },
-      { q: 'How is this different from the anagram solver?', a: 'The unscrambler finds words of any length from the letters; the anagram solver finds words that use all of them.' },
+      { q: 'How is this different from the anagram solver?', a: 'The unscrambler finds words of any length. The anagram solver finds only words that use all the letters.' },
     ],
     related: ['anagram-solver', 'scrabble-word-finder', 'crossword-solver', 'wordle-solver'],
     explainer: [SOLVER, DATA],
@@ -131,7 +131,7 @@ export const WORD_DEFS: Def[] = [
     icon: 'Shuffle',
     family: 'words',
     faqs: [
-      { q: 'What counts as an anagram?', a: 'A word that uses exactly the same letters the same number of times, in another order.' },
+      { q: 'What counts as an anagram?', a: 'A word with the same letters in another order.' },
       { q: 'Does it find phrases?', a: 'No, single words only. Use the word unscrambler to find shorter words that you can combine.' },
       { q: 'Can I use blanks?', a: 'Yes. A ? stands for any letter.' },
     ],
@@ -210,7 +210,7 @@ export const WORD_DEFS: Def[] = [
     slug: 'quote-finder',
     title: 'Quote Finder',
     h1: 'Quote finder',
-    description: 'Search about 26,000 quotes by word, phrase, author or topic, and copy or download the results with attribution. Quotes are searched on your device.',
+    description: 'Search about 26,000 quotes by word, phrase, author or topic, and copy or download the results with the name of the author.',
     keywords: ['famous quotes', 'quotes about', 'quote search', 'quotes by author', 'inspirational quotes'],
     category: 'reference',
     icon: 'Quote',

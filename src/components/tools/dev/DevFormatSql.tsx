@@ -108,9 +108,9 @@ export default function DevFormatSql({ mode = 'format' }: DevFormatSqlProps) {
       return {
         text: '',
         notes: [
-          `This query could not be laid out: ${
+          `This query could not be formatted: ${
             caught instanceof Error ? caught.message : String(caught)
-          }. Your input is unchanged. Copy it back out of the left pane.`,
+          }. Your input did not change.`,
         ],
         chips: [] as { label: string; value: string }[],
       }
@@ -125,7 +125,7 @@ export default function DevFormatSql({ mode = 'format' }: DevFormatSqlProps) {
     try {
       setInput(await readTextFile(file, 8 * 1024 * 1024))
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'That file could not be read as text.')
+      setError(caught instanceof Error ? caught.message : 'This file could not be read as text.')
     }
   }, [])
 
@@ -142,8 +142,8 @@ export default function DevFormatSql({ mode = 'format' }: DevFormatSqlProps) {
         title={action === 'minify' ? 'Minify SQL' : 'Format SQL'}
         description={
           action === 'minify'
-            ? 'Collapse a query onto one line for a config file, an environment variable or a log entry. Only whitespace is removed. No token is changed.'
-            : 'Paste a query and it reformats as you type. Nothing is sent anywhere, so it is safe to paste production SQL with real table and column names.'
+            ? 'Put a query on one line for a config file, an environment variable or a log entry. Only whitespace and, if you choose, comments are removed.'
+            : 'The query is formatted as you type.'
         }
       >
         <div className="flex flex-wrap items-center gap-2">
@@ -346,7 +346,7 @@ export default function DevFormatSql({ mode = 'format' }: DevFormatSqlProps) {
         </div>
       </ToolPanel>
 
-      <DfProofPanel subject="SQL" />
+      <DfProofPanel />
     </div>
   )
 }

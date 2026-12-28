@@ -22,24 +22,24 @@ export const tools: Tool[] = [
     popular: true,
     faqs: [
       {
-        q: 'Do these QR codes ever expire or need a subscription?',
-        a: 'No. The code holds the text you typed directly. There is no redirect service, tracking link or account. The downloaded image does not expire, works offline and does not depend on this site.',
+        q: 'Do these QR codes expire?',
+        a: 'No. The code holds the text you typed, with no redirect service or tracking link in between, so it works as long as your link works.',
       },
       {
-        q: 'How large can a QR code be before it stops scanning?',
-        a: 'A symbol holds up to 4,296 alphanumeric or 2,953 binary characters, but a long payload gives a dense code that cheap cameras read badly. Keep URLs under about 300 characters, and use a link shortener or a landing page for longer content.',
+        q: 'How much text fits in a QR code?',
+        a: 'Up to 4,296 alphanumeric or 2,953 binary characters, but a code with a lot of text is hard to scan. Keep URLs under about 300 characters.',
       },
       {
         q: 'Will adding a logo break the code?',
-        a: 'Not if you stay inside the error-correction budget. Level H can recover about 30% of a damaged symbol, so a logo up to about 28% of the width is usually safe. The tool warns you when the logo is larger than the current level can recover. Always test the printed result with a real phone.',
+        a: 'Not at level H with a logo up to about 28% of the width, because level H can repair about 30% of the code. The tool warns you when the logo is too large. Test the printed code with a phone.',
       },
       {
         q: 'Why does my code stop working when I invert the colors?',
-        a: 'Almost every decoder expects dark modules on a light background. Light-on-dark codes fail on many Android cameras and most dedicated scanners. Keep a contrast ratio of at least 4:1, with the dark color darker than the background. The tool shows the ratio and flags an inversion.',
+        a: 'Most scanners expect dark modules on a light background. Many Android cameras cannot read a light code on a dark background. Keep a contrast ratio of at least 4:1. The tool shows the ratio.',
       },
       {
         q: 'What size should I print it at?',
-        a: 'As a rule, the symbol should be at least a tenth of the scanning distance: 3 cm for a 30 cm read on a business card, 10 cm for a meter, and much larger for posters. Export the SVG for print so the edges stay sharp at any size.',
+        a: 'At least a tenth of the scanning distance: 3 cm for 30 cm, 10 cm for one meter. Export the SVG for print so the edges stay sharp.',
       },
     ],
     related: ['wifi-qr-code-generator', 'vcard-qr-code-generator', 'barcode-generator', 'svg-to-png', 'favicon-generator'],
@@ -65,23 +65,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which phones can join a network from a QR code?',
-        a: 'Every iPhone since iOS 11 and every Android since 10 handles the WIFI: scheme from the built-in camera. Older Androids need a QR app that supports it. Windows and macOS do not join networks from a QR code, so keep the password written down for laptops.',
+        a: 'Every iPhone since iOS 11 and every Android phone since Android 10, with the built-in camera. Older Android phones need a QR app. Windows and macOS cannot join from a QR code.',
       },
       {
         q: 'Is my password safe here?',
-        a: 'Your browser turns the password into the QR image. The password is not sent, and this site has no server that could receive it. But anyone who can photograph the image can join your network, so treat a printed copy like the password itself.',
+        a: 'The password goes only into the QR image. Anyone who can photograph the image can join your network, so treat a printed copy like the password itself.',
       },
       {
         q: 'What is the difference between WPA/WPA2 and WPA3?',
-        a: 'WPA3 uses SAE, a different handshake, and is encoded as T:SAE. WPA and WPA2 are encoded as T:WPA. Most routers that run WPA3 also accept WPA2 clients in a transition mode. In that case, choose WPA/WPA2, because every phone understands it.',
+        a: 'WPA3 is newer and needs its own code type. Most WPA3 routers also accept WPA2 devices. In that case, choose WPA/WPA2, because every phone understands it.',
       },
       {
         q: 'Why does the code fail on a hidden network?',
-        a: 'A hidden network needs the H:true flag, which tells the phone to probe for the SSID. Without it, the phone waits to see the SSID advertised. Turn the hidden switch on only if the router suppresses its SSID. If it is set wrongly, some Android builds refuse to connect.',
+        a: 'The hidden switch must be on, so that the phone searches for the network. Turn it on only if the router hides its name, because some Android phones refuse to connect if it is wrong.',
       },
       {
         q: 'Do special characters in the password work?',
-        a: 'Yes. Backslash, semicolon, comma, colon and double-quote are reserved in the WIFI: format and are escaped automatically. You can check the exact payload in the expandable panel under the code.',
+        a: 'Yes. The characters that the format reserves (backslash, semicolon, comma, colon and double quote) are escaped for you.',
       },
     ],
     related: ['qr-code-generator', 'vcard-qr-code-generator', 'password-generator', 'passphrase-generator', 'barcode-generator'],
@@ -107,19 +107,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which vCard version does this produce?',
-        a: 'vCard 3.0, the version with the widest support across iOS, Android, Outlook and Google Contacts. vCard 4.0 is newer but is still read inconsistently by phone cameras, and the extra features it adds are not useful inside a QR code.',
+        a: 'vCard 3.0, which iOS, Android, Outlook and Google Contacts read. Phone cameras read vCard 4.0 less reliably.',
       },
       {
         q: 'Why is my QR code so dense?',
-        a: 'A vCard carries far more text than a URL, and every field you fill in adds to it. Drop the address and the note first, use one phone number instead of three, and keep the correction level at L or M. A smaller, cleaner symbol scans better than a dense one with high correction.',
+        a: 'Every field you fill in adds to the code. Leave out the address and the note, use one phone number, and keep the correction level at L or M.',
       },
       {
         q: 'Should I use a vCard code or a link to a contact page?',
-        a: 'A vCard works offline and saves the contact in one tap. Use it on a printed business card or a conference badge. A link is better if the details change often, because you can update the page without reprinting anything.',
+        a: 'A vCard works offline and saves the contact in one tap, so it is good for a printed card. A link is better if the details change often.',
       },
       {
         q: 'What happens to accented characters and emoji?',
-        a: 'They are encoded as UTF-8 inside the QR code and show correctly on modern phones. Some very old contact apps show them wrongly. Before a print run, scan the code with an iPhone and an Android phone.',
+        a: 'Modern phones show them correctly. Some very old contact apps do not, so test before a print run.',
       },
     ],
     related: ['qr-code-generator', 'wifi-qr-code-generator', 'barcode-generator', 'signature-generator', 'meta-tag-generator'],
@@ -145,24 +145,24 @@ export const tools: Tool[] = [
     icon: 'Barcode',
     faqs: [
       {
-        q: 'Which symbology should I use?',
-        a: 'Code 128 for anything internal: it takes all of ASCII and gives the shortest symbol. EAN-13 or UPC-A only if you have a real GS1 company prefix, because retail scanners look the number up in a global database. ITF-14 for outer cases, Codabar for blood banks and libraries, Pharmacode for medicine cartons.',
+        q: 'Which barcode type should I use?',
+        a: 'Code 128 for anything internal. EAN-13 or UPC-A if you have a GS1 company prefix for retail. ITF-14 is for outer cases, Codabar for blood banks and libraries, and Pharmacode for medicine cartons.',
       },
       {
         q: 'Does it calculate check digits?',
-        a: 'Yes. Enter 12 digits for EAN-13, 11 for UPC-A, 7 for EAN-8 or 13 for ITF-14 and the modulo-10 check digit is appended for you. If you paste the full number instead, the tool verifies the check digit and tells you the correct one when it is wrong.',
+        a: 'Yes. Enter 12 digits for EAN-13, 11 for UPC-A, 7 for EAN-8 or 13 for ITF-14. If you paste the full number, the tool verifies the check digit and shows the correct one when it is wrong.',
       },
       {
         q: 'Can I sell products with a barcode I made here?',
-        a: 'You can print any symbology here, but a retail EAN or UPC number must be issued to you by GS1. Inventing one risks colliding with another company’s product, and most retailers verify the prefix before they will stock an item.',
+        a: 'Only with a number that GS1 issued to you. An invented EAN or UPC number can belong to another company, and most retailers check it.',
       },
       {
         q: 'What resolution do I need for printing?',
-        a: 'Narrow bars must survive the printer and the scanner. For retail, the narrowest bar should be at least 0.264 mm, which means exporting the SVG or using the 4× PNG at 300 dpi or more. Never scale a small PNG up in a layout program. The bar edges blur and the scan fails.',
+        a: 'For retail, the narrowest bar must be at least 0.264 mm. Use the SVG, or the 4× PNG at 300 dpi or more. Do not scale up a small PNG, because its bar edges blur.',
       },
       {
         q: 'Why will my red barcode not scan?',
-        a: 'Laser scanners read in red light, so red, orange and pink bars look the same as a white background to them. Keep the bars black or a very dark blue-black, and never print light bars on a dark background.',
+        a: 'Laser scanners read in red light, so red, orange and pink bars look white to them. Use black or very dark blue bars on a light background.',
       },
     ],
     related: ['qr-code-generator', 'vcard-qr-code-generator', 'wifi-qr-code-generator', 'placeholder-image-generator', 'number-base-converter'],
@@ -189,23 +189,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What size should my source image be?',
-        a: 'Square and at least 512 × 512 pixels, or an SVG. The tool scales every size down from a 1024 px master with stepped halving, which keeps small sizes sharp. A 64 px source scaled up to 512 cannot get new detail and always looks soft.',
+        a: 'Square and at least 512 × 512 pixels, or an SVG. A small image that is scaled up looks soft.',
       },
       {
-        q: 'Do I still need favicon.ico in 2026?',
-        a: 'Yes, as a fallback. Browsers request /favicon.ico by default when no link tag matches, and a few feed readers, RSS clients and corporate proxies still expect it. It costs a couple of kilobytes, so include it.',
+        q: 'Do I still need favicon.ico?',
+        a: 'Yes, as a fallback. Browsers request /favicon.ico when no link tag matches, and some feed readers still use it.',
       },
       {
-        q: 'How is the .ico file built?',
-        a: 'The ICO container is a small header, one 16-byte directory entry per image, then the image payloads. This tool writes complete PNG files as those payloads at 16, 32 and 48 pixels. This is the PNG-in-ICO form that every browser and every supported Windows version reads.',
+        q: 'What is in the .ico file?',
+        a: 'PNG images at 16, 32 and 48 pixels. Every browser and every supported Windows version reads this form.',
       },
       {
         q: 'Why does my icon look wrong on an iPhone home screen?',
-        a: 'iOS ignores transparency in the apple-touch-icon and fills it with black, then applies its own rounded mask. Turn the background option on and give the icon a solid color, and leave the corner radius at zero so iOS can apply its own shape.',
+        a: 'iOS shows transparency as black and rounds the corners itself. Turn on the background option, choose a solid color and leave the corner radius at zero.',
       },
       {
         q: 'Where do the files go?',
-        a: 'All of them belong in the root of your site, next to index.html, and then the HTML snippet goes in the head of every page. If you serve them from a sub-folder, change the leading slash in each path to match.',
+        a: 'Put them in the root of your site, next to index.html, and the HTML snippet in the head of every page. If you use a subfolder, change the paths.',
       },
     ],
     related: ['png-to-jpg', 'resize-image', 'svg-to-png', 'placeholder-image-generator', 'meta-tag-generator'],
@@ -231,19 +231,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Why not use an online placeholder service?',
-        a: 'Each image from such a service is an external HTTP request. It slows your prototype, shows the page you are building to a third party, and breaks when the service has an outage or rate-limits you. A local file or a data URI has none of those problems.',
+        a: 'Each image from such a service is a request to another server. It slows your page, shows that server which page you are building, and breaks when the service is down.',
       },
       {
-        q: 'When should I use SVG instead of PNG?',
-        a: 'For a placeholder, in most cases. The SVG output is a few hundred bytes, stays sharp at any zoom level, and makes a tiny data URI. Use PNG or WebP when the destination is an email template, a design tool, or anything that will not render SVG.',
+        q: 'When should I use SVG and not PNG?',
+        a: 'For most placeholders. The SVG is a few hundred bytes and sharp at any size. Use PNG or WebP for email templates and tools that do not show SVG.',
       },
       {
         q: 'What size should a social share image be?',
-        a: '1200 × 630 is the safe default: Facebook, LinkedIn and Slack all crop to roughly 1.91:1, and Twitter’s summary_large_image uses the same proportions. The presets above cover that plus the common ad and thumbnail sizes.',
+        a: '1200 × 630 pixels. Facebook, LinkedIn, Slack and X all show about this 1.91:1 shape. The presets also have common ad and thumbnail sizes.',
       },
       {
         q: 'Is a data URI a good idea in production?',
-        a: 'Only for very small images. A data URI is about a third larger than the file it carries, cannot be cached separately from the document, and blocks the HTML parser while it is read. Under a few kilobytes it saves a round trip; above roughly 30 KB it costs more than it saves.',
+        a: 'Only for very small images. A data URI is about a third larger than the file and cannot be cached separately. Above about 30 KB, link to a file.',
       },
     ],
     related: ['favicon-generator', 'resize-image', 'image-converter', 'css-gradient-generator', 'meta-tag-generator'],
@@ -269,23 +269,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which way does a CSS gradient angle point?',
-        a: 'In the standard syntax, 0deg points to the top of the box and the angle increases clockwise, so 90deg runs left to right and 180deg runs top to bottom. The old -webkit- syntax measured from the east and went anti-clockwise, which is why the prefixed line this tool emits uses a different number.',
+        a: '0deg points to the top of the box and the angle increases clockwise, so 90deg runs left to right and 180deg runs top to bottom. The old -webkit- syntax counts in another way, so the prefixed line has a different number.',
       },
       {
         q: 'Do I still need the -webkit- prefix?',
-        a: 'No current browser needs it. Unprefixed gradients have worked since 2013. The prefixed line is a harmless fallback for old Android WebViews and legacy email clients, and the flat color on the first line covers anything that cannot paint a gradient.',
+        a: 'No current browser needs it. The prefixed line is a fallback for old Android WebViews, and the flat color on the first line is for anything that cannot show a gradient.',
       },
       {
-        q: 'Why does my gradient look muddy in the middle?',
-        a: 'sRGB interpolation passes through a gray mid-point between complementary hues. Move the two colors closer on the hue wheel, add a mid stop in a color you like, or use an OKLCH interpolation hint in browsers that support it.',
+        q: 'Why is my gradient gray in the middle?',
+        a: 'In sRGB, the path between two opposite hues passes through gray. Choose hues that are closer, add a middle stop, or use OKLCH interpolation.',
       },
       {
         q: 'How do I use this in Tailwind?',
-        a: 'Paste the arbitrary value shown under the CSS. Tailwind accepts a full gradient inside bg-[...] if spaces are written as underscores. For a gradient used more than twice, define it as a CSS custom property and reference that.',
+        a: 'Paste the value shown under the CSS. Tailwind accepts a full gradient inside bg-[...] if spaces are written as underscores.',
       },
       {
         q: 'What is a conic gradient for?',
-        a: 'A conic gradient sweeps color around a center point. It is the simplest way to draw pie charts, progress rings, color wheels and the “sheen” effect on a card border.',
+        a: 'For pie charts, progress rings and color wheels. It sweeps the color around a center point.',
       },
     ],
     related: ['box-shadow-generator', 'color-palette-generator', 'color-converter', 'placeholder-image-generator', 'meta-tag-generator'],
@@ -310,24 +310,24 @@ export const tools: Tool[] = [
     icon: 'Layers',
     faqs: [
       {
-        q: 'Why do professional shadows use more than one layer?',
-        a: 'Real light makes a tight contact shadow under an object and a wide, faint ambient shadow around it. One layer can only be one of those, so a single-layer shadow looks like a gray smudge. Most design systems, including Material, Tailwind and Apple’s, stack at least two.',
+        q: 'Why use more than one shadow layer?',
+        a: 'A real object has a small dark shadow directly below it and a wide, faint one around it. One layer can show only one of these. Material and Tailwind also use at least two.',
       },
       {
         q: 'What does spread do?',
-        a: 'It grows or shrinks the shadow shape before the blur is applied. A negative spread pulls the shadow in so it shows only at the bottom. Tailwind’s md and lg shadows use this.',
+        a: 'It makes the shadow larger or smaller before the blur. With a negative spread, the shadow shows only at the bottom, as in Tailwind’s md and lg shadows.',
       },
       {
         q: 'Should the shadow be black?',
-        a: 'Rarely. Pure black at low opacity makes everything under it look gray and flat. Use a very dark, desaturated version of the background hue, such as a dark navy on a blue-gray page. The shadow then reads as depth instead of dirt.',
+        a: 'Usually not, because black at low opacity makes the background look gray. Use a very dark version of the background color, such as dark navy on a blue-gray page.',
       },
       {
-        q: 'Is box-shadow expensive to render?',
-        a: 'A static shadow is cheap. Animating one is not, because the browser repaints the blur on every frame. If you need a shadow to grow on hover, animate the opacity of a second pseudo-element that already carries the larger shadow instead.',
+        q: 'Is box-shadow slow?',
+        a: 'Not when it is static. An animated shadow is repainted on every frame. For a hover effect, animate the opacity of a pseudo-element that already has the larger shadow.',
       },
       {
         q: 'What is the difference between box-shadow and drop-shadow?',
-        a: 'box-shadow always follows the border box, so a transparent PNG gets a rectangular shadow. The filter: drop-shadow() function follows the alpha channel. Use it for logos, icons and irregular shapes.',
+        a: 'box-shadow follows the box, so a transparent PNG gets a rectangular shadow. filter: drop-shadow() follows the visible shape, which is better for logos and icons.',
       },
     ],
     related: ['css-gradient-generator', 'color-palette-generator', 'color-converter', 'placeholder-image-generator', 'meta-tag-generator'],
@@ -355,23 +355,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which harmony should I start from?',
-        a: 'Analogous or monochromatic for a calm result that is hard to get wrong. Complementary when one color must stand out against another, as with a call-to-action. Triadic and tetradic suit a mood board but are hard to control in a real interface. Mute all but one of the hues.',
+        a: 'Analogous or monochromatic for a calm result. Complementary when one color must stand out, such as a button. Triadic and tetradic are harder to use: mute all but one of the hues.',
       },
       {
         q: 'What does the contrast table measure?',
-        a: 'The WCAG 2.1 relative luminance ratio between two colors, from 1:1 to 21:1. Body text needs 4.5:1, text above 24 px or bold above 19 px needs 3:1, and interface components such as focus rings and icons need 3:1 against their surroundings.',
+        a: 'The WCAG 2.1 contrast ratio between two colors, from 1:1 to 21:1. Body text needs 4.5:1. Text above 24 px, or bold above 19 px, needs 3:1, and so do icons and focus rings.',
       },
       {
         q: 'Why does the palette change when I press regenerate?',
-        a: 'Unlocked swatches are calculated again from the harmony formula with a new random base hue and a small random variation. Lock the swatches you want to keep. A locked color does not change, so you can fix a brand color and shuffle everything around it.',
+        a: 'Unlocked swatches get a new random base hue and a small random variation. Lock the swatches you want to keep.',
       },
       {
         q: 'How is the shade scale calculated?',
-        a: 'Each step keeps the hue and saturation and moves to a fixed lightness, from 96% for step 50 down to 15% for step 900. Tailwind and most design systems use the same approach. The steps stay recognisably the same color and land at predictable contrast levels.',
+        a: 'Each step keeps the hue and saturation and moves to a fixed lightness, from 96% for step 50 down to 15% for step 900.',
       },
       {
-        q: 'Can I export straight into my project?',
-        a: 'Yes. The export tab gives CSS custom properties, a Tailwind color object for both v3 config and v4 @theme, and JSON with the hex, RGB, HSL and contrast values for every swatch.',
+        q: 'Which export formats are there?',
+        a: 'CSS custom properties, a Tailwind color object for v3 and v4, and JSON with the hex, RGB, HSL and contrast values.',
       },
     ],
     related: ['color-converter', 'css-gradient-generator', 'box-shadow-generator', 'placeholder-image-generator', 'favicon-generator'],
@@ -398,23 +398,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How long should a title and description be?',
-        a: 'Google truncates by pixel width: about 600 px for a desktop title and 920 px across two snippet lines. For average text, that is near 60 and 155 characters. A title with many capitals or wide letters is cut sooner, so this tool measures the real rendered width.',
+        a: 'About 600 px for a desktop title and 920 px for a description, which is near 60 and 155 characters. Google cuts by width, so this tool measures the width of your text.',
       },
       {
         q: 'Does Google use my meta description as the snippet?',
-        a: 'Only about two-thirds of the time. When the query matches text elsewhere on the page better, Google rewrites the snippet from that text. A good description still matters because it controls the snippet for brand and exact-match queries, which convert best.',
+        a: 'Not always. Google shows other text from the page when it matches the search better.',
       },
       {
         q: 'Do I need both Open Graph and Twitter tags?',
-        a: 'Open Graph is read by Facebook, LinkedIn, Slack, Discord, WhatsApp and, as a fallback, by X. You only need the twitter: tags when the card should differ from the Open Graph version, or when you want the large-image layout and the site or creator attribution.',
+        a: 'Open Graph is enough for Facebook, LinkedIn, Slack, Discord and WhatsApp, and X falls back to it. Add the twitter: tags for the large-image layout or for the site and creator names.',
       },
       {
         q: 'What size should the share image be?',
-        a: '1200 × 630 pixels, under 5 MB, served over HTTPS from an absolute URL. Relative paths are ignored by most crawlers. Add og:image:alt as well. Several platforms show it, and it is the only accessible description a shared card gets.',
+        a: '1200 × 630 pixels, under 5 MB, at an absolute HTTPS URL. Add og:image:alt for screen readers.',
       },
       {
         q: 'Are meta keywords worth adding?',
-        a: 'No. Google has ignored the keywords tag since 2009 and Bing treats it as a spam signal. This generator leaves it out.',
+        a: 'No. Google has ignored the keywords tag since 2009, so this generator leaves it out.',
       },
     ],
     related: ['favicon-generator', 'placeholder-image-generator', 'slug-generator', 'html-entity-encoder', 'color-palette-generator'],
@@ -440,23 +440,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is a signature drawn here legally binding?',
-        a: 'An image of a signature is not, by itself, a legally binding e-signature. Under eIDAS in the EU and the ESIGN Act in the US what matters is intent, consent and an audit trail linking the signature to the signer. For informal documents, an image is normally accepted. For important contracts, use a service that records that evidence.',
+        a: 'An image of a signature is not, by itself, a legally binding e-signature. Under eIDAS in the EU and the ESIGN Act in the US, what matters is intent, consent and an audit trail. For informal documents an image is normally accepted. For important contracts, use a service that records that evidence.',
       },
       {
-        q: 'Where does my signature go?',
-        a: 'Nowhere. The strokes are coordinates in this browser tab, and the tab draws them into the file you download. There is no upload, server or storage. When you close the tab, the signature is gone.',
+        q: 'Is my signature stored?',
+        a: 'No. The strokes exist only in this tab, and they are gone when you close it.',
       },
       {
-        q: 'PNG or SVG?',
-        a: 'SVG keeps the signature as vector paths, so it stays sharp at any size and is only a few kilobytes. Use it on a web page or in an email footer. Use the transparent PNG for PDF form fields, Word documents and anything that does not accept SVG.',
+        q: 'Should I use PNG or SVG?',
+        a: 'Use the PNG for PDF forms, Word documents and email. Use the SVG on a web page, where it stays sharp at any size.',
       },
       {
         q: 'Why does the stroke get thinner when I move quickly?',
-        a: 'Real ink thins as the pen speeds up, so the tool varies the width with drawing speed. With a stylus that reports pressure, the width also follows the pressure. Turn the option off in the pen panel for a uniform line.',
+        a: 'Real ink does the same, so the tool changes the width with the drawing speed. With a stylus that reports pressure, the width follows the pressure. You can turn this off in the pen panel.',
       },
       {
         q: 'How do I add this to a PDF?',
-        a: 'Download the transparent PNG, then place it as an image in a PDF editor over the signature line. Trimming is on by default, so the file has no wide empty margin when you position it.',
+        a: 'Download the transparent PNG and place it over the signature line with the Sign PDF tool or another PDF editor.',
       },
     ],
     related: ['vcard-qr-code-generator', 'watermark-pdf', 'merge-pdf', 'png-to-jpg', 'favicon-generator'],
@@ -484,23 +484,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is this really random?',
-        a: 'It draws from crypto.getRandomValues, the browser’s cryptographically secure generator, which is seeded from operating-system entropy. Encryption keys use the same source. Math.random() is a fast pseudo-random algorithm with a predictable internal state, and is much weaker.',
+        a: 'The numbers come from crypto.getRandomValues, the secure generator that browsers use for encryption keys. Unlike Math.random(), its output cannot be predicted.',
       },
       {
-        q: 'Why does the range matter for fairness?',
-        a: 'Mapping a 32-bit random value onto a range with the modulo operator makes low values slightly more likely whenever the range does not divide evenly. This tool rejects and redraws the values in that unbalanced tail, so every number in your range is exactly as likely as every other.',
+        q: 'Is every number equally likely?',
+        a: 'Yes. The tool discards and redraws random values that would make some numbers more likely than others.',
       },
       {
         q: 'What does “no repeats” do?',
-        a: 'It draws without replacement, like pulling raffle tickets out of a hat. With repeats allowed, every draw is independent, which is correct for dice, simulations and anything statistical.',
+        a: 'Each number can come up only once, like raffle tickets drawn from a hat. With repeats allowed, every draw is independent, as with dice.',
       },
       {
         q: 'Can I use this for a prize draw?',
-        a: 'Yes. For a draw with legal weight, record the range, the count and the winning numbers, and make a screen recording of the draw. Disputes are rarely about the generator itself.',
+        a: 'Yes. Record the range, the count and the winning numbers, and make a screen recording of the draw. Check the rules that apply to prize draws in your country.',
       },
       {
-        q: 'Do the numbers get sent anywhere?',
-        a: 'No. Generation happens in this tab, there is no server call, and nothing is logged. That also means the results cannot be recovered once you leave the page, so download or copy anything you need to keep.',
+        q: 'Can I get the numbers back later?',
+        a: 'No. The page does not save them, so copy or download what you need to keep.',
       },
     ],
     related: ['dice-roller', 'coin-flip', 'random-picker', 'password-generator', 'uuid-generator'],

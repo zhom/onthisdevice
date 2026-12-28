@@ -51,27 +51,27 @@ function humaniseXmlError(raw: string): string {
   const table: [RegExp, string][] = [
     [
       /mismatched tag|tag mismatch|Opening and ending tag mismatch/i,
-      'A closing tag does not match the tag that was opened. XML is case-sensitive: <Item> must close with </Item>, not </item>.',
+      'A closing tag does not match its opening tag. XML is case-sensitive: <Item> must close with </Item>.',
     ],
     [
       /unclosed token|Premature end of data|no element found|Extra content at the end/i,
-      'The document ends before every element is closed. Check for a missing closing tag near the end of the file.',
+      'The document ends before every element is closed. Look for a missing closing tag near the end.',
     ],
     [
       /Entity ['"]?(\w+)['"]? not defined|undefined entity/i,
-      'An HTML entity was used that XML does not define. XML only predefines &amp; &lt; &gt; &quot; and &apos;. Write &#160; instead of &nbsp;.',
+      'This entity is not defined in XML. XML has only &amp; &lt; &gt; &quot; and &apos;. Write &#160; for &nbsp;.',
     ],
     [
       /not well-formed|Invalid character|invalid token/i,
-      'There is a character here that cannot appear in XML at this position. A bare & must be written &amp;, and a bare < must be written &lt;.',
+      'This character is not allowed here. Write & as &amp; and < as &lt;.',
     ],
     [
       /junk after document element|Extra content at the end of the document/i,
-      'There is content after the root element closes. An XML document may have exactly one root element.',
+      'There is content after the root element closes. An XML document can have only one root element.',
     ],
     [
       /xml declaration|XML declaration allowed only/i,
-      'The <?xml …?> declaration must be the first thing in the file, with no blank line, BOM or comment before it.',
+      'The <?xml …?> declaration must come first, with no blank line, BOM or comment before it.',
     ],
     [
       /attribute .* redefined|Attribute .* is duplicated|duplicate attribute/i,
@@ -79,11 +79,11 @@ function humaniseXmlError(raw: string): string {
     ],
     [
       /prefix .* not bound|Namespace prefix .* is not defined|unbound prefix/i,
-      'A namespace prefix is used without being declared. Add the matching xmlns:prefix="…" declaration.',
+      'A namespace prefix is not declared. Add the matching xmlns:prefix="…" declaration.',
     ],
     [
       /AttValue|expected .?>|Specification mandate value for attribute/i,
-      'An attribute is missing its quoted value. XML requires every attribute to be written name="value", even boolean-looking ones.',
+      'An attribute has no quoted value. Write every attribute as name="value".',
     ],
   ]
   for (const [pattern, explanation] of table) {
@@ -106,7 +106,7 @@ export function parseXml(text: string): XmlParseResult {
   const doc = new DOMParser().parseFromString(text, 'application/xml')
   const failure = doc.getElementsByTagName('parsererror')[0]
   if (failure) {
-    const raw = failure.textContent ?? 'Unknown XML parse error.'
+    const raw = failure.textContent ?? 'The XML could not be read.'
     return { ok: false, message: humaniseXmlError(raw), ...extractPosition(raw), raw }
   }
   if (!doc.documentElement) {
@@ -328,7 +328,7 @@ export function formatXml(text: string, options: XmlFormatOptions): XmlFormatRes
 
   if (mixedContentSeen) {
     notes.push(
-      'Some elements contain text and child elements together (mixed content). Their inner whitespace is significant, so those lines are left exactly as written rather than re-indented.',
+      'Some elements contain text and child elements together. Their whitespace has a meaning, so these lines stay as written.',
     )
   }
 

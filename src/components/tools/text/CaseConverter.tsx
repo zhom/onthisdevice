@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useState } from 'react'
 import { Check, Copy, CornerDownLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -52,13 +53,13 @@ const CASES: CaseDef[] = [
   {
     id: 'capitalized',
     label: 'Capitalized Each Word',
-    description: 'Every word capitalized, with no small-word exceptions.',
+    description: 'Every word starts with a capital, also short ones.',
     transform: (line) => line.toLowerCase().replace(/(^|[\s"'([{])(\p{L})/gu, (_m, pre: string, c: string) => pre + c.toUpperCase()),
   },
   {
     id: 'sentence',
     label: 'Sentence case',
-    description: 'First letter of each sentence capitalized, the rest lowercase.',
+    description: 'Each sentence starts with a capital, the rest is lowercase.',
     transform: (line) => toSentenceCase(line),
   },
   {
@@ -106,7 +107,7 @@ const CASES: CaseDef[] = [
   {
     id: 'inverse',
     label: 'iNVERSE cASE',
-    description: 'Swaps the case of every letter. Fixes text typed with Caps Lock on by mistake.',
+    description: 'Swaps the case of every letter. Fixes text typed with Caps Lock on.',
     transform: (line) => toInverseCase(line),
   },
 ]
@@ -222,7 +223,7 @@ export default function CaseConverter() {
           onChange={setText}
           rows={8}
           sample={SAMPLE}
-          hint="Each line is converted on its own, so a list of headings or variable names all convert at once."
+          hint="Each line is converted separately."
         />
         <CountBar
           items={[
@@ -235,7 +236,7 @@ export default function CaseConverter() {
 
       <ToolPanel
         title="Pick a case"
-        description="Previews use the first line of your text. Copy any style directly, or select it to see the full conversion."
+        description="The previews show your first line. Copy a style, or select it to see the full text."
       >
         <div className="grid gap-2 sm:grid-cols-2">
           {CASES.map((caseDef) => {
@@ -276,8 +277,7 @@ export default function CaseConverter() {
           })}
         </div>
         <p className="text-xs text-muted-foreground text-pretty">
-          Title Case keeps articles, conjunctions and short prepositions lowercase unless they
-          start or end the line, and leaves existing acronyms such as NASA or API untouched.
+          Title Case keeps articles, conjunctions and short prepositions lowercase unless they start or end the line. Acronyms such as NASA or API do not change.
         </p>
       </ToolPanel>
 
@@ -288,7 +288,7 @@ export default function CaseConverter() {
           value={output}
           filename={`text-${active.id}-case.txt`}
           rows={10}
-          empty="Enter some text above and pick a case to see the converted result."
+          empty="Enter some text above and pick a case."
           actions={
             <Button
               type="button"
@@ -304,8 +304,7 @@ export default function CaseConverter() {
           }
         >
           <p className="text-xs text-muted-foreground">
-            {formatNumber(output.length, 0)} characters ·{' '}
-            {active.description}
+            {countOf(output.length, 'character', 'characters')} ·{' '} {active.description}
           </p>
         </OutputBox>
       </ToolPanel>

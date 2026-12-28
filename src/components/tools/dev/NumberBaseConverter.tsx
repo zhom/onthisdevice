@@ -44,11 +44,11 @@ function parseInBase(raw: string, base: number): ParsedNumber {
   else if (base === 2 && lower.startsWith('0b')) text = text.slice(2)
   else if (base === 8 && lower.startsWith('0o')) text = text.slice(2)
 
-  if (!text) throw new BaseError('There are no digits after the sign or prefix.')
+  if (!text) throw new BaseError('There are no digits after the sign or prefix. Add the number.')
 
   const [intText, fracText = ''] = text.split('.')
   if (text.split('.').length > 2) {
-    throw new BaseError('A number can only contain one decimal point.')
+    throw new BaseError('A number can have only one decimal point.')
   }
 
   const check = (part: string, offset: number) => {
@@ -146,9 +146,9 @@ const OPERATIONS: { value: Operation; label: string; symbol: string; description
   { value: 'or', label: 'OR', symbol: 'A | B', description: 'A bit is 1 when it is 1 in either operand' },
   { value: 'xor', label: 'XOR', symbol: 'A ^ B', description: 'A bit is 1 when the two operands differ' },
   { value: 'not', label: 'NOT', symbol: '~A', description: 'Every bit is flipped, within the chosen width' },
-  { value: 'shl', label: 'Shift left', symbol: 'A << n', description: 'Bits move left; the low bits fill with zeros' },
-  { value: 'shr', label: 'Arithmetic shift right', symbol: 'A >> n', description: 'Bits move right; the sign bit is copied in' },
-  { value: 'ushr', label: 'Logical shift right', symbol: 'A >>> n', description: 'Bits move right; zeros fill from the left' },
+  { value: 'shl', label: 'Shift left', symbol: 'A << n', description: 'Bits move left. Zeros fill from the right' },
+  { value: 'shr', label: 'Arithmetic shift right', symbol: 'A >> n', description: 'Bits move right. Copies of the sign bit fill from the left' },
+  { value: 'ushr', label: 'Logical shift right', symbol: 'A >>> n', description: 'Bits move right. Zeros fill from the left' },
 ]
 
 const COMMON_BASES = [2, 8, 10, 16, 36]
@@ -254,13 +254,13 @@ export default function NumberBaseConverter() {
     <div className="flex flex-col gap-4">
       <ToolPanel
         title="Number to convert"
-        description="Conversion uses BigInt, so 64-bit ids and 256-bit hashes convert exactly, with no floating-point rounding."
+        description="64-bit IDs and 256-bit hashes convert without rounding."
       >
         <div className="grid gap-4 sm:grid-cols-[1fr_10rem]">
           <Field
             label="Value"
             htmlFor="base-value"
-            hint="Underscores, spaces and the 0x / 0b / 0o prefixes are ignored. A decimal point is allowed."
+            hint="Underscores, spaces and the prefixes 0x, 0b and 0o are ignored. You can use a decimal point."
           >
             <Input
               id="base-value"
@@ -291,7 +291,7 @@ export default function NumberBaseConverter() {
           </Field>
         </div>
 
-        {parsed.error ? <ErrorNote title="Cannot read that number" message={parsed.error} /> : null}
+        {parsed.error ? <ErrorNote title="Cannot read this number" message={parsed.error} /> : null}
 
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
@@ -380,7 +380,7 @@ export default function NumberBaseConverter() {
       {machine ? (
         <ToolPanel
           title="Machine representation"
-          description="How the integer part is stored in a fixed-width register, including the two's-complement signed reading."
+          description="The integer part in a fixed-width register, unsigned and signed (two's complement)."
         >
           <Segmented
             label="Register width"
@@ -393,8 +393,7 @@ export default function NumberBaseConverter() {
             <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span className="min-w-0">
-                Overflow: this value does not fit in {width} bits. The figures below show the wrapped result, exactly
-                as the hardware would store it.
+                This value does not fit in {width} bits. The figures below show the part that a register of this width keeps.
               </span>
             </p>
           ) : null}
@@ -426,8 +425,8 @@ export default function NumberBaseConverter() {
                   <TableCell className="font-medium">Sign bit</TableCell>
                   <TableCell className="text-sm">
                     {machine.binary[0] === '1'
-                      ? '1 (negative when read as a signed integer)'
-                      : '0 (positive when read as a signed integer)'}
+                      ? '1 (negative if signed)'
+                      : '0 (positive if signed)'}
                   </TableCell>
                 </TableRow>
               </TableBody>
@@ -439,7 +438,7 @@ export default function NumberBaseConverter() {
       {bitwise ? (
         <ToolPanel
           title="Bitwise calculator"
-          description="Operations are evaluated at the register width chosen above, then shown in every base."
+          description="The operations use the register width above."
         >
           <div className="grid gap-4 sm:grid-cols-3">
             <Field label="Operation" htmlFor="bitwise-op">
@@ -529,7 +528,7 @@ export default function NumberBaseConverter() {
       ) : (
         <p className="flex items-center gap-2 rounded-lg bg-muted p-6 text-sm text-muted-foreground">
           <Binary className="size-4 shrink-0" aria-hidden="true" />
-          Enter a valid number above to unlock the machine and bitwise views.
+          Enter a valid number above to see its machine representation and the bitwise calculator.
         </p>
       )}
     </div>

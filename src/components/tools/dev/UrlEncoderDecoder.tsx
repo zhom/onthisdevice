@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useState } from 'react'
 import { ArrowLeftRight, Link2, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -57,7 +58,7 @@ export function percentDecode(input: string, plusAsSpace: boolean): string {
       const hex = input.slice(i + 1, i + 3)
       if (!/^[0-9a-fA-F]{2}$/.test(hex)) {
         throw new Error(
-          `Broken escape at position ${i + 1}: “%” must be followed by two hexadecimal digits, but the input has “${input.slice(i, i + 3)}”. A literal percent sign has to be written as %25.`,
+          `Broken escape at position ${i + 1}: “%” needs two hexadecimal digits after it, but the input has “${input.slice(i, i + 3)}”. Write a percent sign as %25.`,
         )
       }
       bytes.push(Number.parseInt(hex, 16))
@@ -75,7 +76,7 @@ export function percentDecode(input: string, plusAsSpace: boolean): string {
     return utf8Decode(new Uint8Array(bytes))
   } catch {
     throw new Error(
-      'The escaped bytes are not valid UTF-8. A multi-byte sequence is probably truncated. Check that every %XX of a character is present.',
+      'The escaped bytes are not valid UTF-8. A character is probably cut off. Check that every %XX is there.',
     )
   }
 }
@@ -221,7 +222,7 @@ export default function UrlEncoderDecoder() {
       <TabsContent value="convert" className="mt-4 flex flex-col gap-4">
         <ToolPanel
           title="Percent encoding"
-          description="Pick the function that matches where the value is going: a whole URL, a single query value, or a form body."
+          description="Choose the rule for a whole URL, one query value or a form body."
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Segmented
@@ -263,15 +264,14 @@ export default function UrlEncoderDecoder() {
               <>
                 Using <code className="font-mono">{MODE_LABEL[mode]}</code>.{' '}
                 {mode === 'uri'
-                  ? 'Reserved characters that give a URL its structure (: / ? # [ ] @ ! $ & ’ ( ) * + , ; =) are left alone.'
+                  ? 'Characters that give a URL its structure (: / ? # [ ] @ ! $ & ’ ( ) * + , ; =) stay as they are.'
                   : mode === 'form'
-                    ? 'Spaces become +, and ! ’ ( ) * are escaped as well, matching how browsers submit forms.'
-                    : 'Everything except A-Z a-z 0-9 - _ . ! ~ * ’ ( ) is escaped, which is what a single query value needs.'}
+                    ? 'Spaces become +, and ! ’ ( ) * are escaped too, as in browser forms.'
+                    : 'Everything except A-Z a-z 0-9 - _ . ! ~ * ’ ( ) is escaped. Use it for one query value.'}
               </>
             ) : (
               <>
-                Decoding {mode === 'form' ? 'treats + as a space' : 'leaves + untouched'}. Switch to
-                “Form (+)” if the value came from a submitted form.
+                Decoding {mode === 'form' ? 'treats + as a space' : 'does not change +'}. Choose “Form (+)” if the value comes from a form.
               </>
             )}
           </p>
@@ -288,7 +288,7 @@ export default function UrlEncoderDecoder() {
                   ? 'https://example.com/search?q=café crème'
                   : 'https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dcaf%C3%A9'
               }
-              footer={`${formatNumber(text.length, 0)} characters`}
+              footer={`${countOf(text.length, 'character', 'characters')}`}
             />
             <CodePane
               label={direction === 'encode' ? 'Encoded' : 'Decoded'}
@@ -297,7 +297,7 @@ export default function UrlEncoderDecoder() {
               rows={8}
               footer={
                 converted.output
-                  ? `${formatNumber(converted.output.length, 0)} characters · ${formatNumber(escapedCount, 0)} escape sequences`
+                  ? `${countOf(converted.output.length, 'character', 'characters')} · ${countOf(escapedCount, 'escape sequence', 'escape sequences')}`
                   : undefined
               }
             />
@@ -323,7 +323,7 @@ export default function UrlEncoderDecoder() {
       <TabsContent value="query" className="mt-4 flex flex-col gap-4">
         <ToolPanel
           title="Query string parser and builder"
-          description="Paste a URL or a bare query string. Every parameter becomes an editable row; the URL below rebuilds itself with correct encoding."
+          description="Paste a URL or a query string and edit each parameter. The URL below updates."
         >
           <Field label="URL or query string" htmlFor="qs-input">
             <Input
@@ -432,14 +432,14 @@ export default function UrlEncoderDecoder() {
             readOnly
             rows={3}
             copyable={false}
-            footer={`${formatNumber(rebuilt.length, 0)} characters`}
+            footer={`${countOf(rebuilt.length, 'character', 'characters')}`}
             actions={<CopyButton value={rebuilt} label="Copy URL" />}
           />
 
           {parsed.params.length === 0 && !parsed.base ? (
             <p className="flex items-center gap-2 rounded-lg bg-muted p-6 text-sm text-muted-foreground">
               <Link2 className="size-4 shrink-0" aria-hidden="true" />
-              Paste a URL above to break its query string apart.
+              Paste a URL above to see its parameters.
             </p>
           ) : null}
         </ToolPanel>

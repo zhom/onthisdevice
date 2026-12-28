@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useState } from 'react'
 import { ArrowLeftRight, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -80,7 +81,7 @@ const DESCRIPTIONS: Record<string, string> = {
   divide: 'Division sign',
   laquo: 'Left double angle quotation mark',
   raquo: 'Right double angle quotation mark',
-  shy: 'Soft hyphen: an invisible optional break point',
+  shy: 'Soft hyphen: an invisible place where a word can break',
   zwnj: 'Zero-width non-joiner',
   zwj: 'Zero-width joiner',
 }
@@ -217,7 +218,7 @@ export default function HtmlEntityEncoder() {
     <div className="flex flex-col gap-4">
       <ToolPanel
         title="HTML entities"
-        description="Encode text so a browser renders it literally, or turn entities back into the characters they stand for."
+        description="Turn characters into entities, or entities into characters."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <Segmented
@@ -260,10 +261,9 @@ export default function HtmlEntityEncoder() {
           </div>
         ) : (
           <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
-            Decoding understands named entities, decimal references such as{' '}
+            Decoding reads named entities, decimal references such as{' '}
             <code className="font-mono">&amp;#8212;</code> and hexadecimal ones such as{' '}
-            <code className="font-mono">&amp;#x2014;</code>. Anything it does not recognize is left
-            exactly as you typed it.
+            <code className="font-mono">&amp;#x2014;</code>. Anything else stays as you typed it.
           </p>
         )}
 
@@ -275,14 +275,14 @@ export default function HtmlEntityEncoder() {
             rows={9}
             copyable
             placeholder={direction === 'encode' ? '<b>Bold & beautiful</b>' : '&lt;b&gt;Bold &amp; beautiful&lt;/b&gt;'}
-            footer={`${formatNumber(text.length, 0)} characters`}
+            footer={`${countOf(text.length, 'character', 'characters')}`}
           />
           <CodePane
             label={direction === 'encode' ? 'Encoded' : 'Decoded'}
             value={result.output}
             readOnly
             rows={9}
-            footer={`${formatNumber(result.output.length, 0)} characters`}
+            footer={`${countOf(result.output.length, 'character', 'characters')}`}
           />
         </div>
 
@@ -304,16 +304,14 @@ export default function HtmlEntityEncoder() {
 
         {direction === 'encode' && scope === 'minimal' ? (
           <p className="text-xs text-muted-foreground text-pretty">
-            Minimal mode escapes only <code className="font-mono">&amp; &lt; &gt; &quot; &#39;</code>,
-            the characters that can break out of element text or an attribute. Everything else, including
-            accents and emoji, is left as literal UTF-8, which is what a modern page wants.
+            Minimal mode escapes only <code className="font-mono">&amp; &lt; &gt; &quot; &#39;</code>. Accents, emoji and all other characters stay as they are.
           </p>
         ) : null}
       </ToolPanel>
 
       <ToolPanel
         title="Entity reference"
-        description="Search by name, character or code point. The first 40 entries are shown until you search."
+        description="Search by name, character or code point. Without a search, you see the first 40."
       >
         <Field label="Search entities" htmlFor="entity-filter">
           <div className="relative">

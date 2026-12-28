@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { CircleAlert, Dices, RefreshCw } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -75,9 +76,9 @@ function NumbersMode() {
     setError(null)
     try {
       if (!Number.isFinite(min) || !Number.isFinite(max)) {
-        throw new Error('Both the minimum and the maximum need to be numbers.')
+        throw new Error('Enter a number for the minimum and the maximum.')
       }
-      if (max < min) throw new Error('The maximum must be greater than or equal to the minimum.')
+      if (max < min) throw new Error('The maximum must not be smaller than the minimum.')
       const safeCount = clamp(Math.round(count), 1, MAX_COUNT)
 
       let values: number[]
@@ -95,7 +96,7 @@ function NumbersMode() {
           while (out.length < safeCount) {
             if (attempts++ > safeCount * 200) {
               throw new Error(
-                'There are not enough distinct values at this precision. Widen the range or allow more decimal places.',
+                'There are not enough different values. Widen the range or allow more decimal places.',
               )
             }
             const value = draw()
@@ -114,7 +115,7 @@ function NumbersMode() {
       setResults(values)
     } catch (err) {
       setResults([])
-      setError(err instanceof Error ? err.message : 'Those numbers could not be generated.')
+      setError(err instanceof Error ? err.message : 'The numbers could not be generated. Check the range.')
     }
   }
 
@@ -199,8 +200,7 @@ function NumbersMode() {
               No repeats
             </Label>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Draws without replacement, the way a raffle or a lottery does. Leave it off for dice
-              rolls and simulations, where every draw must be independent.
+              Each number comes up only once, as in a raffle. Leave it off for dice rolls and simulations.
             </p>
           </div>
           <Switch id="rng-unique" checked={unique} onCheckedChange={setUnique} />
@@ -209,10 +209,9 @@ function NumbersMode() {
         {impossible ? (
           <Alert variant="destructive">
             <CircleAlert aria-hidden="true" />
-            <AlertTitle>Not enough numbers to go round</AlertTitle>
+            <AlertTitle>The range is too small</AlertTitle>
             <AlertDescription>
-              {min} to {max} holds {span} whole numbers, so you cannot draw {count} different ones.
-              Widen the range or ask for fewer.
+              {min} to {max} has {countOf(span, 'whole number', 'whole numbers')}, so you cannot draw {count} different ones. Widen the range or ask for fewer.
             </AlertDescription>
           </Alert>
         ) : null}
@@ -313,7 +312,7 @@ function DiceMode() {
     <div className="flex flex-col gap-6">
       <ToolPanel
         title="Dice"
-        description={`Rolling ${notation}. Every die is an independent draw from the browser's cryptographic generator, so the result is as fair as a physical die, and fairer than a cheap plastic one.`}
+        description={`Rolling ${notation}. Every die is an independent secure random draw.`}
         footer={
           <>
             <Button type="button" className="gap-2" onClick={roll}>
@@ -462,10 +461,10 @@ function CoinMode() {
     <div className="flex flex-col gap-6">
       <ToolPanel
         title="Coin flip"
-        description="One bit from the cryptographic generator per flip. There is no hidden bias and no seed to guess."
+        description="Each flip is an independent secure random draw."
         footer={
           <Button type="button" onClick={flip}>
-            Flip {clamp(Math.round(flips), 1, 1000)} {flips === 1 ? 'coin' : 'coins'}
+            Flip {countOf(clamp(Math.round(flips), 1, 1000), 'coin', 'coins')}
           </Button>
         }
       >
@@ -498,7 +497,7 @@ function CoinMode() {
                     value={tails}
                     hint={`${((tails / results.length) * 100).toFixed(1)}%`}
                   />
-                  <ResultStat label="Longest run" value={longestStreak} hint="Consecutive identical flips" />
+                  <ResultStat label="Longest run" value={longestStreak} hint="Equal results in a row" />
                 </div>
                 <div className="max-h-48 overflow-auto rounded-lg bg-muted p-3">
                   <p className="font-mono text-sm leading-relaxed break-all text-foreground">

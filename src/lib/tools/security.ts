@@ -22,24 +22,24 @@ export const tools: Tool[] = [
     popular: true,
     faqs: [
       {
-        q: 'Is this password generator actually safe to use online?',
-        a: 'Yes. The page is static. After it loads, it makes no network requests, and each password comes from crypto.getRandomValues in your browser. Nothing is sent to a server, saved to storage or added to your history. To check, open the network panel of your browser and generate a few dozen passwords. You see no traffic.',
+        q: 'Is it safe to use an online password generator?',
+        a: 'Here the passwords come from the secure random generator of your browser, and they are not sent or saved. To check, open the network panel of your browser and generate some passwords.',
       },
       {
         q: 'How long should a password be?',
-        a: 'Sixteen characters from a mixed alphabet is a sensible minimum for an account that you do not want to lose. Use twenty or more for email, banking and the master password of your password manager. Length counts for more than complexity: four more random characters multiply the search space far more than a symbol in place of one letter.',
+        a: 'At least 16 characters from a mixed alphabet. Use 20 or more for email, banking and the master password of your password manager. Four more characters add more strength than adding symbols.',
       },
       {
-        q: 'Why does the tool use crypto.getRandomValues and rejection sampling?',
-        a: 'Math.random is not cryptographically secure: an observer can predict its output from a few values. This tool uses crypto.getRandomValues. It discards each draw that falls in the last partial bucket of the 32-bit range, because a plain modulo makes some characters slightly more likely than others.',
+        q: 'How are the passwords generated?',
+        a: 'With crypto.getRandomValues. The output of Math.random can be predicted from a few values. The tool also discards random values that would make some characters more likely than others.',
       },
       {
         q: 'What does the entropy figure mean?',
-        a: 'It is the base-2 logarithm of the number of passwords that the settings can produce, so each extra bit doubles the work of an attacker. Under 28 bits is easy to break, 60 is fair, and 80 or more resists offline cracking with current hardware. With "include one of each type" on, the figure is the exact entropy of the restricted set.',
+        a: 'Each extra bit doubles the work of an attacker. Under 28 bits is easy to break, 60 is fair, and 80 or more resists offline cracking with current hardware.',
       },
       {
-        q: 'Does copying the password leave it somewhere?',
-        a: 'It goes to your system clipboard, because you paste it from there. The copy button overwrites the clipboard after 45 seconds, so the password does not stay there all day. The password is never put in the URL, in local storage or in your browser history.',
+        q: 'Does the password stay on the clipboard?',
+        a: 'The copy button overwrites the clipboard after 45 seconds.',
       },
     ],
     related: [
@@ -71,24 +71,24 @@ export const tools: Tool[] = [
     icon: 'Dices',
     faqs: [
       {
-        q: 'How many words do I actually need?',
-        a: 'Each word from this 1,024-word list is worth exactly 10 bits, so four words give 40 bits, five give 50 and six give 60. Four words are enough for a rate-limited login. Use five or six for a password manager, a disk or a backup that an attacker can take away and attack offline.',
+        q: 'How many words do I need?',
+        a: 'Four words (40 bits) are enough for a login that limits attempts. Use five or six (50 or 60 bits) for a password manager, a disk or a backup that an attacker could copy.',
       },
       {
         q: 'Does it help to keep the word list secret?',
-        a: 'No. The strength comes from the random selection, and the list can be public (Kerckhoffs’s principle). For this reason you can download the full list here. Count it, confirm that it has 1,024 entries and check the 10-bits-per-word claim yourself.',
+        a: 'No. The strength comes from the random selection, so the list can be public. You can download it here.',
       },
       {
-        q: 'Why is a passphrase better than a mangled word?',
-        a: '"P@ssw0rd!" is one dictionary word plus a few substitutions that cracking software applies automatically: about 15 bits of real strength. Five unrelated random words are 50 bits, and you can remember them.',
+        q: 'Why is a passphrase better than a word with symbols?',
+        a: '"P@ssw0rd!" is a dictionary word with substitutions that cracking software tries first: about 15 bits. Five random words are 50 bits and easier to remember.',
       },
       {
         q: 'Do capital letters make it stronger?',
-        a: 'No. A capital first letter on each word is a rule, and an attacker applies the same rule. The option is there because some login forms require a capital letter. The bits shown on the page do not count it.',
+        a: 'No. An attacker applies the same rule, so the bits on the page do not count it. The option is for login forms that require a capital letter.',
       },
       {
-        q: 'Can I type the separator I want?',
-        a: 'Yes. Use hyphens, spaces, dots, underscores, no separator or a custom string. The separator adds no entropy, because the attacker knows the convention. Hyphens keep the phrase readable, and some forms reject spaces.',
+        q: 'Which separator should I use?',
+        a: 'Hyphens are easy to read, and some forms reject spaces. You can also use dots, underscores, nothing or your own text. The separator adds no strength.',
       },
     ],
     related: [
@@ -121,23 +121,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is it safe to type my real password in here?',
-        a: 'Yes. The page makes no network requests, has no form submission and no analytics, and the dictionaries it uses are in the page itself. Nothing is stored, and when you close the tab everything is discarded. It is still a good habit to be careful with any box that asks for your password. If you prefer, type a password with the same shape: the same length and the same mix of words, digits and symbols.',
+        a: 'The page does not send or save it. If you prefer, type a password with the same length and the same mix of words, digits and symbols.',
       },
       {
         q: 'Why is my score lower here than on other sites?',
-        a: 'Most meters count character classes and length, so "P@ssw0rd1" gets a good score for its four classes. This checker looks for the structure that a cracker looks for (breached passwords, dictionary words, reversals, leetspeak, keyboard runs, sequences, repeats and dates) and gives each piece its own cost. The result is much closer to a real attack.',
+        a: 'Most meters count character types and length, so "P@ssw0rd1" gets a good score. This checker looks for the patterns that a cracker uses: breached passwords, words, leetspeak, keyboard runs, repeats and dates.',
       },
       {
         q: 'What is the difference between naive and adjusted entropy?',
-        a: 'Naive entropy is log2(alphabet ^ length): the value if each character were chosen at random. Adjusted entropy is the cost of the cheapest way to describe your password with known patterns. For a randomly generated password the two are the same. For a password that a person made up, the adjusted figure is usually far lower, and it is the figure that matters.',
+        a: 'Naive entropy assumes that each character was chosen at random. Adjusted entropy takes known patterns into account. For a password that a person made up, the adjusted figure is usually far lower, and it is the one to use.',
       },
       {
         q: 'Where do the crack times come from?',
-        a: 'The adjusted guess count is divided by an assumed attack rate, then halved, because on average an attacker finds a password halfway through the search. The four rates are a rate-limited login form, an unprotected API, a slow hash such as bcrypt, and an eight-GPU rig against unsalted SHA-1.',
+        a: 'The number of guesses is divided by an attack rate, then halved, because on average an attacker finds a password halfway through. The four rates are a login form with a limit, an API without one, a slow hash such as bcrypt, and eight GPUs against unsalted SHA-1.',
       },
       {
         q: 'How big is the dictionary it checks against?',
-        a: 'About 1,500 entries: the most common breached passwords in rank order, plus everyday English words, first names, months, cities and teams. A real cracking rig loads tens of millions. Treat the score as a best case. Your password is never stronger than the number shown, and often weaker.',
+        a: 'About 1,500 entries: common breached passwords, English words, first names, months, cities and teams. An attacker uses tens of millions, so your password can be weaker than the number shown.',
       },
     ],
     related: [
@@ -170,19 +170,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Can I use these as API keys or session tokens?',
-        a: 'Yes, if they are long enough. A 32-character base64url string is 192 bits, far beyond anything guessable. 22 characters is 132 bits and still ample. The randomness comes from crypto.getRandomValues, the same source that a server-side library uses, and rejection sampling makes each character equally likely.',
+        a: 'Yes, if they are long enough. A 32-character base64url string has 192 bits, and 22 characters have 132 bits. They come from the secure random generator of your browser.',
       },
       {
         q: 'Why does the tool remove duplicate characters from a custom set?',
-        a: 'A character listed twice is twice as likely to appear. That reduces the entropy, and the figure on the page is then wrong. When the tool removes duplicates, the alphabet size and the bits-per-character figure stay correct.',
+        a: 'A character listed twice would come up twice as often, which lowers the entropy.',
       },
       {
         q: 'What does "exclude ambiguous characters" remove?',
-        a: 'i, I, l, L, 1, |, o, O and 0: the characters that people confuse when they read a code off a screen or say it on the phone. The alphabet gets smaller, so the entropy figure drops. Add a couple of characters to the length to compensate.',
+        a: 'i, I, l, L, 1, |, o, O and 0, which people confuse when they read a code. The alphabet gets smaller, so add a couple of characters to the length.',
       },
       {
-        q: 'Do the prefix and suffix count towards the strength?',
-        a: 'No, and the tool shows this. A prefix such as sk_live_ is public structure, so only the random middle section adds entropy. A prefix is still useful to make keys self-describing in logs and dashboards.',
+        q: 'Do the prefix and suffix add strength?',
+        a: 'No. Only the random part adds entropy. A prefix such as sk_live_ makes keys easy to recognize in logs.',
       },
     ],
     related: [
@@ -215,19 +215,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which PINs does the weak-pattern filter reject?',
-        a: 'Codes made of one repeated digit, straight runs like 1234 or 9876, repeated blocks like 1212, palindromes, the thirty codes that dominate every leaked PIN dataset, and anything that reads as a year or a date at the relevant length. The page lists the exact rules that apply to the length you picked, along with how much of the search space they remove.',
+        a: 'One repeated digit, runs like 1234 or 9876, repeated blocks like 1212, palindromes, thirty very common codes, and years and dates. The page lists the rules for the length you picked and how many codes they remove.',
       },
       {
         q: 'Does filtering weak PINs make the result less random?',
-        a: 'No. The tool draws a rejected code again, so the remaining codes stay uniformly distributed: each allowed PIN is exactly as likely as any other. The only effect is a smaller search space, and the entropy figure on the page includes it.',
+        a: 'No. The tool draws again when a code is rejected, so each allowed PIN is equally likely. The entropy figure counts only the allowed codes.',
       },
       {
         q: 'Is a four-digit PIN enough?',
-        a: 'Only because something limits the attempts: three tries at a cash machine, ten before a phone wipes. Four digits is 10,000 possibilities, which an offline attacker tries in a fraction of a second. If the PIN protects something that can be attacked offline, use six digits at minimum, or better, a password.',
+        a: 'Only where something limits the attempts, such as three tries at a cash machine. If someone can try codes without a limit, use a password.',
       },
       {
-        q: 'Why avoid dates when they are so easy to remember?',
-        a: 'Thieves try them first for the same reason. A stolen wallet usually contains a date of birth, and DDMM plus MMDD covers only about 700 of the 10,000 four-digit codes. A stranger who has your ID can guess such a PIN.',
+        q: 'Why should I avoid dates?',
+        a: 'Thieves try them first, because a stolen wallet usually contains a date of birth. Dates cover only about 700 of the 10,000 four-digit codes.',
       },
     ],
     related: [
@@ -259,24 +259,24 @@ export const tools: Tool[] = [
     popular: true,
     faqs: [
       {
-        q: 'What exactly does the encryption do?',
-        a: 'Your password is stretched into a 256-bit key with PBKDF2-HMAC-SHA256 over 200,000 iterations and a fresh 16-byte random salt. That key encrypts your text with AES-256-GCM under a fresh 12-byte random nonce. The salt, nonce, iteration count and ciphertext are packed into one binary envelope behind an "OTD1" marker and base64-encoded. The page publishes the byte layout so you can verify or re-implement it.',
+        q: 'How does the encryption work?',
+        a: 'PBKDF2-HMAC-SHA256 turns your password into a 256-bit key with 200,000 iterations and a new 16-byte salt. AES-256-GCM encrypts the text with a new 12-byte nonce. The page shows the byte layout of the result, so you can decrypt it with other software.',
       },
       {
         q: 'What happens if I lose the password?',
-        a: 'The text cannot be recovered. There is no reset link, no recovery key and no back door. With 200,000 PBKDF2 iterations, even a well-funded attacker pays that cost on each guess, and so would you. Save the password in a password manager before you close the page.',
+        a: 'The text cannot be recovered. There is no reset link or recovery key. Save the password in a password manager before you close the page.',
       },
       {
         q: 'Why does decryption not tell me whether the password was wrong or the text was damaged?',
-        a: 'AES-GCM cannot tell the two apart. It checks an authentication tag over the whole ciphertext. If the tag does not match, the key was wrong or the bytes were changed, and there is no way to tell which. This is a security property: nobody can change your ciphertext without detection.',
+        a: 'AES-GCM cannot tell the two apart. It only checks that the key and the bytes match. This also means that nobody can change your text without detection.',
       },
       {
-        q: 'Is this as good as a full encryption program or an encrypted archive?',
-        a: 'It uses the same primitives, in the audited implementations that are built into the browser. It does not give you public-key exchange, signatures, key management or metadata protection. Use it to send a short secret through a channel that you do not trust. It does not replace a full encryption suite.',
+        q: 'Can it replace a full encryption program?',
+        a: 'No. It is for a short secret that you send through a channel you do not trust. It has no public keys, signatures or key management.',
       },
       {
         q: 'Can I send the output over email or chat?',
-        a: 'Yes. The base64 envelope is for this. It contains only printable ASCII, survives copy and paste, and decryption ignores line breaks. Send the password separately, through a different channel.',
+        a: 'Yes. The result is plain text, and decryption ignores added line breaks. Send the password through a different channel.',
       },
     ],
     related: [
@@ -311,23 +311,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is there a file size limit?',
-        a: 'No. Background workers read the file in 4 MB slices and add each slice to a running hash, so memory use stays flat for a 40 KB file or a 40 GB file. Each algorithm runs in its own worker. The panel shows the throughput, and you can cancel at any time.',
+        a: 'No. The tool reads the file in slices, so memory use stays low even for a 40 GB file. You can cancel at any time.',
       },
       {
-        q: 'Why does an online checksum tool that uploads the file make no sense?',
-        a: 'You would give the file whose integrity you doubt to a third party, and then trust their answer about it. A check has meaning only where the file already is. Here the bytes stay on your machine: this page makes no network requests after it loads.',
+        q: 'Why check the file here and not on a site with an upload?',
+        a: 'The file stays on your device, so you do not give it to another server or wait for an upload.',
       },
       {
         q: 'How do I paste the expected checksum?',
-        a: 'Any common form works: a bare hex string, a full sha256sum line such as "9fdc…  ubuntu.iso", a BSD-style "SHA256 (file) = 9fdc…" line, or a colon-separated fingerprint. The tool finds the algorithm from the digest length (32 hex characters is MD5, 40 is SHA-1, 64 is SHA-256 and 128 is SHA-512) and turns that algorithm on.',
+        a: 'A bare hex string, a full sha256sum line such as "9fdc…  ubuntu.iso", a BSD-style "SHA256 (file) = 9fdc…" line, or a colon-separated fingerprint. The tool finds the algorithm from the digest length.',
       },
       {
         q: 'The checksums do not match. What should I do?',
-        a: 'Do not open the file. A mismatch means the bytes on your disk are not the bytes the publisher hashed: an interrupted or corrupted download, a mirror serving an older build, or in the worst case a tampered file. Download it again from the original source and check it again before you run it.',
+        a: 'Do not open the file. The download may be incomplete, from an older build or, in the worst case, changed by someone. Download it again from the original source and check it again.',
       },
       {
         q: 'Should I trust an MD5 or SHA-1 checksum?',
-        a: 'For catching an accidentally corrupted download, either is fine. For proving that nobody tampered with a file, neither is: practical collision attacks exist against MD5 and SHA-1, so an attacker who controls the file can produce a different one with the same digest. Prefer SHA-256 whenever the publisher offers it.',
+        a: 'For an accidentally corrupted download, yes. Not against tampering, because an attacker can make a different file with the same MD5 or SHA-1 digest. Use SHA-256 when the publisher offers it.',
       },
     ],
     related: [
@@ -359,20 +359,20 @@ export const tools: Tool[] = [
     accepts: ['any'],
     faqs: [
       {
-        q: 'What does "byte-identical" actually check?',
-        a: 'Only the contents. The two files are read side by side and compared byte by byte while SHA-256 is computed for each, so filenames, folders, timestamps and permissions are all ignored. Two files with different names in different folders can still be identical, and that is what the verdict reports.',
+        q: 'What does "byte-identical" mean?',
+        a: 'The contents are the same. File names, folders, timestamps and permissions are ignored.',
       },
       {
-        q: 'Why show the first differing byte offset?',
-        a: 'Because it tells you what kind of difference you are looking at. An offset of zero usually means a completely different file or a different container format. A difference deep in the file with everything before it matching usually means a truncated download, an appended signature or a single corrupted block.',
+        q: 'Why does it show the first different byte?',
+        a: 'It hints at the cause. Offset zero usually means a different file or format. A difference deep in the file usually means an incomplete download, an added signature or a corrupted block.',
       },
       {
         q: 'Can it compare files that are too big to fit in memory?',
-        a: 'Yes. Both files are streamed in 4 MB slices, so peak memory stays in the low megabytes no matter how large the files are. Comparing two multi-gigabyte disk images or backups is limited only by your disk read speed, and progress is shown throughout.',
+        a: 'Yes. Both files are read in slices, so memory use stays at a few megabytes. The speed depends on your disk.',
       },
       {
         q: 'The files look the same but the hashes differ. What changed?',
-        a: 'Something invisible. The usual culprits are trailing whitespace or a final newline, CRLF versus LF line endings, embedded timestamps or metadata written by an exporting application, or a different compression level that produced the same visible content from different bytes. The first-difference offset narrows it down quickly.',
+        a: 'Something you cannot see, such as a final newline, CRLF and LF line endings, metadata from the program that saved the file, or a different compression level. The position of the first difference helps you find it.',
       },
     ],
     related: [

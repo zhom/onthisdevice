@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, FileUp, RotateCcw, TriangleAlert, Wand2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -114,7 +115,7 @@ export default function DevFormatXmlJson({ direction = 'xml-to-json' }: DevForma
     try {
       setInput(await readTextFile(file, 24 * 1024 * 1024))
     } catch (caught) {
-      setFileError(caught instanceof Error ? caught.message : 'That file could not be read.')
+      setFileError(caught instanceof Error ? caught.message : 'This file could not be read.')
     }
   }, [])
 
@@ -138,8 +139,8 @@ export default function DevFormatXmlJson({ direction = 'xml-to-json' }: DevForma
         title={toJson ? 'XML to JSON' : 'JSON to XML'}
         description={
           toJson
-            ? 'Convert an XML document into JSON with configurable attribute and text keys. Every lossy decision is an option you control, and the tool tells you when the mapping could not be faithful.'
-            : 'Build XML from JSON: keys prefixed with the attribute marker become attributes, the text key becomes element text, and arrays repeat their element.'
+            ? 'Set how attributes and text appear in the JSON. A note tells you when something is lost.'
+            : 'Keys with the attribute prefix become attributes, the text key becomes element text, and arrays repeat their element.'
         }
       >
         <div className="flex flex-wrap items-center gap-2">
@@ -189,7 +190,7 @@ export default function DevFormatXmlJson({ direction = 'xml-to-json' }: DevForma
           <DfField
             label="Attribute prefix"
             htmlFor="xj-prefix"
-            hint="Marks which JSON keys came from XML attributes. Common choices: @, $, _."
+            hint="Marks the keys that were XML attributes. Common choices: @, $, _."
           >
             <Input
               id="xj-prefix"
@@ -202,7 +203,7 @@ export default function DevFormatXmlJson({ direction = 'xml-to-json' }: DevForma
           <DfField
             label="Text key"
             htmlFor="xj-textkey"
-            hint="Holds an element's text when it also has attributes or children."
+            hint="Holds the text of an element that also has attributes or children."
           >
             <Input
               id="xj-textkey"
@@ -214,7 +215,7 @@ export default function DevFormatXmlJson({ direction = 'xml-to-json' }: DevForma
           <DfField
             label="Indent"
             htmlFor="xj-indent"
-            hint="Spaces of indentation per level. Enter 0 to indent with tabs."
+            hint="Spaces per level. Enter 0 for tabs."
           >
             <Input
               id="xj-indent"
@@ -230,7 +231,7 @@ export default function DevFormatXmlJson({ direction = 'xml-to-json' }: DevForma
             <DfField
               label="Always arrays"
               htmlFor="xj-force"
-              hint="Comma-separated element names that must be arrays even with one occurrence. This fixes code that breaks when a list has exactly one item."
+              hint="Element names, separated by commas, that become arrays even when there is only one."
               className="sm:col-span-2"
             >
               <Input
@@ -245,7 +246,7 @@ export default function DevFormatXmlJson({ direction = 'xml-to-json' }: DevForma
             <DfField
               label="Root element name"
               htmlFor="xj-root"
-              hint="Used only when the JSON does not already have a single top-level key."
+              hint="Used when the JSON does not have one top-level key."
             >
               <Input
                 id="xj-root"
@@ -349,9 +350,7 @@ export default function DevFormatXmlJson({ direction = 'xml-to-json' }: DevForma
             <p className="flex items-start gap-2 font-medium">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <span className="min-w-0">
-                {result.renamed.length} JSON key
-                {result.renamed.length === 1 ? ' was' : 's were'} renamed to be a legal XML element
-                name:
+                {countOf(result.renamed.length, 'JSON key was renamed', 'JSON keys were renamed')} to be a valid XML element name:
               </span>
             </p>
             <ul className="mt-1 space-y-0.5 font-mono text-xs">
@@ -367,7 +366,7 @@ export default function DevFormatXmlJson({ direction = 'xml-to-json' }: DevForma
         {output ? <CopyButton value={output} label="Copy result" /> : null}
       </ToolPanel>
 
-      <DfProofPanel subject="document" />
+      <DfProofPanel />
     </div>
   )
 }

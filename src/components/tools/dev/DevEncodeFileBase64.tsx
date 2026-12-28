@@ -252,7 +252,7 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
     } catch (error) {
       return {
         kind: 'error',
-        message: error instanceof Error ? error.message : 'Could not decode that value.',
+        message: error instanceof Error ? error.message : 'This value could not be decoded. Check that you copied all of it.',
       }
     }
   }, [pasted])
@@ -279,7 +279,7 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
       {
         label: 'Data URI',
         value: encoded.dataUri,
-        hint: 'Paste anywhere a URL is accepted',
+        hint: 'Use it anywhere a URL works',
       },
     ]
     if (encoded.isImage) {
@@ -296,7 +296,7 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
         list.push({
           label: 'CSS background (URL-encoded)',
           value: `background-image: url("data:image/svg+xml,${inlined}");`,
-          hint: 'Smaller than Base64 for SVG, and still gzip-friendly',
+          hint: 'Smaller than Base64 for SVG',
         })
       } else {
         list.push({
@@ -347,7 +347,7 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
             <ProgressPanel
               label="Encoding…"
               value={Math.round(progress * 100)}
-              sublabel="Reading in 3 MB slices so the tab stays responsive"
+              sublabel="Reads the file in 3 MB parts"
             />
           ) : null}
 
@@ -405,11 +405,9 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
 
               {encoded.base64.length > 40000 ? (
                 <Alert role="note" variant="warning">
-                  <AlertTitle>That is a large inline payload</AlertTitle>
+                  <AlertTitle>This is large for inline use</AlertTitle>
                   <AlertDescription>
-                    {formatBytes(encoded.base64.length)} of Base64 inside a stylesheet or HTML file
-                    cannot be cached separately and blocks the document it lives in. Below roughly
-                    2 KB inlining wins; above it, link to the file instead.
+                    {formatBytes(encoded.base64.length)} of Base64 in a stylesheet or HTML file cannot be cached separately and delays the page. Above about 2 KB, link to the file.
                   </AlertDescription>
                 </Alert>
               ) : null}
@@ -435,7 +433,7 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
         <TabsContent value="decode" className="mt-4 space-y-4">
           <ToolPanel
             title="Paste Base64 or a data URI"
-            description="Whitespace, line breaks and the URL-safe alphabet are all accepted. The file type is detected from the bytes themselves, not from what the string claims."
+            description="Whitespace, line breaks and the URL-safe alphabet are accepted. The file type comes from the bytes."
           >
             <EncodePane
               label="Base64 input"
@@ -472,8 +470,7 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
                   <Alert role="status">
                     <AlertTitle>Not an image</AlertTitle>
                     <AlertDescription>
-                      The bytes decode to {decoded.mime}, so there is nothing to preview. Download
-                      it and open it with the right application.
+                      The decoded file is {decoded.mime}. Download it to open it in another application.
                     </AlertDescription>
                   </Alert>
                 )}
@@ -499,15 +496,14 @@ export default function DevEncodeFileBase64({ mode = 'image' }: Props) {
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Nothing decoded yet. Paste a value above and the preview, detected type and download
-                appear here.
+                Paste a value above to see the preview, the detected type and the download.
               </p>
             )}
           </ToolPanel>
         </TabsContent>
       </Tabs>
 
-      <ProofPanel subject="Your file" />
+      <ProofPanel />
     </div>
   )
 }

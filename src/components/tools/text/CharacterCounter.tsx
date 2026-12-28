@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { TriangleAlert } from 'lucide-react'
 import { ToolPanel } from '@/components/shared/ToolPanel'
@@ -51,7 +52,7 @@ const PRESETS = [
 type PresetId = (typeof PRESETS)[number]['value']
 
 const SAMPLE =
-  'Short, specific and finished: that is what a good meta description looks like. Aim for roughly 150 characters so Google can show the whole thing.'
+  'A meta description tells people what they find on the page. Aim for about 150 characters, so that Google can show all of it.'
 
 function ProgressRing({ used, limit }: { used: number; limit: number }) {
   const ratio = limit > 0 ? used / limit : 0
@@ -105,10 +106,10 @@ function ProgressRing({ used, limit }: { used: number; limit: number }) {
       >
         {over ? <TriangleAlert className="size-4 shrink-0" aria-hidden="true" /> : null}
         {limit <= 0
-          ? 'Set a limit to track it'
+          ? 'Set a limit to see how much is left'
           : over
-            ? `${formatNumber(-remaining, 0)} characters over`
-            : `${formatNumber(remaining, 0)} characters left`}
+            ? `${countOf(-remaining, 'character', 'characters')} over`
+            : `${countOf(remaining, 'character', 'characters')} left`}
       </p>
     </div>
   )
@@ -185,7 +186,7 @@ export default function CharacterCounter() {
               rows={12}
               sample={SAMPLE}
               spellCheck
-              hint="Counts update as you type. The page also works offline."
+              hint="The counts update as you type."
             />
             <BusyNote busy={busy} progress={progress} label="Counting characters…" />
           </div>
@@ -225,14 +226,14 @@ export default function CharacterCounter() {
                 checked={countSpaces}
                 onChange={(event) => setCountSpaces(event.target.checked)}
               />
-              Count spaces towards the limit
+              Count spaces toward the limit
             </label>
           </div>
         </div>
       </ToolPanel>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <ToolPanel title="Counts" description="Every figure updates on each keystroke.">
+        <ToolPanel title="Counts" description="The figures update as you type.">
           <div className="grid grid-cols-2 gap-3">
             <StatTile label="With spaces" value={formatNumber(stats.characters, 0)} accent />
             <StatTile label="Without spaces" value={formatNumber(stats.withoutSpaces, 0)} />
@@ -253,7 +254,7 @@ export default function CharacterCounter() {
 
         <ToolPanel
           title="Character breakdown"
-          description="Useful when a field counts bytes, or when a stray symbol breaks an encoding."
+          description="For fields that count bytes, or to find an unusual symbol."
         >
           <div className="space-y-3">
             {[
@@ -281,10 +282,7 @@ export default function CharacterCounter() {
             })}
           </div>
           <p className="text-xs text-muted-foreground text-pretty">
-            UTF-8 bytes differ from characters whenever you use accents (2 bytes), most CJK
-            characters (3 bytes) or emoji (4 bytes and often more than one code point). Database
-            columns such as <code className="font-mono">VARCHAR(255)</code> usually count bytes,
-            not characters.
+            UTF-8 uses 2 bytes for most accented letters, 3 for most CJK characters and 4 or more for emoji. The size of a database column such as <code className="font-mono">VARCHAR(255)</code> is counted in characters in some databases and in bytes in others.
           </p>
         </ToolPanel>
       </div>

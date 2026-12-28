@@ -155,17 +155,17 @@ export function xmlToJson(text: string, options: XmlToJsonOptions): XmlToJsonRes
 
   if (mixedSeen) {
     notes.push(
-      `Some elements mix text with child elements. The text is collected into "${options.textKey}", but its original position between the child elements is lost, because JSON has nowhere to record it.`,
+      `Some elements mix text with child elements. The text is in "${options.textKey}", but its position between the elements is lost.`,
     )
   }
   if (orderSensitive) {
     notes.push(
-      'Sibling elements with different names appear interleaved. JSON objects group them by name, so the original document order between differently-named siblings is not preserved.',
+      'Elements with different names are mixed in the document. JSON groups them by name, so their order is lost.',
     )
   }
   if (options.coerceScalars) {
     notes.push(
-      'Scalar coercion is on: "007" stays a string but "7" becomes the number 7. Turn it off if any of your values are IDs, phone numbers or version strings.',
+      'Conversion is on: "007" stays a string but "7" becomes the number 7. Turn it off if your values are IDs, phone numbers or version strings.',
     )
   }
 

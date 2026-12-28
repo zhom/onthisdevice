@@ -215,9 +215,9 @@ export function StatChips({
 
 /**
  * A collapsible panel that lets the visitor verify the no-network claim rather
- * than take it on trust. `subject` names what they pasted or dropped.
+ * than take it on trust.
  */
-export function ProofPanel({ subject = 'this input' }: { subject?: string }) {
+export function ProofPanel() {
   const [open, setOpen] = useState(false)
   const contentId = useId()
 
@@ -232,7 +232,7 @@ export function ProofPanel({ subject = 'this input' }: { subject?: string }) {
       >
         <ShieldCheck className="size-4 shrink-0 text-foreground" aria-hidden="true" />
         <span className="min-w-0 flex-1 text-sm font-medium text-foreground">
-          {subject} never leaves this tab: how to check
+          How to check that your data stays in this tab
         </span>
         <ChevronDown
           className={cn(
@@ -248,28 +248,21 @@ export function ProofPanel({ subject = 'this input' }: { subject?: string }) {
           className="space-y-3 px-4 py-3 text-sm leading-6 text-muted-foreground"
         >
           <p>
-            This page makes no network requests while it works. Three ways to check this for
-            yourself:
+            You can check this in three ways:
           </p>
           <ol className="list-decimal space-y-1.5 ps-5">
             <li>
-              Open DevTools → Network, clear it, then run the tool. Nothing new appears.
+              Open your browser’s developer tools, clear the Network tab, then run the tool. No request with your data appears.
             </li>
             <li>
-              Turn off Wi-Fi and reload once the page is cached. Everything still works.
+              Turn off Wi-Fi after the page has loaded. The tool still works.
             </li>
             <li>
-              Read the response headers: our Content-Security-Policy lists no third-party origin in{' '}
-              <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">connect-src</code>,
-              so the browser itself would block an upload even if the page tried one.
+              Read the response headers. The Content-Security-Policy lists no other origin in{' '}
+              <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">connect-src</code>, so the browser blocks requests to other sites.
             </li>
           </ol>
-          <p>
-            Why it matters: in 2025 an online PDF service left roughly 3.5 million user documents
-            publicly reachable, and researchers found two online code formatters exposing more than
-            80,000 saved snippets, many with live cloud credentials. In both cases the paste had to
-            reach a server for the product to work.
-          </p>
+          <p></p>
         </div>
       ) : null}
     </div>

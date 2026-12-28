@@ -5,6 +5,7 @@
  * `devlib.ts`, `ui.tsx`) belong to other agents and are deliberately not
  * imported — the handful of shared patterns are re-implemented here.
  */
+import { countOf } from '@/lib/i18n/count'
 import type { ReactNode } from 'react'
 import { useEffect, useId, useState } from 'react'
 import { ShieldCheck, WifiOff, CircleAlert, CircleCheck, TriangleAlert } from 'lucide-react'
@@ -323,8 +324,8 @@ function installProbe(): NetProbe | null {
 }
 
 export interface DfProofPanelProps {
-  /** What the page handles, e.g. "SQL query" — used in the first line. */
-  subject: string
+  /** Not shown. Some callers still pass it. */
+  subject?: string
   className?: string
 }
 
@@ -332,7 +333,7 @@ export interface DfProofPanelProps {
  * The standard collapsible "prove it" block carried by every page in this
  * batch. Text is deliberately flat and factual — see PRODUCT.md's voice note.
  */
-export function DfProofPanel({ subject, className }: DfProofPanelProps) {
+export function DfProofPanel({ className }: DfProofPanelProps) {
   const [count, setCount] = useState<number | null>(null)
   const [urls, setUrls] = useState<string[]>([])
 
@@ -363,7 +364,7 @@ export function DfProofPanel({ subject, className }: DfProofPanelProps) {
       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
         <ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
         <span className="min-w-0 flex-1 text-pretty">
-          Your {subject} never leaves this tab: check it yourself
+          How to check that your data stays in this tab
         </span>
         <span
           className={cn(
@@ -372,17 +373,17 @@ export function DfProofPanel({ subject, className }: DfProofPanelProps) {
           )}
         >
           {count !== null && !clean ? <TriangleAlert className="size-3.5" aria-hidden="true" /> : null}
-          {count === null ? '–' : `${count} requests`}
+          {count === null ? '–' : countOf(count, 'request', 'requests')}
         </span>
       </summary>
 
       <div className="space-y-3 px-4 py-4 text-sm text-muted-foreground">
         <p className="text-pretty" role="status" aria-live="polite">
           {count === null
-            ? 'Starting the network probe…'
+            ? 'Starting the request counter…'
             : clean
-              ? `This page has made ${count} network requests since it loaded. Everything you type is processed by JavaScript running on this device.`
-              : `${count} network request(s) observed since this page loaded. That is unexpected on this site. The list is below.`}
+              ? `This page has made ${count} network requests since it loaded.`
+              : `This page has made ${countOf(count, 'network request', 'network requests')} since it loaded. The list is below.`}
         </p>
 
         {urls.length > 0 ? (
@@ -396,38 +397,29 @@ export function DfProofPanel({ subject, className }: DfProofPanelProps) {
         ) : null}
 
         <p className="text-pretty">
-          The counter above wraps <code className="font-mono">fetch</code>,{' '}
+          The counter wraps <code className="font-mono">fetch</code>,{' '}
           <code className="font-mono">XMLHttpRequest</code> and{' '}
-          <code className="font-mono">navigator.sendBeacon</code> in this tab and counts every
-          call. It does not block anything. It only counts.
+          <code className="font-mono">navigator.sendBeacon</code> in this tab and counts every call.
         </p>
 
-        <h3 className="text-sm font-semibold text-foreground">Two ways to verify independently</h3>
+        <h3 className="text-sm font-semibold text-foreground">Check it yourself</h3>
         <ol className="list-decimal space-y-1.5 ps-5">
           <li>
             <span className="inline-flex items-center gap-1.5">
               <WifiOff className="size-3.5 shrink-0" aria-hidden="true" />
               Turn off Wi-Fi
             </span>{' '}
-            or enable airplane mode, then use the tool. It keeps working, because the page is
-            already loaded.
+            or turn on airplane mode, then use the tool. It still works.
           </li>
           <li>
-            Open your browser devtools, switch to the Network tab, clear it, and run the tool. No
-            new row appears.
+            Open your browser’s developer tools, clear the Network tab, and run the tool. No request with your data appears.
           </li>
         </ol>
 
-        <h3 className="text-sm font-semibold text-foreground">Why this matters</h3>
+        <h3 className="text-sm font-semibold text-foreground">Requests to other sites</h3>
         <p className="text-pretty">
-          In 2025 researchers found that two popular online formatters had kept tens of thousands of
-          user-submitted snippets. Together they exposed roughly 80,000 saved documents, many with
-          live cloud credentials, private keys and internal database connection strings, because
-          “format this” meant “upload this”. A separate incident exposed roughly 3.5 million user
-          PDFs on a document-conversion service. This site is served
-          under a Content-Security-Policy whose <code className="font-mono">connect-src</code>{' '}
-          contains no third-party origin, so a request off this device cannot be made even by
-          accident.
+          This site has a Content-Security-Policy. Its <code className="font-mono">connect-src</code>{' '}
+          lists no other origin, so the browser blocks requests to other sites.
         </p>
       </div>
     </details>
@@ -442,9 +434,9 @@ export function DfProofPanel({ subject, className }: DfProofPanelProps) {
 export async function readTextFile(file: File, maxBytes = 32 * 1024 * 1024): Promise<string> {
   if (file.size > maxBytes) {
     throw new Error(
-      `${file.name} is ${(file.size / 1024 / 1024).toFixed(1)} MB. Files over ${Math.round(
+      `${file.name} is ${(file.size / 1024 / 1024).toFixed(1)} MB. The limit for this field is ${Math.round(
         maxBytes / 1024 / 1024,
-      )} MB are too large to edit comfortably in a textarea. Split the file first.`,
+      )} MB. Split the file first.`,
     )
   }
   return file.text()

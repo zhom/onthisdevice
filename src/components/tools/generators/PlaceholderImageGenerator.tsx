@@ -15,9 +15,9 @@ import { contrastRatio, parseColor, readableTextOn, toHex } from './colorlib'
 type Format = 'png' | 'svg' | 'webp'
 
 const FORMAT_OPTIONS: { value: Format; label: string; title: string }[] = [
-  { value: 'png', label: 'PNG', title: 'Lossless raster: works everywhere' },
-  { value: 'svg', label: 'SVG', title: 'Vector: a few hundred bytes at any size' },
-  { value: 'webp', label: 'WebP', title: 'Smaller raster, supported by every current browser' },
+  { value: 'png', label: 'PNG', title: 'Lossless. Works everywhere' },
+  { value: 'svg', label: 'SVG', title: 'A few hundred bytes, sharp at any size' },
+  { value: 'webp', label: 'WebP', title: 'Smaller than PNG. Works in every current browser' },
 ]
 
 interface Preset {
@@ -29,7 +29,7 @@ interface Preset {
 
 const PRESETS: Preset[] = [
   { label: 'Open Graph', width: 1200, height: 630, note: 'Facebook, LinkedIn, Slack link previews' },
-  { label: 'Twitter card', width: 1200, height: 675, note: 'summary_large_image' },
+  { label: 'X card', width: 1200, height: 675, note: 'summary_large_image' },
   { label: 'Square', width: 1080, height: 1080, note: 'Instagram feed, product tile' },
   { label: 'Hero', width: 1920, height: 1080, note: 'Full-width banner, 16:9' },
   { label: 'Thumbnail', width: 400, height: 300, note: 'Card image, 4:3' },
@@ -71,7 +71,7 @@ function draw(canvas: HTMLCanvasElement, options: DrawOptions): void {
   canvas.width = width
   canvas.height = height
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('This browser would not provide the 2D canvas the generator needs.')
+  if (!ctx) throw new Error('Your browser does not let this page draw images (2D canvas). Try another browser.')
 
   ctx.fillStyle = background
   ctx.fillRect(0, 0, width, height)
@@ -209,7 +209,7 @@ export default function PlaceholderImageGenerator() {
         setDataUri(canvas.toDataURL(format === 'webp' ? 'image/webp' : 'image/png'))
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The placeholder could not be drawn.')
+      setError(err instanceof Error ? err.message : 'The placeholder could not be made. Try again.')
     }
   }, [options, format, svg])
 
@@ -229,7 +229,7 @@ export default function PlaceholderImageGenerator() {
     canvas.toBlob(
       (blob) => {
         if (blob) downloadBlob(blob, `${filename}.${format}`)
-        else setError('The browser could not encode this image. Try the PNG format instead.')
+        else setError('The browser could not make this image. Choose PNG.')
       },
       format === 'webp' ? 'image/webp' : 'image/png',
     )
@@ -287,8 +287,7 @@ export default function PlaceholderImageGenerator() {
               ))}
             </div>
             <p className="text-xs text-muted-foreground">
-              Aspect ratio {(safeWidth / safeHeight).toFixed(3)}:1. Maximum edge is {MAX_EDGE} px, which
-              keeps the data URI usable.
+              Aspect ratio {(safeWidth / safeHeight).toFixed(3)}:1. The maximum edge is {MAX_EDGE} px.
             </p>
           </ToolPanel>
 
@@ -310,7 +309,7 @@ export default function PlaceholderImageGenerator() {
               }
               hint={
                 ratio < 3
-                  ? `Contrast is only ${ratio.toFixed(2)}:1. The label will be hard to read.`
+                  ? `The contrast is only ${ratio.toFixed(2)}:1, so the label is hard to read.`
                   : `Contrast ${ratio.toFixed(2)}:1.`
               }
             />
@@ -321,8 +320,7 @@ export default function PlaceholderImageGenerator() {
                   Grid and cross
                 </Label>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Makes it obvious at a glance that the image is a stand-in, and shows the layout
-                  box it occupies.
+                  Shows clearly that the image is a placeholder, and where its edges are.
                 </p>
               </div>
               <Switch id="ph-grid" checked={grid} onCheckedChange={setGrid} />
@@ -334,7 +332,7 @@ export default function PlaceholderImageGenerator() {
                   Label with the dimensions
                 </Label>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Prints “{safeWidth} × {safeHeight}” and keeps it in step with the size fields.
+                  Shows “{safeWidth} × {safeHeight}” and follows the size fields.
                 </p>
               </div>
               <Switch id="ph-auto" checked={autoText} onCheckedChange={setAutoText} />
@@ -367,10 +365,10 @@ export default function PlaceholderImageGenerator() {
             <SegmentedField label="Output format" value={format} options={FORMAT_OPTIONS} onChange={setFormat} />
             <p className="text-xs text-pretty text-muted-foreground">
               {format === 'svg'
-                ? 'SVG stays sharp at any zoom and is usually under a kilobyte, which makes it the best choice for an inline data URI.'
+                ? 'SVG stays sharp at any size and is usually under a kilobyte. Best for a data URI.'
                 : format === 'webp'
-                  ? 'WebP is typically 25–35% smaller than the same PNG. Every browser released since 2020 reads it.'
-                  : 'PNG is lossless and universally supported, including in email clients and older tooling.'}
+                  ? 'WebP is usually 25–35% smaller than PNG and works in every current browser.'
+                  : 'PNG is lossless and also works in email clients and older tools.'}
             </p>
           </ToolPanel>
         </div>
@@ -398,7 +396,7 @@ export default function PlaceholderImageGenerator() {
 
           <ToolPanel
             title="Data URI"
-            description={`${formatBytes(uriBytes)}. A data URI is about a third larger than the file it carries, because Base64 spends four characters on every three bytes.`}
+            description={`${formatBytes(uriBytes)}. A data URI is about a third larger than the file.`}
           >
             <div className="max-h-40 overflow-auto rounded-lg bg-muted p-3">
               <code className="font-mono text-[11.5px] leading-relaxed break-all text-muted-foreground">
@@ -410,8 +408,7 @@ export default function PlaceholderImageGenerator() {
               <p className="flex items-start gap-1.5 text-xs text-pretty text-foreground">
                 <TriangleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
                 <span>
-                  This data URI is large. Inlining more than about 30 KB usually costs more than it
-                  saves. Link the file instead, or switch to the SVG format.
+                  This data URI is large. Above about 30 KB, link to a file or use SVG.
                 </span>
               </p>
             ) : null}

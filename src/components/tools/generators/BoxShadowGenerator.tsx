@@ -162,7 +162,7 @@ export default function BoxShadowGenerator() {
 
       <ToolPanel
         title="Shadow layers"
-        description="Real depth almost always needs two layers: a tight, darker one for contact and a wide, softer one for ambient light."
+        description="For a natural look, use two layers: a small dark one and a wide, soft one."
         footer={
           <>
             <Button
@@ -182,7 +182,7 @@ export default function BoxShadowGenerator() {
       >
         {layers.length === 0 ? (
           <p className="rounded-lg bg-muted p-6 text-center text-sm text-muted-foreground">
-            No layers. The element has <code className="font-mono">box-shadow: none</code>. Add a
+            No layers. The box has <code className="font-mono">box-shadow: none</code>. Add a
             layer to start.
           </p>
         ) : null}
@@ -289,7 +289,7 @@ export default function BoxShadowGenerator() {
                   label="Shadow color"
                   value={layer.color}
                   onChange={(color) => update(layer.id, { color })}
-                  hint="Tinting the shadow with a dark version of the background reads far better than pure black."
+                  hint="A dark version of the background color looks better than pure black."
                 />
                 <NumberSlider
                   label="Opacity"
@@ -307,8 +307,7 @@ export default function BoxShadowGenerator() {
                     Inset
                   </Label>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    Draws the shadow inside the box instead of behind it. This is the standard way to make
-                    an input look recessed.
+                    Draws the shadow inside the box, for example on an input field.
                   </p>
                 </div>
                 <Switch
@@ -339,9 +338,9 @@ export default function BoxShadowGenerator() {
             <CodeBlock code={match?.name ?? 'shadow-none'} />
             <p className="text-xs text-pretty text-muted-foreground">
               {match && match.distance === 0
-                ? 'An exact match for the stock scale.'
+                ? 'The same as this Tailwind class.'
                 : match
-                  ? `Nearest stock value, off by about ${match.distance.toFixed(1)} px across offset, blur and spread. Use the arbitrary value if the difference matters.`
+                  ? `The nearest class. Offset, blur and spread differ by about ${match.distance.toFixed(1)} px.`
                   : 'No shadow is applied.'}
             </p>
           </div>

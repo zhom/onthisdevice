@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { Download, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -21,10 +22,8 @@ import {
 } from './text-core'
 
 const SAMPLE = `The best time to plant a tree was twenty years ago. The second best time is now.
-
 Writing well is mostly rewriting. Cut the words that do no work, keep the ones that carry meaning, and read the result out loud. If you run out of breath, the sentence is too long.
-
-Word counters are useful precisely because they are boring: they turn a vague feeling that a draft is "too long" into a number you can act on.`
+A word counter turns a vague feeling that a draft is "too long" into a number. Paste your own text here to replace this example.`
 
 const READING_SPEEDS = [
   { value: '150', label: 'Slow · 150 wpm' },
@@ -46,8 +45,8 @@ interface LimitDef {
 
 const LIMITS: LimitDef[] = [
   { name: 'X / Twitter post', limit: 280, note: 'Standard post limit' },
-  { name: 'Meta description', limit: 155, note: 'Before Google truncates' },
-  { name: 'Title tag', limit: 60, note: 'Typical SERP cut-off' },
+  { name: 'Meta description', limit: 155, note: 'Google cuts longer ones' },
+  { name: 'Title tag', limit: 60, note: 'Google cuts longer ones' },
   { name: 'Instagram caption', limit: 2200, note: 'Hard limit' },
   { name: 'LinkedIn post', limit: 3000, note: 'Hard limit' },
 ]
@@ -225,7 +224,7 @@ export default function WordCounter() {
       <div className="grid gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Length checks"
-          description="Live character budgets for the places this text is most likely to end up."
+          description="How your text fits common limits."
         >
           <div className="space-y-4">
             {LIMITS.map((limit) => (
@@ -241,15 +240,15 @@ export default function WordCounter() {
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-medium text-foreground">SMS</span>
                 <span className="tabular-nums text-muted-foreground">
-                  {sms.segments} segment{sms.segments === 1 ? '' : 's'}
+                  {countOf(sms.segments, 'segment', 'segments')}
                 </span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground text-pretty">
                 {sms.encoding} encoding · {formatNumber(sms.units, 0)} of{' '}
                 {formatNumber(sms.perSegment * Math.max(1, sms.segments), 0)} units used ·{' '}
-                {formatNumber(sms.remaining, 0)} left before another segment is billed.
+                {formatNumber(sms.remaining, 0)} left before the next segment.
                 {sms.encoding === 'UCS-2'
-                  ? ' A non-GSM character (often an emoji or a curly quote) forced 16-bit encoding, which cuts each segment to 70 characters.'
+                  ? ' A character outside the SMS alphabet, often an emoji or a curly quote, lowers the limit to 70 characters per segment.'
                   : ''}
               </p>
             </div>
@@ -258,7 +257,7 @@ export default function WordCounter() {
 
         <ToolPanel
           title="Structure and readability"
-          description="Averages that tell you whether the writing is dense or easy going."
+          description="Long sentences and long words make a text harder to read."
         >
           <div className="grid grid-cols-2 gap-3">
             <StatTile
@@ -292,7 +291,7 @@ export default function WordCounter() {
             <p className="mt-1 text-xs text-muted-foreground text-pretty">
               {readability
                 ? `${readability}. Flesch-Kincaid grade level ${stats.gradeLevel.toFixed(1)}.`
-                : 'Add at least ten words and one full sentence to score readability.'}
+                : 'Add at least ten words and one full sentence to get a readability score.'}
             </p>
           </div>
         </ToolPanel>
@@ -300,7 +299,7 @@ export default function WordCounter() {
 
       <ToolPanel
         title="Keyword density"
-        description="The 20 most frequent terms, with each one's share of all counted terms."
+        description="The 20 most frequent terms and their share of all counted terms."
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <Segmented
@@ -312,7 +311,7 @@ export default function WordCounter() {
           <div className="min-w-56 flex-1">
             <ToggleRow
               label="Ignore common stop words"
-              description="Drops “the”, “and”, “of” and friends from the ranking."
+              description="Leaves out words such as “the”, “and” and “of”."
               checked={excludeStopWords}
               onChange={setExcludeStopWords}
             />
@@ -321,7 +320,7 @@ export default function WordCounter() {
 
         {stats.keywords.length === 0 ? (
           <p className="rounded-md bg-muted px-4 py-8 text-center text-sm text-muted-foreground">
-            Keyword density appears once you have entered some text.
+            Enter some text to see its keywords.
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -360,10 +359,7 @@ export default function WordCounter() {
           </div>
         )}
         <p className="text-xs text-muted-foreground text-pretty">
-          Density is each term&rsquo;s share of{' '}
-          {formatNumber(stats.keywordTotal, 0)} counted terms
-          {excludeStopWords ? ' after stop words were removed' : ''}. For SEO copy, 0.5–2.5% for
-          your main phrase is a healthy range; above about 4% reads as stuffing.
+          Density is the share of{' '} {countOf(stats.keywordTotal, 'counted term', 'counted terms')} {excludeStopWords ? ' after stop words were removed' : ''}. For SEO copy, 0.5–2.5% for your main phrase reads naturally. Above about 4%, readers notice the repetition.
         </p>
       </ToolPanel>
     </div>

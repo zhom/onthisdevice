@@ -3,7 +3,7 @@ import { def } from './types'
 
 const RANDOM: Section = {
   h: 'Where the randomness comes from',
-  p: ['Random choices use crypto.getRandomValues, the secure random source of your browser. Fake names and addresses come from a word list generator; give it a seed to get the same list again. Nothing is sent to a server.'],
+  p: ['Random choices use crypto.getRandomValues, the secure random source of your browser. Fake names and addresses come from a word list generator; give it a seed to get the same list again.'],
 }
 
 export const GENERATOR_DEFS: Def[] = [
@@ -18,7 +18,7 @@ export const GENERATOR_DEFS: Def[] = [
     family: 'words',
     faqs: [
       { q: 'Are these real people?', a: 'No. First and last names are combined at random, so any match with a real person is chance.' },
-      { q: 'Can I get the same names again?', a: 'Yes. Type a seed; the same seed always gives the same list.' },
+      { q: 'Can I get the same names again?', a: 'Yes. Type a seed. The same seed always gives the same list.' },
       { q: 'Which names are used?', a: 'Common English-language first and last names.' },
     ],
     related: ['random-address-generator', 'fake-data-generator', 'username-generator', 'random-picker'],
@@ -122,7 +122,7 @@ export const GENERATOR_DEFS: Def[] = [
     faqs: [
       { q: 'Are the usernames available?', a: 'This page cannot check other sites. Generate a list and try the ones you like.' },
       { q: 'Which characters are used?', a: 'Letters, digits and underscores, which almost every site accepts.' },
-      { q: 'Can I limit the length?', a: 'Yes. Set the maximum length; longer names are skipped.' },
+      { q: 'Can I limit the length?', a: 'Yes. Set the maximum length, and longer names are skipped.' },
     ],
     related: ['random-name-generator', 'password-generator', 'random-word-generator', 'random-string-generator'],
     explainer: [{ h: 'Styles', table: { head: ['Style', 'Example'], rows: [['AdjectiveNoun', 'QuietRiver482'], ['adjective_noun', 'quiet_river'], ['From a name', 'adal27']] } }, RANDOM],
@@ -156,7 +156,7 @@ export const GENERATOR_DEFS: Def[] = [
     faqs: [
       { q: 'Which addresses should I use in examples?', a: 'The documentation ranges: 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 and 2001:db8::/32. They are never routed on the internet.' },
       { q: 'What are private addresses?', a: '10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 for IPv4, and fc00::/7 for IPv6. They are used inside networks.' },
-      { q: 'Are public addresses in use?', a: 'Possibly. Do not scan or contact them; use them only as sample data.' },
+      { q: 'Are public addresses in use?', a: 'Possibly. Use them only as sample data, and do not scan or contact them.' },
     ],
     related: ['ip-to-decimal', 'ipv6-expander', 'subnet-calculator', 'mac-address-generator'],
     explainer: [RANDOM],
@@ -172,7 +172,7 @@ export const GENERATOR_DEFS: Def[] = [
     family: 'words',
     faqs: [
       { q: 'Is each letter equally likely?', a: 'Yes, unlike letters in English text. Use the letter frequency counter to see how often letters appear in real words.' },
-      { q: 'What does No repeats do?', a: 'Each letter appears at most once, like drawing tiles from a bag without putting them back.' },
+      { q: 'What does No repeats do?', a: 'Each letter appears at most once.' },
       { q: 'Can I get a random word instead?', a: 'Use the random word generator.' },
     ],
     related: ['random-word-generator', 'random-number-generator', 'random-picker', 'dice-roller'],
@@ -189,7 +189,7 @@ export const GENERATOR_DEFS: Def[] = [
     family: 'words',
     faqs: [
       { q: 'Is the split fair?', a: 'Yes. The names are shuffled with the Fisher-Yates method and secure random numbers, then dealt to teams in turn, so team sizes differ by at most one.' },
-      { q: 'What about duplicate names?', a: 'Duplicates are removed. Add a surname or number to keep two people with the same name.' },
+      { q: 'What about duplicate names?', a: 'Duplicates are removed. Add a last name or number to keep two people with the same name.' },
       { q: 'Can I shuffle again?', a: 'Yes. Press Make teams again for a new split.' },
     ],
     related: ['random-picker', 'random-name-generator', 'coin-flip', 'dice-roller'],

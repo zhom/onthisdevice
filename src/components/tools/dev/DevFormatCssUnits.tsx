@@ -88,7 +88,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
     <div className="space-y-6">
       <ToolPanel
         title={`${CSS_UNITS[source].label} to ${CSS_UNITS[target].label}`}
-        description="Convert a single value, or paste a whole stylesheet and rewrite every length at once. The root and parent font sizes below drive every number on this page."
+        description="Convert one value, or a whole stylesheet. All numbers on this page use the root and parent font sizes below."
       >
         <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
           <DfField
@@ -145,7 +145,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
           <DfField
             label="Root font size (px)"
             htmlFor="unit-root"
-            hint="The rem basis. 16 px unless you changed the html font-size."
+            hint="Used for rem. 16 px unless you changed the html font-size."
           >
             <Input
               id="unit-root"
@@ -159,7 +159,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
           <DfField
             label="Parent font size (px)"
             htmlFor="unit-parent"
-            hint="The em and % basis: the computed font size of the element's parent."
+            hint="Used for em and %: the computed font size of the parent element."
           >
             <Input
               id="unit-parent"
@@ -210,15 +210,15 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
         ) : null}
 
         {valid ? (
-          <Formula caption="The conversion with your own numbers substituted in.">
+          <Formula caption="The formula with your numbers.">
             {unitFormula(numeric, source, target, context, decimals)}
           </Formula>
         ) : null}
       </ToolPanel>
 
       <ToolPanel
-        title="Bulk rewrite a stylesheet"
-        description="Paste CSS and every matching length is converted at once. Strings, comments and url() bodies are copied through untouched, and each category of value can be left alone."
+        title="Convert a stylesheet"
+        description="Paste CSS to convert every matching length. Strings, comments and url() do not change."
       >
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -228,7 +228,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
             onClick={() => setBulkOpen((open) => !open)}
             aria-expanded={bulkOpen}
           >
-            {bulkOpen ? 'Hide bulk mode' : 'Open bulk mode'}
+            {bulkOpen ? 'Hide stylesheet mode' : 'Open stylesheet mode'}
           </Button>
           {bulkOpen ? (
             <>
@@ -261,7 +261,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
               <div className="flex items-center gap-3">
                 <Switch id="bulk-zero" checked={skipZero} onCheckedChange={setSkipZero} />
                 <Label htmlFor="bulk-zero" className="text-sm">
-                  Leave 0 alone
+                  Do not change 0
                 </Label>
               </div>
               <div className="flex items-center gap-3">
@@ -271,13 +271,13 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
                   onCheckedChange={setSkipHairlines}
                 />
                 <Label htmlFor="bulk-hairline" className="text-sm">
-                  Leave 1–2 px hairlines alone
+                  Do not change 1–2 px borders
                 </Label>
               </div>
               <div className="flex items-center gap-3">
                 <Switch id="bulk-media" checked={skipMedia} onCheckedChange={setSkipMedia} />
                 <Label htmlFor="bulk-media" className="text-sm">
-                  Leave media queries alone
+                  Do not change media queries
                 </Label>
               </div>
             </div>
@@ -285,7 +285,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
             <DfField
               label="Only these properties"
               htmlFor="bulk-props"
-              hint="Comma-separated, e.g. font-size, line-height, letter-spacing. Leave blank for all."
+              hint="Separate them with commas, for example font-size, line-height. Leave blank for all."
             >
               <Input
                 id="bulk-props"
@@ -322,7 +322,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
                     />
                   ) : null
                 }
-                placeholder="The rewritten stylesheet appears here."
+                placeholder="The converted stylesheet appears here."
               />
             </div>
 
@@ -344,7 +344,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
 
       <ToolPanel
         title="Reference table"
-        description={`Every common size at a ${tidy(context.rootPx, 4)} px root font size. Change the root above and the whole table re-computes.`}
+        description={`Common sizes at a ${tidy(context.rootPx, 4)} px root font size.`}
       >
         <div className="overflow-x-auto rounded-lg">
           <table className="w-full min-w-[30rem] border-collapse text-sm">
@@ -391,7 +391,7 @@ export default function DevFormatCssUnits({ from, to }: DevFormatCssUnitsProps) 
         />
       </ToolPanel>
 
-      <DfProofPanel subject="CSS" />
+      <DfProofPanel />
     </div>
   )
 }

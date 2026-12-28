@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { FileUp, RotateCcw, Sparkles, TriangleAlert, Wand2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -54,37 +55,37 @@ const TITLES: Record<JsonToolMode, { title: string; description: string; button:
   validate: {
     title: 'Validate JSON',
     description:
-      'Paste JSON and get the line, column and cause of the first problem. A repair button fixes the mistakes that cause most failures.',
+      'Get the line, column and cause of the first error, and repair common mistakes.',
     button: 'Validate',
   },
   lint: {
     title: 'Lint JSON',
     description:
-      'A stricter read than a plain parse: syntax errors with position, plus warnings for duplicate keys and integers too large to survive a round trip.',
+      'Syntax errors with their position, plus warnings for duplicate keys and integers that JavaScript would round.',
     button: 'Lint',
   },
   minify: {
     title: 'Minify JSON',
     description:
-      'Strip every optional byte of whitespace. The document is parsed first, so a minified result is also a validity guarantee.',
+      'Remove all whitespace that is not needed. The tool checks the document first.',
     button: 'Minify',
   },
   oneline: {
     title: 'JSON to one line',
     description:
-      'Collapse a formatted document onto a single line for a log field, an environment variable or a shell argument.',
+      'Put a formatted document on one line for a log, an environment variable or a shell argument.',
     button: 'Collapse',
   },
   escape: {
     title: 'Escape JSON',
     description:
-      'Turn any text, including a whole JSON document, into one JSON string literal that you can put inside another payload.',
+      'Turn any text, including a JSON document, into one JSON string literal.',
     button: 'Escape',
   },
   unescape: {
     title: 'Unescape JSON',
     description:
-      'Reverse an escaped string: turn \\" back into ", \\n back into a real newline, and \\uXXXX back into the character.',
+      'Turn \\" back into ", \\n into a line break, and \\uXXXX into the character.',
     button: 'Unescape',
   },
 }
@@ -132,7 +133,7 @@ export default function DevFormatJson({ mode = 'validate' }: DevFormatJsonProps)
     try {
       setInput(await readTextFile(file, 24 * 1024 * 1024))
     } catch (caught) {
-      setFileError(caught instanceof Error ? caught.message : 'That file could not be read.')
+      setFileError(caught instanceof Error ? caught.message : 'This file could not be read.')
     }
   }, [])
 
@@ -313,12 +314,7 @@ export default function DevFormatJson({ mode = 'validate' }: DevFormatJsonProps)
           validation.ok ? (
             <div className="space-y-3">
               <DfStatus ok>
-                Valid JSON. {validation.stats.objects.toLocaleString()} object
-                {validation.stats.objects === 1 ? '' : 's'},{' '}
-                {validation.stats.arrays.toLocaleString()} array
-                {validation.stats.arrays === 1 ? '' : 's'}, {validation.stats.keys.toLocaleString()}{' '}
-                key{validation.stats.keys === 1 ? '' : 's'}, nested {validation.stats.depth} level
-                {validation.stats.depth === 1 ? '' : 's'} deep.
+                Valid JSON with {countOf(validation.stats.objects, 'object', 'objects')}, {countOf(validation.stats.arrays, 'array', 'arrays')} and {countOf(validation.stats.keys, 'key', 'keys')}, nested {countOf(validation.stats.depth, 'level', 'levels')} deep.
               </DfStatus>
               {validation.warnings.length > 0 ? (
                 <ul className="space-y-1.5 rounded-lg bg-muted px-3 py-2 text-sm text-foreground">
@@ -345,8 +341,7 @@ export default function DevFormatJson({ mode = 'validate' }: DevFormatJsonProps)
               {validation.repairs.length > 0 ? (
                 <div className="rounded-lg bg-card p-4">
                   <h3 className="text-sm font-semibold text-foreground">
-                    {validation.repairs.length} repairable problem
-                    {validation.repairs.length === 1 ? '' : 's'} found
+                    {countOf(validation.repairs.length, 'problem', 'problems')} can be repaired
                   </h3>
                   <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                     {validation.repairs.map((repair) => (
@@ -358,11 +353,10 @@ export default function DevFormatJson({ mode = 'validate' }: DevFormatJsonProps)
                   </ul>
                   <Button type="button" size="sm" className="mt-3 gap-2" onClick={applyRepair}>
                     <Sparkles className="size-4" aria-hidden="true" />
-                    Fix all and re-validate
+                    Fix all
                   </Button>
                   <p className="mt-2 text-xs text-pretty text-muted-foreground">
-                    The repair rewrites your input in place. Strings are never changed: a comma
-                    inside <code className="font-mono">"a, b"</code> stays exactly where it is.
+                    The repair changes your input but not the text inside strings: a comma inside <code className="font-mono">"a, b"</code> stays.
                   </p>
                 </div>
               ) : null}
@@ -380,7 +374,7 @@ export default function DevFormatJson({ mode = 'validate' }: DevFormatJsonProps)
         </div>
       </ToolPanel>
 
-      <DfProofPanel subject="JSON" />
+      <DfProofPanel />
     </div>
   )
 }

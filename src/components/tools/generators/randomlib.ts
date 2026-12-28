@@ -78,7 +78,7 @@ export function uniqueInts(min: number, max: number, count: number): number[] {
   const span = hi - lo + 1
   if (count > span) {
     throw new Error(
-      `You asked for ${count} different numbers but ${lo} to ${hi} only contains ${span}.`,
+      `You asked for ${count} different numbers, but ${lo} to ${hi} has only ${span}.`,
     )
   }
 

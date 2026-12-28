@@ -50,15 +50,15 @@ const WHAT: { id: What; label: string; symbol: string; value: number; fileMeanin
 ]
 
 const PRESETS: { octal: string; label: string; note: string }[] = [
-  { octal: '644', label: 'Regular file', note: 'Owner edits, everyone reads (the default for documents and web assets)' },
+  { octal: '644', label: 'Regular file', note: 'Owner edits, everyone reads. Normal for documents and web files' },
   { octal: '755', label: 'Script or directory', note: 'Owner edits, everyone reads and runs or enters' },
-  { octal: '600', label: 'Private file', note: 'Only the owner. SSH private keys and .env files' },
-  { octal: '700', label: 'Private directory', note: 'Only the owner may enter. ~/.ssh' },
-  { octal: '664', label: 'Group-writable file', note: 'Shared editing inside one team group' },
-  { octal: '775', label: 'Group-writable directory', note: 'Shared project directory' },
-  { octal: '400', label: 'Read-only key', note: 'Some tools insist on this for credentials' },
-  { octal: '777', label: 'Everything to everyone', note: 'Almost always a mistake (see the warning below)' },
-  { octal: '1777', label: 'Sticky shared directory', note: 'Like /tmp: anyone writes, only the owner deletes' },
+  { octal: '600', label: 'Private file', note: 'Only the owner. For SSH private keys and .env files' },
+  { octal: '700', label: 'Private directory', note: 'Only the owner may enter. For ~/.ssh' },
+  { octal: '664', label: 'Group-writable file', note: 'A file that a group edits' },
+  { octal: '775', label: 'Group-writable directory', note: 'A folder that a group shares' },
+  { octal: '400', label: 'Read-only key', note: 'Some tools require this for credentials' },
+  { octal: '777', label: 'Everything to everyone', note: 'Usually a mistake. See the warning below' },
+  { octal: '1777', label: 'Sticky shared directory', note: 'Like /tmp: anyone writes, only the owner of a file deletes it' },
   { octal: '2775', label: 'Setgid directory', note: 'New files inherit the directory’s group' },
 ]
 
@@ -257,7 +257,7 @@ export default function DevEncodeChmod() {
 
       <ToolPanel
         title="Permission grid"
-        description="Tick what each class of user may do. The rest of the page updates as you tick."
+        description="Tick what each class of user may do."
       >
         <div className="overflow-x-auto rounded-lg">
           <Table>
@@ -345,12 +345,12 @@ export default function DevEncodeChmod() {
         </div>
       </ToolPanel>
 
-      <ToolPanel title="Type it either way" description="Both fields are live and two-way.">
+      <ToolPanel title="Type the mode" description="Type in either field and the other one changes.">
         <div className="grid gap-4 sm:grid-cols-2">
           <EncodeField
             label="Octal notation"
             htmlFor="octal-input"
-            hint="Three digits, or four with the special bits in front."
+            hint="Three digits, or four with the special bits first."
           >
             <Input
               id="octal-input"
@@ -372,7 +372,7 @@ export default function DevEncodeChmod() {
           <EncodeField
             label="Symbolic notation"
             htmlFor="symbolic-input"
-            hint="Nine characters as ls -l prints them, with or without the leading type character."
+            hint="Nine characters as ls -l prints them, with or without the type character first."
           >
             <Input
               id="symbolic-input"
@@ -424,7 +424,7 @@ export default function DevEncodeChmod() {
         </div>
       </ToolPanel>
 
-      <ToolPanel title="What this actually allows">
+      <ToolPanel title="What this mode allows">
         <ul className="space-y-1.5 text-sm text-muted-foreground">
           {describe(mode, isDirectory).map((line) => (
             <li key={line}>{line}</li>
@@ -445,22 +445,16 @@ export default function DevEncodeChmod() {
             <AlertTriangle aria-hidden="true" />
             <AlertTitle>Writable by everyone</AlertTitle>
             <AlertDescription>
-              Any account on the machine can change this {isDirectory ? 'directory' : 'file'}. That
-              is almost never what you want. 777 in particular is a habit picked up from
-              &ldquo;fix my permissions&rdquo; forum posts, and it makes a web root editable by any
-              compromised process on the box. Grant the group write access instead, or fix the
-              ownership with <code className="font-mono">chown</code>.
+              Any account on the machine can change this {isDirectory ? 'directory' : 'file'}, including a compromised service. Give the group write access, or fix the owner with <code className="font-mono">chown</code>.
             </AlertDescription>
           </Alert>
         ) : null}
 
         {mode.setuid ? (
           <Alert role="note" variant="warning">
-            <AlertTitle>setuid is a privilege boundary</AlertTitle>
+            <AlertTitle>setuid runs as the owner</AlertTitle>
             <AlertDescription>
-              A setuid binary owned by root runs as root no matter who starts it. It is the classic
-              local privilege-escalation surface. Never set it on a shell script, which most kernels
-              ignore for exactly this reason.
+              A setuid program owned by root runs as root for everyone who starts it, so a bug in it can give an attacker full access. Do not set it on a shell script. Most kernels ignore it there.
             </AlertDescription>
           </Alert>
         ) : null}
@@ -468,7 +462,7 @@ export default function DevEncodeChmod() {
 
       <ToolPanel
         title="Common modes"
-        description="Click one to load it into the grid."
+        description="Click a mode to load it into the grid."
       >
         <div className="grid gap-2 sm:grid-cols-2">
           {PRESETS.map((preset) => (

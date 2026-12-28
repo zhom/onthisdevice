@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, Binary, FileDown, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -207,7 +208,7 @@ export default function Base64EncoderDecoder() {
             bytes: 0,
             mime: '',
             error:
-              'This data URI is percent-encoded rather than Base64. Use the URL decoder for that variant.',
+              'This data URI is percent-encoded, not Base64. Use the URL decoder for it.',
           }
         }
       }
@@ -245,7 +246,7 @@ export default function Base64EncoderDecoder() {
       <TabsContent value="text" className="mt-4 flex flex-col gap-4">
         <ToolPanel
           title="Text ⇄ Base64"
-          description="Text is converted to UTF-8 bytes before encoding, so accents, CJK and emoji survive the round trip."
+          description="Text becomes UTF-8 bytes before encoding, so accents, CJK and emoji come back unchanged."
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Segmented
@@ -286,8 +287,7 @@ export default function Base64EncoderDecoder() {
             </div>
           ) : (
             <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
-              Decoding accepts both alphabets, with or without padding, and ignores line breaks, so you can paste
-              anything.
+              Decoding accepts both alphabets, with or without padding, and ignores line breaks.
             </p>
           )}
 
@@ -299,7 +299,7 @@ export default function Base64EncoderDecoder() {
               rows={10}
               copyable
               placeholder={direction === 'encode' ? 'Hello, 世界 👋' : 'SGVsbG8sIHdvcmxkIQ=='}
-              footer={`${formatNumber(text.length, 0)} characters`}
+              footer={`${countOf(text.length, 'character', 'characters')}`}
             />
             <CodePane
               label={direction === 'encode' ? 'Base64' : 'Plain text'}
@@ -328,7 +328,7 @@ export default function Base64EncoderDecoder() {
       <TabsContent value="to-base64" className="mt-4 flex flex-col gap-4">
         <ToolPanel
           title="Encode a file"
-          description="Turn any file into Base64 text or a ready-to-paste data URI. The file is read by your browser and never uploaded."
+          description="Turn any file into Base64 text or a data URI."
         >
           {file ? (
             <div className="flex flex-wrap items-center gap-2 rounded-lg bg-muted p-3">
@@ -421,7 +421,7 @@ export default function Base64EncoderDecoder() {
       <TabsContent value="to-file" className="mt-4 flex flex-col gap-4">
         <ToolPanel
           title="Decode Base64 to a file"
-          description="Paste raw Base64 or a full data URI. The file type is detected from the data URI header or the file signature."
+          description="Paste raw Base64 or a full data URI. The tool detects the file type."
         >
           <CodePane
             label="Base64 or data URI"
@@ -483,7 +483,7 @@ export default function Base64EncoderDecoder() {
           ) : !decoded.error ? (
             <p className="flex items-center gap-2 rounded-lg bg-muted p-6 text-sm text-muted-foreground">
               <Binary className="size-4 shrink-0" aria-hidden="true" />
-              Paste Base64 above and a download button will appear here.
+              Paste Base64 above to get a download button.
             </p>
           ) : null}
         </ToolPanel>

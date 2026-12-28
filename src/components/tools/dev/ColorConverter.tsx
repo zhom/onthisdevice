@@ -36,11 +36,11 @@ interface ContrastCheck {
 }
 
 const CHECKS: ContrastCheck[] = [
-  { label: 'AA · normal text', threshold: 4.5, note: 'Body copy below 18pt (24px), or below 14pt bold' },
+  { label: 'AA · normal text', threshold: 4.5, note: 'Text below 18pt (24px), or below 14pt bold' },
   { label: 'AA · large text', threshold: 3, note: '18pt (24px) and up, or 14pt (18.66px) bold and up' },
-  { label: 'AA · UI components', threshold: 3, note: 'Icons, borders and focus rings that convey meaning' },
-  { label: 'AAA · normal text', threshold: 7, note: 'The enhanced level for body copy' },
-  { label: 'AAA · large text', threshold: 4.5, note: 'The enhanced level for headings' },
+  { label: 'AA · UI components', threshold: 3, note: 'Icons, borders and focus rings that have a meaning' },
+  { label: 'AAA · normal text', threshold: 7, note: 'The enhanced level for normal text' },
+  { label: 'AAA · large text', threshold: 4.5, note: 'The enhanced level for large text' },
 ]
 
 function FormatRow({ label, value, hint }: { label: string; value: string; hint?: string }) {
@@ -146,7 +146,7 @@ export default function ColorConverter() {
     <div className="flex flex-col gap-4">
       <ToolPanel
         title="Color input"
-        description="Type or paste any of: #hex, rgb(), rgba(), hsl(), hsv(), oklch(), cmyk(), or a CSS color name."
+        description="Use #hex, rgb(), rgba(), hsl(), hsv(), oklch(), cmyk() or a CSS color name."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <Field label="Color value" htmlFor="color-input" className="flex-1">
@@ -175,8 +175,8 @@ export default function ColorConverter() {
 
         {invalid ? (
           <ErrorNote
-            title="Not a color I recognize"
-            message="Try a form like #1a2b3c, rgb(26 43 60), hsl(210 40% 17%), oklch(30% 0.05 250), cmyk(57%, 28%, 0%, 76%) or a name such as rebeccapurple."
+            title="Color not recognized"
+            message="Use a form such as #1a2b3c, rgb(26 43 60), hsl(210 40% 17%), oklch(30% 0.05 250), cmyk(57%, 28%, 0%, 76%) or a name such as rebeccapurple."
           />
         ) : null}
 
@@ -281,7 +281,7 @@ export default function ColorConverter() {
         </div>
       </ToolPanel>
 
-      <ToolPanel title="Every format" description="Rounded for display; the underlying conversion is done at full precision.">
+      <ToolPanel title="Every format" description="Rounded for display. The conversion uses full precision.">
         <div className="overflow-x-auto rounded-lg">
           <Table>
             <TableHeader>
@@ -307,9 +307,9 @@ export default function ColorConverter() {
               <FormatRow
                 label="OKLCH"
                 value={toOklchString(color)}
-                hint="Perceptually uniform: equal steps look equal"
+                hint="Equal steps look equal"
               />
-              <FormatRow label="CMYK" value={toCmykString(color)} hint="Naive conversion, no ICC profile" />
+              <FormatRow label="CMYK" value={toCmykString(color)} hint="Approximate, without an ICC profile" />
               <FormatRow
                 label="Oklab L C H"
                 value={`L ${(oklch.l * 100).toFixed(2)}% · C ${oklch.c.toFixed(4)} · H ${oklch.h.toFixed(2)}°`}
@@ -321,7 +321,7 @@ export default function ColorConverter() {
 
       <ToolPanel
         title="WCAG contrast"
-        description="Contrast is measured between the flattened foreground and the background you choose here."
+        description="The contrast between your color and the background you choose here."
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <Field label="Background color" htmlFor="contrast-bg" className="flex-1">
@@ -360,7 +360,7 @@ export default function ColorConverter() {
             Large heading sample
           </p>
           <p className="text-sm" style={{ color: toHex(flattened) }}>
-            Normal body text at 14 pixels, the size most interfaces actually use for paragraphs.
+            Normal body text at 14 pixels.
           </p>
         </div>
 
@@ -401,7 +401,7 @@ export default function ColorConverter() {
 
       <ToolPanel
         title="Tints and shades"
-        description="Ten steps toward white and ten toward black. Click any swatch to make it the current color."
+        description="Ten steps toward white and ten toward black. Click a swatch to use its color."
       >
         <div className="flex flex-col gap-4">
           <div>

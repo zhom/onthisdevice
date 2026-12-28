@@ -13,7 +13,7 @@ export const CORPORA: Corpus[] = [
   {
     id: 'classic',
     label: 'Classic Latin',
-    description: 'The original scrambled Cicero that typesetters have used since the 1500s.',
+    description: 'The traditional altered Latin from Cicero.',
     opening: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     words: [
       'lorem', 'ipsum', 'dolor', 'sit', 'amet', 'consectetur', 'adipiscing', 'elit', 'sed', 'do',
@@ -32,7 +32,7 @@ export const CORPORA: Corpus[] = [
   {
     id: 'plain',
     label: 'Plain English',
-    description: 'Ordinary, readable filler for when Latin makes a mock-up hard to judge.',
+    description: 'Readable text for when Latin makes a design hard to judge.',
     opening: 'The quick draft below is placeholder copy, written to fill the space that real words will eventually take.',
     words: [
       'the', 'a', 'and', 'of', 'to', 'in', 'is', 'that', 'for', 'with', 'as', 'on', 'by', 'at',
@@ -79,7 +79,7 @@ export const CORPORA: Corpus[] = [
   {
     id: 'hipster',
     label: 'Hipster',
-    description: 'Artisanal nonsense that nobody mistakes for real copy.',
+    description: 'Text that nobody mistakes for real copy.',
     opening: 'Artisan cold-brew tote bag, sustainably sourced and slow-fermented in a converted warehouse.',
     words: [
       'artisan', 'cold-brew', 'tote', 'bag', 'kombucha', 'sourdough', 'vinyl', 'polaroid',
@@ -93,7 +93,7 @@ export const CORPORA: Corpus[] = [
   {
     id: 'kitchen',
     label: 'Recipe & food',
-    description: 'Warm, sensory filler that suits food blogs and menu layouts.',
+    description: 'For food blogs and menus.',
     opening: 'Fold the warm butter through the flour until the dough just comes together, then rest it for an hour.',
     words: [
       'butter', 'flour', 'sugar', 'sea-salt', 'yeast', 'dough', 'batter', 'zest', 'thyme',

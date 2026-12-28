@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useMemo, useState } from 'react'
 import { Network } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -34,7 +35,7 @@ function parseIpv4(text: string): number {
   const parts = text.trim().split('.')
   if (parts.length !== 4) {
     throw new Error(
-      `“${text.trim()}” is not an IPv4 address. It needs exactly four octets separated by dots, like 192.168.1.10.`,
+      `“${text.trim()}” is not an IPv4 address. It needs four numbers separated by dots, such as 192.168.1.10.`,
     )
   }
   let value = 0
@@ -44,7 +45,7 @@ function parseIpv4(text: string): number {
     }
     const octet = Number(part)
     if (octet > 255) {
-      throw new Error(`Octet ${octet} is out of range. Each octet is one byte, so 0 to 255.`)
+      throw new Error(`${octet} is out of range. Each part of the address goes from 0 to 255.`)
     }
     value = value * 256 + octet
   }
@@ -165,7 +166,7 @@ function parseCidr(input: string): { address: number; prefix: number } {
     const prefix = prefixFromMask(mask)
     if (prefix === null) {
       throw new Error(
-        `${prefixPart} is not a contiguous subnet mask. A mask has to be all ones followed by all zeros: 255.255.255.0 is valid, 255.0.255.0 is not.`,
+        `${prefixPart} is not a valid subnet mask. A mask is all ones followed by all zeros, so 255.255.255.0 is valid and 255.0.255.0 is not.`,
       )
     }
     return { address, prefix }
@@ -174,7 +175,7 @@ function parseCidr(input: string): { address: number; prefix: number } {
     throw new Error(`“/${prefixPart}” is not a prefix length. Use a number from 0 to 32.`)
   }
   const prefix = Number(prefixPart)
-  if (prefix > 32) throw new Error(`/${prefix} is impossible. An IPv4 address is only 32 bits.`)
+  if (prefix > 32) throw new Error(`/${prefix} is not possible. An IPv4 prefix goes from 0 to 32.`)
   return { address, prefix }
 }
 
@@ -215,12 +216,12 @@ function parseIpv6(text: string): bigint {
     groups = expand(head)
     if (groups.length !== 8) {
       throw new Error(
-        `“${raw}” has ${groups.length} groups. A full IPv6 address has eight. Use :: to stand in for a run of zero groups.`,
+        `“${raw}” has ${groups.length} groups. A full IPv6 address has eight. Use :: for a run of zero groups.`,
       )
     }
   } else {
     if (raw.split('::').length > 2) {
-      throw new Error('An IPv6 address may contain :: only once. Otherwise it is ambiguous.')
+      throw new Error('An IPv6 address can contain :: only once.')
     }
     const left = expand(head)
     const right = expand(tail)
@@ -231,7 +232,7 @@ function parseIpv6(text: string): bigint {
   let value = 0n
   for (const group of groups) {
     if (!/^[0-9a-fA-F]{1,4}$/.test(group)) {
-      throw new Error(`“${group}” is not a valid IPv6 group. A group is one to four hex digits.`)
+      throw new Error(`“${group}” is not a valid IPv6 group. Use one to four hex digits.`)
     }
     value = (value << 16n) | BigInt(Number.parseInt(group, 16))
   }
@@ -298,7 +299,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
     } catch (error) {
       return {
         info: null,
-        error: error instanceof Error ? error.message : 'That address could not be parsed.',
+        error: error instanceof Error ? error.message : 'This address could not be read.',
       }
     }
   }, [cidr])
@@ -317,7 +318,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
       return {
         blocks: [],
         total: 0,
-        error: error instanceof Error ? error.message : 'That range could not be parsed.',
+        error: error instanceof Error ? error.message : 'This range could not be read.',
       }
     }
   }, [rangeStart, rangeEnd])
@@ -366,7 +367,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
       }
     } catch (error) {
       return {
-        error: error instanceof Error ? error.message : 'That IPv6 address could not be parsed.',
+        error: error instanceof Error ? error.message : 'This IPv6 address could not be read.',
         compressed: '',
         expanded: '',
         network: '',
@@ -386,7 +387,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
       <div className="space-y-5">
         <ToolPanel
           title="Address range"
-          description="Give the first and last address you want covered, and this finds the smallest set of CIDR blocks that covers exactly that range."
+          description="Give the first and last address to get the smallest set of CIDR blocks that covers the range."
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <EncodeField label="Start address" htmlFor="range-start">
@@ -414,7 +415,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
         {!rangeResult.error && rangeResult.blocks.length > 0 ? (
           <ToolPanel
             title={`${rangeResult.blocks.length} block${rangeResult.blocks.length === 1 ? '' : 's'}`}
-            description={`Covering ${formatNumber(rangeResult.total, 0)} addresses.`}
+            description={`Covering ${countOf(rangeResult.total, 'address', 'addresses')}.`}
             footer={
               <CopyButton
                 value={rangeResult.blocks.map((block) => block.cidr).join('\n')}
@@ -442,7 +443,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
                 </TableBody>
               </Table>
             </div>
-            <Formula caption="Each block starts on an address that is already aligned to its own size, which is why an arbitrary range usually needs several of them.">
+            <Formula caption="Each block starts at a multiple of its own size, so most ranges need several blocks.">
               {`${rangeStart} – ${rangeEnd}\n= ${formatNumber(rangeResult.total, 0)} addresses\n= ${rangeResult.blocks.map((b) => b.cidr).join(' + ')}`}
             </Formula>
           </ToolPanel>
@@ -457,12 +458,12 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
       <div className="space-y-5">
         <ToolPanel
           title="IPv4 address"
-          description="Every representation of the same 32 bits, side by side."
+          description="The same 32 bits in each notation."
         >
           <EncodeField
             label="Address"
             htmlFor="binary-ip"
-            hint="A plain address, or one with a /prefix if you want the mask broken down too."
+            hint="An address, or one with a /prefix to see the mask too."
           >
             <Input
               id="binary-ip"
@@ -556,7 +557,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
         title={mode === 'cidr-range' ? 'CIDR block' : 'Network'}
         description={
           mode === 'cidr-range'
-            ? 'Enter a block in CIDR notation to see exactly which addresses it contains.'
+            ? 'Enter a block in CIDR notation to see which addresses it contains.'
             : 'Enter an address with a prefix (192.168.1.0/24) or a dotted mask (192.168.1.0/255.255.255.0).'
         }
       >
@@ -581,7 +582,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
               value={formatNumber(usable, 0)}
               hint={
                 cloudReserved
-                  ? 'AWS, Azure and GCP each reserve five addresses per subnet'
+                  ? 'Five addresses per subnet are reserved, as on AWS and Azure'
                   : info.prefix === 31
                     ? 'RFC 3021 point-to-point link'
                     : 'Network and broadcast excluded'
@@ -615,7 +616,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
                   onCheckedChange={setCloudReserved}
                 />
                 <label htmlFor="cloud-reserved" className="text-sm text-foreground">
-                  Cloud mode: AWS, Azure and GCP reserve 5 addresses
+                  Cloud mode: 5 reserved addresses per subnet
                 </label>
               </div>
             }
@@ -646,18 +647,15 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
               </Table>
             </div>
 
-            <Formula caption="The mask picks out the network bits with a bitwise AND; the wildcard is its complement.">
+            <Formula caption="The network address is the address AND the mask. The wildcard mask is the inverted mask.">
               {`prefix /${info.prefix}\nmask      = ${binaryIpv4(info.mask)}  (${formatIpv4(info.mask)})\naddress   = ${binaryIpv4(info.address)}  (${formatIpv4(info.address)})\nAND       = ${binaryIpv4(info.network)}  (${formatIpv4(info.network)})\n\nhosts = 2^(32 − ${info.prefix}) ${info.prefix <= 30 ? '− 2' : ''} = ${formatNumber(info.prefix <= 30 ? info.total - 2 : info.usable, 0)}`}
             </Formula>
 
             {cloudReserved ? (
               <Alert role="note">
-                <AlertTitle>What the cloud providers take</AlertTitle>
+                <AlertTitle>Addresses that cloud providers reserve</AlertTitle>
                 <AlertDescription>
-                  In an AWS VPC subnet the network address, the VPC router (.1), the DNS resolver
-                  (.2), a reserved future address (.3) and the broadcast address are all unavailable:
-                  five per subnet instead of two. Azure and GCP reserve the same count. A /24
-                  therefore gives you 251 usable addresses, not 254.
+                  In an AWS VPC subnet, the network address, the router (.1), the DNS resolver (.2), one reserved address (.3) and the broadcast address are not available, so a /24 has 251 usable addresses. Azure also reserves five, and Google Cloud reserves four.
                 </AlertDescription>
               </Alert>
             ) : null}
@@ -666,7 +664,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
           {mode === 'subnet' ? (
             <ToolPanel
               title="Split this block"
-              description="Divide the network into equal smaller subnets, the first step of a VLSM plan."
+              description="Divide the network into smaller subnets of equal size."
             >
               <EncodeField
                 label="New prefix length"
@@ -693,9 +691,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
               {splits ? (
                 <>
                   <p className="text-sm text-muted-foreground">
-                    {formatNumber(splits.count, 0)} subnets of {formatNumber(splits.size, 0)}{' '}
-                    addresses each.
-                    {splits.truncated ? ' First 128 shown.' : ''}
+                    {countOf(splits.count, 'subnet', 'subnets')} with {countOf(splits.size, 'address', 'addresses')} each. {splits.truncated ? ' First 128 shown.' : ''}
                   </p>
                   <div className="max-h-96 overflow-auto rounded-lg">
                     <Table>
@@ -742,7 +738,7 @@ export default function DevEncodeSubnet({ mode = 'subnet' }: Props) {
                   IPv6 prefix
                 </span>
               }
-              description="128-bit arithmetic done with BigInt, so a /48 reports its 1,208,925,819,614,629,174,706,176 addresses exactly rather than in floating point."
+              description="Large IPv6 numbers show without rounding: a /48 has 1,208,925,819,614,629,174,706,176 addresses."
             >
               <EncodeField label="IPv6 address / prefix" htmlFor="v6-input">
                 <Input

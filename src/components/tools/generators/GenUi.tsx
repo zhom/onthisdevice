@@ -164,7 +164,7 @@ export function ColorField({ label, value, onChange, hint, className, trailing }
           id={swatchId}
           type="color"
           value={hex}
-          aria-label={`${typeof label === 'string' ? label : 'Colour'} picker`}
+          aria-label={`${typeof label === 'string' ? label : 'Color'} picker`}
           onChange={(event) => onChange(event.target.value)}
           className="size-9 shrink-0 cursor-pointer rounded-md border border-border bg-transparent p-0.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         />
@@ -182,7 +182,7 @@ export function ColorField({ label, value, onChange, hint, className, trailing }
       </div>
       {invalid ? (
         <p className="text-xs text-destructive">
-          Not a color this tool understands. Try a hex value such as <code>#2563eb</code>.
+          Not a color. Use a hex value such as <code>#2563eb</code>.
         </p>
       ) : hint ? (
         <p className="text-xs text-pretty text-muted-foreground">{hint}</p>

@@ -14,10 +14,10 @@ import type { EccLevel, LoadedImage } from './qrlib'
 import { ECC_MAX_LOGO, loadImage } from './qrlib'
 
 const ECC_OPTIONS: { value: EccLevel; label: string; title: string }[] = [
-  { value: 'L', label: 'L', title: 'Low: about 7% of the symbol can be damaged' },
-  { value: 'M', label: 'M', title: 'Medium: about 15% recoverable (the usual default)' },
-  { value: 'Q', label: 'Q', title: 'Quartile: about 25% recoverable' },
-  { value: 'H', label: 'H', title: 'High: about 30% recoverable, needed for a center logo' },
+  { value: 'L', label: 'L', title: 'Low: about 7% of the code can be damaged' },
+  { value: 'M', label: 'M', title: 'Medium: about 15% can be damaged (the usual choice)' },
+  { value: 'Q', label: 'Q', title: 'Quartile: about 25% can be damaged' },
+  { value: 'H', label: 'H', title: 'High: about 30% can be damaged. Needed for a center logo' },
 ]
 
 const EXAMPLES: { label: string; value: string }[] = [
@@ -60,7 +60,7 @@ export default function QrCodeGenerator() {
       setLogo(loaded)
       setLogoName(file.name)
     } catch (err) {
-      setLogoError(err instanceof Error ? err.message : 'That image could not be read.')
+      setLogoError(err instanceof Error ? err.message : 'This image could not be read. Try a PNG, JPG or SVG.')
     }
   }, [])
 
@@ -73,8 +73,8 @@ export default function QrCodeGenerator() {
   return (
     <div className="flex flex-col gap-6">
       <ToolPanel
-        title="What should the code contain?"
-        description="Any text works. A URL is the most common use, but phone numbers, email drafts and coordinates all have their own schemes."
+        title="Content"
+        description="Enter a URL or any text. Phone numbers, emails and locations also work."
       >
         <Field label="Text or URL" htmlFor="qr-text">
           <Textarea
@@ -117,7 +117,7 @@ export default function QrCodeGenerator() {
               max={2048}
               step={32}
               unit="px"
-              hint="The exported PNG is exactly this wide. The SVG is resolution-independent whatever you choose."
+              hint="The width of the PNG. The SVG scales to any size."
             />
 
             <NumberSlider
@@ -127,7 +127,7 @@ export default function QrCodeGenerator() {
               min={0}
               max={10}
               unit="modules"
-              hint="The blank border around the symbol. The QR specification requires 4 modules; below that, scanners start to struggle."
+              hint="The blank border around the code. Scanners need 4 modules."
             />
 
             <ColorField label="Foreground (dark modules)" value={dark} onChange={setDark} />
@@ -145,7 +145,7 @@ export default function QrCodeGenerator() {
                   Transparent background
                 </Label>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Leaves the light modules unpainted. Only safe over a plain, light surface.
+                  Use it only on a plain, light surface.
                 </p>
               </div>
               <Switch id="qr-transparent" checked={transparent} onCheckedChange={setTransparent} />
@@ -156,7 +156,7 @@ export default function QrCodeGenerator() {
               value={ecc}
               options={ECC_OPTIONS}
               onChange={setEcc}
-              hint="Higher levels survive more damage and dirt but pack fewer characters into the same symbol size."
+              hint="Higher levels survive more damage but make the code denser."
             />
 
             {ratio < 4 || inverted ? (
@@ -167,8 +167,8 @@ export default function QrCodeGenerator() {
                 </AlertTitle>
                 <AlertDescription>
                   {inverted
-                    ? 'The dark modules are lighter than the background. Most scanners assume dark-on-light and will refuse to read this. Swap the two colors.'
-                    : `The two colors have a contrast ratio of ${ratio.toFixed(2)}:1. Aim for 4:1 or better. Cheap phone cameras and printed codes need the margin.`}
+                    ? 'The dark modules are lighter than the background, and most scanners cannot read that. Swap the two colors.'
+                    : `The contrast is ${ratio.toFixed(2)}:1. Use at least 4:1, so that phone cameras can read the printed code.`}
                 </AlertDescription>
               </Alert>
             ) : (
@@ -182,7 +182,7 @@ export default function QrCodeGenerator() {
 
           <ToolPanel
             title="Center logo (optional)"
-            description="A logo covers part of the symbol. Error correction is what makes that survivable, so raise the level when the logo grows."
+            description="A logo hides part of the code. For a larger logo, raise the error-correction level."
           >
             {logo ? (
               <div className="flex flex-col gap-4">
@@ -216,16 +216,16 @@ export default function QrCodeGenerator() {
                   min={5}
                   max={35}
                   unit="%"
-                  hint={`At level ${ecc} you can safely cover about ${Math.round(maxLogo * 100)}% of the symbol width.`}
+                  hint={`At level ${ecc}, the logo can cover about ${Math.round(maxLogo * 100)}% of the width.`}
                 />
 
                 <div className="flex items-center justify-between gap-3 rounded-lg bg-muted p-3">
                   <div className="min-w-0">
                     <Label htmlFor="qr-logo-pad" className="text-sm">
-                      Clear a plate behind the logo
+                      Background behind the logo
                     </Label>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      Draws the background color under the logo so it does not sit on top of modules.
+                      Puts the background color under the logo.
                     </p>
                   </div>
                   <Switch id="qr-logo-pad" checked={logoPadded} onCheckedChange={setLogoPadded} />
@@ -236,9 +236,7 @@ export default function QrCodeGenerator() {
                     <TriangleAlert aria-hidden="true" />
                     <AlertTitle>This logo is likely too large</AlertTitle>
                     <AlertDescription>
-                      Covering {Math.round(logoScale * 100)}% of the width exceeds what level {ecc} can
-                      reconstruct. Shrink the logo or switch to level H, then test the code with a real
-                      phone before printing it.
+                      The logo covers {Math.round(logoScale * 100)}% of the width, too much for level {ecc}. Make it smaller or use level H, then test the code with a phone before you print it.
                     </AlertDescription>
                   </Alert>
                 ) : null}
@@ -250,7 +248,7 @@ export default function QrCodeGenerator() {
                 maxSizeMb={10}
                 icon={ImagePlus}
                 title="Drop a logo image"
-                hint="PNG with transparency works best"
+                hint="A PNG with a transparent background works best"
               />
             )}
 
@@ -270,7 +268,7 @@ export default function QrCodeGenerator() {
             logoScale={logoScale}
             logoPadded={logoPadded}
             filename="qr-code"
-            emptyHint="Type a URL or any text above and the QR code appears here."
+            emptyHint="Type a URL or any text above to get the QR code."
           />
         </ToolPanel>
       </div>

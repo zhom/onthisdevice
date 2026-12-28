@@ -12,7 +12,7 @@ export const CLEAN_DEFS: Def[] = [
     icon: 'Space',
     family: 'text',
     faqs: [
-      { q: 'Does it remove line breaks too?', a: 'No. Lines stay as they are. To join lines, use the remove line breaks tool; to delete blank lines, use remove empty lines.' },
+      { q: 'Does it remove line breaks too?', a: 'No. To join lines, use the remove line breaks tool. To delete blank lines, use remove empty lines.' },
       { q: 'What is a non-breaking space?', a: 'A space character (U+00A0) that looks normal but stops a line from breaking. Text copied from web pages and word processors often contains it, and it breaks searches.' },
       { q: 'Does it change spaces inside code?', a: 'Yes, every run of spaces becomes one. Turn off trimming to keep indentation at the start of lines, or use tabs to spaces for code.' },
     ],
@@ -58,7 +58,7 @@ export const CLEAN_DEFS: Def[] = [
         h: 'How it works',
         p: [
           'The text is split into lines at every line ending: LF, CRLF or CR. A line is empty when it has no characters other than spaces and tabs. Empty lines are dropped and the rest are joined with LF.',
-          'With paragraphs kept, a run of empty lines between two lines of text becomes exactly one empty line, so the structure stays readable.',
+          'With paragraphs kept, a run of empty lines between two lines of text becomes one empty line.',
         ],
       },
     ],
@@ -206,7 +206,7 @@ export const CLEAN_DEFS: Def[] = [
         h: 'What counts as special',
         p: [
           'Any character that is not a letter (Unicode category L), a number (category N) or whitespace is removed: symbols, currency signs, arrows, emoji, math signs and, unless you keep it, punctuation.',
-          'This is stricter than remove punctuation, which keeps symbols, and gentler than remove non-ASCII, which also removes letters outside A to Z.',
+          'This is stricter than remove punctuation, which keeps symbols, and less strict than remove non-ASCII, which also removes letters outside A to Z.',
         ],
       },
     ],
@@ -344,7 +344,7 @@ export const CLEAN_DEFS: Def[] = [
         h: 'How repeats are found',
         p: [
           'In the default mode, a word followed by whitespace and the same word again is reduced to one copy. This catches the doubled words that spell checkers often miss, especially across a line break.',
-          'In every repeat mode, the tool remembers each word it has seen and deletes later copies. Use it on lists of tags or keywords; on prose it will remove words such as "the" and break sentences.',
+          'In every repeat mode, the tool remembers each word it has seen and deletes later copies. Use it on lists of tags or keywords. In normal text it removes words such as "the" and breaks sentences.',
         ],
       },
     ],

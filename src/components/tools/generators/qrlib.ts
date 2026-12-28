@@ -48,7 +48,7 @@ export interface QrLogo {
 export class QrTooLongError extends Error {
   constructor(level: EccLevel) {
     super(
-      `That is too much data for one QR code at error-correction level ${level}. Shorten the text, or drop to a lower correction level.`,
+      `There is too much text for one QR code at error-correction level ${level}. Shorten the text or choose a lower level.`,
     )
     this.name = 'QrTooLongError'
   }
@@ -59,7 +59,7 @@ export class QrTooLongError extends Error {
  * cannot fit in a version-40 symbol at the requested correction level.
  */
 export function createMatrix(text: string, level: EccLevel): QrMatrix {
-  if (text.length === 0) throw new Error('There is nothing to encode yet.')
+  if (text.length === 0) throw new Error('There is nothing to encode yet. Enter some text.')
   let qr
   try {
     qr = QRCode.create(text, { errorCorrectionLevel: level as QRCodeErrorCorrectionLevel })
@@ -100,7 +100,7 @@ export function drawQr(
   canvas.height = edge
 
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('Your browser blocked the 2D canvas this tool needs to draw the code.')
+  if (!ctx) throw new Error('Your browser does not let this page draw images (2D canvas). Try another browser.')
 
   ctx.clearRect(0, 0, edge, edge)
   if (style.light) {
@@ -249,7 +249,7 @@ export function canvasToPngBlob(canvas: HTMLCanvasElement): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {
       if (blob) resolve(blob)
-      else reject(new Error('The browser could not turn the canvas into a PNG.'))
+      else reject(new Error('The browser could not make a PNG. Download the SVG.'))
     }, 'image/png')
   })
 }
@@ -268,7 +268,7 @@ export async function loadImage(file: Blob): Promise<LoadedImage> {
     const image = await new Promise<HTMLImageElement>((resolve, reject) => {
       const img = new Image()
       img.onload = () => resolve(img)
-      img.onerror = () => reject(new Error('That image could not be decoded. Try a PNG, JPG or SVG.'))
+      img.onerror = () => reject(new Error('This image could not be read. Try a PNG, JPG or SVG.'))
       img.src = url
     })
     const aspect = image.naturalWidth / Math.max(1, image.naturalHeight)

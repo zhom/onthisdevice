@@ -1,11 +1,6 @@
 import type { Def, Section } from './types'
 import { def } from './types'
 
-const LOCAL: Section = {
-  h: 'Nothing is sent',
-  p: ['The conversion is JavaScript in this tab. Tokens, URLs with keys and private data are not uploaded, and the page works offline after it loads.'],
-}
-
 const ESCAPES = (lang: string, extra: readonly (readonly string[])[]): Section => ({
   h: `${lang} escape sequences`,
   table: {
@@ -32,7 +27,6 @@ export const ENCODE_DEFS: Def[] = [
     related: ['base64-encoder-decoder', 'base32-encoder-decoder', 'ascii85-encoder-decoder', 'hex-to-text'],
     explainer: [
       { h: 'How Base58 works', p: ['The bytes are read as one big number, which is written in base 58 with the alphabet `123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz`. Base58 makes the output about 37% longer than the input, a little more than Base64.'] },
-      LOCAL,
     ],
   }),
   def({
@@ -52,7 +46,6 @@ export const ENCODE_DEFS: Def[] = [
     related: ['base58-encoder-decoder', 'base64-encoder-decoder', 'base32-encoder-decoder', 'text-to-hex'],
     explainer: [
       { h: 'How it works', p: ['Each group of 4 bytes is read as a 32-bit number and written as 5 digits in base 85, using the characters ! (33) to u (117). A short last group is padded with zeros, encoded, and cut to its length plus one.'], code: 'Man  ->  9jqo^' },
-      LOCAL,
     ],
   }),
   def({
@@ -65,9 +58,9 @@ export const ENCODE_DEFS: Def[] = [
     icon: 'Globe',
     family: 'encode',
     faqs: [
-      { q: 'Why do domains need Punycode?', a: 'The DNS only allows letters a to z, digits and hyphens. Punycode writes other characters in that alphabet, with the prefix xn-- on each converted label.' },
+      { q: 'Why do domains need Punycode?', a: 'The DNS only allows letters a to z, digits and hyphens. Punycode writes other characters in that alphabet, and adds the prefix xn-- to each converted label.' },
       { q: 'Can it check for look-alike domains?', a: 'Decode a suspicious xn-- domain to see its real characters. A Cyrillic а looks like a Latin a but gives a different domain.' },
-      { q: 'Are email addresses supported?', a: 'Yes. Only the domain after the @ is converted; the part before it stays as typed.' },
+      { q: 'Are email addresses supported?', a: 'Yes. Only the domain after the @ changes.' },
     ],
     related: ['url-encoder-decoder', 'url-parser', 'domain-extension-lookup', 'unicode-character-lookup'],
     explainer: [
@@ -90,7 +83,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'Which character set is used?', a: 'UTF-8. é is written as =C3=A9, its two UTF-8 bytes.' },
     ],
     related: ['base64-encoder-decoder', 'url-encoder-decoder', 'html-entity-encoder', 'unicode-escape-converter'],
-    explainer: [{ h: 'Encoding rules', list: ['Printable ASCII from ! to ~ stays, except =, which becomes =3D.', 'Spaces and tabs stay, except at the end of a line, where they become =20 and =09.', 'Other bytes become =XX in uppercase hex.', 'Lines longer than 76 characters get soft breaks.'] }, LOCAL],
+    explainer: [{ h: 'Encoding rules', list: ['Printable ASCII from ! to ~ stays, except =, which becomes =3D.', 'Spaces and tabs stay, except at the end of a line, where they become =20 and =09.', 'Other bytes become =XX in uppercase hex.', 'Lines longer than 76 characters get soft breaks.'] }],
   }),
   def({
     slug: 'unicode-escape-converter',
@@ -109,7 +102,6 @@ export const ENCODE_DEFS: Def[] = [
     related: ['javascript-string-escape', 'html-entity-encoder', 'unicode-character-lookup', 'json-escape'],
     explainer: [
       { h: 'Escape formats for é (U+00E9) and 😀 (U+1F600)', table: { head: ['Format', 'é', '😀'], rows: [['JavaScript, JSON, Java', '\\u00E9', '\\uD83D\\uDE00'], ['JavaScript ES6', '\\u{E9}', '\\u{1F600}'], ['Python', '\\u00E9', '\\U0001F600'], ['CSS', '\\E9', '\\1F600'], ['HTML', '&#xE9;', '&#x1F600;']] } },
-      LOCAL,
     ],
   }),
   def({
@@ -127,7 +119,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'Is this the same as JSON escaping?', a: 'Close. JSON allows only double quotes and \\u escapes. Use the JSON escape tool for JSON.' },
     ],
     related: ['json-escape', 'java-string-escape', 'c-string-escape', 'unicode-escape-converter'],
-    explainer: [ESCAPES('JavaScript', [['Single quote', "\\'"], ['Backtick', '\\`'], ['Any code point', '\\u{1F600}']]), LOCAL],
+    explainer: [ESCAPES('JavaScript', [['Single quote', "\\'"], ['Backtick', '\\`'], ['Any code point', '\\u{1F600}']])],
   }),
   def({
     slug: 'java-string-escape',
@@ -144,7 +136,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'Why escape non-ASCII characters?', a: 'Source files in an unknown encoding can corrupt é or emoji. \\u escapes keep the file pure ASCII.' },
     ],
     related: ['javascript-string-escape', 'c-string-escape', 'json-escape', 'unicode-escape-converter'],
-    explainer: [ESCAPES('Java', [['Backspace', '\\b'], ['Form feed', '\\f'], ['Any UTF-16 unit', '\\u00E9']]), LOCAL],
+    explainer: [ESCAPES('Java', [['Backspace', '\\b'], ['Form feed', '\\f'], ['Any UTF-16 unit', '\\u00E9']])],
   }),
   def({
     slug: 'c-string-escape',
@@ -161,7 +153,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'Is the null character kept?', a: 'Yes. It is written as \\0. Many C functions stop at it, so check that you want it.' },
     ],
     related: ['java-string-escape', 'javascript-string-escape', 'hex-to-text', 'unicode-escape-converter'],
-    explainer: [ESCAPES('C', [['Bell', '\\a'], ['Byte in hex', '\\x41'], ['Byte in octal', '\\101']]), LOCAL],
+    explainer: [ESCAPES('C', [['Bell', '\\a'], ['Byte in hex', '\\x41'], ['Byte in octal', '\\101']])],
   }),
   def({
     slug: 'html-to-jsx',
@@ -180,7 +172,6 @@ export const ENCODE_DEFS: Def[] = [
     related: ['svg-to-jsx', 'html-formatter', 'json-to-typescript', 'css-formatter'],
     explainer: [
       { h: 'Conversions', table: { head: ['HTML', 'JSX'], rows: [['class="a"', 'className="a"'], ['for="name"', 'htmlFor="name"'], ['style="margin-top: 8px"', "style={{ marginTop: '8px' }}"], ['<br>', '<br />'], ['tabindex="0"', 'tabIndex="0"'], ['<!-- note -->', '{/* note */}']] } },
-      LOCAL,
     ],
   }),
   def({
@@ -200,7 +191,6 @@ export const ENCODE_DEFS: Def[] = [
     related: ['html-to-jsx', 'svg-to-png', 'svg-to-base64', 'favicon-generator'],
     explainer: [
       { h: 'What the component looks like', code: 'export default function CheckIcon(props) {\n  return (\n    <svg viewBox="0 0 24 24" strokeWidth="2" {...props}>\n      <path d="M20 6 9 17l-5-5" />\n    </svg>\n  )\n}' },
-      LOCAL,
     ],
   }),
   def({
@@ -214,7 +204,7 @@ export const ENCODE_DEFS: Def[] = [
     family: 'encode',
     faqs: [
       { q: 'Why do two equal-looking strings not match?', a: 'é can be one code point (U+00E9) or e plus a combining accent (U+0065 U+0301). They look the same but compare as different until both are normalized.' },
-      { q: 'Which form should I use?', a: 'NFC for storing and comparing text; it is what the web and most systems expect. NFKC also for identifiers and search, because it folds look-alike compatibility characters.' },
+      { q: 'Which form should I use?', a: 'NFC for storing and comparing text, as most systems expect. NFKC for identifiers and search, because it also replaces look-alike characters.' },
       { q: 'Is NFKC safe for any text?', a: 'No. It changes meaning in some cases: ² becomes 2 and ﬁ becomes fi. Keep the original if the formatting matters.' },
     ],
     related: ['remove-accents', 'unicode-character-lookup', 'remove-non-ascii-characters', 'unicode-escape-converter'],
@@ -234,12 +224,11 @@ export const ENCODE_DEFS: Def[] = [
     faqs: [
       { q: 'What if the URL has no scheme?', a: 'A host such as example.com/path is read as https://example.com/path.' },
       { q: 'Are repeated query parameters shown?', a: 'Yes. Each one appears in the parameter table, and they become an array in the JSON.' },
-      { q: 'Which parser is used?', a: 'The WHATWG URL parser built into your browser, the same one that loads pages, so the result matches what the browser does.' },
+      { q: 'Which parser is used?', a: 'The WHATWG URL parser built into your browser, the same one that loads pages.' },
     ],
     related: ['query-string-to-json', 'url-encoder-decoder', 'extract-urls', 'utm-builder'],
     explainer: [
       { h: 'The parts of a URL', code: 'https://user:pass@shop.example.com:8443/products/shoes?color=red#reviews\n└─┬─┘   └───┬───┘ └──────┬───────┘ └┬─┘└──────┬──────┘ └───┬───┘ └──┬──┘\nscheme    userinfo       host        port     path         query   fragment' },
-      LOCAL,
     ],
   }),
   def({
@@ -257,7 +246,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'Are numbers converted?', a: 'No. Query values are always strings, so they stay strings.' },
     ],
     related: ['json-to-query-string', 'url-parser', 'url-encoder-decoder', 'json-formatter'],
-    explainer: [{ h: 'Example', code: '?q=shoes&tags=red&tags=sale&filter[size]=42\n\n{\n  "q": "shoes",\n  "tags": ["red", "sale"],\n  "filter": { "size": "42" }\n}' }, LOCAL],
+    explainer: [{ h: 'Example', code: '?q=shoes&tags=red&tags=sale&filter[size]=42\n\n{\n  "q": "shoes",\n  "tags": ["red", "sale"],\n  "filter": { "size": "42" }\n}' }],
   }),
   def({
     slug: 'json-to-query-string',
@@ -274,7 +263,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'What happens to null?', a: 'A null value gives an empty parameter: key=.' },
     ],
     related: ['query-string-to-json', 'url-encoder-decoder', 'utm-builder', 'url-parser'],
-    explainer: [{ h: 'Array formats', table: { head: ['Option', 'Result for {"tags": ["a", "b"]}'], rows: [['Repeat', 'tags=a&tags=b'], ['Brackets', 'tags[]=a&tags[]=b'], ['Indexes', 'tags[0]=a&tags[1]=b'], ['Comma', 'tags=a%2Cb']] } }, LOCAL],
+    explainer: [{ h: 'Array formats', table: { head: ['Option', 'Result for {"tags": ["a", "b"]}'], rows: [['Repeat', 'tags=a&tags=b'], ['Brackets', 'tags[]=a&tags[]=b'], ['Indexes', 'tags[0]=a&tags[1]=b'], ['Comma', 'tags=a%2Cb']] } }],
   }),
   def({
     slug: 'user-agent-parser',
@@ -286,14 +275,13 @@ export const ENCODE_DEFS: Def[] = [
     icon: 'Monitor',
     family: 'encode',
     faqs: [
-      { q: 'Why does every browser say Mozilla?', a: 'For historical compatibility: servers once sent better pages to Mozilla, so every browser added the word. Parsers look for the specific tokens that follow.' },
+      { q: 'Why does every browser say Mozilla?', a: 'Servers once sent better pages to Mozilla, so every browser added the word. The parser reads the parts after it.' },
       { q: 'Why is the Windows version "10 or 11"?', a: 'Windows 11 browsers still send Windows NT 10.0, so the user agent cannot tell them apart.' },
       { q: 'Can a user agent be trusted?', a: 'No. Any client can send any string. Use it for statistics, not for security decisions.' },
     ],
     related: ['browser-version-checker', 'http-status-codes', 'ip-address-lookup', 'url-parser'],
     explainer: [
       { h: 'How the parser reads a user agent', p: ['The order of checks matters, because many browsers copy each other\'s tokens. Edge and Opera say Chrome, Chrome says Safari, and every browser on iOS uses the system WebKit engine whatever its name. The parser checks the most specific tokens first, then reads the OS name and version, the device type from words such as Mobile and Tablet, and the CPU from tokens such as x86_64 and arm64.'] },
-      LOCAL,
     ],
   }),
   def({
@@ -308,13 +296,12 @@ export const ENCODE_DEFS: Def[] = [
     popular: true,
     faqs: [
       { q: 'Which curl options are supported?', a: '-X, -H, -d and its --data variants, --data-urlencode, --json, -F, -u, -b, -A, -e, -G, -I, -L and -k, in short or long form, including commands copied from browser developer tools.' },
-      { q: 'Is my token sent anywhere?', a: 'No. The command is parsed in this tab. Authorization headers and cookies stay on your device.' },
+      { q: 'Is my token sent anywhere?', a: 'No. The command stays in this tab, with its authorization headers and cookies.' },
       { q: 'Why is redirect set to manual?', a: 'curl does not follow redirects unless you pass -L, so the code does the same. Add -L to follow them.' },
     ],
     related: ['url-parser', 'json-formatter', 'http-status-codes', 'base64-encoder-decoder'],
     explainer: [
       { h: 'How the command is read', p: ['The command is split into words the way a POSIX shell does: single quotes, double quotes, $\'...\' strings and backslash line continuations. Options are matched to the request method, URL, headers and body. A JSON body is pretty-printed into the target language when the content type is JSON.'] },
-      LOCAL,
     ],
   }),
   def({
@@ -334,14 +321,13 @@ export const ENCODE_DEFS: Def[] = [
     related: ['xpath-tester', 'json-formatter', 'json-viewer', 'regex-tester'],
     explainer: [
       { h: 'Examples', table: { head: ['Expression', 'Result'], rows: [['$.store.book[*].author', 'Every author'], ['$..price', 'Every price at any depth'], ['$.store.book[-1]', 'The last book'], ['$.store.book[0:2]', 'The first two books'], ['$..book[?(@.isbn)]', 'Books that have an isbn'], ['$..book[?(@.price < 10)].title', 'Titles of books under 10']] } },
-      LOCAL,
     ],
   }),
   def({
     slug: 'xpath-tester',
     title: 'XPath Tester',
     h1: 'XPath tester',
-    description: 'Run XPath expressions on XML or HTML and see the matching nodes, text, numbers or booleans. Uses the XPath 1.0 engine of your browser. Nothing is uploaded.',
+    description: 'Run XPath expressions on XML or HTML and see the matching nodes, text, numbers or booleans. Uses the XPath 1.0 engine that is built into your browser.',
     keywords: ['xpath online', 'xpath evaluator', 'test xpath', 'xpath query', 'xpath checker'],
     category: 'dev',
     icon: 'Search',
@@ -354,7 +340,6 @@ export const ENCODE_DEFS: Def[] = [
     related: ['jsonpath-tester', 'xml-formatter', 'xml-viewer', 'regex-tester'],
     explainer: [
       { h: 'Examples', table: { head: ['Expression', 'Result'], rows: [['//book/title', 'Every title of a book'], ['//book[price > 10]/title', 'Titles of books over 10'], ['//title/@lang', 'Every lang attribute'], ['count(//book)', 'The number of books'], ["//book[contains(title, 'XML')]", 'Books with XML in the title']] } },
-      LOCAL,
     ],
   }),
   def({
@@ -372,7 +357,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'What is the JSON Patch?', a: 'An RFC 6902 list of operations (replace, remove, add) that turns the first document into the second. Apply it with any JSON Patch library.' },
     ],
     related: ['diff-checker-code', 'text-diff-checker', 'json-formatter', 'jsonpath-tester'],
-    explainer: [{ h: 'How the comparison works', p: ['Both documents are parsed and walked together. A key present in only one document is added or removed, and a value that differs is changed. Paths use JSONPath notation ($.dependencies.b) in the table and JSON Pointer (/dependencies/b) in the patch.'] }, LOCAL],
+    explainer: [{ h: 'How the comparison works', p: ['Both documents are parsed and walked together. A key present in only one document is added or removed, and a value that differs is changed. Paths use JSONPath notation ($.dependencies.b) in the table and JSON Pointer (/dependencies/b) in the patch.'] }],
   }),
   def({
     slug: 'objectid-decoder',
@@ -389,7 +374,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'Does the ObjectId show the server?', a: 'Not in current versions. The 5 middle bytes are random per process, not a machine ID.' },
     ],
     related: ['snowflake-id-decoder', 'ulid-generator', 'uuid-generator', 'unix-timestamp-converter'],
-    explainer: [{ h: 'The 12 bytes of an ObjectId', table: { head: ['Bytes', 'Hex chars', 'Meaning'], rows: [['0 to 3', '1 to 8', 'Seconds since the Unix epoch'], ['4 to 8', '9 to 18', 'Random value, unique per process'], ['9 to 11', '19 to 24', 'Counter, starting at a random value']] } }, LOCAL],
+    explainer: [{ h: 'The 12 bytes of an ObjectId', table: { head: ['Bytes', 'Hex chars', 'Meaning'], rows: [['0 to 3', '1 to 8', 'Seconds since the Unix epoch'], ['4 to 8', '9 to 18', 'Random value, unique per process'], ['9 to 11', '19 to 24', 'Counter, starting at a random value']] } }],
   }),
   def({
     slug: 'snowflake-id-decoder',
@@ -419,11 +404,11 @@ export const ENCODE_DEFS: Def[] = [
     family: 'encode',
     faqs: [
       { q: 'How is a ULID different from a UUID?', a: 'A ULID starts with a 48-bit millisecond timestamp, so IDs sort by time as text. It is 26 characters instead of 36 and uses Crockford Base32, which avoids I, L, O and U.' },
-      { q: 'What does monotonic mean?', a: 'IDs made in the same millisecond increase the random part by one instead of drawing a new one, so they still sort in creation order.' },
+      { q: 'What does monotonic mean?', a: 'For IDs made in the same millisecond, the random part goes up by one, so they still sort in creation order.' },
       { q: 'Is it random enough?', a: 'The 80 random bits come from crypto.getRandomValues, the browser random generator for cryptography.' },
     ],
     related: ['uuid-generator', 'nanoid-generator', 'objectid-decoder', 'random-string-generator'],
-    explainer: [{ h: 'The structure', code: ' 01HZY8G4Q3      7R8VXK9W2M6T5N4BCD\n|----------|    |----------------|\n timestamp          randomness\n  48 bits             80 bits' }, LOCAL],
+    explainer: [{ h: 'The structure', code: ' 01HZY8G4Q3      7R8VXK9W2M6T5N4BCD\n|----------|    |----------------|\n timestamp          randomness\n  48 bits             80 bits' }],
   }),
   def({
     slug: 'nanoid-generator',
@@ -435,12 +420,12 @@ export const ENCODE_DEFS: Def[] = [
     icon: 'Fingerprint',
     family: 'encode',
     faqs: [
-      { q: 'How long should an ID be?', a: 'The default of 21 URL-safe characters has 126 bits, about as many as a random UUID. Shorter IDs are fine when you make fewer of them; check the collision figure.' },
+      { q: 'How long should an ID be?', a: 'The default of 21 URL-safe characters has 126 bits, about as many as a random UUID. If you make only a few IDs, they can be shorter. Check the collision figure.' },
       { q: 'Are the IDs biased?', a: 'No. Random bytes are masked to the next power of two and values beyond the alphabet are thrown away, so every character is equally likely.' },
       { q: 'Can I avoid look-alike characters?', a: 'Yes. The no look-alikes alphabet leaves out 1, l, I, 0, O and similar characters, for IDs that people read or type.' },
     ],
     related: ['ulid-generator', 'uuid-generator', 'random-string-generator', 'password-generator'],
-    explainer: [{ h: 'Collision probability', p: ['With an alphabet of A characters and a length of L, an ID has L × log2(A) bits. By the birthday bound, you can generate about √(2 × 2^bits × ln(1/0.99)) IDs before the chance of any two being equal reaches 1%.'] }, LOCAL],
+    explainer: [{ h: 'Collision probability', p: ['With an alphabet of A characters and a length of L, an ID has L × log2(A) bits. By the birthday bound, you can generate about √(2 × 2^bits × ln(1/0.99)) IDs before the chance of any two being equal reaches 1%.'] }],
   }),
   def({
     slug: 'ipv6-expander',
@@ -457,7 +442,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'Are IPv4-mapped addresses supported?', a: 'Yes. ::ffff:192.0.2.128 is read with its dotted IPv4 tail.' },
     ],
     related: ['ip-to-decimal', 'subnet-calculator', 'extract-ip-addresses', 'ip-address-lookup'],
-    explainer: [{ h: 'Address types', table: { head: ['Prefix', 'Type'], rows: [['::1', 'Loopback'], ['fe80::/10', 'Link-local'], ['fc00::/7', 'Unique local (private)'], ['ff00::/8', 'Multicast'], ['2000::/3', 'Global unicast'], ['2001:db8::/32', 'Documentation']] } }, LOCAL],
+    explainer: [{ h: 'Address types', table: { head: ['Prefix', 'Type'], rows: [['::1', 'Loopback'], ['fe80::/10', 'Link-local'], ['fc00::/7', 'Unique local (private)'], ['ff00::/8', 'Multicast'], ['2000::/3', 'Global unicast'], ['2001:db8::/32', 'Documentation']] } }],
   }),
   def({
     slug: 'ip-to-decimal',
@@ -474,7 +459,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'Does it convert numbers back?', a: 'Yes. Any whole number from 0 to 4,294,967,295 becomes an IPv4 address.' },
     ],
     related: ['ipv4-to-binary', 'ipv6-expander', 'subnet-calculator', 'number-base-converter'],
-    explainer: [{ h: 'Example', code: '192.168.1.1\n= 192 × 256³ + 168 × 256² + 1 × 256 + 1\n= 3232235777\n= 0xC0A80101' }, LOCAL],
+    explainer: [{ h: 'Example', code: '192.168.1.1\n= 192 × 256³ + 168 × 256² + 1 × 256 + 1\n= 3232235777\n= 0xC0A80101' }],
   }),
   def({
     slug: 'mac-address-generator',
@@ -491,7 +476,7 @@ export const ENCODE_DEFS: Def[] = [
       { q: 'Can I use a vendor prefix?', a: 'Yes. The first bytes come from the prefix you type and the rest are random. Find a vendor with the MAC address lookup.' },
     ],
     related: ['mac-address-lookup', 'uuid-generator', 'random-string-generator', 'subnet-calculator'],
-    explainer: [{ h: 'The first byte', table: { head: ['Bit', 'Value 0', 'Value 1'], rows: [['0 (I/G)', 'Unicast', 'Multicast'], ['1 (U/L)', 'Assigned by the vendor', 'Locally administered']] } }, LOCAL],
+    explainer: [{ h: 'The first byte', table: { head: ['Bit', 'Value 0', 'Value 1'], rows: [['0 (I/G)', 'Unicast', 'Multicast'], ['1 (U/L)', 'Assigned by the vendor', 'Locally administered']] } }],
   }),
   def({
     slug: 'docker-run-to-compose',
@@ -504,11 +489,11 @@ export const ENCODE_DEFS: Def[] = [
     family: 'encode',
     faqs: [
       { q: 'Which options are converted?', a: 'Name, ports, volumes and --mount, environment and env files, networks, restart, user, working directory, entrypoint, hostname, labels, capabilities, devices, limits, health checks, logging and more. Anything else is listed under the result.' },
-      { q: 'Can I convert several containers?', a: 'Yes. Paste one command per line (or with backslash line breaks). Each becomes a service; shared networks and named volumes are declared once.' },
+      { q: 'Can I convert several containers?', a: 'Yes. Paste one command per line (or with backslash line breaks). Each becomes a service. Shared networks and named volumes are declared once.' },
       { q: 'What about --rm and -d?', a: 'They have no meaning in a Compose file: compose up -d detaches and compose down removes containers.' },
     ],
     related: ['yaml-formatter', 'yaml-validator', 'env-to-json', 'curl-to-code'],
-    explainer: [{ h: 'Example', code: 'docker run -d --name web -p 8080:80 -v ./site:/srv:ro web:1\n\nservices:\n  web:\n    image: web:1\n    container_name: web\n    ports:\n      - 8080:80\n    volumes:\n      - ./site:/srv:ro' }, LOCAL],
+    explainer: [{ h: 'Example', code: 'docker run -d --name web -p 8080:80 -v ./site:/srv:ro web:1\n\nservices:\n  web:\n    image: web:1\n    container_name: web\n    ports:\n      - 8080:80\n    volumes:\n      - ./site:/srv:ro' }],
   }),
   def({
     slug: 'csp-evaluator',
@@ -527,7 +512,6 @@ export const ENCODE_DEFS: Def[] = [
     related: ['csp-generator', 'http-status-codes', 'meta-tag-generator', 'htaccess-redirect-generator'],
     explainer: [
       { h: 'Severities', table: { head: ['Level', 'Meaning'], rows: [['High', 'An injected script can run despite the policy.'], ['Medium', 'A common bypass or a missing protection.'], ['Low', 'Hardening that limits damage.'], ['Info', 'Notes on compatibility and reporting.']] } },
-      LOCAL,
     ],
   }),
 ]

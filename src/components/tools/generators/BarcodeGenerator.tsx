@@ -60,7 +60,7 @@ function render(target: SVGSVGElement | HTMLCanvasElement, value: string, option
     lineColor: options.lineColor,
     background: options.background,
     valid: (ok: boolean) => {
-      if (!ok) throw new Error('The encoder rejected this value for the chosen symbology.')
+      if (!ok) throw new Error('The encoder does not accept this value for the chosen barcode type.')
     },
   })
 }
@@ -135,7 +135,7 @@ export default function BarcodeGenerator() {
       setRenderError(
         error instanceof Error
           ? error.message
-          : 'That value could not be encoded with the selected symbology.',
+          : 'This value cannot be encoded with the selected barcode type. Change the value or the type.',
       )
     }
   }, [validation, options])
@@ -163,10 +163,10 @@ export default function BarcodeGenerator() {
     try {
       render(canvas, validation.value, { ...options, barWidth: barWidth * scale, height: height * scale, fontSize: fontSize * scale, margin: margin * scale, textMargin: textMargin * scale })
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
-      if (!blob) throw new Error('The browser could not produce a PNG from the barcode.')
+      if (!blob) throw new Error('The browser could not make a PNG. Download the SVG.')
       downloadBlob(blob, `${filename}${scale > 1 ? `@${scale}x` : ''}.png`)
     } catch (error) {
-      setRenderError(error instanceof Error ? error.message : 'The PNG could not be created.')
+      setRenderError(error instanceof Error ? error.message : 'The PNG could not be made. Download the SVG.')
     }
   }
 
@@ -182,10 +182,10 @@ export default function BarcodeGenerator() {
     <div className="flex flex-col gap-6">
       <ToolPanel title="Barcode" description={info.blurb}>
         <div className="grid gap-4 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
-          <Field label="Symbology" htmlFor="bc-format">
+          <Field label="Barcode type" htmlFor="bc-format">
             <Select value={format} onValueChange={(value) => changeFormat(value as Symbology)}>
               <SelectTrigger id="bc-format" className="w-full">
-                <SelectValue placeholder="Choose a symbology" />
+                <SelectValue placeholder="Choose a barcode type" />
               </SelectTrigger>
               <SelectContent>
                 {SYMBOLOGIES.map((item) => (
@@ -225,13 +225,13 @@ export default function BarcodeGenerator() {
           {!validation.ok ? (
             <Alert variant="destructive">
               <CircleAlert aria-hidden="true" />
-              <AlertTitle>This value will not encode</AlertTitle>
+              <AlertTitle>This value cannot be encoded</AlertTitle>
               <AlertDescription>{validation.message}</AlertDescription>
             </Alert>
           ) : validation.note ? (
             <Alert role="status">
               <Info aria-hidden="true" />
-              <AlertTitle>Adjusted automatically</AlertTitle>
+              <AlertTitle>The value was changed</AlertTitle>
               <AlertDescription>
                 {validation.note} The barcode encodes{' '}
                 <code className="font-mono">{validation.value}</code>.
@@ -280,7 +280,7 @@ export default function BarcodeGenerator() {
             max={6}
             step={0.5}
             unit="px"
-            hint="The width of the narrowest bar. Retail scanners want at least 0.264 mm, which is about 2 px at 200 dpi, or 1 px at 96 dpi on screen."
+            hint="The width of the narrowest bar. Retail scanners need at least 0.264 mm, about 2 px at 200 dpi."
           />
           <NumberSlider label="Bar height" value={height} onChange={setHeight} min={20} max={300} step={5} unit="px" />
           <NumberSlider
@@ -290,34 +290,34 @@ export default function BarcodeGenerator() {
             min={0}
             max={40}
             unit="px"
-            hint="Blank space around the symbol. EAN and UPC need at least ten narrow bars’ worth on the left and right or the scan fails."
+            hint="Blank space around the barcode. EAN and UPC need at least ten narrow bars on the left and right."
           />
           <ColorField label="Bar color" value={lineColor} onChange={setLineColor} />
           <ColorField
             label="Background"
             value={background}
             onChange={setBackground}
-            hint="Laser scanners read red light. Red or orange bars on white are invisible to them. Keep the bars dark."
+            hint="Laser scanners use red light and cannot see red or orange bars on white. Use dark bars."
           />
         </ToolPanel>
 
-        <ToolPanel title="Human-readable text">
+        <ToolPanel title="Text under the barcode">
           <div className="flex items-center justify-between gap-3 rounded-lg bg-muted p-3">
             <div className="min-w-0">
               <Label htmlFor="bc-display" className="text-sm">
                 Print the value under the bars
               </Label>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Required for retail EAN and UPC codes so a cashier can key the number by hand.
+                Required for retail EAN and UPC codes, so a cashier can type the number.
               </p>
             </div>
             <Switch id="bc-display" checked={displayValue} onCheckedChange={setDisplayValue} />
           </div>
 
           <Field
-            label="Override the text"
+            label="Different text"
             htmlFor="bc-text"
-            hint="Leave blank to print the encoded value. Anything you type here is shown but not encoded."
+            hint="Leave blank to print the encoded value. This text is only shown, not encoded."
           >
             <Input
               id="bc-text"

@@ -124,8 +124,8 @@ export default function FindAndReplace() {
           output: text,
           error:
             mode === 'regex'
-              ? `That regular expression is not valid: ${error instanceof Error ? error.message.replace(/^Invalid regular expression: /, '') : 'unknown error'}`
-              : 'That search pattern could not be used.',
+              ? `This regular expression is not valid: ${error instanceof Error ? error.message.replace(/^Invalid regular expression: /, '') : 'unknown error'}`
+              : 'This search pattern could not be used.',
         }
       }
 
@@ -239,7 +239,7 @@ export default function FindAndReplace() {
           rows={10}
           mono
           sample={SAMPLE}
-          hint="The search runs on the copy of the text in this tab."
+          hint="The preview shows each match before you apply the change."
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -280,12 +280,12 @@ export default function FindAndReplace() {
                 <>
                   JavaScript regex syntax. Use <code className="font-mono">(…)</code> to capture and{' '}
                   <code className="font-mono">$1</code>, <code className="font-mono">$2</code> or{' '}
-                  <code className="font-mono">$&lt;name&gt;</code> in the replacement.
+                  <code className="font-mono">$&lt;name&gt;</code> for a match in the replacement.
                 </>
               ) : (
                 <>
                   Plain text matching. Escapes such as <code className="font-mono">\n</code> and{' '}
-                  <code className="font-mono">\t</code> are still understood in both fields.
+                  <code className="font-mono">\t</code> also work in both fields.
                 </>
               )}
             </p>
@@ -295,26 +295,26 @@ export default function FindAndReplace() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <ToggleRow
             label="Case sensitive"
-            description="Off matches “acme” and “ACME” alike."
+            description="When off, “acme” also finds “ACME”."
             checked={caseSensitive}
             onChange={setCaseSensitive}
           />
           <ToggleRow
             label="Whole words only"
-            description="“cat” will not match inside “category”."
+            description="“cat” does not match “category”."
             checked={wholeWord}
             onChange={setWholeWord}
           />
           <ToggleRow
             label="Multiline (^ and $)"
-            description="Anchors match at every line, not just the whole text."
+            description="^ and $ match at every line."
             checked={multiline}
             onChange={setMultiline}
             disabled={mode !== 'regex'}
           />
           <ToggleRow
             label="Dot matches newline"
-            description="The . wildcard also spans line breaks."
+            description=". also matches line breaks."
             checked={dotAll}
             onChange={setDotAll}
             disabled={mode !== 'regex'}
@@ -339,8 +339,7 @@ export default function FindAndReplace() {
         {noMatches && (
           <p className="flex items-start gap-2 rounded-md bg-muted px-3 py-2 text-sm text-foreground">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            No matches for that pattern. Check the case-sensitivity and whole-word options, or
-            switch match mode.
+            No matches. Check the case and whole-word options, or change the match mode.
           </p>
         )}
 
@@ -382,8 +381,7 @@ export default function FindAndReplace() {
         )}
         {result.previewTruncated && (
           <p className="text-xs text-muted-foreground">
-            The highlighted preview is limited to the first {formatNumber(PREVIEW_CHARS, 0)}{' '}
-            characters. The full result below is complete.
+            The preview shows only the first {formatNumber(PREVIEW_CHARS, 0)}{' '} characters. The result below is complete.
           </p>
         )}
 
@@ -420,7 +418,7 @@ export default function FindAndReplace() {
           value={result.output}
           filename="find-and-replace.txt"
           rows={12}
-          empty="Enter some text and a search term to see the replacement."
+          empty="Enter some text and a search term to see the result."
           actions={
             <Button
               type="button"

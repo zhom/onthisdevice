@@ -80,12 +80,12 @@ export default function CronExpressionParser() {
     <div className="flex flex-col gap-4">
       <ToolPanel
         title="Cron expression"
-        description="Type an expression, edit a single field, or start from a preset. Five fields is standard crontab; six adds seconds."
+        description="Type an expression, edit one field, or start from a preset. Use five fields for standard crontab or six with seconds."
       >
         <Field
           label="Expression"
           htmlFor="cron-expression"
-          hint="Shortcuts such as @daily, @hourly and @weekly are expanded automatically."
+          hint="Shortcuts such as @daily, @hourly and @weekly also work."
         >
           <div className="flex flex-col gap-2 sm:flex-row">
             <Input
@@ -166,13 +166,13 @@ export default function CronExpressionParser() {
       {parsed.cron ? (
         <ToolPanel
           title="Next 10 run times"
-          description={`Calculated in ${timezone}. A real cron daemon uses the server timezone or CRON_TZ, so confirm that before relying on these.`}
+          description={`Calculated in ${timezone}. A cron daemon uses the server timezone or CRON_TZ, so compare them first.`}
         >
           {runs.length === 0 ? (
             <p className="flex items-center gap-2 rounded-lg bg-muted p-6 text-sm text-muted-foreground">
               <XCircle className="size-4 shrink-0" aria-hidden="true" />
               {now
-                ? 'This schedule has no run time in the next eight years. The day-of-month and month combination can never occur (30 February, for example).'
+                ? 'This schedule has no run time in the next eight years. Check the day and month: February 30, for example, never comes.'
                 : 'Calculating…'}
             </p>
           ) : (
@@ -224,7 +224,7 @@ export default function CronExpressionParser() {
 
       <ToolPanel
         title="Field reference"
-        description="What each position means and which values it accepts."
+        description="The range of each field."
       >
         <div className="overflow-x-auto rounded-lg">
           <Table>
@@ -259,14 +259,14 @@ export default function CronExpressionParser() {
               {(
                 [
                   ['*', 'Every value the field allows'],
-                  ['5', 'Exactly that value'],
+                  ['5', 'Only that value'],
                   ['1,15,30', 'A list: any of these values'],
                   ['1-5', 'An inclusive range'],
                   ['*/15', 'A step: every 15th value, starting from the lowest'],
                   ['10-40/5', 'A step inside a range: 10, 15, 20 … 40'],
                   ['MON-FRI', 'Three-letter day names, in the day-of-week field'],
                   ['JAN,JUL', 'Three-letter month names, in the month field'],
-                  ['?', 'Treated as * in the two day fields'],
+                  ['?', 'The same as * in the two day fields'],
                 ] as [string, string][]
               ).map(([syntax, meaning]) => (
                 <TableRow key={syntax}>
@@ -286,9 +286,9 @@ export default function CronExpressionParser() {
               the page sideways at 360 px. */}
           <span className="min-w-0">
             When both the day-of-month and the day-of-week field are restricted, classic Vixie cron runs
-            the job when <strong>either</strong> matches, not both.{' '}
-            <code className="font-mono">0 0 1 * MON</code> therefore fires on the 1st of the month{' '}
-            <em>and</em> on every Monday.
+            the job when <strong>either</strong> matches. So{' '}
+            <code className="font-mono">0 0 1 * MON</code> runs on the 1st of the month{' '}
+            and also on every Monday.
           </span>
         </p>
       </ToolPanel>

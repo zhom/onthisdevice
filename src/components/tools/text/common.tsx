@@ -71,7 +71,7 @@ export function useComputed<T>(
           setState((s) => ({
             ...s,
             busy: false,
-            error: error instanceof Error ? error.message : 'Something went wrong.',
+            error: error instanceof Error ? error.message : 'Something went wrong. Reload the page and try again.',
           }))
         }
       })()
@@ -98,13 +98,13 @@ const MAX_TEXT_MB = 25
 export async function readTextFile(file: File): Promise<string> {
   if (file.size > MAX_TEXT_MB * 1024 * 1024) {
     throw new Error(
-      `${file.name} is ${(file.size / 1024 / 1024).toFixed(1)} MB. Files up to ${MAX_TEXT_MB} MB work well in the browser. Split the file first.`,
+      `${file.name} is ${(file.size / 1024 / 1024).toFixed(1)} MB. The limit is ${MAX_TEXT_MB} MB. Split the file first.`,
     )
   }
   try {
     const text = await file.text()
     if (text.indexOf('\u0000') !== -1) {
-      throw new Error(`${file.name} looks like a binary file, not text.`)
+      throw new Error(`${file.name} is not a text file.`)
     }
     return text
   } catch (error) {
@@ -163,7 +163,7 @@ export function TextEditor({
         setFileError(null)
         onChange(texts.join('\n'))
       } catch (error) {
-        setFileError(error instanceof Error ? error.message : 'That file could not be read.')
+        setFileError(error instanceof Error ? error.message : 'This file could not be read.')
       }
     },
     [onChange],
@@ -298,7 +298,7 @@ export function OutputBox({
   filename,
   rows = 12,
   mono = true,
-  empty = 'The result will appear here.',
+  empty = 'The result appears here.',
   children,
   actions,
   id,

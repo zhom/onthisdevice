@@ -13,7 +13,7 @@ export const ANALYZE_DEFS: Def[] = [
     family: 'text',
     faqs: [
       { q: 'What are common words?', a: 'Function words such as the, and, of, to and is. They are the most frequent words in any English text, so they are hidden by default to show the words that carry meaning.' },
-      { q: 'How are phrases counted?', a: 'Every run of 2 or 3 consecutive words is counted. A phrase is kept when its first and last words are not common words, so "state of the art" style phrases survive.' },
+      { q: 'How are phrases counted?', a: 'Every run of 2 or 3 consecutive words is counted. A phrase is kept when its first and last words are not common words.' },
       { q: 'Are Word and word the same?', a: 'Yes, unless you turn on case sensitive. Punctuation at the start and end of a word is ignored.' },
     ],
     related: ['word-counter', 'character-frequency-counter', 'sentence-counter', 'readability-checker'],
@@ -67,7 +67,7 @@ export const ANALYZE_DEFS: Def[] = [
     icon: 'Pilcrow',
     family: 'text',
     faqs: [
-      { q: 'How is the end of a sentence found?', a: 'At a full stop, question mark, exclamation mark or ellipsis followed by a space or the end of the text, and at a blank line.' },
+      { q: 'How is the end of a sentence found?', a: 'At a period, question mark, exclamation mark or ellipsis followed by a space or the end of the text, and at a blank line.' },
       { q: 'Do abbreviations end a sentence?', a: 'No. Common abbreviations (Dr., Mr., etc., e.g.) and single initials (J. R. R.) do not end a sentence.' },
       { q: 'What is a good sentence length?', a: 'For general readers, an average of 15 to 20 words. Sentences over 30 words are hard to follow.' },
     ],
@@ -76,8 +76,8 @@ export const ANALYZE_DEFS: Def[] = [
       {
         h: 'How sentences are counted',
         p: [
-          'The counter reads the text line by line. A sentence ends at terminal punctuation followed by whitespace, a closing quote or bracket, or at the end of a paragraph. Headings and list items without a full stop count as sentences, because a blank line or the end of the text closes them.',
-          'Average sentence length is the strongest single factor in most readability formulas. The table lists each sentence with its word count so you can find the long ones.',
+          'The counter reads the text line by line. A sentence ends at terminal punctuation followed by whitespace, a closing quote or bracket, or at the end of a paragraph. Headings and list items without a period count as sentences, because a blank line or the end of the text closes them.',
+          'The table lists each sentence with its word count so you can find the long ones.',
         ],
       },
     ],
@@ -93,7 +93,7 @@ export const ANALYZE_DEFS: Def[] = [
     family: 'text',
     faqs: [
       { q: 'Does a final line break count as a line?', a: 'A text that ends with a line break has an empty last line, which is counted as an empty line, the same way most editors show it.' },
-      { q: 'Can I count lines in a file?', a: 'Yes. Open or drop a text file onto the input. It is read on your device.' },
+      { q: 'Can I count lines in a file?', a: 'Yes. Open or drop a text file onto the input.' },
       { q: 'What are the line ending types?', a: 'LF is used by Linux and macOS, CRLF by Windows and CR by very old Mac files.' },
     ],
     related: ['add-line-numbers', 'remove-empty-lines', 'remove-duplicate-lines', 'word-counter'],
@@ -162,7 +162,7 @@ export const ANALYZE_DEFS: Def[] = [
       {
         h: 'Reading the scores',
         p: [
-          'Grade levels estimate the US school grade needed to understand the text on first reading: 8 means a 13 to 14 year old. All six indices measure only length: long sentences and long words. They cannot tell whether the text is clear or correct, so use them to find sentences to split, not as a target.',
+          'Grade levels estimate the US school grade needed to understand the text on first reading: 8 means a 13 to 14 year old. All six indices measure only length: long sentences and long words. They cannot tell if the text is clear or correct. Use them to find sentences to split.',
         ],
       },
     ],

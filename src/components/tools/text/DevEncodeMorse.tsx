@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpDown, Lightbulb, Pause, Play, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -320,8 +321,8 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
     } catch (error) {
       setAudioError(
         error instanceof Error
-          ? `Audio could not start: ${error.message}`
-          : 'Audio could not start in this browser.',
+          ? `The audio could not start: ${error.message}`
+          : 'The audio could not start in this browser.',
       )
       setPlaying(false)
     }
@@ -380,7 +381,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
       <div className="space-y-5">
         <ToolPanel
           title={direction === 'encode' ? 'Text → NATO phonetic' : 'NATO phonetic → text'}
-          description="Spell out a booking reference, license plate, postcode or password over the phone without being misheard."
+          description="Spell a booking reference, license plate, postal code or password over the phone."
         >
           <EncodePane
             label={direction === 'encode' ? 'Text to spell out' : 'Phonetic words'}
@@ -428,7 +429,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
 
         <ToolPanel
           title="The ICAO alphabet"
-          description="Adopted in 1956 and unchanged since. The same 26 words are used by NATO, aviation, shipping and emergency services worldwide."
+          description="The 26 words of the ICAO alphabet, used by NATO, aviation, shipping and emergency services."
         >
           <EncodeField label="Filter" htmlFor="nato-search">
             <Input
@@ -476,7 +477,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
     <div className="space-y-5">
       <ToolPanel
         title={direction === 'encode' ? 'Text → Morse' : 'Morse → text'}
-        description="Dots, dashes and slashes are all accepted on input, along with the Unicode variants (·, •, em dash and en dash) that copy out of most websites."
+        description="The input can have dots, dashes and slashes, also in their Unicode forms (·, •, em dash and en dash)."
       >
         <EncodePane
           label={direction === 'encode' ? 'Plain text' : 'Morse code'}
@@ -512,11 +513,9 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
         {morse && morse.unsupported.length > 0 ? (
           <Alert role="status" variant="warning">
             <TriangleAlert aria-hidden="true" />
-            <AlertTitle>Some characters have no Morse equivalent</AlertTitle>
+            <AlertTitle>Some characters have no Morse code</AlertTitle>
             <AlertDescription>
-              Skipped: {morse.unsupported.map((char) => `“${char}”`).join(', ')}. International Morse
-              covers A-Z, 0-9 and a short list of punctuation. There is no code for emoji, tabs or
-              most symbols.
+              Skipped: {morse.unsupported.map((char) => `“${char}”`).join(', ')}. International Morse has A-Z, 0-9 and some punctuation.
             </AlertDescription>
           </Alert>
         ) : null}
@@ -525,11 +524,10 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
           <Alert role="status" variant="warning">
             <TriangleAlert aria-hidden="true" />
             <AlertTitle>
-              {morse.decodedGaps} symbol{morse.decodedGaps === 1 ? '' : 's'} not recognized
+              {countOf(morse.decodedGaps, 'symbol', 'symbols')} not recognized
             </AlertTitle>
             <AlertDescription>
-              Each █ marks a group that is not valid Morse. The usual cause is single spaces where
-              letters should be separated, or a slash missing between words.
+              Each █ is a group that is not valid Morse. Put one space between letters and a slash between words.
             </AlertDescription>
           </Alert>
         ) : null}
@@ -550,7 +548,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
 
       <ToolPanel
         title="Play it"
-        description="A sidetone made with the Web Audio API at the exact ARRL timings. The waveform is built in this tab."
+        description="The tone uses the standard Morse timing."
       >
         <div
           className={cn(
@@ -598,8 +596,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
         {audioError ? <ErrorNote message={audioError} onRetry={play} /> : null}
         {timeline && timeline.total > 300 ? (
           <p className="text-sm text-muted-foreground">
-            This message is {Math.round(timeline.total)} seconds long, so the WAV download is
-            disabled to avoid building a very large file. Playback still works.
+            This message is {countOf(Math.round(timeline.total), 'second', 'seconds')} long, too long for the WAV download. You can still play it.
           </p>
         ) : null}
 
@@ -624,7 +621,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
           <EncodeField
             label={`Character speed: ${Math.max(wpm, charWpm)} WPM`}
             htmlFor="char-wpm"
-            hint="Set this higher than the overall speed for Farnsworth practice: full-speed characters, longer gaps."
+            hint="Set this above the overall speed for Farnsworth practice: fast characters with longer gaps."
           >
             <Slider
               id="char-wpm"
@@ -638,7 +635,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
           <EncodeField
             label={`Tone: ${frequency} Hz`}
             htmlFor="tone"
-            hint="600–800 Hz is the usual amateur-radio sidetone range."
+            hint="Amateur radio usually uses 600–800 Hz."
           >
             <Slider
               id="tone"
@@ -652,7 +649,7 @@ export default function DevEncodeMorse({ mode = 'morse' }: Props) {
         </div>
       </ToolPanel>
 
-      <ToolPanel title="Reference" description="International Morse, plus the prosigns you will meet on air.">
+      <ToolPanel title="Reference" description="International Morse and common prosigns.">
         <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {Object.entries(MORSE)
             .filter(([char]) => /^[A-Z0-9]$/.test(char))

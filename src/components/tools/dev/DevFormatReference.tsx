@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useId, useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -207,7 +208,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
           </div>
           <Chips chips={chips} active={group} onChange={setGroup} label="Filter by group" />
           <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-            Showing {count} {count === 1 ? 'entry' : 'entries'}.
+            Showing {countOf(count, 'entry', 'entries')}.
           </p>
         </div>
 
@@ -435,7 +436,7 @@ export default function DevFormatReference({ dataset }: DevFormatReferenceProps)
         ) : null}
       </ToolPanel>
 
-      <DfProofPanel subject="lookup" />
+      <DfProofPanel />
     </div>
   )
 }

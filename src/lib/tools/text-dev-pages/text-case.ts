@@ -24,7 +24,7 @@ const IDENT_RULES: Section = {
   h: 'How words are found',
   p: [
     'The converter first splits each line into words. A space, dash, underscore, dot or any other non-letter starts a new word, and so does a change from lowercase to uppercase (`userId` gives user and id). A run of capitals stays together as one word, so `HTTPServer` gives http and server, and digits split from letters.',
-    'The words are then joined in the new style. Because the split comes first, you can convert from any style to any other: `max-retry-count`, `max_retry_count` and `maxRetryCount` all give the same result.',
+    'The words are then joined in the new style. You can convert from any style to any other: `max-retry-count`, `max_retry_count` and `maxRetryCount` all give the same result.',
   ],
 }
 
@@ -53,14 +53,14 @@ export const CASE_DEFS: Def[] = [
       {
         h: 'How the uppercase converter works',
         p: [
-          'Paste your text and the uppercase version appears below as you type. The conversion uses the Unicode case mapping built into your browser, so it handles every alphabet that has capital letters, not only A to Z.',
+          'The conversion uses the Unicode case rules of your browser, so it handles every alphabet that has capital letters.',
           'Some letters get longer: the German ß becomes SS, and the ligature ﬁ becomes FI. Letters without a capital form, such as Chinese characters, stay the same.',
         ],
       },
       {
         h: 'When to use all caps',
         p: [
-          'Capitals suit short labels, acronyms, warnings and headings in some designs. Long passages in capitals are slower to read, because word shapes disappear. In email and chat, all caps reads as shouting.',
+          'Capitals suit short labels, acronyms, warnings and headings in some designs. Long passages in capitals are slower to read, and in email and chat they look like shouting.',
         ],
       },
       CASE_TABLE,
@@ -70,7 +70,7 @@ export const CASE_DEFS: Def[] = [
     slug: 'lowercase-converter',
     title: 'Lowercase Converter',
     h1: 'Convert text to lowercase',
-    description: 'Convert text to lowercase instantly. Fixes text typed with Caps Lock on, handles every alphabet, keeps line breaks, and copies or downloads the result.',
+    description: 'Convert text to lowercase as you type. Fixes text typed with Caps Lock on, handles every alphabet, keeps line breaks, and copies or downloads the result.',
     keywords: ['to lower case', 'caps lock fix', 'decapitalize text', 'convert capital letters to small'],
     category: 'text',
     icon: 'CaseLower',
@@ -103,7 +103,7 @@ export const CASE_DEFS: Def[] = [
     family: 'text',
     faqs: [
       { q: 'Which words stay lowercase?', a: 'Articles (a, an, the), short conjunctions (and, but, or, nor) and short prepositions (of, in, on, to, by, for, with) stay lowercase, unless they start or end the title or follow a colon.' },
-      { q: 'Will it break acronyms such as NASA?', a: 'No. Words that are already in capitals, such as NASA or API, stay as they are.' },
+      { q: 'Will it break acronyms such as NASA?', a: 'No. Words in capitals stay as they are.' },
       { q: 'Can I capitalize every word instead?', a: 'Yes. Set the style to Every word to capitalize each word with no exceptions.' },
     ],
     related: ['sentence-case-converter', 'uppercase-converter', 'case-converter', 'slug-generator'],
@@ -111,7 +111,7 @@ export const CASE_DEFS: Def[] = [
       {
         h: 'The title case rules used',
         p: [
-          'Headline style capitalizes the first and last word and every major word: nouns, verbs, adjectives, adverbs and pronouns. Articles, short conjunctions and prepositions of up to four letters stay lowercase in the middle of a title. A word after a colon, a dash or a full stop starts a new part and is capitalized.',
+          'Headline style capitalizes the first and last word and every major word: nouns, verbs, adjectives, adverbs and pronouns. Articles, short conjunctions and prepositions of up to four letters stay lowercase in the middle of a title. A word after a colon, a dash or a period starts a new part and is capitalized.',
           'Hyphenated compounds get a capital on each part (Step-By-Step), and words written in capitals are kept, so acronyms survive. Style guides disagree on details: some lowercase all prepositions, some only short ones. Check the result against the guide you follow.',
         ],
       },
@@ -139,7 +139,7 @@ export const CASE_DEFS: Def[] = [
     icon: 'Pilcrow',
     family: 'text',
     faqs: [
-      { q: 'How does it find the start of a sentence?', a: 'After a full stop, question mark, exclamation mark or line break, the next letter becomes a capital.' },
+      { q: 'How does it find the start of a sentence?', a: 'After a period, question mark, exclamation mark or line break, the next letter becomes a capital.' },
       { q: 'What about names and acronyms?', a: 'They become lowercase, because the converter cannot tell a name from a normal word. Fix names by hand after the conversion. The pronoun I is always capitalized.' },
       { q: 'Is sentence case good for headings?', a: 'Many style guides and design systems use sentence case for headings and buttons because it is easier to read than title case.' },
     ],
@@ -148,7 +148,7 @@ export const CASE_DEFS: Def[] = [
       {
         h: 'How sentence case is applied',
         p: [
-          'The text is lowercased, then the first letter after the start of the text, a full stop, a question mark, an exclamation mark or a line break is made a capital. The word I and its contractions (I am, I have, I will) are always capitals.',
+          'The text is lowercased, then the first letter after the start of the text, a period, a question mark, an exclamation mark or a line break is made a capital. The word I and its contractions (I am, I have, I will) are always capitals.',
           'Proper nouns cannot be detected without a dictionary of names, so London or Ada become lowercase. Read the result once and fix them.',
         ],
       },

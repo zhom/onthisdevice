@@ -19,7 +19,7 @@ export function utf8Decode(bytes: Uint8Array, fatal = true): string {
     return new TextDecoder('utf-8', { fatal }).decode(bytes)
   } catch {
     throw new Error(
-      'The decoded bytes are not valid UTF-8 text. They may be binary data. Switch to file mode to download them.',
+      'The decoded bytes are not UTF-8 text. Use file mode to download them.',
     )
   }
 }
@@ -83,7 +83,7 @@ export function base64ToBytes(input: string): Uint8Array<ArrayBuffer> {
   const remainder = normalised.length % 4
   if (remainder === 1) {
     throw new Error(
-      'This is not a complete Base64 string: its length leaves one character over. A group is 2, 3 or 4 characters, never 1.',
+      'This Base64 string is incomplete, because one character is left over. Copy the whole value again.',
     )
   }
   if (remainder > 0) normalised += '='.repeat(4 - remainder)
@@ -92,7 +92,7 @@ export function base64ToBytes(input: string): Uint8Array<ArrayBuffer> {
   try {
     binary = atob(normalised)
   } catch {
-    throw new Error('The browser rejected this string as Base64. Check for stray padding or truncated input.')
+    throw new Error('This is not valid Base64. Check for wrong padding or missing characters.')
   }
   const bytes = new Uint8Array(binary.length)
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)

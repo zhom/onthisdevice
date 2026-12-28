@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useEffect, useMemo, useState } from 'react'
 import { Globe, Image as ImageIcon, TriangleAlert } from 'lucide-react'
 import { Input } from '@/components/ui/input'
@@ -88,16 +89,15 @@ function Counter({ label, count, min, max, pixels, pixelLimit }: CounterProps) {
     >
       {state === 'long' ? <TriangleAlert className="size-3.5 shrink-0" aria-hidden="true" /> : null}
       <span className="tabular-nums">
-        {count} characters
-        {pixels !== undefined ? ` · ${Math.round(pixels)} px` : ''}
+        {countOf(count, 'character', 'characters')} {pixels !== undefined ? ` · ${Math.round(pixels)} px` : ''}
       </span>
       <span>
         {state === 'empty'
-          ? `${label} is empty. Search engines will invent one from the page content.`
+          ? `${label} is empty. Search engines will write one from the page text.`
           : state === 'long'
-            ? `Too long. ${pixelLong ? 'Google will cut it off mid-sentence.' : `Aim for ${min}–${max} characters.`}`
+            ? `Too long. ${pixelLong ? 'Google will cut it off.' : `Aim for ${min}–${max} characters.`}`
             : state === 'short'
-              ? `A little short: ${min}–${max} characters uses the space you are given.`
+              ? `A little short. You can use ${min}–${max} characters.`
               : 'Good length.'}
       </span>
     </p>
@@ -214,7 +214,7 @@ export default function MetaTagGenerator() {
     <div className="flex flex-col gap-6">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div className="flex flex-col gap-6">
-          <ToolPanel title="The page itself">
+          <ToolPanel title="Page">
             <Field label="Title" htmlFor="mt-title">
               <Input
                 id="mt-title"
@@ -246,7 +246,7 @@ export default function MetaTagGenerator() {
             <Field
               label="Canonical URL"
               htmlFor="mt-canonical"
-              hint="The single address you want indexed. Always absolute, always including https://."
+              hint="The address to index, starting with https://."
             >
               <Input
                 id="mt-canonical"
@@ -281,7 +281,7 @@ export default function MetaTagGenerator() {
 
           <ToolPanel
             title="Crawling and indexing"
-            description="These flags are directives, not hints. Getting noindex onto a live page is the single fastest way to lose all of its traffic, so read the summary before you copy."
+            description="With noindex, the page disappears from search results. Read the summary before you copy."
           >
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="flex items-center justify-between gap-3 rounded-lg bg-muted p-3">
@@ -313,7 +313,7 @@ export default function MetaTagGenerator() {
               Current directive: <code className="font-mono">{robots}</code>.{' '}
               {index
                 ? 'This page can appear in search results.'
-                : 'This page will be dropped from search results once the tag is crawled.'}
+                : 'This page will disappear from search results after the next crawl.'}
             </p>
           </ToolPanel>
 
@@ -324,8 +324,7 @@ export default function MetaTagGenerator() {
                   Reuse the page title and description
                 </Label>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  Turn this off when the shared card should read differently from the search result.
-                  Social copy can be punchier and does not need the keyword up front.
+                  Turn this off to write other text for shared links.
                 </p>
               </div>
               <Switch id="mt-sync" checked={syncOg} onCheckedChange={setSyncOg} />
@@ -350,7 +349,7 @@ export default function MetaTagGenerator() {
             <Field
               label="Share image URL"
               htmlFor="mt-ogimage"
-              hint="Absolute URL to a 1200 × 630 image. Relative paths are ignored by most crawlers."
+              hint="An absolute URL of a 1200 × 630 image."
             >
               <Input
                 id="mt-ogimage"
@@ -430,7 +429,7 @@ export default function MetaTagGenerator() {
                   Include charset and viewport
                 </Label>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  The two tags every page needs. Leave them out if your framework already emits them.
+                  Every page needs these two tags. Leave them out if your framework adds them.
                 </p>
               </div>
               <Switch id="mt-boiler" checked={includeBoilerplate} onCheckedChange={setIncludeBoilerplate} />
@@ -468,13 +467,11 @@ export default function MetaTagGenerator() {
                   </p>
                   <p className="mt-1 line-clamp-2 text-[13px] leading-5 text-muted-foreground">
                     {description ||
-                      'Your meta description appears here. Without one, Google will assemble a snippet from whatever text on the page best matches the query.'}
+                      'Your meta description appears here. Without one, Google uses text from the page.'}
                   </p>
                 </div>
                 <p className="mt-2 text-xs text-pretty text-muted-foreground">
-                  Rendered at Google’s desktop proportions. Titles are cut near {TITLE_LIMIT_PX} px and
-                  snippets near {DESC_LIMIT_PX} px, which is why two titles of the same length can
-                  truncate differently: a “W” is three times the width of an “i”.
+                  Shown at the desktop size of Google. Titles are cut near {TITLE_LIMIT_PX} px and descriptions near {DESC_LIMIT_PX} px.
                 </p>
               </TabsContent>
 
@@ -494,7 +491,7 @@ export default function MetaTagGenerator() {
                         <div className="flex size-full flex-col items-center justify-center gap-1 text-muted-foreground">
                           <ImageIcon className="size-6" aria-hidden="true" />
                           <span className="px-4 text-center text-xs">
-                            {ogImage ? 'That image URL did not load' : '1200 × 630 share image'}
+                            {ogImage ? 'Image not shown here' : '1200 × 630 share image'}
                           </span>
                         </div>
                       )}
@@ -526,8 +523,7 @@ export default function MetaTagGenerator() {
                   </div>
                 </div>
                 <p className="mt-2 text-xs text-pretty text-muted-foreground">
-                  The preview loads the image straight from the URL you typed, so a broken path shows
-                  up immediately. Nothing about your page is sent anywhere by this tool.
+                  This site does not load images from other sites, so your share image may not show here. Open its URL in a new tab to check it.
                 </p>
               </TabsContent>
             </Tabs>

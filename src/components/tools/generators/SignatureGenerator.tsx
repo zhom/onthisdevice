@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { Eraser, Undo2 } from 'lucide-react'
@@ -326,7 +327,7 @@ export default function SignatureGenerator() {
     <div className="flex flex-col gap-6">
       <ToolPanel
         title="Sign here"
-        description="Use a finger on a touchscreen, a stylus, or click and drag with a mouse. Nothing is uploaded. The signature exists only in this tab until you save it."
+        description="Use a finger, a stylus or a mouse. The page does not save your signature, so download it."
       >
         <div ref={wrapRef} className="w-full">
           <CheckerSurface className="p-2">
@@ -341,7 +342,7 @@ export default function SignatureGenerator() {
               onPointerLeave={(event) => {
                 if (activeRef.current) finishStroke(event)
               }}
-              aria-label="Signature drawing area. Draw with a pointer, stylus or finger"
+              aria-label="Signature drawing area. Draw with a finger, stylus or mouse"
             />
           </CheckerSurface>
         </div>
@@ -364,7 +365,7 @@ export default function SignatureGenerator() {
           <span className="text-xs text-muted-foreground" role="status" aria-live="polite">
             {strokes.length === 0
               ? 'No strokes yet'
-              : `${strokes.length} stroke${strokes.length === 1 ? '' : 's'} · Ctrl+Z undoes`}
+              : `${countOf(strokes.length, 'stroke', 'strokes')} · Ctrl+Z undoes`}
           </span>
         </div>
       </ToolPanel>
@@ -400,8 +401,7 @@ export default function SignatureGenerator() {
                 Vary the stroke like real ink
               </Label>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Uses stylus pressure where the device reports it, and drawing speed everywhere else,
-                so fast flicks come out thinner than slow curves.
+                The width follows the pressure of your stylus, or your drawing speed without one.
               </p>
             </div>
             <Switch id="sig-pressure" checked={pressureVariation} onCheckedChange={setPressureVariation} />
@@ -415,8 +415,7 @@ export default function SignatureGenerator() {
                 Trim to the ink
               </Label>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Crops the empty space away so the signature drops neatly into a document instead of
-                carrying a wide transparent margin.
+                Crops the empty space around the signature.
               </p>
             </div>
             <Switch id="sig-trim" checked={trim} onCheckedChange={setTrim} />
@@ -424,10 +423,10 @@ export default function SignatureGenerator() {
 
           <p className="text-sm text-muted-foreground">
             {hasInk
-              ? `Output: ${Math.round(exportBox.width)} × ${Math.round(exportBox.height)} px, PNG rendered at ${EXPORT_SCALE}× for a crisp ${Math.round(
+              ? `Output: ${Math.round(exportBox.width)} × ${Math.round(exportBox.height)} px. The PNG is ${EXPORT_SCALE}× larger: ${Math.round(
                   exportBox.width * EXPORT_SCALE,
-                )} × ${Math.round(exportBox.height * EXPORT_SCALE)} bitmap.`
-              : 'Draw something to enable the downloads.'}
+                )} × ${Math.round(exportBox.height * EXPORT_SCALE)} px.`
+              : 'Draw something to download it.'}
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -440,9 +439,7 @@ export default function SignatureGenerator() {
           </div>
 
           <p className="text-xs text-pretty text-muted-foreground">
-            The SVG keeps the signature as vector paths, so it stays sharp at any size and stays a
-            few kilobytes. Use the PNG when the destination (a PDF form field, a mail signature, a
-            Word document) does not accept SVG.
+            The SVG stays sharp at any size. Use the PNG for PDF forms, email signatures and Word documents.
           </p>
         </ToolPanel>
       </div>

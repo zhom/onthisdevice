@@ -1,3 +1,4 @@
+import { countOf } from '@/lib/i18n/count'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -45,7 +46,7 @@ export function QrOutput({
   logoPadded = true,
   filename,
   payloadLabel = 'Encoded text',
-  emptyHint = 'Type something above and the QR code appears here.',
+  emptyHint = 'Type something above to get the QR code.',
 }: QrOutputProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [error, setError] = useState<string | null>(null)
@@ -60,7 +61,7 @@ export function QrOutput({
     } catch (err) {
       return {
         matrix: null,
-        failure: err instanceof Error ? err.message : 'The QR code could not be generated.',
+        failure: err instanceof Error ? err.message : 'The QR code could not be made. Shorten the text.',
       }
     }
   }, [payload, ecc])
@@ -79,7 +80,7 @@ export function QrOutput({
         logo ? { image: logo.image, scale: logoScale, padded: logoPadded, aspect: logo.aspect } : null,
       )
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The QR code could not be drawn.')
+      setError(err instanceof Error ? err.message : 'The QR code could not be drawn. Try again.')
     }
   }, [built.failure, matrix, style, logo, logoScale, logoPadded])
 
@@ -104,7 +105,7 @@ export function QrOutput({
       const blob = await canvasToPngBlob(canvas)
       downloadBlob(blob, `${filename}.png`)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'The PNG could not be saved.')
+      setError(err instanceof Error ? err.message : 'The PNG could not be saved. Try the SVG.')
     } finally {
       setBusy(false)
     }
@@ -148,7 +149,7 @@ export function QrOutput({
               {matrix.size} × {matrix.size} modules
             </Badge>
             <Badge variant="secondary">Level {ecc}</Badge>
-            <Badge variant="secondary">{payloadByteLength(payload)} bytes</Badge>
+            <Badge variant="secondary">{countOf(payloadByteLength(payload), 'byte', 'bytes')}</Badge>
           </>
         ) : null}
       </div>
@@ -160,7 +161,7 @@ export function QrOutput({
         <Button type="button" variant="outline" onClick={downloadSvg} disabled={!svg}>
           Download SVG
         </Button>
-        <CopyButton value={payload} label="Copy payload" />
+        <CopyButton value={payload} label="Copy encoded text" />
       </div>
 
       <details className="rounded-lg bg-card">

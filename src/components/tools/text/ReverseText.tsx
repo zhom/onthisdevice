@@ -20,13 +20,13 @@ type Mode = (typeof MODES)[number]['value']
 
 const MODE_HELP: Record<Mode, string> = {
   characters:
-    'Reverses the character order. Emoji, accented letters and other multi-code-point characters are kept intact.',
-  words: 'Keeps every word spelled correctly but reverses the order they appear in.',
-  lines: 'Keeps each line as it is and reverses the order of the lines: last line first.',
+    'Reverses the characters. Emoji and accented letters stay intact.',
+  words: 'Reverses the order of the words.',
+  lines: 'Reverses the order of the lines.',
   mirror:
-    'Reverses the characters and swaps each one for its mirrored Unicode look-alike, so the result reads correctly in a mirror.',
+    'Reverses the characters and replaces each with a mirrored one, so the text reads correctly in a mirror.',
   upside:
-    'Rotates the text 180°: characters are reversed and replaced with their upside-down look-alikes. Paste it anywhere that accepts Unicode.',
+    'Reverses the characters and replaces each with an upside-down one, so the text looks turned by 180°.',
 }
 
 const MIRROR_MAP: Record<string, string> = {
@@ -132,7 +132,7 @@ export default function ReverseText() {
           onChange={setText}
           rows={10}
           sample={SAMPLE}
-          hint="Handy for checking palindromes, building mirrored graphics, or making a message that reads upside down."
+          hint="Try a palindrome, or a message to turn upside down."
         />
         <BusyNote busy={busy} progress={progress} label="Reversing…" />
 
@@ -144,14 +144,14 @@ export default function ReverseText() {
         <div className="grid gap-3 sm:grid-cols-2">
           <ToggleRow
             label="Reverse each line separately"
-            description="Off reverses the whole text, so the last line ends up first."
+            description="When off, the whole text is reversed, so the last line comes first."
             checked={perLine}
             onChange={setPerLine}
             disabled={!perLineApplies}
           />
           <ToggleRow
             label="Trim the result"
-            description="Removes whitespace that ends up at the start or end."
+            description="Removes spaces at the start and end of the result."
             checked={trimResult}
             onChange={setTrimResult}
           />
@@ -182,7 +182,7 @@ export default function ReverseText() {
           filename="reversed-text.txt"
           rows={10}
           mono={mode === 'mirror' || mode === 'upside'}
-          empty="Type or paste something above to see it reversed."
+          empty="Type or paste text above to reverse it."
         />
       </ToolPanel>
     </div>

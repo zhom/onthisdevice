@@ -31,10 +31,10 @@ type Mode = (typeof MODES)[number]['value']
 
 const MODE_HELP: Record<Mode, string> = {
   unwrap:
-    'Joins the hard-wrapped lines inside each paragraph, but keeps the blank line between paragraphs. This is the fix for text copied out of a PDF or an email client.',
-  all: 'Collapses the entire text onto a single line, joined by the separator you choose.',
+    'Joins the lines inside each paragraph and keeps the blank line between paragraphs. Use it for text from a PDF or an email.',
+  all: 'Puts the entire text on one line, with the separator you choose.',
   normalise:
-    'Keeps the structure and only tidies it: converts Windows and old Mac line endings to Unix ones and limits runs of blank lines.',
+    'Keeps the lines. Changes the line endings and limits runs of blank lines.',
 }
 
 const JOINERS = [
@@ -163,7 +163,7 @@ export default function RemoveLineBreaks() {
           onChange={setText}
           rows={12}
           sample={SAMPLE}
-          hint="Typical source: text copied out of a PDF, an email, or a terminal that hard-wraps at 72 characters."
+          hint="For example, text copied from a PDF or an email."
         />
         <BusyNote busy={busy} progress={progress} label="Rewrapping…" />
 
@@ -201,19 +201,19 @@ export default function RemoveLineBreaks() {
         <div className="grid gap-3 sm:grid-cols-3">
           <ToggleRow
             label="Trim each line"
-            description="Removes leading and trailing spaces before joining."
+            description="Removes spaces at the start and end first."
             checked={trimLines}
             onChange={setTrimLines}
           />
           <ToggleRow
             label="Collapse repeated spaces"
-            description="Turns runs of spaces or tabs into a single space."
+            description="Several spaces or tabs become one space."
             checked={collapseSpaces}
             onChange={setCollapseSpaces}
           />
           <ToggleRow
             label="Limit blank lines to one"
-            description="Only used by “Normalize only”."
+            description="Only for “Normalize only”."
             checked={maxBlank}
             onChange={setMaxBlank}
             disabled={mode !== 'normalise'}
@@ -234,7 +234,7 @@ export default function RemoveLineBreaks() {
           filename="cleaned-text.txt"
           rows={12}
           mono={false}
-          empty="Paste text above to strip or tidy its line breaks."
+          empty="Paste text above to remove its line breaks."
         />
       </ToolPanel>
     </div>

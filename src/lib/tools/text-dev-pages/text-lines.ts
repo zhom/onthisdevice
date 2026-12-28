@@ -1,10 +1,5 @@
-import type { Def, Section } from './types'
+import type { Def } from './types'
 import { def } from './types'
-
-const PRIVATE: Section = {
-  h: 'Your text stays on this device',
-  p: ['The tool is JavaScript that runs in this tab. The text is not uploaded, so lists of customers, logs and drafts stay private. After the page loads it also works offline.'],
-}
 
 export const LINES_DEFS: Def[] = [
   def({
@@ -30,7 +25,6 @@ export const LINES_DEFS: Def[] = [
           'Use a tab as separator to paste the result into a spreadsheet as two columns: number and text.',
         ],
       },
-      PRIVATE,
     ],
   }),
   def({
@@ -45,7 +39,7 @@ export const LINES_DEFS: Def[] = [
     faqs: [
       { q: 'How do I quote each line for SQL?', a: "Set the prefix to ' and the suffix to ', (quote and comma). Remove the last comma by hand, or use list to comma-separated with single quotes." },
       { q: 'Can I add HTML tags?', a: 'Yes. Set the prefix to <li> and the suffix to </li> to make list items.' },
-      { q: 'Are spaces in the prefix kept?', a: 'Yes. The prefix and suffix are added exactly as typed, including spaces.' },
+      { q: 'Are spaces in the prefix kept?', a: 'Yes. Spaces are added as you type them.' },
     ],
     related: ['list-to-comma-separated', 'add-line-numbers', 'find-and-replace', 'sort-lines'],
     explainer: [
@@ -61,7 +55,6 @@ export const LINES_DEFS: Def[] = [
           ],
         },
       },
-      PRIVATE,
     ],
   }),
   def({
@@ -76,7 +69,7 @@ export const LINES_DEFS: Def[] = [
     faqs: [
       { q: 'Does it cut words in half?', a: 'No. When splitting by characters, each piece ends at the last space before the limit. Only a single word longer than the limit is cut.' },
       { q: 'How do I split at line breaks or tabs?', a: 'Choose Delimiter and type \\n for a line break or \\t for a tab.' },
-      { q: 'How are sentences detected?', a: 'A sentence ends at a full stop, question mark or exclamation mark, with any closing quote or bracket after it.' },
+      { q: 'How are sentences detected?', a: 'A sentence ends at a period, question mark or exclamation mark, with any closing quote or bracket after it.' },
     ],
     related: ['wrap-text', 'character-counter', 'comma-separated-to-list', 'word-counter'],
     explainer: [
@@ -122,11 +115,10 @@ export const LINES_DEFS: Def[] = [
       {
         h: 'How wrapping works',
         p: [
-          'Each line longer than the width is cut at the last space that fits, and the rest moves to a new line with the same indentation. Lines that already fit are not touched, so paragraphs and lists keep their shape.',
+          'Each line longer than the width is cut at the last space that fits, and the rest moves to a new line with the same indentation. Lines that already fit do not change.',
           'A word longer than the width, such as a URL, stays on its own line unless you turn on breaking long words.',
         ],
       },
-      PRIVATE,
     ],
   }),
   def({
@@ -189,7 +181,6 @@ export const LINES_DEFS: Def[] = [
           'For real CSV files with several columns, use CSV to JSON or CSV to Excel, which keep the columns.',
         ],
       },
-      PRIVATE,
     ],
   }),
 ]
