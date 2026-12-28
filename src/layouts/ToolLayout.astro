@@ -36,7 +36,13 @@ const hasExplainer = Astro.slots.has('explainer')
 
 const FILE_CATEGORIES = new Set(['pdf', 'pdf-convert', 'image-convert', 'image-edit', 'media', 'data', 'redact'])
 const handlesFiles = FILE_CATEGORIES.has(tool.category) || (tool.accepts?.length ?? 0) > 0
-const promise = handlesFiles ? 'Runs in your browser. Files are never uploaded.' : 'Runs in your browser. Nothing you enter is sent.'
+// Cameras, recorders and tuners work with sound and pictures, not with files.
+const live = tool.category === 'media' && !tool.accepts?.length
+const promise = live
+  ? 'Runs in your browser. Nothing is uploaded.'
+  : handlesFiles
+    ? 'Runs in your browser. Files are never uploaded.'
+    : 'Runs in your browser. Nothing you enter is sent.'
 
 // What sets the tool apart comes with its name, as far as a search result shows it.
 const promiseShort = handlesFiles ? 'free, no upload' : 'free, no sign-up'
