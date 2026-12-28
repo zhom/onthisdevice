@@ -87,7 +87,7 @@ const jsonLd = [
         </div>
         <p class="enter mt-3 hidden max-w-[36rem] text-[0.9375rem] text-muted-foreground pointer-fine:block" style="--i:3">Or drop a file anywhere on this page.</p>
 
-        <ul class="enter mt-6 flex max-w-[36rem] flex-wrap items-baseline gap-x-5 gap-y-2" aria-label="Popular tools" style="--i:4">
+        <ul class="enter mt-6 flex max-w-[36rem] flex-wrap items-baseline gap-x-5 gap-y-2" aria-label="Popular tools" style="--i:4" data-quick-links>
           <li aria-hidden="true" class="text-[0.9375rem] text-muted-foreground">Popular:</li>
           {
             quick.map((tool) => (
@@ -185,3 +185,10 @@ const jsonLd = [
     </div>
   </Container>
 </BaseLayout>
+
+<script>
+  import { showRecentTools } from '@/components/site/recent-tools'
+
+  const list = document.querySelector<HTMLElement>('[data-quick-links]')
+  if (list) showRecentTools(list)
+</script>
