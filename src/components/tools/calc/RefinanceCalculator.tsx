@@ -73,13 +73,13 @@ export default function RefinanceCalculator() {
                 ? 'The new payment is not lower, so the closing costs are never paid back by the payment.'
                 : be === 0
                   ? 'The closing costs are in the new loan, so you save from the first payment.'
-                  : `The closing costs are paid back after ${countOf(be, 'month', 'months')} (${yearsMonths(be ?? 0)}).`
+                  : `The closing costs are paid back after ${countOf(be ?? 0, 'month', 'months')} (${yearsMonths(be ?? 0)}).`
             }
           />
           <Stats
             items={[
               { label: 'New payment', value: money.exact(r.newPayment), hint: `now ${money.exact(r.currentPayment)}` },
-              { label: 'Break-even', value: be === null ? 'Never' : countOf(be, 'month', 'months') },
+              { label: 'Break-even', value: be === null ? 'Never' : countOf(be ?? 0, 'month', 'months') },
               { label: lifetimeWord, value: money.round(Math.abs(r.lifetimeSaving)) },
             ]}
           />
@@ -121,7 +121,7 @@ export default function RefinanceCalculator() {
                 label: 'Break-even',
                 general: 'months = closing costs ÷ monthly saving',
                 steps: roll === 'loan' ? ['The closing costs are in the loan, so there is nothing to pay back in cash.'] : [`${money.exact(cc)} ÷ ${money.exact(saving)}`],
-                result: be === null ? 'never (no monthly saving)' : countOf(be, 'month', 'months'),
+                result: be === null ? 'never (no monthly saving)' : countOf(be ?? 0, 'month', 'months'),
               },
               {
                 label: 'Lifetime difference',

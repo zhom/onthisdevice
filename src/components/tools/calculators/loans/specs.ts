@@ -652,7 +652,7 @@ const pointsSpec: Spec = {
       working: [
         `cost = ${usd(n.p)} × ${n.pts}% = ${usd(x.cost)}`,
         `payment at ${n.r0}% = ${usd(x.p0)}; at ${n.r1}% = ${usd(x.p1)}; saving ${usd(x.save)} a month`,
-        `break-even = ${usd(x.cost)} ÷ ${usd(x.save)} = ${countOf(x.breakeven, 'month', 'months')}`,
+        `break-even = ${usd(x.cost)} ÷ ${usd(x.save)} = ${countOf(x.breakeven ?? 0, 'month', 'months')}`,
         `after ${keepM} months: ${usd(x.save)} × ${keepM} − ${usd(x.cost)} = ${usd(atKeep)}`,
       ],
       chart: {
@@ -666,7 +666,7 @@ const pointsSpec: Spec = {
         zero: true,
         markers: x.breakeven ? [{ x: x.breakeven, label: 'Break-even' }] : [],
         guides: [{ y: 0, label: 'Points repaid' }],
-        summary: `The points cost ${usd0(x.cost)} and save ${usd(x.save)} a month, so they pay for themselves after ${countOf(x.breakeven, 'month', 'months')}. Sell or refinance earlier and they lose money.`,
+        summary: `The points cost ${usd0(x.cost)} and save ${usd(x.save)} a month, so they pay for themselves after ${countOf(x.breakeven ?? 0, 'month', 'months')}. Sell or refinance earlier and they lose money.`,
         table: true,
       },
     }

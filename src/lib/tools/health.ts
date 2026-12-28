@@ -21,27 +21,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is a healthy BMI?',
-        a: 'For adults, the WHO puts the healthy range at 18.5 to 24.9. Below 18.5 is classed as underweight, 25 to 29.9 as overweight, and 30 or above as obese. The cut-offs are the same for men and women.',
+        a: 'For adults, the WHO range is 18.5 to 24.9. Below 18.5 is underweight, 25 to 29.9 is overweight and 30 or above is obese. The cut-offs are the same for men and women.',
       },
       {
         q: 'Why does BMI say I am overweight when I am not?',
-        a: 'BMI only knows your height and weight, so it cannot tell muscle from fat. Muscular people, sprinters, rowers and rugby players routinely score 26 to 30 with low body fat. If that sounds like you, use a waist measurement or the body fat calculator instead.',
+        a: 'BMI uses only height and weight, so it cannot tell muscle from fat. Muscular people often score 26 to 30 with low body fat. Use a waist measurement or the body fat calculator instead.',
       },
       {
         q: 'Does BMI work for children?',
-        a: 'No. Children and teenagers are assessed with age- and sex-specific percentile charts. This calculator uses the fixed adult cut-offs, so it is for adults aged 20 and over.',
+        a: 'No. Children and teenagers need percentile charts by age and sex. This calculator is for adults aged 20 and over.',
       },
       {
         q: 'Should Asian populations use different cut-offs?',
-        a: 'The WHO notes that health risk rises at a lower BMI in many Asian populations, and several countries use 23 as the overweight threshold and 27.5 for obesity. The calculator shows both the standard bands and where you sit numerically so you can apply either.',
-      },
-      {
-        q: 'Is my BMI stored or uploaded anywhere?',
-        a: 'No. Every number is calculated by JavaScript in your own browser. Nothing is sent to a server and nothing is logged.',
+        a: 'Health risk rises at a lower BMI in many Asian populations, and several countries use 23 for overweight and 27.5 for obesity. Compare your BMI with those values.',
       },
     ],
     related: ['body-fat-calculator', 'ideal-weight-calculator', 'bmr-calculator', 'calorie-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'bmr-calculator',
@@ -62,23 +58,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between BMR and RMR?',
-        a: 'BMR is measured after an overnight fast, lying still in a thermoneutral room, fully rested. RMR is measured under looser conditions and usually lands about 5 to 10 percent higher. These equations predict BMR, and in practice people use the number for both.',
+        a: 'BMR is measured at full rest after an overnight fast. RMR has looser conditions and is usually about 5 to 10 percent higher. These equations predict BMR.',
       },
       {
         q: 'Which equation should I use?',
-        a: 'Mifflin-St Jeor is the default for most people. It was validated on a modern population and is usually within about 10 percent of measured BMR. If you know your body fat percentage, Katch-McArdle is usually better, because it uses lean mass instead of total weight.',
+        a: 'Mifflin-St Jeor for most people. It is usually within about 10 percent of measured BMR. If you know your body fat percentage, Katch-McArdle is usually better, because it uses lean mass.',
       },
       {
         q: 'Why is Harris-Benedict higher than Mifflin-St Jeor?',
-        a: 'The original Harris-Benedict data was collected in 1919 on a leaner, more active sample, so it tends to over-predict by roughly 5 percent for today’s average adult. The revised 1984 coefficients used here narrow the gap but do not close it.',
+        a: 'Its data comes from 1919, from a leaner and more active group, so it reads roughly 5 percent high for today’s average adult. The 1984 coefficients used here make the gap smaller.',
       },
       {
         q: 'Can I eat only my BMR calories?',
-        a: 'BMR is what your body burns at complete rest. It does not include digestion, walking or exercise. Eating at BMR is a large deficit for most people. Use the TDEE calculator to get a realistic daily target.',
+        a: 'That is a large deficit for most people. BMR is what your body burns at complete rest, without digestion, walking or exercise. Use the TDEE calculator for a daily target.',
       },
     ],
     related: ['tdee-calculator', 'calorie-calculator', 'body-fat-calculator', 'macro-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'tdee-calculator',
@@ -99,23 +95,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How accurate is a TDEE estimate?',
-        a: 'Expect plus or minus 10 to 15 percent. Most of the error comes from the choice of activity multiplier. Treat the number as a starting point, then adjust it after two weeks of real weight data.',
+        a: 'Within about 10 to 15 percent. Most of the error comes from the activity level. Adjust the number after two weeks of weight data.',
       },
       {
         q: 'Which activity level should I pick?',
-        a: 'Most people choose too high a level. Three or four gym sessions a week and a desk job is "lightly active" to "moderately active". "Very active" means hard training six or seven days a week, or a physically demanding job and training.',
+        a: 'Most people choose one that is too high. Three or four gym sessions a week and a desk job is "lightly active" to "moderately active". "Very active" is hard training six or seven days a week, or a physical job plus training.',
       },
       {
         q: 'Should I add my workout calories on top of TDEE?',
-        a: 'No. The activity multiplier already includes them. If you add a fitness-tracker burn, you count the same exercise twice. This is the most common reason a "deficit" stops working.',
+        a: 'No. The activity level already includes them, so you would count the same exercise twice.',
       },
       {
         q: 'How do I check my real TDEE?',
-        a: 'Track intake carefully for two to three weeks and weigh yourself every morning. If the weekly average is flat, your intake is your TDEE. That empirical number beats any equation.',
+        a: 'Track what you eat for two to three weeks and weigh yourself every morning. If the weekly average stays flat, your intake is your TDEE.',
       },
     ],
     related: ['bmr-calculator', 'calorie-calculator', 'macro-calculator', 'bmi-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'calorie-calculator',
@@ -136,23 +132,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How big should a calorie deficit be?',
-        a: 'A deficit of about 0.5 to 1 percent of body weight per week suits most people. For an 80 kg adult that is about 0.4 to 0.8 kg (1 to 1.75 lb). Faster loss costs more lean mass and is much harder to keep up.',
+        a: 'One that loses about 0.5 to 1 percent of body weight a week. For an 80 kg adult that is about 0.4 to 0.8 kg (1 to 1.75 lb). Faster loss costs more lean mass.',
       },
       {
         q: 'Where does the 7,700 kcal per kilogram figure come from?',
-        a: 'It is the approximate energy stored in a kilogram of adipose tissue (3,500 kcal per pound). It works well for short horizons, but real loss slows down over time because a lighter body burns fewer calories, which is why the timeline here recalculates each week.',
+        a: 'It is the approximate energy in a kilogram of body fat (3,500 kcal per pound). A lighter body burns fewer calories, so the timeline calculates your needs again each week.',
       },
       {
         q: 'Why did my weight loss stall?',
-        a: 'Usually one of three things: your maintenance dropped as you got lighter, portion creep has closed the deficit, or you are holding water after a hard session or a salty meal. Recalculate with your current weight and compare weekly averages instead of daily readings.',
+        a: 'You burn less as you get lighter, your portions have grown, or you hold water after hard training or salty food. Enter your current weight and compare weekly averages.',
       },
       {
         q: 'Is there a minimum I should not go below?',
-        a: 'Intakes below roughly 1,500 kcal for men and 1,200 kcal for women make it hard to get enough protein and micronutrients. The calculator flags it when your target lands there and suggests a slower rate instead.',
+        a: 'Below roughly 1,500 kcal for men and 1,200 kcal for women it is hard to get enough protein and micronutrients. The calculator warns you when your target is that low.',
       },
     ],
     related: ['tdee-calculator', 'macro-calculator', 'bmr-calculator', 'ideal-weight-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'macro-calculator',
@@ -173,23 +169,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How much protein do I need?',
-        a: 'For general health, about 0.8 g per kg of body weight is the minimum. To build or keep muscle in a deficit, the evidence supports 1.6 to 2.2 g per kg. The calculator shows where your split is on that scale.',
+        a: 'At least about 0.8 g per kg of body weight for general health. To build muscle, or keep it in a deficit, 1.6 to 2.2 g per kg.',
       },
       {
         q: 'How many calories are in a gram of each macro?',
-        a: 'Protein and carbohydrate supply about 4 kcal per gram, fat about 9 kcal per gram, and alcohol about 7 kcal per gram. Those Atwater factors are what turn a percentage split into grams.',
+        a: 'Protein and carbohydrate have about 4 kcal per gram, fat about 9 and alcohol about 7. These are the Atwater factors.',
       },
       {
         q: 'What macro split does keto use?',
-        a: 'About 70 to 75 percent of calories from fat, 20 to 25 percent from protein and 5 percent or less from carbohydrate. That is usually under 50 g of carbs a day, the level that tends to keep ketosis going.',
+        a: 'About 70 to 75 percent of calories from fat, 20 to 25 percent from protein and 5 percent or less from carbohydrate. That is usually under 50 g of carbs a day.',
       },
       {
-        q: 'Do I need to hit my macros exactly every day?',
-        a: 'No. Weekly averages matter more than any single day. Most people do well by treating protein as a floor to reach and calories as a ceiling, then letting carbs and fat move around to fit their meals.',
+        q: 'Do I need to hit my macros every day?',
+        a: 'No. The weekly average matters more. Treat protein as a minimum and calories as a maximum, and let carbs and fat vary.',
       },
     ],
     related: ['calorie-calculator', 'tdee-calculator', 'bmr-calculator', 'body-fat-calculator', 'one-rep-max-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'body-fat-calculator',
@@ -210,23 +206,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How accurate is the US Navy body fat formula?',
-        a: 'Against a DEXA scan it is typically within about 3 to 4 percentage points for people of average build, and less accurate at the extremes. Its strength is consistency: if you measure the same way each time, it tracks change reliably.',
+        a: 'Usually within 3 to 4 percentage points of a DEXA scan for people of average build, and less accurate at the extremes. If you measure the same way each time, it shows change well.',
       },
       {
-        q: 'Where exactly do I measure?',
-        a: 'Neck: just below the larynx, tape sloping slightly down at the front. Waist: at the navel for men, at the narrowest point for women. Hips: at the widest point of the buttocks. Keep the tape snug but not compressing, and measure first thing in the morning.',
+        q: 'Where do I measure?',
+        a: 'Neck: just below the larynx, with the tape sloping slightly down at the front. Waist: at the navel for men, at the narrowest point for women. Hips: at the widest point of the buttocks. Keep the tape snug, and measure in the morning.',
       },
       {
         q: 'What is a healthy body fat percentage?',
-        a: 'The American Council on Exercise puts the fitness range at 14 to 17 percent for men and 21 to 24 percent for women, with essential fat at 2 to 5 and 10 to 13 percent. Under about 5 percent for men and 12 for women is not sustainable.',
+        a: 'The American Council on Exercise fitness range is 14 to 17 percent for men and 21 to 24 percent for women. Essential fat is 2 to 5 percent for men and 10 to 13 for women. Below about 5 percent for men and 12 for women is not sustainable.',
       },
       {
         q: 'Why do the two methods disagree?',
-        a: 'The BMI-based Deurenberg estimate only knows height, weight, age and sex, so it reads muscle as fat. The Navy method uses circumferences and reflects where the mass actually sits. If you are muscular, trust the Navy number more.',
+        a: 'The BMI method uses height, weight, age and sex, so it counts muscle as fat. The Navy method uses tape measurements. If you are muscular, use the Navy number.',
       },
     ],
     related: ['bmi-calculator', 'bmr-calculator', 'ideal-weight-calculator', 'macro-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'ideal-weight-calculator',
@@ -246,24 +242,24 @@ export const tools: Tool[] = [
     icon: 'Target',
     faqs: [
       {
-        q: 'Is there really one ideal weight?',
-        a: 'No. These formulas were written for drug dosing and ventilator settings. Use the spread between them and the healthy BMI range as a band, and do not aim for one exact figure.',
+        q: 'Is there one ideal weight?',
+        a: 'No. These formulas were written for drug dosing and ventilator settings. Treat their results and the healthy BMI range as a band.',
       },
       {
         q: 'Which formula is used in hospitals?',
-        a: 'Devine (1974) is still the most common in clinical pharmacy for weight-based dosing. Robinson and Miller were later re-fits of the same data set, and Hamwi (1964) is the quick bedside rule dietitians learned.',
+        a: 'Devine (1974) is the most common for weight-based drug dosing. Hamwi (1964) is a quick rule used by dietitians.',
       },
       {
         q: 'Do the formulas work if I am under five feet tall?',
-        a: 'Not well. All four are anchored at 5 ft (152.4 cm) and subtract a fixed amount per inch below that, which under-predicts. Below 5 ft, the healthy BMI range shown alongside is the more reliable guide.',
+        a: 'Not well. All four start at 5 ft (152.4 cm) and subtract a fixed amount per inch below that, so the result is too low. Use the healthy BMI range.',
       },
       {
         q: 'How do I adjust for frame size?',
-        a: 'The Hamwi rule allows plus or minus 10 percent for large or small frames, which this calculator shows as a range. A quick check: put your thumb and middle finger around the opposite wrist. If they overlap, your frame is probably small. If they do not touch, it is probably large.',
+        a: 'The Hamwi rule allows plus or minus 10 percent for a large or small frame, shown here as a range. Put your thumb and middle finger around the other wrist. If they overlap, your frame is probably small. If they do not touch, it is probably large.',
       },
     ],
     related: ['bmi-calculator', 'body-fat-calculator', 'calorie-calculator', 'bmr-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'water-intake-calculator',
@@ -283,23 +279,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is eight glasses a day right?',
-        a: 'It is a convenient slogan with no strong evidence behind it. Needs scale with body size, sweat rate and climate, which is why this calculator starts from 30–40 ml per kg of body weight, depending on age, and then adds for exercise and heat.',
+        a: 'There is no strong evidence for it. Your need depends on body size, sweat and climate. This calculator starts from 30–40 ml per kg of body weight, by age, and adds for exercise and heat.',
       },
       {
         q: 'Does tea, coffee or food count?',
-        a: 'Yes. Roughly 20 to 30 percent of total water intake usually comes from food, and caffeinated drinks in normal amounts are still net hydrating. The figure shown here is total water; the drink-only target subtracts the food share.',
+        a: 'Yes. Food usually supplies 20 to 30 percent of your water, and tea and coffee count in normal amounts. The total here includes food. The drink target does not.',
       },
       {
         q: 'How do I tell if I am drinking enough?',
-        a: 'Pale straw-colored urine and no strong thirst are the practical signs. Dark yellow urine, headaches or dizziness after exercise point the other way. Weighing yourself before and after a long session shows exactly how much you lost.',
+        a: 'Pale straw-colored urine and no strong thirst are good signs. Dark yellow urine, or headaches or dizziness after exercise, mean you may need more.',
       },
       {
         q: 'Can you drink too much water?',
-        a: 'Yes, though it is rare. Drinking liters per hour well beyond sweat losses can dilute blood sodium (hyponatraemia), which is dangerous. Endurance athletes should drink to thirst and include electrolytes on long efforts.',
+        a: 'Yes, though it is rare. Drinking liters an hour, far more than you sweat, can dilute blood sodium (hyponatremia), which is dangerous. On long efforts, drink to thirst and take electrolytes.',
       },
     ],
     related: ['calorie-calculator', 'tdee-calculator', 'pace-calculator', 'bmi-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'pregnancy-due-date-calculator',
@@ -320,27 +316,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How is a due date worked out?',
-        a: 'Naegele’s rule adds 280 days (40 weeks) to the first day of your last menstrual period, assuming a 28-day cycle with ovulation on day 14. This calculator adjusts that assumption if your cycle is longer or shorter.',
+        a: 'Naegele’s rule adds 280 days (40 weeks) to the first day of your last period, for a 28-day cycle. The calculator adjusts it if your cycle is longer or shorter.',
       },
       {
         q: 'Why does my scan give a different date?',
-        a: 'A first-trimester scan measures the embryo directly and is more accurate than a remembered period date. Clinical guidance is to re-date the pregnancy when an early scan differs from the LMP estimate by more than about five to seven days.',
+        a: 'A first-trimester scan measures the embryo and is more accurate than a remembered period date. Clinics change the date when an early scan differs by more than about five to seven days.',
       },
       {
         q: 'How do IVF due dates work?',
-        a: 'Because the embryo’s age is known exactly, the due date is the transfer date plus 280 days minus 14 days minus the embryo’s age. That is 261 days after a day-5 blastocyst transfer and 263 after a day-3 transfer.',
+        a: 'The embryo’s age is known, so the due date is 261 days after a day-5 transfer and 263 days after a day-3 transfer.',
       },
       {
         q: 'How likely is the baby to arrive on the due date?',
-        a: 'About 4 percent of babies are born on their estimated date. Roughly 80 percent arrive within the two weeks around it, and a first-time pregnancy commonly runs a few days past 40 weeks.',
-      },
-      {
-        q: 'Is anything I type here sent anywhere?',
-        a: 'No. The dates stay in your browser tab. They are not uploaded, stored or logged, and closing the tab discards them.',
+        a: 'About 4 percent of babies are born on their due date. Roughly 80 percent arrive within the two weeks around it, and a first pregnancy often runs a few days past 40 weeks.',
       },
     ],
     related: ['age-calculator', 'date-calculator', 'water-intake-calculator', 'bmi-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'one-rep-max-calculator',
@@ -361,23 +353,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many reps give the most accurate estimate?',
-        a: 'Sets of two to five reps taken close to failure give the best estimate. Beyond about ten reps the estimate drifts high, because endurance and technique start to matter more than maximal strength.',
+        a: 'Two to five reps, close to failure. Above about ten reps the estimate is too high, because endurance and technique matter more.',
       },
       {
         q: 'Which 1RM formula is best?',
-        a: 'They agree closely at low reps and give the same result at 10. Below 10 reps Brzycki reads slightly lower than Epley; above 10 it reads higher, and the gap grows quickly. This calculator averages them, so the result does not depend on one model.',
+        a: 'They agree closely at low reps, and Epley and Brzycki give the same result at 10. Above 10 reps Brzycki reads higher and the gap grows quickly. The calculator shows the average.',
       },
       {
         q: 'Does the same formula work for every lift?',
-        a: 'Not equally well. Deadlifts and squats usually track the estimates closely; bench press often comes in a little under, and Olympic lifts are technique-limited enough that rep-based estimates are unreliable.',
+        a: 'Not equally well. Squats and deadlifts usually match the estimate, and bench press often comes in a little under. It is unreliable for Olympic lifts, which depend on technique.',
       },
       {
         q: 'Should I test a true one rep max?',
-        a: 'Rarely. It is fatiguing and carries more risk, especially without a spotter. A hard set of three, run through these formulas, gives the number you need for programming most of the time.',
+        a: 'Rarely. It is tiring and carries more risk, most of all without a spotter. A hard set of three gives the number you need for most programs.',
       },
     ],
     related: ['pace-calculator', 'bmr-calculator', 'macro-calculator', 'body-fat-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'pace-calculator',
@@ -398,22 +390,22 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I convert min/km to min/mile?',
-        a: 'Multiply the pace in minutes per kilometer by 1.609344. A 5:00/km pace is 8:03/mile; a 6:00/km pace is 9:39/mile. The calculator shows both together.',
+        a: 'Multiply the pace in minutes per kilometer by 1.609344. 5:00/km is 8:03/mile and 6:00/km is 9:39/mile.',
       },
       {
         q: 'What pace do I need for a sub-4-hour marathon?',
-        a: '5:41 per kilometer, or 9:09 per mile, held for the full 42.195 km. Sub-3 needs 4:16/km (6:52/mile) and a sub-2-hour half needs 5:41/km, the same pace as a four-hour marathon.',
+        a: '5:41 per kilometer or 9:09 per mile for the full 42.195 km. A sub-3 marathon needs 4:16/km (6:52/mile), and a sub-2-hour half needs 5:41/km.',
       },
       {
         q: 'How does the race-time prediction work?',
-        a: 'It uses Riegel’s formula, T2 = T1 x (D2 / D1) raised to the power 1.06. It is a good guide when the distances are within roughly a factor of four and you have trained for the longer one, and optimistic otherwise.',
+        a: 'With Riegel’s formula, T2 = T1 x (D2 / D1) raised to the power 1.06. It works when the distances are within roughly a factor of four and you have trained for the longer one. Otherwise it is optimistic.',
       },
       {
         q: 'What is a negative split?',
-        a: 'Running the second half of a race faster than the first. It is how most road records are set, and the split table here lets you plan one by aiming a few seconds per kilometer slower than target early on.',
+        a: 'Running the second half of a race faster than the first. To plan one, aim a few seconds per kilometer slower than your target at the start.',
       },
     ],
     related: ['one-rep-max-calculator', 'water-intake-calculator', 'calorie-calculator', 'tdee-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
 ]

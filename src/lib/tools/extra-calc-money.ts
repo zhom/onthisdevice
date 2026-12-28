@@ -14,7 +14,7 @@ export const tools: Tool[] = [
     title: 'Amortization Schedule Calculator',
     h1: 'Amortization schedule calculator',
     description:
-      'Build a full month-by-month amortization schedule with extra payments and lump sums, then export it to CSV, Excel or PDF.',
+      'Amortization schedule calculator: a month-by-month table with extra payments and lump sums, ready to export to CSV, Excel or PDF.',
     keywords: [
       'loan amortization table',
       'amortization calculator with extra payments',
@@ -28,23 +28,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is an amortization schedule?',
-        a: 'It is the payment-by-payment plan for a loan: how much of each installment goes to interest, how much reduces the balance, and what is still owed afterwards. Early payments are mostly interest because interest is charged on whatever you still owe.',
+        a: 'The payment-by-payment plan of a loan: how much of each installment is interest, how much reduces the balance and what you still owe. Early payments are mostly interest, because interest is charged on the balance.',
       },
       {
         q: 'How much interest do extra payments save?',
-        a: 'Each extra unit of principal cancels all the future interest that unit would have carried. On a 30-year loan at 6.25%, an extra 200 a month usually removes several years and tens of thousands in interest. Enter your own numbers above to see the saving next to the schedule.',
+        a: 'On a 30-year loan at 6.25%, an extra 200 a month usually removes several years and tens of thousands in interest. Enter your own numbers to see the saving.',
       },
       {
         q: 'Why does the last payment differ from the others?',
-        a: 'The level payment is rounded to the cent, which leaves a small remainder after the final scheduled installment. Lenders add it to the last payment and do not add an extra month. This calculator does the same.',
+        a: 'The payment is rounded to the cent, which leaves a small amount at the end. Lenders add it to the last payment, and so does this calculator.',
       },
       {
         q: 'Can I export the schedule?',
-        a: 'Yes, as CSV, Excel (.xlsx) or PDF. Your browser makes each file.',
+        a: 'Yes, as CSV, Excel (.xlsx) or PDF.',
       },
       {
         q: 'Does this work for car loans and personal loans?',
-        a: 'Yes. Any fixed-rate installment loan with equal monthly payments amortizes the same way. Mortgages, car finance, student loans and personal loans all use this formula.',
+        a: 'Yes, for any fixed-rate loan with equal monthly payments: mortgages, car, student and personal loans.',
       },
     ],
     related: [
@@ -55,7 +55,7 @@ export const tools: Tool[] = [
       'credit-card-payoff-calculator',
       'debt-payoff-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'house-affordability-calculator',
@@ -75,23 +75,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the 28/36 rule?',
-        a: 'It is a lender benchmark. Housing costs stay under 28% of gross monthly income (the front-end ratio) and total debt payments under 36% (the back-end ratio). The calculator checks both and shows which one limits your budget.',
+        a: 'A lender benchmark: housing costs under 28% of gross monthly income (the front-end ratio) and all debt payments under 36% (the back-end ratio). The calculator shows which one limits you.',
       },
       {
         q: 'Does this include property tax and insurance?',
-        a: 'Yes. The monthly figure is full PITI plus HOA fees, and PMI when the loan-to-value ratio is above 80%. A lender tests this full figure against your income.',
-      },
-      {
-        q: 'Is my income sent anywhere?',
-        a: 'No. The arithmetic runs in your browser. The page has no server and no lead form.',
+        a: 'Yes. It uses the full payment that a lender tests: principal, interest, tax, insurance and HOA fees, plus PMI when the loan is above 80% of the price.',
       },
       {
         q: 'Why does the answer drop so much when I add debts?',
-        a: 'Card and car payments come out of the same 36% back-end allowance as your mortgage. Every 100 of monthly debt removes about 15,000–20,000 of borrowing power at current rates.',
+        a: 'Card and car payments use the same 36% limit as your mortgage. Every 100 of monthly debt removes about 15,000–20,000 of borrowing power at current rates.',
       },
       {
         q: 'Should I borrow the maximum?',
-        a: 'Usually not. The maximum a lender approves is an upper limit. It ignores childcare, commuting, maintenance, and property tax and insurance that rise every year. Many buyers use a 25/33 rule instead.',
+        a: 'Usually not. The lender’s maximum ignores childcare, commuting and maintenance, and property tax and insurance rise every year. Many buyers use a 25/33 rule instead.',
       },
     ],
     related: [
@@ -102,7 +98,7 @@ export const tools: Tool[] = [
       'savings-goal-calculator',
       'loan-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'credit-card-payoff-calculator',
@@ -122,23 +118,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How is credit card interest calculated?',
-        a: 'The APR divided by twelve gives a monthly periodic rate, which applies to the balance you carry into the month. A 22.9% APR is 1.908% a month. On a 6,400 balance that is 122 of interest before any of the payment reduces the debt.',
+        a: 'The APR divided by twelve applies to the balance you carry into the month. A 22.9% APR is 1.908% a month, which is 122 of interest on a balance of 6,400.',
       },
       {
         q: 'Why does the minimum payment take so long?',
-        a: 'The minimum is recalculated from the falling balance every month, so it shrinks as the debt shrinks. A minimum of 2% of the balance on a card that charges nearly 2% a month is only a little more than the interest. Minimum-only payoff can take decades.',
+        a: 'The minimum falls with the balance. At 2% of the balance, on a card that charges nearly 2% a month, it is only a little more than the interest, so the payoff can take decades.',
       },
       {
         q: 'What payment do I need to be debt-free by a certain date?',
-        a: 'Switch the calculator to "payment from a deadline" and enter the number of months. It solves the annuity formula for the monthly payment and then checks it against the month-by-month simulation.',
+        a: 'Choose "payment from a deadline" and enter the number of months.',
       },
       {
         q: 'Does paying in full every month avoid interest?',
-        a: 'On purchases, yes. Because of the grace period, a statement paid in full has no interest charge. Cash advances and balance transfers usually have no grace period and charge interest from the first day.',
-      },
-      {
-        q: 'Is my balance stored anywhere?',
-        a: 'No. The calculation runs in this tab and there is no account. Nothing is written to disk unless you download the plan.',
+        a: 'On purchases, yes, because of the grace period. Cash advances and balance transfers usually have no grace period and charge interest from the first day.',
       },
     ],
     related: [
@@ -149,7 +141,7 @@ export const tools: Tool[] = [
       'simple-interest-calculator',
       'compound-interest-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'debt-payoff-calculator',
@@ -169,23 +161,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between snowball and avalanche?',
-        a: 'Snowball pays off the smallest balance first, for an early win that keeps you motivated. Avalanche pays off the highest APR first, which always costs less in interest. Both pay the minimum on all other debts and move each cleared minimum to the next debt.',
+        a: 'Snowball pays the smallest balance first. Avalanche pays the highest APR first and always costs less in interest. Both pay the minimum on the other debts and move each cleared minimum to the next debt.',
       },
       {
         q: 'Which one should I use?',
-        a: 'Avalanche costs less, and this page shows how much less for your debts. Snowball works better for people who need an early win to keep going. If the difference is small, pick the method you will finish.',
+        a: 'Avalanche costs less, and this page shows how much. Snowball gives an early win that helps some people keep going. If the difference is small, pick the method you will finish.',
       },
       {
         q: 'What is the rollover?',
-        a: 'When a debt clears, its minimum payment does not go back into your spending. It goes to the next debt in the order, so the payment on each next debt grows. This is the "snowball" effect, and avalanche uses it too.',
+        a: 'When a debt is paid off, its payment goes to the next debt in the order, so the payment on each next debt grows. Both methods do this.',
       },
       {
         q: 'Does this save my debts?',
-        a: 'Only if you turn on the save switch, which is off by default. Saving writes to local storage in this browser only, and a delete button is next to the switch. Nothing is uploaded.',
+        a: 'Only if you turn on the save switch, and then only in this browser. A delete button is next to it.',
       },
       {
         q: 'Should I include my mortgage?',
-        a: 'Usually not. A payoff plan is for high-rate consumer debt. A low-rate mortgage in the same list dominates the avalanche order and distorts the plan. Model the mortgage separately with the amortization schedule.',
+        a: 'Usually not. A large low-rate mortgage distorts the plan. Use the amortization schedule for it.',
       },
     ],
     related: [
@@ -196,7 +188,7 @@ export const tools: Tool[] = [
       'house-affordability-calculator',
       'savings-goal-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'budget-calculator',
@@ -216,23 +208,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the 50/30/20 rule?',
-        a: 'Half of your take-home pay goes to needs, 30% to wants and 20% to savings and extra debt payments. It comes from the book All Your Worth by Elizabeth Warren and Amelia Warren Tyagi. The split is coarse, so it is easy to keep to.',
+        a: 'Half of your take-home pay goes to needs, 30% to wants and 20% to savings and extra debt payments. The rule comes from the book All Your Worth by Elizabeth Warren and Amelia Warren Tyagi.',
       },
       {
         q: 'Is it based on gross or net income?',
-        a: 'Net: the money that arrives in your account after tax and payroll deductions. If you apply the percentages to gross salary, each target is too high by about your average tax rate.',
+        a: 'Net: the money that reaches your account after tax and payroll deductions. With gross pay, each target is too high by about your average tax rate.',
       },
       {
-        q: 'What counts as a need rather than a want?',
-        a: 'Anything you would still have to pay in a bad month: rent or mortgage, utilities, groceries, transport to work, insurance and the minimum payment on every debt. Anything above the minimum on a debt counts as savings, because it reduces future interest.',
+        q: 'What counts as a need?',
+        a: 'What you must pay in a bad month: rent or mortgage, utilities, groceries, transport to work, insurance and the minimum payment on every debt. Anything above the minimum counts as savings.',
       },
       {
-        q: 'My rent is more than 50% of my pay. Is the rule useless?',
-        a: 'No, but change the split. Use the 60/20/20 preset for a high-rent city. The gap shows how much housing takes from everything else.',
+        q: 'My rent is more than 50% of my pay. What can I do?',
+        a: 'Change the split. The 60/20/20 preset suits an expensive city.',
       },
       {
-        q: 'Is my budget saved or uploaded?',
-        a: 'It is not uploaded. Line items are stored only if you turn on the save switch, and then only in this browser. A delete button is next to the switch.',
+        q: 'Is my budget saved?',
+        a: 'Only if you turn on the save switch, and then only in this browser. A delete button is next to it.',
       },
     ],
     related: [
@@ -243,7 +235,7 @@ export const tools: Tool[] = [
       'salary-calculator',
       'credit-card-payoff-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'hourly-to-salary-calculator',
@@ -263,23 +255,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I convert an hourly rate to an annual salary?',
-        a: 'Multiply the hourly rate by hours per week and by the number of paid weeks in the year. At 40 hours and 52 weeks that is 2,080 hours, so 25 an hour is 52,000 a year before tax.',
+        a: 'Multiply the hourly rate by the hours a week and the paid weeks a year. At 40 hours and 52 weeks that is 2,080 hours, so 25 an hour is 52,000 a year before tax.',
       },
       {
         q: 'Why is "weekly pay × 4" wrong for a monthly figure?',
-        a: 'An average month is 4.33 weeks. Multiplying by four gives a figure about 8% too low. A monthly salary is always the annual figure divided by twelve.',
+        a: 'An average month has 4.33 weeks, so four weeks gives a figure about 8% too low. Divide the annual figure by twelve.',
       },
       {
         q: 'What is the difference between semi-monthly and bi-weekly pay?',
-        a: 'Semi-monthly is 24 payments a year (twice a month). Bi-weekly is 26 (every two weeks). The same annual salary gives different check amounts, and bi-weekly gives two months a year with three pay dates.',
+        a: 'Semi-monthly is 24 payments a year and bi-weekly is 26, so each check differs for the same salary. With bi-weekly pay, two months a year have three pay dates.',
       },
       {
         q: 'Are these figures before or after tax?',
-        a: 'Before. All figures are gross pay. Take-home pay depends on your country, state or province, filing status and deductions. This page does not ask for them.',
+        a: 'Before tax. Take-home pay depends on your country, state, filing status and deductions.',
       },
       {
-        q: 'How should I handle paid holiday?',
-        a: 'Leave weeks per year at 52. A salaried employee is paid for all 52 weeks whether or not they work them. Reduce the number only for unpaid weeks, or use the unpaid-days field.',
+        q: 'How should I enter paid vacation?',
+        a: 'Leave the weeks per year at 52. Reduce the number only for unpaid weeks, or use the unpaid-days field.',
       },
     ],
     related: [
@@ -290,7 +282,7 @@ export const tools: Tool[] = [
       'decimal-hours-converter',
       'house-affordability-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'margin-and-markup-calculator',
@@ -310,23 +302,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between margin and markup?',
-        a: 'Both measure the same profit against a different base. Margin divides profit by the selling price; markup divides it by the cost. A 50% markup is a 33.3% margin. The two numbers are equal only at zero.',
+        a: 'Margin is profit divided by the selling price. Markup is profit divided by the cost. A 50% markup is a 33.3% margin.',
       },
       {
         q: 'How do I price for a target margin?',
-        a: 'Divide the cost by one minus the margin. For a 40% margin on a cost of 30: 30 ÷ 0.60 = 50. Adding 40% to the cost instead gives 42, which is only a 28.6% margin.',
+        a: 'Divide the cost by one minus the margin. For a 40% margin on a cost of 30: 30 ÷ 0.60 = 50. If you add 40% to the cost you get 42, which is only a 28.6% margin.',
       },
       {
         q: 'Can I price a whole list at once?',
-        a: 'Yes. Paste a column of costs, or "name, cost" lines from a spreadsheet, into the bulk panel. Each row gets a price at the margin or markup you set, and you can download the result as CSV.',
+        a: 'Yes. Paste a column of costs, or "name, cost" lines, into the bulk panel. Each row gets a price at your margin or markup, and you can download a CSV.',
       },
       {
         q: 'Is this gross or net margin?',
-        a: 'Gross, based on the cost of the goods only. Overheads, shipping, payment fees, returns and tax all come out of the gross profit before anything reaches the bottom line.',
-      },
-      {
-        q: 'Do my cost prices leave my device?',
-        a: 'No. The arithmetic runs in your browser, and this page has no server to send your supplier costs to.',
+        a: 'Gross, based on the cost of the goods only. Overheads, shipping, payment fees, returns and tax are not included.',
       },
     ],
     related: [
@@ -337,14 +325,14 @@ export const tools: Tool[] = [
       'discount-calculator',
       'percentage-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'profit-margin-calculator',
     title: 'Profit Margin Calculator',
     h1: 'Profit margin calculator',
     description:
-      'Calculate gross profit margin from cost and selling price, or find the price that hits a target margin, with the working shown.',
+      'Profit margin calculator: get the gross margin from cost and selling price, or the price that reaches a target margin, with the working shown.',
     keywords: [
       'gross profit margin',
       'margin percentage calculator',
@@ -357,19 +345,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the profit margin formula?',
-        a: 'Margin % = (selling price − cost) ÷ selling price × 100. The denominator is the price, which is what separates margin from markup and caps it below 100%.',
+        a: 'Margin % = (selling price − cost) ÷ selling price × 100.',
       },
       {
         q: 'What is a good profit margin?',
-        a: 'It depends on the sector. Grocery retail has single-digit gross margins, hospitality about 60–70% on drinks, and software 80% or more. Compare your margin with your own sector and your own trend.',
+        a: 'It depends on the sector. Grocery stores have single-digit gross margins, bars about 60–70% on drinks, and software 80% or more.',
       },
       {
         q: 'Why can a margin never reach 100%?',
-        a: 'Because profit is a share of the price and the cost has to fit inside the same price. A 100% margin would mean the goods cost you nothing. Markup has no such ceiling.',
+        a: 'Profit is a share of the price, so a 100% margin would mean the goods cost you nothing. Markup has no such limit.',
       },
       {
         q: 'Is this gross margin or net margin?',
-        a: 'Gross margin: revenue minus the direct cost of the goods. Net margin also subtracts overheads, salaries, marketing, interest and tax. It is calculated for a whole business, and gross margin can be for a single line.',
+        a: 'Gross margin: revenue minus the direct cost of the goods. Net margin also subtracts overheads, salaries, marketing, interest and tax.',
       },
     ],
     related: [
@@ -380,7 +368,7 @@ export const tools: Tool[] = [
       'percentage-calculator',
       'vat-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'markup-calculator',
@@ -404,15 +392,15 @@ export const tools: Tool[] = [
       },
       {
         q: 'What markup do I need for a given margin?',
-        a: 'Markup = margin ÷ (1 − margin). For a 40% margin you need a 66.7% markup; for 50% you need 100%. The conversion table on this page lists the common pairs.',
+        a: 'Markup = margin ÷ (1 − margin). A 40% margin needs a 66.7% markup and a 50% margin needs 100%. The table on this page lists common pairs.',
       },
       {
         q: 'Is markup the same as profit?',
-        a: 'No. Markup is a percentage of the cost; profit is the cash difference between price and cost. The same profit is a different markup on a cheap item than on an expensive one.',
+        a: 'No. Profit is the cash difference between price and cost. Markup is that profit as a percentage of the cost.',
       },
       {
         q: 'Can I mark up a whole price list at once?',
-        a: 'Yes. Paste your costs into the bulk panel. Each line gets a price, and its margin shows next to it.',
+        a: 'Yes. Paste your costs into the bulk panel to get a price and a margin for each line.',
       },
     ],
     related: [
@@ -423,7 +411,7 @@ export const tools: Tool[] = [
       'discount-calculator',
       'break-even-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'vat-calculator',
@@ -443,23 +431,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I remove VAT from a price?',
-        a: 'Divide by 1 plus the rate. For UK 20%, divide the gross figure by 1.2. A common mistake is to subtract 20% from the gross price: that takes 20% of the larger number and gives a net figure that is too low.',
+        a: 'Divide by 1 plus the rate. For UK 20%, divide the gross price by 1.2. If you subtract 20% from the gross price, the net figure is too low.',
       },
       {
         q: 'What is the VAT fraction?',
-        a: 'The share of a gross amount that is tax: rate ÷ (100 + rate). At 20% that is 20/120 = 1/6, so a sixth of any VAT-inclusive price at the standard UK rate is VAT.',
+        a: 'The share of a gross amount that is tax: rate ÷ (100 + rate). At 20% it is 20/120, so a sixth of the gross price is VAT.',
       },
       {
         q: 'Are the country rates kept up to date?',
-        a: 'They are static data in the page, with the date they were checked, because this site makes no network requests. They do not change without notice. Confirm the current rate with your tax authority before you file.',
+        a: 'The page shows the date they were checked. Confirm the current rate with your tax authority before you file.',
       },
       {
         q: 'Can I do a whole invoice?',
-        a: 'Yes. The multi-line panel takes any number of lines, each with its own rate. It rounds each line separately, as accounting software does, and exports the invoice to CSV, Excel or PDF.',
+        a: 'Yes. The multi-line panel takes any number of lines, each with its own rate. It rounds each line separately, as accounting software does, and exports to CSV, Excel or PDF.',
       },
       {
         q: 'Should I calculate margin before or after VAT?',
-        a: 'Always on the net, VAT-exclusive figure. VAT is collected on behalf of the tax authority and is never part of your revenue or your margin.',
+        a: 'On the net price. VAT goes to the tax authority and is not part of your revenue.',
       },
     ],
     related: [
@@ -470,14 +458,14 @@ export const tools: Tool[] = [
       'percentage-calculator',
       'markup-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'gst-calculator',
     title: 'GST Calculator',
     h1: 'GST calculator: add or remove GST',
     description:
-      'Add or remove GST at Australian, New Zealand, Indian, Singaporean and Canadian rates, with a multi-line invoice and export.',
+      'GST calculator: add or remove GST at Australian, New Zealand, Indian, Singaporean and Canadian rates, with a multi-line invoice to export.',
     keywords: [
       'gst calculator australia',
       'gst inclusive price',
@@ -490,23 +478,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I work out GST from a GST-inclusive price?',
-        a: 'For Australia’s 10% GST, divide the total by 11 to get the GST and by 1.1 to get the ex-GST price. For New Zealand’s 15%, divide by 7.6667 and 1.15 respectively. The calculator does it for any rate.',
+        a: 'For Australia’s 10% GST, divide the total by 11 to get the GST and by 1.1 to get the price without it. For New Zealand’s 15%, divide by 7.6667 and 1.15.',
       },
       {
         q: 'Which Indian GST rate applies?',
-        a: 'Since 22 September 2025 India has two main slabs, 5% and 18%, plus 40% for luxury and sin goods, set per category by the GST Council. All three are presets; pick the slab your HSN or SAC code falls into.',
+        a: 'Since 22 September 2025 India has two main slabs, 5% and 18%, plus 40% for luxury and sin goods. All three are presets. Pick the slab of your HSN or SAC code.',
       },
       {
         q: 'How does Canadian GST, HST and PST work?',
-        a: 'Some provinces charge 5% federal GST alone, some add a separate provincial PST, and others use a combined HST: 13% in Ontario, 14% in Nova Scotia and 15% in the other Atlantic provinces. GST and HST presets are included; for a province with separate PST, enter the two taxes as two lines.',
+        a: 'Some provinces charge only the 5% federal GST, some add a provincial PST, and others use a combined HST: 13% in Ontario, 14% in Nova Scotia and 15% in the other Atlantic provinces. For a province with PST, enter the two taxes as two lines.',
       },
       {
         q: 'Is GST the same as VAT?',
-        a: 'In structure, yes. Both are broad-based consumption taxes collected at each stage, with credit for tax already paid. The name and the rules differ by country. The arithmetic is the same.',
+        a: 'The arithmetic is the same. Both tax each stage of a sale and give credit for tax already paid. The name and the rules differ by country.',
       },
       {
-        q: 'Are these rates fetched live?',
-        a: 'No. This site never makes a network request. Rates are stored in the page with the date they were checked, and you can always type your own.',
+        q: 'Are the rates current?',
+        a: 'The page shows the date they were checked. You can also type your own rate.',
       },
     ],
     related: [
@@ -517,7 +505,7 @@ export const tools: Tool[] = [
       'discount-calculator',
       'percentage-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
 
   /* ───────────────────────────── datetime ───────────────────────────── */
@@ -540,23 +528,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I enter times?',
-        a: 'Type them in any common form: 9, 9:00, 0900, 9am and 09:00 all give the same time. There is no dropdown and no fixed format.',
+        a: 'In any common form: 9, 9:00, 0900, 9am and 09:00 all work.',
       },
       {
         q: 'Does it handle overnight shifts?',
-        a: 'Yes. If the out time is at or before the in time, the calculator adds 24 hours and marks the row as crossing midnight. 22:00 to 06:00 is eight hours.',
+        a: 'Yes. If the out time is at or before the in time, the shift ends the next day. 22:00 to 06:00 is eight hours.',
       },
       {
         q: 'How is overtime calculated?',
-        a: 'Daily and weekly rules are available, separately or together. Daily overtime applies to hours above a per-day threshold. Weekly overtime applies to the remaining hours above a weekly threshold. No hour is paid at the overtime rate twice.',
+        a: 'Use a daily rule, a weekly rule or both. Daily overtime counts hours above a limit per day, and weekly overtime counts the remaining hours above a weekly limit. No hour is counted twice.',
       },
       {
-        q: 'Will a refresh wipe my week?',
-        a: 'Yes, if saving is off, which is the default. Turn on the switch and the week is kept in local storage in this browser. A delete button is next to the switch.',
+        q: 'Will a refresh delete my week?',
+        a: 'Yes, unless you turn on the save switch. Then the week stays in this browser, and a delete button is next to the switch.',
       },
       {
         q: 'Can I print the time card for a signature?',
-        a: 'Yes. The print button gives a printable card without the input controls. You can also export CSV, Excel and PDF.',
+        a: 'Yes. The print button gives a card without the input controls. You can also export CSV, Excel and PDF.',
       },
     ],
     related: [
@@ -567,7 +555,7 @@ export const tools: Tool[] = [
       'time-duration-calculator',
       'salary-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'hours-calculator',
@@ -587,19 +575,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many hours is 9:15 to 17:40?',
-        a: 'Eight hours and twenty-five minutes, or 8.42 in decimal hours. Enter the two times above and both formats appear together, along with the total in minutes.',
+        a: 'Eight hours and twenty-five minutes, or 8.42 in decimal hours.',
       },
       {
         q: 'Can I add up several sessions?',
-        a: 'Yes. Add a row for each session and give it a label. The totals add up across all rows.',
+        a: 'Yes. Add a row for each session. The total covers all rows.',
       },
       {
         q: 'Does it subtract lunch breaks?',
-        a: 'Each entry has an unpaid break field in minutes, which is deducted from that entry before it is added to the total. Paid breaks should be left at zero.',
+        a: 'Yes. Enter the unpaid break of each entry in minutes. Leave paid breaks at zero.',
       },
       {
         q: 'What is the difference between 8:30 and 8.30?',
-        a: '8:30 is eight hours thirty minutes. 8.30 is eight and three-tenths of an hour (8 hours 18 minutes), twelve minutes less. Payroll uses the decimal form and a clock shows the other. This page shows both for each entry.',
+        a: '8:30 is eight hours thirty minutes. 8.30 is eight and three-tenths of an hour, or 8 hours 18 minutes. Payroll uses the decimal form. This page shows both.',
       },
     ],
     related: [
@@ -610,14 +598,14 @@ export const tools: Tool[] = [
       'hourly-to-salary-calculator',
       'age-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'decimal-hours-converter',
     title: 'Decimal Hours Converter',
     h1: 'Decimal hours converter',
     description:
-      'Convert hours and minutes to decimal hours and back, with payroll rounding and a whole pasted column converted at once.',
+      'Decimal hours converter: change hours and minutes to decimal hours and back, with payroll rounding, for one time or a whole pasted column.',
     keywords: [
       'minutes to decimal hours',
       'hours and minutes to decimal',
@@ -630,19 +618,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I convert minutes to decimal hours?',
-        a: 'Divide the minutes by sixty. Fifteen minutes is 0.25, twenty is 0.333, forty-five is 0.75. The reference table on this page lists every five-minute step to four decimal places.',
+        a: 'Divide the minutes by sixty. Fifteen minutes is 0.25, twenty is 0.333 and forty-five is 0.75. The table on this page lists every five-minute step.',
       },
       {
-        q: 'Why does payroll want decimal hours?',
-        a: 'Pay is hours multiplied by a rate, and you cannot multiply by 7:45. Payroll systems store 7.75. If you write 7.45 instead, you lose eighteen minutes of pay per shift.',
+        q: 'Why does payroll use decimal hours?',
+        a: 'Pay is hours times a rate, and you cannot multiply by 7:45. The decimal form is 7.75. If you write 7.45 instead, you lose eighteen minutes of pay per shift.',
       },
       {
         q: 'What is quarter-hour rounding?',
-        a: 'It rounds each entry to the nearest 0.25 of an hour, a common payroll convention. It must round to the nearest increment in both directions. Always rounding down is unlawful in several jurisdictions, including under the US FLSA.',
+        a: 'It rounds each entry to the nearest 0.25 of an hour. It must round both up and down. Always rounding down is unlawful in several jurisdictions, including under the US FLSA.',
       },
       {
         q: 'Can I convert a whole column from a spreadsheet?',
-        a: 'Yes. Paste it into the bulk panel: any line containing a colon is read as h:mm and converted to decimal, any bare number is read as decimal and converted to h:mm, and the results copy back out as a column.',
+        a: 'Yes. Paste it into the bulk panel. A line with a colon becomes decimal, a plain number becomes h:mm, and you can copy the results as a column.',
       },
     ],
     related: [
@@ -653,14 +641,14 @@ export const tools: Tool[] = [
       'hourly-to-salary-calculator',
       'time-duration-calculator',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'military-time-converter',
     title: 'Military Time Converter',
     h1: 'Military time converter',
     description:
-      'Convert 24-hour military time to 12-hour AM/PM and back, with a full clock reference chart and bulk list conversion.',
+      'Military time converter: change 24-hour military time to 12-hour AM/PM and back, with a full clock chart and conversion of a whole list.',
     keywords: [
       'military time chart',
       '24 hour clock converter',
@@ -673,23 +661,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is 1400 in normal time?',
-        a: '2:00 PM. From 1300 onwards, subtract twelve to get the PM hour; before 1200, the numbers are the same as the AM clock with a leading zero.',
+        a: '2:00 PM. From 1300, subtract twelve to get the PM hour.',
       },
       {
         q: 'Is midnight 0000 or 2400?',
-        a: 'Both notations exist for the same instant. 0000 starts a day and 2400 ends the previous one. Written schedules usually use 0000 for a start time and 2359 for an end time to avoid confusion.',
+        a: 'Both are the same instant. 0000 starts a day and 2400 ends the day before. Schedules usually write 0000 for a start and 2359 for an end to avoid confusion.',
       },
       {
         q: 'Is military time the same as the 24-hour clock?',
-        a: 'The numbers are identical. Military usage drops the colon (1430), reads whole hours as "hundred", and often appends a time-zone letter such as Z for UTC or J for local time.',
+        a: 'The numbers are the same. Military time has no colon (1430), reads whole hours as "hundred", and often adds a zone letter such as Z for UTC or J for local time.',
       },
       {
         q: 'Why is 12 PM noon and 12 AM midnight?',
-        a: 'AM and PM mean before and after midday, and midday itself belongs to neither. The convention is arbitrary and causes confusion. This is why hospitals, airlines and the military use the 24-hour clock.',
+        a: 'AM and PM mean before and after midday, and midday is neither, so the rule is a convention. Hospitals, airlines and the military use the 24-hour clock to avoid the confusion.',
       },
       {
         q: 'Can I convert a list of times at once?',
-        a: 'Yes. Paste a column and each line is converted in the opposite direction to the way it was written, so a mixed list comes back consistent.',
+        a: 'Yes. Paste a column. Each line is converted to the other format.',
       },
     ],
     related: [
@@ -700,7 +688,7 @@ export const tools: Tool[] = [
       'unix-timestamp-converter',
       'time-converter',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
 
   /* ───────────────────────────── everyday ───────────────────────────── */
@@ -722,23 +710,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I calculate square footage?',
-        a: 'Multiply length by width in feet. A 12 by 14 foot room is 168 square feet. Irregular spaces are easier as two rectangles than one complicated shape, and this page adds up as many rows as you need.',
+        a: 'Multiply length by width in feet. A 12 by 14 foot room is 168 square feet. Divide an irregular space into rectangles and add a row for each.',
       },
       {
         q: 'Can I measure in meters or inches?',
-        a: 'Yes. Pick the unit once and it applies to every field. Any field also accepts feet-and-inches notation such as 12\' 6", whatever the selector says. Each total shows in square feet, square meters and square yards.',
+        a: 'Yes. Pick one unit for all fields. Every field also accepts feet and inches such as 12\' 6". Totals show in square feet, square meters and square yards.',
       },
       {
         q: 'How do I handle an L-shaped room?',
-        a: 'Use the L-shape option: enter the full rectangle it would occupy, then the length and width of the missing corner. The cut-out is subtracted automatically.',
+        a: 'Use the L-shape option. Enter the full rectangle, then the length and width of the missing corner.',
       },
       {
         q: 'What waste allowance should I add?',
-        a: 'Between 5% and 10% for most materials, and 15% for diagonal tile layouts or rooms with many angles. It covers off-cuts, breakages and the piece you measure wrong.',
+        a: 'Between 5% and 10% for most materials, and 15% for diagonal tile or rooms with many angles. It covers offcuts, breakage and wrong cuts.',
       },
       {
         q: 'Is my room list saved?',
-        a: 'Only if you turn on the save switch, and then only in this browser. The calculator also works offline.',
+        a: 'Only if you turn on the save switch, and then only in this browser.',
       },
     ],
     related: [
@@ -749,14 +737,14 @@ export const tools: Tool[] = [
       'area-converter',
       'length-converter',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'paint-calculator',
     title: 'Paint Calculator',
     h1: 'Paint calculator: how much paint do I need?',
     description:
-      'Work out how much paint a room needs from wall dimensions, coats and coverage, with doors and windows deducted automatically.',
+      'Paint calculator: work out how much paint a room needs from the wall size, number of coats and coverage, with doors and windows taken off.',
     keywords: [
       'how much paint do i need',
       'paint coverage calculator',
@@ -769,23 +757,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How much wall does a gallon of paint cover?',
-        a: 'About 350 square feet on a smooth, previously painted surface, or about 10 square meters per liter. Bare drywall, textured render and a large color change all use more paint, so set a lower coverage figure for those.',
+        a: 'About 350 square feet on a smooth, painted wall, or about 10 square meters per liter. Bare drywall, rough plaster and a big color change need more paint, so enter a lower coverage.',
       },
       {
         q: 'How many coats do I need?',
-        a: 'Two is standard. One coat only works when repainting the same color on a sound surface; covering a dark color with a light one, or painting bare plaster, often needs a primer plus two topcoats.',
+        a: 'Usually two. One is enough only to repaint the same color on a sound wall. Light over dark, or bare plaster, often needs a primer plus two coats.',
       },
       {
         q: 'Does this deduct doors and windows?',
-        a: 'Yes. Each door is deducted at 21 square feet (3 × 7 ft) and each window at 15 square feet (3 × 5 ft). Set the counts to zero if you would rather buy on the gross wall area.',
+        a: 'Yes: 21 square feet for each door (3 × 7 ft) and 15 square feet for each window (3 × 5 ft). Set the counts to zero to use the full wall area.',
       },
       {
         q: 'How is the wall area worked out from room dimensions?',
-        a: 'Perimeter times height: 2 × (length + width) × wall height. A 14 by 12 foot room with 8 foot ceilings has 416 square feet of wall before openings are deducted.',
+        a: '2 × (length + width) × wall height. A 14 by 12 foot room with 8 foot ceilings has 416 square feet of wall before doors and windows.',
       },
       {
         q: 'Should I round up?',
-        a: 'Yes. The calculator rounds up to whole cans because paint is sold that way. If a batch-matched color runs out in the middle of a wall, the fix is expensive.',
+        a: 'Yes, and the calculator does it, because paint is sold in whole cans. A second batch may not match the color.',
       },
     ],
     related: [
@@ -796,7 +784,7 @@ export const tools: Tool[] = [
       'area-converter',
       'volume-converter',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'tile-calculator',
@@ -816,19 +804,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many tiles do I need per square foot?',
-        a: 'Divide by the tile’s area including its grout joint. A 12 × 12 inch tile with a 1/8 inch joint effectively covers 12.125 × 12.125 inches, or 1.02 square feet. A hundred square feet needs about 98 tiles before waste.',
+        a: 'Divide by the area of one tile with its joint. A 12 × 12 inch tile with a 1/8 inch joint covers 12.125 × 12.125 inches, or 1.02 square feet, so 100 square feet needs about 98 tiles before waste.',
       },
       {
-        q: 'Does the grout joint really matter?',
-        a: 'For small mosaic tiles, yes. A 1/8 inch joint around a 2 inch tile is over 12% of the area. For large-format tiles the effect is small, but it can still change the box count by one, and that is where you run out.',
+        q: 'Does the grout joint matter?',
+        a: 'For small mosaic tiles, yes: a 1/8 inch joint around a 2 inch tile is over 12% of the area. For large tiles the effect is small, but it can change the number of boxes by one.',
       },
       {
         q: 'How much extra should I buy?',
-        a: 'Ten per cent for a straight grid layout, fifteen for diagonal or herringbone, and more for a room with many angles or niches. Buy the extra tiles in the same batch, because the color can differ visibly between production runs.',
+        a: '10% for a straight grid, 15% for diagonal or herringbone, and more for a room with many angles. Buy it in the same batch, because the color can differ between batches.',
       },
       {
         q: 'Can I mix floors and walls in one job?',
-        a: 'Yes. Add a row per surface, use the wall shape for vertical areas, and set a quantity for repeated identical walls. The totals cover the whole job.',
+        a: 'Yes. Add a row for each surface, use the wall shape for walls, and set a quantity for equal walls.',
       },
     ],
     related: [
@@ -839,14 +827,14 @@ export const tools: Tool[] = [
       'area-converter',
       'length-converter',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'flooring-calculator',
     title: 'Flooring Calculator',
     h1: 'Flooring calculator',
     description:
-      'Convert room measurements into the number of flooring boxes to buy, including a waste allowance and the total material cost.',
+      'Flooring calculator: turn room measurements into the number of flooring boxes to buy, with a waste allowance and the total material cost.',
     keywords: [
       'flooring square footage',
       'how many boxes of laminate',
@@ -859,19 +847,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How many boxes of flooring do I need?',
-        a: 'Divide the room area plus waste by the coverage printed on the carton, then round up. A 300 square foot room at 10% waste needs 330 square feet, which is 17 boxes at 20 square feet each.',
+        a: 'Add the waste to the room area, divide by the coverage on the carton and round up. A 300 square foot room with 10% waste needs 330 square feet, which is 17 boxes of 20 square feet.',
       },
       {
-        q: 'Why is coverage per box different for every product?',
-        a: 'Plank size and pieces per pack vary by product range. Read the coverage on the carton. It is usually on the end label, in square feet and square meters.',
+        q: 'Where do I find the coverage per box?',
+        a: 'Usually on the end label of the carton, in square feet and square meters. It differs for each product.',
       },
       {
         q: 'How much waste should I allow for planks?',
-        a: 'Ten per cent for a simple rectangular room laid straight, fifteen for diagonal layouts, long narrow rooms, or anywhere with lots of doorways and cuts. Keep a few spare planks after the job for repairs.',
+        a: '10% for a simple rectangular room laid straight, 15% for diagonal layouts, narrow rooms or many doorways. Keep a few spare planks for repairs.',
       },
       {
-        q: 'Do I measure under the skirting?',
-        a: 'Measure the full floor to the wall face and add the expansion gap on top of your waste allowance. Flooring runs under the skirting or behind beading, so the visible floor is slightly smaller than what you buy.',
+        q: 'Do I measure under the baseboard?',
+        a: 'Measure the full floor to the wall. The flooring runs under the baseboard.',
       },
     ],
     related: [
@@ -882,14 +870,14 @@ export const tools: Tool[] = [
       'area-converter',
       'length-converter',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'concrete-calculator',
     title: 'Concrete Calculator',
     h1: 'Concrete calculator',
     description:
-      'Work out concrete volume in cubic yards, cubic meters and bags for slabs, footings and post holes, with a waste allowance.',
+      'Concrete calculator: work out cubic yards, cubic meters and bags of concrete for slabs, footings and post holes, with a waste allowance.',
     keywords: [
       'cubic yards of concrete',
       'concrete slab calculator',
@@ -902,23 +890,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I calculate cubic yards of concrete?',
-        a: 'Multiply length by width by thickness in feet, then divide by 27. A 20 × 12 foot slab at 4 inches thick is 80 cubic feet, which is 2.96 cubic yards before any waste allowance.',
+        a: 'Multiply length by width by thickness in feet, then divide by 27. A 20 × 12 foot slab 4 inches thick is 80 cubic feet, or 2.96 cubic yards before waste.',
       },
       {
         q: 'How many bags of concrete are in a cubic yard?',
-        a: 'Forty-five 80 lb bags, sixty 60 lb bags, or ninety 40 lb bags. Those bag yields are 0.60, 0.45 and 0.30 cubic feet respectively, and this page rounds up to whole bags.',
+        a: 'Forty-five 80 lb bags, sixty 60 lb bags or ninety 40 lb bags. They yield 0.60, 0.45 and 0.30 cubic feet each. The calculator rounds up to whole bags.',
       },
       {
         q: 'When should I order ready-mix instead of bags?',
-        a: 'At about a cubic yard. Above that, you mix forty-five bags or more by hand, and a truck is cheaper and faster. Most suppliers have a minimum load and a short-load charge.',
+        a: 'From about one cubic yard, which is forty-five 80 lb bags to mix by hand. Most suppliers have a minimum load and a short-load charge.',
       },
       {
         q: 'How much extra should I order?',
-        a: 'Five to ten per cent. Sub-base is never perfectly level, forms bulge slightly, and running out mid-pour leaves a cold joint you cannot undo.',
+        a: '5% to 10%. The ground is never level, forms bulge a little, and if you run out during a pour you get a cold joint that you cannot repair.',
       },
       {
         q: 'Can I mix slabs and post holes in one job?',
-        a: 'Yes. Add a slab row for each flat pour and a round column row for each hole, set a quantity for repeated holes, and the volume totals across everything.',
+        a: 'Yes. Add a slab row for each flat pour and a round column row for each hole, and set a quantity for equal holes.',
       },
     ],
     related: [
@@ -929,6 +917,6 @@ export const tools: Tool[] = [
       'volume-converter',
       'weight-converter',
     ],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
 ]

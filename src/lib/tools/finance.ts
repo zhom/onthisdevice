@@ -21,27 +21,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What does the monthly payment include?',
-        a: 'Principal and interest from the loan itself, plus the escrow items most lenders collect with it: property tax, homeowners insurance, HOA or condo fees, and PMI while your loan-to-value is above 80%. You can zero out any of them.',
+        a: 'Principal and interest, plus the costs most lenders collect with them: property tax, homeowners insurance, HOA fees, and PMI while you owe more than 80% of the home value. Set any of them to zero to leave it out.',
       },
       {
         q: 'When does PMI stop?',
-        a: 'This calculator drops PMI as soon as the balance falls below 80% of the purchase price, which is when you can normally request cancellation on a conventional US loan. Lenders must cancel automatically at 78% and may use an appraised value instead of the purchase price.',
+        a: 'The calculator drops PMI when the balance falls below 80% of the purchase price. On a conventional US loan you can normally ask to cancel it then. Lenders must cancel it at 78%, and may use an appraised value in place of the price.',
       },
       {
         q: 'How much does one extra payment a month save?',
-        a: 'Enter an amount in the extra monthly principal field and the tool shows the interest saved and the months removed from the term. On a 30-year loan, even a small extra amount often cuts several years off, because every extra dollar of principal stops accruing interest for the rest of the term.',
+        a: 'Enter an amount in the extra monthly principal field to see the interest saved and the months cut. On a 30-year loan, a small extra amount often cuts several years.',
       },
       {
         q: 'Is the amortization schedule downloadable?',
-        a: 'Yes. The monthly and yearly views come from the same schedule. The CSV button exports each payment with its interest, principal and remaining balance for a spreadsheet.',
-      },
-      {
-        q: 'Do my numbers get uploaded anywhere?',
-        a: 'No. The calculation runs in JavaScript in your browser. Your figures do not go to a server or to analytics.',
+        a: 'Yes. The CSV has every payment with its interest, principal and remaining balance.',
       },
     ],
     related: ['loan-calculator', 'car-loan-calculator', 'compound-interest-calculator', 'inflation-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'loan-calculator',
@@ -63,23 +59,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What kind of loans does this cover?',
-        a: 'Any loan repaid in equal monthly installments at a fixed rate: personal loans, student loans, business loans, home improvement loans and most car finance. Interest-only and balloon structures are not covered.',
+        a: 'Any loan repaid in equal monthly installments at a fixed rate: personal, student, business and home improvement loans, and most car loans. It does not cover interest-only or balloon loans.',
       },
       {
         q: 'What is the difference between the interest rate and the APR?',
-        a: 'The interest rate prices the borrowing itself. APR also folds in fees, so it is higher whenever there is an arrangement fee. Enter your fee separately and the tool shows the total cost of borrowing, which is the figure worth comparing between lenders.',
+        a: 'APR includes the fees, so it is higher than the interest rate when a loan has a fee. Enter the fee separately and compare the total cost of borrowing between lenders.',
       },
       {
         q: 'Why is so much of my first payment interest?',
-        a: 'Interest is charged on the outstanding balance, which is at its largest at the start. As the balance falls, the interest portion of a fixed payment shrinks and the principal portion grows. The schedule shows the month where they cross.',
+        a: 'Interest is charged on the balance, which is largest at the start. As the balance falls, more of each payment goes to principal. The schedule shows the month where principal passes interest.',
       },
       {
         q: 'Does paying extra each month help?',
-        a: 'Yes. Extra money goes straight to the principal, so it removes all the future interest on that part of the balance. Add an amount in the extra field to see the interest saved and the time cut.',
+        a: 'Yes. Extra money reduces the principal, so you pay no more interest on that part. Enter an amount in the extra field to see the interest and time saved.',
       },
     ],
     related: ['mortgage-calculator', 'car-loan-calculator', 'simple-interest-calculator', 'compound-interest-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'car-loan-calculator',
@@ -100,23 +96,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How is the amount financed worked out?',
-        a: 'Vehicle price plus sales tax plus fees, minus your cash down payment, minus the net value of your trade-in (its value less anything you still owe on it). Fees can be paid in cash instead of financed with the toggle.',
+        a: 'Price plus sales tax and fees, minus your down payment, minus your trade-in value less what you still owe on it. Turn off the toggle if you pay the fees in cash.',
       },
       {
         q: 'Is sales tax charged on the trade-in?',
-        a: 'In most US states you only pay tax on the price after the trade-in credit, which is what the calculator assumes by default. A few states tax the full price. Switch the toggle off for those.',
+        a: 'In most US states you pay tax on the price after the trade-in credit, and the calculator does the same by default. A few states tax the full price. Turn the toggle off for those.',
       },
       {
-        q: 'What is negative equity and why does it matter?',
-        a: 'If you owe more on your current car than the dealer gives you for it, the shortfall gets rolled into the new loan. You then start the new car owing more than it is worth, and the calculator flags it because it inflates both the payment and the total interest.',
+        q: 'What is negative equity?',
+        a: 'You owe more on your current car than the dealer gives you for it. The difference is added to the new loan, so you start out owing more than the new car is worth and pay more interest.',
       },
       {
         q: 'Is a longer term a good idea?',
-        a: 'A 72 or 84-month loan lowers the payment but raises the total interest sharply, and the car depreciates faster than the balance falls, so you owe more than the car is worth for longer. Compare a few terms in the calculator to see the difference in total cost.',
+        a: 'A 72 or 84-month loan has a lower payment but much more interest, and you owe more than the car is worth for longer. Compare the total cost of a few terms.',
       },
     ],
     related: ['loan-calculator', 'mortgage-calculator', 'simple-interest-calculator', 'salary-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'compound-interest-calculator',
@@ -138,23 +134,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What does compounding frequency change?',
-        a: 'It sets how often earned interest is added to the balance and starts earning interest itself. At 7% nominal, annual compounding gives 7.00% effective, monthly gives 7.23% and daily gives 7.25%. The tool shows the effective annual rate next to your choice.',
+        a: 'How often interest is added to the balance and starts to earn interest itself. At 7% nominal, annual compounding gives 7.00% effective, monthly 7.23% and daily 7.25%.',
       },
       {
-        q: 'What if my deposits and my compounding happen at different frequencies?',
-        a: 'The calculator handles this exactly. It converts the nominal rate into the equivalent growth over one deposit period using (1 + r/m)^(m/c) − 1, so monthly deposits into a quarterly-compounding account come out right.',
+        q: 'Can deposits and compounding have different frequencies?',
+        a: 'Yes. The nominal rate is converted to the growth over one deposit period with (1 + r/m)^(m/c) − 1, so monthly deposits work in an account that compounds quarterly.',
       },
       {
         q: 'Should I choose deposits at the start or the end of the period?',
-        a: 'End of period (an ordinary annuity) is the safer default and matches most standing orders. Start of period earns one extra period of interest on every deposit, which adds about one percent over a long run.',
+        a: 'Use the end of the period for most standing orders. A deposit at the start earns one more period of interest.',
       },
       {
         q: 'Does this account for inflation and tax?',
-        a: 'No. The projection is in nominal money before tax. Run the final figure through the inflation calculator to see it in today’s money, and subtract your fund fees from the expected return to approximate charges.',
+        a: 'No. The result is in future money before tax. Use the inflation calculator to see it in today’s money, and subtract fund fees from the return you enter.',
       },
     ],
     related: ['savings-goal-calculator', 'retirement-calculator', 'simple-interest-calculator', 'inflation-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'simple-interest-calculator',
@@ -174,23 +170,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the simple interest formula?',
-        a: 'I = P × r × t, where P is the principal, r is the annual rate as a decimal and t is the time in years. The final balance is A = P × (1 + r × t). The calculator substitutes your numbers into both.',
+        a: 'I = P × r × t, where P is the principal, r the annual rate as a decimal and t the time in years. The final balance is A = P × (1 + r × t).',
       },
       {
         q: 'How is it different from compound interest?',
-        a: 'Simple interest is always charged on the original principal, so it grows in a straight line. Compound interest is charged on the balance including interest already added, so it curves upward. The comparison chart shows the gap for your figures.',
+        a: 'Simple interest is charged on the original principal only, so it grows in a straight line. Compound interest is also charged on earlier interest, so it grows faster each year. The chart compares both.',
       },
       {
         q: 'Can I solve for the rate or the time?',
-        a: 'Yes. Pick what to solve for and enter the other three values. The calculator rearranges the formula to P = I / (r × t), r = I / (P × t) or t = I / (P × r) and shows the working.',
+        a: 'Yes. Pick what to solve for and enter the other three values. The formulas are P = I / (r × t), r = I / (P × t) and t = I / (P × r).',
       },
       {
         q: 'Where is simple interest used?',
-        a: 'Short-term promissory notes, many private and family loans, some car loans, certain bond coupon calculations, and statutory interest on late payments. Savings accounts and credit cards almost always compound instead.',
+        a: 'In short-term promissory notes, many private and family loans, some car loans, certain bond coupons and statutory interest on late payments. Savings accounts and credit cards almost always compound.',
       },
     ],
     related: ['compound-interest-calculator', 'loan-calculator', 'savings-goal-calculator', 'roi-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'savings-goal-calculator',
@@ -209,24 +205,24 @@ export const tools: Tool[] = [
     icon: 'PiggyBank',
     faqs: [
       {
-        q: 'Which direction should I solve in?',
-        a: 'Use “deposit needed” when the date is fixed, for example a wedding, a house deposit or a car. Use “time needed” when the amount you can spare each month is fixed and you want to know when you get there.',
+        q: 'Should I solve for the deposit or the time?',
+        a: 'Solve for the deposit when the date is fixed, such as a wedding or a house deposit. Solve for the time when you know how much you can save each month.',
       },
       {
         q: 'What return should I assume?',
-        a: 'For a goal under three years, use the rate on an actual savings account or term deposit. For longer horizons people often assume a market-like return, but that comes with the risk the balance is down in the year you need the money.',
+        a: 'For a goal under three years, use the rate on your savings account or term deposit. A higher market return over a longer time comes with the risk that the balance is down in the year you need it.',
       },
       {
         q: 'Why does the answer change so much with the return?',
-        a: 'Interest earns interest, so a higher rate compounds over every remaining period. For short goals the deposits dominate and the rate barely matters; for a ten-year goal the return can supply a third of the total.',
+        a: 'Interest earns interest for all the years left. For a short goal the deposits make up almost all of the total. For a ten-year goal the return can supply a third of it.',
       },
       {
         q: 'Does it account for inflation?',
-        a: 'No. If your goal is a purchase several years from now, increase the target for inflation first. The inflation calculator shows what today’s price is likely to become.',
+        a: 'No. If you will buy something in several years, raise the target for inflation first. The inflation calculator helps with that.',
       },
     ],
     related: ['compound-interest-calculator', 'retirement-calculator', 'inflation-calculator', 'salary-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'monte-carlo-retirement-calculator',
@@ -248,7 +244,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is a Monte Carlo retirement calculator?',
-        a: 'It runs your plan many times with different market returns and counts how often the money lasts. A single average return hides the order of good and bad years. Bad years early in retirement do the most damage.',
+        a: 'It runs your plan many times with different market returns and counts how often the money lasts. One average return hides the order of good and bad years, and bad years early in retirement do the most damage.',
       },
       {
         q: 'Where do the returns come from?',
@@ -256,26 +252,22 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is a good success rate?',
-        a: 'Many planners aim for 85 to 95%. Above that you may be working longer than you need to. A failure in the simulation means you would need to spend less for a time, and real people do that when markets fall.',
+        a: 'Many planners aim for 85 to 95%. Above that you may work longer than you need to. A failure means you would have to spend less for a time.',
       },
       {
         q: 'What does this calculator leave out?',
-        a: 'Taxes, fund fees, pensions and social security. It also uses only US history, which was one of the best markets of the period. To allow for these, plan with lower spending or subtract pension income from your spending.',
-      },
-      {
-        q: 'Is my financial data sent anywhere?',
-        a: 'No. The simulation runs in this browser tab, in parallel on your processor. Open the network panel to check: no request carries your numbers.',
+        a: 'Taxes, fund fees, pensions and social security. It uses only US history, which was one of the best markets of the period. To allow for this, plan with lower spending. Subtract pension income from your spending.',
       },
     ],
     related: ['retirement-calculator', 'stock-market-return-calculator', 'compound-interest-calculator', 'inflation-calculator'],
-    updated: '2026-11-04',
+    updated: '2026-12-28',
   },
   {
     slug: 'retirement-calculator',
     title: 'Retirement Calculator',
     h1: 'Retirement savings calculator',
     description:
-      'Project your retirement nest egg in both nominal and inflation-adjusted terms, then see the sustainable income it supports at a 4% withdrawal rate.',
+      'Project your retirement savings in future money and in today’s money, then see the yearly income they support at a 4% withdrawal rate.',
     keywords: [
       'retirement savings calculator',
       '401k calculator',
@@ -289,27 +281,27 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between the nominal and real figures?',
-        a: 'Nominal is the number that will appear on your statement. Real is that number divided by cumulative inflation, so it is expressed in what money buys today. At 2.5% inflation over 30 years, prices roughly double, so the real figure is about half the nominal one.',
+        a: 'Nominal is the number on your future statement. Real is that number after inflation, in what money buys today. At 2.5% inflation over 30 years, the real figure is about half the nominal one.',
       },
       {
         q: 'What is the 4% rule?',
-        a: 'A planning rule of thumb from studies of historical US portfolios: withdraw 4% of the balance in the first year of retirement, then increase that amount with inflation each year. It is a starting point for sizing a pot and is not a guarantee. You can change the withdrawal rate here.',
+        a: 'A rule of thumb from studies of historical US portfolios: withdraw 4% of the balance in the first year, then raise that amount with inflation each year. It is not a guarantee. You can change the rate here.',
       },
       {
         q: 'Should I include my employer match?',
-        a: 'Yes. Add it to the monthly contribution, because it compounds in the same way. Do the same for tax relief on pension contributions if it lands in the account.',
+        a: 'Yes. Add it to the monthly contribution. Do the same for tax relief on pension contributions if it is paid into the account.',
       },
       {
         q: 'What return should I use?',
-        a: 'Use a long-run average for your actual asset mix, then subtract your fund fees. A globally diversified equity portfolio has historically returned in the region of 7% nominal before fees; a bond-heavy mix is lower and steadier.',
+        a: 'Use a long-run average for your mix of assets, minus your fund fees. A global stock portfolio has returned about 7% nominal before fees in the past. A mix with many bonds returns less and moves less.',
       },
       {
-        q: 'Why does the yearly contribution increase matter so much?',
-        a: 'Contributions that rise with your pay keep their real value and land earlier relative to your salary, so they compound for longer. Even a 2% annual step-up changes a 30-year projection noticeably.',
+        q: 'What does the yearly contribution increase do?',
+        a: 'It raises your contribution each year, as your pay rises. Even 2% a year changes a 30-year projection noticeably.',
       },
     ],
     related: ['compound-interest-calculator', 'savings-goal-calculator', 'inflation-calculator', 'roi-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'roi-calculator',
@@ -329,23 +321,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the difference between ROI and annualized ROI?',
-        a: 'ROI is the total percentage gain over the whole holding period, however long that was. Annualized ROI (CAGR) is the steady yearly rate that would produce the same result, which is the only fair way to compare a two-year deal with a ten-year one.',
+        a: 'ROI is the total percentage gain over the whole time you held the investment. Annualized ROI (CAGR) is the steady yearly rate that gives the same result. Use it to compare a two-year deal with a ten-year one.',
       },
       {
         q: 'What counts as a cost?',
-        a: 'Everything you paid out: the purchase itself plus commission, fees, stamp duty, renovation, or campaign spend. Leaving costs out is the most common way an ROI figure ends up flattering.',
+        a: 'Everything you paid: the purchase, commission, fees, stamp duty, renovation or campaign spend. If you leave costs out, the ROI is too high.',
       },
       {
         q: 'How do I handle dividends or rent?',
-        a: 'Put the total cash received in the income field. It is added to the final value, so it lifts both the net profit and the annualized return.',
+        a: 'Put the total cash you received in the income field. It is added to the final value.',
       },
       {
         q: 'What if I added money along the way?',
-        a: 'ROI assumes a single amount in and a single amount out. If you contributed or withdrew during the period, an internal rate of return (IRR) is the correct measure. ROI overstates or understates the return, depending on the timing.',
+        a: 'ROI assumes one amount in and one amount out. If you added or took out money on the way, use the IRR calculator.',
       },
     ],
     related: ['compound-interest-calculator', 'inflation-calculator', 'break-even-calculator', 'retirement-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'inflation-calculator',
@@ -366,27 +358,27 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Where does the CPI data come from?',
-        a: 'It is the annual average CPI-U series of the US Bureau of Labor Statistics: Consumer Price Index for All Urban Consumers, US city average, all items, index base 1982-84 = 100. The table is in the page, so nothing is fetched at runtime.',
+        a: 'From the US Bureau of Labor Statistics: the annual average CPI-U, Consumer Price Index for All Urban Consumers, US city average, all items, index base 1982-84 = 100.',
       },
       {
         q: 'How is the equivalent value calculated?',
-        a: 'Value = amount × CPI(to year) ÷ CPI(from year). That rebases the amount from one year’s price level to another. The same ratio gives cumulative inflation and, taken to the power of one over the number of years, the average annual rate.',
+        a: 'Value = amount × CPI(to year) ÷ CPI(from year). The same ratio gives cumulative inflation and the average annual rate.',
       },
       {
-        q: 'Why does this not match my own experience of prices?',
-        a: 'CPI-U tracks a fixed basket for the average urban US household. If your spending is weighted toward housing, healthcare, childcare or tuition, your personal inflation rate has been higher than the headline figure for most of the last two decades.',
+        q: 'Why do my own prices rise faster?',
+        a: 'CPI-U tracks a fixed basket for the average urban US household. If you spend more on housing, healthcare, childcare or tuition, your own rate has been higher for most of the last two decades.',
       },
       {
         q: 'Can I use it for other countries?',
-        a: 'The CPI table is US-only. Switch to custom rate mode and enter your own country’s average inflation rate to run the same math on any currency.',
+        a: 'The CPI table covers only the US. For another country, choose the custom rate and enter its average inflation rate.',
       },
       {
         q: 'How current is the data?',
-        a: 'Annual averages are included through the most recent complete year. The table is refreshed each month from the BLS.',
+        a: 'It has annual averages up to the last complete year. The table is updated from the BLS.',
       },
     ],
     related: ['compound-interest-calculator', 'retirement-calculator', 'salary-calculator', 'savings-goal-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'salary-calculator',
@@ -407,23 +399,23 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I convert an hourly rate to an annual salary?',
-        a: 'Multiply the hourly rate by the hours you work each week and then by the weeks you work each year. 40 hours over 52 weeks is 2,080 hours, so $30 an hour is $62,400 a year. The calculator shows this and all the other conversions together.',
+        a: 'Multiply the hourly rate by your hours a week and by the weeks you work in a year. 40 hours over 52 weeks is 2,080 hours, so $30 an hour is $62,400 a year.',
       },
       {
         q: 'What does the adjusted column mean?',
-        a: 'It treats public holidays and vacation days as unpaid. For an hourly worker with 10 holidays and 15 leave days, that removes five weeks of pay from the year. This gives a fair comparison with a salaried offer that includes paid leave.',
+        a: 'It counts public holidays and vacation days as unpaid. For an hourly worker, 10 holidays and 15 leave days remove five weeks of pay. Use it to compare an hourly rate with a salary that includes paid leave.',
       },
       {
         q: 'Why do bi-weekly and semi-monthly pay differ?',
-        a: 'Bi-weekly means 26 pay dates a year and semi-monthly means 24, so the two amounts differ even for identical annual pay. Some years contain 27 bi-weekly pay dates, which is why payslips occasionally disagree with an annual figure divided by 26.',
+        a: 'Bi-weekly is 26 pay dates a year and semi-monthly is 24, so each payment differs for the same annual pay. Some years have 27 bi-weekly pay dates.',
       },
       {
         q: 'Are these figures before or after tax?',
-        a: 'Before. All figures are gross pay. Income tax, social security or national insurance, pension contributions and health premiums come out afterwards, and the rates depend on where you live.',
+        a: 'Before tax. Income tax, social security or national insurance, pension contributions and health premiums come off later and depend on where you live.',
       },
     ],
     related: ['compound-interest-calculator', 'inflation-calculator', 'savings-goal-calculator', 'retirement-calculator', 'break-even-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
   {
     slug: 'break-even-calculator',
@@ -444,22 +436,22 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is the break-even formula?',
-        a: 'Break-even units = fixed costs ÷ contribution margin, where contribution margin is the selling price minus the variable cost per unit. Break-even revenue is the same fixed costs divided by the contribution margin ratio.',
+        a: 'Break-even units = fixed costs ÷ (price − variable cost per unit). Break-even revenue is that number of units times the price.',
       },
       {
         q: 'Which costs are fixed and which are variable?',
-        a: 'Fixed costs do not change with volume: rent, salaried staff, software, insurance. Variable costs scale with each unit: materials, packaging, shipping, payment processing, per-unit labor. Anything that steps up occasionally, like a second shift, is semi-fixed. Treat it as fixed inside the range you analyze.',
+        a: 'Fixed costs stay the same at any volume: rent, salaries, software, insurance. Variable costs grow with each unit: materials, packaging, shipping, payment processing. Treat a cost that rises in steps, such as a second shift, as fixed inside the range you study.',
       },
       {
         q: 'What is the margin of safety?',
-        a: 'The gap between the sales you expect and the sales you need. A 30% margin of safety means revenue can fall by nearly a third before you start to lose money. It is a more useful risk measure than the break-even point alone.',
+        a: 'The gap between the sales you expect and the sales you need. With a 30% margin of safety, revenue can fall by nearly a third before you lose money.',
       },
       {
         q: 'What if I sell several products?',
-        a: 'Use a weighted average selling price and variable cost based on your expected sales mix, or run each product line separately and allocate the fixed costs between them. A single-product model breaks down if the mix shifts.',
+        a: 'Use the average price and variable cost weighted by your expected sales mix, or calculate each product line on its own and divide the fixed costs between them.',
       },
     ],
     related: ['roi-calculator', 'loan-calculator', 'salary-calculator', 'percentage-calculator'],
-    updated: '2026-11-01',
+    updated: '2026-12-28',
   },
 ]
