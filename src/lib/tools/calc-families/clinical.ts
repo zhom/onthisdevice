@@ -179,7 +179,7 @@ export const clinical: FamilyData = {
       ],
       related: ['a1c-calculator', 'cholesterol-ratio-calculator', 'bmi-calculator', 'water-intake-calculator'],
       explain: {
-        how: ['mmol/L counts molecules and mg/dL weighs them. One mmol of glucose weighs 180.16 mg, and a decilitre is a tenth of a litre, which gives the factor 18.016.'],
+        how: ['mmol/L counts molecules and mg/dL weighs them. One mmol of glucose weighs 180.16 mg, and a deciliter is a tenth of a liter, which gives the factor 18.016.'],
         formula: 'mmol/L = mg/dL ÷ 18.016\nmg/dL = mmol/L × 18.016',
         example: '100 mg/dL ÷ 18.016 = 5.55 mmol/L.',
         table: { title: 'ADA ranges', head: ['Test', 'Normal', 'Prediabetes', 'Diabetes'], rows: [['Fasting', 'Under 100 mg/dL (5.6)', '100–125 (5.6–6.9)', '126 or more (7.0)'], ['2 hours after 75 g glucose', 'Under 140 (7.8)', '140–199 (7.8–11.0)', '200 or more (11.1)']] },

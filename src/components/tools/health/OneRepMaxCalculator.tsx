@@ -383,7 +383,7 @@ export default function OneRepMaxCalculator() {
                   expr: 'reps ≈ 37 − 36 × (% of 1RM), the Brzycki equation rearranged',
                 },
               ]}
-              note="All four models are curve fits to real lifting data, not physics. They agree closely at low reps and diverge as reps climb, which is why the average is the safer number to programme from."
+              note="All four models are curve fits to real lifting data, not physics. They agree closely at low reps and diverge as reps climb, which is why the average is the safer number to program from."
             />
 
             <Interpretation>

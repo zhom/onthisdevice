@@ -298,7 +298,7 @@ export default function RoiCalculator() {
                   tone={calc.netProfit >= 0 ? 'positive' : 'negative'}
                 />
                 <MiniStat
-                  label="Annualised ROI"
+                  label="Annualized ROI"
                   value={`${formatNumber(calc.annualised, 2)}%`}
                   hint="compound annual growth rate"
                 />
@@ -393,7 +393,7 @@ export default function RoiCalculator() {
             result: `${formatNumber(calc.roi, 3)}%`,
           },
           {
-            label: 'Annualised ROI (CAGR)',
+            label: 'Annualized ROI (CAGR)',
             general: 'CAGR = (end / start)^(1/t) − 1',
             steps: [
               `CAGR = (${formatNumber(calc.totalReturn, 2)} ÷ ${formatNumber(calc.totalCost, 2)})^(1 ÷ ${formatNumber(
@@ -415,7 +415,7 @@ export default function RoiCalculator() {
             result: money.exact(calc.benchmarkValue),
           },
         ]}
-        note="Annualised ROI answers a different question from plain ROI: it is the steady yearly rate that would turn the starting amount into the ending amount over the same period, which is what lets you compare a two-year deal with a ten-year one."
+        note="Annualized ROI answers a different question from plain ROI: it is the steady yearly rate that would turn the starting amount into the ending amount over the same period, which is what lets you compare a two-year deal with a ten-year one."
       />
 
       <ToolPanel title="Value year by year">

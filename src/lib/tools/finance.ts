@@ -6,7 +6,7 @@ export const tools: Tool[] = [
     title: 'Mortgage Calculator',
     h1: 'Mortgage calculator with taxes, insurance and PMI',
     description:
-      'Mortgage calculator for the full monthly payment with property tax, insurance, HOA and PMI, plus total interest, payoff date and amortisation schedule.',
+      'Mortgage calculator for the full monthly payment with property tax, insurance, HOA and PMI, plus total interest, payoff date and amortization schedule.',
     keywords: [
       'mortgage payment calculator',
       'home loan calculator',
@@ -32,7 +32,7 @@ export const tools: Tool[] = [
         a: 'Enter an amount in the extra monthly principal field and the tool shows the interest saved and the months removed from the term. On a 30-year loan, even a small extra amount often cuts several years off, because every extra dollar of principal stops accruing interest for the rest of the term.',
       },
       {
-        q: 'Is the amortisation schedule downloadable?',
+        q: 'Is the amortization schedule downloadable?',
         a: 'Yes. The monthly and yearly views come from the same schedule. The CSV button exports each payment with its interest, principal and remaining balance for a spreadsheet.',
       },
       {
@@ -46,9 +46,9 @@ export const tools: Tool[] = [
   {
     slug: 'loan-calculator',
     title: 'Loan Calculator',
-    h1: 'Loan calculator with amortisation schedule',
+    h1: 'Loan calculator with amortization schedule',
     description:
-      'Loan calculator: work out the monthly payment, total interest and total cost of any amortising loan, with a payment schedule you can download as CSV.',
+      'Loan calculator: work out the monthly payment, total interest and total cost of any amortizing loan, with a payment schedule you can download as CSV.',
     keywords: [
       'personal loan calculator',
       'monthly payment calculator',
@@ -63,7 +63,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What kind of loans does this cover?',
-        a: 'Any loan repaid in equal monthly instalments at a fixed rate: personal loans, student loans, business loans, home improvement loans and most car finance. Interest-only and balloon structures are not covered.',
+        a: 'Any loan repaid in equal monthly installments at a fixed rate: personal loans, student loans, business loans, home improvement loans and most car finance. Interest-only and balloon structures are not covered.',
       },
       {
         q: 'What is the difference between the interest rate and the APR?',
@@ -316,7 +316,7 @@ export const tools: Tool[] = [
     title: 'ROI Calculator',
     h1: 'Return on investment (ROI) calculator',
     description:
-      'Calculate ROI, net profit and annualised return over any holding period, and compare the result against a benchmark rate you choose.',
+      'Calculate ROI, net profit and annualized return over any holding period, and compare the result against a benchmark rate you choose.',
     keywords: [
       'return on investment calculator',
       'annualized return calculator',
@@ -328,8 +328,8 @@ export const tools: Tool[] = [
     icon: 'ChartLine',
     faqs: [
       {
-        q: 'What is the difference between ROI and annualised ROI?',
-        a: 'ROI is the total percentage gain over the whole holding period, however long that was. Annualised ROI (CAGR) is the steady yearly rate that would produce the same result, which is the only fair way to compare a two-year deal with a ten-year one.',
+        q: 'What is the difference between ROI and annualized ROI?',
+        a: 'ROI is the total percentage gain over the whole holding period, however long that was. Annualized ROI (CAGR) is the steady yearly rate that would produce the same result, which is the only fair way to compare a two-year deal with a ten-year one.',
       },
       {
         q: 'What counts as a cost?',
@@ -337,7 +337,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How do I handle dividends or rent?',
-        a: 'Put the total cash received in the income field. It is added to the final value, so it lifts both the net profit and the annualised return.',
+        a: 'Put the total cash received in the income field. It is added to the final value, so it lifts both the net profit and the annualized return.',
       },
       {
         q: 'What if I added money along the way?',
@@ -374,11 +374,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why does this not match my own experience of prices?',
-        a: 'CPI-U tracks a fixed basket for the average urban US household. If your spending is weighted towards housing, healthcare, childcare or tuition, your personal inflation rate has been higher than the headline figure for most of the last two decades.',
+        a: 'CPI-U tracks a fixed basket for the average urban US household. If your spending is weighted toward housing, healthcare, childcare or tuition, your personal inflation rate has been higher than the headline figure for most of the last two decades.',
       },
       {
         q: 'Can I use it for other countries?',
-        a: 'The CPI table is US-only. Switch to custom rate mode and enter your own country’s average inflation rate to run the same maths on any currency.',
+        a: 'The CPI table is US-only. Switch to custom rate mode and enter your own country’s average inflation rate to run the same math on any currency.',
       },
       {
         q: 'How current is the data?',
@@ -448,7 +448,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Which costs are fixed and which are variable?',
-        a: 'Fixed costs do not change with volume: rent, salaried staff, software, insurance. Variable costs scale with each unit: materials, packaging, shipping, payment processing, per-unit labour. Anything that steps up occasionally, like a second shift, is semi-fixed. Treat it as fixed inside the range you analyse.',
+        a: 'Fixed costs do not change with volume: rent, salaried staff, software, insurance. Variable costs scale with each unit: materials, packaging, shipping, payment processing, per-unit labor. Anything that steps up occasionally, like a second shift, is semi-fixed. Treat it as fixed inside the range you analyze.',
       },
       {
         q: 'What is the margin of safety?',

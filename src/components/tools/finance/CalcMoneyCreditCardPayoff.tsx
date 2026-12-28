@@ -602,7 +602,7 @@ export default function CalcMoneyCreditCardPayoff() {
         items={[
           'The APR is converted to a monthly periodic rate by dividing by twelve, which is how US and UK issuers bill a revolving balance. Some issuers use a daily periodic rate on the average daily balance, which produces a slightly higher charge.',
           'No new spending is added to the card and the rate never changes. A promotional 0% period ending mid-plan will make the real number worse than this.',
-          'Cash advances, balance-transfer fees, annual fees and late fees are not modelled.',
+          'Cash advances, balance-transfer fees, annual fees and late fees are not modeled.',
           'The minimum-payment comparison recalculates the minimum from the falling balance every month with a fixed floor, which is standard practice; some issuers instead use interest + 1% of the balance.',
           'Payments are assumed to arrive on the statement date with no partial-month interest.',
         ]}

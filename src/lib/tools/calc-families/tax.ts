@@ -42,7 +42,7 @@ export const tax: FamilyData = {
         formula: 'yearly gross = gross per paycheck × paychecks a year\ntaxable = yearly gross − pre-tax deductions − standard deduction\nfederal tax = Σ rate × income in each bracket\nSocial Security = 6.2% × min(gross, 184,500)\nMedicare = 1.45% × gross (+ 0.9% above the threshold)\ntake-home = gross − deductions − all taxes',
         example: '$2,500 every two weeks with $150 of 401(k) money, single: $65,000 a year, $45,000 taxable after the $16,100 standard deduction. Federal tax is $5,152 a year, $198.15 a paycheck. FICA takes $191.25 and a 4% state tax $94, leaving $1,866.60.',
         table: BRACKET_TABLE,
-        notes: 'Credits, extra withholding on your W-4, the senior deduction and state brackets are not modelled.',
+        notes: 'Credits, extra withholding on your W-4, the senior deduction and state brackets are not modeled.',
         sources: [IRS_2026, ['IRS Publication 15-T: Federal Income Tax Withholding Methods', 'https://www.irs.gov/publications/p15t'], SSA_2026],
       },
     },
@@ -233,7 +233,7 @@ export const tax: FamilyData = {
       icon: 'Undo2',
       faqs: [
         { q: 'What is the payback period?', a: 'The time until the cumulative cash flow of an investment turns positive. Within a year the calculator assumes the cash comes in evenly.' },
-        { q: 'Why use the discounted payback?', a: 'Money later is worth less than money now. Discounting each cash flow at your required rate gives a longer, more honest payback.' },
+        { q: 'Why use the discounted payback?', a: 'Money later is worth less than money now. Discounting each cash flow at your required rate gives a longer payback.' },
         { q: 'What does payback leave out?', a: 'Everything after the payback year. Two projects with the same payback can have very different total returns; check the NPV too.' },
       ],
       related: ['npv-calculator', 'irr-calculator', 'roi-calculator', 'break-even-calculator'],
@@ -303,7 +303,7 @@ export const tax: FamilyData = {
       category: 'finance',
       icon: 'Clock',
       faqs: [
-        { q: 'Why is a freelance rate so much higher than a salary rate?', a: 'You pay both halves of FICA, your own costs and benefits, and not every working hour is billable. Time off is unpaid.' },
+        { q: 'Why is a freelance rate higher than a salary rate?', a: 'You pay both halves of FICA, your own costs and benefits, and not every working hour is billable. Time off is unpaid.' },
         { q: 'How many billable hours are realistic?', a: 'Many freelancers bill 20 to 30 hours a week; the rest goes to sales, admin and learning.' },
         { q: 'What tax rate should I use?', a: 'Your expected income tax rate plus about 14% of self-employment tax. The self-employment tax calculator gives the exact figure.' },
       ],

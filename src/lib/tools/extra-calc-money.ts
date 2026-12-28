@@ -28,7 +28,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What is an amortization schedule?',
-        a: 'It is the payment-by-payment plan for a loan: how much of each instalment goes to interest, how much reduces the balance, and what is still owed afterwards. Early payments are mostly interest because interest is charged on whatever you still owe.',
+        a: 'It is the payment-by-payment plan for a loan: how much of each installment goes to interest, how much reduces the balance, and what is still owed afterwards. Early payments are mostly interest because interest is charged on whatever you still owe.',
       },
       {
         q: 'How much interest do extra payments save?',
@@ -36,7 +36,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why does the last payment differ from the others?',
-        a: 'The level payment is rounded to the cent, which leaves a small remainder after the final scheduled instalment. Lenders add it to the last payment and do not add an extra month. This calculator does the same.',
+        a: 'The level payment is rounded to the cent, which leaves a small remainder after the final scheduled installment. Lenders add it to the last payment and do not add an extra month. This calculator does the same.',
       },
       {
         q: 'Can I export the schedule?',
@@ -44,7 +44,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Does this work for car loans and personal loans?',
-        a: 'Yes. Any fixed-rate instalment loan with equal monthly payments amortises the same way. Mortgages, car finance, student loans and personal loans all use this formula.',
+        a: 'Yes. Any fixed-rate installment loan with equal monthly payments amortizes the same way. Mortgages, car finance, student loans and personal loans all use this formula.',
       },
     ],
     related: [
@@ -271,7 +271,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is the difference between semi-monthly and bi-weekly pay?',
-        a: 'Semi-monthly is 24 payments a year (twice a month). Bi-weekly is 26 (every two weeks). The same annual salary gives different cheque amounts, and bi-weekly gives two months a year with three pay dates.',
+        a: 'Semi-monthly is 24 payments a year (twice a month). Bi-weekly is 26 (every two weeks). The same annual salary gives different check amounts, and bi-weekly gives two months a year with three pay dates.',
       },
       {
         q: 'Are these figures before or after tax?',
@@ -430,7 +430,7 @@ export const tools: Tool[] = [
     title: 'VAT Calculator',
     h1: 'VAT calculator: add or remove VAT',
     description:
-      'Add or remove VAT at any rate, with UK, Irish and EU presets, reverse VAT, and a multi-line invoice totalling net, VAT and gross.',
+      'Add or remove VAT at any rate, with UK, Irish and EU presets, reverse VAT, and a multi-line invoice totaling net, VAT and gross.',
     keywords: [
       'add vat',
       'remove vat',
@@ -709,7 +709,7 @@ export const tools: Tool[] = [
     title: 'Square Footage Calculator',
     h1: 'Square footage calculator',
     description:
-      'Square footage calculator for several rooms at once, in feet, inches or metres, with a waste allowance, a cost per square foot and list export.',
+      'Square footage calculator for several rooms at once, in feet, inches or meters, with a waste allowance, a cost per square foot and list export.',
     keywords: [
       'sq ft calculator',
       'room area calculator',
@@ -725,8 +725,8 @@ export const tools: Tool[] = [
         a: 'Multiply length by width in feet. A 12 by 14 foot room is 168 square feet. Irregular spaces are easier as two rectangles than one complicated shape, and this page adds up as many rows as you need.',
       },
       {
-        q: 'Can I measure in metres or inches?',
-        a: 'Yes. Pick the unit once and it applies to every field. Any field also accepts feet-and-inches notation such as 12\' 6", whatever the selector says. Each total shows in square feet, square metres and square yards.',
+        q: 'Can I measure in meters or inches?',
+        a: 'Yes. Pick the unit once and it applies to every field. Any field also accepts feet-and-inches notation such as 12\' 6", whatever the selector says. Each total shows in square feet, square meters and square yards.',
       },
       {
         q: 'How do I handle an L-shaped room?',
@@ -769,11 +769,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How much wall does a gallon of paint cover?',
-        a: 'About 350 square feet on a smooth, previously painted surface, or about 10 square metres per litre. Bare drywall, textured render and a large colour change all use more paint, so set a lower coverage figure for those.',
+        a: 'About 350 square feet on a smooth, previously painted surface, or about 10 square meters per liter. Bare drywall, textured render and a large color change all use more paint, so set a lower coverage figure for those.',
       },
       {
         q: 'How many coats do I need?',
-        a: 'Two is standard. One coat only works when repainting the same colour on a sound surface; covering a dark colour with a light one, or painting bare plaster, often needs a primer plus two topcoats.',
+        a: 'Two is standard. One coat only works when repainting the same color on a sound surface; covering a dark color with a light one, or painting bare plaster, often needs a primer plus two topcoats.',
       },
       {
         q: 'Does this deduct doors and windows?',
@@ -785,7 +785,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Should I round up?',
-        a: 'Yes. The calculator rounds up to whole cans because paint is sold that way. If a batch-matched colour runs out in the middle of a wall, the fix is expensive.',
+        a: 'Yes. The calculator rounds up to whole cans because paint is sold that way. If a batch-matched color runs out in the middle of a wall, the fix is expensive.',
       },
     ],
     related: [
@@ -824,7 +824,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How much extra should I buy?',
-        a: 'Ten per cent for a straight grid layout, fifteen for diagonal or herringbone, and more for a room with many angles or niches. Buy the extra tiles in the same batch, because the colour can differ visibly between production runs.',
+        a: 'Ten per cent for a straight grid layout, fifteen for diagonal or herringbone, and more for a room with many angles or niches. Buy the extra tiles in the same batch, because the color can differ visibly between production runs.',
       },
       {
         q: 'Can I mix floors and walls in one job?',
@@ -863,7 +863,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why is coverage per box different for every product?',
-        a: 'Plank size and pieces per pack vary by product range. Read the coverage on the carton. It is usually on the end label, in square feet and square metres.',
+        a: 'Plank size and pieces per pack vary by product range. Read the coverage on the carton. It is usually on the end label, in square feet and square meters.',
       },
       {
         q: 'How much waste should I allow for planks?',
@@ -889,7 +889,7 @@ export const tools: Tool[] = [
     title: 'Concrete Calculator',
     h1: 'Concrete calculator',
     description:
-      'Work out concrete volume in cubic yards, cubic metres and bags for slabs, footings and post holes, with a waste allowance.',
+      'Work out concrete volume in cubic yards, cubic meters and bags for slabs, footings and post holes, with a waste allowance.',
     keywords: [
       'cubic yards of concrete',
       'concrete slab calculator',

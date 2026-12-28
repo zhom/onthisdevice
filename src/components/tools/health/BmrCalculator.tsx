@@ -86,7 +86,7 @@ export default function BmrCalculator() {
         value: katchMcArdle(kg, bodyFat),
         expr: `370 + (21.6 × ${fmt(lean, 1)} kg lean mass)`,
         blurb:
-          'Works from lean body mass instead of total weight, so it does not penalise a muscular build or over-predict at high body fat. The best choice when you have a real body-fat number.',
+          'Works from lean body mass instead of total weight, so it does not penalize a muscular build or over-predict at high body fat. The best choice when you have a real body-fat number.',
       })
     }
     return list

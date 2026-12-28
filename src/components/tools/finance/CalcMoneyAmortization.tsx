@@ -210,7 +210,7 @@ export default function CalcMoneyAmortization() {
       ],
       notes: [
         `Loan ${csvMoney(calc.principal)} ${currency}, nominal annual rate ${calc.ratePct}% compounded monthly, ${calc.months} scheduled payments.`,
-        'Interest is charged on the opening balance each month and rounded to the minor unit; the final instalment absorbs the rounding difference.',
+        'Interest is charged on the opening balance each month and rounded to the minor unit; the final installment absorbs the rounding difference.',
         calc.hasExtra
           ? `Overpayments included: ${csvMoney(calc.extraM)} monthly, ${csvMoney(
               calc.extraY,
@@ -491,10 +491,10 @@ export default function CalcMoneyAmortization() {
       <CmAssumptions
         items={[
           'A fixed nominal rate compounded monthly, with equal payments made on the same day each month.',
-          'Interest accrues on the opening balance rather than daily, which is how most fixed-rate mortgages and instalment loans are serviced. Loans that accrue daily will differ by a few units of currency over the term.',
-          'Overpayments are applied to principal in the month they are made, with no prepayment penalty. Check your loan agreement: some lenders hold extra money as a prepaid instalment instead.',
+          'Interest accrues on the opening balance rather than daily, which is how most fixed-rate mortgages and installment loans are serviced. Loans that accrue daily will differ by a few units of currency over the term.',
+          'Overpayments are applied to principal in the month they are made, with no prepayment penalty. Check your loan agreement: some lenders hold extra money as a prepaid installment instead.',
           'Property tax, insurance, PMI and arrangement fees are outside the amortization and are not included in the totals.',
-          'The last instalment is adjusted so the balance lands exactly on zero, matching normal servicer practice.',
+          'The last installment is adjusted so the balance lands exactly on zero, matching normal servicer practice.',
         ]}
       />
     </div>

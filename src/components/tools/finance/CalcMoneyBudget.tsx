@@ -215,7 +215,7 @@ export default function CalcMoneyBudget() {
         },
       ],
       notes: [
-        `Take-home income entered as ${csvMoney(toPositive(income))} ${frequency}, normalised to ${csvMoney(calc.monthly)} per month.`,
+        `Take-home income entered as ${csvMoney(toPositive(income))} ${frequency}, normalized to ${csvMoney(calc.monthly)} per month.`,
         'The 50/30/20 rule applies to take-home (after-tax) pay, not gross salary.',
         'Employer pension or 401(k) contributions deducted before you are paid are outside this budget; count them separately.',
       ],
@@ -603,7 +603,7 @@ export default function CalcMoneyBudget() {
         items={[
           'The 50/30/20 rule, popularised by Elizabeth Warren and Amelia Warren Tyagi in All Your Worth (2005), splits after-tax income into needs, wants and savings.',
           'Minimum debt payments count as needs; anything paid above the minimum counts as savings, because it is buying down future interest.',
-          'Weekly and fortnightly pay are annualised at 52 and 26 periods and divided by twelve, so a "monthly" figure includes the two extra pay packets those schedules produce each year.',
+          'Weekly and fortnightly pay are annualized at 52 and 26 periods and divided by twelve, so a "monthly" figure includes the two extra pay packets those schedules produce each year.',
           'Employer pension contributions and payroll deductions taken before you are paid are outside this budget. It starts from what reaches your account.',
           'Nothing you type is uploaded. The save switch writes only to this browser’s local storage, and the delete button clears it.',
         ]}

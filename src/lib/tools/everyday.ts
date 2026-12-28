@@ -61,7 +61,7 @@ export const tools: Tool[] = [
     icon: 'Users',
     faqs: [
       {
-        q: 'How is tax and tip shared out in itemised mode?',
+        q: 'How is tax and tip shared out in itemized mode?',
         a: 'Proportionally. If your food is 30% of the subtotal, you carry 30% of the tax and 30% of the tip. That is the fairest common rule: the person who ordered the steak pays more tax than the person who ordered soup.',
       },
       {
@@ -215,7 +215,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How is a weighted grade calculated?',
-        a: 'Multiply each category score by its weight, add those products up, then divide by the total weight that has been graded so far. A 92% homework score worth 20% contributes 18.4 points towards the 20 available.',
+        a: 'Multiply each category score by its weight, add those products up, then divide by the total weight that has been graded so far. A 92% homework score worth 20% contributes 18.4 points toward the 20 available.',
       },
       {
         q: 'What do I need on the final to get an A?',
@@ -294,19 +294,19 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Which fuel economy units are supported?',
-        a: 'US MPG, imperial (UK) MPG, litres per 100 km and kilometres per litre. Everything is converted to litres per 100 km internally, so you can mix a US MPG figure with a price per litre without doing any conversion yourself.',
+        a: 'US MPG, imperial (UK) MPG, liters per 100 km and kilometers per liter. Everything is converted to liters per 100 km internally, so you can mix a US MPG figure with a price per liter without doing any conversion yourself.',
       },
       {
         q: 'Why is UK MPG higher than US MPG for the same car?',
-        a: 'An imperial gallon is 4.546 litres against the US gallon\'s 3.785, so the same car travels about 20% further on one imperial gallon. A car rated 40 US MPG is about 48 UK MPG. Pick the right unit or the cost will be wrong by a fifth.',
+        a: 'An imperial gallon is 4.546 liters against the US gallon\'s 3.785, so the same car travels about 20% further on one imperial gallon. A car rated 40 US MPG is about 48 UK MPG. Pick the right unit or the cost will be wrong by a fifth.',
       },
       {
         q: 'Should I use the manufacturer\'s MPG figure?',
-        a: 'Use your own if you have it. Official figures come from a standardised test cycle and real-world consumption is typically 10–20% worse, more in cold weather, on short trips or with a roof box. Fill up, reset the trip meter and divide distance by fuel used for a true number.',
+        a: 'Use your own if you have it. Official figures come from a standardized test cycle and real-world consumption is typically 10–20% worse, more in cold weather, on short trips or with a roof box. Fill up, reset the trip meter and divide distance by fuel used for a true number.',
       },
       {
         q: 'Does this include the full cost of driving?',
-        a: 'No, it is fuel only. Tyres, servicing, insurance and depreciation about double the real per-mile cost for an average car. Remember this when you compare driving with a train ticket.',
+        a: 'No, it is fuel only. Tires, servicing, insurance and depreciation about double the real per-mile cost for an average car. Remember this when you compare driving with a train ticket.',
       },
     ],
     related: ['fuel-economy-converter', 'length-converter', 'speed-converter', 'car-loan-calculator'],
@@ -354,7 +354,7 @@ export const tools: Tool[] = [
     title: 'Number to Words Converter',
     h1: 'Number to words converter',
     description:
-      'Number to words converter for English: cardinal, ordinal or cheque wording for amounts, with lakh/crore support and a words-to-digits reverse mode.',
+      'Number to words converter for English: cardinal, ordinal or check wording for amounts, with lakh/crore support and a words-to-digits reverse mode.',
     keywords: [
       'number to words',
       'spell out numbers',
@@ -367,7 +367,7 @@ export const tools: Tool[] = [
     icon: 'SpellCheck',
     faqs: [
       {
-        q: 'How do I write an amount in words on a cheque?',
+        q: 'How do I write an amount in words on a check?',
         a: 'Write the whole units in words, then the fractional part as xx/100, for example "One thousand two hundred dollars and 50/100". Spelling the cents out in words is also accepted. Draw a line through any leftover space so nothing can be added.',
       },
       {
@@ -446,7 +446,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why did I get eight heads in a row?',
-        a: 'Runs are normal. In 1,000 flips, a run of ten identical results is more likely than not. A streak does not mean the coin is broken. The fairness chart shows the share settling towards 50% as the count rises.',
+        a: 'Runs are normal. In 1,000 flips, a run of ten identical results is more likely than not. A streak does not mean the coin is broken. The fairness chart shows the share settling toward 50% as the count rises.',
       },
       {
         q: 'How many flips can I run at once?',
@@ -454,7 +454,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Is a real coin toss fair?',
-        a: 'Almost. Careful experiments find a slight bias, about 51%, towards the side that faced up when the coin was flipped, because of how the coin precesses in the air. A digital flip has no such bias.',
+        a: 'Almost. Careful experiments find a slight bias, about 51%, toward the side that faced up when the coin was flipped, because of how the coin precesses in the air. A digital flip has no such bias.',
       },
     ],
     related: ['dice-roller', 'random-picker', 'uuid-generator', 'percentage-calculator'],

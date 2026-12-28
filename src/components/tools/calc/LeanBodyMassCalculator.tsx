@@ -167,7 +167,7 @@ export default function LeanBodyMassCalculator() {
               />
             </ResultPanel>
           ) : null}
-          <Formula items={working} note="The formulas use kilograms (W) and centimetres (H). Imperial entries are converted first." />
+          <Formula items={working} note="The formulas use kilograms (W) and centimeters (H). Imperial entries are converted first." />
           <Assumptions
             title="Limits"
             items={[

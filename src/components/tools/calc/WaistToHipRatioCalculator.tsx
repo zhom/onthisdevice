@@ -99,7 +99,7 @@ export default function WaistToHipRatioCalculator() {
       }
       below={
         <div className="space-y-6">
-          <Formula items={working} note="Both ratios have no unit, so inches give the same result as centimetres." />
+          <Formula items={working} note="Both ratios have no unit, so inches give the same result as centimeters." />
           <Assumptions
             title="Limits"
             items={[

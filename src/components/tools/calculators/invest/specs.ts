@@ -5,6 +5,7 @@ import { D, annuityPayment, bisect, cents, futureValue, sinkingPayment, sum } fr
 import { Phi, phi, readList } from '../engine/stats'
 import { fail } from '../engine/types'
 import type { Spec } from '../engine/types'
+import { countOf } from '@/lib/i18n/count'
 
 const FREQ = [['12', 'Monthly'], ['4', 'Quarterly'], ['1', 'Yearly']] as const
 const TIMING = [['end', 'End of period'], ['start', 'Start of period']] as const
@@ -77,7 +78,7 @@ const annuitySpec: Spec = {
         `FV = ${usd(n.pv)}(1 + i)^${periods} + ${usd(n.pmt)} × ((1 + i)^${periods} − 1) ÷ i${due ? ' × (1 + i)' : ''} = ${usd(fv)}`,
       ],
       note: due ? 'Payments at the start of each period (annuity due) earn one more period of interest.' : 'Payments at the end of each period (ordinary annuity).',
-      chart: growthChart(g, `${periods} payments of ${usd(n.pmt)} grow to ${usd0(fv)} at ${n.r}% a year. ${usd0(put)} is money put in and ${usd0(fv - put)} is growth.`),
+      chart: growthChart(g, `${countOf(periods, 'payment', 'payments')} of ${usd(n.pmt)} grow to ${usd0(fv)} at ${n.r}% a year. ${usd0(put)} is money put in and ${usd0(fv - put)} is growth.`),
     }
   },
 }
@@ -496,16 +497,16 @@ const fourSpec: Spec = {
     return {
       main: { label: 'First-year withdrawal', value: x.first, format: usd, sub: `${usd(cents(D(x.first).div(12)))} a month, raised each year with inflation` },
       stats: [
-        { label: `Balance after ${n.y} years`, value: x.end, format: usd },
+        { label: `Balance after ${countOf(n.y, 'year', 'years')}`, value: x.end, format: usd },
         { label: 'Total withdrawn', value: x.total, format: usd },
-        { label: 'Money lasts', value: x.lasted ? `${x.lasted} years` : `${n.y}+ years` },
+        { label: 'Money lasts', value: x.lasted ? countOf(x.lasted, 'year', 'years') : `${n.y}+ years` },
         { label: `Withdrawal in year ${n.y}`, value: x.draws[x.draws.length - 1] ?? 0, format: usd },
       ],
       working: [
         `year 1 withdrawal = ${usd(n.p)} × ${n.wr}% = ${usd(x.first)}`,
         `each later withdrawal = last withdrawal × (1 + ${n.i}%)`,
         `each year: balance = (balance − withdrawal) × (1 + ${n.r}%)`,
-        x.lasted ? `the money runs out in year ${x.lasted}` : `after ${n.y} years ${usd(x.end)} is left`,
+        x.lasted ? `the money runs out in year ${x.lasted}` : `after ${countOf(n.y, 'year', 'years')} ${usd(x.end)} is left`,
       ],
       note: 'A fixed return hides the risk of a bad first decade. The 4% rule came from studies of historical US returns over 30 years.',
       chart: {
@@ -518,7 +519,7 @@ const fourSpec: Spec = {
         guides: [{ y: n.p, label: 'Start' }],
         summary: x.lasted
           ? `Withdrawing ${usd0(x.first)} in the first year and more with inflation, the money runs out in year ${x.lasted}.`
-          : `Withdrawing ${usd0(x.first)} in the first year and more with inflation, ${usd0(x.end)} is left after ${n.y} years.`,
+          : `Withdrawing ${usd0(x.first)} in the first year and more with inflation, ${usd0(x.end)} is left after ${countOf(n.y, 'year', 'years')}.`,
         table: true,
       },
     }
@@ -601,7 +602,7 @@ const realSpec: Spec = {
       main: { label: 'Real rate of return', value: real, format: (v) => pct(v, 3) },
       stats: [
         { label: 'Simple estimate', value: n.n - n.i, format: (v) => pct(v, 2) },
-        { label: `Value in ${n.y} years`, value: nom[n.y]!, format: usd },
+        { label: `Value in ${countOf(n.y, 'year', 'years')}`, value: nom[n.y]!, format: usd },
         { label: 'In today’s dollars', value: rl[n.y]!, format: usd },
         { label: 'Lost to inflation', value: cents(D(nom[n.y]!).minus(rl[n.y]!)), format: usd },
       ],
@@ -621,7 +622,7 @@ const realSpec: Spec = {
         xLabel: 'Year',
         formatX: String,
         formatValue: usd0,
-        summary: `${usd0(n.a)} at ${n.n}% becomes ${usd0(nom[n.y]!)} in ${n.y} years, but with ${n.i}% inflation that buys what ${usd0(rl[n.y]!)} buys today.`,
+        summary: `${usd0(n.a)} at ${n.n}% becomes ${usd0(nom[n.y]!)} in ${countOf(n.y, 'year', 'years')}, but with ${n.i}% inflation that buys what ${usd0(rl[n.y]!)} buys today.`,
         table: true,
       },
     }
@@ -795,7 +796,7 @@ const collegeSpec: Spec = {
         readoutX: (v) => `${v}, age ${n.age + v}`,
         formatValue: usd0,
         guides: [{ y: x.total, label: 'College cost' }],
-        summary: `The plan grows to about ${usd0(x.projected)} by age ${n.start}. ${n.yrs} years of college are projected to cost ${usd0(x.total)}${x.gap ? `, a shortfall of ${usd0(x.gap)}` : ''}.`,
+        summary: `The plan grows to about ${usd0(x.projected)} by age ${n.start}. ${countOf(n.yrs, 'year', 'years')} of college are projected to cost ${usd0(x.total)}${x.gap ? `, a shortfall of ${usd0(x.gap)}` : ''}.`,
         table: true,
       },
     }
@@ -831,17 +832,17 @@ const hsaSpec: Spec = {
       stats: [
         { label: '2026 limit', value: limit, format: usd0 },
         { label: 'Room left', value: cents(D(limit).minus(total)), format: usd },
-        { label: `Balance in ${n.y} years`, value: g.end, format: usd },
+        { label: `Balance in ${countOf(n.y, 'year', 'years')}`, value: g.end, format: usd },
         { label: 'Growth, tax free', value: cents(D(g.end).minus(g.put)), format: usd },
       ],
       working: [
         `limit = ${usd0(s.cov === 'family' ? HSA_2026.family : HSA_2026.self)}${s.old === 'yes' ? ` + ${usd0(HSA_2026.catchUp)} catch-up` : ''} = ${usd0(limit)}`,
         `tax rate saved = ${s.fed}% federal + ${n.st}% state${fica ? ' + 7.65% FICA' : ''} = ${dec(rate, 2)}%`,
         `saving = ${usd(n.you)} × ${dec(rate, 2)}% = ${usd(save)}`,
-        `balance = ${usd(total)} a year at ${n.r}% for ${n.y} years = ${usd(g.end)}`,
+        `balance = ${usd(total)} a year at ${n.r}% for ${countOf(n.y, 'year', 'years')} = ${usd(g.end)}`,
       ],
       note: 'Employer money is already untaxed, so it is not counted in the saving. A few states, such as California and New Jersey, tax HSA contributions.',
-      chart: growthChart(g, `${usd0(total)} a year at ${n.r}% grows to ${usd0(g.end)} in ${n.y} years, tax free when spent on qualified medical costs.`),
+      chart: growthChart(g, `${usd0(total)} a year at ${n.r}% grows to ${usd0(g.end)} in ${countOf(n.y, 'year', 'years')}, tax free when spent on qualified medical costs.`),
     }
   },
 }
@@ -894,7 +895,7 @@ const rmdSpec: Spec = {
       ],
       working: [
         `born ${n.b}: RMDs start at age ${start}`,
-        now ? `age at the end of ${TAX_YEAR} = ${age}` : `the balance grows ${first - age} years at ${n.r}% first`,
+        now ? `age at the end of ${TAX_YEAR} = ${age}` : `the balance grows ${countOf(first - age, 'year', 'years')} at ${n.r}% first`,
         `RMD = balance ÷ distribution period = ${usd(cents(D(firstAmt).times(uniform(first))))} ÷ ${uniform(first).toFixed(1)} = ${usd(firstAmt)}`,
         `later years: (balance − RMD) × (1 + ${n.r}%) ÷ next factor`,
       ],

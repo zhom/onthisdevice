@@ -5,6 +5,7 @@ import { D, amortize, byYear, cents, monthlyPayment, payDown, pctOf, sum, yearly
 import { aprOf } from '@/components/tools/calc/money-math'
 import { fail } from '../engine/types'
 import type { Ctx, Out, Spec } from '../engine/types'
+import { countOf } from '@/lib/i18n/count'
 
 const scheduleCsv = (filename: string, rows: { interest: number; principal: number; balance: number }[], label = 'Month') => ({
   filename,
@@ -114,7 +115,7 @@ const helocSpec: Spec = {
         categoryLabel: 'Year',
         formatValue: usd0,
         showTotal: true,
-        summary: `The payment is ${usd(x.io)} for ${n.d} years, then ${usd(x.pay)} for ${n.t} years. The line costs ${usd0(x.total)} in interest over ${years} years.`,
+        summary: `The payment is ${usd(x.io)} for ${countOf(n.d, 'year', 'years')}, then ${usd(x.pay)} for ${countOf(n.t, 'year', 'years')}. The line costs ${usd0(x.total)} in interest over ${years} years.`,
         table: true,
       },
       csv: scheduleCsv('heloc-repayment-schedule.csv', x.rep.rows),
@@ -366,7 +367,7 @@ const interestOnlySpec: Spec = {
     const interest = yearsList.map((y) => (y <= n.io ? cents(D(x.io).times(12)) : (repYears[y - n.io - 1]?.interest ?? 0)))
     const principal = yearsList.map((y) => (y <= n.io ? 0 : (repYears[y - n.io - 1]?.principal ?? 0)))
     return {
-      main: { label: 'Interest-only payment', value: x.io, format: usd, sub: `for the first ${n.io} years` },
+      main: { label: 'Interest-only payment', value: x.io, format: usd, sub: `for the first ${countOf(n.io, 'year', 'years')}` },
       stats: [
         { label: 'Payment after', value: x.after, format: usd },
         { label: 'Fully amortizing payment', value: x.full.payment, format: usd },
@@ -375,7 +376,7 @@ const interestOnlySpec: Spec = {
       ],
       working: [
         `interest-only payment = ${usd(n.p)} × ${n.r}% ÷ 12 = ${usd(x.io)}`,
-        `after ${n.io} years the full ${usd(n.p)} is repaid over ${(n.y - n.io) * 12} months → ${usd(x.after)}`,
+        `after ${countOf(n.io, 'year', 'years')} the full ${usd(n.p)} is repaid over ${(n.y - n.io) * 12} months → ${usd(x.after)}`,
         `total interest = ${usd(x.io)} × ${n.io * 12} + ${usd(x.rep.totalInterest)} = ${usd(x.total)}`,
         `a ${n.y}-year amortizing loan pays ${usd(x.full.totalInterest)}, so interest-only costs ${usd(x.extra)} more`,
       ],
@@ -389,7 +390,7 @@ const interestOnlySpec: Spec = {
         categoryLabel: 'Year',
         formatValue: usd0,
         showTotal: true,
-        summary: `For ${n.io} years each payment is all interest. Then the payment rises from ${usd(x.io)} to ${usd(x.after)} to repay the loan in ${n.y - n.io} years.`,
+        summary: `For ${countOf(n.io, 'year', 'years')} each payment is all interest. Then the payment rises from ${usd(x.io)} to ${usd(x.after)} to repay the loan in ${countOf(n.y - n.io, 'year', 'years')}.`,
         table: true,
       },
       csv: scheduleCsv('interest-only-repayment.csv', x.rep.rows),
@@ -441,7 +442,7 @@ const balloonSpec: Spec = {
         formatX: String,
         formatValue: usd0,
         markers: [{ x: n.b, label: 'Balloon' }],
-        summary: `Payments of ${usd(x.payment)} cut the balance from ${usd0(n.p)} to ${usd0(x.due)} in ${n.b} years. That balance is due in one payment.`,
+        summary: `Payments of ${usd(x.payment)} cut the balance from ${usd0(n.p)} to ${usd0(x.due)} in ${countOf(n.b, 'year', 'years')}. That balance is due in one payment.`,
         table: true,
       },
       csv: scheduleCsv('balloon-loan-schedule.csv', x.rows),
@@ -651,7 +652,7 @@ const pointsSpec: Spec = {
       working: [
         `cost = ${usd(n.p)} × ${n.pts}% = ${usd(x.cost)}`,
         `payment at ${n.r0}% = ${usd(x.p0)}; at ${n.r1}% = ${usd(x.p1)}; saving ${usd(x.save)} a month`,
-        `break-even = ${usd(x.cost)} ÷ ${usd(x.save)} = ${x.breakeven} months`,
+        `break-even = ${usd(x.cost)} ÷ ${usd(x.save)} = ${countOf(x.breakeven, 'month', 'months')}`,
         `after ${keepM} months: ${usd(x.save)} × ${keepM} − ${usd(x.cost)} = ${usd(atKeep)}`,
       ],
       chart: {
@@ -665,7 +666,7 @@ const pointsSpec: Spec = {
         zero: true,
         markers: x.breakeven ? [{ x: x.breakeven, label: 'Break-even' }] : [],
         guides: [{ y: 0, label: 'Points repaid' }],
-        summary: `The points cost ${usd0(x.cost)} and save ${usd(x.save)} a month, so they pay for themselves after ${x.breakeven} months. Sell or refinance earlier and they lose money.`,
+        summary: `The points cost ${usd0(x.cost)} and save ${usd(x.save)} a month, so they pay for themselves after ${countOf(x.breakeven, 'month', 'months')}. Sell or refinance earlier and they lose money.`,
         table: true,
       },
     }

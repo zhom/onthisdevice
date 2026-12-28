@@ -48,7 +48,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why is sunrise defined at 0.833° below the horizon?',
-        a: 'Sunrise is when the top edge of the sun appears. The sun’s radius is about 0.27° and the air bends its light by about 0.57° near the horizon, so its centre is still 0.833° below.',
+        a: 'Sunrise is when the top edge of the sun appears. The sun’s radius is about 0.27° and the air bends its light by about 0.57° near the horizon, so its center is still 0.833° below.',
       },
       {
         q: 'What is civil twilight?',
@@ -56,7 +56,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Does the calculator ask for my location?',
-        a: 'No. Pick a city from the list or type a latitude and longitude. Nothing is sent anywhere; the solar equations run on your device.',
+        a: 'No. Pick a city from the list or type a latitude and longitude.',
       },
     ],
     related: ['moon-phase-calculator', 'timezone-converter', 'day-of-the-week-calculator', 'date-calculator', 'solar-panel-calculator'],
@@ -100,7 +100,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I read a tire size?',
-        a: 'In 225/45R17, 225 is the width in millimetres, 45 is the sidewall height as a percentage of the width, R means radial and 17 is the rim diameter in inches.',
+        a: 'In 225/45R17, 225 is the width in millimeters, 45 is the sidewall height as a percentage of the width, R means radial and 17 is the rim diameter in inches.',
       },
       {
         q: 'How much bigger can a replacement tire be?',
@@ -171,22 +171,22 @@ export const tools: Tool[] = [
     title: 'Unit Price Calculator',
     h1: 'Unit price calculator',
     description:
-      'Unit price calculator: compare packs of different sizes by price per kg, litre or item, find the best value and see how much more the others cost.',
+      'Unit price calculator: compare packs of different sizes by price per kg, liter or item, find the best value and see how much more the others cost.',
     keywords: ['price per unit', 'price per ounce', 'best value calculator', 'grocery price comparison', 'cost per kg'],
     category: 'everyday',
     icon: 'Scale',
     faqs: [
       {
         q: 'How is the unit price worked out?',
-        a: 'Price divided by the amount, after converting the amount to grams, millilitres or items. $3.99 for 500 g is $7.98 per kg; $6.49 for 1 kg is $6.49 per kg.',
+        a: 'Price divided by the amount, after converting the amount to grams, milliliters or items. $3.99 for 500 g is $7.98 per kg; $6.49 for 1 kg is $6.49 per kg.',
       },
       {
         q: 'Can I compare ounces with grams?',
-        a: 'Yes. Weights are converted to grams and volumes to millilitres, so 12 oz and 500 g compare directly. Weight and volume cannot be compared with each other.',
+        a: 'Yes. Weights are converted to grams and volumes to milliliters, so 12 oz and 500 g compare directly. Weight and volume cannot be compared with each other.',
       },
       {
         q: 'Is the biggest pack always the best value?',
-        a: 'Often, but not always: offers on smaller packs are common. It is also only good value if you use it before it goes off.',
+        a: 'Often, but not always: offers on smaller packs are common. It is only good value if you use it before it spoils.',
       },
     ],
     related: ['discount-calculator', 'percentage-off-calculator', 'sales-tax-calculator', 'weight-converter', 'cooking-converter'],

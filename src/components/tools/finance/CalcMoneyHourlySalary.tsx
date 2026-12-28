@@ -423,7 +423,7 @@ export default function CalcMoneyHourlySalary() {
 
       <CmAssumptions
         items={[
-          'Every figure is gross: before income tax, payroll tax, national insurance, pension or health deductions. Take-home pay depends on where you live and is not modelled here.',
+          'Every figure is gross: before income tax, payroll tax, national insurance, pension or health deductions. Take-home pay depends on where you live and is not modeled here.',
           'Paid holiday is included by leaving weeks per year at 52: a salaried employee is paid for all 52 weeks whether or not they work them. Set a lower number only for genuinely unpaid weeks.',
           'The daily rate is the hourly rate times the hours in a working day, derived from hours per week ÷ days per week.',
           'Semi-monthly (24 pay packets) and bi-weekly (26 pay packets) are different schedules, and the amounts differ by about 8%. Both divide the same annual salary.',

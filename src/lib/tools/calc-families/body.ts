@@ -23,7 +23,7 @@ export const body: FamilyData = {
       related: ['body-fat-calculator', 'lean-body-mass-calculator', 'bmi-calculator', 'protein-intake-calculator'],
       explain: {
         name: 'FFMI calculator',
-        how: ['FFMI works like BMI but with lean mass in place of total weight, so it measures muscle rather than size. The normalized value adjusts the index to a height of 1.8 m.'],
+        how: ['FFMI works like BMI but with lean mass in place of total weight, so it measures muscle. The normalized value adjusts the index to a height of 1.8 m.'],
         formula: 'lean mass (kg) = weight × (1 − body fat %)\nFFMI = lean mass ÷ height (m)²\nnormalized FFMI = FFMI + 6.1 × (1.8 − height in m)',
         example: '180 lb (81.6 kg) at 70 in (1.778 m) and 15% fat: lean mass 69.4 kg, FFMI 21.9, normalized 22.1.',
         notes: 'Body fat estimates have errors of several percent, which move FFMI by about one point.',
@@ -34,7 +34,7 @@ export const body: FamilyData = {
       slug: 'waist-to-height-ratio-calculator',
       title: 'Waist-to-Height Ratio Calculator',
       h1: 'Waist-to-height ratio calculator',
-      description: 'Waist-to-height ratio calculator: divide your waist by your height to check belly fat risk, with the keep-your-waist-under-half-your-height guide.',
+      description: 'Waist-to-height ratio calculator: divide your waist by your height to check belly fat risk, with the guide to keep your waist under half your height.',
       keywords: ['whtr', 'waist to height', 'waist height ratio', 'central obesity', 'belly fat risk'],
       category: 'health',
       icon: 'Ruler',
@@ -135,7 +135,7 @@ export const body: FamilyData = {
       ],
       related: ['running-calorie-calculator', 'steps-to-calories-calculator', 'calories-burned-calculator', 'weight-loss-calculator'],
       explain: {
-        how: ['The ACSM walking equation gives oxygen use from speed and grade: one part for moving forward, one for climbing and 3.5 mL/kg/min for rest. One litre of oxygen burns about 5 kcal.'],
+        how: ['The ACSM walking equation gives oxygen use from speed and grade: one part for moving forward, one for climbing and 3.5 mL/kg/min for rest. One liter of oxygen burns about 5 kcal.'],
         formula: 'VO2 (mL/kg/min) = 0.1 × S + 1.8 × S × G + 3.5\nkcal = VO2 × kg × minutes ÷ 1000 × 5\n\nS = speed in m/min, G = grade as a fraction',
         example: '45 minutes at 3 mph on the flat for 170 lb (77.1 kg): S = 80.5 m/min, VO2 = 11.5, about 200 kcal.',
         sources: [ACSM],
@@ -150,13 +150,13 @@ export const body: FamilyData = {
       category: 'health',
       icon: 'Activity',
       faqs: [
-        { q: 'Does running faster burn more per mile?', a: 'Barely. The calories per mile depend mostly on body weight; running faster burns them in less time.' },
+        { q: 'Does running faster burn more per mile?', a: 'Hardly. The calories per mile depend mostly on body weight; running faster burns them in less time.' },
         { q: 'What is the 1 kcal per kg per km rule?', a: 'A quick estimate: a 70 kg runner burns about 70 kcal per km. The ACSM equation gives a similar figure on the flat.' },
         { q: 'Does it work for trail running?', a: 'Use the average incline of the route. Rough ground adds effort the equation does not count.' },
       ],
       related: ['walking-calorie-calculator', 'pace-calculator', 'race-time-predictor', 'max-heart-rate-calculator'],
       explain: {
-        how: ['The ACSM running equation gives oxygen use from speed and grade. Each mL of oxygen per kg a minute, times your mass and the minutes run, gives litres of oxygen at about 5 kcal each.'],
+        how: ['The ACSM running equation gives oxygen use from speed and grade. Each mL of oxygen per kg a minute, times your mass and the minutes run, gives liters of oxygen at about 5 kcal each.'],
         formula: 'VO2 (mL/kg/min) = 0.2 × S + 0.9 × S × G + 3.5\nkcal = VO2 × kg × minutes ÷ 1000 × 5\n\nS = speed in m/min, G = grade as a fraction',
         example: '5 miles in 45 minutes for 160 lb (72.6 kg): S = 178.8 m/min, VO2 = 39.3, about 641 kcal, 128 a mile.',
         sources: [ACSM, COMPENDIUM],
@@ -240,7 +240,7 @@ export const body: FamilyData = {
       faqs: [
         { q: 'How much weight should I gain?', a: 'With a normal BMI, 25 to 35 lb (11.5 to 16 kg) for one baby. Less with a higher BMI and more with a lower one.' },
         { q: 'How fast should I gain?', a: 'Only 1 to 4.4 lb in the first trimester, then about 1 lb a week with a normal BMI.' },
-        { q: 'What if I am outside the range?', a: 'Talk to your midwife or doctor. The ranges are guides, and your care team knows your situation.' },
+        { q: 'What if I am outside the range?', a: 'Talk to your midwife or doctor. The ranges are guides and do not know your situation.' },
       ],
       related: ['pregnancy-week-calculator', 'pregnancy-due-date-calculator', 'bmi-calculator', 'calorie-calculator'],
       explain: {

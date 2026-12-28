@@ -269,7 +269,7 @@ export default function BmiCalculator() {
                     result: `${w(lowKg)} – ${w(highKg)}`,
                   },
                 ]}
-                note="Both forms give the same answer. The 703 factor converts pounds and inches into kilograms and metres."
+                note="Both forms give the same answer. The 703 factor converts pounds and inches into kilograms and meters."
               />
 
               <Interpretation>

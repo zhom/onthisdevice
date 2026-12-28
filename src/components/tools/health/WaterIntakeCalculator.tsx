@@ -58,7 +58,7 @@ function Glasses({ count }: { count: number }) {
     <div
       className="flex flex-wrap gap-1.5"
       role="img"
-      aria-label={`About ${count} glasses of 250 millilitres each.`}
+      aria-label={`About ${count} glasses of 250 milliliters each.`}
     >
       {Array.from({ length: shown }, (_, i) => (
         <svg key={i} viewBox="0 0 14 20" className="h-7 w-5" aria-hidden="true">
@@ -248,7 +248,7 @@ export default function WaterIntakeCalculator() {
                   <div
                     className="mt-2 flex h-3 w-full gap-0.5 overflow-hidden rounded-full"
                     role="img"
-                    aria-label={`Baseline ${Math.round(baseMl)} millilitres, exercise ${Math.round(exerciseMl)}, climate ${Math.round(climateMl)}, life stage ${life.addMl}.`}
+                    aria-label={`Baseline ${Math.round(baseMl)} milliliters, exercise ${Math.round(exerciseMl)}, climate ${Math.round(climateMl)}, life stage ${life.addMl}.`}
                   >
                     <div className="bg-chart-1" style={{ width: `${(baseMl / totalMl) * 100}%` }} />
                     <div className="bg-chart-2" style={{ width: `${(exerciseMl / totalMl) * 100}%` }} />
@@ -316,7 +316,7 @@ export default function WaterIntakeCalculator() {
             <Interpretation>
               <p>
                 <strong>
-                  Aim for roughly {metric ? `${fmt(drinksMl / 1000, 2)} litres` : `${fmt(drinksMl / ML_PER_FLOZ, 0)} fluid ounces`}{' '}
+                  Aim for roughly {metric ? `${fmt(drinksMl / 1000, 2)} liters` : `${fmt(drinksMl / ML_PER_FLOZ, 0)} fluid ounces`}{' '}
                   of drinks a day
                 </strong>{' '}
                 (about {glasses} glasses), with the rest of your water coming from food. Fruit,
@@ -328,7 +328,7 @@ export default function WaterIntakeCalculator() {
                 and genuinely increases losses.
               </p>
               <p>
-                Thirst and urine colour are better day-to-day guides than any number. Pale straw is
+                Thirst and urine color are better day-to-day guides than any number. Pale straw is
                 the target; consistently dark yellow means drink more, and completely clear all day
                 usually means you are overdoing it. If you train for more than about 90 minutes or
                 sweat heavily, add electrolytes rather than plain water alone.

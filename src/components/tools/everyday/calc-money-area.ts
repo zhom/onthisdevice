@@ -10,8 +10,8 @@ export type LengthUnit = 'ft' | 'in' | 'm' | 'cm' | 'yd'
 export const LENGTH_UNITS: { value: LengthUnit; label: string; perFoot: number }[] = [
   { value: 'ft', label: 'Feet', perFoot: 1 },
   { value: 'in', label: 'Inches', perFoot: 1 / 12 },
-  { value: 'm', label: 'Metres', perFoot: 1 / 0.3048 },
-  { value: 'cm', label: 'Centimetres', perFoot: 0.01 / 0.3048 },
+  { value: 'm', label: 'Meters', perFoot: 1 / 0.3048 },
+  { value: 'cm', label: 'Centimeters', perFoot: 0.01 / 0.3048 },
   { value: 'yd', label: 'Yards', perFoot: 3 },
 ]
 

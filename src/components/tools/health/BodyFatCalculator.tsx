@@ -289,7 +289,7 @@ export default function BodyFatCalculator() {
                   result: showMass(leanMass),
                 },
               ]}
-              note="The Navy equations are defined in centimetres; imperial measurements are converted before the logarithms are taken, so both unit systems give the same answer."
+              note="The Navy equations are defined in centimeters; imperial measurements are converted before the logarithms are taken, so both unit systems give the same answer."
             />
 
             <Interpretation>

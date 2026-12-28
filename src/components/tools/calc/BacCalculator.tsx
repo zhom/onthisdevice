@@ -120,7 +120,7 @@ export default function BacCalculator() {
             format={bacText}
             hint={
               ok
-                ? `${num(bac * 10, 2)} g per litre of blood. ${remaining > 0 ? `The model reaches 0 in ${hoursText(remaining)}.` : 'The model is at 0 now.'}`
+                ? `${num(bac * 10, 2)} g per liter of blood. ${remaining > 0 ? `The model reaches 0 in ${hoursText(remaining)}.` : 'The model is at 0 now.'}`
                 : 'Enter a weight from 30 to 350 kg.'
             }
           />
@@ -182,7 +182,7 @@ export default function BacCalculator() {
                 result: `${num(toZero, 2)} h`,
               },
             ]}
-            note="W is weight in kg. BAC is in grams of alcohol per 100 ml of blood, the US unit. Multiply by 10 for grams per litre."
+            note="W is weight in kg. BAC is in grams of alcohol per 100 ml of blood, the US unit. Multiply by 10 for grams per liter."
           />
           <Assumptions
             title="Limits"

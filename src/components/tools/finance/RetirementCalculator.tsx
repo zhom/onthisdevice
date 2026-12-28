@@ -406,7 +406,7 @@ export default function RetirementCalculator() {
         items={[
           'A constant average annual return, applied monthly. Real markets deliver that average through large up and down years, and the order those years arrive in matters a great deal near retirement.',
           'Contributions continue uninterrupted until the retirement age you set, rising by the increase rate every year.',
-          'Employer matching, tax relief, contribution caps and investment fees are not modelled. To approximate fees, subtract your fund fees from the expected return.',
+          'Employer matching, tax relief, contribution caps and investment fees are not modeled. To approximate fees, subtract your fund fees from the expected return.',
           'The withdrawal rate is a planning rule of thumb from studies of historical US portfolios, not a guarantee. It says nothing about your specific portfolio or lifespan.',
           'State or workplace pensions, social security and other income are excluded.',
         ]}

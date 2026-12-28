@@ -311,9 +311,9 @@ export default function SavingsGoalCalculator() {
         </div>
       </div>
 
-      <ToolPanel title="Progress towards the goal">
+      <ToolPanel title="Progress toward the goal">
         <LineChart
-          ariaLabel="Savings balance rising towards the goal"
+          ariaLabel="Savings balance rising toward the goal"
           series={[
             {
               label: 'Balance',

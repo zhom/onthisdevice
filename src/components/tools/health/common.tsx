@@ -882,7 +882,7 @@ export const ACTIVITY_LEVELS: ActivityLevel[] = [
     id: 'extra',
     label: 'Extra active',
     multiplier: 1.9,
-    description: 'Twice-a-day training, manual labour, or an athlete in a heavy training block.',
+    description: 'Twice-a-day training, manual labor, or an athlete in a heavy training block.',
   },
 ]
 

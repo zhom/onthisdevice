@@ -268,8 +268,8 @@ export default function CalcMoneyTimeCard({ variant = 'week' }: { variant?: Time
       ],
       notes: [
         increment > 0
-          ? `Each entry is rounded to the nearest ${increment} of an hour before totalling.`
-          : 'Hours are totalled to the exact minute with no rounding.',
+          ? `Each entry is rounded to the nearest ${increment} of an hour before totaling.`
+          : 'Hours are totaled to the exact minute with no rounding.',
         dailyOt
           ? `Daily overtime above ${toPositive(dailyThreshold, 8)} hours, paid at ${totals.mult}x.`
           : 'Daily overtime is switched off.',
@@ -650,7 +650,7 @@ export default function CalcMoneyTimeCard({ variant = 'week' }: { variant?: Time
           'Break minutes are treated as unpaid and deducted from the shift. Paid breaks should be left at zero.',
           'An end time at or before the start time is read as an overnight shift and 24 hours are added. A 22:00 to 06:00 shift totals eight hours.',
           'Daily overtime is applied per entry; weekly overtime is applied to what is left after that, so no hour is counted twice. US federal law (FLSA) requires only the weekly rule; California adds a daily one; most of Europe uses contractual rules instead.',
-          'Payroll rounding, where enabled, is applied to each entry before totalling, which is how time-clock systems behave. Rounding must be neutral to be lawful in the US: always to the nearest increment, never always down.',
+          'Payroll rounding, where enabled, is applied to each entry before totaling, which is how time-clock systems behave. Rounding must be neutral to be lawful in the US: always to the nearest increment, never always down.',
           'Pay is gross. Income tax, national insurance, pension and other deductions are not applied.',
           'Nothing you enter is uploaded. Saving is off by default and writes only to this browser.',
         ]}

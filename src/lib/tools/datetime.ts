@@ -66,7 +66,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Why is "months" not just days ÷ 30?',
-        a: 'Calendar months have 28–31 days, so the tool counts whole calendar months from the start date and then shows the leftover days. It also shows the days ÷ 30.44 approximation, labelled as an average.',
+        a: 'Calendar months have 28–31 days, so the tool counts whole calendar months from the start date and then shows the leftover days. It also shows the days ÷ 30.44 approximation, labeled as an average.',
       },
       {
         q: 'How are business days counted?',
@@ -236,7 +236,7 @@ export const tools: Tool[] = [
     title: 'Time Zone Converter',
     h1: 'Time zone converter and meeting planner',
     description:
-      'Time zone converter for one time across many zones at once. A colour-coded hour strip shows when working hours overlap, with the DST offset for each date.',
+      'Time zone converter for one time across many zones at once. A color-coded hour strip shows when working hours overlap, with the DST offset for each date.',
     keywords: [
       'time zone converter',
       'world clock',

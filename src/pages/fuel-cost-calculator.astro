@@ -8,27 +8,27 @@ import FuelCostCalculator from '@/components/tools/everyday/FuelCostCalculator.t
   <Fragment slot="explainer">
     <h2>How to work out the fuel cost of a trip</h2>
     <ol>
-      <li>Enter the one-way distance and choose miles or kilometres.</li>
+      <li>Enter the one-way distance and choose miles or kilometers.</li>
       <li>Keep <strong>round trip</strong> on if you come back.</li>
       <li>
-        Enter the fuel economy of your car and pick its unit: US MPG, imperial MPG, litres per 100 km or
-        km per litre.
+        Enter the fuel economy of your car and pick its unit: US MPG, imperial MPG, liters per 100 km or
+        km per liter.
       </li>
-      <li>Enter the pump price and choose per gallon or per litre.</li>
+      <li>Enter the pump price and choose per gallon or per liter.</li>
       <li>
         Optional: set the number of people who share the cost, how often you make the trip, and a second
         vehicle to compare.
       </li>
     </ol>
     <p>
-      The fuel cost calculator converts all values to litres and kilometres internally, so you can mix a US
-      MPG rating with a price per litre without converting anything.
+      The fuel cost calculator converts all values to liters and kilometers internally, so you can mix a US
+      MPG rating with a price per liter without converting anything.
     </p>
 
     <h2>The formulas</h2>
     <p>
       <strong>fuel used = distance × consumption ÷ 100</strong> (distance in km, consumption in L/100 km)<br />
-      <strong>cost = fuel used × price per litre</strong>
+      <strong>cost = fuel used × price per liter</strong>
     </p>
     <p>In MPG and gallons:</p>
     <p><strong>cost = distance ÷ MPG × price per gallon</strong></p>
@@ -50,13 +50,13 @@ import FuelCostCalculator from '@/components/tools/everyday/FuelCostCalculator.t
         <tbody>
           <tr><td>US MPG</td><td>235.215 ÷ MPG</td><td>32 US MPG = 7.35 L/100 km</td></tr>
           <tr><td>Imperial MPG</td><td>282.481 ÷ MPG</td><td>40 UK MPG = 7.06 L/100 km</td></tr>
-          <tr><td>km per litre</td><td>100 ÷ km/L</td><td>14 km/L = 7.14 L/100 km</td></tr>
+          <tr><td>km per liter</td><td>100 ÷ km/L</td><td>14 km/L = 7.14 L/100 km</td></tr>
           <tr><td>L/100 km</td><td>unchanged</td><td>n/a</td></tr>
         </tbody>
       </table>
     </div>
     <p>
-      The two MPG scales are different. An imperial gallon is 4.546 litres and a US gallon is 3.785, so the
+      The two MPG scales are different. An imperial gallon is 4.546 liters and a US gallon is 3.785, so the
       same car rates about 20% higher in UK MPG. A car advertised at 40 MPG in Britain is about 33 MPG in the
       United States. With the wrong unit, your trip cost is wrong by a fifth.
     </p>
@@ -85,12 +85,12 @@ import FuelCostCalculator from '@/components/tools/everyday/FuelCostCalculator.t
     <p>
       The saving gets smaller as MPG rises. From 20 to 30 MPG saves $57.50 over a thousand miles; from 40 to
       50 saves only $17.25. Consumption, not economy, scales linearly with cost, which is why most countries
-      use litres per 100 km.
+      use liters per 100 km.
     </p>
 
     <h2>Getting a realistic economy figure</h2>
     <p>
-      Manufacturer ratings come from a standardised laboratory cycle. Real-world consumption is usually
+      Manufacturer ratings come from a standardized laboratory cycle. Real-world consumption is usually
       10–20% worse, and the gap grows with:
     </p>
     <ul>
@@ -106,7 +106,7 @@ import FuelCostCalculator from '@/components/tools/everyday/FuelCostCalculator.t
         Roof boxes and bike racks: often 10–25% at motorway speeds, even when empty.
       </li>
       <li>
-        Under-inflated tyres, heavy loads and air conditioning: a few percent each, which adds up on a long
+        Under-inflated tires, heavy loads and air conditioning: a few percent each, which adds up on a long
         drive.
       </li>
     </ul>
@@ -117,7 +117,7 @@ import FuelCostCalculator from '@/components/tools/everyday/FuelCostCalculator.t
 
     <h2>What this calculator does not include</h2>
     <p>
-      This calculator covers fuel only. The full running cost of a car also includes tyres, servicing,
+      This calculator covers fuel only. The full running cost of a car also includes tires, servicing,
       insurance, tax and depreciation, which for an average vehicle about double the per-mile figure.
       Business mileage rates from tax authorities cover all of these, so they are much higher than the fuel
       cost alone. When you compare driving with a train ticket or a flight, the fuel number is the minimum,

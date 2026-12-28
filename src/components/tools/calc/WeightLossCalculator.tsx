@@ -153,7 +153,7 @@ export default function WeightLossCalculator() {
         <div className="space-y-6">
           {c.ok ? (
             <Formula
-              note="The formulas use kilograms and centimetres."
+              note="The formulas use kilograms and centimeters."
               items={[
                 {
                   label: 'Resting energy (Mifflin-St Jeor)',

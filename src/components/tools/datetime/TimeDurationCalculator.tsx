@@ -331,7 +331,7 @@ export default function TimeDurationCalculator() {
           </ToolPanel>
 
           {convertSec === null ? (
-            <ErrorNote message="That duration isn’t recognised. Try 7:30, 90m, 1h 30m or 1d 2h." />
+            <ErrorNote message="That duration isn’t recognized. Try 7:30, 90m, 1h 30m or 1d 2h." />
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-live="polite">
               <ResultStat label="Clock format" value={formatClock(convertSec)} emphasis />

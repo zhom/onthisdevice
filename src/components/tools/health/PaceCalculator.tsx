@@ -269,7 +269,7 @@ export default function PaceCalculator() {
                   />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Switching the unit toggle changes whether this pace is per kilometre or per mile.
+                  Switching the unit toggle changes whether this pace is per kilometer or per mile.
                 </p>
               </fieldset>
             ) : null}
@@ -432,7 +432,7 @@ export default function PaceCalculator() {
             <Interpretation>
               <p>
                 <strong>
-                  {hms(paceSecPerKm)} per kilometre ({hms(paceSecPerMi)} per mile) is{' '}
+                  {hms(paceSecPerKm)} per kilometer ({hms(paceSecPerMi)} per mile) is{' '}
                   {fmt(kmh, 2)} km/h or {fmt(mph, 2)} mph.
                 </strong>{' '}
                 Holding it for {metric ? `${fmt(distanceM / 1000, 2)} km` : `${fmt(distanceM / 1609.344, 2)} miles`}{' '}

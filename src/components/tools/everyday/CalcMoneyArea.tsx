@@ -382,7 +382,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
                   ['Coverage per gallon (sq ft)', calc.coveragePerGallon],
                   ['Gallons needed', calc.gallons.toFixed(2)],
                   ['Cans to buy', calc.cansNeeded],
-                  ['Litres', calc.litres.toFixed(2)],
+                  ['Liters', calc.litres.toFixed(2)],
                 ] as (string | number)[][])
               : []),
             ['Net area (sq ft)', calc.netArea.toFixed(2)],
@@ -406,7 +406,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
               ? ([
                   ['Volume (cu ft)', calc.volumeWithWaste.toFixed(2)],
                   ['Cubic yards', calc.cubicYards.toFixed(3)],
-                  ['Cubic metres', calc.cubicMetres.toFixed(3)],
+                  ['Cubic meters', calc.cubicMetres.toFixed(3)],
                   [`Bags (${bagSize} lb)`, calc.bags],
                 ] as (string | number)[][])
               : []),
@@ -724,7 +724,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
               value={`${calc.cansNeeded} ${calc.cansNeeded === 1 ? 'gallon' : 'gallons'}`}
               hint={`${calc.gallons.toFixed(2)} gallons (${calc.litres.toFixed(
                 1,
-              )} litres) for ${calc.coatCount} coats over ${formatNumber(calc.netArea, 0)} sq ft`}
+              )} liters) for ${calc.coatCount} coats over ${formatNumber(calc.netArea, 0)} sq ft`}
               emphasis
             />
           ) : null}
@@ -763,7 +763,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
                 value={`${formatNumber(calc.areaWithWaste, 2)} sq ft`}
               />
             )}
-            <CmStat label="In square metres" value={`${formatNumber(calc.sqM, 2)} m²`} />
+            <CmStat label="In square meters" value={`${formatNumber(calc.sqM, 2)} m²`} />
             <CmStat label="In square yards" value={`${formatNumber(calc.sqYd, 2)} sq yd`} />
             {variant === 'flooring' ? (
               <CmStat
@@ -791,7 +791,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
 
       <ToolPanel
         title="Every area, listed"
-        description="Take this to the merchant. It has the list, the maths and the total on one page."
+        description="Take this to the merchant. It has the list, the math and the total on one page."
         footer={<CmExportBar spec={exportSpec} />}
       >
         <CmDataTable
@@ -839,7 +839,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
                     `= ${calc.netArea.toFixed(2)} × ${calc.coatCount} ÷ ${calc.coveragePerGallon}`,
                     `= ${calc.gallons.toFixed(3)} gallons, rounded up to ${calc.cansNeeded}`,
                   ],
-                  result: `${calc.cansNeeded} gallons (${calc.litres.toFixed(1)} litres)`,
+                  result: `${calc.cansNeeded} gallons (${calc.litres.toFixed(1)} liters)`,
                 },
               ]
             : []),
@@ -912,20 +912,20 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
               ]
             : []),
         ]}
-        note={"Feet-and-inches entries such as 12′ 6″ are read exactly, and the conversion to metres uses the international foot of 0.3048 m, which is exact by definition."}
+        note={"Feet-and-inches entries such as 12′ 6″ are read exactly, and the conversion to meters uses the international foot of 0.3048 m, which is exact by definition."}
       />
 
       <CmAssumptions
         items={[
           'Measure the longest and widest points of each space, and split awkward rooms into two rectangles rather than trying to describe them with one shape.',
           variant === 'paint'
-            ? 'A door is deducted at 21 sq ft (3 × 7 ft) and a window at 15 sq ft (3 × 5 ft). Coverage of 350 sq ft per US gallon is typical for a smooth, previously painted wall; bare drywall, textured surfaces and deep colour changes all use more.'
+            ? 'A door is deducted at 21 sq ft (3 × 7 ft) and a window at 15 sq ft (3 × 5 ft). Coverage of 350 sq ft per US gallon is typical for a smooth, previously painted wall; bare drywall, textured surfaces and deep color changes all use more.'
             : 'Waste allowance covers off-cuts, breakages and mistakes. Ten per cent is the usual figure; go to fifteen for diagonal layouts, herringbone patterns or a room with many angles.',
           variant === 'tile'
             ? 'Tile counts assume a straight grid layout with the grout joint added to each tile. Diagonal, herringbone and brick-bond layouts cut more tiles and need a bigger allowance.'
             : 'Quantities are always rounded up to whole units, because cans, boxes and bags are not sold in fractions.',
           variant === 'concrete'
-            ? 'Bag yields are the manufacturer-stated figures for standard ready-mix: 0.30, 0.375, 0.45 and 0.60 cubic feet for 40, 50, 60 and 80 lb bags. Ready-mix delivered by truck is ordered in cubic yards or cubic metres, usually with a quarter-yard minimum.'
+            ? 'Bag yields are the manufacturer-stated figures for standard ready-mix: 0.30, 0.375, 0.45 and 0.60 cubic feet for 40, 50, 60 and 80 lb bags. Ready-mix delivered by truck is ordered in cubic yards or cubic meters, usually with a quarter-yard minimum.'
             : 'Square footage is a plan area. It does not account for skirting, thresholds, or the direction a plank or tile will run.',
           'Nothing is uploaded. Saving is off by default and writes only to this browser, with a delete button next to the switch.',
         ]}

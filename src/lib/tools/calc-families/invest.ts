@@ -39,7 +39,7 @@ export const invest: FamilyData = {
       category: 'finance',
       icon: 'HandCoins',
       faqs: [
-        { q: 'How is the payout worked out?', a: 'It is the level payment that takes the balance to exactly zero at the end of the term, while the remaining balance earns the return each period.' },
+        { q: 'How is the payout worked out?', a: 'It is the level payment that takes the balance to zero at the end of the term, while the remaining balance earns the return each period.' },
         { q: 'What if I need the money to last for life?', a: 'Pick a term past your life expectancy, or compare with a life annuity quote from an insurer, which pools the risk of living long.' },
         { q: 'Is the payout taxed?', a: 'It depends on the account. Withdrawals from a traditional IRA or 401(k) are taxed as income; from a Roth account they are usually tax free.' },
       ],
@@ -86,7 +86,7 @@ export const invest: FamilyData = {
       category: 'finance',
       icon: 'TrendingUp',
       faqs: [
-        { q: 'What is yield to maturity?', a: 'The single discount rate at which the bond’s coupons and face value are worth exactly its price. It is the return if you hold to maturity and reinvest each coupon at the same rate.' },
+        { q: 'What is yield to maturity?', a: 'The single discount rate at which the bond’s coupons and face value are worth its price. It is the return if you hold to maturity and reinvest each coupon at the same rate.' },
         { q: 'Why is there no exact formula?', a: 'The price equation cannot be solved for the yield with algebra, so the calculator finds it by bisection to 12 significant digits.' },
         { q: 'What is the difference between YTM and current yield?', a: 'Current yield is the yearly coupon divided by the price. YTM also counts the gain or loss from the price moving to face value at maturity.' },
       ],
@@ -206,7 +206,7 @@ export const invest: FamilyData = {
       category: 'finance',
       icon: 'LifeBuoy',
       faqs: [
-        { q: 'How many months should I cover?', a: 'Three months is a common start. Six or more makes sense with one income, irregular pay, dependants or a job that takes long to replace.' },
+        { q: 'How many months should I cover?', a: 'Three months is a common start. Six or more makes sense with one income, irregular pay, dependents or a job that takes long to replace.' },
         { q: 'Which costs count?', a: 'The ones you must pay if your income stops: housing, food, utilities, transport, insurance and minimum debt payments. Leave out spending you could cut.' },
         { q: 'Where should the fund be kept?', a: 'In an insured savings account you can reach quickly, not in stocks that can fall when you need the money.' },
       ],
@@ -299,7 +299,7 @@ export const invest: FamilyData = {
       category: 'finance',
       icon: 'GraduationCap',
       faqs: [
-        { q: 'What can 529 money pay for?', a: 'Tuition, fees, books, supplies, equipment and room and board at eligible schools, up to $10,000 a year of K-12 tuition and some apprenticeship and student loan costs. Earnings are tax free when spent on these.' },
+        { q: 'What can 529 money pay for?', a: 'Tuition, fees, books, supplies, equipment and room and board at eligible schools, up to $20,000 a year of K-12 costs from 2026 and some apprenticeship and student loan costs. Earnings are tax free when spent on these.' },
         { q: 'How fast do college costs rise?', a: 'Published tuition has often risen 3% to 5% a year, faster than general inflation. College Board publishes the yearly figures.' },
         { q: 'Do I need to save the whole cost?', a: 'Not always. Many families plan to pay part from savings, part from income during college and part with aid or loans.' },
       ],

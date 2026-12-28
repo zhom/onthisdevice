@@ -86,9 +86,8 @@ export const tools: Tool[] = [
       { q: 'How is net worth calculated?', a: 'Total assets minus total debts. Assets are what you own at today’s value; debts are what it would take to pay off every loan and card today.' },
       { q: 'Should I count my home?', a: 'Yes, at what it would sell for after selling costs, and count the mortgage as a debt. Liquid net worth leaves the home out and shows what you could reach quickly.' },
       { q: 'Do retirement accounts count?', a: 'Yes. Keep in mind that withdrawals from pre-tax accounts are taxed, so their value to you is lower than the balance.' },
-      { q: 'Are my numbers saved or sent anywhere?', a: 'No. They stay in this browser tab and are gone when you close it.' },
     ],
     related: ['budget-calculator', 'debt-payoff-calculator', 'retirement-calculator', 'investment-calculator'],
-    updated,
+    updated: '2026-12-28',
   },
 ]

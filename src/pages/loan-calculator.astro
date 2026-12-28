@@ -30,16 +30,16 @@ import LoanCalculator from '@/components/tools/finance/LoanCalculator.tsx'
       </li>
     </ol>
 
-    <h2>What the calculator is modelling</h2>
+    <h2>What the calculator is modeling</h2>
     <p>
-      The loan calculator models a standard amortising loan: a fixed rate, equal monthly payments, and
+      The loan calculator models a standard amortizing loan: a fixed rate, equal monthly payments, and
       a balance that reaches zero on the final payment. That structure covers personal loans, most
       student loans, home improvement loans, business term loans and almost all car finance.
     </p>
     <p>
       Each month the lender charges interest on the balance at the start of the month. The rest of your
       payment reduces the principal. The balance falls a little each month, so the interest charge falls
-      too, and the principal part of a fixed payment grows. That is amortisation, and the schedule below
+      too, and the principal part of a fixed payment grows. That is amortization, and the schedule below
       the calculator shows it line by line.
     </p>
 
@@ -113,7 +113,7 @@ import LoanCalculator from '@/components/tools/finance/LoanCalculator.tsx'
       calculator shows it next to the payment.
     </p>
     <p>
-      On each quote, check if interest is charged on the reducing balance, as modelled here, or as a
+      On each quote, check if interest is charged on the reducing balance, as modeled here, or as a
       flat rate on the original amount for the whole term. Flat-rate quotes look cheap, but are usually
       close to double the equivalent reducing-balance rate.
     </p>
@@ -121,7 +121,7 @@ import LoanCalculator from '@/components/tools/finance/LoanCalculator.tsx'
     <h2>Accuracy</h2>
     <p>
       All arithmetic uses arbitrary-precision decimals and rounds to the minor currency unit exactly
-      once per payment, as servicers do. The final instalment takes the rounding residue, so the
+      once per payment, as servicers do. The final installment takes the rounding residue, so the
       balance ends at zero. Results match a standard fixed-rate statement to the penny. Lenders that use
       daily interest accrual, actual-day counts or a different rounding convention give small
       differences.

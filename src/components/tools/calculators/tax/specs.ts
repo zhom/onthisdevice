@@ -7,6 +7,7 @@ import { readList } from '../engine/stats'
 import { fail } from '../engine/types'
 import type { Spec } from '../engine/types'
 import { ADDL_MEDICARE, CG_2026, NIIT, SS_WAGE_BASE_2026, STANDARD_2026, STATUS_NAME, STATUS_OPTIONS, asStatus, fica, gainTax, incomeTax, seTax } from './rules'
+import { countOf } from '@/lib/i18n/count'
 
 const PERIODS = [['52', 'Weekly'], ['26', 'Every two weeks'], ['24', 'Twice a month'], ['12', 'Monthly'], ['1', 'Yearly']] as const
 const periodName: Record<string, string> = { '52': 'week', '26': 'two weeks', '24': 'half month', '12': 'month', '1': 'year' }
@@ -367,7 +368,7 @@ const rentalSpec: Spec = {
     const r = irr(flows)
     const profit = cents(cum.plus(lastSale).minus(y1.cash))
     return {
-      main: { label: 'Yearly return (IRR)', value: r === null ? 'Not defined' : pct(r, 2), sub: `over ${n.hold} years, sale included` },
+      main: { label: 'Yearly return (IRR)', value: r === null ? 'Not defined' : pct(r, 2), sub: `over ${countOf(n.hold, 'year', 'years')}, sale included` },
       stats: [
         { label: 'Cash flow a month, year 1', value: cents(D(y1.flow).div(12)), format: usd },
         { label: 'Cap rate', value: (y1.noi / n.price) * 100, format: (v) => pct(v, 2) },
@@ -378,7 +379,7 @@ const rentalSpec: Spec = {
         `cash in = ${usd(y1.cash)}; loan ${usd(y1.loan)} at ${n.r}%: ${usd(y1.pay)} a month`,
         `year 1 NOI = ${usd(y1.noi)}, cash flow = ${usd(y1.flow)}`,
         `rent and costs grow ${n.grow}% and the value ${n.app}% a year`,
-        `sale after ${n.hold} years: value × (1 − ${n.sell}%) − loan balance = ${usd(lastSale)}`,
+        `sale after ${countOf(n.hold, 'year', 'years')}: value × (1 − ${n.sell}%) − loan balance = ${usd(lastSale)}`,
         `IRR: the rate where −${usd0(y1.cash)} and the yearly cash flows, sale included, are worth zero = ${r === null ? 'none' : pct(r, 2)}`,
       ],
       chart: {
@@ -393,7 +394,7 @@ const rentalSpec: Spec = {
         xLabel: 'Year',
         formatX: String,
         formatValue: usd0,
-        summary: `After ${n.hold} years the property holds ${usd0(equity[n.hold]!)} of equity and has paid ${usd0(cumFlow[n.hold]!)} in cash flow. Sold then, the yearly return is ${r === null ? 'not defined' : pct(r, 1)}.`,
+        summary: `After ${countOf(n.hold, 'year', 'years')} the property holds ${usd0(equity[n.hold]!)} of equity and has paid ${usd0(cumFlow[n.hold]!)} in cash flow. Sold then, the yearly return is ${r === null ? 'not defined' : pct(r, 1)}.`,
         table: true,
       },
     }

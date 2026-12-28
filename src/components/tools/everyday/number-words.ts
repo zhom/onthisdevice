@@ -338,7 +338,7 @@ export function wordsToNumber(input: string): WordsToNumberResult {
       continue
     }
 
-    throw new Error(`“${tokens[index]}” is not a number word I recognise.`)
+    throw new Error(`“${tokens[index]}” is not a number word I recognize.`)
   }
 
   if (!sawNumber && fraction === '') {

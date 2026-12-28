@@ -260,7 +260,7 @@ export default function IdealWeightCalculator() {
                     ) : null}
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Grey band = the healthy BMI range. D = Devine, R = Robinson, M = Miller, H =
+                    Gray band = the healthy BMI range. D = Devine, R = Robinson, M = Miller, H =
                     Hamwi.
                   </p>
                 </div>

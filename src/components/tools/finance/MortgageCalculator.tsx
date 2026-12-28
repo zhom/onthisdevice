@@ -193,7 +193,7 @@ export default function MortgageCalculator() {
   const priceInvalid = toPositive(price) <= 0 ? 'Enter a home price greater than zero.' : undefined
   const downInvalid =
     calc.priceN > 0 && calc.down >= calc.priceN
-      ? 'The down payment covers the whole price, so there is no loan to amortise.'
+      ? 'The down payment covers the whole price, so there is no loan to amortize.'
       : undefined
 
   const balanceSeries = useMemo(() => {
@@ -330,7 +330,7 @@ export default function MortgageCalculator() {
 
           <ToolPanel
             title="Taxes, insurance and fees"
-            description="Escrow items are not part of the loan, but they are part of the cheque you write."
+            description="Escrow items are not part of the loan, but they are part of the check you write."
           >
             <div className="space-y-5">
               {taxMode === 'percent' ? (
@@ -584,7 +584,7 @@ export default function MortgageCalculator() {
       />
 
       <ToolPanel
-        title="Amortisation schedule"
+        title="Amortization schedule"
         description="Every payment, split into interest and principal, with the remaining balance."
       >
         <AmortizationSection

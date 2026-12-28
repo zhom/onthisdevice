@@ -392,7 +392,7 @@ export default function RandomPicker() {
             message={
               mode === 'pick'
                 ? 'Paste your list above, then press Pick to draw the winners.'
-                : 'Paste your list above, then press Shuffle to randomise the order.'
+                : 'Paste your list above, then press Shuffle to randomize the order.'
             }
           />
         )}

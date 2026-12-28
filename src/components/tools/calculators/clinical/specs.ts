@@ -3,6 +3,7 @@ import { choice, num, pos, select } from '../engine/fields'
 import { dec, int } from '../engine/format'
 import { fail } from '../engine/types'
 import type { Spec } from '../engine/types'
+import { countOf } from '@/lib/i18n/count'
 
 const LB = 0.45359237
 const SEX = choice('sex', 'Sex', 'f', [['f', 'Female'], ['m', 'Male']])
@@ -479,7 +480,7 @@ const doseSpec: Spec = {
         end: 24,
         events: Array.from({ length: per }, (_, k) => ({ at: k * gap, label: `Dose ${k + 1}`, detail: `${dec(dose, 1)} mg, ${dec(ml, 2)} mL` })),
         formatAt: (h) => `Hour ${dec(h, 0)}`,
-        summary: `${per} doses of ${dec(dose, 1)} mg (${dec(ml, 2)} mL), ${dec(gap, 0)} hours apart: ${dec(dose * per, 0)} mg in 24 hours.`,
+        summary: `${countOf(per, 'dose', 'doses')} of ${dec(dose, 1)} mg (${dec(ml, 2)} mL), ${dec(gap, 0)} hours apart: ${dec(dose * per, 0)} mg in 24 hours.`,
       },
     }
   },

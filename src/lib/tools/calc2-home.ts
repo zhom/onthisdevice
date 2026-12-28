@@ -26,7 +26,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'How much waste should I add?',
-        a: 'About 10 % for a simple gable roof and 15 % for a hip roof or a roof with valleys and dormers. Starter strips and ridge caps are extra.',
+        a: 'About 10% for a simple gable roof and 15% for a hip roof or a roof with valleys and dormers. Starter strips and ridge caps are extra.',
       },
     ],
     related: ['square-footage-calculator', 'concrete-calculator', 'stair-calculator', 'solar-panel-calculator', 'area-converter', 'angle-converter'],
@@ -37,7 +37,7 @@ export const tools: Tool[] = [
     title: 'Gravel Calculator',
     h1: 'Gravel calculator',
     description:
-      'Gravel calculator: cubic yards, cubic metres and tons of gravel, sand or stone for a rectangular or round area at any depth, with typical densities.',
+      'Gravel calculator: cubic yards, cubic meters and tons of gravel, sand or stone for a rectangular or round area at any depth, with typical densities.',
     keywords: ['how much gravel do i need', 'gravel tons', 'crushed stone calculator', 'cubic yards of gravel', 'driveway gravel', 'sand calculator'],
     category: 'home',
     icon: 'Mountain',
@@ -52,7 +52,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Should I order extra?',
-        a: 'Yes. Gravel settles and compacts, and the ground is never perfectly level. Order about 10 % more than the calculated volume, and more for a compacted base.',
+        a: 'Yes. Gravel settles and compacts, and the ground is never level. Order about 10% more than the calculated volume, and more for a compacted base.',
       },
     ],
     related: ['mulch-calculator', 'concrete-calculator', 'square-footage-calculator', 'volume-converter', 'weight-converter'],
@@ -63,7 +63,7 @@ export const tools: Tool[] = [
     title: 'Mulch Calculator',
     h1: 'Mulch calculator',
     description:
-      'Mulch calculator: cubic yards and the number of 2 or 3 cubic foot bags (or 40 and 50 litre bags) to cover a garden bed at the depth you choose.',
+      'Mulch calculator: cubic yards and the number of 2 or 3 cubic foot bags (or 40 and 50 liter bags) to cover a garden bed at the depth you choose.',
     keywords: ['how much mulch do i need', 'bags of mulch', 'cubic yards of mulch', 'mulch coverage', 'bark chips calculator', 'garden bed'],
     category: 'home',
     icon: 'Sprout',
@@ -164,8 +164,8 @@ export const tools: Tool[] = [
         a: 'On the rating plate or the charger label. For a device that cycles, such as a fridge, the label gives the maximum; a plug-in power meter gives the true average over a day.',
       },
       {
-        q: 'What is the spinning disc?',
-        a: 'An electromechanical meter. Its disc turns once for every 7.2 watt-hours (Kh 7.2 on many US meters), so it turns faster as the load grows. The drawing spins at the true rate for the total load you entered.',
+        q: 'What is the spinning disk?',
+        a: 'An electromechanical meter. Its disk turns once for every 7.2 watt-hours (Kh 7.2 on many US meters), so it turns faster as the load grows. The drawing spins at the true rate for the total load you entered.',
       },
     ],
     related: ['btu-calculator', 'solar-panel-calculator', 'power-converter', 'energy-converter', 'fuel-cost-calculator'],
@@ -217,7 +217,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is a double roll?',
-        a: 'In the US, wallpaper is priced by the single roll but sold in double rolls, about 27 inches by 33 feet. A European roll is 0.53 by 10.05 metres.',
+        a: 'In the US, wallpaper is priced by the single roll but sold in double rolls, about 27 inches by 33 feet. A European roll is 0.53 by 10.05 meters.',
       },
       {
         q: 'Are windows deducted?',
@@ -232,7 +232,7 @@ export const tools: Tool[] = [
     title: 'Board Foot Calculator',
     h1: 'Board foot calculator',
     description:
-      'Board foot calculator: board feet of lumber from thickness, width and length for several boards, with the total price and the volume in cubic metres.',
+      'Board foot calculator: board feet of lumber from thickness, width and length for several boards, with the total price and the volume in cubic meters.',
     keywords: ['board feet', 'lumber calculator', 'hardwood board feet', 'bf calculator', 'lumber volume', 'timber calculator'],
     category: 'home',
     icon: 'Ruler',
@@ -265,15 +265,15 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'What are peak sun hours?',
-        a: 'The day’s sunlight expressed as hours at 1,000 W/m². A place with 5 peak sun hours gets 5 kWh of sunlight on each square metre of panel per day. Most of the US has 3.5 to 6.',
+        a: 'The day’s sunlight expressed as hours at 1,000 W/m². A place with 5 peak sun hours gets 5 kWh of sunlight on each square meter of panel per day. Most of the US has 3.5 to 6.',
       },
       {
         q: 'Why multiply by 0.8?',
-        a: 'Panels rarely make their rated power. Heat, dust, wiring, the inverter and shading take about 15 to 25 % of it, so 0.75 to 0.85 is a common derate factor.',
+        a: 'Panels rarely make their rated power. Heat, dust, wiring, the inverter and shading take about 15 to 25% of it, so 0.75 to 0.85 is a common derate factor.',
       },
       {
         q: 'How much roof does a panel need?',
-        a: 'A 400 W panel is about 1.7 by 1.1 metres, close to 2 square metres or 21 square feet. Leave space for access paths and the setbacks your local code asks for.',
+        a: 'A 400 W panel is about 1.7 by 1.1 meters, close to 2 square meters or 21 square feet. Leave space for access paths and the setbacks your local code asks for.',
       },
     ],
     related: ['electricity-cost-calculator', 'roofing-calculator', 'btu-calculator', 'power-converter', 'energy-converter'],

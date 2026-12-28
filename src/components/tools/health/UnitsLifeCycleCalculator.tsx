@@ -609,7 +609,7 @@ function CycleCalculator({ mode, today }: Props & { today: Date }) {
       ) : null}
 
       {months.length > 0 && mode !== 'conception' ? (
-        <ToolPanel title="Calendar" description="Printable. Period in solid grey, fertile window outlined, ovulation solid black, premenstrual week with a dashed outline.">
+        <ToolPanel title="Calendar" description="Printable. Period in solid gray, fertile window outlined, ovulation solid black, premenstrual week with a dashed outline.">
           <div className="flex flex-wrap gap-3 text-xs">
             {(Object.keys(MARKER_LABEL) as Marker[]).map((m) => (
               <span key={m} className="inline-flex items-center gap-1.5">

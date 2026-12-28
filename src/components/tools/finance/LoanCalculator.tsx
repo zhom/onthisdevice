@@ -131,7 +131,7 @@ export default function LoanCalculator() {
       <div className="grid gap-6 lg:grid-cols-2">
         <ToolPanel
           title="Loan details"
-          description="For personal, student and business loans, and any loan repaid in equal monthly instalments."
+          description="For personal, student and business loans, and any loan repaid in equal monthly installments."
         >
           <div className="space-y-5">
             <FieldGroup columns={2}>
@@ -320,7 +320,7 @@ export default function LoanCalculator() {
       />
 
       <ToolPanel
-        title="Amortisation schedule"
+        title="Amortization schedule"
         description="Download the full schedule as CSV to drop straight into a spreadsheet."
       >
         <AmortizationSection
@@ -336,7 +336,7 @@ export default function LoanCalculator() {
           'A fixed rate for the whole term with interest compounded monthly and equal monthly payments.',
           'Interest accrues on the outstanding balance at the start of each month; the payment is applied at the end of it.',
           'Fees are treated as paid up front rather than added to the balance, so they do not accrue interest.',
-          'Late fees, payment holidays, insurance products and variable-rate resets are not modelled.',
+          'Late fees, payment holidays, insurance products and variable-rate resets are not modeled.',
         ]}
       />
     </div>

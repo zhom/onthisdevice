@@ -43,14 +43,14 @@ type PriceUnit = 'usgal' | 'impgal' | 'litre'
 const ECONOMY_LABEL: Record<EconomyUnit, string> = {
   'mpg-us': 'miles per US gallon',
   'mpg-uk': 'miles per imperial gallon',
-  l100: 'litres per 100 km',
-  kml: 'kilometres per litre',
+  l100: 'liters per 100 km',
+  kml: 'kilometers per liter',
 }
 
 const PRICE_LABEL: Record<PriceUnit, string> = {
   usgal: 'per US gallon',
   impgal: 'per imperial gallon',
-  litre: 'per litre',
+  litre: 'per liter',
 }
 
 /** Convert any economy figure to litres per 100 km, the common denominator. */
@@ -198,7 +198,7 @@ export default function FuelCostCalculator() {
               onChange={setDistanceUnit}
               options={[
                 { value: 'mi', label: 'Miles' },
-                { value: 'km', label: 'Kilometres' },
+                { value: 'km', label: 'Kilometers' },
               ]}
             />
           </div>
@@ -262,7 +262,7 @@ export default function FuelCostCalculator() {
               <SelectContent>
                 <SelectItem value="usgal">Per US gallon</SelectItem>
                 <SelectItem value="impgal">Per imperial gallon</SelectItem>
-                <SelectItem value="litre">Per litre</SelectItem>
+                <SelectItem value="litre">Per liter</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -309,7 +309,7 @@ export default function FuelCostCalculator() {
               <ResultStat
                 label={roundTrip ? 'Round-trip fuel cost' : 'Trip fuel cost'}
                 value={money(result.costTotal, currency)}
-                hint={`${formatNumber(result.litresTotal, 2)} litres of fuel`}
+                hint={`${formatNumber(result.litresTotal, 2)} liters of fuel`}
                 emphasis
               />
               <ResultStat
@@ -335,7 +335,7 @@ export default function FuelCostCalculator() {
                   label: 'Fuel needed',
                   value: `${formatNumber(result.litresTotal, 2)} L · ${formatNumber(result.litresTotal / LITRES_PER_US_GAL, 2)} US gal · ${formatNumber(result.litresTotal / LITRES_PER_IMP_GAL, 2)} imp gal`,
                 },
-                { label: 'Price per litre', value: money(result.perLitre, currency) },
+                { label: 'Price per liter', value: money(result.perLitre, currency) },
                 ...(roundTrip ? [{ label: 'One-way cost', value: money(result.costOneWay, currency) }] : []),
                 { label: roundTrip ? 'Round-trip cost' : 'Trip cost', value: money(result.costTotal, currency), strong: true },
               ]}
@@ -421,7 +421,7 @@ export default function FuelCostCalculator() {
               </div>
             )}
 
-            <Formula caption="Everything is converted to litres and kilometres first, then priced.">
+            <Formula caption="Everything is converted to liters and kilometers first, then priced.">
               {[
                 `distance = ${formatNumber(result.totalKm, 2)} km`,
                 `economy  = ${formatNumber(result.l100, 3)} L per 100 km`,
@@ -431,7 +431,7 @@ export default function FuelCostCalculator() {
             </Formula>
 
             <Note>
-              This is fuel only. Real trip cost also includes tyres, servicing, depreciation and tolls.
+              This is fuel only. Real trip cost also includes tires, servicing, depreciation and tolls.
               The widely used all-in figures put those at roughly the same again as fuel for an average
               car.
             </Note>

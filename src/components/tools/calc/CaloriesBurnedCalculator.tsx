@@ -112,7 +112,7 @@ export default function CaloriesBurnedCalculator() {
                 result: kcalText(net),
               },
             ]}
-            note="1 MET is 3.5 ml of oxygen per kg per minute, and 1 litre of oxygen is about 5 kcal. The formula uses kilograms; pounds are converted first."
+            note="1 MET is 3.5 ml of oxygen per kg per minute, and 1 liter of oxygen is about 5 kcal. The formula uses kilograms; pounds are converted first."
           />
           <Assumptions
             title="Limits"

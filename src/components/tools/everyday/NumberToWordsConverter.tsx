@@ -238,9 +238,9 @@ export default function NumberToWordsConverter() {
               </ToolPanel>
 
               <ToolPanel
-                title="Cheque / currency wording"
-                description="The line you write on the “amount in words” row of a cheque."
-                footer={<CopyButton value={applyCase(forward.currencyText)} label="Copy for a cheque" />}
+                title="Check / currency wording"
+                description="The line you write on the “amount in words” row of a check."
+                footer={<CopyButton value={applyCase(forward.currencyText)} label="Copy for a check" />}
               >
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">

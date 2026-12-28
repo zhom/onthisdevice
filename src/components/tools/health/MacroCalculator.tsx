@@ -194,7 +194,7 @@ export default function MacroCalculator() {
         `Protein: ${Math.round(grams.protein)} g  (${Math.round(cals.protein)} kcal)`,
         `Carbs:   ${Math.round(grams.carb)} g  (${Math.round(cals.carb)} kcal)`,
         `Fat:     ${Math.round(grams.fat)} g  (${Math.round(cals.fat)} kcal)`,
-        `Fibre target: ${Math.round(fibre)} g`,
+        `Fiber target: ${Math.round(fibre)} g`,
         '',
         `Per meal across ${meals} meals: ${Math.round(grams.protein / meals)} g P / ${Math.round(grams.carb / meals)} g C / ${Math.round(grams.fat / meals)} g F`,
         '',
@@ -435,7 +435,7 @@ export default function MacroCalculator() {
                     }
                   />
                   <ResultStat
-                    label="Fibre target"
+                    label="Fiber target"
                     value={`${Math.round(fibre)} g`}
                     hint="14 g per 1,000 kcal (US Dietary Guidelines)"
                   />

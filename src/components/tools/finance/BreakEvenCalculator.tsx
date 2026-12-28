@@ -376,7 +376,7 @@ export default function BreakEvenCalculator() {
           'Fixed costs are taken as fixed across the whole volume range shown. In practice they step up when you add a shift, a machine or a warehouse.',
           'The variable cost per unit is constant. Bulk discounts on materials lower it as volume rises, which pulls the real break-even point down.',
           'Everything produced is sold, with no inventory build-up and no discounting.',
-          'Revenue is recognised at the point of sale, ignoring payment terms and bad debt.',
+          'Revenue is recognized at the point of sale, ignoring payment terms and bad debt.',
         ]}
       />
     </div>

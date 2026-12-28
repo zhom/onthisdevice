@@ -702,8 +702,8 @@ export default function CalcMoneyDebtPayoff() {
       <CmAssumptions
         items={[
           'Interest is charged once a month on the balance carried into the month, then payments are applied. Cards that use a daily periodic rate will differ slightly.',
-          'Minimum payments are held constant at the figure you enter. Real card minimums fall as the balance falls, which makes the do-nothing case worse than modelled here. In both cases, the extra payment is what clears the debt.',
-          'No new borrowing, no fees, no promotional-rate expiry and no rate changes are modelled.',
+          'Minimum payments are held constant at the figure you enter. Real card minimums fall as the balance falls, which makes the do-nothing case worse than modeled here. In both cases, the extra payment is what clears the debt.',
+          'No new borrowing, no fees, no promotional-rate expiry and no rate changes are modeled.',
           'The payoff order is fixed from today’s balances and APRs; a debt is only ever paid its minimum until it becomes the target.',
           'Everything you type stays in this browser tab. Turning on the save switch writes the list to this device’s local storage only, and the delete button removes it immediately.',
         ]}

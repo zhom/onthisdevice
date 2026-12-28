@@ -233,7 +233,7 @@ export const tools: Tool[] = [
     title: 'Ideal Weight Calculator',
     h1: 'Ideal weight calculator: Devine, Robinson, Miller and Hamwi',
     description:
-      'Compare four clinical ideal body weight formulas against the healthy BMI range for your height, in kilograms or pounds, with the maths shown.',
+      'Compare four clinical ideal body weight formulas against the healthy BMI range for your height, in kilograms or pounds, with the math shown.',
     keywords: [
       'ideal body weight',
       'devine formula',
@@ -270,7 +270,7 @@ export const tools: Tool[] = [
     title: 'Water Intake Calculator',
     h1: 'Water intake calculator: how much water should you drink a day?',
     description:
-      'Water intake calculator: estimate how much water to drink a day from body weight, exercise time and climate, in litres, cups or fluid ounces.',
+      'Water intake calculator: estimate how much water to drink a day from body weight, exercise time and climate, in liters, cups or fluid ounces.',
     keywords: [
       'how much water should i drink',
       'daily water intake',
@@ -291,11 +291,11 @@ export const tools: Tool[] = [
       },
       {
         q: 'How do I tell if I am drinking enough?',
-        a: 'Pale straw-coloured urine and no strong thirst are the practical signs. Dark yellow urine, headaches or dizziness after exercise point the other way. Weighing yourself before and after a long session shows exactly how much you lost.',
+        a: 'Pale straw-colored urine and no strong thirst are the practical signs. Dark yellow urine, headaches or dizziness after exercise point the other way. Weighing yourself before and after a long session shows exactly how much you lost.',
       },
       {
         q: 'Can you drink too much water?',
-        a: 'Yes, though it is rare. Drinking litres per hour well beyond sweat losses can dilute blood sodium (hyponatraemia), which is dangerous. Endurance athletes should drink to thirst and include electrolytes on long efforts.',
+        a: 'Yes, though it is rare. Drinking liters per hour well beyond sweat losses can dilute blood sodium (hyponatraemia), which is dangerous. Endurance athletes should drink to thirst and include electrolytes on long efforts.',
       },
     ],
     related: ['calorie-calculator', 'tdee-calculator', 'pace-calculator', 'bmi-calculator'],
@@ -384,7 +384,7 @@ export const tools: Tool[] = [
     title: 'Pace Calculator',
     h1: 'Running pace calculator: pace, time and distance',
     description:
-      'Convert running pace, speed, time and distance for 5K, 10K, half and full marathon, with a kilometre or mile split table you can copy.',
+      'Convert running pace, speed, time and distance for 5K, 10K, half and full marathon, with a kilometer or mile split table you can copy.',
     keywords: [
       'running pace calculator',
       'marathon pace chart',
@@ -398,11 +398,11 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'How do I convert min/km to min/mile?',
-        a: 'Multiply the pace in minutes per kilometre by 1.609344. A 5:00/km pace is 8:03/mile; a 6:00/km pace is 9:39/mile. The calculator shows both together.',
+        a: 'Multiply the pace in minutes per kilometer by 1.609344. A 5:00/km pace is 8:03/mile; a 6:00/km pace is 9:39/mile. The calculator shows both together.',
       },
       {
         q: 'What pace do I need for a sub-4-hour marathon?',
-        a: '5:41 per kilometre, or 9:09 per mile, held for the full 42.195 km. Sub-3 needs 4:16/km (6:52/mile) and a sub-2-hour half needs 5:41/km, the same pace as a four-hour marathon.',
+        a: '5:41 per kilometer, or 9:09 per mile, held for the full 42.195 km. Sub-3 needs 4:16/km (6:52/mile) and a sub-2-hour half needs 5:41/km, the same pace as a four-hour marathon.',
       },
       {
         q: 'How does the race-time prediction work?',
@@ -410,7 +410,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'What is a negative split?',
-        a: 'Running the second half of a race faster than the first. It is how most road records are set, and the split table here lets you plan one by aiming a few seconds per kilometre slower than target early on.',
+        a: 'Running the second half of a race faster than the first. It is how most road records are set, and the split table here lets you plan one by aiming a few seconds per kilometer slower than target early on.',
       },
     ],
     related: ['one-rep-max-calculator', 'water-intake-calculator', 'calorie-calculator', 'tdee-calculator'],

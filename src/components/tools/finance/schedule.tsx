@@ -110,7 +110,7 @@ export function AmortizationSection({
             columns={monthlyColumns}
             rows={rows}
             pageSize={12}
-            ariaLabel="Monthly amortisation schedule"
+            ariaLabel="Monthly amortization schedule"
             emptyMessage="Enter a loan amount to build the schedule."
           />
         </TabsContent>
@@ -119,7 +119,7 @@ export function AmortizationSection({
             columns={yearColumns}
             rows={yearRows}
             pageSize={15}
-            ariaLabel="Yearly amortisation summary"
+            ariaLabel="Yearly amortization summary"
             emptyMessage="Enter a loan amount to build the schedule."
           />
         </TabsContent>
