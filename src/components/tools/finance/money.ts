@@ -1,4 +1,5 @@
 import Decimal from 'decimal.js'
+import { countOf } from '@/lib/i18n/count'
 
 /* Plenty of headroom for 600-period schedules and compounded growth. */
 Decimal.set({ precision: 40, toExpNeg: -30, toExpPos: 40 })
@@ -123,8 +124,8 @@ export function formatMonths(totalMonths: number): string {
   const years = Math.floor(whole / 12)
   const months = whole % 12
   const parts: string[] = []
-  if (years > 0) parts.push(`${years} ${years === 1 ? 'year' : 'years'}`)
-  if (months > 0) parts.push(`${months} ${months === 1 ? 'month' : 'months'}`)
+  if (years > 0) parts.push(countOf(years, 'year', 'years'))
+  if (months > 0) parts.push(countOf(months, 'month', 'months'))
   return parts.length ? parts.join(' ') : '0 months'
 }
 

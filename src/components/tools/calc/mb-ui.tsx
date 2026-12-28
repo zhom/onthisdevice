@@ -11,6 +11,7 @@ import { CurrencySelect, useMoney } from '@/components/tools/finance/common'
 import { useLocalStorage } from '@/components/tools/finance/hooks'
 import { LOCALE } from '@/components/tools/finance/format'
 import { cn } from '@/lib/utils'
+import { countOf } from '@/lib/i18n/count'
 
 export { Field, SelectField, FieldGroup, Formula, Assumptions } from '@/components/tools/finance/common'
 export type { FormulaItem } from '@/components/tools/finance/common'
@@ -49,8 +50,8 @@ export function yearsMonths(months: number): string {
   const y = Math.floor(m / 12)
   const r = m % 12
   const parts: string[] = []
-  if (y) parts.push(`${y} ${y === 1 ? 'year' : 'years'}`)
-  if (r || !y) parts.push(`${r} ${r === 1 ? 'month' : 'months'}`)
+  if (y) parts.push(countOf(y, 'year', 'years'))
+  if (r || !y) parts.push(countOf(r, 'month', 'months'))
   return parts.join(' ')
 }
 

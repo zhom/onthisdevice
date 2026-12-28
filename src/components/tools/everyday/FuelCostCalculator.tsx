@@ -31,6 +31,7 @@ import {
   summaryLines,
   useCurrency,
 } from './common'
+import { countOf } from '@/lib/i18n/count'
 
 const KM_PER_MILE = 1.609344
 const LITRES_PER_US_GAL = 3.785411784
@@ -315,7 +316,7 @@ export default function FuelCostCalculator() {
               <ResultStat
                 label="Each person pays"
                 value={money(result.perPerson, currency)}
-                hint={`Split ${result.headcount} way${result.headcount === 1 ? '' : 's'}`}
+                hint={`Split ${countOf(result.headcount, 'way', 'ways')}`}
               />
               <ResultStat
                 label={`Cost per 100 ${distanceWord}`}

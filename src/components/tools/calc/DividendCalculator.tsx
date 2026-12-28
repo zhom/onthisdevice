@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { LineChart, StackedBars, compact } from '@/components/viz'
 import { dividends } from './money-math'
 import { Assumptions, CalcGrid, Choice, Field, Formula, Headline, ResultPanel, Stats, numUpTo, pct, toPositive, useCurrency } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 type YesNo = 'yes' | 'no'
 
@@ -77,7 +78,7 @@ export default function DividendCalculator() {
             items={[
               { label: 'Per month', value: money.exact(last.income / 12) },
               { label: 'Total dividends received', value: money.round(last.totalIncome), hint: x.reinvest ? 'all reinvested' : 'paid out as cash' },
-              { label: 'Value of the holding', value: money.round(last.value), hint: `after ${x.years} years` },
+              { label: 'Value of the holding', value: money.round(last.value), hint: `after ${countOf(x.years, 'year', 'years')}` },
             ]}
           />
           <StackedBars
@@ -103,7 +104,7 @@ export default function DividendCalculator() {
               xLabel="Year"
               formatY={(v) => compact(v)}
               formatValue={money.round}
-              summary={`After ${x.years} years the holding is worth ${money.round(last.value)}, against ${money.round(last.invested)} put in.${x.reinvest ? '' : ` The ${money.round(last.totalIncome)} of dividends paid out as cash is not in this value.`}`}
+              summary={`After ${countOf(x.years, 'year', 'years')} the holding is worth ${money.round(last.value)}, against ${money.round(last.invested)} put in.${x.reinvest ? '' : ` The ${money.round(last.totalIncome)} of dividends paid out as cash is not in this value.`}`}
               table
             />
           </ResultPanel>

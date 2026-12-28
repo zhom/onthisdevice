@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { StackedBars } from '@/components/viz'
 import { amortize, byYear } from './money-math'
 import { Assumptions, CalcGrid, Field, Formula, Headline, Note, ResultPanel, Stats, num, toPositive, useCurrency, yearsMonths } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 export default function StudentLoanCalculator() {
   const { money, select } = useCurrency()
@@ -81,7 +82,7 @@ export default function StudentLoanCalculator() {
               {
                 label: 'Total interest',
                 general: 'I = sum of each month’s balance × i',
-                steps: [hasExtra ? `with ${money.exact(toPositive(extra))} extra each month, ${c.fast.months} payments` : `${c.n} payments of ${money.exact(pay)} − ${money.exact(c.P)} (last payment adjusted for rounding)`],
+                steps: [hasExtra ? `with ${money.exact(toPositive(extra))} extra each month, ${countOf(c.fast.months, 'payment', 'payments')}` : `${countOf(c.n, 'payment', 'payments')} of ${money.exact(pay)} − ${money.exact(c.P)} (last payment adjusted for rounding)`],
                 result: money.exact(c.fast.totalInterest),
               },
             ]}

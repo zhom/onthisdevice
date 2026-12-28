@@ -22,6 +22,7 @@ import {
   toDayNumber,
   weekdayOfDayNumber,
 } from './workdays'
+import { countOf } from '@/lib/i18n/count'
 
 const NO_HOLIDAYS = new Set<string>()
 const RULES = { weekend: DEFAULT_WEEKEND, holidays: NO_HOLIDAYS }
@@ -92,8 +93,8 @@ export default function DateCalculator() {
         calendarDays: endNum - startNum,
         steps: [
           `Start: ${format(start, 'EEEE, d MMMM yyyy')}`,
-          `${direction === 'add' ? 'Skip forward' : 'Skip back'} ${Math.abs(n)} working day${Math.abs(n) === 1 ? '' : 's'}, ignoring Saturdays and Sundays`,
-          `Result: ${format(endDate, 'EEEE, d MMMM yyyy')} (${Math.abs(endNum - startNum)} calendar day${Math.abs(endNum - startNum) === 1 ? '' : 's'} away)`,
+          `${direction === 'add' ? 'Skip forward' : 'Skip back'} ${countOf(Math.abs(n), 'working day', 'working days')}, ignoring Saturdays and Sundays`,
+          `Result: ${format(endDate, 'EEEE, d MMMM yyyy')} (${countOf(Math.abs(endNum - startNum), 'calendar day', 'calendar days')} away)`,
         ],
         weekendsSkipped: span.weekendDays,
         startNum,
@@ -111,19 +112,19 @@ export default function DateCalculator() {
     let cursor = start
     if (y !== 0) {
       cursor = addYears(cursor, sign * y)
-      steps.push(`${sign * y >= 0 ? '+' : '−'}${Math.abs(y)} year${Math.abs(y) === 1 ? '' : 's'} → ${format(cursor, 'd MMM yyyy')}`)
+      steps.push(`${sign * y >= 0 ? '+' : '−'}${countOf(Math.abs(y), 'year', 'years')} → ${format(cursor, 'd MMM yyyy')}`)
     }
     if (mo !== 0) {
       cursor = addMonths(cursor, sign * mo)
-      steps.push(`${sign * mo >= 0 ? '+' : '−'}${Math.abs(mo)} month${Math.abs(mo) === 1 ? '' : 's'} → ${format(cursor, 'd MMM yyyy')}`)
+      steps.push(`${sign * mo >= 0 ? '+' : '−'}${countOf(Math.abs(mo), 'month', 'months')} → ${format(cursor, 'd MMM yyyy')}`)
     }
     if (w !== 0) {
       cursor = addWeeks(cursor, sign * w)
-      steps.push(`${sign * w >= 0 ? '+' : '−'}${Math.abs(w)} week${Math.abs(w) === 1 ? '' : 's'} → ${format(cursor, 'd MMM yyyy')}`)
+      steps.push(`${sign * w >= 0 ? '+' : '−'}${countOf(Math.abs(w), 'week', 'weeks')} → ${format(cursor, 'd MMM yyyy')}`)
     }
     if (d !== 0) {
       cursor = addDays(cursor, sign * d)
-      steps.push(`${sign * d >= 0 ? '+' : '−'}${Math.abs(d)} day${Math.abs(d) === 1 ? '' : 's'} → ${format(cursor, 'd MMM yyyy')}`)
+      steps.push(`${sign * d >= 0 ? '+' : '−'}${countOf(Math.abs(d), 'day', 'days')} → ${format(cursor, 'd MMM yyyy')}`)
     }
 
     const endNum = toDayNumber({
@@ -261,7 +262,7 @@ export default function DateCalculator() {
               {format(result.endDate, 'yyyy-MM-dd')} ·{' '}
               {Math.abs(result.calendarDays) === 0
                 ? 'the same day'
-                : `${formatNumber(Math.abs(result.calendarDays), 0)} calendar day${Math.abs(result.calendarDays) === 1 ? '' : 's'} ${result.calendarDays >= 0 ? 'later' : 'earlier'}`}
+                : `${countOf(Math.abs(result.calendarDays), 'calendar day', 'calendar days')} ${result.calendarDays >= 0 ? 'later' : 'earlier'}`}
             </p>
             <div className="mt-4">
               <CopyButton value={summary} label="Copy result" />

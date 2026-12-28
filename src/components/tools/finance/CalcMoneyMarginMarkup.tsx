@@ -23,6 +23,7 @@ import {
   useMoney,
 } from './calc-money-ui'
 import type { CmColumn } from './calc-money-ui'
+import { countOf } from '@/lib/i18n/count'
 
 export type MarginVariant = 'both' | 'margin' | 'markup'
 
@@ -537,7 +538,7 @@ export default function CalcMoneyMarginMarkup({ variant = 'both' }: { variant?: 
           />
           <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
             {bulk.length > 0
-              ? `${bulk.length} row${bulk.length === 1 ? '' : 's'} priced.`
+              ? `${countOf(bulk.length, 'row', 'rows')} priced.`
               : 'Nothing pasted yet.'}
           </p>
         </div>

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { cn, nextFrame } from '@/lib/utils'
 import { formatNumber } from '@/components/tools/finance/format'
 import { EmptyState, Note, NumField, ScrollTable, StatGrid, num, randomInts, summaryLines } from './common'
+import { countOf } from '@/lib/i18n/count'
 
 const MAX_BATCH = 10000
 const MAX_STORED = 100000
@@ -209,7 +210,7 @@ export default function CoinFlip() {
           <p role="status" aria-live="polite" className="text-sm font-medium text-foreground">
             {face === null
               ? 'No flips yet.'
-              : `Latest flip: ${face}. ${formatNumber(count, 0)} flip${count === 1 ? '' : 's'} so far.`}
+              : `Latest flip: ${face}. ${countOf(count, 'flip', 'flips')} so far.`}
           </p>
         </div>
 
@@ -264,7 +265,7 @@ export default function CoinFlip() {
             </div>
 
             <Note>
-              Heads is {formatNumber(deviation, 0)} flip{deviation === 1 ? '' : 's'} away from an exact
+              Heads is {countOf(deviation, 'flip', 'flips')} away from an exact
               half. For a fair coin the typical gap grows like the square root of the number of flips
               (about {formatNumber(Math.sqrt(count) / 2, 1)} at {formatNumber(count, 0)} flips), so a
               gap of a few dozen in ten thousand throws is normal.

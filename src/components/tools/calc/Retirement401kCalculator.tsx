@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AreaChart, compact } from '@/components/viz'
 import { k401, monthlyFromAnnualEffective } from './money-math'
 import { Assumptions, CalcGrid, Field, Formula, Headline, Note, ResultPanel, Stats, num, numUpTo, pct, toPositive, useCurrency } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 export default function Retirement401kCalculator() {
   const { money, select } = useCurrency()
@@ -90,7 +91,7 @@ export default function Retirement401kCalculator() {
             label="Balance at retirement"
             value={last.balance}
             format={money.round}
-            hint={`At age ${x.retireAge}, after ${c.years} ${c.years === 1 ? 'year' : 'years'} of contributions.`}
+            hint={`At age ${x.retireAge}, after ${countOf(c.years, 'year', 'years')} of contributions.`}
           />
           <Stats
             items={[

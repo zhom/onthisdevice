@@ -4,6 +4,7 @@ import { COMPOUND_FREQUENCIES, periodsPerYear } from '@/components/tools/finance
 import type { CompoundFrequency } from '@/components/tools/finance/money'
 import { presentValue, ratePerPayment } from './money-math'
 import { Assumptions, CalcGrid, Choice, Field, FieldGroup, Formula, Headline, ResultPanel, SelectField, Stats, num, numUpTo, toPositive, useCurrency } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 type Timing = 'end' | 'start'
 
@@ -78,7 +79,7 @@ export default function PresentValueCalculator() {
             format={money.exact}
             hint={
               c.P > 0
-                ? `${money.exact(c.F)} in ${tYears} years plus ${c.n} payments of ${money.exact(c.P)} is worth ${money.exact(c.total)} today at ${numUpTo(c.r, 3)}% a year.`
+                ? `${money.exact(c.F)} in ${tYears} years plus ${countOf(c.n, 'payment', 'payments')} of ${money.exact(c.P)} is worth ${money.exact(c.total)} today at ${numUpTo(c.r, 3)}% a year.`
                 : `${money.exact(c.F)} in ${tYears} years is worth ${money.exact(c.total)} today at ${numUpTo(c.r, 3)}% a year.`
             }
           />
@@ -121,7 +122,7 @@ export default function PresentValueCalculator() {
                   c.m === c.per
                     ? `i = ${numUpTo(c.r, 4)}% ÷ ${c.m}`
                     : `i = (1 + ${numUpTo(c.r, 4)}% ÷ ${c.m})^(${c.m} ÷ ${c.per}) − 1`,
-                  `n = ${numUpTo(c.n / c.per, 4)} years × ${c.per} = ${c.n} periods`,
+                  `n = ${numUpTo(c.n / c.per, 4)} years × ${c.per} = ${countOf(c.n, 'period', 'periods')}`,
                 ],
                 result: iTxt,
               },

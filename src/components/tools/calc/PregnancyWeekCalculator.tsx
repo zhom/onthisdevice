@@ -9,6 +9,7 @@ import { addDays, gestation } from './body-math'
 import { Assumptions, CalcGrid, Choice, Formula, Headline, Note, ResultPanel, Stats, num } from './mb-ui'
 import type { FormulaItem } from './mb-ui'
 import { cn } from '@/lib/utils'
+import { countOf } from '@/lib/i18n/count'
 
 type Mode = 'lmp' | 'due'
 
@@ -40,7 +41,7 @@ function weeksDays(days: number): string {
   const d = Math.round(days)
   const w = Math.floor(d / 7)
   const r = d - w * 7
-  return `${w} ${w === 1 ? 'week' : 'weeks'} ${r} ${r === 1 ? 'day' : 'days'}`
+  return `${countOf(w, 'week', 'weeks')} ${countOf(r, 'day', 'days')}`
 }
 
 /** 40 squares, one per week, in three rows: the trimesters (14, 14 and 12 weeks). */
@@ -152,7 +153,7 @@ export default function PregnancyWeekCalculator() {
           {
             label: 'Weeks pregnant today',
             general: 'days = today − start; weeks = days ÷ 7',
-            steps: [`${short(today)} − ${short(start)} = ${g.days} days`, `${g.days} ÷ 7 = ${g.weeks} weeks, remainder ${g.rem} days`],
+            steps: [`${short(today)} − ${short(start)} = ${countOf(g.days, 'day', 'days')}`, `${g.days} ÷ 7 = ${countOf(g.weeks, 'week', 'weeks')}, remainder ${countOf(g.rem, 'day', 'days')}`],
             result: weeksDays(g.days),
           },
           {

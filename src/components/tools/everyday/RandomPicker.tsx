@@ -22,6 +22,7 @@ import {
   shuffled,
   summaryLines,
 } from './common'
+import { countOf } from '@/lib/i18n/count'
 
 interface Entry {
   label: string
@@ -239,7 +240,7 @@ export default function RandomPicker() {
           <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
             {entries.length === 0
               ? 'No usable entries yet.'
-              : `${formatNumber(entries.length, 0)} entr${entries.length === 1 ? 'y' : 'ies'} ready${useWeights ? `, total weight ${formatNumber(totalWeight, 2)}` : ''}.`}
+              : `${countOf(entries.length, 'entry', 'entries')} ready${useWeights ? `, total weight ${formatNumber(totalWeight, 2)}` : ''}.`}
           </p>
         </div>
 
@@ -352,7 +353,7 @@ export default function RandomPicker() {
             </ul>
             <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
               {revealed >= winners.length
-                ? `Drawn ${winners.length} winner${winners.length === 1 ? '' : 's'} from ${entries.length} entries.`
+                ? `Drawn ${countOf(winners.length, 'winner', 'winners')} from ${entries.length} entries.`
                 : 'Drawing…'}
             </p>
             <StatGrid cols={3}>

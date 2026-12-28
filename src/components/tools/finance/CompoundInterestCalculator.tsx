@@ -33,6 +33,7 @@ import {
   toPositive,
 } from './money'
 import type { CompoundFrequency, GrowthYear } from './money'
+import { countOf } from '@/lib/i18n/count'
 
 const CONTRIBUTION_FREQUENCIES: CompoundFrequency[] = [
   'annually',
@@ -200,7 +201,7 @@ export default function CompoundInterestCalculator() {
           <ToolPanel title="Projection">
             <div className="space-y-5">
               <ResultStat
-                label={`Balance after ${calc.yearsN} ${calc.yearsN === 1 ? 'year' : 'years'}`}
+                label={`Balance after ${countOf(calc.yearsN, 'year', 'years')}`}
                 value={money.exact(calc.growth.futureValue)}
                 hint={`${formatNumber(calc.growthMultiple, 2)}× what you put in`}
                 emphasis

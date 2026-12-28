@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { LineChart, compact } from '@/components/viz'
 import { refinance } from './money-math'
 import { Assumptions, CalcGrid, Choice, Field, Formula, Headline, ResultPanel, Stats, num, toPositive, useCurrency, yearsMonths } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 export default function RefinanceCalculator() {
   const { money, select } = useCurrency()
@@ -72,13 +73,13 @@ export default function RefinanceCalculator() {
                 ? 'The new payment is not lower, so the closing costs are never paid back by the payment.'
                 : be === 0
                   ? 'The closing costs are in the new loan, so you save from the first payment.'
-                  : `The closing costs are paid back after ${be} months (${yearsMonths(be ?? 0)}).`
+                  : `The closing costs are paid back after ${countOf(be, 'month', 'months')} (${yearsMonths(be ?? 0)}).`
             }
           />
           <Stats
             items={[
               { label: 'New payment', value: money.exact(r.newPayment), hint: `now ${money.exact(r.currentPayment)}` },
-              { label: 'Break-even', value: be === null ? 'Never' : `${be} months` },
+              { label: 'Break-even', value: be === null ? 'Never' : countOf(be, 'month', 'months') },
               { label: lifetimeWord, value: money.round(Math.abs(r.lifetimeSaving)) },
             ]}
           />
@@ -120,7 +121,7 @@ export default function RefinanceCalculator() {
                 label: 'Break-even',
                 general: 'months = closing costs ÷ monthly saving',
                 steps: roll === 'loan' ? ['The closing costs are in the loan, so there is nothing to pay back in cash.'] : [`${money.exact(cc)} ÷ ${money.exact(saving)}`],
-                result: be === null ? 'never (no monthly saving)' : `${be} months`,
+                result: be === null ? 'never (no monthly saving)' : countOf(be, 'month', 'months'),
               },
               {
                 label: 'Lifetime difference',

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { LineChart, compact } from '@/components/viz'
 import { futureValue, rothVsTaxable } from './money-math'
 import { Assumptions, CalcGrid, Field, Formula, Headline, Note, ResultPanel, Stats, numUpTo, pct, toPositive, useCurrency } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 export default function RothIraCalculator() {
   const { money, select } = useCurrency()
@@ -56,7 +57,7 @@ export default function RothIraCalculator() {
             label="Roth IRA balance at retirement"
             value={last.roth}
             format={money.round}
-            hint={`At age ${c.ra}, after ${c.n} yearly ${c.n === 1 ? 'contribution' : 'contributions'}. Qualified withdrawals are tax-free.`}
+            hint={`At age ${c.ra}, after ${countOf(c.n, 'yearly contribution', 'yearly contributions')}. Qualified withdrawals are tax-free.`}
           />
           <Stats
             items={[

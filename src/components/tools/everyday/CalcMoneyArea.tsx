@@ -35,6 +35,7 @@ import {
   parseLengthFeet,
 } from './calc-money-area'
 import type { LengthUnit, ShapeId } from './calc-money-area'
+import { countOf } from '@/lib/i18n/count'
 
 export type AreaVariant = 'area' | 'paint' | 'tile' | 'flooring' | 'concrete'
 
@@ -721,7 +722,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
           {variant === 'paint' ? (
             <ResultStat
               label="Paint to buy"
-              value={`${calc.cansNeeded} ${calc.cansNeeded === 1 ? 'gallon' : 'gallons'}`}
+              value={countOf(calc.cansNeeded, 'gallon', 'gallons')}
               hint={`${calc.gallons.toFixed(2)} gallons (${calc.litres.toFixed(
                 1,
               )} liters) for ${calc.coatCount} coats over ${formatNumber(calc.netArea, 0)} sq ft`}
@@ -732,7 +733,7 @@ export default function CalcMoneyArea({ variant = 'area' }: { variant?: AreaVari
             <ResultStat
               label="Tiles to buy"
               value={formatNumber(calc.tilesNeeded, 0)}
-              hint={`${calc.tileBoxes} ${calc.tileBoxes === 1 ? 'box' : 'boxes'} of ${
+              hint={`${countOf(calc.tileBoxes, 'box', 'boxes')} of ${
                 calc.perBox
               }, including ${calc.wastePct}% waste`}
               emphasis

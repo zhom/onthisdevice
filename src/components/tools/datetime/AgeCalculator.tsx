@@ -27,6 +27,7 @@ import {
   utcMs,
   zonedPartsToInstant,
 } from './tz'
+import { countOf } from '@/lib/i18n/count'
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
@@ -289,12 +290,12 @@ export default function AgeCalculator() {
             <ResultStat
               label="Total weeks"
               value={`${formatNumber(result.totalWeeks, 0)} weeks`}
-              hint={`plus ${result.weekRemainderDays} day${result.weekRemainderDays === 1 ? '' : 's'}`}
+              hint={`plus ${countOf(result.weekRemainderDays, 'day', 'days')}`}
             />
             <ResultStat
               label="Total months"
               value={formatNumber(result.totalMonths, 0)}
-              hint={`plus ${result.age.days} day${result.age.days === 1 ? '' : 's'}`}
+              hint={`plus ${countOf(result.age.days, 'day', 'days')}`}
             />
             <ResultStat label="Total hours" value={formatNumber(result.totalHours, 0)} />
             <ResultStat label="Total minutes" value={formatNumber(result.totalMinutes, 0)} />

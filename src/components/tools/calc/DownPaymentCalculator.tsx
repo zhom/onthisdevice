@@ -4,6 +4,7 @@ import { useToday } from '@/components/tools/finance/hooks'
 import { addMonths, formatMonthYear } from '@/components/tools/finance/money'
 import { growthPath, monthsToGoal, monthlyFromAnnualEffective } from './money-math'
 import { Assumptions, CalcGrid, Field, Formula, Headline, Note, ResultPanel, Stats, num, toPositive, useCurrency, yearsMonths } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 export default function DownPaymentCalculator() {
   const { money, select } = useCurrency()
@@ -101,7 +102,7 @@ export default function DownPaymentCalculator() {
                 label: 'Months to save',
                 general: 'smallest n with S × (1 + i)^n + m × ((1 + i)^n − 1) ÷ i ≥ C',
                 steps: [`S = ${money.exact(toPositive(saved))}, m = ${money.exact(toPositive(monthly))}, i = (1 + ${num(toPositive(ret), 2)}%)^(1/12) − 1 = ${c.i.toFixed(6)}`],
-                result: c.months === null ? 'not within 50 years' : `${c.months} months`,
+                result: c.months === null ? 'not within 50 years' : countOf(c.months, 'month', 'months'),
               },
             ]}
           />

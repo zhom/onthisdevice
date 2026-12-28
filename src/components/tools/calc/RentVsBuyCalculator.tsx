@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { LineChart, compact } from '@/components/viz'
 import { monthlyFromAnnualEffective, rentVsBuy } from './money-math'
 import { Assumptions, CalcGrid, Field, FieldGroup, Formula, Headline, ResultPanel, Stats, numUpTo, pct, toPositive, useCurrency } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 /** Years simulated to look for the break-even year beyond the stay. */
 const HORIZON = 40
@@ -113,7 +114,7 @@ export default function RentVsBuyCalculator() {
       results={
         <ResultPanel>
           <Headline
-            label={`${buyWins ? 'Buying' : 'Renting'} leaves you better off after ${years} ${years === 1 ? 'year' : 'years'}`}
+            label={`${buyWins ? 'Buying' : 'Renting'} leaves you better off after ${countOf(years, 'year', 'years')}`}
             value={Math.abs(diff)}
             format={money.round}
             hint={`If you buy: ${money.round(at.buyWealth)} after you sell the home. If you rent: ${money.round(at.rentWealth)} in investments.`}
@@ -137,7 +138,7 @@ export default function RentVsBuyCalculator() {
             markers={be && be <= shownYears ? [{ x: be, label: `Break-even, year ${be}` }] : []}
             defaultIndex={years - 1}
             zero={false}
-            summary={`Wealth at the end of each year if you sell then. After ${years} ${years === 1 ? 'year' : 'years'} ${winner} is ahead by ${money.round(Math.abs(diff))}. ${be ? `Buying is ahead from year ${be}${be > years ? ', after the years you stay' : ''}.` : `Buying does not get ahead within ${HORIZON} years.`}`}
+            summary={`Wealth at the end of each year if you sell then. After ${countOf(years, 'year', 'years')} ${winner} is ahead by ${money.round(Math.abs(diff))}. ${be ? `Buying is ahead from year ${be}${be > years ? ', after the years you stay' : ''}.` : `Buying does not get ahead within ${HORIZON} years.`}`}
             table
           />
         </ResultPanel>

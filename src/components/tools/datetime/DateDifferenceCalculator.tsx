@@ -19,6 +19,7 @@ import {
   toDayNumber,
   weekdayOfDayNumber,
 } from './workdays'
+import { countOf } from '@/lib/i18n/count'
 
 const NO_HOLIDAYS = new Set<string>()
 
@@ -262,7 +263,7 @@ export default function DateDifferenceCalculator() {
             <ResultStat
               label="Weeks"
               value={`${formatNumber(result.weeks, 0)} weeks`}
-              hint={`plus ${result.weekRemainder} day${result.weekRemainder === 1 ? '' : 's'}`}
+              hint={`plus ${countOf(result.weekRemainder, 'day', 'days')}`}
             />
             <ResultStat
               label="Business days"

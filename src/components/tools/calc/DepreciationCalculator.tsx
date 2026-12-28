@@ -3,6 +3,7 @@ import { LineChart, StackedBars, compact } from '@/components/viz'
 import { MACRS, depreciation } from './money-math'
 import type { DepMethod } from './money-math'
 import { Assumptions, CalcGrid, Field, Formula, Headline, ResultPanel, SelectField, Stats, num, toPositive, useCurrency } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 const METHODS: { value: DepMethod; label: string }[] = [
   { value: 'sl', label: 'Straight line' },
@@ -72,7 +73,7 @@ export default function DepreciationCalculator() {
       }
       results={
         <ResultPanel>
-          <Headline label="Depreciation in year 1" value={first} format={money.exact} hint={`${label}: ${money.round(total)} over ${rows.length} years.`} />
+          <Headline label="Depreciation in year 1" value={first} format={money.exact} hint={`${label}: ${money.round(total)} over ${countOf(rows.length, 'year', 'years')}.`} />
           <Stats
             items={[
               { label: 'Total depreciation', value: money.round(total) },

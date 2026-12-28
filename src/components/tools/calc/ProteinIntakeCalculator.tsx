@@ -4,6 +4,7 @@ import { KG_PER_LB, NumberField, UnitToggle, WeightField, useUnitSystem } from '
 import { PROTEIN_GOALS } from './body-math'
 import type { ProteinGoal } from './body-math'
 import { Assumptions, CalcGrid, Formula, Headline, ResultPanel, SelectField, Stats, num, numUpTo } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 const SCALE_MIN = 0.6
 const SCALE_MAX = 2.6
@@ -77,7 +78,7 @@ export default function ProteinIntakeCalculator() {
               {
                 label: 'Per meal',
                 value: ok ? grams(mid / mealCount) : '–',
-                hint: ok ? `${span(low / mealCount, high / mealCount, (n) => num(n, 0))} g over ${mealCount} ${mealCount === 1 ? 'meal' : 'meals'}` : undefined,
+                hint: ok ? `${span(low / mealCount, high / mealCount, (n) => num(n, 0))} g over ${countOf(mealCount, 'meal', 'meals')}` : undefined,
               },
               { label: 'Energy from protein', value: ok ? `${num(mid * 4, 0)} kcal` : '–', hint: '4 kcal per gram' },
             ]}

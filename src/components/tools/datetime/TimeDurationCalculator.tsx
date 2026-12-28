@@ -11,6 +11,7 @@ import { CopyButton } from '@/components/shared/CopyButton'
 import { formatNumber } from '@/components/tools/finance/format'
 import { MiniStat } from './common'
 import { pad2 } from './tz'
+import { countOf } from '@/lib/i18n/count'
 
 const CLOCK_RE = /^-?\d{1,4}:\d{1,2}(:\d{1,2})?$/
 const RANGE_RE = /^(\d{1,2}:\d{2}(?::\d{2})?)\s*(?:-|–|—|to)\s*(\d{1,2}:\d{2}(?::\d{2})?)$/i
@@ -95,10 +96,10 @@ export function formatHuman(totalSeconds: number): string {
   const m = Math.floor((abs % 3600) / 60)
   const s = abs % 60
   const parts: string[] = []
-  if (d) parts.push(`${d} day${d === 1 ? '' : 's'}`)
-  if (h) parts.push(`${h} hour${h === 1 ? '' : 's'}`)
-  if (m) parts.push(`${m} minute${m === 1 ? '' : 's'}`)
-  if (s) parts.push(`${s} second${s === 1 ? '' : 's'}`)
+  if (d) parts.push(countOf(d, 'day', 'days'))
+  if (h) parts.push(countOf(h, 'hour', 'hours'))
+  if (m) parts.push(countOf(m, 'minute', 'minutes'))
+  if (s) parts.push(countOf(s, 'second', 'seconds'))
   return sign + parts.join(', ')
 }
 
@@ -304,7 +305,7 @@ export default function TimeDurationCalculator() {
 
               {sheetInvalid.length > 0 ? (
                 <ErrorNote
-                  message={`${sheetInvalid.length} line${sheetInvalid.length === 1 ? '' : 's'} could not be read and ${sheetInvalid.length === 1 ? 'was' : 'were'} left out of the total.`}
+                  message={`${countOf(sheetInvalid.length, 'line', 'lines')} could not be read and ${sheetInvalid.length === 1 ? 'was' : 'were'} left out of the total.`}
                 />
               ) : null}
 

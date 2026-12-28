@@ -4,6 +4,7 @@ import { useToday } from '@/components/tools/finance/hooks'
 import { addMonths, formatMonthYear } from '@/components/tools/finance/money'
 import { amortize, byYear } from './money-math'
 import { CalcGrid, Field, Formula, Headline, ResultPanel, Stats, Assumptions, toPositive, useCurrency, yearsMonths, num } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 export default function MortgagePayoffCalculator() {
   const { money, select } = useCurrency()
@@ -126,7 +127,7 @@ export default function MortgagePayoffCalculator() {
                   `n = −ln(1 − ${money.exact(c.P)} × ${i.toFixed(6)} ÷ ${money.exact(pay + totalExtra)}) ÷ ln(1 + ${i.toFixed(6)})`,
                   'The schedule below also counts the yearly and one-time payments, month by month.',
                 ],
-                result: `${c.fast.months} months (${yearsMonths(c.fast.months)})`,
+                result: `${countOf(c.fast.months, 'month', 'months')} (${yearsMonths(c.fast.months)})`,
               },
               {
                 label: 'Interest saved',

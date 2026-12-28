@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Donut, Split } from '@/components/viz'
 import { lease } from './money-math'
 import { Assumptions, CalcGrid, Choice, Field, Formula, Headline, ResultPanel, Stats, num, toPositive, useCurrency } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 export default function AutoLeaseCalculator() {
   const { money, select } = useCurrency()
@@ -83,7 +84,7 @@ export default function AutoLeaseCalculator() {
             label="Monthly lease payment"
             value={l.monthly}
             format={money.exact}
-            hint={`${n} payments, plus ${money.round(upfront)} at signing.`}
+            hint={`${countOf(n, 'payment', 'payments')}, plus ${money.round(upfront)} at signing.`}
           />
           <Stats
             items={[
@@ -123,7 +124,7 @@ export default function AutoLeaseCalculator() {
                 { label: 'Residual (you return it)', value: Math.max(0, l.residual), paint: 'hatch' },
               ]}
               formatValue={money.round}
-              summary={`The adjusted price is ${money.round(l.capCost)}. You pay for the ${money.round(Math.max(0, l.capCost - l.residual))} it loses over ${n} months, plus finance fees and tax; the ${money.round(l.residual)} residual goes back with the car.`}
+              summary={`The adjusted price is ${money.round(l.capCost)}. You pay for the ${money.round(Math.max(0, l.capCost - l.residual))} it loses over ${countOf(n, 'month', 'months')}, plus finance fees and tax; the ${money.round(l.residual)} residual goes back with the car.`}
             />
           </ResultPanel>
           <Formula

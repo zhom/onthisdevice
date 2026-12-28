@@ -30,6 +30,7 @@ import {
   zonedDateInput,
   zonedTimeInput,
 } from './tz'
+import { countOf } from '@/lib/i18n/count'
 
 type Unit = 'auto' | 's' | 'ms' | 'us' | 'ns'
 
@@ -367,7 +368,7 @@ export default function UnixTimestampConverter() {
                   Download CSV
                 </Button>
                 <span className="self-center text-sm text-muted-foreground">
-                  {batchRows.length} value{batchRows.length === 1 ? '' : 's'}
+                  {countOf(batchRows.length, 'value', 'values')}
                 </span>
               </div>
               <div className="overflow-x-auto rounded-lg">

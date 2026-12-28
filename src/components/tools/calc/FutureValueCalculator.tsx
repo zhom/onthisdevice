@@ -4,6 +4,7 @@ import { COMPOUND_FREQUENCIES, periodsPerYear } from '@/components/tools/finance
 import type { CompoundFrequency } from '@/components/tools/finance/money'
 import { apy, futureValue, growthPath, ratePerPayment } from './money-math'
 import { Assumptions, CalcGrid, Choice, Field, Formula, Headline, ResultPanel, SelectField, Stats, num, numUpTo, pct, toPositive, useCurrency } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 type Timing = 'end' | 'start'
 
@@ -113,7 +114,7 @@ export default function FutureValueCalculator() {
                   c.m === c.per
                     ? `i = ${numUpTo(c.r, 4)}% ÷ ${c.m}`
                     : `i = (1 + ${numUpTo(c.r, 4)}% ÷ ${c.m})^(${c.m} ÷ ${c.per}) − 1`,
-                  `n = ${T} years × ${c.per} = ${c.n} periods`,
+                  `n = ${T} years × ${c.per} = ${countOf(c.n, 'period', 'periods')}`,
                 ],
                 result: iTxt,
               },

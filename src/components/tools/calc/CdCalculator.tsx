@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { LineChart, Split } from '@/components/viz'
 import { apy, futureValue, ratePerPayment } from './money-math'
 import { Assumptions, CalcGrid, Field, Formula, Headline, ResultPanel, SelectField, Stats, num, numUpTo, pct, toPositive, useCurrency, yearsMonths } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 const COMPOUNDING = [
   { value: '365', label: 'Daily' },
@@ -91,7 +92,7 @@ export default function CdCalculator() {
                 general: 'A = P × (1 + r ÷ m)^(m × t)',
                 steps: [
                   `P = ${money.exact(c.P)}, r = ${numUpTo(c.r / 100, 6)}, m = ${c.m}`,
-                  `t = ${c.n} months ÷ 12 = ${numUpTo(c.n / 12, 4)} years`,
+                  `t = ${countOf(c.n, 'month', 'months')} ÷ 12 = ${numUpTo(c.n / 12, 4)} years`,
                   `A = ${money.exact(c.P)} × (1 + ${numUpTo(c.r / 100, 6)} ÷ ${c.m})^(${c.m} × ${numUpTo(c.n / 12, 4)})`,
                   `A = ${money.exact(c.P)} × (1 + ${perPeriod.toFixed(8)})^${numUpTo(periods, 4)}`,
                 ],

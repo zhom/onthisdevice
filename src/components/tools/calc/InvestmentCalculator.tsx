@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AreaChart, compact } from '@/components/viz'
 import { growthPath } from './money-math'
 import { Assumptions, CalcGrid, Choice, Field, Formula, Headline, ResultPanel, Stats, numUpTo, pct, toPositive, useCurrency } from './mb-ui'
+import { countOf } from '@/lib/i18n/count'
 
 type Timing = 'start' | 'end'
 
@@ -59,7 +60,7 @@ export default function InvestmentCalculator() {
       results={
         <ResultPanel>
           <Headline
-            label={`Balance after ${c.y} ${c.y === 1 ? 'year' : 'years'}`}
+            label={`Balance after ${countOf(c.y, 'year', 'years')}`}
             value={end.balance}
             format={money.round}
             hint={`Growth is ${pct(growthShare, 0)} of the balance.`}
@@ -80,7 +81,7 @@ export default function InvestmentCalculator() {
             xLabel="Year"
             formatY={(v) => compact(v)}
             formatValue={money.round}
-            summary={`Balance at the end of each year. You put in ${money.round(end.invested)} and the return adds ${money.round(end.gain)}, so the balance is ${money.round(end.balance)} after ${c.y} years.`}
+            summary={`Balance at the end of each year. You put in ${money.round(end.invested)} and the return adds ${money.round(end.gain)}, so the balance is ${money.round(end.balance)} after ${countOf(c.y, 'year', 'years')}.`}
             table
           />
         </ResultPanel>
