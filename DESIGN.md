@@ -84,6 +84,11 @@ One family, Archivo, at normal width. Classes `t-display`, `t-title`, `t-h2`, `t
 - Page navigation uses cross-document view transitions: the header stays, content slides 24 px and
   fades in the direction of travel, a tool row's icon and title morph into the tool page heading.
   Speculation rules prerender a page on hover.
+- The mark (`src/lib/mark.ts`) is two doors around a ball: the file kept inside the device. The
+  doors open and fall shut when the logo is hovered. On the drop screen they stand open while a
+  file is over the window and close around it when it lands.
+- The surface behind the active tab slides to the next tab. In a result only the characters that
+  changed roll in, and not while the visitor types or drags a slider.
 - The theme switch reveals the new theme in a circle from the switch.
 - Drop zone: ink floods in from the pointer on drag-over; on drop it closes to the centre.
   Progress is a row of pixels that fills; unknown progress is a scan that passes along the row.

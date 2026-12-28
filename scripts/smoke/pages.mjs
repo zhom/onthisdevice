@@ -3,7 +3,8 @@
  * Opens every page of the built site (dist/sitemap-0.xml) in Chromium and fails on a page
  * error, a console error (hydration and CSP errors included), a failed request to this site
  * or a response of 400 or more. It presses nothing and needs no fixtures or models, so CI
- * runs it on each push; scripts/smoke/run.mjs is the deep check that uses every tool.
+ * runs it on each push; scripts/smoke/run.mjs is the deep check that uses every tool. It takes the
+ * English pages; scripts/smoke/languages.mjs checks a sample in each other language.
  *
  *   npm run build && node scripts/smoke/pages.mjs [--concurrency 8] [--only /a,/b]
  */
@@ -12,6 +13,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { splitPath } from '../../src/lib/i18n/locales.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const args = process.argv.slice(2)
@@ -25,7 +27,7 @@ const BASE = `http://127.0.0.1:${PORT}`
 const ONLY = flag('only', '').split(',').filter(Boolean)
 
 const sitemap = fs.readFileSync(path.join(ROOT, 'dist/sitemap-0.xml'), 'utf8')
-let pages = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map((m) => m[1] || '/')
+let pages = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map((m) => m[1] || '/').filter((p) => splitPath(p).locale.code === 'en')
 if (ONLY.length) pages = ONLY
 
 const server = spawn(process.execPath, [path.join(ROOT, 'scripts/serve.mjs'), '--port', String(PORT)], { cwd: ROOT, stdio: 'ignore' })

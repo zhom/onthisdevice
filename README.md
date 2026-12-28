@@ -28,6 +28,20 @@ npm run smoke
 
 `scripts/registry-test.mjs` (part of `npm test`) fails on a duplicate slug, a tool without a page, an unknown icon or a broken related link. [CONTRACT.md](CONTRACT.md) has the rules and the page template.
 
+## Languages
+
+English is the source, in the pages, the registry and the tools. The build adds every page in the languages of `src/lib/i18n/locales.ts`, under `/es`, `/de` and so on. `i18n/` holds the build step and the translations: `i18n/messages/<code>.json` maps a hash of the English text to its translation, so a changed text shows in English until it is translated again.
+
+```sh
+npm run build
+node scripts/i18n/translate.mjs   # new and changed texts
+node scripts/i18n/review.mjs      # a second model corrects them
+node scripts/i18n/keywords.mjs    # search phrases for new tools
+npm run build && npm run smoke:languages
+```
+
+The scripts need `OPENROUTER_ONTHISDEVICE_KEY`. Write whole sentences in one element, use `countOf()` for a number with its noun, and put `translate="no"` on the visitor's own content.
+
 ## Deployment
 
 `npm run deploy` publishes `dist/` to Cloudflare Workers static assets. `npm run build:ci` also fetches the detection models. The host serves no file above 25 MiB, and `scripts/postbuild.mjs` fails the build on one. `.github/workflows/data.yml` refreshes the data sets on a schedule.

@@ -15,7 +15,8 @@ server. That is the product promise and the marketing hook. Never break it.
 ## 1. Hard rules
 
 1. **No network at runtime.** No `fetch` to any API, no CDN `<script>`, no remote fonts,
-   no analytics. Exchange rates, IP lookups etc. are out of scope for that reason.
+   no analytics. Public data such as exchange rates comes from files of this site, which
+   `scripts/data` refreshes on a schedule.
 2. **Never write outside the paths you own.** Another agent is writing the neighbouring
    files at the same time. Overwriting shared files loses their work.
 3. **Do not edit** `package.json`, `astro.config.mjs`, `tsconfig.json`,
@@ -30,10 +31,14 @@ server. That is the product promise and the marketing hook. Never break it.
    `bg-card`, `text-muted-foreground`, `border-border`, `bg-primary`, `text-destructive`,
    `bg-success`, `bg-warning`, `bg-chart-1`…`bg-chart-5`. Never hardcode
    `bg-white`, `text-black`, `bg-gray-100`, or hex colours.
-7. **Accessibility:** every input has a `<Label htmlFor>`; icon-only buttons get
+7. **Text is translated by the build** (`i18n/`). Write plain American English. Keep a sentence
+   in one JSX element, use `countOf(n, 'page', 'pages')` for a number with its noun, keep ids
+   and logic apart from shown text, and put `translate="no"` on the visitor's own content.
+   Use `ms- me- ps- pe- start- end- text-start text-end`; `left` and `right` only for pixels.
+8. **Accessibility:** every input has a `<Label htmlFor>`; icon-only buttons get
    `aria-label`; async status regions use `role="status"` / `aria-live="polite"`;
    never signal state with colour alone.
-8. **Mobile first.** Everything must work at 360 px wide. Tables and wide output scroll
+9. **Mobile first.** Everything must work at 360 px wide. Tables and wide output scroll
    inside their own `overflow-x-auto` container.
 
 ---
