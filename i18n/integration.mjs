@@ -13,7 +13,7 @@ import path from 'node:path'
 import { TRANSLATED, splitPath } from '../src/lib/i18n/locales.ts'
 import { transform } from './ast.mjs'
 import { getAttr, translatePage } from './html.mjs'
-import { idOf, loadFixed, loadKeywords, loadMessages } from './store.mjs'
+import { idOf, loadFixed, loadKeywords, loadMessages, loadSenses } from './store.mjs'
 import { SKIP, readStrings } from './strings.mjs'
 
 const ORIGIN = 'https://onthisdevice.com'
@@ -56,7 +56,7 @@ export default function i18n() {
       const t = say(text)
       if (t !== undefined && t !== text) tools[text] = t
     }
-    const b = { say, tools, keywords: loadKeywords(locale.code, root), page: { prefix: `/${locale.code}`, intl: locale.intl, dir: locale.dir, messages: tools } }
+    const b = { say, tools, senses: loadSenses(locale.code, root), keywords: loadKeywords(locale.code, root), page: { prefix: `/${locale.code}`, intl: locale.intl, dir: locale.dir, messages: tools } }
     books.set(locale.code, b)
     return b
   }
@@ -66,6 +66,14 @@ export default function i18n() {
     if (exact) return exact[0]
     const parent = pathname.slice(0, pathname.lastIndexOf('/'))
     return routes.find(([, pattern]) => pattern.startsWith(`${parent}/[`) && pattern.lastIndexOf('/') === parent.length)?.[0] ?? ''
+  }
+
+  /** The book for one tool, with the words that mean something else there (i18n/senses.json). */
+  function forTool(b, slug) {
+    const own = b.senses[slug]
+    if (!own) return b
+    const tools = { ...b.tools, ...own }
+    return { ...b, tools, say: (text) => (Object.hasOwn(own, text) ? own[text] : b.say(text)), page: { ...b.page, messages: tools } }
   }
 
   function searchIndex(json, b) {
@@ -85,7 +93,8 @@ export default function i18n() {
       globalThis.__otdLoading = 0
       return next()
     }
-    const b = book(locale)
+    const slug = english.slice(1)
+    const b = forTool(book(locale), slug)
     globalThis.__otdMessages = b.page
     globalThis.__otdLoading = 0
     globalThis.__otdSay = b.say
@@ -106,7 +115,6 @@ export default function i18n() {
       let html = translatePage(body, locale, b.say, { missing: note, origin: ORIGIN })
       if (html.includes('</head>')) {
         const islands = [...body.matchAll(/<astro-island\b(?:"[^"]*"|[^">])*>/g)].map((m) => /"name":"(\w+)"/.exec(getAttr(m[0], 'opts') ?? '')?.[1]).filter(Boolean)
-        const slug = english.slice(1)
         const messages = {}
         for (const [text, t] of shown) if (t !== text) messages[text] = t
         for (const text of strings.forPage(entryOf(english), islands, slug)) {
@@ -169,7 +177,7 @@ export default function i18n() {
           fs.renameSync(from, new URL(`${code}/404.html`, dir))
           fs.rmdirSync(new URL(`${code}/404`, dir))
         }
-        for (const [code, texts] of missing) logger.warn(`${code}: ${texts.size} texts have no translation. Run: node scripts/i18n/translate.mjs`)
+        for (const [code, texts] of missing) logger.warn(`${code}: ${texts.size} texts have no translation, for example ${JSON.stringify([...texts].slice(0, 3))}. Run: node scripts/i18n/translate.mjs`)
       },
     },
   }

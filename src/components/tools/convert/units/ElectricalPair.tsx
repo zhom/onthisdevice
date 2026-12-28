@@ -110,7 +110,7 @@ export default function ElectricalPair({ pair }: Props) {
     if (pair.from === 'power') {
       return LOADS.map(([label, watts]) => {
         const out = solve({ power: new D(watts), [known]: state.k }, pair.to, circuit, pf)
-        return { a: `${label}, ${pair.kilo ? fmt(new D(watts).div(1000)) + ' kW' : watts.toLocaleString('en-US') + ' W'}`, b: out ? `${fmt4(out)} ${QTY_LABEL[pair.to].symbol}` : '–' }
+        return { a: `${label} (${pair.kilo ? fmt(new D(watts).div(1000)) : watts.toLocaleString('en-US')} ${pair.kilo ? 'kW' : 'W'})`, b: out ? `${fmt4(out)} ${QTY_LABEL[pair.to].symbol}` : '–' }
       })
     }
     if (pair.from === 'current') {

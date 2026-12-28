@@ -115,12 +115,11 @@ export function readStrings(root = process.cwd(), { strict = true } = {}) {
       return out
     },
     /**
-     * Texts that a page can show from its scripts.
+     * Files whose code runs on a page.
      * @param {string} entry page file, for example src/pages/merge-pdf.astro
      * @param {string[]} islands component names of the page's islands
-     * @param {string} slug tool of the page, or ""
      */
-    forPage(entry, islands, slug) {
+    filesFor(entry, islands) {
       const files = new Set(everywhere)
       const reach = closure(entry, 'parts')
       for (const name of islands)
@@ -129,7 +128,11 @@ export function readStrings(root = process.cwd(), { strict = true } = {}) {
           if (reach.has(from)) for (const f of closure(target)) files.add(f)
         }
       for (const f of reach) for (const g of closure(f)) files.add(g)
-      return textsOf(files, slug)
+      return files
+    },
+    /** Texts that a page can show from its scripts; `slug` is the tool of the page, or "". */
+    forPage(entry, islands, slug) {
+      return textsOf(this.filesFor(entry, islands), slug)
     },
   }
 }

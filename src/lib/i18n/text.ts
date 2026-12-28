@@ -24,8 +24,10 @@ interface Store {
   __otdMessages?: PageMessages
   /** Build only: every text that the page has shown in its language, so the page brings them all. */
   __otdUsed?: Map<string, string>
-  /** Build only: finds texts of the whole site, such as tool names that a page hands to a tool. */
+  /** Build and tests only: finds texts of the whole site, such as tool names that a page hands to a tool. */
   __otdSay?: (text: string) => string | undefined
+  /** Tests only (scripts/smoke/untranslated.mjs): texts that were asked for and have no message. */
+  __otdUnsaid?: Set<string>
   /** How many modules are loading now (see `load`). */
   __otdLoading?: number
 }
@@ -43,7 +45,10 @@ function current(): PageMessages {
 export function find(key: string): string | null {
   const { messages } = current()
   const text = Object.hasOwn(messages, key) ? messages[key] : store.__otdSay?.(key)
-  if (text === undefined) return null
+  if (text === undefined) {
+    store.__otdUnsaid?.add(key)
+    return null
+  }
   store.__otdUsed?.set(key, text)
   return text
 }
@@ -77,13 +82,30 @@ export function t(message: string, ...args: unknown[]): string {
   return args.length ? join(parseMessage(text), args) : text
 }
 
+/** "Water" is a label and "water" the same word in a sentence: one message is enough for both. */
+function otherCase(value: string): string | undefined {
+  const first = value.charAt(0)
+  const small = first === first.toLowerCase()
+  const other = small ? first.toUpperCase() : first.toLowerCase()
+  // Short ones are symbols: "m" and "M" are different units.
+  if (value.length < 3 || other === first || (!small && value.charAt(1) !== value.charAt(1).toLowerCase())) return undefined
+  const text = find(other + value.slice(1))
+  store.__otdUnsaid?.delete(other + value.slice(1))
+  if (text === null) return undefined
+  const { intl } = current()
+  // German nouns keep their capital, and a name such as "PDF" stays as it is.
+  if (small && (intl.startsWith('de') || text.charAt(1) !== text.charAt(1).toLocaleLowerCase(intl))) return text
+  return (small ? text.charAt(0).toLocaleLowerCase(intl) : text.charAt(0).toLocaleUpperCase(intl)) + text.slice(1)
+}
+
 /** Text whose English comes from data: translated when the page has a message for it. */
 export function d<T>(value: T): T {
   if (typeof value !== 'string' || !value || isLoading()) return value
   const known = find(value)
   if (known !== null) return known as T
-  const text = current() === ENGLISH ? undefined : built.get(value)?.()
+  const text = current() === ENGLISH ? undefined : (built.get(value)?.() ?? otherCase(value))
   if (text === undefined) return value
+  store.__otdUnsaid?.delete(value)
   // The browser may get this text from the page and never load the module that built it.
   store.__otdUsed?.set(value, text)
   return text as T

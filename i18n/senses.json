@@ -1,0 +1,2681 @@
+{
+ "Above": [
+  {
+   "meaning": "Placement above / top position",
+   "tools": [
+    "barcode-generator"
+   ],
+   "es": "Arriba",
+   "pt": "Acima",
+   "fr": "Au-dessus",
+   "de": "Oben",
+   "ru": "Сверху",
+   "ar": "أعلى",
+   "hi": "ऊपर",
+   "id": "Di atas",
+   "ja": "上",
+   "zh": "上方"
+  }
+ ],
+ "Areas": [
+  {
+   "meaning": "Geographical areas / dimensions",
+   "tools": [
+    "concrete-calculator",
+    "flooring-calculator",
+    "paint-calculator",
+    "square-footage-calculator",
+    "tile-calculator"
+   ],
+   "es": "Superficies",
+   "pt": "Áreas",
+   "fr": "Surfaces",
+   "de": "Flächen",
+   "ru": "Площади",
+   "ar": "المساحات",
+   "hi": "क्षेत्रफल",
+   "id": "Luas",
+   "ja": "面積",
+   "zh": "面积"
+  }
+ ],
+ "Audio": [
+  {
+   "meaning": "Audio stream or audio settings/track",
+   "tools": [
+    "screen-recorder"
+   ],
+   "es": "Audio",
+   "pt": "Áudio",
+   "fr": "Audio",
+   "de": "Audio",
+   "ru": "Аудио",
+   "ar": "الصوت",
+   "hi": "ऑडियो",
+   "id": "Audio",
+   "ja": "オーディオ",
+   "zh": "音频"
+  }
+ ],
+ "B": [
+  {
+   "meaning": "symbol of the unit",
+   "tools": [
+    "bits-to-bytes",
+    "bytes-to-bits",
+    "bytes-to-kb",
+    "bytes-to-mb",
+    "kb-to-bytes"
+   ],
+   "es": "B",
+   "pt": "B",
+   "fr": "o",
+   "de": "B",
+   "ru": "Б",
+   "ar": "B",
+   "hi": "B",
+   "id": "B",
+   "ja": "B",
+   "zh": "B"
+  }
+ ],
+ "Balance": [
+  {
+   "meaning": "Audio stereo balance (pan between left and right channels)",
+   "tools": [
+    "tone-generator"
+   ],
+   "es": "Balance",
+   "pt": "Balanço",
+   "fr": "Balance",
+   "de": "Balance",
+   "ru": "Баланс",
+   "ar": "التوازن",
+   "hi": "संतुलन",
+   "id": "Keseimbangan",
+   "ja": "バランス",
+   "zh": "平衡"
+  }
+ ],
+ "Bar color": [
+  {
+   "meaning": "Color of barcode bars/lines",
+   "tools": [
+    "barcode-generator"
+   ],
+   "es": "Color de las barras",
+   "pt": "Cor das barras",
+   "fr": "Couleur des barres",
+   "de": "Strichfarbe",
+   "ru": "Цвет штрихов",
+   "ar": "لون الخطوط",
+   "hi": "बार का रंग",
+   "id": "Warna garis",
+   "ja": "バーの色",
+   "zh": "条形颜色"
+  }
+ ],
+ "Base": [
+  {
+   "meaning": "Base of a geometric solid or shape",
+   "tools": [
+    "arc-length-calculator",
+    "area-calculator",
+    "circle-equation-calculator",
+    "concrete-calculator",
+    "flooring-calculator",
+    "paint-calculator",
+    "parabola-calculator",
+    "polygon-area-calculator",
+    "regular-polygon-calculator",
+    "square-footage-calculator",
+    "surface-area-calculator",
+    "tile-calculator",
+    "volume-calculator"
+   ],
+   "es": "Base",
+   "pt": "Base",
+   "fr": "Base",
+   "de": "Grundfläche",
+   "ru": "Основание",
+   "ar": "القاعدة",
+   "hi": "आधार",
+   "id": "Alas",
+   "ja": "底面",
+   "zh": "底面"
+  },
+  {
+   "meaning": "Radix / number base",
+   "tools": [
+    "number-base-converter"
+   ],
+   "es": "Base",
+   "pt": "Base",
+   "fr": "Base",
+   "de": "Basis",
+   "ru": "Основание",
+   "ar": "الأساس",
+   "hi": "आधार",
+   "id": "Basis",
+   "ja": "基数",
+   "zh": "进制"
+  },
+  {
+   "meaning": "Base URL",
+   "tools": [
+    "url-encoder-decoder"
+   ],
+   "es": "Base",
+   "pt": "Base",
+   "fr": "Base",
+   "de": "Basis",
+   "ru": "Базовый",
+   "ar": "الأساس",
+   "hi": "बेस",
+   "id": "Dasar",
+   "ja": "ベース",
+   "zh": "基础"
+  }
+ ],
+ "Brown": [
+  {
+   "meaning": "Brown noise sound generator",
+   "tools": [
+    "white-noise-generator"
+   ],
+   "es": "Brown",
+   "pt": "Brown",
+   "fr": "Brown",
+   "de": "Brown",
+   "ru": "Броуновский",
+   "ar": "بني",
+   "hi": "ब्राउन",
+   "id": "Brown",
+   "ja": "ブラウン",
+   "zh": "红棕"
+  }
+ ],
+ "Bulk": [
+  {
+   "meaning": "Bodybuilding / caloric surplus goal ('Bulk')",
+   "tools": [
+    "tdee-calculator"
+   ],
+   "es": "Aumento de masa",
+   "pt": "Bulking",
+   "fr": "Prise de masse",
+   "de": "Masseaufbau",
+   "ru": "Набор массы",
+   "ar": "تضخيم",
+   "hi": "मांसपेशियां बढ़ाना",
+   "id": "Bulking",
+   "ja": "バルクアップ",
+   "zh": "增肌"
+  }
+ ],
+ "Button": [
+  {
+   "meaning": "Form button UI element (PDF form field)",
+   "tools": [
+    "fill-pdf-form"
+   ],
+   "es": "Botón",
+   "pt": "Botão",
+   "fr": "Bouton",
+   "de": "Schaltfläche",
+   "ru": "Кнопка",
+   "ar": "زر",
+   "hi": "बटन",
+   "id": "Tombol",
+   "ja": "ボタン",
+   "zh": "按钮"
+  }
+ ],
+ "Change": [
+  {
+   "meaning": "To change/modify (action/verb/field label)",
+   "tools": [
+    "audio-pitch-changer",
+    "audio-speed-changer",
+    "fade-in-fade-out-audio",
+    "grayscale-pdf",
+    "invert-pdf-colors",
+    "normalize-audio",
+    "reverse-audio",
+    "ringtone-maker",
+    "volume-booster"
+   ],
+   "es": "Cambiar",
+   "pt": "Alterar",
+   "fr": "Modifier",
+   "de": "Ändern",
+   "ru": "Изменить",
+   "ar": "تغيير",
+   "hi": "बदलें",
+   "id": "Ubah",
+   "ja": "変更",
+   "zh": "更改"
+  }
+ ],
+ "Colors": [
+  {
+   "meaning": "Colors (plural noun, list of colors extracted)",
+   "tools": [
+    "image-color-palette"
+   ],
+   "es": "Colores",
+   "pt": "Cores",
+   "fr": "Couleurs",
+   "de": "Farben",
+   "ru": "Цвета",
+   "ar": "الألوان",
+   "hi": "रंग",
+   "id": "Warna",
+   "ja": "カラー",
+   "zh": "颜色"
+  }
+ ],
+ "Component": [
+  {
+   "meaning": "Part of a URL (URL component)",
+   "tools": [
+    "url-encoder-decoder"
+   ],
+   "es": "Componente",
+   "pt": "Componente",
+   "fr": "Composant",
+   "de": "Komponente",
+   "ru": "Компонент",
+   "ar": "مكوّن",
+   "hi": "घटक",
+   "id": "Komponen",
+   "ja": "コンポーネント",
+   "zh": "组件"
+  }
+ ],
+ "Compressed": [
+  {
+   "meaning": "Compressed image (image file)",
+   "tools": [
+    "compress-image"
+   ],
+   "es": "Comprimida",
+   "pt": "Compactada",
+   "fr": "Compressée",
+   "de": "Komprimiert",
+   "ru": "Сжатое",
+   "ar": "مضغوطة",
+   "hi": "कंप्रेस की गई",
+   "id": "Terkompresi",
+   "ja": "圧縮後",
+   "zh": "已压缩"
+  }
+ ],
+ "Continue": [
+  {
+   "meaning": "Resume an active timer or stopwatch",
+   "tools": [
+    "online-timer",
+    "stopwatch"
+   ],
+   "es": "Continuar",
+   "pt": "Continuar",
+   "fr": "Reprendre",
+   "de": "Fortsetzen",
+   "ru": "Продолжить",
+   "ar": "متابعة",
+   "hi": "जारी रखें",
+   "id": "Lanjutkan",
+   "ja": "再開",
+   "zh": "继续"
+  }
+ ],
+ "Copy code": [
+  {
+   "meaning": "Copy verification/TOTP code",
+   "tools": [
+    "hotp-generator",
+    "totp-generator"
+   ],
+   "es": "Copiar código",
+   "pt": "Copiar código",
+   "fr": "Copier le code",
+   "de": "Code kopieren",
+   "ru": "Скопировать код",
+   "ar": "نسخ الرمز",
+   "hi": "कोड कॉपी करें",
+   "id": "Salin kode",
+   "ja": "コードをコピー",
+   "zh": "复制代码"
+  }
+ ],
+ "Current": [
+  {
+   "meaning": "Existing, present, or active item",
+   "tools": [
+    "tire-size-calculator"
+   ],
+   "es": "Actual",
+   "pt": "Atual",
+   "fr": "Actuel",
+   "de": "Aktuell",
+   "ru": "Текущий",
+   "ar": "الحالي",
+   "hi": "वर्तमान",
+   "id": "Saat ini",
+   "ja": "現在",
+   "zh": "当前"
+  }
+ ],
+ "Cycle length": [
+  {
+   "meaning": "Length of repeating fraction cycle (repetend length)",
+   "tools": [
+    "decimal-to-fraction-converter"
+   ],
+   "es": "Longitud del periodo",
+   "pt": "Comprimento do período",
+   "fr": "Longueur de la période",
+   "de": "Periodenlänge",
+   "ru": "Длина периода",
+   "ar": "طول الدورة",
+   "hi": "आवर्त की लंबाई",
+   "id": "Panjang periode",
+   "ja": "循環節の長さ",
+   "zh": "循环节长度"
+  }
+ ],
+ "Dec": [
+  {
+   "meaning": "Decimal number representation (abbreviation)",
+   "tools": [
+    "ascii-table",
+    "html-entity-reference",
+    "http-status-codes",
+    "mime-types"
+   ],
+   "es": "Dec",
+   "pt": "Dec",
+   "fr": "Déc",
+   "de": "Dez",
+   "ru": "Dec",
+   "ar": "Dec",
+   "hi": "Dec",
+   "id": "Des",
+   "ja": "10進",
+   "zh": "十进制"
+  }
+ ],
+ "Decay": [
+  {
+   "meaning": "Radioactive / exponential decay (noun)",
+   "tools": [
+    "half-life-calculator"
+   ],
+   "es": "Desintegración",
+   "pt": "Decaimento",
+   "fr": "Désintégration",
+   "de": "Zerfall",
+   "ru": "Распад",
+   "ar": "التحلل",
+   "hi": "क्षय",
+   "id": "Peluruhan",
+   "ja": "崩壊",
+   "zh": "衰变"
+  }
+ ],
+ "Delete": [
+  {
+   "meaning": "Action to delete a note or item",
+   "tools": [
+    "online-notepad"
+   ],
+   "es": "Eliminar",
+   "pt": "Excluir",
+   "fr": "Supprimer",
+   "de": "Löschen",
+   "ru": "Удалить",
+   "ar": "حذف",
+   "hi": "हटाएं",
+   "id": "Hapus",
+   "ja": "削除",
+   "zh": "删除"
+  }
+ ],
+ "Dimensions": [
+  {
+   "meaning": "Physical measurements or image pixel dimensions (width × height)",
+   "tools": [
+    "concrete-calculator",
+    "flooring-calculator",
+    "image-metadata-viewer",
+    "images-to-gif",
+    "paint-calculator",
+    "square-footage-calculator",
+    "tile-calculator"
+   ],
+   "es": "Dimensiones",
+   "pt": "Dimensões",
+   "fr": "Dimensions",
+   "de": "Abmessungen",
+   "ru": "Размеры",
+   "ar": "الأبعاد",
+   "hi": "आकार",
+   "id": "Dimensi",
+   "ja": "寸法",
+   "zh": "尺寸"
+  }
+ ],
+ "Direction": [
+  {
+   "meaning": "Reading/calculation/conversion direction (e.g. encode vs decode, add vs remove)",
+   "tools": [
+    "base64-encoder-decoder",
+    "resistor-color-code-calculator",
+    "sales-tax-calculator"
+   ],
+   "es": "Dirección",
+   "pt": "Direção",
+   "fr": "Sens",
+   "de": "Richtung",
+   "ru": "Направление",
+   "ar": "الاتجاه",
+   "hi": "दिशा",
+   "id": "Arah",
+   "ja": "方向",
+   "zh": "方向"
+  }
+ ],
+ "Discount": [
+  {
+   "meaning": "Present value / financial discount",
+   "tools": [
+    "present-value-calculator"
+   ],
+   "es": "Descuento",
+   "pt": "Desconto",
+   "fr": "Décote",
+   "de": "Abzinsung",
+   "ru": "Дисконт",
+   "ar": "خصم مالي",
+   "hi": "बट्टा",
+   "id": "Diskonto",
+   "ja": "割引額",
+   "zh": "贴现"
+  }
+ ],
+ "Drop": [
+  {
+   "meaning": "Teardrop/drop shape preset for border radius",
+   "tools": [
+    "border-radius-generator"
+   ],
+   "es": "Gota",
+   "pt": "Gota",
+   "fr": "Goutte",
+   "de": "Tropfen",
+   "ru": "Капля",
+   "ar": "قطرة",
+   "hi": "बूंद",
+   "id": "Tetesan",
+   "ja": "ドロップ",
+   "zh": "水滴"
+  }
+ ],
+ "Due date": [
+  {
+   "meaning": "Payment due date on an invoice",
+   "tools": [
+    "invoice-generator"
+   ],
+   "es": "Fecha de vencimiento",
+   "pt": "Data de vencimento",
+   "fr": "Date d'échéance",
+   "de": "Fälligkeitsdatum",
+   "ru": "Срок оплаты",
+   "ar": "تاريخ الاستحقاق",
+   "hi": "देय तिथि",
+   "id": "Tanggal jatuh tempo",
+   "ja": "支払期日",
+   "zh": "到期日"
+  }
+ ],
+ "Echo": [
+  {
+   "meaning": "Audio echo (meeting bingo phrase)",
+   "tools": [
+    "bingo-card-generator"
+   ],
+   "es": "Eco",
+   "pt": "Eco",
+   "fr": "Écho",
+   "de": "Echo",
+   "ru": "Эхо",
+   "ar": "صدى",
+   "hi": "इको",
+   "id": "Gema",
+   "ja": "音が反響する",
+   "zh": "有回声"
+  }
+ ],
+ "Egg": [
+  {
+   "meaning": "name of an egg-shaped preset for rounded corners in CSS",
+   "tools": [
+    "border-radius-generator"
+   ],
+   "es": "Huevo",
+   "pt": "Ovo",
+   "fr": "Œuf",
+   "de": "Ei",
+   "ru": "Овал",
+   "ar": "بيضاوي",
+   "hi": "अंडाकार",
+   "id": "Oval",
+   "ja": "卵形",
+   "zh": "蛋形"
+  }
+ ],
+ "Empty": [
+  {
+   "meaning": "Empty password input field status",
+   "tools": [
+    "password-protect-pdf"
+   ],
+   "es": "Vacío",
+   "pt": "Vazio",
+   "fr": "Vide",
+   "de": "Leer",
+   "ru": "Пусто",
+   "ar": "فارغ",
+   "hi": "खाली",
+   "id": "Kosong",
+   "ja": "空",
+   "zh": "空"
+  }
+ ],
+ "End": [
+  {
+   "meaning": "End key on a keyboard",
+   "tools": [
+    "keyboard-tester"
+   ],
+   "es": "End",
+   "pt": "End",
+   "fr": "End",
+   "de": "Ende",
+   "ru": "End",
+   "ar": "End",
+   "hi": "End",
+   "id": "End",
+   "ja": "End",
+   "zh": "End"
+  }
+ ],
+ "Engineering": [
+  {
+   "meaning": "Engineering grid / paper style",
+   "tools": [
+    "graph-paper-generator"
+   ],
+   "es": "Ingeniería",
+   "pt": "Engenharia",
+   "fr": "Ingénierie",
+   "de": "Ingenieur",
+   "ru": "Инженерная",
+   "ar": "هندسي",
+   "hi": "इंजीनियरिंग",
+   "id": "Teknik",
+   "ja": "工学グリッド",
+   "zh": "工程网格"
+  }
+ ],
+ "Entry": [
+  {
+   "meaning": "Time card entry / clock-in",
+   "tools": [
+    "hours-calculator",
+    "time-card-calculator"
+   ],
+   "es": "Entrada",
+   "pt": "Entrada",
+   "fr": "Pointage d'entrée",
+   "de": "Einstempeln",
+   "ru": "Приход",
+   "ar": "تسجيل حضور",
+   "hi": "प्रवेश",
+   "id": "Masuk",
+   "ja": "出勤",
+   "zh": "上班"
+  }
+ ],
+ "Escape": [
+  {
+   "meaning": "The Escape (Esc) keyboard key",
+   "tools": [
+    "keyboard-tester"
+   ],
+   "es": "Escape",
+   "pt": "Escape",
+   "fr": "Échap",
+   "de": "Escape",
+   "ru": "Escape",
+   "ar": "Escape",
+   "hi": "Escape",
+   "id": "Escape",
+   "ja": "Esc",
+   "zh": "Escape"
+  }
+ ],
+ "Extracting…": [
+  {
+   "meaning": "Unpacking/extracting files from an archive",
+   "tools": [
+    "unzip-files"
+   ],
+   "es": "Extrayendo…",
+   "pt": "Extraindo…",
+   "fr": "Extraction…",
+   "de": "Wird entpackt…",
+   "ru": "Распаковка…",
+   "ar": "جارٍ فك الضغط…",
+   "hi": "अनपैक हो रहा है…",
+   "id": "Mengekstrak…",
+   "ja": "解凍中…",
+   "zh": "正在解压…"
+  }
+ ],
+ "Find": [
+  {
+   "meaning": "Search / locate text (as in Find and Replace)",
+   "tools": [
+    "find-and-replace"
+   ],
+   "es": "Buscar",
+   "pt": "Localizar",
+   "fr": "Rechercher",
+   "de": "Suchen",
+   "ru": "Найти",
+   "ar": "بحث",
+   "hi": "ढूंढें",
+   "id": "Cari",
+   "ja": "検索",
+   "zh": "查找"
+  }
+ ],
+ "Flipping…": [
+  {
+   "meaning": "Flipping/mirroring an image",
+   "tools": [
+    "flip-image"
+   ],
+   "es": "Volteando…",
+   "pt": "Invertendo…",
+   "fr": "Retournement…",
+   "de": "Wird gespiegelt …",
+   "ru": "Отражаем…",
+   "ar": "جارٍ العكس…",
+   "hi": "पलट रहे हैं…",
+   "id": "Membalikkan…",
+   "ja": "反転中…",
+   "zh": "正在翻转…"
+  }
+ ],
+ "Focus": [
+  {
+   "meaning": "Concentration / work interval in a timer",
+   "tools": [
+    "pomodoro-timer"
+   ],
+   "es": "Concentración",
+   "pt": "Foco",
+   "fr": "Concentration",
+   "de": "Fokus",
+   "ru": "Фокус",
+   "ar": "التركيز",
+   "hi": "फोकस",
+   "id": "Fokus",
+   "ja": "集中",
+   "zh": "专注"
+  }
+ ],
+ "Forbidden": [
+  {
+   "meaning": "HTTP 403 Forbidden status code",
+   "tools": [
+    "ascii-table",
+    "html-entity-reference",
+    "http-status-codes",
+    "mime-types"
+   ],
+   "es": "Forbidden",
+   "pt": "Forbidden",
+   "fr": "Forbidden",
+   "de": "Forbidden",
+   "ru": "Forbidden",
+   "ar": "Forbidden",
+   "hi": "Forbidden",
+   "id": "Forbidden",
+   "ja": "Forbidden",
+   "zh": "Forbidden"
+  }
+ ],
+ "From": [
+  {
+   "meaning": "Starting point in time/range/sequence",
+   "tools": [
+    "extract-frames-from-video",
+    "prime-number-checker",
+    "random-date-generator",
+    "redact-screen-recording"
+   ],
+   "es": "Desde",
+   "pt": "De",
+   "fr": "De",
+   "de": "Von",
+   "ru": "С",
+   "ar": "من",
+   "hi": "से",
+   "id": "Dari",
+   "ja": "開始",
+   "zh": "起始"
+  },
+  {
+   "meaning": "Sender / originator address in an invoice",
+   "tools": [
+    "invoice-generator"
+   ],
+   "es": "De",
+   "pt": "De",
+   "fr": "De",
+   "de": "Von",
+   "ru": "От",
+   "ar": "من",
+   "hi": "प्रेषक",
+   "id": "Dari",
+   "ja": "請求元",
+   "zh": "发件人"
+  }
+ ],
+ "Full": [
+  {
+   "meaning": "Maximum dial/level (treble)",
+   "tools": [
+    "white-noise-generator"
+   ],
+   "es": "Máximo",
+   "pt": "Máximo",
+   "fr": "Max",
+   "de": "Voll",
+   "ru": "Максимум",
+   "ar": "أقصى",
+   "hi": "अधिकतम",
+   "id": "Penuh",
+   "ja": "最大",
+   "zh": "最大"
+  }
+ ],
+ "Georgia": [
+  {
+   "meaning": "US State",
+   "tools": [
+    "sales-tax-calculator"
+   ],
+   "es": "Georgia",
+   "pt": "Geórgia",
+   "fr": "Géorgie",
+   "de": "Georgia",
+   "ru": "Джорджия",
+   "ar": "جورجيا",
+   "hi": "जॉर्जिया",
+   "id": "Georgia",
+   "ja": "ジョージア州",
+   "zh": "佐治亚州"
+  }
+ ],
+ "Grade": [
+  {
+   "meaning": "Slope grade (incline percentage)",
+   "tools": [
+    "slope-calculator"
+   ],
+   "es": "Pendiente",
+   "pt": "Inclinação",
+   "fr": "Pente",
+   "de": "Steigung",
+   "ru": "Уклон",
+   "ar": "الانحدار",
+   "hi": "ढलान",
+   "id": "Kemiringan",
+   "ja": "勾配",
+   "zh": "坡度"
+  },
+  {
+   "meaning": "Color contrast grade/rating",
+   "tools": [
+    "color-palette-generator"
+   ],
+   "es": "Nivel",
+   "pt": "Classificação",
+   "fr": "Niveau",
+   "de": "Bewertung",
+   "ru": "Уровень",
+   "ar": "المستوى",
+   "hi": "ग्रेड",
+   "id": "Peringkat",
+   "ja": "判定",
+   "zh": "评级"
+  }
+ ],
+ "H": [
+  {
+   "meaning": "Heads (coin flip outcome opposite of Tails)",
+   "tools": [
+    "coin-flip"
+   ],
+   "es": "C",
+   "pt": "C",
+   "fr": "F",
+   "de": "K",
+   "ru": "О",
+   "ar": "ص",
+   "hi": "चित",
+   "id": "G",
+   "ja": "表",
+   "zh": "正"
+  }
+ ],
+ "Half": [
+  {
+   "meaning": "Half portion (recipe scaler factor 0.5)",
+   "tools": [
+    "recipe-scaler"
+   ],
+   "es": "Mitad",
+   "pt": "Metade",
+   "fr": "Moitié",
+   "de": "Halb",
+   "ru": "Половина",
+   "ar": "نصف",
+   "hi": "आधा",
+   "id": "Setengah",
+   "ja": "半分",
+   "zh": "半量"
+  }
+ ],
+ "High": [
+  {
+   "meaning": "High resolution/quality setting",
+   "tools": [
+    "depth-map-generator"
+   ],
+   "es": "Alta",
+   "pt": "Alta",
+   "fr": "Haute",
+   "de": "Hoch",
+   "ru": "Высокое",
+   "ar": "عالية",
+   "hi": "उच्च",
+   "id": "Tinggi",
+   "ja": "高",
+   "zh": "高"
+  }
+ ],
+ "Hip": [
+  {
+   "meaning": "Roof type (hip roof / hip)",
+   "tools": [
+    "roofing-calculator"
+   ],
+   "es": "A 4 aguas",
+   "pt": "Quatro águas",
+   "fr": "Croupe",
+   "de": "Walmdach",
+   "ru": "Вальмовая",
+   "ar": "سقف منحدر",
+   "hi": "हिप रूफ",
+   "id": "Atap perisai",
+   "ja": "寄棟",
+   "zh": "四坡屋顶"
+  }
+ ],
+ "Home": [
+  {
+   "meaning": "Property or residence",
+   "tools": [
+    "rent-vs-buy-calculator"
+   ],
+   "es": "Vivienda",
+   "pt": "Imóvel",
+   "fr": "Logement",
+   "de": "Immobilie",
+   "ru": "Жильё",
+   "ar": "المنزل",
+   "hi": "घर",
+   "id": "Rumah",
+   "ja": "住宅",
+   "zh": "房屋"
+  }
+ ],
+ "Hot": [
+  {
+   "meaning": "Hot oven temperature mark",
+   "tools": [
+    "oven-temperature-converter"
+   ],
+   "es": "Caliente",
+   "pt": "Quente",
+   "fr": "Chaud",
+   "de": "Heiß",
+   "ru": "Горячая",
+   "ar": "ساخن",
+   "hi": "तेज आंच",
+   "id": "Panas",
+   "ja": "高温",
+   "zh": "高温"
+  }
+ ],
+ "How many": [
+  {
+   "meaning": "Count of devices/appliances",
+   "tools": [
+    "electricity-cost-calculator"
+   ],
+   "es": "Cantidad",
+   "pt": "Quantidade",
+   "fr": "Nombre d'appareils",
+   "de": "Anzahl",
+   "ru": "Количество устройств",
+   "ar": "العدد",
+   "hi": "संख्या",
+   "id": "Jumlah",
+   "ja": "台数",
+   "zh": "台数"
+  }
+ ],
+ "I know the": [
+  {
+   "meaning": "Known circle dimension/parameter (radius, diameter, etc.)",
+   "tools": [
+    "circle-calculator"
+   ],
+   "es": "Conozco el",
+   "pt": "Sei o",
+   "fr": "Je connais le",
+   "de": "Ich kenne",
+   "ru": "Мне известен",
+   "ar": "أعرف",
+   "hi": "मुझे पता है",
+   "id": "Saya tahu",
+   "ja": "指定する値",
+   "zh": "已知参数"
+  }
+ ],
+ "In": [
+  {
+   "meaning": "Within / column filter (e.g. 'Search in column...')",
+   "tools": [
+    "csv-viewer"
+   ],
+   "es": "En",
+   "pt": "Em",
+   "fr": "Dans",
+   "de": "In",
+   "ru": "В",
+   "ar": "في",
+   "hi": "में",
+   "id": "Di",
+   "ja": "対象",
+   "zh": "在"
+  }
+ ],
+ "India": [
+  {
+   "meaning": "The country of India",
+   "tools": [
+    "world-clock"
+   ],
+   "es": "India",
+   "pt": "Índia",
+   "fr": "Inde",
+   "de": "Indien",
+   "ru": "Индия",
+   "ar": "الهند",
+   "hi": "भारत",
+   "id": "India",
+   "ja": "インド",
+   "zh": "印度"
+  }
+ ],
+ "Items": [
+  {
+   "meaning": "Line items / products on an invoice",
+   "tools": [
+    "invoice-generator"
+   ],
+   "es": "Conceptos",
+   "pt": "Itens",
+   "fr": "Articles",
+   "de": "Posten",
+   "ru": "Товары и услуги",
+   "ar": "البنود",
+   "hi": "मदें",
+   "id": "Item",
+   "ja": "品目",
+   "zh": "商品"
+  }
+ ],
+ "J": [
+  {
+   "meaning": "symbol of the unit",
+   "tools": [
+    "btu-to-joules",
+    "btu-to-kwh",
+    "calories-to-joules",
+    "ev-to-joules",
+    "foot-pounds-to-joules",
+    "joules-to-btu",
+    "joules-to-calories",
+    "joules-to-ev",
+    "joules-to-foot-pounds",
+    "joules-to-kwh",
+    "kcal-to-kj",
+    "kj-to-kcal",
+    "kwh-to-btu",
+    "kwh-to-joules",
+    "kwh-to-mj",
+    "kwh-to-therms",
+    "mj-to-kwh",
+    "therms-to-kwh"
+   ],
+   "es": "J",
+   "pt": "J",
+   "fr": "J",
+   "de": "J",
+   "ru": "Дж",
+   "ar": "J",
+   "hi": "J",
+   "id": "J",
+   "ja": "J",
+   "zh": "J"
+  }
+ ],
+ "K": [
+  {
+   "meaning": "symbol of the unit",
+   "tools": [
+    "fahrenheit-to-kelvin",
+    "kelvin-to-celsius",
+    "kelvin-to-fahrenheit"
+   ],
+   "es": "K",
+   "pt": "K",
+   "fr": "K",
+   "de": "K",
+   "ru": "К",
+   "ar": "K",
+   "hi": "K",
+   "id": "K",
+   "ja": "K",
+   "zh": "K"
+  }
+ ],
+ "L": [
+  {
+   "meaning": "symbol of the unit",
+   "tools": [
+    "barrels-to-gallons",
+    "barrels-to-liters",
+    "cc-to-cubic-inches",
+    "cubic-feet-to-cubic-meters",
+    "cubic-feet-to-cubic-yards",
+    "cubic-feet-to-gallons",
+    "cubic-inches-to-cc",
+    "cubic-meters-to-cubic-feet",
+    "cubic-meters-to-gallons",
+    "cubic-yards-to-cubic-feet",
+    "cups-to-liters",
+    "cups-to-ml",
+    "cups-to-oz",
+    "cups-to-tablespoons",
+    "gallons-to-cubic-feet",
+    "gallons-to-cubic-meters",
+    "gallons-to-cups",
+    "gallons-to-liters",
+    "gallons-to-quarts",
+    "liters-to-cups",
+    "liters-to-gallons",
+    "liters-to-ml",
+    "liters-to-oz",
+    "liters-to-pints",
+    "liters-to-quarts",
+    "ml-to-liters",
+    "ml-to-oz",
+    "ml-to-tablespoons",
+    "ml-to-teaspoons",
+    "oz-to-liters",
+    "oz-to-ml",
+    "oz-to-tablespoons",
+    "pints-to-liters",
+    "quarts-to-gallons",
+    "quarts-to-liters",
+    "tablespoons-to-ml",
+    "tablespoons-to-oz",
+    "tablespoons-to-teaspoons",
+    "teaspoons-to-ml",
+    "teaspoons-to-tablespoons",
+    "uk-gallons-to-us-gallons",
+    "us-gallons-to-uk-gallons"
+   ],
+   "es": "L",
+   "pt": "L",
+   "fr": "L",
+   "de": "L",
+   "ru": "л",
+   "ar": "ل",
+   "hi": "L",
+   "id": "L",
+   "ja": "L",
+   "zh": "L"
+  }
+ ],
+ "Left": [
+  {
+   "meaning": "Remaining amount",
+   "tools": [
+    "half-life-calculator"
+   ],
+   "es": "Restante",
+   "pt": "Restante",
+   "fr": "Restant",
+   "de": "Verbleibend",
+   "ru": "Осталось",
+   "ar": "المتبقي",
+   "hi": "शेष",
+   "id": "Tersisa",
+   "ja": "残量",
+   "zh": "剩余"
+  }
+ ],
+ "Letter": [
+  {
+   "meaning": "Letter grade (school/academic grade)",
+   "tools": [
+    "gpa-calculator",
+    "grade-calculator"
+   ],
+   "es": "Nota",
+   "pt": "Nota por letra",
+   "fr": "Note",
+   "de": "Note",
+   "ru": "Оценка",
+   "ar": "التقدير بالحروف",
+   "hi": "लेटर ग्रेड",
+   "id": "Nilai huruf",
+   "ja": "文字評価",
+   "zh": "字母成绩"
+  },
+  {
+   "meaning": "Alphabetical character / letter of the alphabet",
+   "tools": [
+    "morse-code-translator",
+    "nato-phonetic-alphabet-translator"
+   ],
+   "es": "Letra",
+   "pt": "Letra",
+   "fr": "Lettre",
+   "de": "Buchstabe",
+   "ru": "Буква",
+   "ar": "حرف",
+   "hi": "अक्षर",
+   "id": "Huruf",
+   "ja": "文字",
+   "zh": "字母"
+  }
+ ],
+ "Level": [
+  {
+   "meaning": "Course or academic level (e.g. AP, Honors)",
+   "tools": [
+    "gpa-calculator"
+   ],
+   "es": "Nivel",
+   "pt": "Nível",
+   "fr": "Niveau",
+   "de": "Niveau",
+   "ru": "Уровень",
+   "ar": "المستوى",
+   "hi": "स्तर",
+   "id": "Tingkat",
+   "ja": "レベル",
+   "zh": "级别"
+  }
+ ],
+ "Line": [
+  {
+   "meaning": "Text line number or row in table",
+   "tools": [
+    "find-and-replace",
+    "palindrome-checker",
+    "secrets-scrubber"
+   ],
+   "es": "Línea",
+   "pt": "Linha",
+   "fr": "Ligne",
+   "de": "Zeile",
+   "ru": "Строка",
+   "ar": "سطر",
+   "hi": "पंक्ति",
+   "id": "Baris",
+   "ja": "行",
+   "zh": "行"
+  }
+ ],
+ "Maintenance": [
+  {
+   "meaning": "Calorie intake to maintain current body weight",
+   "tools": [
+    "calorie-calculator"
+   ],
+   "es": "Mantenimiento",
+   "pt": "Manutenção",
+   "fr": "Maintien",
+   "de": "Erhaltung",
+   "ru": "Поддержание веса",
+   "ar": "تثبيت الوزن",
+   "hi": "वजन बनाए रखना",
+   "id": "Pemeliharaan",
+   "ja": "維持",
+   "zh": "维持体重"
+  }
+ ],
+ "Margin": [
+  {
+   "meaning": "Profit margin in financial calculation",
+   "tools": [
+    "margin-and-markup-calculator",
+    "markup-calculator",
+    "profit-margin-calculator"
+   ],
+   "es": "Margen",
+   "pt": "Margem",
+   "fr": "Marge",
+   "de": "Marge",
+   "ru": "Маржа",
+   "ar": "هامش الربح",
+   "hi": "लाभ मार्जिन",
+   "id": "Margin",
+   "ja": "利益率",
+   "zh": "利润率"
+  }
+ ],
+ "Message": [
+  {
+   "meaning": "Speech bubble / message bubble shape preset",
+   "tools": [
+    "clip-path-generator"
+   ],
+   "es": "Bocadillo",
+   "pt": "Balão",
+   "fr": "Bulle",
+   "de": "Sprechblase",
+   "ru": "Облако сообщения",
+   "ar": "فقاعة كلام",
+   "hi": "स्पीच बबल",
+   "id": "Gelembung pesan",
+   "ja": "吹き出し",
+   "zh": "消息框"
+  }
+ ],
+ "Microwave": [
+  {
+   "meaning": "Microwave oven appliance",
+   "tools": [
+    "amps-to-kw",
+    "amps-to-watts",
+    "kw-to-amps",
+    "volts-to-watts",
+    "watts-to-amps",
+    "watts-to-volts"
+   ],
+   "es": "Microondas",
+   "pt": "Micro-ondas",
+   "fr": "Micro-ondes",
+   "de": "Mikrowelle",
+   "ru": "Микроволновка",
+   "ar": "فرن ميكروويف",
+   "hi": "माइक्रोवेव ओवन",
+   "id": "Oven microwave",
+   "ja": "電子レンジ",
+   "zh": "微波炉"
+  }
+ ],
+ "Mode": [
+  {
+   "meaning": "Statistical mode (most frequent value)",
+   "tools": [
+    "average-calculator",
+    "mean-median-mode-calculator"
+   ],
+   "es": "Moda",
+   "pt": "Moda",
+   "fr": "Mode",
+   "de": "Modalwert",
+   "ru": "Мода",
+   "ar": "المنوال",
+   "hi": "बहुलक",
+   "id": "Modus",
+   "ja": "最頻値",
+   "zh": "众数"
+  }
+ ],
+ "Modified": [
+  {
+   "meaning": "Modified version / modified text in a diff checker",
+   "tools": [
+    "diff-checker-code",
+    "text-diff-checker"
+   ],
+   "es": "Modificado",
+   "pt": "Modificado",
+   "fr": "Modifié",
+   "de": "Geändert",
+   "ru": "Измененный",
+   "ar": "معدَّل",
+   "hi": "बदला हुआ",
+   "id": "Diubah",
+   "ja": "変更後",
+   "zh": "修改后"
+  }
+ ],
+ "Mono": [
+  {
+   "meaning": "Monospace font",
+   "tools": [
+    "barcode-generator"
+   ],
+   "es": "Monoespacio",
+   "pt": "Monoespaçada",
+   "fr": "Monospace",
+   "de": "Monospace",
+   "ru": "Моноширинный",
+   "ar": "أحادي المسافة",
+   "hi": "मोनोस्पेस",
+   "id": "Monospace",
+   "ja": "等幅",
+   "zh": "等宽"
+  }
+ ],
+ "Most at once": [
+  {
+   "meaning": "Maximum simultaneous touch points on a screen",
+   "tools": [
+    "touch-screen-test"
+   ],
+   "es": "Máximo a la vez",
+   "pt": "Máximo simultâneo",
+   "fr": "Maximum simultané",
+   "de": "Max. gleichzeitig",
+   "ru": "Максимум одновременно",
+   "ar": "الحد الأقصى معًا",
+   "hi": "एक साथ सबसे ज़्यादा",
+   "id": "Terbanyak sekaligus",
+   "ja": "最大同時タッチ数",
+   "zh": "最多同时触控"
+  }
+ ],
+ "N": [
+  {
+   "meaning": "symbol of the unit",
+   "tools": [
+    "kg-to-newtons",
+    "newtons-to-kg",
+    "newtons-to-pounds",
+    "pounds-to-newtons"
+   ],
+   "es": "N",
+   "pt": "N",
+   "fr": "N",
+   "de": "N",
+   "ru": "Н",
+   "ar": "N",
+   "hi": "N",
+   "id": "N",
+   "ja": "N",
+   "zh": "N"
+  }
+ ],
+ "New": [
+  {
+   "meaning": "the new tire, against the current tire",
+   "tools": [
+    "tire-size-calculator"
+   ],
+   "es": "Nuevo",
+   "pt": "Novo",
+   "fr": "Nouveau",
+   "de": "Neu",
+   "ru": "Новая",
+   "ar": "الجديد",
+   "hi": "नया",
+   "id": "Baru",
+   "ja": "新",
+   "zh": "新"
+  }
+ ],
+ "Number": [
+  {
+   "meaning": "Identifier/code (e.g., invoice number)",
+   "tools": [
+    "invoice-generator"
+   ],
+   "es": "Número",
+   "pt": "Número",
+   "fr": "Numéro",
+   "de": "Nummer",
+   "ru": "Номер",
+   "ar": "الرقم",
+   "hi": "नंबर",
+   "id": "Nomor",
+   "ja": "番号",
+   "zh": "编号"
+  }
+ ],
+ "Number format": [
+  {
+   "meaning": "style of page numbers (e.g. 1, i, A)",
+   "tools": [
+    "add-page-numbers-to-pdf"
+   ],
+   "es": "Formato de numeración",
+   "pt": "Formato de numeração",
+   "fr": "Format de numérotation",
+   "de": "Nummernformat",
+   "ru": "Формат нумерации",
+   "ar": "تنسيق الأرقام",
+   "hi": "संख्या प्रारूप",
+   "id": "Format penomoran",
+   "ja": "番号の形式",
+   "zh": "页码格式"
+  }
+ ],
+ "Oct": [
+  {
+   "meaning": "Octal number representation (abbreviation)",
+   "tools": [
+    "ascii-table",
+    "html-entity-reference",
+    "http-status-codes",
+    "mime-types"
+   ],
+   "es": "Oct",
+   "pt": "Oct",
+   "fr": "Oct",
+   "de": "Okt",
+   "ru": "Oct",
+   "ar": "Oct",
+   "hi": "Oct",
+   "id": "Okt",
+   "ja": "8進",
+   "zh": "八进制"
+  }
+ ],
+ "Offset": [
+  {
+   "meaning": "byte or character index / offset in text or cipher",
+   "tools": [
+    "encrypt-decrypt-text"
+   ],
+   "es": "Desplazamiento",
+   "pt": "Deslocamento",
+   "fr": "Décalage",
+   "de": "Offset",
+   "ru": "Смещение",
+   "ar": "الإزاحة",
+   "hi": "ऑफ़सेट",
+   "id": "Offset",
+   "ja": "オフセット",
+   "zh": "偏移量"
+  }
+ ],
+ "Original": [
+  {
+   "meaning": "Original price, text, file size, or value",
+   "tools": [
+    "base64-to-file",
+    "base64-to-image",
+    "diff-checker-code",
+    "file-to-base64",
+    "grayscale-pdf",
+    "image-to-base64",
+    "invert-pdf-colors",
+    "percentage-off-calculator",
+    "svg-to-base64",
+    "text-diff-checker"
+   ],
+   "es": "Original",
+   "pt": "Original",
+   "fr": "Original",
+   "de": "Original",
+   "ru": "Исходный",
+   "ar": "الأصلي",
+   "hi": "मूल",
+   "id": "Asli",
+   "ja": "オリジナル",
+   "zh": "原始"
+  }
+ ],
+ "Pages": [
+  {
+   "meaning": "Apple Pages application / file format",
+   "tools": [
+    "keynote-to-pdf",
+    "numbers-to-pdf",
+    "pages-to-pdf"
+   ],
+   "es": "Pages",
+   "pt": "Pages",
+   "fr": "Pages",
+   "de": "Pages",
+   "ru": "Pages",
+   "ar": "Pages",
+   "hi": "Pages",
+   "id": "Pages",
+   "ja": "Pages",
+   "zh": "Pages"
+  }
+ ],
+ "Paid": [
+  {
+   "meaning": "Payment frequency or pay basis (e.g. hourly/annual pay period)",
+   "tools": [
+    "hourly-to-salary-calculator",
+    "salary-calculator"
+   ],
+   "es": "Frecuencia de pago",
+   "pt": "Frequência de pagamento",
+   "fr": "Fréquence de paie",
+   "de": "Zahlungsintervall",
+   "ru": "Периодичность выплат",
+   "ar": "دورية الدفع",
+   "hi": "भुगतान आवृत्ति",
+   "id": "Frekuensi pembayaran",
+   "ja": "支払頻度",
+   "zh": "发薪频率"
+  }
+ ],
+ "Pause": [
+  {
+   "meaning": "name of the Pause key on a computer keyboard, as printed on keyboards of that country",
+   "tools": [
+    "keyboard-tester"
+   ],
+   "es": "Pausa",
+   "pt": "Pause",
+   "fr": "Pause",
+   "de": "Pause",
+   "ru": "Pause",
+   "ar": "Pause",
+   "hi": "Pause",
+   "id": "Pause",
+   "ja": "Pause",
+   "zh": "Pause"
+  }
+ ],
+ "Period": [
+  {
+   "meaning": "Full stop punctuation mark",
+   "tools": [
+    "ascii-table",
+    "html-entity-reference",
+    "http-status-codes",
+    "keyboard-tester",
+    "mime-types"
+   ],
+   "es": "Punto",
+   "pt": "Ponto",
+   "fr": "Point",
+   "de": "Punkt",
+   "ru": "Точка",
+   "ar": "نقطة",
+   "hi": "पूर्ण विराम",
+   "id": "Titik",
+   "ja": "ピリオド",
+   "zh": "句号"
+  }
+ ],
+ "Pitch": [
+  {
+   "meaning": "Slope or inclination of a roof",
+   "tools": [
+    "roofing-calculator"
+   ],
+   "es": "Pendiente",
+   "pt": "Inclinação",
+   "fr": "Pente",
+   "de": "Dachneigung",
+   "ru": "Уклон",
+   "ar": "الميل",
+   "hi": "ढलान",
+   "id": "Kemiringan",
+   "ja": "勾配",
+   "zh": "坡度"
+  }
+ ],
+ "Power": [
+  {
+   "meaning": "Mathematical exponent/power",
+   "tools": [
+    "complex-number-calculator",
+    "exponential-growth-calculator",
+    "factorial-calculator",
+    "fibonacci-calculator",
+    "gcf-calculator",
+    "golden-ratio-calculator",
+    "inverse-trig-calculator",
+    "lcm-calculator",
+    "modulo-calculator",
+    "polynomial-root-calculator",
+    "trigonometry-calculator",
+    "vector-calculator"
+   ],
+   "es": "Potencia",
+   "pt": "Potência",
+   "fr": "Puissance",
+   "de": "Potenz",
+   "ru": "Степень",
+   "ar": "الأس",
+   "hi": "घात",
+   "id": "Pangkat",
+   "ja": "累乗",
+   "zh": "幂"
+  }
+ ],
+ "Principal": [
+  {
+   "meaning": "Principal loan balance or original invested amount (capital sum)",
+   "tools": [
+    "simple-interest-calculator"
+   ],
+   "es": "Capital",
+   "pt": "Principal",
+   "fr": "Capital",
+   "de": "Kapital",
+   "ru": "Основная сумма",
+   "ar": "رأس المال",
+   "hi": "मूलधन",
+   "id": "Pokok pinjaman",
+   "ja": "元金",
+   "zh": "本金"
+  }
+ ],
+ "Quote": [
+  {
+   "meaning": "Quotation / excerpt / citation",
+   "tools": [
+    "html-to-word",
+    "markdown-to-word",
+    "quote-finder",
+    "text-to-word"
+   ],
+   "es": "Cita",
+   "pt": "Citação",
+   "fr": "Citation",
+   "de": "Zitat",
+   "ru": "Цитата",
+   "ar": "اقتباس",
+   "hi": "उद्धरण",
+   "id": "Kutipan",
+   "ja": "引用",
+   "zh": "引用"
+  }
+ ],
+ "Quotes": [
+  {
+   "meaning": "Quotations / famous quotes",
+   "tools": [
+    "quote-finder"
+   ],
+   "es": "Citas",
+   "pt": "Citações",
+   "fr": "Citations",
+   "de": "Zitate",
+   "ru": "Цитаты",
+   "ar": "اقتباسات",
+   "hi": "अनमोल विचार",
+   "id": "Kutipan",
+   "ja": "名言",
+   "zh": "名言"
+  }
+ ],
+ "Raise": [
+  {
+   "meaning": "Monetary or general raise amount",
+   "tools": [
+    "salary-calculator"
+   ],
+   "es": "Aumento",
+   "pt": "Aumento",
+   "fr": "Augmentation",
+   "de": "Gehaltserhöhung",
+   "ru": "Повышение",
+   "ar": "الزيادة",
+   "hi": "वेतन बढ़ोतरी",
+   "id": "Kenaikan",
+   "ja": "昇給額",
+   "zh": "加薪金额"
+  }
+ ],
+ "Range": [
+  {
+   "meaning": "Statistical range (max minus min)",
+   "tools": [
+    "average-calculator",
+    "mean-median-mode-calculator"
+   ],
+   "es": "Rango",
+   "pt": "Amplitude",
+   "fr": "Étendue",
+   "de": "Spannweite",
+   "ru": "Размах",
+   "ar": "المدى",
+   "hi": "परास",
+   "id": "Rentang",
+   "ja": "範囲",
+   "zh": "极差"
+  }
+ ],
+ "Record again": [
+  {
+   "meaning": "Record screen/video again",
+   "tools": [
+    "screen-recorder"
+   ],
+   "es": "Grabar de nuevo",
+   "pt": "Gravar novamente",
+   "fr": "Réenregistrer",
+   "de": "Erneut aufnehmen",
+   "ru": "Записать заново",
+   "ar": "إعادة التسجيل",
+   "hi": "फिर से रिकॉर्ड करें",
+   "id": "Rekam ulang",
+   "ja": "もう一度録画",
+   "zh": "重新录制"
+  }
+ ],
+ "Recording": [
+  {
+   "meaning": "Recording video/screen (status)",
+   "tools": [
+    "screen-recorder"
+   ],
+   "es": "Grabando",
+   "pt": "Gravando",
+   "fr": "Enregistrement en cours",
+   "de": "Aufnahme läuft",
+   "ru": "Идёт запись",
+   "ar": "جارٍ التسجيل",
+   "hi": "रिकॉर्डिंग जारी है",
+   "id": "Merekam",
+   "ja": "録画中",
+   "zh": "正在录制"
+  }
+ ],
+ "Reference": [
+  {
+   "meaning": "Reference guide / cheat sheet",
+   "tools": [
+    "morse-code-translator",
+    "nato-phonetic-alphabet-translator"
+   ],
+   "es": "Referencia",
+   "pt": "Referência",
+   "fr": "Référence",
+   "de": "Referenz",
+   "ru": "Справочник",
+   "ar": "دليل مرجعي",
+   "hi": "रेफ़रेंस",
+   "id": "Referensi",
+   "ja": "リファレンス",
+   "zh": "参考指南"
+  }
+ ],
+ "Right": [
+  {
+   "meaning": "Right-tail probability",
+   "tools": [
+    "z-score-calculator"
+   ],
+   "es": "Cola derecha",
+   "pt": "Cauda direita",
+   "fr": "Unilatéral à droite",
+   "de": "Rechtsseitig",
+   "ru": "Правосторонний",
+   "ar": "الطرف الأيمن",
+   "hi": "दायाँ छोर",
+   "id": "Ekor kanan",
+   "ja": "右側",
+   "zh": "右尾"
+  }
+ ],
+ "Roll": [
+  {
+   "meaning": "Roll dice (verb/action)",
+   "tools": [
+    "dice-roller"
+   ],
+   "es": "Tirar",
+   "pt": "Rolar",
+   "fr": "Lancer",
+   "de": "Würfeln",
+   "ru": "Бросить",
+   "ar": "رمي",
+   "hi": "फेंकें",
+   "id": "Lempar",
+   "ja": "振る",
+   "zh": "掷"
+  }
+ ],
+ "Running": [
+  {
+   "meaning": "Timer state (active / in progress)",
+   "tools": [
+    "online-timer"
+   ],
+   "es": "En curso",
+   "pt": "Em execução",
+   "fr": "En cours",
+   "de": "Läuft",
+   "ru": "Идёт",
+   "ar": "قيد التشغيل",
+   "hi": "चल रहा है",
+   "id": "Berjalan",
+   "ja": "動作中",
+   "zh": "运行中"
+  }
+ ],
+ "Sample": [
+  {
+   "meaning": "Preview sample / example data",
+   "tools": [
+    "barcode-generator",
+    "color-palette-generator",
+    "csv-to-excel",
+    "csv-to-json",
+    "docx-to-markdown",
+    "docx-to-text",
+    "excel-to-csv",
+    "excel-to-json",
+    "html-to-markdown",
+    "json-to-csv",
+    "json-to-yaml",
+    "json-viewer",
+    "markdown-to-html",
+    "yaml-to-json"
+   ],
+   "es": "Muestra",
+   "pt": "Exemplo",
+   "fr": "Exemple",
+   "de": "Beispiel",
+   "ru": "Образец",
+   "ar": "نموذج",
+   "hi": "नमूना",
+   "id": "Contoh",
+   "ja": "サンプル",
+   "zh": "示例"
+  }
+ ],
+ "Saved": [
+  {
+   "meaning": "Amount saved (storage, bytes, or percentage reduction)",
+   "tools": [
+    "css-formatter",
+    "css-minifier",
+    "csv-to-html-table",
+    "csv-to-sql",
+    "csv-to-tsv",
+    "csv-to-xml",
+    "csv-to-yaml",
+    "env-to-json",
+    "html-formatter",
+    "html-minifier",
+    "html-table-to-csv",
+    "javascript-beautifier",
+    "json-to-env",
+    "json-to-html-table",
+    "json-to-jsonl",
+    "json-to-markdown-table",
+    "json-to-sql",
+    "json-to-toml",
+    "jsonl-to-json",
+    "markdown-to-text",
+    "toml-to-json",
+    "tsv-to-csv",
+    "xml-to-csv",
+    "xml-to-yaml",
+    "yaml-formatter",
+    "yaml-validator"
+   ],
+   "es": "Ahorrado",
+   "pt": "Economizado",
+   "fr": "Économisé",
+   "de": "Gespart",
+   "ru": "Сэкономлено",
+   "ar": "تم توفيره",
+   "hi": "बचत",
+   "id": "Dihemat",
+   "ja": "削減量",
+   "zh": "已节省"
+  }
+ ],
+ "Scale": [
+  {
+   "meaning": "Scale / Rescale (verb, tab/action name)",
+   "tools": [
+    "ratio-calculator"
+   ],
+   "es": "Escalar",
+   "pt": "Redimensionar",
+   "fr": "Mettre à l'échelle",
+   "de": "Skalieren",
+   "ru": "Масштабировать",
+   "ar": "تحجيم",
+   "hi": "स्केल करें",
+   "id": "Ubah skala",
+   "ja": "拡大・縮小",
+   "zh": "缩放"
+  }
+ ],
+ "Score": [
+  {
+   "meaning": "Grade or marks in a class/exam",
+   "tools": [
+    "grade-calculator"
+   ],
+   "es": "Nota",
+   "pt": "Nota",
+   "fr": "Note",
+   "de": "Note",
+   "ru": "Оценка",
+   "ar": "الدرجة",
+   "hi": "अंक",
+   "id": "Nilai",
+   "ja": "成績",
+   "zh": "分数"
+  }
+ ],
+ "Sentence": [
+  {
+   "meaning": "A grammatical sentence of text",
+   "tools": [
+    "sentence-counter"
+   ],
+   "es": "Oración",
+   "pt": "Frase",
+   "fr": "Phrase",
+   "de": "Satz",
+   "ru": "Предложение",
+   "ar": "جملة",
+   "hi": "वाक्य",
+   "id": "Kalimat",
+   "ja": "文",
+   "zh": "句子"
+  }
+ ],
+ "Sentences": [
+  {
+   "meaning": "Units of generation (generate X sentences)",
+   "tools": [
+    "lorem-ipsum-generator",
+    "split-text"
+   ],
+   "es": "Oraciones",
+   "pt": "Frases",
+   "fr": "Phrases",
+   "de": "Sätze",
+   "ru": "Предложения",
+   "ar": "جمل",
+   "hi": "वाक्य",
+   "id": "Kalimat",
+   "ja": "文",
+   "zh": "句子"
+  }
+ ],
+ "Sheet size": [
+  {
+   "meaning": "Drywall/gypsum board dimensions",
+   "tools": [
+    "drywall-calculator"
+   ],
+   "es": "Tamaño de la placa",
+   "pt": "Tamanho da placa",
+   "fr": "Dimensions des plaques",
+   "de": "Plattengröße",
+   "ru": "Размер плиты",
+   "ar": "حجم اللوح",
+   "hi": "शीट का साइज़",
+   "id": "Ukuran papan",
+   "ja": "ボードのサイズ",
+   "zh": "板材尺寸"
+  }
+ ],
+ "Shift": [
+  {
+   "meaning": "Shift key on keyboard",
+   "tools": [
+    "keyboard-tester"
+   ],
+   "es": "Shift",
+   "pt": "Shift",
+   "fr": "Maj",
+   "de": "Umschalt",
+   "ru": "Shift",
+   "ar": "Shift",
+   "hi": "Shift",
+   "id": "Shift",
+   "ja": "Shift",
+   "zh": "Shift"
+  }
+ ],
+ "Source": [
+  {
+   "meaning": "Metadata/data origin source",
+   "tools": [
+    "image-metadata-viewer",
+    "remove-exif-data"
+   ],
+   "es": "Fuente",
+   "pt": "Fonte",
+   "fr": "Source",
+   "de": "Quelle",
+   "ru": "Источник",
+   "ar": "المصدر",
+   "hi": "स्रोत",
+   "id": "Sumber",
+   "ja": "ソース",
+   "zh": "来源"
+  }
+ ],
+ "Space": [
+  {
+   "meaning": "Mathematical/geometric space (2D/3D dimension)",
+   "tools": [
+    "distance-and-midpoint-calculator"
+   ],
+   "es": "Espacio",
+   "pt": "Espaço",
+   "fr": "Espace",
+   "de": "Raum",
+   "ru": "Пространство",
+   "ar": "الفضاء",
+   "hi": "स्थान",
+   "id": "Ruang",
+   "ja": "空間",
+   "zh": "空间"
+  }
+ ],
+ "Split": [
+  {
+   "meaning": "Split-complementary color harmony",
+   "tools": [
+    "color-palette-generator"
+   ],
+   "es": "Complementario adyacente",
+   "pt": "Dividido",
+   "fr": "Complémentaire adjacent",
+   "de": "Geteilt-komplementär",
+   "ru": "Раздельно-комплементарная",
+   "ar": "مكمل منقسم",
+   "hi": "स्प्लिट-पूरक",
+   "id": "Split-komplementer",
+   "ja": "分裂補色",
+   "zh": "分裂互补"
+  }
+ ],
+ "Start": [
+  {
+   "meaning": "Start action button (timer, stopwatch, metronome)",
+   "tools": [
+    "guitar-tuner",
+    "interval-timer",
+    "metronome",
+    "online-timer",
+    "pomodoro-timer",
+    "stopwatch"
+   ],
+   "es": "Iniciar",
+   "pt": "Iniciar",
+   "fr": "Démarrer",
+   "de": "Starten",
+   "ru": "Старт",
+   "ar": "بدء",
+   "hi": "शुरू करें",
+   "id": "Mulai",
+   "ja": "スタート",
+   "zh": "开始"
+  }
+ ],
+ "Start recording": [
+  {
+   "meaning": "Start video/screen recording",
+   "tools": [
+    "screen-recorder"
+   ],
+   "es": "Iniciar grabación",
+   "pt": "Iniciar gravação",
+   "fr": "Démarrer l'enregistrement",
+   "de": "Aufnahme starten",
+   "ru": "Начать запись",
+   "ar": "بدء التسجيل",
+   "hi": "रिकॉर्डिंग शुरू करें",
+   "id": "Mulai merekam",
+   "ja": "録画開始",
+   "zh": "开始录制"
+  }
+ ],
+ "State": [
+  {
+   "meaning": "Geographical administrative state (US state or EXIF state)",
+   "tools": [
+    "image-metadata-viewer",
+    "remove-exif-data",
+    "sales-tax-calculator"
+   ],
+   "es": "Estado",
+   "pt": "Estado",
+   "fr": "État",
+   "de": "Bundesland",
+   "ru": "Штат",
+   "ar": "الولاية",
+   "hi": "राज्य",
+   "id": "Negara bagian",
+   "ja": "州",
+   "zh": "州/省"
+  }
+ ],
+ "Stone": [
+  {
+   "meaning": "Stone shape / rock shape preset for border radius",
+   "tools": [
+    "border-radius-generator"
+   ],
+   "es": "Piedra",
+   "pt": "Pedra",
+   "fr": "Pierre",
+   "de": "Stein",
+   "ru": "Камень",
+   "ar": "حجر",
+   "hi": "पत्थर",
+   "id": "Batu",
+   "ja": "ストーン",
+   "zh": "石头"
+  }
+ ],
+ "Subject": [
+  {
+   "meaning": "Visual subject of an image",
+   "tools": [
+    "blur-background",
+    "change-background-color",
+    "profile-picture-maker",
+    "remove-background",
+    "sticker-maker",
+    "transparent-background-maker",
+    "white-background-for-product-photos"
+   ],
+   "es": "Sujeto",
+   "pt": "Objeto principal",
+   "fr": "Sujet",
+   "de": "Motiv",
+   "ru": "Объект",
+   "ar": "العنصر",
+   "hi": "मुख्य वस्तु",
+   "id": "Subjek",
+   "ja": "被写体",
+   "zh": "主体"
+  }
+ ],
+ "Sun": [
+  {
+   "meaning": "Sunday (abbreviated)",
+   "tools": [
+    "business-days-calculator",
+    "date-calculator",
+    "date-difference-calculator"
+   ],
+   "es": "Dom",
+   "pt": "Dom",
+   "fr": "Dim",
+   "de": "So",
+   "ru": "Вс",
+   "ar": "أحد",
+   "hi": "रवि",
+   "id": "Min",
+   "ja": "日",
+   "zh": "周日"
+  },
+  {
+   "meaning": "Sunlight / exposure to sun",
+   "tools": [
+    "btu-calculator"
+   ],
+   "es": "Sol",
+   "pt": "Sol",
+   "fr": "Ensoleillement",
+   "de": "Sonne",
+   "ru": "Освещённость солнцем",
+   "ar": "التعرّض للشمس",
+   "hi": "धूप",
+   "id": "Paparan matahari",
+   "ja": "日当たり",
+   "zh": "日照"
+  }
+ ],
+ "Symbols": [
+  {
+   "meaning": "Special characters / punctuation (e.g. !@#$) for password generation",
+   "tools": [
+    "password-generator"
+   ],
+   "es": "Símbolos",
+   "pt": "Símbolos",
+   "fr": "Symboles",
+   "de": "Sonderzeichen",
+   "ru": "Спецсимволы",
+   "ar": "رموز",
+   "hi": "चिह्न",
+   "id": "Simbol",
+   "ja": "記号",
+   "zh": "特殊符号"
+  }
+ ],
+ "T": [
+  {
+   "meaning": "Tails abbreviation in coin flip (Heads vs Tails)",
+   "tools": [
+    "coin-flip"
+   ],
+   "es": "C",
+   "pt": "C",
+   "fr": "P",
+   "de": "Z",
+   "ru": "Р",
+   "ar": "ك",
+   "hi": "प",
+   "id": "E",
+   "ja": "裏",
+   "zh": "反"
+  }
+ ],
+ "Target": [
+  {
+   "meaning": "Target date / time",
+   "tools": [
+    "countdown-timer"
+   ],
+   "es": "Fecha objetivo",
+   "pt": "Data-alvo",
+   "fr": "Date cible",
+   "de": "Zieldatum",
+   "ru": "Целевая дата",
+   "ar": "الموعد المستهدف",
+   "hi": "लक्षित समय",
+   "id": "Waktu target",
+   "ja": "目標日時",
+   "zh": "目标日期"
+  }
+ ],
+ "Term": [
+  {
+   "meaning": "Word or search expression in text analysis",
+   "tools": [
+    "word-counter",
+    "word-frequency-counter"
+   ],
+   "es": "Término",
+   "pt": "Termo",
+   "fr": "Terme",
+   "de": "Begriff",
+   "ru": "Термин",
+   "ar": "المصطلح",
+   "hi": "शब्द",
+   "id": "Istilah",
+   "ja": "単語",
+   "zh": "词语"
+  }
+ ],
+ "Title": [
+  {
+   "meaning": "Title case capitalization option",
+   "tools": [
+    "number-to-words-converter"
+   ],
+   "es": "Tipo título",
+   "pt": "Iniciais Maiúsculas",
+   "fr": "Casse de titre",
+   "de": "Hauptwörter groß",
+   "ru": "Как в заголовках",
+   "ar": "حالة العنوان",
+   "hi": "शीर्षक जैसा",
+   "id": "Huruf besar di awal kata",
+   "ja": "各単語の先頭を大文字",
+   "zh": "标题式大小写"
+  }
+ ],
+ "To": [
+  {
+   "meaning": "Ending point in time/range/sequence",
+   "tools": [
+    "extract-frames-from-video",
+    "prime-number-checker"
+   ],
+   "es": "Hasta",
+   "pt": "Até",
+   "fr": "À",
+   "de": "Bis",
+   "ru": "По",
+   "ar": "إلى",
+   "hi": "तक",
+   "id": "Sampai",
+   "ja": "終了",
+   "zh": "至"
+  }
+ ],
+ "Tree": [
+  {
+   "meaning": "Hierarchical data tree view",
+   "tools": [
+    "json-viewer"
+   ],
+   "es": "Árbol",
+   "pt": "Árvore",
+   "fr": "Arborescence",
+   "de": "Baumstruktur",
+   "ru": "Дерево",
+   "ar": "شجرة",
+   "hi": "ट्री",
+   "id": "Pohon",
+   "ja": "ツリー",
+   "zh": "树状图"
+  }
+ ],
+ "Value": [
+  {
+   "meaning": "Monetary value / worth",
+   "tools": [
+    "dividend-calculator"
+   ],
+   "es": "Valor",
+   "pt": "Valor",
+   "fr": "Valeur",
+   "de": "Wert",
+   "ru": "Стоимость",
+   "ar": "القيمة",
+   "hi": "मूल्य",
+   "id": "Nilai",
+   "ja": "価値",
+   "zh": "价值"
+  }
+ ],
+ "Variance": [
+  {
+   "meaning": "Budget variance (difference between budget and actual)",
+   "tools": [
+    "budget-calculator"
+   ],
+   "es": "Variación",
+   "pt": "Variação orçamentária",
+   "fr": "Écart",
+   "de": "Abweichung",
+   "ru": "Отклонение",
+   "ar": "فرق الميزانية",
+   "hi": "बजट अंतर",
+   "id": "Varians anggaran",
+   "ja": "差異",
+   "zh": "差异"
+  }
+ ],
+ "Visible": [
+  {
+   "meaning": "Visibility state (visible vs hidden/blurred)",
+   "tools": [
+    "anonymize-chat-screenshot",
+    "blur-face-in-photo",
+    "blur-faces-in-video",
+    "blur-license-plate",
+    "censor-image",
+    "pixelate-image",
+    "redact-id-card",
+    "redact-scanned-document",
+    "redact-screen-recording",
+    "redact-screenshot",
+    "redact-signature"
+   ],
+   "es": "Visible",
+   "pt": "Visível",
+   "fr": "Visible",
+   "de": "Sichtbar",
+   "ru": "Видимый",
+   "ar": "مرئي",
+   "hi": "दृश्यमान",
+   "id": "Terlihat",
+   "ja": "表示",
+   "zh": "可见"
+  }
+ ],
+ "Volume": [
+  {
+   "meaning": "Audio loudness level",
+   "tools": [
+    "alarm-clock",
+    "interval-timer",
+    "metronome",
+    "online-timer",
+    "pomodoro-timer",
+    "stopwatch",
+    "tone-generator",
+    "wheel-spinner",
+    "white-noise-generator",
+    "yes-or-no-wheel"
+   ],
+   "es": "Volumen",
+   "pt": "Volume",
+   "fr": "Volume",
+   "de": "Lautstärke",
+   "ru": "Громкость",
+   "ar": "مستوى الصوت",
+   "hi": "आवाज़",
+   "id": "Volume",
+   "ja": "音量",
+   "zh": "音量"
+  }
+ ],
+ "W": [
+  {
+   "meaning": "symbol of the unit",
+   "tools": [
+    "btu-to-kw",
+    "btu-to-tons",
+    "btu-to-watts",
+    "electricity-cost-calculator",
+    "hp-to-kw",
+    "hp-to-watts",
+    "kw-to-btu",
+    "kw-to-hp",
+    "kw-to-watts",
+    "solar-panel-calculator",
+    "tons-to-btu",
+    "watts-to-btu",
+    "watts-to-hp",
+    "watts-to-kw"
+   ],
+   "es": "W",
+   "pt": "W",
+   "fr": "W",
+   "de": "W",
+   "ru": "Вт",
+   "ar": "W",
+   "hi": "W",
+   "id": "W",
+   "ja": "W",
+   "zh": "W"
+  }
+ ],
+ "Weight": [
+  {
+   "meaning": "Relative importance / weighting factor",
+   "tools": [
+    "grade-calculator",
+    "random-picker"
+   ],
+   "es": "Ponderación",
+   "pt": "Peso",
+   "fr": "Pondération",
+   "de": "Gewichtung",
+   "ru": "Вес",
+   "ar": "الوزن النسبي",
+   "hi": "भार",
+   "id": "Bobot",
+   "ja": "重み",
+   "zh": "权重"
+  }
+ ],
+ "Windows": [
+  {
+   "meaning": "Architectural building windows",
+   "tools": [
+    "drywall-calculator"
+   ],
+   "es": "Ventanas",
+   "pt": "Janelas",
+   "fr": "Fenêtres",
+   "de": "Fenster",
+   "ru": "Окна",
+   "ar": "النوافذ",
+   "hi": "खिड़कियाँ",
+   "id": "Jendela",
+   "ja": "窓",
+   "zh": "窗户"
+  }
+ ],
+ "Write": [
+  {
+   "meaning": "Write file permission (chmod)",
+   "tools": [
+    "chmod-calculator"
+   ],
+   "es": "Escribir",
+   "pt": "Gravação",
+   "fr": "Écriture",
+   "de": "Schreiben",
+   "ru": "Запись",
+   "ar": "كتابة",
+   "hi": "राइट",
+   "id": "Tulis",
+   "ja": "書き込み",
+   "zh": "写入"
+  }
+ ],
+ "over": [
+  {
+   "meaning": "Watermark layer placed on top of content ('over' vs 'behind')",
+   "tools": [
+    "watermark-pdf"
+   ],
+   "es": "por encima",
+   "pt": "por cima",
+   "fr": "au-dessus",
+   "de": "darüber",
+   "ru": "сверху",
+   "ar": "فوق",
+   "hi": "ऊपर",
+   "id": "di atas",
+   "ja": "前面",
+   "zh": "上方"
+  }
+ ],
+ "t": [
+  {
+   "meaning": "symbol of the unit",
+   "tools": [
+    "tonnes-to-tons",
+    "tons-to-tonnes"
+   ],
+   "es": "t",
+   "pt": "t",
+   "fr": "t",
+   "de": "t",
+   "ru": "т",
+   "ar": "t",
+   "hi": "t",
+   "id": "t",
+   "ja": "t",
+   "zh": "t"
+  }
+ ],
+ "up": [
+  {
+   "meaning": "rounding direction: up",
+   "tools": [
+    "rounding-calculator"
+   ],
+   "es": "hacia arriba",
+   "pt": "para cima",
+   "fr": "vers le haut",
+   "de": "auf",
+   "ru": "вверх",
+   "ar": "للأعلى",
+   "hi": "ऊपर",
+   "id": "ke atas",
+   "ja": "切り上げ",
+   "zh": "向上"
+  }
+ ],
+ "was": [
+  {
+   "meaning": "copula was (e.g. name was never in top 1,000)",
+   "tools": [
+    "baby-name-popularity"
+   ],
+   "es": "fue",
+   "pt": "foi",
+   "fr": "était",
+   "de": "war",
+   "ru": "было",
+   "ar": "كان",
+   "hi": "था",
+   "id": "dulu",
+   "ja": "でした",
+   "zh": "曾是"
+  }
+ ],
+ "years": [
+  {
+   "meaning": "age in years, the unit after an age such as \"35 years\"",
+   "tools": [
+    "army-body-fat-calculator",
+    "bmr-calculator",
+    "body-fat-calculator",
+    "calorie-calculator",
+    "cat-age-calculator",
+    "dog-age-calculator",
+    "macro-calculator",
+    "target-heart-rate-calculator",
+    "tdee-calculator",
+    "vo2-max-calculator",
+    "water-intake-calculator",
+    "weight-loss-calculator"
+   ],
+   "es": "años",
+   "pt": "anos",
+   "fr": "ans",
+   "de": "Jahre",
+   "ru": "лет",
+   "ar": "سنة",
+   "hi": "साल",
+   "id": "tahun",
+   "ja": "歳",
+   "zh": "岁"
+  }
+ ]
+}

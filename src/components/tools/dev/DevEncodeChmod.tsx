@@ -173,21 +173,9 @@ function toSymbolicCommand(mode: Mode): string {
   return [...parts, ...specials].join(',')
 }
 
-function describe(mode: Mode, isDirectory: boolean): string[] {
-  const lines: string[] = []
-  for (const who of WHO) {
-    const bits = mode.bits[who.id]
-    const allowed = WHAT.filter((entry) => bits[entry.id]).map((entry) =>
-      isDirectory ? entry.dirMeaning : entry.fileMeaning,
-    )
-    lines.push(
-      allowed.length === 0
-        ? `${who.label}: no access at all.`
-        : `${who.label} can ${allowed.join(', ')}.`,
-    )
-  }
-  return lines
-}
+/** What one class of user may do, for example "open and read the contents, modify or truncate the file". */
+const rightsOf = (mode: Mode, who: Who, isDirectory: boolean): string[] =>
+  WHAT.filter((entry) => mode.bits[who][entry.id]).map((entry) => (isDirectory ? entry.dirMeaning : entry.fileMeaning))
 
 export default function DevEncodeChmod() {
   const [mode, setMode] = useState<Mode>(() => fromOctal('644') ?? EMPTY)
@@ -426,9 +414,15 @@ export default function DevEncodeChmod() {
 
       <ToolPanel title="What this mode allows">
         <ul className="space-y-1.5 text-sm text-muted-foreground">
-          {describe(mode, isDirectory).map((line) => (
-            <li key={line}>{line}</li>
-          ))}
+          {WHO.map((who) => {
+            const rights = rightsOf(mode, who.id, isDirectory)
+            return (
+              <li key={who.id}>
+                <span className="font-medium text-foreground">{who.label}: </span>
+                {rights.length === 0 ? 'no access' : rights.map((right, i) => <span key={right}>{i ? <>, {right}</> : right}</span>)}
+              </li>
+            )
+          })}
         </ul>
 
         <Formula caption="Each digit is the sum of read 4, write 2 and execute 1 for that class of user.">

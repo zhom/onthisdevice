@@ -50,7 +50,7 @@ const sections: { id: string; title: string }[] = [
       The tools are free, for private and commercial work. Your files stay yours. Check important results yourself,
       because the site comes without a warranty.
     </p>
-    <p class="enter mt-5 text-[0.875rem] text-muted-foreground" style="--i:2">Last updated {longDate(updated)}</p>
+    <p class="enter mt-5 text-[0.875rem] text-muted-foreground" style="--i:2">Last updated <time datetime={updated} translate="no">{longDate(updated)}</time></p>
   </Container>
 
   <Container size="narrow" class="pt-14 sm:pt-20">

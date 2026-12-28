@@ -83,7 +83,7 @@ export default function RaceTimePredictor() {
             <span className="text-sm font-medium leading-none">Your time</span>
             <div className="grid grid-cols-3 gap-2">
               <NumberField id="rt-h" label="Hours" value={h} onChange={setH} unit="h" dp={0} max={24} placeholder="0" />
-              <NumberField id="rt-m" label="Minutes" value={m} onChange={setM} unit="m" dp={0} max={59} placeholder="0" />
+              <NumberField id="rt-m" label="Minutes" value={m} onChange={setM} unit="min" dp={0} max={59} placeholder="0" />
               <NumberField id="rt-s" label="Seconds" value={s} onChange={setS} unit="s" dp={0} max={59} placeholder="0" />
             </div>
           </div>

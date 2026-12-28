@@ -38,8 +38,8 @@ const rows = [
 <h2>How to convert {from.plural} to {to.plural}</h2>
 <p>
   The formula is <strong>{formula}</strong>. For example, {example}.
-  {note ? <> {note}</> : null}
 </p>
+{note ? <p translate="no">{note}</p> : null}
 
 <h2>How the units are defined</h2>
 <p>{from.def} {from.uses}</p>

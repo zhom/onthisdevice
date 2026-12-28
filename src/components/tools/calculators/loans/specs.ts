@@ -511,10 +511,10 @@ export function vehicleLoan(price: number, down: number, trade: number, taxPct: 
   return { tax, financed, s, total: sum(down, trade, s.totalPaid) }
 }
 
-function vehicleSpec(kind: string, price: string, down: string, rate: string, terms: number[], term: number, fees: string): Spec {
+function vehicleSpec(kind: string, priceLabel: string, price: string, down: string, rate: string, terms: number[], term: number, fees: string): Spec {
   return {
     inputs: [
-      money('price', `${kind} price`, price, { above: 0 }),
+      money('price', priceLabel, price, { above: 0 }),
       money('down', 'Down payment', down, { half: true }),
       money('trade', 'Trade-in value', '0', { half: true }),
       percent('tax', 'Sales tax', '6', { half: true, max: 30 }),
@@ -729,9 +729,9 @@ export const specs: Record<string, Spec> = {
   'interest-only-loan-calculator': interestOnlySpec,
   'balloon-payment-calculator': balloonSpec,
   'personal-loan-calculator': personalSpec,
-  'boat-loan-calculator': vehicleSpec('Boat', '45000', '5000', '8.5', [60, 120, 180, 240], 180, '600'),
-  'rv-loan-calculator': vehicleSpec('RV', '90000', '10000', '8.25', [60, 120, 180, 240], 180, '900'),
-  'motorcycle-loan-calculator': vehicleSpec('Motorcycle', '15000', '1500', '9.5', [24, 36, 48, 60, 72], 60, '400'),
+  'boat-loan-calculator': vehicleSpec('Boat', 'Boat price', '45000', '5000', '8.5', [60, 120, 180, 240], 180, '600'),
+  'rv-loan-calculator': vehicleSpec('RV', 'RV price', '90000', '10000', '8.25', [60, 120, 180, 240], 180, '900'),
+  'motorcycle-loan-calculator': vehicleSpec('Motorcycle', 'Motorcycle price', '15000', '1500', '9.5', [24, 36, 48, 60, 72], 60, '400'),
   'loan-comparison-calculator': comparisonSpec,
   'mortgage-points-calculator': pointsSpec,
   'rent-affordability-calculator': rentSpec,

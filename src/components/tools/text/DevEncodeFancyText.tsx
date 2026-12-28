@@ -436,7 +436,7 @@ function StyleRow({ style, output }: { style: Style; output: string }) {
   return (
     <li className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
       <div className="min-w-0 flex-1">
-        <p className="text-[15px] leading-7 break-words text-foreground" lang="en">
+        <p className="text-[15px] leading-7 break-words text-foreground" lang="en" translate="no">
           {output || <span className="text-muted-foreground">–</span>}
         </p>
         <p className="mt-0.5 text-xs text-muted-foreground">

@@ -6,6 +6,9 @@
  *
  * i18n/fixed.json holds translations chosen by a person, by their English text. They win over the
  * messages, and the scripts never change them: correct a translation there.
+ *
+ * i18n/senses.json is for a short text that means something else in some tools ("Dec" is a month
+ * on a chart and a number system in an ASCII table). It names those tools and their translations.
  */
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
@@ -22,6 +25,13 @@ export const loadKeywords = (code, root = process.cwd()) => read(file(root, 'key
 export function loadFixed(code, root = process.cwd()) {
   const all = read(path.join(root, 'i18n', 'fixed.json'))
   return Object.fromEntries(Object.entries(all).flatMap(([text, by]) => (by[code] ? [[text, by[code]]] : [])))
+}
+
+/** Translations that only some tools use: slug -> { English text -> translation }. */
+export function loadSenses(code, root = process.cwd()) {
+  const by = {}
+  for (const [text, senses] of Object.entries(read(path.join(root, 'i18n', 'senses.json')))) for (const s of senses) for (const slug of s.tools) (by[slug] ??= {})[text] = s[code]
+  return by
 }
 
 /** One entry per line, sorted, so a change shows as a small diff. */

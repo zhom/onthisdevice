@@ -82,7 +82,7 @@ const sections: { id: string; title: string }[] = [
     <p class="t-lead enter mt-6 max-w-2xl" style="--i:1">
       All {TOOL_COUNT_TEXT} tools run inside your browser. The site has no API that receives your data, no database and no accounts.
     </p>
-    <p class="enter mt-5 text-[0.875rem] text-muted-foreground" style="--i:2">Last updated {longDate(updated)}</p>
+    <p class="enter mt-5 text-[0.875rem] text-muted-foreground" style="--i:2">Last updated <time datetime={updated} translate="no">{longDate(updated)}</time></p>
   </Container>
 
   <Container size="narrow" class="pt-14 sm:pt-20">

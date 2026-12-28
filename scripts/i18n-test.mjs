@@ -10,7 +10,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { transformWithOxc } from 'vite'
 import { isProse, transform } from '../i18n/ast.mjs'
 import { collect, localUrl, translatePage } from '../i18n/html.mjs'
-import { loadMessages } from '../i18n/store.mjs'
+import { loadMessages, loadSenses } from '../i18n/store.mjs'
+import { readStrings } from '../i18n/strings.mjs'
 import { TRANSLATED, inLocale, splitPath } from '../src/lib/i18n/locales.ts'
 import { parseMessage, pluralKey } from '../src/lib/i18n/messages.ts'
 import { fault } from './i18n/model.mjs'
@@ -77,6 +78,20 @@ eq('Russian plurals', [1, 3, 5, 21, 112].map((n) => countOf(n, 'page', 'pages'))
 eq('files keep their address', [runtime.h('/licenses/README.txt'), runtime.h('/all-tools?q=a.b'), runtime.h('/')], ['/licenses/README.txt', '/ru/all-tools?q=a.b', '/ru'])
 speak(null)
 
+/* ── one message for a word at the start and inside of a sentence ── */
+{
+  const keep = globalThis.__otdMessages
+  const word = (intl, messages, ...values) => {
+    globalThis.__otdMessages = { prefix: '/x', intl, messages }
+    return values.map((v) => runtime.d(v))
+  }
+  eq('a label inside a sentence', word('es', { Water: 'Agua', PDF: 'PDF' }, 'water', 'Water', 'pDF'), ['agua', 'Agua', 'PDF'])
+  eq('a word as a label', word('ru', { meters: 'метры' }, 'Meters', 'METERS'), ['Метры', 'METERS'])
+  eq('German nouns', word('de', { Water: 'Wasser' }, 'water'), ['Wasser'])
+  eq('symbols keep their case', word('ru', { m: 'м' }, 'M'), ['M'])
+  globalThis.__otdMessages = keep
+}
+
 /* ── text that a module builds while it loads ── */
 {
   const early = transform('t.ts', "const name = (n: number) => `Class of ${n} years`\nexport const LIST = [3, 5].map((n) => ({ label: name(n) }))\nexport const show = (i: number) => name(i)")
@@ -118,6 +133,25 @@ eq('links', ['/a?q=1#b', '//x.y', 'mailto:a@b.c', '#top', '/og/a.png', '/es/a', 
 /* ── answers of the model ── */
 eq('placeholders must match', [fault('Use {0} of <1>{2}</1>', '<1>{2}</1> de {0}', es), fault('Use {0}', 'Usa', es), fault('See <0>this</0>', 'Mira esto', es), fault('{0} <1>Press</1>', '{0}Pulsa</2> <1>ya</1>', es)], [null, 'placeholders differ', 'placeholders differ', 'a tag without its partner'])
 eq('plural forms must be complete', [fault('# page | # pages', '{"one":"# a","few":"# b","many":"# c","other":"# d"}', ru), Boolean(fault('# page | # pages', '{"one":"# a","other":"# d"}', ru))], [null, true])
+
+eq('no plural forms for a plain text', fault('tons of refrigeration', '{"other":"冷凍トン"}', TRANSLATED.find((l) => l.code === 'ja')), 'plural forms for a plain text')
+
+/* ── words that look like code, but are shown ── */
+const words = (source) => transform('a.ts', source).messages.map((m) => m.text)
+eq('names of a unit', words("const u = { id: 'm', name: 'meter', plural: 'meters', symbol: 'm', factor: '1' }"), ['meter', 'meters', 'm'])
+eq('a label of one word', words("const c = [{ id: 'x', label: 'lines', sort: 'lines' }]"), ['lines'])
+eq('a sentence in place of a value', words("const r = (v) => ({ label: 'Total', value: v ? `${v} A` : 'Add a voltage', state: v ? 'Not set' : 'x' })").includes('Add a voltage'), true)
+
+/* ── words with another meaning in some tools ── */
+{
+  const senses = JSON.parse(fs.readFileSync(new URL('../i18n/senses.json', import.meta.url), 'utf8'))
+  const known = readStrings().all()
+  const all = Object.entries(senses).flatMap(([text, list]) => list.map((s) => ({ text, ...s })))
+  eq('each has a translation in every language', all.filter((s) => TRANSLATED.some((l) => !s[l.code]?.trim())).map((s) => s.text), [])
+  eq('each text is in use', Object.keys(senses).filter((t) => !known.has(t)), [])
+  eq('a tool has one meaning of a text', Object.entries(senses).filter(([, list]) => new Set(list.flatMap((s) => s.tools)).size !== list.flatMap((s) => s.tools).length).map(([t]) => t), [])
+  eq('by tool', loadSenses('de')['find-and-replace'].Find, 'Suchen')
+}
 
 /* ── the stored translations can be read by the page ── */
 for (const locale of TRANSLATED) {

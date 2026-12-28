@@ -41,6 +41,11 @@ const CODE_KEYS = new Set([
   'accept', 'chars', 'className', 'code', 'css', 'currency', 'd', 'easing', 'expr', 'font', 'formula', 'general', 'href', 'html', 'icon', 'id',
   'key', 'lines', 'mime', 'path', 're', 'reference', 'regex', 'sample', 'slug', 'src', 'style', 'symbol', 'type', 'url', 'value',
 ])
+/** Data keys whose value is shown even when it is one lowercase word, such as a unit or a column name. */
+const WORD_KEYS = new Set(['caption', 'heading', 'label', 'noun', 'sub', 'suffix', 'title', 'unit', 'what'])
+const ONE_WORD = /^(?:\d+ )?\p{L}[\p{L}’'-]{2,}$/u
+/** Formulas in words, such as 'rate × regular hours'. Those in symbols stay as they are. */
+const FORMULA_KEYS = new Set(['expr', 'formula', 'general'])
 /** Of these, the ones that code never compares: a plain string becomes a message at once. */
 const SENTENCE_KEYS = new Set(['description', 'detail', 'error', 'explain', 'hint', 'message', 'note', 'reason', 'warning', 'why'])
 const CODE_ATTRS = /^(?:accept|as|class(?:Name)?|.*Class(?:Name)?|d|data-.*|encType|fill|filename|font.*|form|href|htmlFor|icon|id|key|kind|lang|mode|name|preserveAspectRatio|rel|role|size|src|stroke.*|style|target|transform|translate|type|value|variant|viewBox)$/
@@ -335,6 +340,7 @@ export function transform(file, source, { slugs = new Set() } = {}) {
       if (!v) continue
       if (name === 'href' && tag === 'a' && ctx.fn && link(v)) continue
       const attrCtx = CODE_ATTRS.test(name) ? { ...ctx, code: true } : ctx
+      if (name === 'value' && !ctx.verbatim && v.type === 'JSXExpressionContainer') answers(v.expression, ctx)
       if (ctx.verbatim || !TEXT_ATTRS.has(name)) {
         visit(v, attrCtx)
         continue
@@ -442,9 +448,19 @@ export function transform(file, source, { slugs = new Set() } = {}) {
     else if ((n.type === 'TemplateLiteral' && n.expressions.length) || n.type === 'BinaryExpression') {
       const list = parts(n)
       const words = list.filter((p) => typeof p === 'string').join(' ')
-      if (list.length > 1 && /\p{L}{2,}/u.test(words) && !/[<>{};]|=>/.test(words)) shown(n, ctx, false)
+      // `${label} (5 kW)` holds no word of its own, but the label is one.
+      const named = n.type === 'TemplateLiteral' && n.expressions.some((e) => e.type === 'Identifier' && /^(?:label|name|title)$/.test(e.name))
+      if (list.length > 1 && (named || /\p{L}{2,}/u.test(words)) && !/[<>{};]|=>/.test(words)) shown(n, ctx, false)
       else visit(n, ctx)
     } else visit(n, ctx)
+  }
+
+  /** `value: ok ? 5 : 'Add a voltage'`: a value is a number or a key, but such a sentence is shown. */
+  function answers(node, ctx) {
+    const n = unwrap(node)
+    if (n?.type === 'ConditionalExpression') for (const side of [n.consequent, n.alternate]) answers(side, ctx)
+    else if (n?.type === 'LogicalExpression') answers(n.right, ctx)
+    else if (n?.type === 'Literal' && typeof n.value === 'string' && /^\p{Lu}.*\s/u.test(n.value) && isProse(n.value)) say(n.value, 'data', ctx)
   }
 
   function visit(n, ctx) {
@@ -491,8 +507,12 @@ export function transform(file, source, { slugs = new Set() } = {}) {
         const key = n.key.name ?? n.key.value
         if (n.computed) visit(n.key, ctx)
         const inner = typeof key === 'string' && slugs.has(key) && n.value.type === 'ObjectExpression' ? { ...ctx, slug: key } : ctx
-        if (CODE_KEYS.has(key)) return visit(n.value, { ...inner, code: true })
+        if (key === 'value' && !ctx.code) answers(n.value, inner)
+        if (FORMULA_KEYS.has(key) && !ctx.code && unwrap(n.value).type === 'Literal' && /(?<!\p{L})\p{Ll}{4,}/u.test(String(unwrap(n.value).value))) return say(unwrap(n.value).value, 'data', inner)
+        // `html: { title: … }` is a setting for HTML, not code.
+        if (CODE_KEYS.has(key) && (unwrap(n.value).type !== 'ObjectExpression' || /^(?:className|css|font|style)$/.test(key))) return visit(n.value, { ...inner, code: true })
         const value = unwrap(n.value)
+        if (WORD_KEYS.has(key) && !ctx.code && value.type === 'Literal' && typeof value.value === 'string' && ONE_WORD.test(value.value)) return say(value.value, 'data', inner)
         if (TEXT_KEYS.has(key) && !ctx.code) {
           if (value.type === 'ArrowFunctionExpression' || value.type === 'FunctionExpression') return textFunction(value, inner)
           if (ctx.fn) return SENTENCE_KEYS.has(key) ? shown(value, inner, false) : templates(value, inner)
@@ -502,7 +522,13 @@ export function transform(file, source, { slugs = new Set() } = {}) {
       case 'ObjectExpression': {
         const slug = n.properties.find((p) => p.type === 'Property' && (p.key.name ?? p.key.value) === 'slug')?.value?.value
         const inner = typeof slug === 'string' && slugs.has(slug) ? { ...ctx, slug } : ctx
-        for (const p of n.properties) visit(p, inner)
+        // A unit: its name, plural and symbol are shown.
+        const isUnit = n.properties.some((p) => p.type === 'Property' && (p.key.name ?? p.key.value) === 'plural')
+        for (const p of n.properties) {
+          const v = p.type === 'Property' ? unwrap(p.value) : null
+          if (isUnit && !ctx.code && /^(?:name|plural|symbol)$/.test(p.key?.name) && v?.type === 'Literal' && LETTER.test(String(v.value))) say(v.value, 'data', inner)
+          else visit(p, inner)
+        }
         return
       }
       case 'CallExpression':

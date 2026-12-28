@@ -74,6 +74,7 @@ export function fault(source, target, locale) {
       return 'plural is not JSON'
     }
   }
+  if (/^\s*\{\s*"(?:zero|one|two|few|many|other)"/.test(target)) return 'plural forms for a plain text'
   if (placeholders(source) !== placeholders(target)) return 'placeholders differ'
   if (strayTags(target) && !strayTags(source)) return 'a tag without its partner'
   const s = source.length
