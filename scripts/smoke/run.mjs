@@ -13,7 +13,7 @@
  *   node scripts/smoke/run.mjs [--base URL] [--only a,b] [--category "PDF Tools"] [--concurrency 6] [--mobile]
  *
  * --mobile runs at 390×844 with touch (drags are real touch events) and also
- * fails inputs whose font is under 16 px (iOS zooms into those).
+ * fails inputs whose font is under 16 px (iOS zooms into those) and previews wider than their frame.
  *
  * Tools that need a choice before they produce output (select a page, type a
  * password, draw a box) get a short scripted step from SCENARIOS below.
@@ -579,6 +579,8 @@ async function layoutProblems(page) {
         found.push(`overflow: page is ${sw}px wide at ${vw}px (${culprits.join(' | ') || 'outside main'})`)
       }
       if (mobile) {
+        const wide = [...document.querySelectorAll('#tool .overflow-auto')].filter((el) => el.querySelector('canvas') && el.scrollWidth > el.clientWidth + 1)
+        if (wide.length) found.push(`overflow: a preview is ${wide[0].scrollWidth}px wide in a frame of ${wide[0].clientWidth}px`)
         const small = [...document.querySelectorAll('main input, main textarea, main select')]
           .filter((el) => !['file', 'checkbox', 'radio', 'range', 'color', 'hidden'].includes(el.type))
           .filter((el) => el.getClientRects().length > 0 && !el.closest('[aria-hidden="true"]'))

@@ -41,6 +41,7 @@ import {
 } from './pdf-edit-raster'
 import type { PixelTransform } from './pdf-edit-raster'
 import { countOf } from '@/lib/i18n/count'
+import { useFrameWidth } from './use-frame-width'
 
 export type RecolorMode = 'grayscale' | 'invert'
 
@@ -80,11 +81,10 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
   const [progress, setProgress] = useState<{ value: number; label: string } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<Blob | null>(null)
-  const [frameW, setFrameW] = useState(560)
+  const { frameRef, frameW } = useFrameWidth(560)
 
   const docRef = useRef<PdfJsDoc | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const frameRef = useRef<HTMLDivElement>(null)
   const renderToken = useRef(0)
   const cancelRef = useRef<{ cancelled: boolean }>({ cancelled: false })
 
@@ -141,17 +141,6 @@ export function PdfEditRecolorPdf({ mode = 'grayscale' }: Props) {
       docRef.current = null
     }
   }, [])
-
-  useEffect(() => {
-    const el = frameRef.current
-    if (!el) return
-    // `p-2` on the frame: subtract the padding or the page is one scrollbar too wide.
-    const measure = () => setFrameW(Math.max(180, Math.floor(el.clientWidth) - 16))
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [file])
 
   // Live preview: the exact same pixel transform that the export will use.
   useEffect(() => {

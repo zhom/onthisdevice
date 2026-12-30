@@ -76,6 +76,7 @@ import type {
 } from './pdf-edit-model'
 import { PdfEditSignaturePad } from './PdfEditSignaturePad'
 import { countOf } from '@/lib/i18n/count'
+import { useFrameWidth } from './use-frame-width'
 
 /* ------------------------------------------------------------------ */
 /* Modes                                                               */
@@ -258,13 +259,12 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
   const assetsRef = useRef<Map<string, ImageAsset>>(new Map())
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
-  const frameRef = useRef<HTMLDivElement>(null)
   const imageInputRef = useRef<HTMLInputElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const interactionRef = useRef<Interaction | null>(null)
   const renderToken = useRef(0)
 
-  const [frameW, setFrameW] = useState(720)
+  const { frameRef, frameW } = useFrameWidth(720)
 
   const geo = geos[pageNo - 1] ?? null
   const pageCount = geos.length
@@ -350,17 +350,6 @@ export function PdfEditOverlayEditor({ mode = 'full' }: Props) {
   /* -------------------------------------------------------------- */
   /* Measuring and rendering                                         */
   /* -------------------------------------------------------------- */
-
-  useEffect(() => {
-    const el = frameRef.current
-    if (!el) return
-    // `p-2` on the frame: subtract the padding or the page is one scrollbar too wide.
-    const measure = () => setFrameW(Math.max(180, Math.floor(el.clientWidth) - 16))
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [file])
 
   useEffect(() => {
     const doc = docRef.current

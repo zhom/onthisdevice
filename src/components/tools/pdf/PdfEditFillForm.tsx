@@ -33,6 +33,7 @@ import {
 } from './pdf-edit-core'
 import type { PageGeometry } from './pdf-edit-core'
 import { countOf } from '@/lib/i18n/count'
+import { useFrameWidth } from './use-frame-width'
 
 type FieldType = 'text' | 'checkbox' | 'radio' | 'dropdown' | 'optionlist' | 'button' | 'signature'
 
@@ -94,12 +95,11 @@ export function PdfEditFillForm() {
   const [error, setError] = useState<string | null>(null)
   const [resultBlob, setResultBlob] = useState<Blob | null>(null)
   const [resultLabel, setResultLabel] = useState<string>('')
-  const [frameW, setFrameW] = useState(720)
+  const { frameRef, frameW } = useFrameWidth(720)
   const [showOverlay, setShowOverlay] = useState(true)
 
   const docRef = useRef<PdfJsDoc | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const frameRef = useRef<HTMLDivElement>(null)
   const renderToken = useRef(0)
 
   const geo = geos[pageNo - 1] ?? null
@@ -292,17 +292,6 @@ export function PdfEditFillForm() {
       docRef.current = null
     }
   }, [])
-
-  useEffect(() => {
-    const el = frameRef.current
-    if (!el) return
-    // `p-2` on the frame: subtract the padding or the page is one scrollbar too wide.
-    const measure = () => setFrameW(Math.max(180, Math.floor(el.clientWidth) - 16))
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [file])
 
   useEffect(() => {
     const doc = docRef.current
