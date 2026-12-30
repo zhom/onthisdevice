@@ -18,9 +18,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // The Worker sees pages only. Files that a page loads skip it: those requests are free, and
-    // all Workers of the account share 100,000 requests a day on the free plan. Translated pages
-    // skip it for the same reason: crawlers read them all day. With a paid plan, they can go through it.
+    // The Worker sees pages only. Files that a page loads skip it: those requests are free and faster.
     "run_worker_first": [
       "/*",
       "!/_astro/*",
@@ -40,17 +38,7 @@
       "!/menu",
       "!/*/menu",
       "!/search-index.json",
-      "!/*/search-index.json",
-      "!/es/*",
-      "!/pt/*",
-      "!/fr/*",
-      "!/de/*",
-      "!/ru/*",
-      "!/ar/*",
-      "!/hi/*",
-      "!/id/*",
-      "!/ja/*",
-      "!/zh/*"
+      "!/*/search-index.json"
     ],
     // URLs have no trailing slash: /merge-pdf serves dist/merge-pdf/index.html
     // and /merge-pdf/ redirects to /merge-pdf.
