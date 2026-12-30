@@ -1,4 +1,4 @@
-/** The guides and comparisons in src/content, and the tools that each one is about. */
+/** The guides, comparisons and integrations in src/content, and the tools that each one is about. */
 import type { MarkdownInstance } from 'astro'
 
 interface Front {
@@ -20,6 +20,7 @@ const read = (section: string, files: Record<string, MarkdownInstance<Front>>): 
 
 export const GUIDES = read('guides', import.meta.glob<MarkdownInstance<Front>>('/src/content/guides/*.md', { eager: true }))
 export const COMPARISONS = read('compare', import.meta.glob<MarkdownInstance<Front>>('/src/content/compare/*.md', { eager: true }))
+export const INTEGRATIONS = read('integrations', import.meta.glob<MarkdownInstance<Front>>('/src/content/integrations/*.md', { eager: true }))
 
 /** What to read next on a tool page: guides first. */
 export const articlesFor = (slug: string): Article[] => [...GUIDES, ...COMPARISONS].filter((a) => a.tools.includes(slug)).slice(0, 5)
