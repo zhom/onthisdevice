@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro'
+import { BLOG_URL } from '@/lib/site'
 
 export const prerender = true
 
@@ -41,6 +42,7 @@ export const GET: APIRoute = ({ site }) => {
     'Allow: /',
     '',
     `Sitemap: ${sitemap}`,
+    `Sitemap: ${new URL('/sitemap.xml', BLOG_URL).href}`,
     '',
   ].join('\n')
 

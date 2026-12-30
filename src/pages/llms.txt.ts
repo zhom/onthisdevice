@@ -3,6 +3,7 @@ import { CATEGORIES, TOOL_COUNT_TEXT, categoryHref, toolsByCategory } from '@/li
 import { hasPage } from '@/components/site/pages'
 import { KEY_FACTS } from '@/lib/facts'
 import { TRANSLATED } from '@/lib/i18n/locales'
+import { BLOG_URL } from '@/lib/site'
 import { markdownPath } from '@/worker/pack'
 
 export const prerender = true
@@ -45,6 +46,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Privacy](${page('/privacy')}): what the browser stores and what the site receives.`,
     `- [Terms of use](${page('/terms')})`,
     `- [Contact](${page('/contact')})`,
+    `- [Blog](${BLOG_URL})`,
     '',
   ].join('\n')
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
