@@ -1,0 +1,30 @@
+---
+import type { MarkdownInstance } from 'astro'
+import ArticleLayout from '@/layouts/ArticleLayout.astro'
+import type { Faq } from '@/lib/tools'
+
+interface Page {
+  title: string
+  heading: string
+  lead: string
+  description: string
+  updated: string
+  tools: string[]
+  faqs: Faq[]
+}
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<MarkdownInstance<Page>>('/src/content/guides/*.md', { eager: true })
+  return Object.entries(pages).map(([file, page]) => ({ params: { slug: file.split('/').pop()?.replace('.md', '') }, props: { page } }))
+}
+
+interface Props {
+  page: MarkdownInstance<Page>
+}
+const { page } = Astro.props
+const { Content, frontmatter } = page
+---
+
+<ArticleLayout {...frontmatter} path={`/guides/${Astro.params.slug}`} hub={{ href: '/guides', label: 'Guides' }}>
+  <Content />
+</ArticleLayout>

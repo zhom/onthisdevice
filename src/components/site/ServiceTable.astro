@@ -1,0 +1,46 @@
+---
+/** Facts of file services side by side, from src/content/compare/services.json. */
+import data from '@/content/compare/services.json'
+
+export type ServiceId = keyof typeof data.services
+
+interface Props {
+  ids: ServiceId[]
+}
+const { ids } = Astro.props
+const services = ids.map((id) => data.services[id])
+const single = services.length === 1
+const rows = [
+  ['Where the work happens', 'where'],
+  ['How long your file is kept', 'keeps'],
+  ['Free use', 'free'],
+  ['Ads', 'ads'],
+  ['Works offline', 'offline'],
+  ['Paid plan', 'paid'],
+] as const
+---
+
+<div class="explainer mt-10">
+  <table>
+    {
+      !single && (
+        <thead>
+          <tr>
+            <td></td>
+            {services.map((s) => <th scope="col">{s.name}</th>)}
+          </tr>
+        </thead>
+      )
+    }
+    <tbody>
+      {
+        rows.map(([label, key]) => (
+          <tr>
+            <th scope="row" class="min-w-32">{label}</th>
+            {services.map((s) => <td class="min-w-44">{s[key]}</td>)}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

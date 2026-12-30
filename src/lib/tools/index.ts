@@ -126,22 +126,30 @@ export function categoriesByGroup(group: GroupId): Category[] {
 
 export const POPULAR_TOOLS: Tool[] = TOOLS.filter((t) => t.popular)
 
+/** The tools that name a tool in their `related` list. */
+const NAMED_BY: Map<string, Tool[]> = new Map()
+for (const t of TOOLS) for (const slug of t.related ?? []) NAMED_BY.set(slug, [...(NAMED_BY.get(slug) ?? []), t])
+
 /**
- * Related tools for the cross-link rail: explicit `related` slugs first, then
- * same-category siblings, then same-group neighbours. Always returns `limit`
- * entries when the registry is large enough.
+ * Related tools for the cross-link rail: explicit `related` slugs, then the tools that name this
+ * one, then its category from this tool onward, then the group. The last place goes to the next
+ * tool of the category, so every tool has at least one link from another tool page.
  */
 export function relatedTools(tool: Tool, limit = 6): Tool[] {
   const out: Tool[] = []
   const seen = new Set([tool.slug])
-  const push = (t?: Tool) => {
-    if (t && !seen.has(t.slug) && out.length < limit) {
+  const push = (t: Tool | undefined, max = limit) => {
+    if (t && !seen.has(t.slug) && out.length < max) {
       seen.add(t.slug)
       out.push(t)
     }
   }
-  for (const slug of tool.related ?? []) push(TOOL_BY_SLUG.get(slug))
-  for (const t of toolsByCategory(tool.category)) push(t)
+  const category = toolsByCategory(tool.category)
+  const at = category.indexOf(tool)
+  const onward = [...category.slice(at + 1), ...category.slice(0, at)]
+  for (const slug of tool.related ?? []) push(TOOL_BY_SLUG.get(slug), limit - 1)
+  for (const t of NAMED_BY.get(tool.slug) ?? []) push(t, limit - 1)
+  for (const t of onward) push(t)
   const group = CATEGORY_BY_ID[tool.category]?.group
   if (group) {
     for (const c of categoriesByGroup(group)) {

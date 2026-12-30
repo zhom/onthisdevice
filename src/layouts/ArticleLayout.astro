@@ -1,0 +1,105 @@
+---
+/** A page of text: comparisons, guides and the glossary. These pages are in English only. */
+import BaseLayout from './BaseLayout.astro'
+import Container from '@/components/site/Container.astro'
+import ToolCard from '@/components/site/ToolCard.astro'
+import Icon from '@/components/site/Icon.tsx'
+import { fitTitle } from '@/lib/seo'
+import { requireTool } from '@/lib/tools'
+import type { Faq } from '@/lib/tools'
+import '@/styles/explainer.css'
+
+interface Props {
+  path: string
+  title: string
+  heading: string
+  /** The answer in two or three sentences; it opens the page. */
+  lead: string
+  description: string
+  updated: string
+  /** The list this page belongs to. */
+  hub?: { href: string; label: string }
+  faqs?: Faq[]
+  /** Slugs of the tools that the page is about. */
+  tools?: string[]
+  type?: 'Article' | 'CollectionPage'
+  jsonLd?: object[]
+}
+const { path, title, heading, lead, description, updated, hub, faqs = [], tools = [], type = 'Article', jsonLd = [] } = Astro.props
+
+const SITE = Astro.site ?? new URL('https://onthisdevice.com')
+const pageUrl = new URL(path, SITE).href
+const cards = tools.map(requireTool)
+const crumbs = [{ name: 'Home', href: '/' }, ...(hub ? [{ name: hub.label, href: hub.href }] : []), { name: heading, href: path }]
+
+const graph: object[] = [
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumbs`,
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, SITE).href })),
+  },
+  {
+    '@type': type,
+    '@id': `${pageUrl}#page`,
+    ...(type === 'Article' ? { headline: heading } : { name: heading }),
+    description,
+    url: pageUrl,
+    dateModified: updated,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    image: new URL(`/og/${path.slice(1).replace(/\//g, '--')}.png`, SITE).href,
+    isPartOf: { '@id': `${SITE.origin}/#website` },
+    author: { '@id': `${SITE.origin}/#organization` },
+    publisher: { '@id': `${SITE.origin}/#organization` },
+  },
+  ...jsonLd,
+]
+if (faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  })
+}
+---
+
+<BaseLayout title={fitTitle([`${title} | onthisdevice`, title])} description={description} canonicalPath={path} ogType="article" jsonLd={graph}>
+  <Container size="narrow" class="pt-5 sm:pt-8">
+    {
+      hub && (
+        <a href={hub.href} class="link-quiet -ms-0.5 inline-flex items-center gap-1.5 py-1 text-[0.875rem] font-[560]">
+          <Icon name="ArrowLeft" className="size-4" />
+          {hub.label}
+        </a>
+      )
+    }
+    <h1 class="t-title mt-4 max-w-3xl text-balance text-foreground sm:mt-8">{heading}</h1>
+    <p class="t-lead mt-4 max-w-2xl">{lead}</p>
+    <slot name="top" />
+    <div class="explainer mt-12 max-w-3xl"><slot /></div>
+    {
+      cards.length > 0 && (
+        <section class="pt-16" aria-labelledby="article-tools">
+          <h2 id="article-tools" class="text-[1.5rem] font-bold text-foreground">Tools for this</h2>
+          <div class="mt-5 grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2">
+            {cards.map((tool) => <ToolCard tool={tool} />)}
+          </div>
+        </section>
+      )
+    }
+    {
+      faqs.length > 0 && (
+        <section class="explainer mt-16 max-w-3xl" aria-labelledby="article-questions">
+          <h2 id="article-questions">Questions</h2>
+          {faqs.map((f) => (
+            <Fragment>
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </Fragment>
+          ))}
+        </section>
+      )
+    }
+    <slot name="after" />
+  </Container>
+</BaseLayout>

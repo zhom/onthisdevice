@@ -82,5 +82,62 @@
     "id": "Buat & uji",
     "ja": "作成・テスト",
     "zh": "生成和测试"
+  },
+  "Percentage Off Calculator: free, no sign-up | onthisdevice": {
+    "es": "Calculadora de porcentaje de descuento: gratis y sin registro | onthisdevice"
+  },
+  "JSON Lint: free, no upload | onthisdevice": {
+    "es": "JSON Lint, sintaxis y calidad: gratis y sin subir archivos | onthisdevice"
+  },
+  "Image Upscaler: free, no upload | onthisdevice": {
+    "pt": "Ampliar imagem com IA: grátis, sem enviar arquivos | onthisdevice"
+  },
+  "Pension Calculator: free, no sign-up | onthisdevice": {
+    "pt": "Calculadora de pensão por benefício definido: grátis | onthisdevice",
+    "de": "Betriebsrenten-Rechner: kostenlos, ohne Anmeldung | onthisdevice",
+    "ru": "Калькулятор пенсионных выплат: бесплатно, без регистрации | onthisdevice",
+    "id": "Kalkulator Manfaat Pensiun: gratis, tanpa perlu mendaftar | onthisdevice"
+  },
+  "Retirement Calculator: free, no sign-up | onthisdevice": {
+    "pt": "Calculadora de poupança para aposentadoria: grátis | onthisdevice",
+    "ru": "Калькулятор пенсионных накоплений: бесплатно | onthisdevice",
+    "id": "Kalkulator Tabungan Pensiun: gratis, tanpa perlu mendaftar | onthisdevice"
+  },
+  "Grade Calculator: free, no sign-up | onthisdevice": {
+    "fr": "Calculateur de moyenne pondérée de notes : gratuit | onthisdevice"
+  },
+  "Annuity Calculator: free, no sign-up | onthisdevice": {
+    "de": "Annuitätenrechner: kostenlos, ohne Anmeldung | onthisdevice"
+  },
+  "Square Footage Calculator: free, no sign-up | onthisdevice": {
+    "de": "Quadratmeter-Rechner für Räume: kostenlos, ohne Anmeldung | onthisdevice",
+    "ja": "床面積計算機：無料・登録不要 | onthisdevice",
+    "zh": "房间面积计算器：免费使用，无需注册 | onthisdevice"
+  },
+  "Sales Tax Calculator: free, no sign-up | onthisdevice": {
+    "de": "Verkaufssteuer-Rechner (USA): kostenlos, ohne Anmeldung | onthisdevice"
+  },
+  "Crop Video: free, no upload | onthisdevice": {
+    "ru": "Кадрировать видео: бесплатно, без загрузки | onthisdevice",
+    "id": "Pangkas Bingkai Video: gratis, tanpa mengunggah | onthisdevice",
+    "zh": "裁剪视频画面：免费，无需上传 | onthisdevice"
+  },
+  "Crop a video": {
+    "ru": "Кадрировать видео",
+    "id": "Pangkas bingkai video",
+    "zh": "裁剪视频画面"
+  },
+  "Trim Video: free, no upload | onthisdevice": {
+    "zh": "截取视频片段：免费，无需上传 | onthisdevice"
+  },
+  "Trim and cut a video": {
+    "ru": "Обрезать и вырезать фрагмент видео",
+    "zh": "截取和剪切视频"
+  },
+  "Italic Text Generator: free, no sign-up | onthisdevice": {
+    "ru": "Генератор наклонного текста: бесплатно, без регистрации | onthisdevice"
+  },
+  "Italic text generator": {
+    "ru": "Генератор наклонного текста"
   }
 }

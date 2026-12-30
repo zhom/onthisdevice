@@ -1,0 +1,48 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro'
+import terms from '@/content/glossary.json'
+import { requireTool } from '@/lib/tools'
+
+const set = 'https://onthisdevice.com/glossary#terms'
+const entries = terms.map((t) => ({ ...t, tools: t.tools.map(requireTool) }))
+---
+
+<ArticleLayout
+  path="/glossary"
+  title="Glossary of file, image, video and PDF terms"
+  heading="Glossary"
+  lead="Short explanations of the terms that you meet in the tools: formats, compression, PDF security and the parts of a browser that do the work."
+  description="What OCR, HEIC, CRF, codec, text layer, EXIF, WebAssembly and other file terms mean, in two or three sentences each, with the tools that use them."
+  updated="2026-12-30"
+  type="CollectionPage"
+  jsonLd={[
+    {
+      '@type': 'DefinedTermSet',
+      '@id': set,
+      name: 'File, image, video and PDF terms',
+      hasDefinedTerm: entries.map((t) => ({ '@type': 'DefinedTerm', '@id': `https://onthisdevice.com/glossary#${t.id}`, name: t.term, description: t.text, inDefinedTermSet: { '@id': set } })),
+    },
+  ]}
+>
+  {
+    entries.map((t) => (
+      <Fragment>
+        <h2 id={t.id} class="scroll-mt-24">
+          {t.term}
+        </h2>
+        <p>{t.text}</p>
+        {t.tools.length > 0 && (
+          <p>
+            {t.tools.length === 1 ? 'Tool: ' : 'Tools: '}
+            {t.tools.map((tool, i) => (
+              <Fragment>
+                {i > 0 && ', '}
+                <a href={`/${tool.slug}`}>{tool.title}</a>
+              </Fragment>
+            ))}
+          </p>
+        )}
+      </Fragment>
+    ))
+  }
+</ArticleLayout>

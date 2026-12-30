@@ -1,0 +1,51 @@
+---
+import type { MarkdownInstance } from 'astro'
+import ArticleLayout from '@/layouts/ArticleLayout.astro'
+import ServiceTable from '@/components/site/ServiceTable.astro'
+import type { ServiceId } from '@/components/site/ServiceTable.astro'
+import data from '@/content/compare/services.json'
+import type { Faq } from '@/lib/tools'
+
+interface Page {
+  title: string
+  heading: string
+  lead: string
+  description: string
+  updated: string
+  services: ServiceId[]
+  tools: string[]
+  faqs: Faq[]
+}
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<MarkdownInstance<Page>>('/src/content/compare/*.md', { eager: true })
+  return Object.entries(pages).map(([file, page]) => ({ params: { slug: file.split('/').pop()?.replace('.md', '') }, props: { page } }))
+}
+
+interface Props {
+  page: MarkdownInstance<Page>
+}
+const { page } = Astro.props
+const { Content, frontmatter } = page
+const sources = frontmatter.services.flatMap((id) => data.services[id].sources)
+---
+
+<ArticleLayout {...frontmatter} path={`/compare/${Astro.params.slug}`} hub={{ href: '/compare', label: 'File tools compared' }}>
+  <ServiceTable slot="top" ids={frontmatter.services} />
+  <Content />
+  <div slot="after" class="explainer mt-16 max-w-3xl">
+    <h2>Sources</h2>
+    <p>
+      Limits, prices and storage times come from these pages of each service, read in {data.checked}. "Not stated" means that we found no statement there.
+    </p>
+    <ul>
+      {
+        sources.map((url) => (
+          <li>
+            <a href={url} rel="nofollow noopener">{url.replace(/^https:\/\/(www\.)?|\/$/g, '')}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</ArticleLayout>

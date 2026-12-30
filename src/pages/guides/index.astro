@@ -1,0 +1,36 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro'
+import { GUIDES } from '@/lib/articles'
+---
+
+<ArticleLayout
+  path="/guides"
+  title="Guides for private files, scans and online forms"
+  heading="Guides"
+  lead="Longer jobs that need more than one tool, from the first file to the one that you send."
+  description="Step by step: redact a PDF without Acrobat, send an ID copy safely, shrink a PDF for email, prepare files for online forms and transcribe an interview."
+  updated="2026-12-30"
+  type="CollectionPage"
+  jsonLd={[
+    {
+      '@type': 'ItemList',
+      '@id': 'https://onthisdevice.com/guides#list',
+      itemListElement: GUIDES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.heading, url: `https://onthisdevice.com${p.href}` })),
+    },
+  ]}
+>
+  {
+    GUIDES.map((p) => (
+      <Fragment>
+        <h2>
+          <a href={p.href}>{p.heading}</a>
+        </h2>
+        <p>{p.description}</p>
+      </Fragment>
+    ))
+  }
+  <h2>More</h2>
+  <p>
+    <a href="/compare">How long online file tools keep your files</a> compares 11 services. The <a href="/glossary">glossary</a> explains the terms that the tools use.
+  </p>
+</ArticleLayout>

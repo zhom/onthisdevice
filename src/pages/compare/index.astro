@@ -1,0 +1,81 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro'
+import data from '@/content/compare/services.json'
+import { COMPARISONS } from '@/lib/articles'
+
+const alternatives = COMPARISONS.filter((p) => p.href.endsWith('-alternative'))
+const pairs = COMPARISONS.filter((p) => !p.href.endsWith('-alternative'))
+const services = Object.values(data.services)
+
+const faqs = [
+  {
+    q: 'Which online file tools delete files the fastest?',
+    a: 'CloudConvert says that it deletes files right after processing, and Sejda deletes them after processing. PDF24, Smallpdf and TinyWow keep them for up to 1 hour, iLovePDF for up to 2 hours, FreeConvert for 8 hours, Convertio keeps the result for 24 hours and TinyPNG for up to 48 hours.',
+  },
+  {
+    q: 'Is it safe to upload a PDF to an online converter?',
+    a: 'Large services encrypt the transfer and delete files after a fixed time. You still trust the company, its hosts and its staff for that time. If the document names other people or falls under a secrecy rule, use a program on your computer or a tool that works in the browser.',
+  },
+  {
+    q: 'How can I see if a tool uploads my file?',
+    a: 'Open the developer tools of your browser, choose the Network tab and run the tool with a test file. An upload shows as a request with about the size of your file. A second test: turn off the network after the page has loaded. A tool that works on your device still finishes.',
+  },
+]
+---
+
+<ArticleLayout
+  path="/compare"
+  title="How long do online file tools keep your files?"
+  heading="How long online file tools keep your files"
+  lead="We read the privacy and pricing pages of 11 file services. They keep an uploaded file for anything from a few seconds to 48 hours. Squoosh and this site work in the browser, without an upload."
+  description="We read the policies of 11 PDF, image and converter sites. Storage time after an upload goes from seconds to 48 hours. Free limits and prices included."
+  updated="2026-12-30"
+  type="CollectionPage"
+  faqs={faqs}
+  jsonLd={[
+    {
+      '@type': 'ItemList',
+      '@id': 'https://onthisdevice.com/compare#list',
+      itemListElement: COMPARISONS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.heading, url: `https://onthisdevice.com${p.href}` })),
+    },
+  ]}
+>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Service</th>
+        <th scope="col">Where the work happens</th>
+        <th scope="col">How long it keeps the file</th>
+        <th scope="col">Free use</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        services.map((s) => (
+          <tr>
+            <th scope="row" class="min-w-28">{s.name}</th>
+            <td class="min-w-40">{s.where}</td>
+            <td class="min-w-44">{s.keeps}</td>
+            <td class="min-w-52">{s.free}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <h2>How we did this</h2>
+  <p>
+    In {data.checked} we opened the pricing page, the privacy policy and the security page of each service and wrote down what they say. We did not test if a service deletes a file on time, because nobody outside can see that. Each comparison below links to the pages that we read.
+  </p>
+  <h2>What the numbers mean</h2>
+  <p>
+    A short time is good, but the clock has details. At TinyWow the hour starts again when you use the file in a second tool. Convertio deletes your original at once and keeps the converted copy. iLovePDF makes an exception for signed documents. Several services have a button that deletes the file immediately, so press it when you have your result.
+  </p>
+  <h2>Alternatives</h2>
+  <ul>
+    {alternatives.map((p) => <li><a href={p.href}>{p.heading}</a></li>)}
+  </ul>
+  <h2>Two services side by side</h2>
+  <ul>
+    {pairs.map((p) => <li><a href={p.href}>{p.heading}</a></li>)}
+  </ul>
+</ArticleLayout>

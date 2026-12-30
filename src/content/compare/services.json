@@ -1,0 +1,125 @@
+{
+  "checked": "December 2026",
+  "services": {
+    "onthisdevice": {
+      "name": "onthisdevice",
+      "where": "In your browser, on your device",
+      "keeps": "Nothing. The file is not uploaded.",
+      "free": "Every tool, with no daily limit. Most PDF tools take files up to 500 MB, image tools 200 MB and Compress Video 1 GB.",
+      "ads": "No ads",
+      "offline": "Yes, after the page and its engine have loaded once",
+      "paid": "No paid plan",
+      "sources": []
+    },
+    "ilovepdf": {
+      "name": "iLovePDF",
+      "where": "iLovePDF servers, in the European Economic Area by default",
+      "keeps": "Up to 2 hours, or until you press Delete now. Signed documents are an exception.",
+      "free": "A limited number of documents. 100 MB to merge or split, 200 MB to compress, 15 MB for PDF to Word.",
+      "ads": "Ads on the free plan",
+      "offline": "With the desktop app for Windows and macOS",
+      "paid": "Premium: €9 a month, or €60 a year",
+      "sources": ["https://www.ilovepdf.com/pricing", "https://www.ilovepdf.com/help/security"]
+    },
+    "smallpdf": {
+      "name": "Smallpdf",
+      "where": "Smallpdf servers",
+      "keeps": "1 hour",
+      "free": "A daily download limit. Moderate and strong compression need Pro.",
+      "ads": "Not stated",
+      "offline": "With the Windows app",
+      "paid": "Pro, after a 7-day trial",
+      "sources": ["https://smallpdf.com/pricing", "https://smallpdf.com/compress-pdf", "https://smallpdf.com/merge-pdf"]
+    },
+    "tinywow": {
+      "name": "TinyWow",
+      "where": "TinyWow servers, in the United States",
+      "keeps": "1 hour after processing. Using the file in another tool starts the hour again.",
+      "free": "All tools, with ads and CAPTCHAs",
+      "ads": "Ads on the free plan",
+      "offline": "Not stated",
+      "paid": "Premium: $20 a month, or $15 a month billed yearly",
+      "sources": ["https://tinywow.com/pricing", "https://tinywow.com/privacy"]
+    },
+    "pdf24": {
+      "name": "PDF24 Tools",
+      "where": "PDF24 servers, in the European Union",
+      "keeps": "Up to 1 hour",
+      "free": "All tools, with no set limits",
+      "ads": "Ads on the website",
+      "offline": "With PDF24 Creator, for Windows only",
+      "paid": "No paid plan",
+      "sources": ["https://tools.pdf24.org/en/faq", "https://tools.pdf24.org/en/"]
+    },
+    "sejda": {
+      "name": "Sejda",
+      "where": "Sejda servers",
+      "keeps": "Deleted after processing",
+      "free": "3 tasks an hour, with limits on pages and file size",
+      "ads": "Not stated",
+      "offline": "With Sejda Desktop",
+      "paid": "$7.50 a month for the web, $63 a year with the desktop app, or $5 for a week",
+      "sources": ["https://www.sejda.com/upgrade", "https://www.sejda.com/privacy", "https://www.sejda.com/merge-pdf"]
+    },
+    "cloudconvert": {
+      "name": "CloudConvert",
+      "where": "CloudConvert servers",
+      "keeps": "Deleted right after processing",
+      "free": "10 conversions a day, 1 GB per file, 5 minutes of processing for each",
+      "ads": "Not stated",
+      "offline": "No",
+      "paid": "Credit packages or a monthly subscription",
+      "sources": ["https://cloudconvert.com/pricing", "https://cloudconvert.com/security"]
+    },
+    "convertio": {
+      "name": "Convertio",
+      "where": "Convertio servers",
+      "keeps": "Your file: deleted after the conversion. The result: 24 hours.",
+      "free": "Files up to 1 GB, with a limit on conversion minutes a day",
+      "ads": "Ads on the free plan",
+      "offline": "No",
+      "paid": "Lite: $11.99 a month, or $6.99 a month billed yearly",
+      "sources": ["https://convertio.co/pricing/", "https://convertio.co/privacy/"]
+    },
+    "freeconvert": {
+      "name": "FreeConvert",
+      "where": "Servers in Germany, Finland and the USA",
+      "keeps": "8 hours",
+      "free": "20 conversion minutes a day, 1 GB per file",
+      "ads": "Not stated",
+      "offline": "No",
+      "paid": "From $12.99 a month",
+      "sources": ["https://www.freeconvert.com/pricing", "https://www.freeconvert.com/privacy"]
+    },
+    "tinypng": {
+      "name": "TinyPNG",
+      "where": "Tinify servers",
+      "keeps": "Up to 48 hours",
+      "free": "20 images at a time, 5 MB each, 3 format conversions per session",
+      "ads": "Ads on the free plan",
+      "offline": "No",
+      "paid": "Web Pro: $3.25 a month billed yearly, for images up to 75 MB",
+      "sources": ["https://tinypng.com/pricing/web", "https://tinypng.com/"]
+    },
+    "squoosh": {
+      "name": "Squoosh",
+      "where": "In your browser, on your device",
+      "keeps": "Nothing. The image is not uploaded. Google Analytics gets the size before and after.",
+      "free": "Everything, one image at a time",
+      "ads": "No ads",
+      "offline": "Yes, as an installed web app",
+      "paid": "No paid plan",
+      "sources": ["https://squoosh.app/", "https://github.com/GoogleChromeLabs/squoosh"]
+    },
+    "stirling": {
+      "name": "Stirling PDF",
+      "where": "Stirling Cloud, a desktop app or your own server",
+      "keeps": "On your own server or computer, you decide",
+      "free": "More than 100 PDF tools, for 1 user in the cloud or up to 5 on your server",
+      "ads": "Not stated",
+      "offline": "With the desktop app or your own server",
+      "paid": "From $1 a user a month",
+      "sources": ["https://www.stirling.com/pricing"]
+    }
+  }
+}

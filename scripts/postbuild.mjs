@@ -28,7 +28,7 @@ const DIST = 'dist'
 /* sitemap dates */
 {
   let dated = 0
-  for (const name of fs.readdirSync(DIST).filter((f) => /^sitemap-\d+\.xml$/.test(f))) {
+  for (const name of fs.readdirSync(DIST).filter((f) => /^sitemap-(?!index).*\.xml$/.test(f))) {
     const file = path.join(DIST, name)
     const xml = fs.readFileSync(file, 'utf8').replace(/<url><loc>https?:\/\/[^/<]+([^<]*)<\/loc><\/url>/g, (url, pathname) => {
       const page = path.join(DIST, pathname, 'index.html')
