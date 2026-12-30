@@ -2,7 +2,7 @@
 import { CATEGORIES, GROUPS, TOOL_COUNT_TEXT, categoryHref, toolsByCategory } from '@/lib/tools'
 import Container from './Container.astro'
 import Wordmark from './Wordmark.astro'
-import { LOCALES, switchTo } from '@/lib/i18n/locales'
+import { DEFAULT_LOCALE, LOCALES, switchTo } from '@/lib/i18n/locales'
 import type { Locale } from '@/lib/i18n/locales'
 
 interface Props {
@@ -11,6 +11,13 @@ interface Props {
   locale: Locale
 }
 const { path, locale } = Astro.props
+
+/** Sections that are in English only. */
+const ENGLISH = [
+  ['/guides', 'Guides'],
+  ['/compare', 'Compare'],
+  ['/glossary', 'Glossary'],
+]
 
 const year = new Date().getFullYear()
 
@@ -77,6 +84,7 @@ const columns = GROUPS.map((group) => ({
         {
           [
             ['/all-tools', 'All tools'],
+            ...(locale === DEFAULT_LOCALE ? ENGLISH : []),
             ['/about', 'About'],
             ['/contact', 'Contact'],
             ['/privacy', 'Privacy'],
