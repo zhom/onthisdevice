@@ -3,7 +3,8 @@
  * Local stand-in for the production host: serves dist/ the way Cloudflare
  * Workers static assets will (html_handling "drop-trailing-slash",
  * not_found_handling "404-page", dist/_headers applied to every response,
- * simple dist/_redirects rules).
+ * simple dist/_redirects rules), with the markdown copies and the 404 answers of the Worker
+ * (src/worker/).
  *
  *   node scripts/serve.mjs [--port 46210] [--dir dist]
  *
@@ -12,6 +13,8 @@
 import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
+import { markdownCopy } from '../src/worker/markdown.ts'
+import { answerMissing } from '../src/worker/missing.ts'
 
 const args = process.argv.slice(2)
 const flag = (name, fallback) => {
@@ -122,9 +125,26 @@ function send(res, status, file, urlPath) {
   fs.createReadStream(file).pipe(res)
 }
 
-const server = http.createServer((req, res) => {
+/** The static files as the Worker sees them. */
+const ASSETS = {
+  async fetch(request) {
+    const file = fileFor(new URL(request.url).pathname)
+    return file && exists(file) ? new Response(fs.readFileSync(file)) : new Response(null, { status: 404 })
+  },
+}
+
+async function reply(res, response) {
+  res.statusCode = response.status
+  for (const [k, v] of response.headers) res.setHeader(k, v)
+  res.end(Buffer.from(await response.arrayBuffer()))
+}
+
+const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`)
-  let p = url.pathname
+  const p = url.pathname
+  const request = new Request(url, { method: req.method === 'HEAD' ? 'HEAD' : 'GET', headers: { accept: req.headers.accept ?? '*/*' } })
+  const markdown = await markdownCopy(request, { ASSETS })
+  if (markdown) return reply(res, markdown)
 
   for (const r of REDIRECTS) {
     const m = p.match(r.re)
@@ -162,10 +182,13 @@ const server = http.createServer((req, res) => {
     const f = fileFor(candidate)
     if (f && exists(f)) return send(res, 200, f, p)
   }
-  const notFound = path.join(ROOT, '404.html')
-  if (exists(notFound)) return send(res, 404, notFound, p)
-  res.statusCode = 404
-  res.end('Not found')
+  const notFound = [path.join(ROOT, p.split('/')[1] ?? '', '404.html'), path.join(ROOT, '404.html')].find(exists)
+  if (!notFound) {
+    res.statusCode = 404
+    return res.end('Not found')
+  }
+  const headers = { 'content-type': TYPES['.html'], ...Object.fromEntries(headersFor(p)) }
+  await reply(res, await answerMissing(request, { ASSETS }, new Response(fs.readFileSync(notFound), { status: 404, headers })))
 })
 
 server.listen(PORT, '127.0.0.1', () => {

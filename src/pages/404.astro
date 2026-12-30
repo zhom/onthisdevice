@@ -40,6 +40,14 @@ const categories = CATEGORIES.map((category) => ({ category, count: toolsByCateg
     </div>
   </Container>
 
+  {/* src/worker/missing.ts fills the list and shows it. */}
+  <section data-similar hidden>
+    <Container class="pt-20">
+      <h2 class="t-h2 text-foreground">Similar pages</h2>
+      <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3" />
+    </Container>
+  </section>
+
   <Container class="pt-20">
     <h2 class="t-h2 text-foreground">Common tools</h2>
     <div class="mt-6 grid grid-cols-1 gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">

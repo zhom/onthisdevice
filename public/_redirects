@@ -6,3 +6,32 @@
 
 /categories/*  /category/:splat  301
 /tools/*       /:splat           301
+/en/*          /:splat           301
+
+# Addresses that people and assistants try. The Worker finds the tool for the name of a job
+# (src/worker/missing.ts), so only pages without such a name are here.
+/en                     /                    301
+/tools                  /all-tools           301
+/sitemap.xml            /sitemap-index.xml   301
+/llms-full.txt          /llms.txt            301
+/.well-known/llms.txt   /llms.txt            301
+/docs                   /llms.txt            302
+/documentation          /llms.txt            302
+/api                    /llms.txt            302
+/cli                    /llms.txt            302
+/mcp                    /llms.txt            302
+/plans                  /pricing             301
+/free                   /pricing             301
+/faq                    /#questions          301
+/help                   /contact             301
+/support                /contact             301
+/contact-us             /contact             301
+/about-us               /about               301
+/how-it-works           /about               301
+/privacy-policy         /privacy             301
+/terms-of-service       /terms               301
+/terms-of-use           /terms               301
+/terms-and-conditions   /terms               301
+/tos                    /terms               301
+/license                /licenses/README.txt 301
+/licenses               /licenses/README.txt 301

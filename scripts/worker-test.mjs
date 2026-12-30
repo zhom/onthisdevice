@@ -106,7 +106,7 @@ const tests = {
   },
   async 'a crawler is counted with its status, without the query'() {
     for (const [path, status] of [['/merge-pdf?value=secret', 200], ['/missing', 404]]) {
-      const { sent } = await ask(path, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; GPTBot/1.3; +https://openai.com/gptbot)', 'cf-connecting-ip': '203.0.113.9' } })
+      const { sent } = await ask(path, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; GPTBot/1.3; +https://openai.com/gptbot)', accept: 'text/html', 'cf-connecting-ip': '203.0.113.9' } })
       const [hit] = sent[0].agent_events
       assert.deepEqual([hit.pathname, hit.status, hit.content_type, hit.ip], [path.split('?')[0], status, 'text/html', '203.0.113.9'])
       assert.ok(!JSON.stringify(sent).includes('secret'))

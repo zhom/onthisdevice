@@ -228,10 +228,10 @@ export function collect(html) {
 
 /* ── links ────────────────────────────────────────────────────────────── */
 
-/** The search index is a file, but each language has its own. */
+/** The search index and the markdown copies are files, but each language has its own. */
 /** Encoded addresses in share links. */
 const share = (href, from, to) => (/^(?:https:\/\/|mailto:)/.test(href) && from ? href.replaceAll(encodeURIComponent(from), encodeURIComponent(to)) : href)
-const FILE = /^\/(?:_astro|data|ffmpeg|fonts|icons|licenses|models|ocr|og|ort)\/|^(?!\/search-index\.json$).*\.\w{2,11}$/
+const FILE = /^\/(?:_astro|data|ffmpeg|fonts|icons|licenses|models|ocr|og|ort)\/|^(?!\/search-index\.json$|.*\.md$).*\.\w{2,11}$/
 
 /** An address of this site in another language; files are the same for all. */
 export function localUrl(url, locale, origin) {
@@ -269,7 +269,7 @@ export function translatePage(html, locale, message, { missing, origin }) {
     else if (node.tag === 'a' && !/\shreflang=/.test(node.open)) {
       const href = getAttr(node.open, 'href')
       if (href) node.open = setAttr(node.open, 'href', share(localUrl(href, locale, origin), own, localUrl(own, locale, origin)))
-    } else if (node.tag === 'link' && /\srel="canonical"/.test(node.open)) node.open = setAttr(node.open, 'href', localUrl(getAttr(node.open, 'href'), locale, origin))
+    } else if (node.tag === 'link' && /\s(?:rel="canonical"|type="text\/markdown")/.test(node.open)) node.open = setAttr(node.open, 'href', localUrl(getAttr(node.open, 'href'), locale, origin))
     else if (node.tag === 'meta' && /\sproperty="og:url"/.test(node.open)) node.open = setAttr(node.open, 'content', localUrl(getAttr(node.open, 'content'), locale, origin))
     else if (node.tag === 'meta' && /\sproperty="og:locale"/.test(node.open)) node.open = setAttr(node.open, 'content', locale.og)
     else if (node.tag === 'astro-island') return
