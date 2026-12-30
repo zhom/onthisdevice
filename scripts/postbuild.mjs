@@ -5,7 +5,9 @@
  *  2. adds the day each tool last changed to the sitemap;
  *  3. packs a markdown copy of every page for the Worker into dist/_md/;
  *  4. checks dist/ against the host's static asset limits (25 MiB per file,
- *     20,000 files) so a deploy can never fail half way.
+ *     20,000 files) so a deploy can never fail half way;
+ *  4. checks that public/sw.js names every code file above 1.5 MB, so that opening a page never
+ *     downloads one of them ahead of its use.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -49,6 +51,19 @@ const DIST = 'dist'
   const started = Date.now()
   const made = packMarkdown(DIST)
   console.log(`postbuild: ${made.pages} pages as markdown in ${made.files} files, ${((Date.now() - started) / 1000).toFixed(1)} s`)
+}
+
+/* offline code */
+{
+  const engines = /const ENGINES = \/(.+)\/$/m.exec(fs.readFileSync(path.join(DIST, 'sw.js'), 'utf8'))
+  const known = new RegExp(engines[1])
+  const large = fs
+    .readdirSync(path.join(DIST, '_astro'))
+    .filter((name) => fs.statSync(path.join(DIST, '_astro', name)).size > 1.5 * 1024 * 1024 && !known.test(`/_astro/${name}`))
+  if (large.length) {
+    console.error(`postbuild: add to ENGINES in public/sw.js, or make smaller: ${large.join(', ')}`)
+    process.exit(1)
+  }
 }
 
 const LIMIT = 25 * 1024 * 1024

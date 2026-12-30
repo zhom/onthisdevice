@@ -13,6 +13,7 @@
     "check": "astro sync && tsrs --noEmit --runExternalCode",
     "deploy": "npm run build && wrangler deploy",
     "smoke": "node scripts/smoke/run.mjs",
+    "smoke:offline": "node scripts/smoke/run.mjs --offline --only merge-pdf,split-pdf,redact-pdf,pdf-to-powerpoint,jpg-to-pdf,compress-image,png-to-tiff,csv-to-json,json-formatter,encrypt-decrypt-text,favicon-generator,mortgage-calculator,crontab-generator --report scripts/.tmp/offline.json",
     "smoke:pages": "node scripts/smoke/pages.mjs",
     "smoke:languages": "node scripts/smoke/languages.mjs --pages 24",
     "test": "node scripts/registry-test.mjs && node scripts/worker-test.mjs && node scripts/agents-test.mjs && node scripts/i18n-test.mjs && node scripts/search-test.mjs && node scripts/redact-test.mjs && node scripts/calc-test-money-body.mjs && node scripts/data/test.mjs && node scripts/calc-test-math-science-home.mjs && node scripts/engine-test.mjs && node scripts/ai-test.mjs && node scripts/calculators-test.mjs && node scripts/convert-test.mjs && node scripts/text-dev-test.mjs && node scripts/files-test.mjs && node scripts/device-test.mjs",

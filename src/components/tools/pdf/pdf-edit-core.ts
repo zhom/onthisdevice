@@ -5,6 +5,7 @@
  * round-1 islands but must not import their internals, so the handful of
  * routines below are its own copies. Nothing here touches the network.
  */
+import { isLoadError, loadErrorText } from '@/lib/load-error'
 
 export type PdfLib = typeof import('pdf-lib')
 
@@ -68,6 +69,7 @@ export function humanPdfError(err: unknown, filename?: string): string {
   if (msg.includes('worker')) {
     return 'The PDF viewer could not start. Reload the page. If that does not help, turn off extensions that block scripts.'
   }
+  if (isLoadError(err)) return loadErrorText()
   return `${where} could not be processed. ${raw}`
 }
 

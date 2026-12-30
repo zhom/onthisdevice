@@ -293,13 +293,6 @@ const graphJson = JSON.stringify(graph).replace(/</g, '\\u003c')
       })()
     </script>
     <script>
-      // Offline support: cache this site's own pages and code as they are used.
-      if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => {})
-        })
-      }
-
       let loading: Promise<void> | null = null
       const load = () => {
         loading ??= import('@/components/site/palette-mount').then((m) => m.mount())
@@ -324,6 +317,9 @@ const graphJson = JSON.stringify(graph).replace(/</g, '\\u003c')
     </script>
     <script>
       import '@/lib/analytics'
+    </script>
+    <script>
+      import '@/lib/offline'
     </script>
     <SearchRuntime />
   </body>

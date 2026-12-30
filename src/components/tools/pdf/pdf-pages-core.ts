@@ -6,6 +6,7 @@
  * other agents, so every file it owns carries the `pdf-pages-` prefix and nothing
  * here imports another batch's module. Nothing here touches the network.
  */
+import { isLoadError, loadErrorText } from '@/lib/load-error'
 import type { PDFEmbeddedPage, PDFPage } from 'pdf-lib'
 import type { PDFPageProxy } from 'pdfjs-dist'
 import { countOf } from '@/lib/i18n/count'
@@ -81,6 +82,7 @@ export function humanPdfError(err: unknown, filename?: string): string {
   if (msg.includes('missing page contents')) {
     return `${where} has an empty page that cannot be resized. Save the file again in a PDF reader, then try again.`
   }
+  if (isLoadError(err)) return loadErrorText()
   return `${where} could not be processed. ${raw}`
 }
 

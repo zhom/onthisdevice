@@ -18,13 +18,20 @@
  * Tools that need a choice before they produce output (select a page, type a
  * password, draw a box) get a short scripted step from SCENARIOS below.
  *
+ * --offline opens each tool in a new browser profile, waits until the service worker has cached
+ * the page, cuts the network and only then uses the tool. It serves dist/ with https itself,
+ * unless --base names another https address. A tool with an engine or a model above 1.5 MB fails
+ * here: it needs the network the first time.
+ *
  * --unsaid FILE runs the tools in a pseudo language and writes the texts that have no translation
  * (see untranslated.mjs). The pages then differ from their HTML, so expect hydration errors.
  *
  * Writes scripts/smoke/report.json and prints a one-line tally. Exit code 1
  * when anything fails.
  */
+import { spawn } from 'node:child_process'
 import fs from 'node:fs'
+import net from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -41,7 +48,9 @@ const flag = (name, fallback) => {
   const i = args.indexOf(`--${name}`)
   return i >= 0 ? args[i + 1] : fallback
 }
-const BASE = flag('base', 'http://127.0.0.1:46210')
+const OFFLINE = args.includes('--offline')
+const TLS_PORT = 46211
+const BASE = flag('base', OFFLINE ? `https://127.0.0.1:${TLS_PORT}` : 'http://127.0.0.1:46210')
 const ONLY = flag('only', '')
   .split(',')
   .map((s) => s.trim())
@@ -600,6 +609,21 @@ async function saveDownload(download, tool, problems) {
   return { name, bytes: buf.length }
 }
 
+/** Resolves when the service worker controls the page and has cached no new file for 2 seconds. */
+async function cached(page) {
+  await page.evaluate(async () => {
+    const files = async () => (await Promise.all((await caches.keys()).map(async (name) => (await (await caches.open(name)).keys()).length))).reduce((a, b) => a + b, 0)
+    let count = -1
+    for (let quiet = 0, tries = 0; quiet < 4; tries++) {
+      if (tries > 120) throw new Error('the service worker did not finish its cache in 60 s')
+      await new Promise((r) => setTimeout(r, 500))
+      const now = navigator.serviceWorker.controller ? await files() : -1
+      quiet = now > 0 && now === count ? quiet + 1 : 0
+      count = now
+    }
+  })
+}
+
 async function testTool(context, tool) {
   const page = await context.newPage()
   const problems = []
@@ -612,11 +636,14 @@ async function testTool(context, tool) {
     if (msg.type() !== 'error') return
     const text = msg.text()
     if (BENIGN.some((re) => re.test(text))) return
+    if (OFFLINE && /^Failed to load resource/.test(text)) return
     problems.push(`console: ${text.slice(0, 300)}`)
   })
   page.on('pageerror', (err) => problems.push(`pageerror: ${String(err.message || err).slice(0, 300)}`))
   page.on('requestfailed', (req) => {
     const u = req.url()
+    // Without a network, the search list and other extras do not load. The tool's result decides.
+    if (OFFLINE) return
     if (u.startsWith(BASE) && !/ERR_ABORTED/.test(req.failure()?.errorText ?? '')) problems.push(`requestfailed: ${u} ${req.failure()?.errorText}`)
   })
   page.on('response', (res) => {
@@ -632,6 +659,10 @@ async function testTool(context, tool) {
     await page.goto(`${BASE}/${tool.slug}`, { waitUntil: 'load', timeout: 60_000 })
     await settleHydration(page)
     await page.waitForTimeout(400)
+    if (OFFLINE) {
+      await cached(page)
+      await context.setOffline(true)
+    }
     const initial = await page.locator('input[type="file"]').count()
     if (initial > 0) {
       kind = 'file'
@@ -741,12 +772,30 @@ async function testTool(context, tool) {
   return { slug: tool.slug, category: tool.category, kind, status, ms: Date.now() - started, output, notes, problems }
 }
 
-const browser = await chromium.launch()
-const context = await browser.newContext(
-  MOBILE
-    ? { acceptDownloads: true, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 }
-    : { acceptDownloads: true, viewport: { width: 1280, height: 900 } },
-)
+/** Starts scripts/serve.mjs with https and resolves when it answers. */
+async function serveTls() {
+  const child = spawn(process.execPath, [path.join(ROOT, 'scripts/serve.mjs'), '--tls', '--port', String(TLS_PORT)], { cwd: ROOT, stdio: 'ignore' })
+  const open = () =>
+    new Promise((resolve) => {
+      const socket = net.connect(TLS_PORT, '127.0.0.1', () => resolve(true)).on('error', () => resolve(false))
+      socket.on('connect', () => socket.end())
+    })
+  for (let i = 0; !(await open()); i++) {
+    if (i > 100) throw new Error('scripts/serve.mjs --tls did not start')
+    await new Promise((r) => setTimeout(r, 100))
+  }
+  return child
+}
+
+const server = OFFLINE && !args.includes('--base') ? await serveTls() : null
+const browser = await chromium.launch({ args: OFFLINE ? ['--ignore-certificate-errors'] : [] })
+const newContext = () =>
+  browser.newContext(
+    MOBILE
+      ? { acceptDownloads: true, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 }
+      : { acceptDownloads: true, viewport: { width: 1280, height: 900 } },
+  )
+const context = await newContext()
 if (UNSAID) await context.addInitScript(speakPseudo, knownTexts())
 const queue = [...tools]
 const results = []
@@ -754,9 +803,11 @@ let done = 0
 async function worker() {
   while (queue.length) {
     const tool = queue.shift()
-    let r = await testTool(context, tool)
+    const own = OFFLINE ? await newContext() : context
+    let r = await testTool(own, tool)
+    if (OFFLINE) await own.close()
     // The dev server answers 504 while it re-bundles a newly seen dependency.
-    if (r.problems.some((p) => /http 504|Outdated Optimize Dep|Failed to fetch dynamically imported module/i.test(p)))
+    if (!OFFLINE && r.problems.some((p) => /http 504|Outdated Optimize Dep|Failed to fetch dynamically imported module/i.test(p)))
       r = await testTool(context, tool)
     results.push(r)
     done++
@@ -766,8 +817,10 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: Math.min(CONCURRENCY, tools.length) }, worker))
 await browser.close()
+server?.kill()
 
 results.sort((a, b) => a.slug.localeCompare(b.slug))
+fs.mkdirSync(path.dirname(path.resolve(REPORT)), { recursive: true })
 fs.writeFileSync(REPORT, JSON.stringify(results, null, 2))
 if (UNSAID) fs.writeFileSync(UNSAID, JSON.stringify(unsaid, null, 1))
 const count = (st) => results.filter((r) => r.status === st).length

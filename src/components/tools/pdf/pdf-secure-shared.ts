@@ -2,6 +2,7 @@
  * Small private helpers for the `pdf-secure` batch. Deliberately self-contained
  * so this batch never reaches into another agent's module.
  */
+import { isLoadError, loadErrorText } from '@/lib/load-error'
 
 export async function readFileBytes(file: File): Promise<Uint8Array> {
   return new Uint8Array(await file.arrayBuffer())
@@ -48,6 +49,7 @@ export function humanPdfError(err: unknown, filename?: string): string {
   if (msg.includes('worker')) {
     return 'The PDF viewer could not start. Reload the page. If that does not help, turn off extensions that block scripts.'
   }
+  if (isLoadError(err)) return loadErrorText()
   return `${where} could not be processed. ${raw}`
 }
 

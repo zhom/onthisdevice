@@ -43,6 +43,10 @@ npm run smoke
 
 The Worker sees pages only (`run_worker_first` in `wrangler.jsonc`), because Worker requests have a daily limit. A new folder of files that pages load belongs in that list, with `!`.
 
+## Offline
+
+`public/sw.js` caches the pages and code that a visitor uses. When a page opens, `src/lib/offline.ts` names its scripts to the service worker, which also caches the code that these load later, so a tool runs without a network even when it never ran before. Engines above 1.5 MB (FFmpeg, AI models, the AVIF encoder, the HEIC decoder) are cached at their first use. `npm run smoke:offline` tests it on a build.
+
 ## Languages
 
 English is the source, in the pages, the registry and the tools. The build adds every page in the languages of `src/lib/i18n/locales.ts`, under `/es`, `/de` and so on. `i18n/` holds the build step and the translations: `i18n/messages/<code>.json` maps a hash of the English text to its translation, so a changed text shows in English until it is translated again. To correct a translation by hand, add it to `i18n/fixed.json`. If a short text means something else in one tool ("Dec" is a month on a chart and a number system in an ASCII table), give that tool its own translation in `i18n/senses.json`.

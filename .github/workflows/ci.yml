@@ -50,6 +50,8 @@ jobs:
           key: playwright-${{ hashFiles('package-lock.json') }}
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run smoke:pages
+      # Uses a tool of most categories without a network, right after its page opened.
+      - run: npm run smoke:offline
       # Page errors, English left on the page and layout faults, on a sample in each language.
       - run: npm run smoke:languages
       - name: Pack the build

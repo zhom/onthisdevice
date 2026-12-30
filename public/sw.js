@@ -6,7 +6,9 @@
  *  - pages: network first, the cached copy when offline;
  *  - /_astro/ and /fonts/: cache first (file names change when contents do);
  *  - everything else from this site: cached copy now, refreshed in the
- *    background.
+ *    background;
+ *  - when a page opens, also the code that its tool loads later (see warm), so
+ *    the tool runs without a network even when it never ran before.
  * The FFmpeg core and the detection models keep their own caches (see
  * src/lib/ffmpeg-core.ts and src/lib/ml/assets.ts), so /ffmpeg/, /models/,
  * /ort/ and /ocr/ are left alone here.
@@ -15,6 +17,15 @@ const VERSION = 'v2'
 const PAGES = `otd-pages-${VERSION}`
 const ASSETS = `otd-assets-${VERSION}`
 const KEEP = new Set([PAGES, ASSETS])
+/** The built files that a script names: imports, workers, WebAssembly, fonts. */
+const CODE = /["'`(](?:\.\/|\/?_astro\/)([\w.@~-]+[.-][\w-]{8}\.(?:js|mjs|wasm|css|ttf))["'`)]/g
+/**
+ * Engines above 1.5 MB that many pages can reach and few visitors need. They are cached when a
+ * tool uses them. scripts/postbuild.mjs fails when a larger file is not in this list.
+ */
+const ENGINES = /^\/_astro\/(?:avif_enc|libheif-bundle)/
+/** Above this number of files, the oldest leave the cache: each deploy brings new names. */
+const MAX_FILES = 2000
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -33,6 +44,42 @@ self.addEventListener('activate', (event) => {
       .then((keys) => Promise.all(keys.filter((k) => /^otd-(pages|assets)-/.test(k) && !KEEP.has(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   )
+})
+
+/** Caches one file, if it is not cached, and returns the files that it names. */
+async function keep(cache, path) {
+  let res = await cache.match(path, { ignoreVary: true })
+  if (!res) {
+    res = await fetch(path, { priority: 'low' }).catch(() => null)
+    if (!res?.ok) return []
+    await cache.put(path, res.clone())
+  }
+  if (!/^\/_astro\/.*\.m?js$/.test(path)) return []
+  return [...(await res.text()).matchAll(CODE)].map((m) => `/_astro/${m[1]}`).filter((file) => !ENGINES.test(file))
+}
+
+/** Caches a page, the files it has loaded, and every file that these can load later. */
+async function warm({ page, files }) {
+  const pages = await caches.open(PAGES)
+  if (!(await pages.match(page, { ignoreVary: true }))) {
+    const res = await fetch(page)
+    if (res.ok) await pages.put(page, res)
+  }
+  const cache = await caches.open(ASSETS)
+  const seen = new Set()
+  let next = files
+  while (next.length) {
+    const batch = [...new Set(next)].filter((file) => !seen.has(file))
+    for (const file of batch) seen.add(file)
+    next = (await Promise.all(batch.map((file) => keep(cache, file)))).flat()
+  }
+  const names = await cache.keys()
+  const old = names.slice(0, Math.max(0, names.length - MAX_FILES)).filter((req) => !seen.has(new URL(req.url).pathname))
+  await Promise.all(old.map((req) => cache.delete(req)))
+}
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'page') event.waitUntil(warm(event.data).catch(() => {}))
 })
 
 const sameOrigin = (url) => url.origin === self.location.origin

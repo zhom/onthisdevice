@@ -1,3 +1,4 @@
+import { isLoadError, loadErrorText } from '@/lib/load-error'
 import { countOf } from '@/lib/i18n/count'
 /**
  * Private helpers shared by the PDF islands. Nothing here touches the network.
@@ -67,6 +68,7 @@ export function humanPdfError(err: unknown, filename?: string): string {
   if (msg.includes('worker')) {
     return 'The PDF viewer could not start. Reload the page. If that does not help, turn off extensions that block scripts.'
   }
+  if (isLoadError(err)) return loadErrorText()
   return `${where} could not be processed. ${raw}`
 }
 

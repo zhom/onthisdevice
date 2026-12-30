@@ -6,12 +6,18 @@
  * simple dist/_redirects rules), with the markdown copies and the 404 answers of the Worker
  * (src/worker/).
  *
- *   node scripts/serve.mjs [--port 46210] [--dir dist]
+ *   node scripts/serve.mjs [--port 46210] [--dir dist] [--tls]
+ *
+ * --tls serves https with a new self-signed certificate (needs openssl): the service worker
+ * registers on https only.
  *
  * Used by the smoke harness and for screenshots; never shipped.
  */
+import { execFileSync } from 'node:child_process'
 import http from 'node:http'
+import https from 'node:https'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { markdownCopy } from '../src/worker/markdown.ts'
 import { answerMissing } from '../src/worker/missing.ts'
@@ -139,7 +145,19 @@ async function reply(res, response) {
   res.end(Buffer.from(await response.arrayBuffer()))
 }
 
-const server = http.createServer(async (req, res) => {
+function certificate() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'otd-tls-'))
+  const [key, cert] = [path.join(dir, 'key.pem'), path.join(dir, 'cert.pem')]
+  const subject = ['-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost,IP:127.0.0.1']
+  execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-keyout', key, '-out', cert, ...subject], { stdio: 'ignore' })
+  const pair = { key: fs.readFileSync(key), cert: fs.readFileSync(cert) }
+  fs.rmSync(dir, { recursive: true })
+  return pair
+}
+
+const TLS = args.includes('--tls')
+
+const answer = async (req, res) => {
   const url = new URL(req.url ?? '/', `http://localhost:${PORT}`)
   const p = url.pathname
   const request = new Request(url, { method: req.method === 'HEAD' ? 'HEAD' : 'GET', headers: { accept: req.headers.accept ?? '*/*' } })
@@ -189,8 +207,10 @@ const server = http.createServer(async (req, res) => {
   }
   const headers = { 'content-type': TYPES['.html'], ...Object.fromEntries(headersFor(p)) }
   await reply(res, await answerMissing(request, { ASSETS }, new Response(fs.readFileSync(notFound), { status: 404, headers })))
-})
+}
+
+const server = TLS ? https.createServer(certificate(), answer) : http.createServer(answer)
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`serving ${path.relative(process.cwd(), ROOT) || '.'} at http://127.0.0.1:${PORT}`)
+  console.log(`serving ${path.relative(process.cwd(), ROOT) || '.'} at ${TLS ? 'https' : 'http'}://127.0.0.1:${PORT}`)
 })
