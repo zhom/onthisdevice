@@ -1,6 +1,15 @@
 # onthisdevice.com
 
-Free file, media and calculation tools that run in the browser. There is no account and no upload endpoint, so a file cannot leave the device. `public/_headers` enforces this: `connect-src 'self' blob: data:` blocks every other origin. A change that adds a host there is wrong.
+[onthisdevice.com](https://onthisdevice.com) has 1,300 free file, media and calculation tools that run in the browser. There is no account and no upload endpoint, so a file cannot leave the device. `public/_headers` enforces this: `connect-src 'self' blob: data:` blocks every other origin. A change that adds a host there is wrong.
+
+## Key facts
+
+- What this is: Online tools for PDFs, images, video, audio, text, data and calculations. They run in your browser.
+- Price: Free, also for work. There is no paid plan, no account, no daily quota and no watermark.
+- How to start: Open a tool and choose a file or type a value. There is nothing to install.
+- Main difference: Your files are never uploaded. Your device does the work, also for the AI tools.
+
+`src/lib/facts.ts` holds these facts for the site.
 
 ## Stack
 
@@ -51,11 +60,35 @@ Whoever changes a text also translates it, by the rules in [i18n/STYLE.md](i18n/
 
 Write whole sentences in one element, use `countOf()` for a number with its noun, and put `translate="no"` on the visitor's own content.
 
+## Assistants and agents
+
+`/llms.txt` tells an assistant what the site is and where the tools are. Each page is also there as markdown, at its address plus `.md` or with `Accept: text/markdown`. `scripts/markdown.mjs` makes these copies from the built pages and packs them into `dist/_md`, and `src/worker/markdown.ts` serves them. For an address without a page, `src/worker/missing.ts` redirects to the tool that the address names ("/combine-pdf"), or lists the most similar pages. Other addresses that people try are in `public/_redirects`.
+
 ## Deployment
 
 Each push to `main` goes live on Cloudflare Workers when its tests pass (`.github/workflows/ci.yml`). `.github/workflows/data.yml` refreshes the data sets on a schedule and deploys them the same way. By hand: `npm run deploy`.
 
 `npm run build:ci` also fetches the detection models and compares them with `scripts/models/checksums.json`. The host serves no file above 25 MiB, and `scripts/postbuild.mjs` fails the build on one.
+
+The deploy job sends the new and changed pages to IndexNow (`scripts/indexing/indexnow.mjs`).
+
+## Star History
+
+<a href="https://gitdebt.com/zhom/onthisdevice?ref=readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/zhom/onthisdevice/chart.svg?theme=dark&animate=1" />
+    <img alt="Cumulative GitHub stars for zhom/onthisdevice over time" src="https://api.gitdebt.com/api/repos/zhom/onthisdevice/chart.svg?theme=light&animate=1" />
+  </picture>
+</a>
+
+## Contributors
+
+<a href="https://gitdebt.com/zhom/onthisdevice?ref=readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/zhom/onthisdevice/stats/contributors.svg?theme=dark&animate=1" />
+    <img alt="Everyone who has landed commits in zhom/onthisdevice, ranked by commit count" src="https://api.gitdebt.com/api/repos/zhom/onthisdevice/stats/contributors.svg?theme=light&animate=1" />
+  </picture>
+</a>
 
 ## License
 

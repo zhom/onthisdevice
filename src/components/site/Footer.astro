@@ -85,6 +85,7 @@ const columns = GROUPS.map((group) => ({
         {
           [
             ['/all-tools', 'All tools'],
+            ['/pricing', 'Pricing'],
             ...(locale === DEFAULT_LOCALE ? ENGLISH : []),
             [BLOG_URL, 'Blog'],
             ['/about', 'About'],
@@ -98,6 +99,7 @@ const columns = GROUPS.map((group) => ({
             </a>
           ))
         }
+        <a href="/llms.txt" class="link-quiet" translate="no">llms.txt</a>
       </nav>
     </div>
   </Container>

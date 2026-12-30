@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Container from '@/components/site/Container.astro'
+import KeyFacts from '@/components/site/KeyFacts.astro'
+import { FILE_LIMITS } from '@/lib/facts'
+import { TOOL_COUNT_TEXT } from '@/lib/tools'
+
+const SITE = Astro.site ?? new URL('https://onthisdevice.com')
+const pageUrl = new URL('/pricing', SITE).href
+
+const plan: { name: string; value: string }[] = [
+  { name: 'Price', value: '$0' },
+  { name: 'Who it is for', value: 'Everyone, for private and commercial work' },
+  { name: 'What is included', value: `All ${TOOL_COUNT_TEXT} tools, with the AI tools` },
+  { name: 'Account or card', value: 'Not needed' },
+  { name: 'Limits on use', value: 'No daily quota, no watermark and no fees' },
+]
+---
+
+<BaseLayout
+  title="Pricing: every tool is free | onthisdevice"
+  description={`All ${TOOL_COUNT_TEXT} tools on onthisdevice are free, also for commercial work: no paid plan, account, daily quota or watermark. PDFs up to 800 MB, video up to 4 GB.`}
+  canonicalPath="/pricing"
+  jsonLd={[
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#page`,
+      name: 'Pricing',
+      url: pageUrl,
+      isPartOf: { '@id': `${SITE.origin}/#website` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumbs`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.origin}/` },
+        { '@type': 'ListItem', position: 2, name: 'Pricing', item: pageUrl },
+      ],
+    },
+  ]}
+>
+  <Container size="narrow" class="pt-12 sm:pt-20">
+    <h1 class="t-title enter text-foreground">Every tool is free</h1>
+    <p class="t-lead enter mt-6 max-w-2xl" style="--i:1">
+      There is one plan, and it costs nothing. Your device does the work, so there is no server to pay for each file.
+    </p>
+  </Container>
+
+  <Container size="narrow" class="pt-14 sm:pt-20">
+    <div class="explainer max-w-3xl">
+      <h2 id="plan">The free plan</h2>
+      <table aria-labelledby="plan">
+        <tbody>
+          {
+            plan.map((row) => (
+              <tr>
+                <th scope="row" class="sm:whitespace-nowrap">{row.name}</th>
+                <td class="w-full">{row.value}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      <h2 id="limits">File limits</h2>
+      <p>Each tool shows its limit where you choose the file. How fast it works depends on your device.</p>
+      <table aria-labelledby="limits">
+        <thead>
+          <tr>
+            <th scope="col">Files</th>
+            <th scope="col" class="w-full">Largest file</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            FILE_LIMITS.map((row) => (
+              <tr>
+                <td class="whitespace-nowrap">{row.files}</td>
+                <td>{row.limit}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Container>
+
+  <Container size="narrow" class="pt-16 pb-8 sm:pt-20">
+    <h2 class="t-h2 text-foreground">Key facts</h2>
+    <div class="mt-6 max-w-3xl">
+      <KeyFacts />
+    </div>
+    <p class="mt-12">
+      <a href="/all-tools" class="link text-[1rem] font-[600]">All {TOOL_COUNT_TEXT} tools</a>
+    </p>
+  </Container>
+</BaseLayout>

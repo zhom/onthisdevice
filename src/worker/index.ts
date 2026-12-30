@@ -3,6 +3,8 @@
  * dist/, and its one POST path takes a visit count of 2 KB at most (visits.ts).
  * `run_worker_first` in wrangler.jsonc names the paths that go through it.
  */
+import { markdownCopy } from './markdown.ts'
+import { answerMissing } from './missing.ts'
 import { countAgent, countVisit } from './visits.ts'
 
 export interface Env {
@@ -14,14 +16,15 @@ export interface Env {
 /** Answers a request, or returns null to leave it to the next handler and then to the static files. */
 export type Handler = (request: Request, env: Env) => Response | null | Promise<Response | null>
 
-const handlers: readonly Handler[] = []
+const handlers: readonly Handler[] = [markdownCopy]
 
 async function respond(request: Request, env: Env): Promise<Response> {
   for (const handler of handlers) {
     const response = await handler(request, env)
     if (response) return response
   }
-  return env.ASSETS.fetch(request)
+  const response = await env.ASSETS.fetch(request)
+  return response.status === 404 ? answerMissing(request, env, response) : response
 }
 
 export default {
