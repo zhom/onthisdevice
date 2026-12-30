@@ -2,7 +2,8 @@ import type { Answer } from './types'
 
 const PATTERN = /^(?:(?:generate|new|random|create|make|get)(?: an?)? )?(?:random )?(?:uuid|guid)(?: ?v?4)?(?: generator)?$/
 
-function randomUuid(): string {
+/** A random v4 UUID, also where crypto.randomUUID is missing (pages over plain HTTP). */
+export function randomUuid(): string {
   const c = globalThis.crypto
   if (typeof c.randomUUID === 'function') return c.randomUUID()
   const b = c.getRandomValues(new Uint8Array(16))

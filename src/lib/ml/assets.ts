@@ -101,6 +101,11 @@ async function download(path: string, info: StoredFile | undefined, onChunk: (n:
   return readAll(await get(path), onChunk)
 }
 
+/** Null where the browser has no Cache Storage: private windows and pages over plain HTTP. */
+async function openCache(): Promise<Cache | null> {
+  return 'caches' in globalThis ? caches.open(CACHE).catch(() => null) : null
+}
+
 const inflight = new Map<string, Promise<ArrayBuffer>>()
 
 /**
@@ -112,7 +117,7 @@ export function loadFile(path: string, onProgress?: Progress): Promise<ArrayBuff
   if (running) return running
   const job = (async () => {
     const info = FILES[path]
-    const cache = 'caches' in globalThis ? await caches.open(CACHE).catch(() => null) : null
+    const cache = await openCache()
     const hit = await cache?.match(path)
     if (hit) {
       const buf = await hit.arrayBuffer()
@@ -154,8 +159,8 @@ export async function loadFiles(paths: string[], onProgress?: Progress): Promise
 
 /** True when every path is already in Cache Storage (no download needed). */
 export async function isCached(paths: string[]): Promise<boolean> {
-  if (!('caches' in globalThis)) return false
-  const cache = await caches.open(CACHE)
+  const cache = await openCache()
+  if (!cache) return false
   const hits = await Promise.all(paths.map((p) => cache.match(p)))
   return hits.every(Boolean)
 }
@@ -171,13 +176,13 @@ export const modelCache = {
     if (url.origin !== location.origin) return undefined
     const info = FILES[url.pathname]
     if (info?.gzip || info?.parts) return new Response(await loadFile(url.pathname))
-    const cache = await caches.open(CACHE)
-    return (await cache.match(url.pathname)) ?? undefined
+    const cache = await openCache()
+    return (await cache?.match(url.pathname)) ?? undefined
   },
   async put(request: string | Request, response: Response): Promise<void> {
     const url = new URL(typeof request === 'string' ? request : request.url, location.origin)
     if (url.origin !== location.origin) return
-    const cache = await caches.open(CACHE)
-    await cache.put(url.pathname, response)
+    const cache = await openCache()
+    await cache?.put(url.pathname, response)
   },
 }

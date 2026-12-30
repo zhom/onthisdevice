@@ -102,8 +102,8 @@ export function useDeviceList(kind: MediaDeviceKind): DeviceListState {
     void refresh()
     if (!supported) return
     const handler = () => void refresh()
-    navigator.mediaDevices.addEventListener?.('devicechange', handler)
-    return () => navigator.mediaDevices.removeEventListener?.('devicechange', handler)
+    navigator.mediaDevices?.addEventListener('devicechange', handler)
+    return () => navigator.mediaDevices?.removeEventListener('devicechange', handler)
   }, [refresh, supported])
 
   return {

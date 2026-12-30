@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
 import { countOf } from '@/lib/i18n/count'
+import { randomUuid } from '@/lib/search/answers/uuid'
 import { cn, downloadBlob } from '@/lib/utils'
 import { Kbd, Toggle } from '../device/ui'
 
@@ -15,7 +16,7 @@ interface Note {
   at: number
 }
 const KEY = 'otd:notepad'
-const fresh = (): Note => ({ id: crypto.randomUUID(), text: '', at: Date.now() })
+const fresh = (): Note => ({ id: randomUuid(), text: '', at: Date.now() })
 const nameOf = (n: Note) => n.text.trim().split('\n')[0].trim().slice(0, 40)
 
 /** Notes of another tab win when they are newer; a note that only one side has stays. */
