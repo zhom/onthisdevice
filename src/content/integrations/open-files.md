@@ -1,7 +1,7 @@
 ---
 title: "Open files in onthisdevice from your web app"
 heading: "Open files in onthisdevice from your web app"
-description: "Add an \"Open in onthisdevice\" button to your web app with 15 lines of JavaScript. The file passes from window to window and is not uploaded. Free, no key."
+description: "Add an \"Open in onthisdevice\" button to your web app with one JavaScript function. The file passes from window to window and is not uploaded. Free, no key."
 lead: "Your page opens a tool in a new tab and passes it the file with postMessage. The file goes from one window to the other in the visitor's browser, with no upload. It is free and needs no key or account."
 updated: "2026-12-30"
 tools: [merge-pdf, compress-pdf, compress-image, remove-background, redact-pdf, image-to-text]
