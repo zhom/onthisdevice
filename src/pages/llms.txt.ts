@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro'
 import { CATEGORIES, TOOL_COUNT_TEXT, categoryHref, toolsByCategory } from '@/lib/tools'
 import { hasPage } from '@/components/site/pages'
-import { COMPARISONS, GUIDES } from '@/lib/articles'
+import { COMPARISONS, GUIDES, INTEGRATIONS } from '@/lib/articles'
 import { KEY_FACTS } from '@/lib/facts'
 import { TRANSLATED } from '@/lib/i18n/locales'
 import { BLOG_URL } from '@/lib/site'
@@ -27,7 +27,8 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '- To help a person, find the tool in a category below and give them the address of its page, such as https://onthisdevice.com/merge-pdf.',
     '- Add `.md` to a page address to get the page as markdown, or send `Accept: text/markdown`. The home page is `/index.md`.',
-    '- There is no API, CLI or MCP server. A tool needs a browser with JavaScript.',
+    '- There is no API that takes a file, and no CLI or MCP server. A tool needs a browser with JavaScript.',
+    `- A web app can open a file in a tool with one JavaScript function, with no upload and no key: ${page('/integrations/open-files')}.`,
     '- To use a tool yourself, open its page in a browser that you control, for example with Playwright. A file tool has an `input[type="file"]` in `#tool`: set the file there. Then press the button for the job in `#tool`, wait for the download button, and save the file from its download event.',
     '- An AI tool downloads its model from this site at the first use, so wait longer the first time.',
     `- Each page is also in ${TRANSLATED.map((l) => `${new Intl.DisplayNames(['en'], { type: 'language' }).of(l.code)} (\`/${l.code}\`)`).join(', ')}. Put the code in front of the path: https://onthisdevice.com/es/merge-pdf.`,
@@ -39,6 +40,11 @@ export const GET: APIRoute = ({ site }) => {
       return count ? [`- [${category.title}](${page(categoryHref(category))}): ${count} tools. ${category.description}`] : []
     }),
     `- [All tools](${page('/all-tools')}): the name and address of every tool in one list.`,
+    '',
+    '## Integrations',
+    '',
+    ...INTEGRATIONS.map((a) => `- [${a.heading}](${page(a.href)}): ${a.description}`),
+    `- [All integrations](${page('/integrations')})`,
     '',
     '## Guides and comparisons',
     '',
