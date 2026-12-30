@@ -10,7 +10,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { TRANSLATED, splitPath } from '../src/lib/i18n/locales.ts'
+import { TRANSLATED, isEnglishOnly, splitPath } from '../src/lib/i18n/locales.ts'
 import { transform } from './ast.mjs'
 import { getAttr, translatePage } from './html.mjs'
 import { idOf, loadFixed, loadKeywords, loadMessages, loadSenses } from './store.mjs'
@@ -153,7 +153,7 @@ export default function i18n() {
         for (const locale of TRANSLATED) {
           const file = path.join(root, 'i18n/messages', `${locale.code}.json`)
           if (!fs.existsSync(file)) continue
-          for (const [entry, pattern] of routes) injectRoute({ pattern: pattern === '/' ? `/${locale.code}` : `/${locale.code}${pattern}`, entrypoint: path.join(root, entry), prerender: true })
+          for (const [entry, pattern] of routes) if (!isEnglishOnly(pattern)) injectRoute({ pattern: pattern === '/' ? `/${locale.code}` : `/${locale.code}${pattern}`, entrypoint: path.join(root, entry), prerender: true })
         }
         updateConfig({
           vite: {

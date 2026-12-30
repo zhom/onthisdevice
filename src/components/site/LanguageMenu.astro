@@ -4,7 +4,7 @@
  * the window when the visitor's browser uses another language of the site. The offer comes once.
  */
 import Icon from './Icon.tsx'
-import { LOCALES, inLocale } from '@/lib/i18n/locales'
+import { LOCALES, switchTo } from '@/lib/i18n/locales'
 import type { Locale } from '@/lib/i18n/locales'
 
 interface Props {
@@ -28,7 +28,7 @@ const { path, locale } = Astro.props
       LOCALES.map((l) => (
         <li>
           <a
-            href={inLocale(path, l)}
+            href={switchTo(path, l)}
             hreflang={l.tag}
             lang={l.tag}
             data-language={l.code}

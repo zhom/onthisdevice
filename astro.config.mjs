@@ -4,6 +4,7 @@ import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import i18n from './i18n/integration.mjs'
+import { TRANSLATED, splitPath } from './src/lib/i18n/locales.ts'
 
 // Several dev servers may run side by side (one per port); give each its own
 // Vite dependency cache so they never invalidate each other's optimised deps.
@@ -24,6 +25,10 @@ export default defineConfig({
     i18n(),
     sitemap({
       filter: (page) => !/\/(404|lab|menu)(\/|$)/.test(new URL(page).pathname),
+      // One file per language, so Search Console reports the indexing of each. English is "pages".
+      chunks: Object.fromEntries(
+        TRANSLATED.map(({ code }) => [code, (/** @type {{ url: string }} */ item) => (splitPath(new URL(item.url).pathname).locale.code === code ? item : undefined)]),
+      ),
     }),
   ],
   devToolbar: { enabled: false },

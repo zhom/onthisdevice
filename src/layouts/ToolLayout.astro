@@ -6,8 +6,10 @@ import ShareBar from '@/components/site/ShareBar.astro'
 import Icon from '@/components/site/Icon.tsx'
 import Toaster from '@/components/site/Toaster.tsx'
 import NextTools from '@/components/site/search/NextTools.tsx'
-import { fitTitle } from '@/lib/seo'
+import { applicationCategory, fitTitle } from '@/lib/seo'
 import { hasPage } from '@/components/site/pages'
+import { articlesFor } from '@/lib/articles'
+import { DEFAULT_LOCALE, splitPath } from '@/lib/i18n/locales'
 import { cn } from '@/lib/utils'
 import { CATEGORY_BY_ID, categoryHref, relatedTools, requireTool } from '@/lib/tools'
 
@@ -31,7 +33,9 @@ const description = descriptionOverride ?? tool.description
 const SITE = Astro.site ?? new URL('https://onthisdevice.com')
 const toolUrl = new URL(`/${tool.slug}`, SITE).href
 const faqs = tool.faqs ?? []
-const related = relatedTools(tool, 12).filter(hasPage).slice(0, 6)
+const related = relatedTools(tool, 6).filter(hasPage)
+// The guides and comparisons are in English only.
+const articles = splitPath(Astro.url.pathname).locale === DEFAULT_LOCALE ? articlesFor(tool.slug) : []
 const hasExplainer = Astro.slots.has('explainer')
 
 const FILE_CATEGORIES = new Set(['pdf', 'pdf-convert', 'image-convert', 'image-edit', 'media', 'data', 'redact'])
@@ -72,7 +76,7 @@ const jsonLd: object[] = [
     name: tool.title,
     url: toolUrl,
     description: tool.description,
-    applicationCategory: category?.group === 'calculators' ? 'UtilitiesApplication' : 'MultimediaApplication',
+    applicationCategory: applicationCategory(tool.category),
     applicationSubCategory: category?.title,
     operatingSystem: 'Any',
     browserRequirements: 'Requires a modern browser with JavaScript and WebAssembly.',
@@ -202,6 +206,25 @@ const inner = width === 'wide' ? 'max-w-6xl' : 'max-w-4xl'
               <ToolCard tool={item} />
             ))}
           </div>
+        </div>
+      </Container>
+    )
+  }
+
+  {
+    articles.length > 0 && (
+      <Container class="pt-20">
+        <div class={cn('mx-auto w-full', inner)}>
+          <h2 class="t-h2 text-foreground">Guides and comparisons</h2>
+          <ul class="mt-5 space-y-3">
+            {articles.map((a) => (
+              <li>
+                <a href={a.href} class="link text-[1rem] font-[600]">
+                  {a.heading}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     )

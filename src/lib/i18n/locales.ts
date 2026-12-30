@@ -46,8 +46,17 @@ export function splitPath(pathname: string): { locale: Locale; path: string } {
   return { locale, path: pathname.slice(3) || '/' }
 }
 
-/** An English path in another language. */
+/**
+ * Pages that exist in English only: comparisons, guides and the glossary. A copy with English text
+ * under /es would compete with the original.
+ */
+export const isEnglishOnly = (path: string): boolean => /^\/(?:compare|guides|glossary)(?=\/|$)/.test(path)
+
+/** An English path in another language. A page that is in English only keeps its address. */
 export function inLocale(path: string, locale: Locale): string {
-  if (locale === DEFAULT_LOCALE) return path
+  if (locale === DEFAULT_LOCALE || isEnglishOnly(path)) return path
   return path === '/' ? `/${locale.code}` : `/${locale.code}${path}`
 }
+
+/** Where the language menu of a page leads: the same page, or the home page when it is in English only. */
+export const switchTo = (path: string, locale: Locale): string => inLocale(isEnglishOnly(path) && locale !== DEFAULT_LOCALE ? '/' : path, locale)

@@ -20,7 +20,7 @@ const single = (word: string): string => {
 export function wordsOf(text: string): string[] {
   const words = text
     .toLowerCase()
-    .replace(/\.(?:md|html?|php|aspx?)$/, '')
+    .replace(/\.(?:md|html?)$/, '')
     // "jpg2pdf" is "jpg to pdf".
     .replace(/(\p{L})2(?=\p{L})/gu, '$1 to ')
     .split(/[^\p{L}\p{M}\p{N}]+/u)

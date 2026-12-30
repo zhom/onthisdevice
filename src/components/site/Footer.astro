@@ -2,7 +2,7 @@
 import { CATEGORIES, GROUPS, TOOL_COUNT_TEXT, categoryHref, toolsByCategory } from '@/lib/tools'
 import Container from './Container.astro'
 import Wordmark from './Wordmark.astro'
-import { LOCALES, inLocale } from '@/lib/i18n/locales'
+import { DEFAULT_LOCALE, LOCALES, switchTo } from '@/lib/i18n/locales'
 import type { Locale } from '@/lib/i18n/locales'
 import { BLOG_URL } from '@/lib/site'
 
@@ -12,6 +12,13 @@ interface Props {
   locale: Locale
 }
 const { path, locale } = Astro.props
+
+/** Sections that are in English only. */
+const ENGLISH = [
+  ['/guides', 'Guides'],
+  ['/compare', 'Compare'],
+  ['/glossary', 'Glossary'],
+]
 
 const year = new Date().getFullYear()
 
@@ -63,7 +70,7 @@ const columns = GROUPS.map((group) => ({
         {
           LOCALES.map((l) => (
             <li>
-              <a href={inLocale(path, l)} hreflang={l.tag} lang={l.tag} aria-current={l.code === locale.code ? 'true' : undefined}>
+              <a href={switchTo(path, l)} hreflang={l.tag} lang={l.tag} aria-current={l.code === locale.code ? 'true' : undefined}>
                 {l.name}
               </a>
             </li>
@@ -79,6 +86,7 @@ const columns = GROUPS.map((group) => ({
           [
             ['/all-tools', 'All tools'],
             ['/pricing', 'Pricing'],
+            ...(locale === DEFAULT_LOCALE ? ENGLISH : []),
             [BLOG_URL, 'Blog'],
             ['/about', 'About'],
             ['/contact', 'Contact'],

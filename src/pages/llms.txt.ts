@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 import { CATEGORIES, TOOL_COUNT_TEXT, categoryHref, toolsByCategory } from '@/lib/tools'
 import { hasPage } from '@/components/site/pages'
+import { COMPARISONS, GUIDES } from '@/lib/articles'
 import { KEY_FACTS } from '@/lib/facts'
 import { TRANSLATED } from '@/lib/i18n/locales'
 import { BLOG_URL } from '@/lib/site'
@@ -38,6 +39,11 @@ export const GET: APIRoute = ({ site }) => {
       return count ? [`- [${category.title}](${page(categoryHref(category))}): ${count} tools. ${category.description}`] : []
     }),
     `- [All tools](${page('/all-tools')}): the name and address of every tool in one list.`,
+    '',
+    '## Guides and comparisons',
+    '',
+    ...[...GUIDES, ...COMPARISONS].map((a) => `- [${a.heading}](${page(a.href)}): ${a.description}`),
+    `- [Glossary](${page('/glossary')})`,
     '',
     '## About the site',
     '',

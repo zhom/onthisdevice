@@ -6,7 +6,7 @@ import SearchRuntime from '@/components/site/search/SearchRuntime.astro'
 import { TOOL_COUNT_TEXT } from '@/lib/tools'
 import { ogImagePath } from '@/lib/seo'
 import { CONTACT_EMAIL, REPO_URL } from '@/lib/site'
-import { LOCALES, inLocale, splitPath } from '@/lib/i18n/locales'
+import { LOCALES, inLocale, isEnglishOnly, splitPath } from '@/lib/i18n/locales'
 import { markdownPath } from '@/worker/pack'
 
 interface Props {
@@ -100,14 +100,14 @@ const graphJson = JSON.stringify(graph).replace(/</g, '\\u003c')
       )
     }
 
+    {!noindex && <link rel="alternate" type="text/markdown" href={new URL(markdownPath(path || '/'), SITE).href} />}
     {
-      !noindex && (
+      !noindex && !isEnglishOnly(path) && (
         <Fragment>
           {LOCALES.map((l) => (
             <link rel="alternate" hreflang={l.tag} href={new URL(inLocale(path || '/', l), SITE).href} />
           ))}
           <link rel="alternate" hreflang="x-default" href={canonical.href} />
-          <link rel="alternate" type="text/markdown" href={new URL(markdownPath(path || '/'), SITE).href} />
         </Fragment>
       )
     }

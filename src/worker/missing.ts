@@ -12,7 +12,7 @@ import type { Names, PageEntry, Words } from './similar.ts'
 
 const LIMIT = 10
 /** Files that a page loads: a missing one has no similar page. */
-const FILE = /^\/(?:_astro|_md|api|data|ffmpeg|fonts|icons|licenses|models|ocr|og|ort)\/|\.(?!(?:md|html?|php|aspx?)$)\w+$/
+const FILE = /^\/(?:_astro|_md|api|data|ffmpeg|fonts|icons|licenses|models|ocr|og|ort)\/|\.(?!(?:md|html?)$)\w+$/
 
 const escape = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

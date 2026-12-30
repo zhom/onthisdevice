@@ -36,7 +36,8 @@ const FILTER_FROM = 24
 const SITE = Astro.site ?? new URL('https://onthisdevice.com')
 const path = categoryHref(category)
 const pageUrl = new URL(path, SITE).href
-const pageTitle = fitTitle([`${category.title} | onthisdevice`, category.title])
+const pageTitle = fitTitle([`${category.title}: ${category.tagline}`, `${category.title} | onthisdevice`])
+const updated = tools.reduce((day, t) => (t.updated && t.updated > day ? t.updated : day), '')
 
 const jsonLd = [
   {
@@ -53,6 +54,7 @@ const jsonLd = [
     name: category.title,
     url: pageUrl,
     description: category.description,
+    ...(updated ? { dateModified: updated } : {}),
     isPartOf: { '@id': `${SITE.origin}/#website` },
     mainEntity: {
       '@type': 'ItemList',
