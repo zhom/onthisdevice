@@ -1,7 +1,7 @@
 # onthisdevice.com build contract
 
-Everything on this site runs **100% in the browser**. No uploads, no API calls, no
-server. That is the product promise and the marketing hook. Never break it.
+Every tool on this site runs **100% in the browser**. No uploads and no API calls. That is
+the product promise and the marketing hook. Never break it.
 
 - **Domain:** https://onthisdevice.com
 - **Stack:** Astro 7 (`output: 'static'`) · React 19 islands · Tailwind CSS v4
@@ -15,8 +15,9 @@ server. That is the product promise and the marketing hook. Never break it.
 ## 1. Hard rules
 
 1. **No network at runtime.** No `fetch` to any API, no CDN `<script>`, no remote fonts,
-   no analytics. Public data such as exchange rates comes from files of this site, which
-   `scripts/data` refreshes on a schedule.
+   no analytics but `src/lib/analytics.ts`, which sends the path of a page and never a tool's
+   input. Public data such as exchange rates comes from files of this site, which `scripts/data`
+   refreshes on a schedule.
 2. **Never write outside the paths you own.** Another agent is writing the neighbouring
    files at the same time. Overwriting shared files loses their work.
 3. **Do not edit** `package.json`, `astro.config.mjs`, `tsconfig.json`,
