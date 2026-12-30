@@ -37,6 +37,22 @@
       "purpose": "any"
     }
   ],
+  "launch_handler": { "client_mode": "navigate-new" },
+  "file_handlers": [
+    {
+      "action": "/",
+      "accept": {
+        "application/pdf": [".pdf"],
+        "image/*": [".jpg", ".jpeg", ".png", ".webp", ".avif", ".heic", ".heif", ".gif", ".bmp", ".tif", ".tiff", ".svg"],
+        "video/*": [".mp4", ".mov", ".webm", ".mkv", ".avi"],
+        "audio/*": [".mp3", ".m4a", ".wav", ".flac", ".ogg", ".aac"],
+        "text/csv": [".csv"],
+        "application/json": [".json"],
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"]
+      }
+    }
+  ],
   "shortcuts": [
     {
       "name": "All tools",
