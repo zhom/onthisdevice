@@ -124,32 +124,34 @@ export function RedactPdf() {
 
   const rulesByPage = useMemo(() => pages.map((p) => [...findPii(p.text), ...findSecrets(p.text)]), [pages])
 
-  const allFound = useMemo(() => {
-    const out: Found[] = []
+  const spansByPage = useMemo(() => {
     const model = ner.spans ?? []
-    pages.forEach((p, i) => {
+    return pages.map((p, i) => {
       const at = joined.starts[i]
       const end = at + p.text.length
       const own = model.filter((s) => s.start >= at && s.end <= end).map((s) => ({ ...s, start: s.start - at, end: s.end - at }))
-      const merged = mergeSpans(p.text, [...rulesByPage[i], ...own, ...findListed(p.text, terms)])
-      for (const s of merged) {
-        const value = p.text.slice(s.start, s.end)
-        out.push({ key: keepKey(s, value), page: p.page, span: s, value, rects: rangeRects(p, s.start, s.end) })
-      }
+      return [...rulesByPage[i], ...own, ...findListed(p.text, terms)]
     })
-    return out
   }, [pages, joined.starts, ner.spans, rulesByPage, terms])
 
   const counts = useMemo(() => {
     const m = new Map<EntityType, number>()
-    for (const f of allFound) if (f.span.source !== 'list') m.set(f.span.type, (m.get(f.span.type) ?? 0) + 1)
+    pages.forEach((p, i) => {
+      for (const s of mergeSpans(p.text, spansByPage[i])) if (s.source !== 'list') m.set(s.type, (m.get(s.type) ?? 0) + 1)
+    })
     return m
-  }, [allFound])
+  }, [pages, spansByPage])
 
-  const found = useMemo(() => {
-    const visible = new Set(filterTypes(allFound.map((f) => f.span), types))
-    return allFound.filter((f) => visible.has(f.span))
-  }, [allFound, types])
+  const found = useMemo(
+    () =>
+      pages.flatMap((p, i) =>
+        mergeSpans(p.text, filterTypes(spansByPage[i], types)).map((s): Found => {
+          const value = p.text.slice(s.start, s.end)
+          return { key: keepKey(s, value), page: p.page, span: s, value, rects: rangeRects(p, s.start, s.end) }
+        }),
+      ),
+    [pages, spansByPage, types],
+  )
 
   /** One row per distinct value, for the review list. */
   const groups = useMemo(() => {

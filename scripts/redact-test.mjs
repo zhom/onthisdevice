@@ -29,7 +29,8 @@ registerHooks({
 })
 
 const root = new URL('../src/lib/ml/text/', import.meta.url)
-const { detectRules, findListed, mergeSpans } = await import(new URL('merge.ts', root).href)
+const { detectRules, filterTypes, findListed, mergeSpans } = await import(new URL('merge.ts', root).href)
+const { findPii } = await import(new URL('pii-rules.ts', root).href)
 const { SECRET_RULES } = await import(new URL('secret-rules.ts', root).href)
 const { Replacer, maskSpans: applySpans } = await import(new URL('placeholders.ts', root).href)
 const { faker } = await import('@faker-js/faker/locale/en')
@@ -411,6 +412,20 @@ function check(name, cond, detail = '') {
   const text = 'Project Falcon is secret. FALCON launches soon; falconry is unrelated.'
   const spans = findListed(text, ['Falcon'])
   check('always-hide count', spans.length === 2, JSON.stringify(spans))
+}
+{
+  const text = 'See https://example.com/?user=anna@example.com for the order.'
+  const spans = mergeSpans(text, filterTypes(findPii(text), new Set(['EMAIL'])))
+  check('email in a link that stays', spans.map((s) => text.slice(s.start, s.end)).join() === 'anna@example.com', JSON.stringify(spans))
+}
+{
+  // Runs that a pattern with two open ends reads again and again.
+  for (const [name, text] of [['empty lines', '\n'.repeat(100_000)], ['comma and lines', `,${'\n'.repeat(50_000)}`], ['passport and tabs', `passport${'\t'.repeat(50_000)}`]]) {
+    const from = performance.now()
+    detectRules(text)
+    const ms = performance.now() - from
+    check(`fast on ${name}`, ms < 2000, `${Math.round(ms)} ms`)
+  }
 }
 
 /* ---------------- chat parsing ---------------- */

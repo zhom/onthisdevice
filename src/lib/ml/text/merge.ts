@@ -148,7 +148,10 @@ export function detectRules(text: string, options: RuleOptions = {}): Span[] {
   return mergeSpans(text, spans)
 }
 
-/** Keeps spans of the chosen types. List and chat spans always stay. */
+/**
+ * Keeps spans of the chosen types. List and chat spans always stay. Filter before mergeSpans: a
+ * link that nobody wants to hide would else remove the email address inside it.
+ */
 export function filterTypes(spans: Span[], types: ReadonlySet<EntityType>): Span[] {
   return spans.filter((s) => s.source === 'list' || s.source === 'chat' || types.has(s.type))
 }

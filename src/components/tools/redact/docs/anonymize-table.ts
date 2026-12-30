@@ -67,7 +67,8 @@ export async function transformColumn(values: string[], plan: ColumnPlan, engine
       out.push(v)
       continue
     }
-    const spans = mergeSpans(v, [...findPii(v), ...findSecrets(v), ...(model?.[i] ?? [])]).filter((s) => s.type !== 'DATE' && s.type !== 'PRODUCT' && s.type !== 'URL')
+    const wanted = [...findPii(v), ...findSecrets(v), ...(model?.[i] ?? [])].filter((s) => s.type !== 'DATE' && s.type !== 'PRODUCT' && s.type !== 'URL')
+    const spans = mergeSpans(v, wanted)
     out.push(maskSpans(v, spans, engine.textStyle === 'fake' ? 'fake' : 'label', engine.replacer).output)
     if (i % 500 === 499) {
       onProgress?.(0.8 + (i / values.length) * 0.2)
