@@ -23,3 +23,14 @@ export const COMPARISONS = read('compare', import.meta.glob<MarkdownInstance<Fro
 
 /** What to read next on a tool page: guides first. */
 export const articlesFor = (slug: string): Article[] => [...GUIDES, ...COMPARISONS].filter((a) => a.tools.includes(slug)).slice(0, 5)
+
+/** What to read next on a category page: the articles that use most of its tools. */
+export function articlesAbout(slugs: string[]): Article[] {
+  const own = new Set(slugs)
+  return [...GUIDES, ...COMPARISONS]
+    .map((article) => ({ article, uses: article.tools.filter((t) => own.has(t)).length }))
+    .filter(({ uses }) => uses > 1)
+    .sort((a, b) => b.uses - a.uses)
+    .slice(0, 6)
+    .map(({ article }) => article)
+}

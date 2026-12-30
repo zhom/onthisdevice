@@ -20,6 +20,8 @@ faqs:
 
 [ID Redactor](/redact-id-card) finds the document number, the dates, the address, the signature, the photo and the lines of letters at the bottom, called the machine-readable zone. These lines repeat your name, birth date and number, so cover them even if you covered the number above.
 
+![ID Redactor with a specimen ID card: the document number, the date of birth, the signature and the machine-readable zone are covered.](./redact-id-card.webp)
+
 Add a line across the picture, such as "Copy for Acme Rentals, flat viewing, 30 December 2026". A person who steals this copy cannot use it for a loan somewhere else without showing where it came from.
 
 ## Bank statements and payslips

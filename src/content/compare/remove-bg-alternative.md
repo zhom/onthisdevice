@@ -30,6 +30,8 @@ Canva has owned remove.bg since 2021. Since 1 December 2026 the old address lead
 3. Leave the background transparent, or choose a color, a blur or your own picture.
 4. Download a PNG, JPG or WebP. Several photos come as one ZIP.
 
+![Remove Background with a photo of a dog: the original on the left, the cutout on a transparent background on the right.](./remove-background.webp)
+
 A photo takes about a second in a browser with WebGPU, which most current laptop browsers have. Without WebGPU it takes 10 to 40 seconds.
 
 ## Which page fits your task

@@ -105,7 +105,12 @@ const catLink =
     <div data-sections class="flex flex-col gap-14">
       {
         sections.map(({ category, tools }) => (
-          <section id={`s-${category.slug}`} data-section={category.slug} class="scroll-mt-48">
+          <section
+            id={`s-${category.slug}`}
+            data-section={category.slug}
+            class="scroll-mt-48 [--columns:1] [contain-intrinsic-block-size:auto_calc(var(--tools)/var(--columns)*2.5rem+3.5rem)] [content-visibility:auto] sm:[--columns:2] lg:[--columns:3] xl:[--columns:4]"
+            style={`--tools: ${tools.length}`}
+          >
             <h2 class="t-h2 flex items-baseline gap-3">
               <a href={categoryHref(category)} class="hover:underline hover:decoration-1 hover:underline-offset-[0.18em]">
                 {category.title}
