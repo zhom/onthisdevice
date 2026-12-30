@@ -5,6 +5,9 @@
  *
  * Provider names below are labels for the user ("GitHub token"); each format
  * is the documented or observed prefix and length of that provider's keys.
+ *
+ * The time must grow with the length of the text, not with its square: a pattern
+ * that can start many times in one run of characters has an upper limit.
  */
 import { entropy } from './checks'
 import type { EntityType, Span } from './types'
@@ -79,7 +82,7 @@ export const SECRET_RULES: SecretRule[] = [
   { id: 'clojars', label: 'Clojars token', tag: 'CLOJARS_TOKEN', re: /\bCLOJARS_[a-z0-9]{60}\b/g, hint: 'CLOJARS_' },
   { id: 'dockerhub', label: 'Docker Hub token', tag: 'DOCKER_TOKEN', re: /\bdckr_(?:pat|oat)_[A-Za-z0-9_-]{27,}/g, hint: 'dckr_' },
   // AI providers
-  { id: 'openai', label: 'OpenAI API key', tag: 'OPENAI_KEY', re: /\bsk-(?:proj-|svcacct-|admin-|None-)?[A-Za-z0-9_-]{20,}T3BlbkFJ[A-Za-z0-9_-]{20,}/g, hint: 'T3BlbkFJ' },
+  { id: 'openai', label: 'OpenAI API key', tag: 'OPENAI_KEY', re: /\bsk-(?:proj-|svcacct-|admin-|None-)?[A-Za-z0-9_-]{20,200}T3BlbkFJ[A-Za-z0-9_-]{20,}/g, hint: 'T3BlbkFJ' },
   { id: 'openai-project', label: 'OpenAI API key', tag: 'OPENAI_KEY', re: /\bsk-(?:proj|svcacct|admin)-[A-Za-z0-9_-]{40,}/g, hint: 'sk-' },
   { id: 'anthropic', label: 'Anthropic API key', tag: 'ANTHROPIC_KEY', re: /\bsk-ant-(?:api|admin|sid)\d{2}-[A-Za-z0-9_-]{60,}/g, hint: 'sk-ant-' },
   { id: 'openrouter', label: 'OpenRouter key', tag: 'OPENROUTER_KEY', re: /\bsk-or-v1-[a-f0-9]{64}\b/g, hint: 'sk-or-' },
@@ -143,7 +146,7 @@ export const SECRET_RULES: SecretRule[] = [
     id: 'private-key',
     label: 'Private key',
     tag: 'PRIVATE_KEY',
-    re: /-----BEGIN ((?:[A-Z0-9]+ )*)PRIVATE KEY(?: BLOCK)?-----[\s\S]*?-----END \1PRIVATE KEY(?: BLOCK)?-----/g,
+    re: /-----BEGIN ((?:[A-Z0-9]+ )*)PRIVATE KEY(?: BLOCK)?-----(?:[^-]|-(?!----BEGIN))*?-----END \1PRIVATE KEY(?: BLOCK)?-----/g,
     hint: 'PRIVATE KEY',
   },
   {
@@ -154,7 +157,7 @@ export const SECRET_RULES: SecretRule[] = [
     hint: 'PRIVATE KEY',
   },
   { id: 'putty-key', label: 'PuTTY private key', tag: 'PRIVATE_KEY', re: /Private-Lines: \d+\r?\n((?:[A-Za-z0-9+/=]+\r?\n)+)/g, group: 1, hint: 'Private-Lines' },
-  { id: 'jwt', label: 'JSON web token', tag: 'JWT', re: /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*/g, hint: 'eyJ' },
+  { id: 'jwt', label: 'JSON web token', tag: 'JWT', re: /\beyJ[A-Za-z0-9_-]{8,4096}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*/g, hint: 'eyJ' },
   {
     id: 'url-password',
     label: 'Password in a URL',
