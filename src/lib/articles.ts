@@ -1,4 +1,4 @@
-/** The guides, comparisons and integrations in src/content, and the tools that each one is about. */
+/** The English texts in src/content: guides, comparisons, integrations and the notes on single tools. */
 import type { MarkdownInstance } from 'astro'
 
 interface Front {
@@ -35,3 +35,7 @@ export function articlesAbout(slugs: string[]): Article[] {
     .slice(0, 6)
     .map(({ article }) => article)
 }
+
+const NOTES = import.meta.glob<MarkdownInstance<Record<string, never>>>('/src/content/tools/*.md', { eager: true })
+/** Advice about one tool that no other page has. Tools that share a page template need it most. */
+export const notesFor = (slug: string) => NOTES[`/src/content/tools/${slug}.md`]?.Content
