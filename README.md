@@ -66,7 +66,7 @@ Write whole sentences in one element, use `countOf()` for a number with its noun
 
 ## Deployment
 
-Each push to `main` goes live on Cloudflare Workers when its tests pass (`.github/workflows/ci.yml`). `.github/workflows/data.yml` refreshes the data sets on a schedule and deploys them the same way. By hand: `npm run deploy`.
+Each push to `main` goes live on Cloudflare Workers when its tests pass (`.github/workflows/ci.yml`). `.github/workflows/data.yml` refreshes the data sets on a schedule and pushes them to `main` with the deploy key "Data refresh" (secret `DATA_DEPLOY_KEY`). By hand: `npm run deploy`.
 
 `npm run build:ci` also fetches the detection models and compares them with `scripts/models/checksums.json`. The host serves no file above 25 MiB, and `scripts/postbuild.mjs` fails the build on one.
 
