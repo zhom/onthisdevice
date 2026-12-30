@@ -9,10 +9,10 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { transformWithOxc } from 'vite'
 import { isProse, transform } from '../i18n/ast.mjs'
-import { collect, localUrl, translatePage } from '../i18n/html.mjs'
+import { collect, fitTitle, localUrl, translatePage } from '../i18n/html.mjs'
 import { loadMessages, loadSenses } from '../i18n/store.mjs'
 import { readStrings } from '../i18n/strings.mjs'
-import { TRANSLATED, inLocale, splitPath } from '../src/lib/i18n/locales.ts'
+import { TRANSLATED, inLocale, splitPath, switchTo } from '../src/lib/i18n/locales.ts'
 import { parseMessage, pluralKey } from '../src/lib/i18n/messages.ts'
 import { fault } from './i18n/check.mjs'
 
@@ -129,6 +129,8 @@ eq('Arabic reads right to left', /<html[^>]*>/.exec(translatePage(page, ar, () =
 /* ── addresses ── */
 eq('split', ['/es/merge-pdf', '/es', '/merge-pdf', '/essay', '/'].map((p) => [splitPath(p).locale.code, splitPath(p).path]), [['es', '/merge-pdf'], ['es', '/'], ['en', '/merge-pdf'], ['en', '/essay'], ['en', '/']])
 eq('build', [inLocale('/', es), inLocale('/merge-pdf', es)], ['/es', '/es/merge-pdf'])
+eq('English-only pages keep their address', [inLocale('/compare/x', es), switchTo('/guides', es), switchTo('/merge-pdf', es)], ['/compare/x', '/es', '/es/merge-pdf'])
+eq('a long title drops the site name', ['Unir PDF: gratis | onthisdevice', 'Eliminar información confidencial de PDF: gratis, sin subir archivos | onthisdevice'].map(fitTitle), ['Unir PDF: gratis | onthisdevice', 'Eliminar información confidencial de PDF: gratis, sin subir archivos'])
 eq('links', ['/a?q=1#b', '//x.y', 'mailto:a@b.c', '#top', '/og/a.png', '/es/a', '/search-index.json?v=1', '/index.md', '/merge-pdf.md'].map((u) => localUrl(u, es, 'https://onthisdevice.com')), ['/es/a?q=1#b', '//x.y', 'mailto:a@b.c', '#top', '/og/a.png', '/es/a', '/es/search-index.json?v=1', '/es/index.md', '/es/merge-pdf.md'])
 
 /* ── the check of a translation ── */
