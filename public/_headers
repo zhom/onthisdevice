@@ -16,7 +16,8 @@
 #   pdf.js workers; 'unsafe-inline' covers inline JSON-LD and two snippets.
 # connect-src 'self' blob: data: deliberately names no other origin. This is
 #   the product promise in one line: a page here cannot send your data to any
-#   other server. A change that needs another host here is wrong.
+#   other server. Visit counts go to this site too (src/worker). A change that
+#   needs another host here is wrong.
 # No COOP/COEP: the single-threaded FFmpeg core needs no SharedArrayBuffer.
 /*
   X-Content-Type-Options: nosniff
@@ -39,8 +40,10 @@
 /data/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The blog (blog.onthisdevice.com) uses the same font files.
 /fonts/*
   Cache-Control: public, max-age=2592000
+  Access-Control-Allow-Origin: https://blog.onthisdevice.com
 
 /og/*
   Cache-Control: public, max-age=86400

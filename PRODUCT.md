@@ -32,8 +32,7 @@ directly on a deep tool page, not on the homepage.
 
 onthisdevice.com performs file conversion, document manipulation, media
 processing and calculation entirely inside the visitor's browser, using
-WebAssembly. Nothing is uploaded, queued, or stored; there is no server that
-could receive a file.
+WebAssembly. Nothing is uploaded, queued, or stored; there is no upload endpoint.
 
 Success is a visitor completing their task on the first page they land on,
 without an account, an upload, a watermark, a queue, or a size cap. For the
@@ -42,7 +41,7 @@ machine rather than being asked to trust a claim.
 
 ## Positioning
 
-The mechanism is the position: **there is no server**. Competitors are
+The mechanism is the position: **the visitor's device does the work**. Competitors are
 upload-based services: the file goes to their infrastructure, which is what forces their size caps, batch limits,
 queues, retention windows and paywalls, and what makes their privacy policy a
 promise rather than a fact.
@@ -76,7 +75,7 @@ visitor's device.
   file, a document due. Speed to first result outranks depth of features.
 - Several tools need real hardware permissions (camera, microphone, screen
   capture) and a first-run 10 MB (compressed) WebAssembly download for video work.
-- Deployment is Cloudflare Workers static assets (`wrangler.jsonc`). There is no backend, no database, and no runtime origin.
+- Deployment is Cloudflare Workers static assets (`wrangler.jsonc`), with a small Worker in front of the pages (`src/worker/`). There is no database and no upload endpoint.
 
 ## Capabilities and Constraints
 
@@ -90,10 +89,11 @@ data.
 
 **Hard technical constraints:**
 
-- Astro static output; React islands; Tailwind v4; shadcn/ui. No SSR, no API
-  routes, no runtime origin.
+- Astro static output; React islands; Tailwind v4; shadcn/ui. No SSR, and no API
+  route but the visit count.
 - **No request to another host, ever.** This is the product, not a preference.
-  It rules out live lookups, remote fonts, analytics and CDN-loaded assets.
+  It rules out live lookups, remote fonts and CDN-loaded assets. Visit counts go to
+  this site's own Worker, which passes on the path and never a tool's input.
   Models, engines and data files are served from this site.
 - Adding a dependency is a product decision: check its license and its size.
 - Work must not block the main thread; heavy jobs need determinate progress and
@@ -110,7 +110,7 @@ recreate the trust surface the architecture removes.
 
 - Name and domain: **onthisdevice.com**. The name is the promise; keep the two
   fused.
-- No ads, no accounts, no tracking, no analytics, no watermarks, no upsell
+- No ads, no accounts, no cookies, no watermarks, no upsell
   interstitials, no gated downloads. **[inferred as binding from the brief's
   framing, but treat as core: it is the entire reason to prefer this site.]**
 - Voice: plain, technically literal, unhyped. State what a tool does and what it
@@ -129,7 +129,7 @@ Services LLC runs the site.
 
 ## Product Principles
 
-1. **The absence of a server is the product.** Every feature decision is
+1. **The absence of an upload is the product.** Every feature decision is
    measured by whether it exploits that or erodes it. A single third-party
    request would cost more than any feature it enabled.
 2. **Prove, don't claim.** Privacy is demonstrated by verifiable artifacts (a

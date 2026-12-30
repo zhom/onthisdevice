@@ -1,5 +1,6 @@
 /** Facts about the site that more than one page states. */
 export const CONTACT_EMAIL = 'contact@onthisdevice.com'
+export const BLOG_URL = 'https://blog.onthisdevice.com/'
 export const REPO_URL = 'https://github.com/zhom/onthisdevice'
 export const OPERATOR = 'Internet Technology Services LLC'
 

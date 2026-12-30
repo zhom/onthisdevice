@@ -36,7 +36,7 @@ const stack: { label: string; value: string }[] = [
   { label: 'Interactive parts', value: 'React 19 islands, loaded only where needed' },
   { label: 'Heavy processing', value: 'pdf-lib, pdf.js, and WebAssembly builds of jSquash, FFmpeg and ONNX Runtime' },
   { label: 'Cryptography', value: 'The browser’s own WebCrypto' },
-  { label: 'Backend', value: 'None. There is no database and no account system.' },
+  { label: 'Backend', value: 'A small Cloudflare Worker that serves the pages and counts visits. There is no database and no account system.' },
 ]
 ---
 
@@ -99,7 +99,7 @@ const stack: { label: string; value: string }[] = [
 
         <h2 class="t-h2 mt-14 text-foreground">What it costs</h2>
         <p class="mt-4">
-          Nothing, and there is no premium tier. The site has no ads, affiliate links, analytics scripts or email capture. The <a href="/privacy" class="link font-[600]">privacy page</a> has the details.
+          Nothing, and there is no premium tier. The site has no ads, affiliate links or email capture. It counts page views without cookies. The <a href="/privacy" class="link font-[600]">privacy page</a> has the details.
         </p>
       </div>
 

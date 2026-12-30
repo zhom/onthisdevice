@@ -1,6 +1,6 @@
 # onthisdevice.com
 
-Free file, media and calculation tools that run in the browser. There is no server, account or analytics, so a file cannot leave the device. `public/_headers` enforces this: `connect-src 'self' blob: data:` blocks every other origin. A change that adds a host there is wrong.
+Free file, media and calculation tools that run in the browser. There is no account and no upload endpoint, so a file cannot leave the device. `public/_headers` enforces this: `connect-src 'self' blob: data:` blocks every other origin. A change that adds a host there is wrong.
 
 ## Stack
 
@@ -28,6 +28,12 @@ npm run smoke
 
 `scripts/registry-test.mjs` (part of `npm test`) fails on a duplicate slug, a tool without a page, an unknown icon or a broken related link. [CONTRACT.md](CONTRACT.md) has the rules and the page template.
 
+## Visit counts
+
+`src/lib/analytics.ts` counts page views with [Micaforge](https://micaforge.com), without cookies. The count goes to this site. The Worker in `src/worker/` refuses a body over 2 KB, takes the path, referrer, language, time zone, reading time and scroll depth, and signs them for Micaforge with the Worker secret `MICAFORGE_INGEST_KEY`. It also counts the fetches of crawlers and AI agents. A query, a hash, a file name or a tool's input is never part of a count.
+
+The Worker sees pages only (`run_worker_first` in `wrangler.jsonc`), because Worker requests have a daily limit. A new folder of files that pages load belongs in that list, with `!`.
+
 ## Languages
 
 English is the source, in the pages, the registry and the tools. The build adds every page in the languages of `src/lib/i18n/locales.ts`, under `/es`, `/de` and so on. `i18n/` holds the build step and the translations: `i18n/messages/<code>.json` maps a hash of the English text to its translation, so a changed text shows in English until it is translated again. To correct a translation by hand, add it to `i18n/fixed.json`. If a short text means something else in one tool ("Dec" is a month on a chart and a number system in an ASCII table), give that tool its own translation in `i18n/senses.json`.
@@ -47,7 +53,7 @@ Write whole sentences in one element, use `countOf()` for a number with its noun
 
 ## Deployment
 
-Each push to `main` goes live on Cloudflare Workers static assets when its tests pass (`.github/workflows/ci.yml`). `.github/workflows/data.yml` refreshes the data sets on a schedule and deploys them the same way. By hand: `npm run deploy`.
+Each push to `main` goes live on Cloudflare Workers when its tests pass (`.github/workflows/ci.yml`). `.github/workflows/data.yml` refreshes the data sets on a schedule and deploys them the same way. By hand: `npm run deploy`.
 
 `npm run build:ci` also fetches the detection models and compares them with `scripts/models/checksums.json`. The host serves no file above 25 MiB, and `scripts/postbuild.mjs` fails the build on one.
 

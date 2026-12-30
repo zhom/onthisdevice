@@ -4,6 +4,7 @@ import Container from './Container.astro'
 import Wordmark from './Wordmark.astro'
 import { DEFAULT_LOCALE, LOCALES, switchTo } from '@/lib/i18n/locales'
 import type { Locale } from '@/lib/i18n/locales'
+import { BLOG_URL } from '@/lib/site'
 
 interface Props {
   /** English address of the page. */
@@ -39,7 +40,7 @@ const columns = GROUPS.map((group) => ({
           <Wordmark size="lg" />
         </a>
         <p class="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">
-          {TOOL_COUNT_TEXT} free tools that run in your browser. Your files stay on your device. No accounts, no analytics.
+          {TOOL_COUNT_TEXT} free tools that run in your browser. Your files stay on your device. No accounts, no ads.
         </p>
       </div>
 
@@ -85,6 +86,7 @@ const columns = GROUPS.map((group) => ({
           [
             ['/all-tools', 'All tools'],
             ...(locale === DEFAULT_LOCALE ? ENGLISH : []),
+            [BLOG_URL, 'Blog'],
             ['/about', 'About'],
             ['/contact', 'Contact'],
             ['/privacy', 'Privacy'],
