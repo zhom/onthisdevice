@@ -36,6 +36,10 @@ eq('no controls', text('<h1>x</h1><div data-share><a href="https://x.com">X</a><
 eq('what files a tool takes', text('<h1>x</h1><astro-island props="{}"><div data-dropzone="true"><span>Drop here</span><span>PDF, up to 500 MB each. <span>You can also paste.</span></span></div><p>Other text of the tool</p></astro-island>'), 'PDF, up to 500 MB each. You can also paste.')
 eq('all tools without descriptions', text('<h1>x</h1><a class="row-link" href="/a"><span>A</span><span>First</span></a>', '/all-tools'), '- A: /a')
 
+const rows = Array.from({ length: 400 }, (_, i) => `<a class="row-link" href="/t${i}"><span>T${i}</span><span>First 1.5 kg to lb. ${'Second. '.repeat(20)}</span></a>`).join('')
+const long = text(`<h1>x</h1><div>${rows}</div>`, '/category/pdf')
+eq('a long list has one sentence for each tool', [long.length < 50_000, long.split('\n')[1]], [true, '- [T1](https://onthisdevice.com/t1): First 1.5 kg to lb.'])
+
 /* ── words of an address ── */
 const same = (a, b) => eq(`${a} is ${b}`, keyOf(wordsOf(a)), keyOf(wordsOf(b)))
 same('/pdf-merge', 'Merge PDFs')

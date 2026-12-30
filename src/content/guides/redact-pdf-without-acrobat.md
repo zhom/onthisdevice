@@ -24,6 +24,8 @@ faqs:
 4. Save the file. Document properties, comments, bookmarks, attachments and form data are removed too.
 5. Drop the new file in the [PDF Redaction Checker](/pdf-redaction-checker). It looks for text under boxes, earlier versions and hidden layers.
 
+![Redact PDF with a demo tenancy agreement: the street address and the postal code are covered, and a list shows what was found.](./redact-pdf.webp)
+
 ## Why a black box is not enough
 
 A PDF stores text and drawings as separate objects. A rectangle on top of a sentence hides it from your eyes, and the sentence stays in the file. A search, a copy or a screen reader still finds it. Real redaction deletes the text object or replaces the page with a picture of it.

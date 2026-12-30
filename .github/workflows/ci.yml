@@ -1,7 +1,6 @@
 name: CI
 
 # Tests every change. On main, the build that passed the tests then goes live.
-# data.yml calls this workflow for its own commits, because a push by a workflow starts no other.
 
 on:
   push:
@@ -9,12 +8,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-  workflow_call:
-    inputs:
-      ref:
-        description: Commit to test and deploy
-        required: true
-        type: string
 
 # One run at a time for a branch, and the newest commit waits: it contains the older ones. On main a
 # run is never cancelled, so frequent pushes cannot keep every deploy from finishing.
@@ -32,8 +25,6 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
@@ -82,8 +73,6 @@ jobs:
         working-directory: rust
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.ref }}
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: rust
@@ -105,8 +94,6 @@ jobs:
       url: https://onthisdevice.com
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version

@@ -27,6 +27,8 @@ Put the phone or recorder on something soft, half a meter from the speaker, and 
 3. Open [Audio to Text](/audio-to-text), choose the language and start. For a video call, use [Video to Text](/video-to-text).
 4. Save TXT for writing, or SRT if you need the times.
 
+![Audio to Text with a voice note of 11 seconds: the text with a time for each line, and buttons to save TXT, SRT or VTT.](./transcript.webp)
+
 Load the page and run a short test while you are online. The model is then in your browser, and the real recording can be done with the network off.
 
 ## Correct it
