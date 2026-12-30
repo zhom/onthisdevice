@@ -1,4 +1,5 @@
-// onthisdevice.com on Cloudflare Workers, static assets only (no Worker code).
+// onthisdevice.com on Cloudflare Workers: static assets, with a small Worker (src/worker/) in front
+// of the pages that counts visits.
 // Headers come from public/_headers, path redirects from public/_redirects.
 // www.onthisdevice.com is redirected to the apex by a Cloudflare redirect rule.
 // A Cloudflare response header rule sends every 404 with no-store: public/_headers would let a
@@ -7,19 +8,45 @@
 // By hand: npm run deploy.
 {
   "name": "onthisdevice",
+  "main": "./src/worker/index.ts",
   "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
   "account_id": "3d80ae95892c48544332461606e57446",
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "onthisdevice.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker sees pages only. Files that a page loads skip it: those requests are free, and
+    // Worker requests have a daily limit.
+    "run_worker_first": [
+      "/*",
+      "!/_astro/*",
+      "!/_md/*",
+      "!/data/*",
+      "!/ffmpeg/*",
+      "!/fonts/*",
+      "!/icons/*",
+      "!/licenses/*",
+      "!/models/*",
+      "!/ocr/*",
+      "!/og/*",
+      "!/ort/*",
+      "!/favicon.*",
+      "!/site.webmanifest",
+      "!/sw.js",
+      "!/menu",
+      "!/*/menu",
+      "!/search-index.json",
+      "!/*/search-index.json"
+    ],
     // URLs have no trailing slash: /merge-pdf serves dist/merge-pdf/index.html
     // and /merge-pdf/ redirects to /merge-pdf.
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // No logs, traces or analytics are collected for this site.
+  // No logs or traces are collected for this site.
   "observability": { "enabled": false },
   // Wrangler usage metrics off (also WRANGLER_SEND_METRICS=false in the environment).
   "send_metrics": false

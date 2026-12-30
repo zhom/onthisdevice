@@ -5,9 +5,9 @@
 
 /* SITE */
     Built with: Astro, React, Tailwind CSS, WebAssembly, Rust
-    Hosted on: Cloudflare, as static files
+    Hosted on: Cloudflare
 
 /* PRIVACY */
     Every tool runs in your browser. The Content-Security-Policy has
     `connect-src 'self' blob: data:`, so a page cannot send data to
-    another server.
+    another server. Page views are counted without cookies, by path only.

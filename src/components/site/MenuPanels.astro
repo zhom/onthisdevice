@@ -1,5 +1,6 @@
 ---
 /** The header menus and the phone sheet, for src/pages/menu.astro. Styles: src/styles/header.css. */
+import { BLOG_URL } from '@/lib/site'
 import Glyph from './Glyph.astro'
 import Icon from './Icon.tsx'
 import { NAV_GROUPS } from './nav'
@@ -70,6 +71,13 @@ const cols = (n: number) => (n <= 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 
       >
         All {toolCount} tools
         <Icon name="ArrowRight" className="size-4" />
+      </a>
+      <a
+        href={BLOG_URL}
+        hreflang="en"
+        class="inline-flex h-11 items-center rounded-lg bg-muted px-4 text-[0.9375rem] font-[560] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Blog
       </a>
       <button
         type="button"

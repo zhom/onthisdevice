@@ -12,6 +12,7 @@ import { siteIndex } from '@/lib/search/build'
 import { TOOL_COUNT_TEXT as toolCount } from '@/lib/tools'
 import LanguageMenu from './LanguageMenu.astro'
 import type { Locale } from '@/lib/i18n/locales'
+import { BLOG_URL } from '@/lib/site'
 
 interface Props {
   /** English address of the page. */
@@ -41,6 +42,13 @@ const { path, locale } = Astro.props
           </button>
         ))
       }
+      <a
+        href={BLOG_URL}
+        hreflang="en"
+        class="inline-flex h-10 items-center rounded-md px-3 text-[0.875rem] font-[560] whitespace-nowrap text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-0"
+      >
+        Blog
+      </a>
     </nav>
 
     <div class="ms-auto flex items-center gap-1">
