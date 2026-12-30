@@ -1,7 +1,7 @@
 /**
  * Runs on every page (SearchRuntime.astro). Small on purpose: it records tool visits for the
- * visitor's own history and waits for a file to be dragged or pasted; only then does it load
- * the drop screen.
+ * visitor's own history and waits for a file: dragged, pasted, opened with the installed app or
+ * handed over by another app. Only then does it load the drop screen.
  */
 import { pageInfo } from '@/lib/search/runtime'
 import { recordVisit } from '@/lib/search/usage'
@@ -79,3 +79,16 @@ window.addEventListener('paste', (e) => {
     void load().then((m) => m.drop(files, window.innerWidth / 2, window.innerHeight / 2))
   })
 })
+
+// "Open with" on a computer where the site is installed as an app (file_handlers in
+// public/site.webmanifest).
+interface LaunchQueue {
+  setConsumer(consumer: (launch: { files?: readonly FileSystemFileHandle[] }) => void): void
+}
+const { launchQueue } = window as Window & { launchQueue?: LaunchQueue }
+launchQueue?.setConsumer(({ files: handles }) => {
+  if (!handles?.length) return
+  void Promise.all([load(), ...handles.map((h) => h.getFile())]).then(([m, ...files]) => m.drop(files, window.innerWidth / 2, window.innerHeight / 2))
+})
+
+if (location.hash === '#open') void import('./open-files').then((m) => m.waitForFiles())

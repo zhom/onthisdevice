@@ -85,18 +85,18 @@ export function TextRedactor({ chat = false }: { chat?: boolean }) {
     if (mode === 'fake' && !faker) void loadFaker().then(setFaker)
   }, [mode, faker])
 
-  const all = useMemo(() => {
-    const list: Span[] = [...(rules ?? []), ...(ner.spans ?? []), ...findListed(deferred, terms), ...(chatInfo?.spans ?? [])]
-    return mergeSpans(deferred, list)
-  }, [deferred, rules, ner.spans, terms, chatInfo])
+  const found = useMemo<Span[]>(
+    () => [...(rules ?? []), ...(ner.spans ?? []), ...findListed(deferred, terms), ...(chatInfo?.spans ?? [])],
+    [deferred, rules, ner.spans, terms, chatInfo],
+  )
 
   const counts = useMemo(() => {
     const m = new Map<EntityType, number>()
-    for (const s of all) if (s.source !== 'list' && s.source !== 'chat') m.set(s.type, (m.get(s.type) ?? 0) + 1)
+    for (const s of mergeSpans(deferred, found)) if (s.source !== 'list' && s.source !== 'chat') m.set(s.type, (m.get(s.type) ?? 0) + 1)
     return m
-  }, [all])
+  }, [deferred, found])
 
-  const spans = useMemo(() => filterTypes(all, types), [all, types])
+  const spans = useMemo(() => mergeSpans(deferred, filterTypes(found, types)), [deferred, found, types])
 
   const result = useMemo(() => {
     const keptIdx = new Set<number>()

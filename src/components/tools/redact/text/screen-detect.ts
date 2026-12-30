@@ -162,7 +162,7 @@ export function findTextItems(st: ScreenText, opts: TextOptions): ScreenFinding[
       for (const m of text.matchAll(re)) push(m.index, m.index + m[0].length, 'Name', 'PERSON', true)
     }
   }
-  const spans = filterTypes(mergeSpans(text, [...findPii(text), ...findSecrets(text), ...opts.model, ...findListed(text, opts.hide)]), opts.types)
+  const spans = mergeSpans(text, filterTypes([...findPii(text), ...findSecrets(text), ...opts.model, ...findListed(text, opts.hide)], opts.types))
   for (const s of spans) {
     const label = s.source === 'list' ? 'Always hide' : (s.label ?? TYPE_BY_ID[s.type].one.replace(/^./, (c) => c.toUpperCase()))
     push(s.start, s.end, label, s.type, s.type === 'PERSON')
