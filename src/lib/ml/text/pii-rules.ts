@@ -6,6 +6,9 @@
  * (cards, IBANs, several national IDs), a context word where the format alone
  * is ambiguous (plain digit runs), and explicit rejections for the usual
  * look-alikes (version numbers, hashes, timestamps, decimals).
+ *
+ * The time must grow with the length of the text, not with its square: no two
+ * open-ended parts of a pattern may match the same run of characters.
  */
 import {
   digitsOf,
@@ -36,13 +39,6 @@ function before(text: string, index: number, n = 40): string {
   const chunk = text.slice(from, index)
   const nl = chunk.lastIndexOf('\n')
   return nl >= 0 ? chunk.slice(nl + 1) : chunk
-}
-
-/** Up to `n` characters after `index`, on the same line. */
-function after(text: string, index: number, n = 30): string {
-  const chunk = text.slice(index, index + n)
-  const nl = chunk.indexOf('\n')
-  return nl >= 0 ? chunk.slice(0, nl) : chunk
 }
 
 const VERSION_CONTEXT = /(?:\bv|\bver(?:sion)?\.?|\brelease|\bbuild|\bpatch|\bnode|\bpython|\bchrome|\bfirefox|\bsafari|\bios|\bandroid|\bmacos|\bwindows|@|=)\s*$/i
@@ -76,32 +72,18 @@ const URL_RE = /\b(?:(?:https?|ftp|wss?):\/\/|www\.)[^\s<>"'`]+/gi
 
 /** Trims trailing punctuation that belongs to the sentence, keeping balanced brackets. */
 function trimUrl(url: string): string {
-  let u = url
-  for (;;) {
-    const last = u[u.length - 1]
-    if (/[.,;:!?'"*]/.test(last)) {
-      u = u.slice(0, -1)
-      continue
-    }
-    if (last === ')' && (u.match(/\(/g)?.length ?? 0) < (u.match(/\)/g)?.length ?? 0)) {
-      u = u.slice(0, -1)
-      continue
-    }
-    if (last === ']' && !u.includes('[')) {
-      u = u.slice(0, -1)
-      continue
-    }
-    if (last === '}' && !u.includes('{')) {
-      u = u.slice(0, -1)
-      continue
-    }
-    if (last === '>' ) {
-      u = u.slice(0, -1)
-      continue
-    }
-    break
+  let unopened = (url.match(/\)/g)?.length ?? 0) - (url.match(/\(/g)?.length ?? 0)
+  const trailing = new Set('.,;:!?\'"*>')
+  if (!url.includes('[')) trailing.add(']')
+  if (!url.includes('{')) trailing.add('}')
+  let end = url.length
+  while (end > 0) {
+    const last = url[end - 1]
+    if (last === ')' && unopened > 0) unopened--
+    else if (!trailing.has(last)) break
+    end--
   }
-  return u
+  return url.slice(0, end)
 }
 
 function findUrls(text: string, push: Push) {
@@ -155,7 +137,7 @@ function findUsernames(text: string, push: Push) {
 /* Phone numbers                                                       */
 /* ------------------------------------------------------------------ */
 
-const PHONE = /(?<![\w+\-./:=#$€£%])(?:\+|00)?\(?\d[\d \t ().\-/]{5,22}\d(?![\w\-/]|\.\d|:\d|,\d)/g
+const PHONE = /(?<![\w+\-./:=#$€£%])(?:\+|00)?\(?\d[\d \t\u00a0().\-/]{5,22}\d(?![\w\-/]|\.\d|:\d|,\d)/g
 const PHONE_CONTEXT =
   /(?:phone|tel|telephone|mobile|mob|cell|call|fax|whats ?app|sms|text me|ring|contact|reach me|hotline|nummer|telefon|handy|tél|téléphone|portable|teléfono|tlf|móvil|telefono|cellulare|telefoon|mobiel|ph)\b\.?\s*[:#]?[^\n\d]{0,12}$/i
 
@@ -174,7 +156,7 @@ function validPhone(raw: string, text: string, index: number): number {
   if (/(\d)\1{6,}/.test(digits)) return 0
   if (looksLikeDate(raw)) return 0
   const intl = raw.startsWith('+') || raw.startsWith('00')
-  const groups = raw.split(/[ \t ().\-/]+/).filter(Boolean)
+  const groups = raw.split(/[ \t\u00a0().\-/]+/).filter(Boolean)
   const seps = raw.replace(/[\d+]/g, '')
   const context = PHONE_CONTEXT.test(before(text, index, 32))
   if (raw.includes('/') && !context) return 0 // fractions, paths, dates
@@ -212,7 +194,7 @@ function findPhones(text: string, push: Push) {
       raw = raw.slice(1)
       start += 1
     }
-    raw = raw.replace(/[ \t (.\-/]+$/, '')
+    raw = raw.replace(/[ \t\u00a0(.\-/]+$/, '')
     if (raw.endsWith(')') && !raw.includes('(')) raw = raw.slice(0, -1)
     const score = validPhone(raw, text, start)
     if (score > 0) push(start, start + raw.length, 'PHONE', 'phone', score)
@@ -511,7 +493,7 @@ const ID_RULES: IdRule[] = [
   {
     id: 'passport',
     label: 'Passport number',
-    re: /\b(?:passport|passeport|reisepass|pasaporte|passaporto|paspoort)(?:\s*(?:no\.?|nr\.?|number|num(?:ber|éro)?|#))?\s*[:#]?\s*([A-Z0-9]{6,9})\b/gi,
+    re: /\b(?:passport|passeport|reisepass|pasaporte|passaporto|paspoort)(?:\s*(?:no\.?|nr\.?|number|num(?:ber|éro)?|#))?\s*(?:[:#]\s*)?([A-Z0-9]{6,9})\b/gi,
     group: 1,
     check: (v) => /\d/.test(v) && /^[A-Z0-9]+$/.test(v),
     score: 0.9,
@@ -519,14 +501,14 @@ const ID_RULES: IdRule[] = [
   {
     id: 'uk-sort-code',
     label: 'Sort code',
-    re: /\bsort ?code\s*[:#]?\s*(\d{2}-\d{2}-\d{2})\b/gi,
+    re: /\bsort ?code\s*(?:[:#]\s*)?(\d{2}-\d{2}-\d{2})\b/gi,
     group: 1,
     score: 0.95,
   },
   {
     id: 'id-context',
     label: 'ID number',
-    re: /\b(?:account|acct|a\/c|customer|client|member(?:ship)?|policy|patient|employee|staff|student|case|claim|contract|licen[cs]e|driver'?s? licen[cs]e|tax|vat|national id|id card|identity|personal|social security|insurance|routing|reference|ref|invoice|order|ticket|booking|kunden|konto|versicherten|mitglieds|numéro|compte|cliente|cuenta|tessera)\b(?:\s*(?:no\.?|nr\.?|number|num\.?|#|id|code|nummer|número|numero))?\s*[:#=]?\s*([A-Z0-9][A-Z0-9-/]{3,30}[A-Z0-9])\b/gi,
+    re: /\b(?:account|acct|a\/c|customer|client|member(?:ship)?|policy|patient|employee|staff|student|case|claim|contract|licen[cs]e|driver'?s? licen[cs]e|tax|vat|national id|id card|identity|personal|social security|insurance|routing|reference|ref|invoice|order|ticket|booking|kunden|konto|versicherten|mitglieds|numéro|compte|cliente|cuenta|tessera)\b(?:\s*(?:no\.?|nr\.?|number|num\.?|#|id|code|nummer|número|numero))?\s*(?:[:#=]\s*)?([A-Z0-9][A-Z0-9-/]{3,30}[A-Z0-9])\b/gi,
     group: 1,
     check: (v) => (v.match(/\d/g)?.length ?? 0) >= 4 && !/^\d{4}$/.test(v) && !/^(?:19|20)\d\d-\d\d-\d\d$/.test(v),
     score: 0.75,
@@ -562,7 +544,7 @@ function findIds(text: string, push: Push) {
 const STREET_EN =
   /\b\d{1,5}[A-Za-z]?(?:-\d{1,4})?,?\s+(?:[NSEW]\.?\s+)?(?:[A-Z][A-Za-z'.-]*\s+){0,3}(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct|Way|Place|Pl|Terrace|Close|Crescent|Cres|Parkway|Pkwy|Highway|Hwy|Square|Sq|Circle|Cir|Trail|Mews|Gardens|Grove|Row|Walk|Hill)\b\.?(?:,?\s*(?:Apt|Apartment|Suite|Ste|Unit|Flat|Fl|Floor|#)\.?\s*[A-Za-z0-9-]+)?/g
 const STREET_DE =
-  /\b[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ]?[a-zäöüß]+)*(?:straße|strasse|str\.|weg|gasse|platz|allee|ring|damm|ufer|chaussee)\s+\d{1,4}\s?[a-zA-Z]?\b/g
+  /\b[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ]?[a-zäöüß]+){0,6}(?:straße|strasse|str\.|weg|gasse|platz|allee|ring|damm|ufer|chaussee)\s+\d{1,4}\s?[a-zA-Z]?\b/g
 const STREET_DE_WORD = /\b(?:[A-ZÄÖÜ][a-zäöüß]+\s+){1,2}(?:Straße|Strasse|Weg|Gasse|Platz|Allee|Ring|Damm|Ufer)\s+\d{1,4}\s?[a-zA-Z]?\b/g
 const STREET_FR =
   /\b\d{1,4}(?:\s?(?:bis|ter))?,?\s+(?:rue|avenue|av\.|boulevard|bd|place|allée|impasse|chemin|quai|route|cours)\s+(?:(?:de|du|des|la|le|l'|d')\s*)*[A-ZÉÈÀ][\w'’-]*(?:\s+(?:de\s+|du\s+|des\s+)?[A-ZÉÈÀ][\w'’-]*){0,3}/g
@@ -576,19 +558,18 @@ const CA_POSTCODE = /\b[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] ?\d[ABCEGHJ-NPRSTV
 const US_STATE_ZIP =
   /\b(?:A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])\.?,?\s+(\d{5}(?:-\d{4})?)\b/g
 const ZIP4 = /(?<![\w-])\d{5}-\d{4}(?![\w-])/g
-const EU_POSTCODE_CITY = /(?:^|\n|,\s*|\b(?:D|F|A|CH|I|E|B|L|NL)-)\s*(\d{4,5})\s+([A-ZÄÖÜÉÈ][a-zäöüßéèàç]+(?:[ -][A-ZÄÖÜÉÈ]?[a-zäöüßéèàç]+)?)\b/g
+const EU_POSTCODE_CITY = /(?:^|\n|,|\b(?:D|F|A|CH|I|E|B|L|NL)-)[^\S\n]*(\d{4,5})\s+([A-ZÄÖÜÉÈ][a-zäöüßéèàç]+(?:[ -][A-ZÄÖÜÉÈ]?[a-zäöüßéèàç]+)?)\b/g
 const NL_POSTCODE = /\b[1-9]\d{3} ?(?!SA|SD|SS)[A-Z]{2}\s+[A-Z][a-z]+/g
 
 function findAddresses(text: string, push: Push) {
   for (const re of [STREET_EN, STREET_DE, STREET_DE_WORD, STREET_FR, STREET_ES_IT, STREET_NL]) {
     for (const m of text.matchAll(re)) {
-      let value = m[0].replace(/[\s,]+$/, '')
+      const value = m[0].trimEnd()
       if (re === STREET_EN) {
         // "5 Dr" and "3 St" alone are too thin to be an address.
         if (!/\s[A-Z][A-Za-z'.-]*\s+\S/.test(value)) continue
         if (VERSION_CONTEXT.test(before(text, m.index, 10))) continue
       }
-      value = value.trimEnd()
       push(m.index, m.index + value.length, 'ADDRESS', 'street', 0.8)
     }
   }
