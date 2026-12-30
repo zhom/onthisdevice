@@ -2,6 +2,15 @@
 
 Free file, media and calculation tools that run in the browser. There is no server, account or analytics, so a file cannot leave the device. `public/_headers` enforces this: `connect-src 'self' blob: data:` blocks every other origin. A change that adds a host there is wrong.
 
+## Key facts
+
+- What this is: Online tools for PDFs, images, video, audio, text, data and calculations. They run in your browser.
+- Price: Free, also for work. There is no paid plan, no account, no daily quota and no watermark.
+- How to start: Open a tool and choose a file or type a value. There is nothing to install.
+- Main difference: Your files are never uploaded. Your device does the work, also for the AI tools.
+
+`src/lib/facts.ts` holds these facts for the site.
+
 ## Stack
 
 Astro (static output), React islands, Tailwind, WebAssembly. FFmpeg, jSquash, pdf.js and ONNX Runtime do the media and detection work. Rust in `rust/` does the heavy math: factoring, prime sieves, file hashes and retirement simulations. It compiles to `src/lib/engine/engine.wasm`, which runs on a pool of workers.
@@ -44,6 +53,10 @@ Whoever changes a text also translates it, by the rules in [i18n/STYLE.md](i18n/
 `node scripts/smoke/shards.mjs --texts` uses every tool and lists the texts that have no translation.
 
 Write whole sentences in one element, use `countOf()` for a number with its noun, and put `translate="no"` on the visitor's own content.
+
+## Assistants and agents
+
+`/llms.txt` tells an assistant what the site is and where the tools are. Each page is also there as markdown, at its address plus `.md` or with `Accept: text/markdown`. `scripts/markdown.mjs` makes these copies from the built pages and packs them into `dist/_md`, and `src/worker/markdown.ts` serves them. For an address without a page, `src/worker/missing.ts` redirects to the tool that the address names ("/combine-pdf"), or lists the most similar pages. Other addresses that people try are in `public/_redirects`.
 
 ## Deployment
 

@@ -3,11 +3,13 @@
  * Runs after `astro build`:
  *  1. renders a 1200×630 share card for every page into dist/og/;
  *  2. adds the day each tool last changed to the sitemap;
- *  3. checks dist/ against the host's static asset limits (25 MiB per file,
+ *  3. packs a markdown copy of every page for the Worker into dist/_md/;
+ *  4. checks dist/ against the host's static asset limits (25 MiB per file,
  *     20,000 files) so a deploy can never fail half way.
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { packMarkdown } from './markdown.mjs'
 import { cardFor, collectPages, renderCard } from './og/render.mjs'
 
 const DIST = 'dist'
@@ -40,6 +42,13 @@ const DIST = 'dist'
     fs.writeFileSync(file, xml)
   }
   console.log(`postbuild: ${dated} sitemap entries with a date`)
+}
+
+/* markdown copies */
+{
+  const started = Date.now()
+  const made = packMarkdown(DIST)
+  console.log(`postbuild: ${made.pages} pages as markdown in ${made.files} files, ${((Date.now() - started) / 1000).toFixed(1)} s`)
 }
 
 const LIMIT = 25 * 1024 * 1024

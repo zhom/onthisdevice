@@ -1,0 +1,14 @@
+---
+import { KEY_FACTS } from '@/lib/facts'
+---
+
+<dl class="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2">
+  {
+    KEY_FACTS.map((fact) => (
+      <div>
+        <dt class="t-h3 text-foreground">{fact.label}</dt>
+        <dd class="mt-1.5 max-w-md text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">{fact.text}</dd>
+      </div>
+    ))
+  }
+</dl>
