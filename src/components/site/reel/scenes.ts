@@ -22,7 +22,7 @@ export const SCENES: readonly Scene[] = [
   { id: 'erase', slug: 'remove-object-from-photo', phrase: 'Erase objects', note: 'Paint over it. The model fills the gap.' },
   { id: 'speech', slug: 'text-to-speech', phrase: 'Read text aloud', note: 'Natural voices. No character quota.' },
   { id: 'sign', slug: 'sign-pdf', phrase: 'Sign PDFs', note: 'No account. No upgrade to download.' },
-  { id: 'compress', slug: 'compress-video', phrase: 'Compress videos', note: 'Files of 1 GB and more. No queue.' },
+  { id: 'compress', slug: 'compress-video', phrase: 'Compress videos', note: 'Files up to 1 GB. No queue.' },
 ]
 
 /** Length of one scene. The first 10% dissolves from the previous scene. */

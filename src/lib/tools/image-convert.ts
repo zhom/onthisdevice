@@ -363,7 +363,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Is there a file size or file count limit?',
-        a: 'No fixed limit. Very large images need much memory.',
+        a: 'Each image can have up to 250 MB. You can add any number of files, but very large images need much memory.',
       },
       {
         q: 'Which output format should I choose?',

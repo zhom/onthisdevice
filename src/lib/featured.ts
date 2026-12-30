@@ -21,7 +21,7 @@ export const PAID: PaidTool[] = [
   { slug: 'edit-pdf', gives: 'Change text and pages, no account' },
   { slug: 'sign-pdf', gives: 'Sign and date, no account' },
   { slug: 'redact-pdf', gives: 'The text under each bar is removed' },
-  { slug: 'compress-video', gives: '1 GB and more, no queue' },
+  { slug: 'compress-video', gives: 'Up to 1 GB, no queue' },
   { slug: 'pdf-to-word', gives: 'No daily file limit' },
 ]
 

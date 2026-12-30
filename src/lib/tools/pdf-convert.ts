@@ -36,7 +36,7 @@ export const tools: Tool[] = [
       },
       {
         q: 'Is there a page or file-size limit?',
-        a: 'No fixed limit. Hundreds of pages work. For very large pages at 300 DPI, the tool lowers the size so the browser does not run out of memory.',
+        a: 'The PDF can have up to 500 MB, and hundreds of pages work. For very large pages at 300 DPI, the tool lowers the size so the browser does not run out of memory.',
       },
       {
         q: 'Can I convert just one page?',

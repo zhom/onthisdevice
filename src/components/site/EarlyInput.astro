@@ -1,0 +1,61 @@
+---
+/**
+ * A tool can take a file or a value before its code has started: on a slow phone, or when a script
+ * fills in the page. The tool would lose it, so this keeps what arrives early and hands it over when
+ * the tool runs. #tool then has data-ready, which llms.txt tells agents to wait for.
+ */
+---
+
+<script is:inline>
+  ;(function () {
+    var early = new Map()
+    // React marks each element of a tool that it has taken over.
+    function runs(el) {
+      return Object.keys(el).some(function (k) {
+        return k.indexOf('__reactProps$') === 0
+      })
+    }
+    function isCheck(el) {
+      return el.type === 'checkbox' || el.type === 'radio'
+    }
+    function keep(e) {
+      var el = e.target
+      if (el.closest && el.closest('#tool astro-island') && !runs(el)) early.set(el, isCheck(el) ? el.checked : el.value)
+    }
+    function hand(value, el) {
+      if (!el.isConnected) return
+      if (isCheck(el)) {
+        if (el.checked !== value) el.click()
+        return
+      }
+      if (el.type !== 'file') {
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value').set.call(el, value)
+        // React skips an event when it thinks that the value is the same.
+        if (el._valueTracker) el._valueTracker.setValue('')
+        el.dispatchEvent(new Event('input', { bubbles: true }))
+      }
+      el.dispatchEvent(new Event('change', { bubbles: true }))
+    }
+    document.addEventListener('input', keep, true)
+    document.addEventListener('change', keep, true)
+    document.addEventListener(
+      'astro:hydrate',
+      function (e) {
+        var tool = document.getElementById('tool')
+        if (!tool || !tool.contains(e.target)) return
+        var probe = e.target.querySelector('input, textarea, select, button, [tabindex]') || e.target.firstElementChild
+        var tries = 0
+        ;(function wait() {
+          if (probe && !runs(probe) && ++tries < 500) return setTimeout(wait, 20)
+          // One more turn: the tool's own effects run first.
+          setTimeout(function () {
+            early.forEach(hand)
+            early.clear()
+            tool.dataset.ready = 'true'
+          }, 20)
+        })()
+      },
+      true,
+    )
+  })()
+</script>

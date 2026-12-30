@@ -43,9 +43,13 @@ export async function answerMissing(request: Request, env: { ASSETS: Assets }, r
     return response
   }
   const { locale, path } = splitPath(pathname)
-  if (!isRead(request) || FILE.test(path)) return response
+  if (!isRead(request)) return response
   const asked = pageOf(path)
   const named = pathname.endsWith('.md')
+  const asText = named || !accepts(request, 'text/html')
+  const notFound = (similar: PageEntry[]) => markdownResponse(request, asMarkdown(url.pathname, similar), 404, { 'cache-control': 'no-store' })
+  if (FILE.test(path)) return asText ? notFound([]) : response
+
   const key = keyOf(wordsOf(asked))
   const names = await readJson<Names>(env.ASSETS, request, namesPath(locale.code, key))
   if (names && Object.hasOwn(names, key)) {
@@ -56,7 +60,7 @@ export async function answerMissing(request: Request, env: { ASSETS: Assets }, r
 
   const words = await readJson<Words>(env.ASSETS, request, wordsPath(locale.code))
   const similar = words ? similarPages(words, asked, LIMIT) : []
-  if (named || !accepts(request, 'text/html')) return markdownResponse(request, asMarkdown(url.pathname, similar), 404, { 'cache-control': 'no-store' })
+  if (asText) return notFound(similar)
   if (!similar.length || request.method === 'HEAD') return response
   const headers = new Headers(response.headers)
   headers.delete('etag')

@@ -8,8 +8,9 @@ export const KEY_FACTS: { label: string; text: string }[] = [
 
 /** Largest file for each kind of tool; a tool shows its own limit where it takes the file. */
 export const FILE_LIMITS: { files: string; limit: string }[] = [
-  { files: 'Images', limit: 'About 200 MB' },
+  { files: 'Images', limit: '200 to 250 MB in most tools' },
   { files: 'Photos in AI tools', limit: '60 MB' },
   { files: 'PDFs', limit: '300 to 800 MB in most tools' },
+  { files: 'Audio', limit: '1 to 2 GB' },
   { files: 'Video', limit: '1 to 4 GB' },
 ]

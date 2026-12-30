@@ -33,7 +33,8 @@ eq('a table', text('<h1>x</h1><table><tr><th>A</th><th>B</th></tr><tr><td>1|2</t
 eq('questions', text('<h1>x</h1><details><summary><span>Why?</span><svg></svg></summary><p>So.</p></details>'), '### Why?\n\nSo.')
 eq('rows of links are one list', text('<h1>x</h1><div><a class="row-link" href="/a"><span><span>A</span><span>First</span></span></a><a class="row-link" href="/b"><span>B</span></a></div>'), '- [A](https://onthisdevice.com/a): First\n- [B](https://onthisdevice.com/b)')
 eq('no controls', text('<h1>x</h1><div data-share><a href="https://x.com">X</a></div><button>Go</button><p class="sr-only">hidden</p><nav>On this page</nav><p aria-hidden="true">no</p><p>Yes</p>'), 'Yes')
-eq('what files a tool takes', text('<h1>x</h1><astro-island props="{}"><div data-dropzone="true"><span>Drop here</span><span>PDF, up to 500 MB each. <span>You can also paste.</span></span></div><p>Other text of the tool</p></astro-island>'), 'PDF, up to 500 MB each. You can also paste.')
+eq('what files a tool takes', text('<h1>x</h1><astro-island props="{}"><div data-dropzone="true"><span>Drop here</span><span>MP4 or MOV.</span><span>up to 500 MB each. <span>You can also paste.</span></span></div><p>Other text of the tool</p></astro-island>'), 'MP4 or MOV. Up to 500 MB each. You can also paste.')
+eq('no heading at the end', text('<h1>x</h1><p>Text</p><h2>Search</h2><button>Go</button>'), 'Text')
 eq('all tools without descriptions', text('<h1>x</h1><a class="row-link" href="/a"><span>A</span><span>First</span></a>', '/all-tools'), '- A: /a')
 
 const rows = Array.from({ length: 400 }, (_, i) => `<a class="row-link" href="/t${i}"><span>T${i}</span><span>First 1.5 kg to lb. ${'Second. '.repeat(20)}</span></a>`).join('')
@@ -88,7 +89,9 @@ eq('text is escaped', (await (await miss('/split-file', 'text/html')).text()).in
 const agent = await miss('/split-pdf-pages')
 eq('an agent gets markdown', [agent.status, agent.headers.get('content-type'), (await agent.text()).includes('- [Split PDF](https://onthisdevice.com/split-pdf): Cut')], [404, MD, true])
 eq('nothing similar', (await (await miss('/zzzz')).text()).includes('Similar'), false)
-eq('a missing file stays a 404 page', await (await miss('/_astro/old.js')).text(), html404)
+eq('a browser that misses a file gets the page as it is', await (await miss('/openapi.json', 'text/html')).text(), html404)
+const file = await (await miss('/openapi.json')).text()
+eq('an agent that misses a file gets a short answer', [file.length < 300, file.includes('/llms.txt')], [true, true])
 eq('a broken address stays a 404 page', await (await miss('/%E0%A4%A')).text(), html404)
 
 /* ── the README ── */

@@ -22,7 +22,7 @@ export const tools: Tool[] = [
     faqs: [
       {
         q: 'Is there a file size or file count limit?',
-        a: 'No fixed limit, only the memory of your device. A few hundred megabytes of PDFs are fine on a laptop, less on an older phone.',
+        a: 'Each PDF can have up to 500 MB. How many you can add depends on the memory of your device: a few hundred megabytes in total are fine on a laptop, less on an older phone.',
       },
       {
         q: 'Can I merge only some pages from a file?',

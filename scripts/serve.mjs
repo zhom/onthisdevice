@@ -86,7 +86,7 @@ function parseRedirects(file) {
     .filter((l) => l && !l.startsWith('#') && l.startsWith('/'))
     .map((l) => {
       const [from, to, status = '302'] = l.split(/\s+/)
-      const re = new RegExp(`^${from.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '(.*)')}$`)
+      const re = new RegExp(`^${from.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '(.*)').replace(/:[a-z]+/g, '[^/]+')}$`)
       return { re, to, status: Number(status.replace('!', '')) }
     })
 }

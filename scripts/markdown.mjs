@@ -103,7 +103,8 @@ function island(node) {
     // The hint has full sentences ("PDF, up to 500 MB each."); the prompt and the button do not.
     const texts = [...new Set([...all(zone, (n) => n.tag === 'span' && !dropped(n) && n.children.some((c) => c.text?.trim()))].map((n) => squash(plain(n)).trim()))]
     const hint = texts.filter((t, i) => /[.。।]$/.test(t) && !texts.some((other, j) => j !== i && other.includes(t)))
-    if (hint.length) out.push(hint.join(' '))
+    // The page shows them as separate lines, so the second one starts in lower case.
+    if (hint.length) out.push(hint.join(' ').replace(/(^|\. )(\p{Ll})/gu, (_, before, letter) => before + letter.toUpperCase()))
   }
   // A short table shows the example that the tool starts with.
   for (const t of all(node, (n) => n.tag === 'table')) if ([...all(t, (n) => n.tag === 'tr')].length > 40) out.push(...table(t))
@@ -164,6 +165,8 @@ export function markdownOf(html, page) {
   if (start < 0 || /<meta name="robots" content="noindex/.test(html)) return null
   const main = html.slice(start, html.indexOf('</main>', start) + 7)
   const parts = blocks(parse(main))
+  // A heading above a control, such as the last search field, has nothing under it here.
+  while (/^##+ [^\n]*$/.test(parts.at(-1) ?? '')) parts.pop()
   const h1 = parts.findIndex((p) => p.startsWith('# '))
   const body = page.endsWith('/all-tools') ? shortList(parts.slice(h1 + 1)) : parts.slice(h1 + 1)
   // The heading of the home page changes while it plays, so the page title names it.
