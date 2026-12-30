@@ -1,0 +1,72 @@
+---
+import type { MarkdownInstance } from 'astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Container from '@/components/site/Container.astro'
+import { longDate } from '@/lib/site'
+
+interface Props {
+  path: string
+  /** src/content/legal/<name>.md with the fields title, description and updated. */
+  page: MarkdownInstance<Record<string, string>>
+}
+const { path, page } = Astro.props
+const { Content } = page
+const { title, description, updated } = page.frontmatter
+
+const SITE = Astro.site ?? new URL('https://onthisdevice.com')
+const pageUrl = new URL(path, SITE).href
+---
+
+<BaseLayout
+  title={`${title} | onthisdevice`}
+  description={description}
+  canonicalPath={path}
+  jsonLd={[
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#page`,
+      name: title,
+      url: pageUrl,
+      dateModified: updated,
+      isPartOf: { '@id': `${SITE.origin}/#website` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumbs`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.origin}/` },
+        { '@type': 'ListItem', position: 2, name: title, item: pageUrl },
+      ],
+    },
+  ]}
+>
+  <Container size="narrow" class="pt-12 sm:pt-20">
+    <h1 class="t-title enter text-foreground">{title}</h1>
+    <p class="enter t-small mt-5" style="--i:1">Last updated <time datetime={updated} translate="no">{longDate(updated)}</time></p>
+    <div class="legal enter mt-10 max-w-2xl leading-7 text-muted-foreground" style="--i:2"><Content /></div>
+  </Container>
+</BaseLayout>
+
+<style>
+  .legal :global(h2) {
+    margin-top: 3rem;
+    color: var(--foreground);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .legal :global(p) {
+    margin-top: 1rem;
+  }
+  .legal :global(a) {
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--muted-foreground);
+  }
+  .legal :global(a:hover) {
+    text-decoration-color: currentColor;
+  }
+</style>
