@@ -115,6 +115,11 @@ jobs:
         with:
           name: dist
       - run: mkdir dist && tar -C dist --zstd -xf dist.tar.zst && rm dist.tar.zst
+      # IndexNow gets the pages that this deploy adds or changes. A failure there keeps the deploy.
+      - run: node scripts/indexing/indexnow.mjs --save ${{ runner.temp }}/live.json
+        continue-on-error: true
       - run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: node scripts/indexing/indexnow.mjs --send ${{ runner.temp }}/live.json
+        continue-on-error: true

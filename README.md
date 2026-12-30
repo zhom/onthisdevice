@@ -1,6 +1,6 @@
 # onthisdevice.com
 
-Free file, media and calculation tools that run in the browser. There is no account and no upload endpoint, so a file cannot leave the device. `public/_headers` enforces this: `connect-src 'self' blob: data:` blocks every other origin. A change that adds a host there is wrong.
+[onthisdevice.com](https://onthisdevice.com) has 1,300 free file, media and calculation tools that run in the browser. There is no account and no upload endpoint, so a file cannot leave the device. `public/_headers` enforces this: `connect-src 'self' blob: data:` blocks every other origin. A change that adds a host there is wrong.
 
 ## Key facts
 
@@ -69,6 +69,26 @@ Write whole sentences in one element, use `countOf()` for a number with its noun
 Each push to `main` goes live on Cloudflare Workers when its tests pass (`.github/workflows/ci.yml`). `.github/workflows/data.yml` refreshes the data sets on a schedule and deploys them the same way. By hand: `npm run deploy`.
 
 `npm run build:ci` also fetches the detection models and compares them with `scripts/models/checksums.json`. The host serves no file above 25 MiB, and `scripts/postbuild.mjs` fails the build on one.
+
+The deploy job sends the new and changed pages to IndexNow (`scripts/indexing/indexnow.mjs`).
+
+## Star History
+
+<a href="https://gitdebt.com/zhom/onthisdevice?ref=readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/zhom/onthisdevice/chart.svg?theme=dark&animate=1" />
+    <img alt="Cumulative GitHub stars for zhom/onthisdevice over time" src="https://api.gitdebt.com/api/repos/zhom/onthisdevice/chart.svg?theme=light&animate=1" />
+  </picture>
+</a>
+
+## Contributors
+
+<a href="https://gitdebt.com/zhom/onthisdevice?ref=readme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.gitdebt.com/api/repos/zhom/onthisdevice/stats/contributors.svg?theme=dark&animate=1" />
+    <img alt="Everyone who has landed commits in zhom/onthisdevice, ranked by commit count" src="https://api.gitdebt.com/api/repos/zhom/onthisdevice/stats/contributors.svg?theme=light&animate=1" />
+  </picture>
+</a>
 
 ## License
 
