@@ -87,6 +87,9 @@
     margin-block: 1.25rem;
     padding-inline-start: 1rem;
   }
+  .explainer img {
+    border-radius: var(--radius-lg);
+  }
   .explainer figure {
     margin-block: 1.5rem;
   }

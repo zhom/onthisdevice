@@ -7,6 +7,8 @@ import Glyph from '@/components/site/Glyph.astro'
 import Icon from '@/components/site/Icon.tsx'
 import { fitTitle } from '@/lib/seo'
 import { hasPage } from '@/components/site/pages'
+import ArticleList from '@/components/site/ArticleList.astro'
+import { articlesAbout } from '@/lib/articles'
 import { CATEGORIES, categoryHref, toolsByCategory, type Category, type Tool } from '@/lib/tools'
 
 export const getStaticPaths = (() =>
@@ -119,6 +121,10 @@ const jsonLd = [
       </div>
       <a href="/all-tools" data-list-empty hidden class="link text-[1rem] font-[600]">Search all tools for this</a>
     </div>
+  </Container>
+
+  <Container>
+    <ArticleList articles={articlesAbout(tools.map((t) => t.slug))} />
   </Container>
 
   <Container class="pt-20 sm:pt-28">
