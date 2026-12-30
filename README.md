@@ -41,7 +41,7 @@ npm run smoke
 
 `src/lib/analytics.ts` counts page views with [Micaforge](https://micaforge.com), without cookies. The count goes to this site. The Worker in `src/worker/` refuses a body over 2 KB, takes the path, referrer, language, time zone, reading time and scroll depth, and signs them for Micaforge with the Worker secret `MICAFORGE_INGEST_KEY`. It also counts the fetches of crawlers and AI agents. A query, a hash, a file name or a tool's input is never part of a count.
 
-The Worker sees pages only (`run_worker_first` in `wrangler.jsonc`), because Worker requests have a daily limit. A new folder of files that pages load belongs in that list, with `!`.
+The Worker sees English pages only (`run_worker_first` in `wrangler.jsonc`), because Worker requests have a daily limit. A new folder of files that pages load belongs in that list, with `!`.
 
 ## Offline
 

@@ -125,8 +125,8 @@ const tests = {
       const [no, yes] = [rules.filter((r) => r.startsWith('!')).map((r) => r.slice(1)), rules.filter((r) => !r.startsWith('!'))]
       return !no.some((r) => matches(r, path)) && yes.some((r) => matches(r, path))
     }
-    for (const path of ['/', '/merge-pdf', '/es', '/es/merge-pdf', '/category/pdf', '/api/track', '/robots.txt', '/llms.txt', '/sitemap-0.xml']) assert.ok(first(path), path)
-    for (const path of ['/_astro/a.js', '/data/x/y.json', '/ffmpeg/v/core.wasm', '/fonts/a.woff2', '/og/merge-pdf.png', '/menu', '/es/menu', '/es/search-index.json', '/sw.js', '/favicon.svg']) assert.ok(!first(path), path)
+    for (const path of ['/', '/merge-pdf', '/es', '/category/pdf', '/api/track', '/robots.txt', '/llms.txt', '/sitemap-0.xml']) assert.ok(first(path), path)
+    for (const path of ['/es/merge-pdf', '/zh/category/pdf', '/_astro/a.js', '/data/x/y.json', '/ffmpeg/v/core.wasm', '/fonts/a.woff2', '/og/merge-pdf.png', '/menu', '/es/menu', '/es/search-index.json', '/sw.js', '/favicon.svg']) assert.ok(!first(path), path)
   },
 }
 
