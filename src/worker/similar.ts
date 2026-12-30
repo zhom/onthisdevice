@@ -20,6 +20,10 @@ const single = (word: string): string => {
 export function wordsOf(text: string): string[] {
   const words = text
     .toLowerCase()
+    // Addresses are often typed without accents: "zusammenfügen" is "zusammenfugen".
+    .normalize('NFD')
+    .replace(/(\p{Script=Latin})\p{M}+/gu, '$1')
+    .normalize('NFC')
     .replace(/\.(?:md|html?)$/, '')
     // "jpg2pdf" is "jpg to pdf".
     .replace(/(\p{L})2(?=\p{L})/gu, '$1 to ')

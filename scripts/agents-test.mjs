@@ -48,6 +48,8 @@ same('/jpg2pdf', 'JPEG to PDF')
 same('/pdf-to-jpg-converter', 'pdf to jpg')
 same('/free-online-pdf-merge', 'merge pdf')
 same('/kg-to-pounds', 'kg to lbs')
+same('/de/pdf-zusammenfugen'.slice(3), 'PDF zusammenfügen')
+same('/हिन्दी-pdf', 'pdf हिन्दी')
 eq('the direction counts', keyOf(wordsOf('pdf-to-jpg')) === keyOf(wordsOf('jpg-to-pdf')), false)
 
 /* ── the Worker ── */
