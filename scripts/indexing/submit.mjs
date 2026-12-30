@@ -3,9 +3,10 @@
  * Asks Google and Brave to crawl every page in the live sitemap (Rapid Indexer).
  * Never shipped. Needs RAPID_INDEXER_API_KEY:
  *
- *   acct rapid-indexer node scripts/indexing/submit.mjs [--dry-run] [--limit N] [--only FILE]
+ *   acct rapid-indexer node scripts/indexing/submit.mjs [--dry-run] [--limit N] [--only FILE] [--vip]
  *   acct rapid-indexer node scripts/indexing/submit.mjs --status
  *
+ * --vip uses the fast queue, for new pages: 5 credits per URL.
  * --only FILE sends just the sitemap URLs whose path is listed in FILE (one path or slug per line).
  * Only pages that answer 200 without noindex are sent. Each URL gets up to 5
  * Brave keywords from its <h1> and <title>. Cost: 1 credit per URL (Brave is
@@ -18,6 +19,8 @@ const SITE = 'https://onthisdevice.com'
 const API = 'https://rapid-indexer.com/api/v1/index.php'
 const UA = 'onthisdevice-indexing/1 (+https://onthisdevice.com)'
 const BATCH = 250
+/** Credits per URL. */
+const COST = process.argv.includes('--vip') ? 5 : 1
 const LOG = path.resolve('scripts/.tmp/indexing-log.jsonl')
 
 const args = process.argv.slice(2)
@@ -129,12 +132,12 @@ async function submit() {
   for (const s of skipped.slice(0, 20)) console.log(`  skipped ${s}`)
   if (!pages.length) return
   if (has('dry-run')) {
-    console.log(`dry run: would create ${Math.ceil(pages.length / BATCH)} task(s), about ${pages.length} credits`)
+    console.log(`dry run: would create ${Math.ceil(pages.length / BATCH)} task(s), about ${pages.length * COST} credits`)
     console.log(JSON.stringify(pages.slice(0, 3), null, 2))
     return
   }
   const { user } = await api('me')
-  if (user.credits_balance < pages.length) throw new Error(`Not enough credits: ${user.credits_balance} for ${pages.length} URLs`)
+  if (user.credits_balance < pages.length * COST) throw new Error(`Not enough credits: ${user.credits_balance} for ${pages.length} URLs`)
   const date = new Date().toISOString().slice(0, 10)
   const batches = Math.ceil(pages.length / BATCH)
   fs.mkdirSync(path.dirname(LOG), { recursive: true })
@@ -142,7 +145,7 @@ async function submit() {
     const slice = pages.slice(b * BATCH, (b + 1) * BATCH)
     const title = `onthisdevice ${date} (${b + 1}/${batches})`
     const res = await api('create_task', {
-      body: { urls: slice, type: 'indexer', title, enable_google_indexing: true, enable_brave_indexing: true },
+      body: { urls: slice, type: 'indexer', title, vip: has('vip'), enable_google_indexing: true, enable_brave_indexing: true },
     })
     console.log(`task ${res.task_id}: ${slice.length} URLs, targets ${JSON.stringify(res.targets ?? {})}`)
     fs.appendFileSync(LOG, JSON.stringify({ date, task: res.task_id, urls: slice.length, title }) + '\n')

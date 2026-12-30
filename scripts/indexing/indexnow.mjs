@@ -7,7 +7,7 @@
  *   node scripts/indexing/indexnow.mjs --send FILE     # after the deploy
  *   node scripts/indexing/indexnow.mjs --send FILE --dry-run
  *
- * New URLs go to Google by hand: acct rapid-indexer node scripts/indexing/submit.mjs --only FILE
+ * New URLs go to Google by hand: acct rapid-indexer node scripts/indexing/submit.mjs --vip --only FILE
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -40,8 +40,9 @@ async function send(from) {
   const before = JSON.parse(fs.readFileSync(from, 'utf8'))
   const built = fs
     .readdirSync('dist')
-    .filter((name) => /^sitemap-\d+\.xml$/.test(name))
+    .filter((name) => /^sitemap-(?!index).+\.xml$/.test(name))
     .flatMap((name) => entries(fs.readFileSync(path.join('dist', name), 'utf8')))
+  if (!built.length) throw new Error('dist/ has no sitemap with pages')
   const added = built.filter(([url]) => !Object.hasOwn(before, url)).map(([url]) => url)
   const changed = built.filter(([url, day]) => Object.hasOwn(before, url) && day > before[url]).map(([url]) => url)
   console.log(`indexnow: ${added.length} new and ${changed.length} changed of ${built.length} URLs`)
