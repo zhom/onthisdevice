@@ -1,8 +1,8 @@
 /**
  * How the build stores the markdown copies of the pages, and how the Worker finds one.
  *
- * The host takes 20,000 files and the site has a page in 11 languages for each tool, so a .md file
- * for each page does not fit. scripts/markdown.mjs packs them: /_md/<language>/<shard>.json holds
+ * The site has a page in 11 languages for each tool, so a .md file for each page would double the
+ * files of each deploy. scripts/markdown.mjs packs them: /_md/<language>/<shard>.json holds
  * { "<page path>": "<markdown>" }. The names and words files find the page for a wrong address.
  */
 import { splitPath } from '../lib/i18n/locales.ts'
@@ -12,7 +12,7 @@ export interface Assets {
   fetch(request: Request): Promise<Response>
 }
 
-/** Files per language. The Worker has 10 ms for a request, so it parses a small file each time. */
+/** Files per language. The Worker parses one for each answer, so they are small. */
 const SHARDS = 32
 const NAME_SHARDS = 8
 

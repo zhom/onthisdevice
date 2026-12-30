@@ -5,7 +5,7 @@
  *  2. adds the day each tool last changed to the sitemap;
  *  3. packs a markdown copy of every page for the Worker into dist/_md/;
  *  4. checks dist/ against the host's static asset limits (25 MiB per file,
- *     20,000 files) so a deploy can never fail half way;
+ *     100,000 files) so a deploy can never fail half way;
  *  4. checks that public/sw.js names every code file above 1.5 MB, so that opening a page never
  *     downloads one of them ahead of its use.
  */
@@ -67,6 +67,8 @@ const DIST = 'dist'
 }
 
 const LIMIT = 25 * 1024 * 1024
+/** Cloudflare Workers Paid. The free plan takes 20,000. */
+const MAX_FILES = 100_000
 let files = 0
 const big = []
 const walk = (dir) => {
@@ -82,8 +84,8 @@ const walk = (dir) => {
 }
 walk(DIST)
 console.log(`postbuild: ${files} files in dist, none over 25 MiB`)
-if (big.length || files > 20000) {
+if (big.length || files > MAX_FILES) {
   for (const b of big) console.error(`  over 25 MiB: ${b}`)
-  if (files > 20000) console.error(`  too many files: ${files} > 20000`)
+  if (files > MAX_FILES) console.error(`  too many files: ${files} > ${MAX_FILES}`)
   process.exit(1)
 }

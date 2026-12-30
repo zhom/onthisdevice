@@ -2,8 +2,8 @@
  * Finds the page that a wrong address means. Assistants and people make up addresses from the
  * name of a job ("/combine-pdf", "/pdf-merge"), and the search words of the tools know most of them.
  *
- * The build makes the index (`directoryOf`, called by scripts/markdown.mjs), because the Worker has
- * 10 ms for a request.
+ * The build makes the index (`directoryOf`, called by scripts/markdown.mjs), so the Worker only looks
+ * words up.
  */
 
 /** Words that say nothing about the job. */
