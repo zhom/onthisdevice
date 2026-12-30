@@ -1,0 +1,23 @@
+name: CLA
+
+# Fails until the box about the contributor license agreement in the description is ticked.
+# It reads only the event file and runs no code of the pull request.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  cla:
+    name: Contributor license agreement
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the box
+        run: |
+          if [ "$(jq -r '.pull_request.user.login' "$GITHUB_EVENT_PATH")" = 'dependabot[bot]' ]; then exit 0; fi
+          if jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH" | grep -qiE '^[[:space:]]*[-*] \[x\] I agree to the \[onthisdevice Contributor License Agreement\]'; then exit 0; fi
+          echo "::error::Tick the box about the contributor license agreement in the description of this pull request."
+          exit 1
