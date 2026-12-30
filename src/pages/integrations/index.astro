@@ -1,0 +1,32 @@
+---
+import ArticleLayout from '@/layouts/ArticleLayout.astro'
+import { INTEGRATIONS } from '@/lib/articles'
+---
+
+<ArticleLayout
+  path="/integrations"
+  title="Integrations: open files from other apps"
+  heading="Integrations"
+  lead="Use the tools from the apps where your files are. The files stay on your own device here too."
+  description="Connect onthisdevice to the apps you use: open files from your desktop, or from your own web app. Files pass on your device and are not uploaded."
+  updated="2026-12-30"
+  type="CollectionPage"
+  jsonLd={[
+    {
+      '@type': 'ItemList',
+      '@id': 'https://onthisdevice.com/integrations#list',
+      itemListElement: INTEGRATIONS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.heading, url: `https://onthisdevice.com${p.href}` })),
+    },
+  ]}
+>
+  {
+    INTEGRATIONS.map((p) => (
+      <Fragment>
+        <h2>
+          <a href={p.href}>{p.heading}</a>
+        </h2>
+        <p>{p.description}</p>
+      </Fragment>
+    ))
+  }
+</ArticleLayout>

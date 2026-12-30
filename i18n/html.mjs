@@ -244,6 +244,16 @@ export function localUrl(url, locale, origin) {
   return own + inLocale(path || '/', locale) + query
 }
 
+const BRAND = ' | onthisdevice'
+/** A search result shows about 60 characters of a title, and the site name on its own. */
+export const fitTitle = (title) => (title.length > 60 && title.endsWith(BRAND) ? title.slice(0, -BRAND.length) : title)
+
+function titles(node) {
+  if (node.tag === 'title') for (const c of node.children) if (c.text) c.text = fitTitle(c.text)
+  if (node.tag === 'meta' && /"(?:og|twitter):title"/.test(node.open)) node.open = setAttr(node.open, 'content', fitTitle(getAttr(node.open, 'content')))
+  if (node.tag !== 'body') for (const c of node.children ?? []) titles(c)
+}
+
 /**
  * The page in another language.
  * @param {string} html an English page whose tools already speak `locale`
@@ -262,6 +272,7 @@ export function translatePage(html, locale, message, { missing, origin }) {
   const tree = parse(html)
   walk(tree, say)
   attributes(tree, say)
+  titles(tree)
   const own = /<link rel="canonical" href="([^"]*)"/.exec(html)?.[1] ?? ''
   const links = (node) => {
     if (node.children === undefined) return

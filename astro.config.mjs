@@ -17,6 +17,8 @@ export default defineConfig({
   output: 'static',
   // URLs have no trailing slash (/merge-pdf); the host redirects /merge-pdf/.
   trailingSlash: 'never',
+  // Code in articles is ink on the fill, like all other text (DESIGN.md).
+  markdown: { syntaxHighlight: false },
   // Astro 7's default ('jsx') drops the space between a word and an inline
   // link that starts on the next source line; keep whitespace-safe compression.
   compressHTML: true,

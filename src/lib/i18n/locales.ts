@@ -47,10 +47,10 @@ export function splitPath(pathname: string): { locale: Locale; path: string } {
 }
 
 /**
- * Pages that exist in English only: comparisons, guides and the glossary. A copy with English text
+ * Pages that exist in English only: comparisons, guides, integrations and the glossary. A copy with English text
  * under /es would compete with the original.
  */
-export const isEnglishOnly = (path: string): boolean => /^\/(?:compare|guides|glossary)(?=\/|$)/.test(path)
+export const isEnglishOnly = (path: string): boolean => /^\/(?:compare|guides|glossary|integrations)(?=\/|$)/.test(path)
 
 /** An English path in another language. A page that is in English only keeps its address. */
 export function inLocale(path: string, locale: Locale): string {

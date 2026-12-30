@@ -9,7 +9,8 @@ import NextTools from '@/components/site/search/NextTools.tsx'
 import { applicationCategory, fitTitle } from '@/lib/seo'
 import { hasPage } from '@/components/site/pages'
 import ArticleList from '@/components/site/ArticleList.astro'
-import { articlesFor } from '@/lib/articles'
+import { articlesFor, notesFor } from '@/lib/articles'
+import { DEFAULT_LOCALE, splitPath } from '@/lib/i18n/locales'
 import { cn } from '@/lib/utils'
 import { CATEGORY_BY_ID, categoryHref, relatedTools, requireTool } from '@/lib/tools'
 
@@ -35,6 +36,8 @@ const toolUrl = new URL(`/${tool.slug}`, SITE).href
 const faqs = tool.faqs ?? []
 const related = relatedTools(tool, 6).filter(hasPage)
 const hasExplainer = Astro.slots.has('explainer')
+// Written for this one tool, in English only.
+const Notes = splitPath(Astro.url.pathname).locale === DEFAULT_LOCALE ? notesFor(tool.slug) : undefined
 
 const FILE_CATEGORIES = new Set(['pdf', 'pdf-convert', 'image-convert', 'image-edit', 'media', 'data', 'redact'])
 const handlesFiles = FILE_CATEGORIES.has(tool.category) || (tool.accepts?.length ?? 0) > 0
@@ -158,6 +161,18 @@ const inner = width === 'wide' ? 'max-w-6xl' : 'max-w-4xl'
         <div class={cn('mx-auto w-full', inner)}>
           <div class="explainer max-w-3xl">
             <slot name="explainer" />
+          </div>
+        </div>
+      </Container>
+    )
+  }
+
+  {
+    Notes && (
+      <Container class={hasExplainer ? 'pt-12' : 'pt-20'}>
+        <div class={cn('mx-auto w-full', inner)}>
+          <div class="explainer max-w-3xl">
+            <Notes />
           </div>
         </div>
       </Container>
