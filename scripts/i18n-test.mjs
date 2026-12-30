@@ -129,7 +129,7 @@ eq('Arabic reads right to left', /<html[^>]*>/.exec(translatePage(page, ar, () =
 /* ── addresses ── */
 eq('split', ['/es/merge-pdf', '/es', '/merge-pdf', '/essay', '/'].map((p) => [splitPath(p).locale.code, splitPath(p).path]), [['es', '/merge-pdf'], ['es', '/'], ['en', '/merge-pdf'], ['en', '/essay'], ['en', '/']])
 eq('build', [inLocale('/', es), inLocale('/merge-pdf', es)], ['/es', '/es/merge-pdf'])
-eq('links', ['/a?q=1#b', '//x.y', 'mailto:a@b.c', '#top', '/og/a.png', '/es/a', '/search-index.json?v=1'].map((u) => localUrl(u, es, 'https://onthisdevice.com')), ['/es/a?q=1#b', '//x.y', 'mailto:a@b.c', '#top', '/og/a.png', '/es/a', '/es/search-index.json?v=1'])
+eq('links', ['/a?q=1#b', '//x.y', 'mailto:a@b.c', '#top', '/og/a.png', '/es/a', '/search-index.json?v=1', '/index.md', '/merge-pdf.md'].map((u) => localUrl(u, es, 'https://onthisdevice.com')), ['/es/a?q=1#b', '//x.y', 'mailto:a@b.c', '#top', '/og/a.png', '/es/a', '/es/search-index.json?v=1', '/es/index.md', '/es/merge-pdf.md'])
 
 /* ── the check of a translation ── */
 eq('placeholders must match', [fault('Use {0} of <1>{2}</1>', '<1>{2}</1> de {0}', es), fault('Use {0}', 'Usa', es), fault('See <0>this</0>', 'Mira esto', es), fault('{0} <1>Press</1>', '{0}Pulsa</2> <1>ya</1>', es)], [null, 'placeholders differ', 'placeholders differ', 'a tag without its partner'])
