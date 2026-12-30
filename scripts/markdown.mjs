@@ -168,10 +168,18 @@ export function markdownOf(html, page) {
   const body = page.endsWith('/all-tools') ? shortList(parts.slice(h1 + 1)) : parts.slice(h1 + 1)
   // The heading of the home page changes while it plays, so the page title names it.
   const title = h1 < 0 || /<h1[^>]*aria-label=/.test(main) ? decode(/<title>([^<]*)/.exec(html)?.[1] ?? '') : parts[h1].slice(2)
-  return { title, line: meta(html, 'description'), text: `${join([`# ${title}`, ORIGIN + page, ...body])}\n` }
+  const text = (list) => `${join([`# ${title}`, ORIGIN + page, ...list])}\n`
+  const full = text(body)
+  return { title, line: meta(html, 'description'), text: full.length > LIMIT ? text(firstSentences(body)) : full }
 }
 
-/** The list of all tools without the descriptions, which the category pages have: under 60 KB. */
+/** Longer pages do not fit in one read of many assistants. */
+const LIMIT = 50_000
+
+/** A long list of tools keeps one sentence for each. */
+const firstSentences = (parts) => parts.map((p) => p.replace(/^(- \[.*?\]\(\S*?\): .*?[.。।])(?:\s.*|(?<=。).*)$/gm, '$1'))
+
+/** The list of all tools without the descriptions, which the category pages have. */
 const shortList = (parts) => parts.map((p) => p.replace(/^- \[(.*?)\]\(https:\/\/onthisdevice\.com(.*?)\).*$/gm, '- $1: $2'))
 
 /** Pages of a build: [path, file]. */
