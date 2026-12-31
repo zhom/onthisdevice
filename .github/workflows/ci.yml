@@ -9,11 +9,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# One run at a time for a branch, and the newest commit waits: it contains the older ones. On main a
-# run is never cancelled, so frequent pushes cannot keep every deploy from finishing.
+# One run at a time for a branch, in push order. On main no run is cancelled, also not while it waits,
+# so frequent pushes cannot keep every deploy from finishing.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  queue: ${{ github.ref == 'refs/heads/main' && 'max' || 'single' }}
 
 permissions:
   contents: read
