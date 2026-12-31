@@ -30,6 +30,13 @@
 /SKILL.md               /llms.txt            302
 /cli                    /llms.txt            302
 /mcp                    /llms.txt            302
+/docker                 /integrations/self-host          301
+/selfhost               /integrations/self-host          301
+/integrations/docker    /integrations/self-host          301
+/extension              /integrations/browser-extension  301
+/browser-extension      /integrations/browser-extension  301
+/chrome-extension       /integrations/browser-extension  301
+/firefox-extension      /integrations/browser-extension  301
 /plans                  /pricing             301
 /price                  /pricing             301
 /prices                 /pricing             301

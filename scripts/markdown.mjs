@@ -120,7 +120,8 @@ function blocks(node) {
   if (dropped(node)) return []
   if (node.tag === 'astro-island') return island(node)
   if (/^h[1-6]$/.test(node.tag)) {
-    const text = squash(plain(node)).trim()
+    // The page title is a name in lists too. Other headings can link to the page that they name.
+    const text = squash(node.tag === 'h1' ? plain(node) : inline({ ...node, tag: 'span' })).trim()
     return text ? [`${'#'.repeat(Number(node.tag[1]))} ${text}`] : []
   }
   if (node.tag === 'pre') return [`\`\`\`\n${decode(node.children.map(function text(n) { return n.text ?? (n.children ?? []).map(text).join('') }).join('')).trim()}\n\`\`\``]

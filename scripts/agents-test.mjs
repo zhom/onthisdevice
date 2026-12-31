@@ -34,6 +34,7 @@ eq('questions', text('<h1>x</h1><details><summary><span>Why?</span><svg></svg></
 eq('rows of links are one list', text('<h1>x</h1><div><a class="row-link" href="/a"><span><span>A</span><span>First</span></span></a><a class="row-link" href="/b"><span>B</span></a></div>'), '- [A](https://onthisdevice.com/a): First\n- [B](https://onthisdevice.com/b)')
 eq('no controls', text('<h1>x</h1><div data-share><a href="https://x.com">X</a></div><button>Go</button><p class="sr-only">hidden</p><nav>On this page</nav><p aria-hidden="true">no</p><p>Yes</p>'), 'Yes')
 eq('what files a tool takes', text('<h1>x</h1><astro-island props="{}"><div data-dropzone="true"><span>Drop here</span><span>MP4 or MOV.</span><span>up to 500 MB each. <span>You can also paste.</span></span></div><p>Other text of the tool</p></astro-island>'), 'MP4 or MOV. Up to 500 MB each. You can also paste.')
+eq('a heading that links to a page', text('<h1>x</h1><h2> <a href="/integrations/n8n">Redact in <b>n8n</b></a> </h2><p>Free.</p>'), '## [Redact in **n8n**](https://onthisdevice.com/integrations/n8n)\n\nFree.')
 eq('no heading at the end', text('<h1>x</h1><p>Text</p><h2>Search</h2><button>Go</button>'), 'Text')
 eq('all tools without descriptions', text('<h1>x</h1><a class="row-link" href="/a"><span>A</span><span>First</span></a>', '/all-tools'), '- A: /a')
 

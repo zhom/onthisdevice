@@ -33,6 +33,7 @@ export const GET: APIRoute = ({ site }) => {
     '- Add `.md` to a page address to get the page as markdown, or send `Accept: text/markdown`. The home page is `/index.md`.',
     '- There is no API that takes a file, and no CLI or MCP server. A tool needs a browser with JavaScript.',
     `- A web app can open a file in a tool with one JavaScript function, with no upload and no key: ${page('/integrations/open-files')}.`,
+    `- To run all tools on your own machine, start the container \`ghcr.io/zhom/onthisdevice\`: ${page('/integrations/self-host')}.`,
     '- To use a tool yourself, open its page in a browser that you control, for example with Playwright. Wait for `#tool[data-ready]`. A file tool has an `input[type="file"]` in `#tool`: set the file there. A calculator has fields in `#tool`: fill them and read the result.',
     '- Some tools start at once. Others have a button for the job, and its name can change with the files ("Merge 3 pages"). When the result is there, press a button that starts with "Download" and save the file from the download event. With several files there can be a button for each file and one for all.',
     '- An AI tool downloads its model from this site at the first use, so wait longer the first time.',
