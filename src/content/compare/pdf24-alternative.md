@@ -3,7 +3,7 @@ title: "PDF24 alternative for Mac, Linux and phones"
 heading: "A PDF24 alternative for Mac, Linux and phones"
 description: "PDF24 works offline only on Windows. On a Mac, Linux, Chromebook or phone, these PDF tools run in the browser, without an upload and without ads."
 lead: "PDF24 is free and generous, and PDF24 Creator does all the work on a Windows computer. On other systems you get only the online tools, which use the PDF24 servers. The tools here run in the browser of any current system, and your PDF stays on the device."
-updated: "2026-12-30"
+updated: "2026-12-31"
 services: [onthisdevice, pdf24]
 tools: [merge-pdf, compress-pdf, organize-pdf, edit-pdf, ocr-pdf, compare-pdf, fill-pdf-form, redact-pdf]
 faqs:
@@ -35,4 +35,4 @@ On a phone, choose the file from your storage app. Files of a few hundred megaby
 
 ## On a work computer without admin rights
 
-Many companies block new programs and also forbid uploads to unknown services. A page that works in the browser needs no installation. Your IT department can check in the Network tab that no request carries the file.
+Many companies block new programs and also forbid uploads to unknown services. A page that works in the browser needs no installation. Your IT department can check in the Network tab that no request carries the file. It can also [run a copy of this site on its own server](/integrations/self-host).

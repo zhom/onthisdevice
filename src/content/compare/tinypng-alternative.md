@@ -3,7 +3,7 @@ title: "TinyPNG alternative: up to 200 MB, no upload"
 heading: "A local TinyPNG alternative without the 5 MB limit"
 description: "TinyPNG takes 20 images of 5 MB each and keeps them up to 48 hours. Compress JPG, PNG and WebP up to 200 MB in your browser, to an exact size in KB."
 lead: "The free web tool of TinyPNG takes 20 images at a time with 5 MB each, and keeps them for up to 48 hours. Compress Image here works in your browser with files up to 200 MB, and it can hit a target size in KB."
-updated: "2026-12-30"
+updated: "2026-12-31"
 services: [onthisdevice, tinypng, squoosh]
 tools: [compress-image, compress-image-to-100kb, compress-png-to-100kb, png-to-webp, jpg-to-webp, resize-image, remove-exif-data, reduce-image-size-in-kb]
 faqs:
@@ -31,4 +31,4 @@ For photos, the format matters more than the tool. [JPG to WebP](/jpg-to-webp) u
 
 A photo from a current phone or camera is often larger than 5 MB, so the free plan of TinyPNG refuses it. Here you can drop the original, [resize it](/resize-image) and compress it. [Remove EXIF Data](/remove-exif-data) deletes the GPS position before the picture goes online.
 
-TinyPNG also has an API and plugins for WordPress and other systems. For a website with thousands of pictures, that is the better way.
+TinyPNG also has an API and plugins for WordPress and other systems. For a website with thousands of pictures, that is the better way. For a picture that you see on a page, the [browser extension](/integrations/browser-extension) opens it in Compress Image with a right-click.

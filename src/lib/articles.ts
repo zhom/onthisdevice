@@ -22,8 +22,15 @@ export const GUIDES = read('guides', import.meta.glob<MarkdownInstance<Front>>('
 export const COMPARISONS = read('compare', import.meta.glob<MarkdownInstance<Front>>('/src/content/compare/*.md', { eager: true }))
 export const INTEGRATIONS = read('integrations', import.meta.glob<MarkdownInstance<Front>>('/src/content/integrations/*.md', { eager: true }))
 
-/** What to read next on a tool page: guides first, then integrations and comparisons. */
-export const articlesFor = (slug: string): Article[] => [...GUIDES, ...INTEGRATIONS, ...COMPARISONS].filter((a) => a.tools.includes(slug)).slice(0, 5)
+/** The articles about a tool, closest first: an article names its main tools first. */
+const about = (articles: Article[], slug: string, max: number): Article[] =>
+  articles
+    .filter((a) => a.tools.includes(slug))
+    .sort((a, b) => a.tools.indexOf(slug) - b.tools.indexOf(slug))
+    .slice(0, max)
+
+/** What to read next on a tool page. Each kind has its own places, so none pushes out another. */
+export const articlesFor = (slug: string): Article[] => [...about(GUIDES, slug, 2), ...about(COMPARISONS, slug, 3), ...about(INTEGRATIONS, slug, 3)]
 
 /** What to read next on a category page: the articles that use most of its tools. */
 export function articlesAbout(slugs: string[]): Article[] {
