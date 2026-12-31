@@ -3,7 +3,7 @@ title: "remove.bg alternative: free, full size, no upload"
 heading: "remove.bg alternative after the move to Canva"
 description: "remove.bg closed on 1 December 2026 and now opens Canva. Remove photo backgrounds in your browser instead: full size PNG, no account, no credits."
 lead: "remove.bg closed on 1 December 2026, and its address now opens the background remover of Canva. Remove Background on this site does the same job in your browser. You get the cutout at the full size of your photo, and the photo stays on your device."
-updated: "2026-12-30"
+updated: "2026-12-31"
 services: [onthisdevice]
 tools: [remove-background, change-background-color, white-background-for-product-photos, transparent-background-maker, blur-background, profile-picture-maker, sticker-maker, remove-object-from-photo]
 faqs:
@@ -41,6 +41,7 @@ A photo takes about a second in a browser with WebGPU, which most current laptop
 - For an ID photo or a team page, [change the background color](/change-background-color).
 - For a portrait, [blur the background](/blur-background) and keep the room.
 - If one thing in the photo is wrong, [remove only that object](/remove-object-from-photo).
+- If the photo is on a web page, the [browser extension](/integrations/browser-extension) sends it to the tool with a right-click.
 
 ## Where another service is better
 

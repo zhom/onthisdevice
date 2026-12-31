@@ -3,7 +3,7 @@ title: "CloudConvert alternative without a daily limit"
 heading: "A local CloudConvert alternative that runs in your browser"
 description: "CloudConvert gives 10 free conversions a day on its servers. Convert video, audio, images and documents in your browser: no daily limit, no upload."
 lead: "CloudConvert is free for 10 conversions a day and works on its own servers. The converters here run in your browser with FFmpeg and other engines, so there are no credits to count. They know fewer formats than CloudConvert."
-updated: "2026-12-30"
+updated: "2026-12-31"
 services: [onthisdevice, cloudconvert]
 tools: [mov-to-mp4, video-converter, audio-converter, mp4-to-mp3, image-converter, heic-to-jpg, pdf-to-jpg, word-to-pdf]
 faqs:
@@ -38,4 +38,4 @@ All converters are in the lists for [video and audio](/category/video-audio), [i
 
 ## When CloudConvert is the better tool
 
-It has an API, so a program can convert files without a person. It connects to storage such as Amazon S3. It converts formats that need an office program, and it does long encodes without using your battery. For a long video on a weak laptop, its servers finish sooner, if the upload is fast.
+It has an API, so a program can convert files without a person. It connects to storage such as Amazon S3. Here, only [an app for Nextcloud](/integrations/nextcloud) opens files from a storage. It converts formats that need an office program, and it does long encodes without using your battery. For a long video on a weak laptop, its servers finish sooner, if the upload is fast.

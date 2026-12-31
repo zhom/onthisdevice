@@ -3,7 +3,7 @@ title: "How to transcribe an interview offline for free"
 heading: "How to transcribe an interview without uploading it"
 description: "Turn an interview into text on your own computer: clean the sound, run Whisper in the browser, correct the names and hide what must stay private."
 lead: "Drop the recording in Audio to Text. The Whisper speech model downloads once and then works without a connection. An hour of speech takes about 10 minutes with the fast model on a laptop, and nobody else hears the interview."
-updated: "2026-12-30"
+updated: "2026-12-31"
 tools: [audio-to-text, remove-background-noise, trim-audio, transcribe-voice-memo, video-to-text, redact-text, bleep-audio, subtitle-generator]
 faqs:
   - q: "How good is the transcript?"
@@ -37,6 +37,6 @@ Listen once at a higher speed and follow the text. Look first at names, places, 
 
 ## Protect the source
 
-[Text Redactor](/redact-text) finds names, places and phone numbers in the transcript and replaces them with labels such as [NAME 1], so the same person keeps the same label. If you must share the sound, [Bleep Audio](/bleep-audio) covers the spoken name.
+[Text Redactor](/redact-text) finds names, places and phone numbers in the transcript and replaces them with labels such as [NAME 1], so the same person keeps the same label. If an n8n workflow sends the text to an LLM, the [redaction node for n8n](/integrations/n8n) hides email addresses, phone numbers and keys first. If you must share the sound, [Bleep Audio](/bleep-audio) covers the spoken name.
 
 Researchers and journalists often promise that a recording does not leave their hands. A service that transcribes on a server has a copy, even if it deletes it later.

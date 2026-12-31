@@ -3,7 +3,7 @@ title: "iLovePDF alternative with no upload"
 heading: "An iLovePDF alternative that does not upload your files"
 description: "iLovePDF works on its servers and deletes files within 2 hours. These PDF tools run in your browser instead: free, no account, files up to 500 MB."
 lead: "iLovePDF uploads your PDF, works on it and deletes it within 2 hours. The PDF tools on this site do the work in your browser, so there is no upload to delete. They are free, need no account and have no daily limit."
-updated: "2026-12-30"
+updated: "2026-12-31"
 services: [onthisdevice, ilovepdf]
 tools: [merge-pdf, split-pdf, compress-pdf, pdf-to-word, jpg-to-pdf, pdf-to-jpg, redact-pdf, sign-pdf, unlock-pdf, organize-pdf]
 faqs:
@@ -40,5 +40,7 @@ It also sends documents to other people for a signature, has mobile apps and con
 ## When the browser is the better place
 
 A contract, a payslip or a medical letter often may not go to a third party. A tool that runs in the tab removes that question. It also helps with size: a 180 MB scan is above the free 100 MB limit for a merge at iLovePDF, and [Merge PDF](/merge-pdf) here takes files up to 500 MB. Your device sets the speed, so open such a file on a computer and not on a phone.
+
+On a computer, you can install the site as an app and [open PDFs from the file manager](/integrations/install-app).
 
 For more services side by side, see [how long file tools keep your files](/compare).

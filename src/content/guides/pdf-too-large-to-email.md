@@ -3,7 +3,7 @@ title: "PDF too large to email? Four ways to fix it"
 heading: "What to do when a PDF is too large to email"
 description: "Gmail takes 25 MB in total and iCloud Mail 20 MB, and encoding adds a third. Find what makes the PDF large, then shrink, split or crop it."
 lead: "Aim for a PDF of 18 MB or less. Gmail accepts 25 MB for a message, but email encoding makes each attachment about a third larger. Compress a scan, split a long document, or remove the pages that nobody needs."
-updated: "2026-12-30"
+updated: "2026-12-31"
 tools: [compress-pdf, compress-pdf-to-size, split-pdf, delete-pages-from-pdf, grayscale-pdf, extract-images-from-pdf]
 faqs:
   - q: "Why does a 20 MB file not fit in a 25 MB message?"
@@ -33,6 +33,6 @@ Text takes almost no space: a book of 300 pages can be under 2 MB. Large PDFs co
 
 ## Before you send it
 
-Open the smaller file and zoom in on the smallest print, for example a footnote or a serial number. If you cannot read it, go up one quality level. Keep the original, because each compression removes detail for good.
+Open the smaller file and zoom in on the smallest print, for example a footnote or a serial number. If you cannot read it, go up one quality level. Keep the original, because each compression removes detail for good. If the PDF is in Nextcloud, [an app](/integrations/nextcloud) opens it in the tools from the file menu.
 
 If the text must stay searchable, do not use a quality level. Split the file in two messages, or run [OCR PDF](/ocr-pdf) on the small version to add a text layer again.
