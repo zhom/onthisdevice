@@ -1054,7 +1054,9 @@ sg,sf,3j
 0,sf,3y
 0,sf,39
 0,sf,2k
-cy0ow,6bj,1
+0,sf,3h
+0,sf,lw
+cxz40,6bj,1
 35s,35r,4
 1kw,1kv,3
 u0w,1kv,1
@@ -2044,5 +2046,3 @@ am,73,72
 0,3,c1
 0,cj,6h
 0,f,6j
-0,8f,6h
-0,1r,s1
