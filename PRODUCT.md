@@ -133,7 +133,7 @@ Services LLC runs the site.
    measured by whether it exploits that or erodes it. A single third-party
    request would cost more than any feature it enabled.
 2. **Prove, don't claim.** Privacy is demonstrated by verifiable artifacts (a
-   CSP with no external origin, working offline, an inspectable network tab),
+   CSP that sends to no external origin, working offline, an inspectable network tab),
    not by a badge saying "secure".
 3. **Be honest about limits, prominently.** "This PDF is a scan and has no text
    layer" earns more trust than a silently empty result. Never ship a tool that

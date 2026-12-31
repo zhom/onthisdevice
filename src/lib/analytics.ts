@@ -1,6 +1,6 @@
 /**
  * Counts page views with Micaforge, without cookies. The count goes to this site
- * (src/worker/visits.ts), so the Content-Security-Policy still names no other host.
+ * (src/worker/visits.ts), so connect-src still names no other host.
  *
  * Tools keep inputs in the address (?value=, #target=) and put file names and results in links.
  * So the count has the path only, and clicks on links and downloads are never read.
