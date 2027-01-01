@@ -8,9 +8,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { downloadBlob, formatBytes, nextFrame } from '@/lib/utils'
 
+import { coerceCell, rowsToWorkbook, type Cell } from './csv-to-sheet'
 import { DELIMITERS, delimiterChar, delimiterLabel } from './datautil'
 import { EditorPane, Field, IssueAlert, Pane, StatChips, ToggleRow, type Issue } from './ui'
-import { autoColumnWidths, loadSheetJs, safeFileStem, safeSheetName } from './workbook'
+import { loadSheetJs, safeFileStem } from './workbook'
 import { countOf } from '@/lib/i18n/count'
 
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -20,23 +21,6 @@ Mechanical keyboard,KB-1001,412,89.99,2026-09-01,true
 27" monitor,MN-2210,138,249.00,2026-08-24,true
 USB-C dock,DK-3050,0,129.50,2026-10-12,false
 Desk mat,DM-0440,1290,24.95,2026-08-19,true`
-
-const NUMBER_RE = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/
-
-type Cell = string | number | boolean | null
-
-function coerce(raw: string, inferTypes: boolean): Cell {
-  if (!inferTypes) return raw
-  const t = raw.trim()
-  if (t === '') return ''
-  if (t === 'true' || t === 'TRUE' || t === 'True') return true
-  if (t === 'false' || t === 'FALSE' || t === 'False') return false
-  if (NUMBER_RE.test(t) && t.replace(/[^0-9]/g, '').length <= 15 && !/^-?0\d/.test(t)) {
-    const n = Number(t)
-    if (Number.isFinite(n)) return n
-  }
-  return raw
-}
 
 export default function CsvToExcel() {
   const [input, setInput] = React.useState('')
@@ -74,7 +58,7 @@ export default function CsvToExcel() {
     }
     const rows = result.data
       .filter((r) => Array.isArray(r))
-      .map((r) => r.map((c) => coerce(trimValues ? String(c ?? '').trim() : String(c ?? ''), inferTypes)))
+      .map((r) => r.map((c) => coerceCell(trimValues ? String(c ?? '').trim() : String(c ?? ''), inferTypes)))
     return { rows, issue: null as Issue | null, detected: result.meta.delimiter || ',' }
   }, [input, delimiter, inferTypes, trimValues])
 
@@ -85,19 +69,7 @@ export default function CsvToExcel() {
     try {
       await nextFrame()
       const XLSX = await loadSheetJs()
-      const sheet = XLSX.utils.aoa_to_sheet(parsed.rows)
-      if (autoWidth) sheet['!cols'] = autoColumnWidths(parsed.rows)
-      const width = parsed.rows.reduce((acc, r) => Math.max(acc, r.length), 0)
-      if (hasHeader && autoFilter && width > 0) {
-        sheet['!autofilter'] = {
-          ref: XLSX.utils.encode_range({
-            s: { r: 0, c: 0 },
-            e: { r: Math.max(parsed.rows.length - 1, 0), c: Math.max(width - 1, 0) },
-          }),
-        }
-      }
-      const book = XLSX.utils.book_new()
-      XLSX.utils.book_append_sheet(book, sheet, safeSheetName(sheetName))
+      const book = rowsToWorkbook(XLSX, parsed.rows, { hasHeader, autoWidth, autoFilter, sheetName })
       const data = XLSX.write(book, { bookType: 'xlsx', type: 'array' }) as ArrayBuffer
       const blob = new Blob([data], { type: XLSX_MIME })
       const stem = fileName ? fileName.replace(/\.[^.]+$/, '') : 'spreadsheet'

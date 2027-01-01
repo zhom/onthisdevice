@@ -200,6 +200,7 @@ export function groupLines(pieces: TextPiece[]): Line[] {
   return buckets.map((bucket) => {
     const ordered = [...bucket].sort((a, b) => a.x - b.x)
     const size = median(ordered.map((p) => p.size)) || typical
+    // The width of a space in most fonts. Justified lines and narrow fonts have smaller ones.
     const spaceWidth = size * 0.28
 
     let text = ''
@@ -216,7 +217,7 @@ export function groupLines(pieces: TextPiece[]): Line[] {
           cellText = ''
           cellX = piece.x
           text += '  '
-        } else if (gap > spaceWidth && !/\s$/.test(text) && !/^\s/.test(piece.text)) {
+        } else if (gap > spaceWidth * 0.6 && !/\s$/.test(text) && !/^\s/.test(piece.text)) {
           text += ' '
           cellText += ' '
         }

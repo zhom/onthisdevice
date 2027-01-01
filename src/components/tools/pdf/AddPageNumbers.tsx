@@ -11,30 +11,20 @@ import { FileDropzone } from '@/components/shared/FileDropzone'
 import { ProgressPanel } from '@/components/shared/ProgressPanel'
 import { ResultStat } from '@/components/shared/ResultStat'
 import { ToolPanel } from '@/components/shared/ToolPanel'
-import { cn, clamp, formatBytes, formatNumber, nextFrame } from '@/lib/utils'
+import { cn, clamp, formatBytes, formatNumber } from '@/lib/utils'
 import {
   allPages,
-  displaySize,
   findUnsupportedCharacter,
-  hexToRgb01,
   humanPdfError,
-  loadPdfLib,
-  mapDisplayToPage,
   outputName,
   parsePageRanges,
   pdfBlob,
   readFileBytes,
 } from './pdf-shared'
+import { addPageNumbers, type Corner } from './page-numbers'
+import type { FontId } from './standard-font'
 import { useSinglePagePreview } from './useSinglePagePreview'
 import { countOf } from '@/lib/i18n/count'
-
-type Corner =
-  | 'top-left'
-  | 'top-center'
-  | 'top-right'
-  | 'bottom-left'
-  | 'bottom-center'
-  | 'bottom-right'
 
 type FormatId = 'plain' | 'slash' | 'page-of' | 'custom'
 
@@ -47,13 +37,11 @@ const CORNERS: { id: Corner; label: string }[] = [
   { id: 'bottom-right', label: 'Bottom right' },
 ]
 
-const FONTS = [
+const FONTS: { id: FontId; label: string; css: string }[] = [
   { id: 'Helvetica', label: 'Helvetica (sans-serif)', css: 'Helvetica, Arial, sans-serif' },
   { id: 'Times', label: 'Times (serif)', css: '"Times New Roman", Times, serif' },
   { id: 'Courier', label: 'Courier (monospace)', css: '"Courier New", Courier, monospace' },
-] as const
-
-type FontId = (typeof FONTS)[number]['id']
+]
 
 export default function AddPageNumbers() {
   const [file, setFile] = useState<File | null>(null)
@@ -142,59 +130,20 @@ export default function AddPageNumbers() {
     setProgress(0)
     try {
       const bytes = await readFileBytes(file)
-      const { PDFDocument, StandardFonts, degrees, rgb } = await loadPdfLib()
-      const doc = await PDFDocument.load(bytes, { updateMetadata: false })
-      const fontName =
-        fontId === 'Times'
-          ? bold
-            ? StandardFonts.TimesRomanBold
-            : StandardFonts.TimesRoman
-          : fontId === 'Courier'
-            ? bold
-              ? StandardFonts.CourierBold
-              : StandardFonts.Courier
-            : bold
-              ? StandardFonts.HelveticaBold
-              : StandardFonts.Helvetica
-      const font = await doc.embedFont(fontName)
-      const { r, g, b } = hexToRgb01(color)
-      const pages = doc.getPages()
-
-      for (let i = 0; i < targetPages.pages.length; i++) {
-        const physical = targetPages.pages[i]
-        const page = pages[physical - 1]
-        if (!page) continue
-        const text = labelFor(start + i, physical)
-        const { width: W, height: H } = page.getSize()
-        const rotation = page.getRotation().angle
-        const disp = displaySize(W, H, rotation)
-        const textWidth = font.widthOfTextAtSize(text, size)
-
-        const dx = corner.endsWith('left')
-          ? marginPt
-          : corner.endsWith('right')
-            ? disp.w - marginPt - textWidth
-            : (disp.w - textWidth) / 2
-        const dy = corner.startsWith('bottom') ? marginPt : disp.h - marginPt - size
-
-        const { x, y } = mapDisplayToPage(dx, dy, W, H, rotation)
-        page.drawText(text, {
-          x,
-          y,
+      const saved = await addPageNumbers(
+        bytes,
+        {
+          pages: targetPages.pages,
+          label: (index, page) => labelFor(start + index, page),
+          corner,
           size,
-          font,
-          color: rgb(r, g, b),
-          rotate: degrees(rotation),
-        })
-
-        if (i % 25 === 0) {
-          setProgress(Math.round((i / targetPages.pages.length) * 90))
-          await nextFrame()
-        }
-      }
-
-      doc.setProducer('onthisdevice.com')
-      const saved = await doc.save({ useObjectStreams: true })
+          margin: marginPt,
+          color,
+          font: fontId,
+          bold,
+        },
+        (fraction) => setProgress(Math.round(fraction * 90)),
+      )
       setResult({
         blob: pdfBlob(saved),
         filename: outputName(file.name, '-numbered'),

@@ -1,0 +1,88 @@
+name: Command line
+
+# Tests the npm package in cli/ on each system. On main, a version that npm does not have yet is published:
+# raise it in cli/package.json and cli/server.json and push. npm trusts this workflow file (trusted
+# publishing), so there is no token. When the file gets another name, change the trusted publisher of the
+# package on npmjs.com too.
+
+on:
+  push:
+    branches: [main]
+    paths: [cli/**, src/lib/**, src/components/tools/**, package-lock.json, .github/workflows/cli.yml]
+  pull_request:
+    branches: [main]
+    paths: [cli/**, src/lib/**, src/components/tools/**, package-lock.json, .github/workflows/cli.yml]
+  workflow_dispatch:
+
+concurrency:
+  # A newer push cancels no run on main.
+  group: cli-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Node ${{ matrix.node }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22.12.0 }
+          - { os: ubuntu-latest, node: 24 }
+          - { os: windows-latest, node: 24 }
+          - { os: macos-latest, node: 24 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build:cli
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm run test:cli
+
+  publish:
+    name: Publish
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - id: version
+        name: Compare with npm
+        working-directory: cli
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if [ -n "$(npm view "onthisdevice@$version" version 2>/dev/null)" ]; then
+            echo "onthisdevice@$version is on npm."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.new
+        run: npm ci && npm run build:cli
+      - if: steps.version.outputs.new
+        working-directory: cli
+        run: npm publish --provenance --access public

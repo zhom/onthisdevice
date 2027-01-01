@@ -414,6 +414,12 @@ function check(name, cond, detail = '') {
   check('always-hide count', spans.length === 2, JSON.stringify(spans))
 }
 {
+  const text = 'Mail anna.berg@example.com today.'
+  const spans = mergeSpans(text, [...filterTypes(findPii(text), new Set(['EMAIL'])), ...findListed(text, ['Berg'])])
+  const left = spans.reduceRight((out, s) => out.slice(0, s.start) + out.slice(s.end), text)
+  check('always-hide word inside an email', !/anna|berg|example/.test(left), left)
+}
+{
   const text = 'See https://example.com/?user=anna@example.com for the order.'
   const spans = mergeSpans(text, filterTypes(findPii(text), new Set(['EMAIL'])))
   check('email in a link that stays', spans.map((s) => text.slice(s.start, s.end)).join() === 'anna@example.com', JSON.stringify(spans))

@@ -68,6 +68,18 @@ Write whole sentences in one element, use `countOf()` for a number with its noun
 
 `/llms.txt` tells an assistant what the site is and where the tools are. Each page is also there as markdown, at its address plus `.md` or with `Accept: text/markdown`. `scripts/markdown.mjs` makes these copies from the built pages and packs them into `dist/_md`, and `src/worker/markdown.ts` serves them. For an address without a page, `src/worker/missing.ts` redirects to the tool that the address names ("/combine-pdf"), or lists the most similar pages. Other addresses that people try are in `public/_redirects`.
 
+## Command line and MCP server
+
+`cli/` is the npm package [onthisdevice](https://www.npmjs.com/package/onthisdevice): over 70 of the tools as commands, and an MCP server (`npx onthisdevice mcp`). `cli/build.mjs` bundles the modules of the site, and `cli/src/browser/` has the few browser functions that they use. So a fix in `src/lib/` or in a plain module of `src/components/tools/` also goes into the next version of the package.
+
+```sh
+npm run build:cli
+node cli/dist/onthisdevice.js list
+npm run test:cli   # needs ffmpeg
+```
+
+To add a tool, put its work in a module without React, define it in `cli/src/tools/` and test it in `cli/test/`. To publish, raise the version in `cli/package.json` and `cli/server.json` and push: `.github/workflows/cli.yml` tests on Linux, macOS and Windows, then publishes.
+
 ## Deployment
 
 Each push to `main` goes live on Cloudflare Workers when its tests pass (`.github/workflows/ci.yml`). `.github/workflows/data.yml` refreshes the data sets on a schedule and pushes them to `main` with the deploy key "Data refresh" (secret `DATA_DEPLOY_KEY`). By hand: `npm run deploy`.
