@@ -33,9 +33,10 @@ export async function ok(...args) {
   return out
 }
 
-/** An MCP client on the standard input and output of the program. */
-export async function connect(...args) {
+/** An MCP client on the standard input and output of the program. The server ends with the test `t`, also when the test fails. */
+export async function connect(t, ...args) {
   const child = spawn(process.execPath, ['--import', GUARD, PROGRAM, 'mcp', ...args], { cwd: folder, stdio: ['pipe', 'pipe', 'inherit'] })
+  t.after(() => child.stdin.end())
   const waiting = new Map()
   let rest = ''
   let id = 0
@@ -62,6 +63,5 @@ export async function connect(...args) {
       const { result, error } = await request('tools/call', { name, arguments: args })
       return error ? { isError: true, text: error.message } : { isError: result.isError === true, text: result.content[0].text }
     },
-    close: () => child.stdin.end(),
   }
 }

@@ -289,9 +289,9 @@ describe('tools', { concurrency: 4 }, () => {
     assert.match(await ok('help', 'merge-pdf'), /onthisdevice merge-pdf <files\.\.\.>/)
   })
 
-  test('the MCP server', async () => {
+  test('the MCP server', async (t) => {
     fs.symlinkSync(at('log.txt'), write('room/a.md', MARKDOWN('Inside')).replace('a.md', 'link.txt'))
-    const [client, limited] = await Promise.all([connect(), connect('--allow', at('room'), '--only', 'privacy,document')])
+    const [client, limited] = await Promise.all([connect(t), connect(t, '--allow', at('room'), '--only', 'privacy,document')])
     assert.equal(client.server.serverInfo.name, 'onthisdevice')
     const { tools } = (await client.request('tools/list', {})).result
     assert.deepEqual(tools.map((t) => t.name), list.map((t) => t.name.replaceAll('-', '_')))
@@ -308,9 +308,14 @@ describe('tools', { concurrency: 4 }, () => {
     assert.equal((await limited.call('redact_text', { files: [at('room', 'a.md')] })).isError, false)
     for (const file of [at('log.txt'), at('room', 'link.txt'), at('room', '..', 'log.txt')]) assert.match((await limited.call('redact_text', { files: [file] })).text, /outside the allowed folders/)
     assert.match((await limited.call('redact_text', { files: [at('room', 'a.md')], output: at('leak.txt') })).text, /outside the allowed folders/)
-    client.close()
-    limited.close()
   })
+})
+
+test('the package and its entry in the MCP Registry agree', () => {
+  const json = (file) => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), 'utf8'))
+  const [manifest, entry] = [json('../package.json'), json('../server.json')]
+  assert.deepEqual([entry.name, entry.version, entry.packages[0].identifier, entry.packages[0].version], [manifest.mcpName, manifest.version, manifest.name, manifest.version])
+  assert.ok(entry.description.length <= 100)
 })
 
 test('every tool has a test and a page on the site', () => {

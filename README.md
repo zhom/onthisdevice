@@ -78,7 +78,7 @@ node cli/dist/onthisdevice.js list
 npm run test:cli   # needs ffmpeg
 ```
 
-To add a tool, put its work in a module without React, define it in `cli/src/tools/` and test it in `cli/test/`. To publish, raise the version in `cli/package.json` and `cli/server.json` and push: `.github/workflows/cli.yml` tests on Linux, macOS and Windows, then publishes.
+To add a tool, put its work in a module without React, define it in `cli/src/tools/` and test it in `cli/test/`. To publish, raise the version in `cli/package.json` and `cli/server.json` and push: `.github/workflows/cli.yml` tests on Linux, macOS and Windows, then publishes to npm and to the MCP Registry.
 
 ## Deployment
 

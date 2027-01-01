@@ -41,13 +41,13 @@ const siteModules = {
     b.onResolve({ filter: /avif_enc_mt\.js$/ }, () => ({ path: 'avif_enc_mt', namespace: 'nothing' }))
     b.onLoad({ filter: /.*/, namespace: 'nothing' }, () => ({ contents: "export default ''" }))
     // The browser half of mammoth takes the bytes of a file, and opens no other file that a document names.
-    b.onResolve({ filter: /^\.\/(unzip|docx\/files)$/ }, (args) => (/mammoth\/lib$/.test(args.resolveDir) ? { path: path.join(args.resolveDir, '../browser', `${args.path}.js`) } : undefined))
-    b.onResolve({ filter: /^\.\/files$/ }, (args) => (/mammoth\/lib\/docx$/.test(args.resolveDir) ? { path: path.join(args.resolveDir, '../../browser/docx/files.js') } : undefined))
+    b.onResolve({ filter: /^\.\/(unzip|docx\/files)$/ }, (args) => (/mammoth[\\/]lib$/.test(args.resolveDir) ? { path: path.join(args.resolveDir, '../browser', `${args.path}.js`) } : undefined))
+    b.onResolve({ filter: /^\.\/files$/ }, (args) => (/mammoth[\\/]lib[\\/]docx$/.test(args.resolveDir) ? { path: path.join(args.resolveDir, '../../browser/docx/files.js') } : undefined))
     // `import address from 'file?url'`, as the site's bundler has it.
     b.onResolve({ filter: /\?url$/ }, (args) => ({ path: require.resolve(args.path.slice(0, -4), { paths: [args.resolveDir] }), namespace: 'address' }))
     b.onLoad({ filter: /.*/, namespace: 'address' }, (args) => ({ contents: `export default new URL('./${copyAsset(args.path)}', import.meta.url).href` }))
     // The codecs open the .wasm file next to their module.
-    b.onLoad({ filter: /node_modules\/(@jsquash|zxing-wasm)\/.*\.js$/ }, (args) => {
+    b.onLoad({ filter: /node_modules[\\/](@jsquash|zxing-wasm)[\\/].*\.js$/ }, (args) => {
       const contents = fs.readFileSync(args.path, 'utf8')
       for (const [, name] of contents.matchAll(/["'`]([\w.-]+\.wasm)["'`]/g)) {
         const file = path.join(path.dirname(args.path), name)
@@ -90,7 +90,7 @@ fs.writeFileSync(path.join(DIST, 'site-tools.json'), JSON.stringify(TOOLS.map((t
 /** The license text of every package whose code or files are in dist. */
 const packages = new Map()
 for (const input of [...Object.keys(result.metafile.inputs).map((f) => f.replace(/^address:/, '')), ...copied.values()]) {
-  const match = /^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//.exec(path.resolve(ROOT, input))
+  const match = /^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//.exec(path.resolve(ROOT, input).replaceAll('\\', '/'))
   if (!match || packages.has(match[1])) continue
   const info = JSON.parse(fs.readFileSync(path.join(match[1], 'package.json'), 'utf8'))
   // A codec can have a license of its own, in the folder of its source.

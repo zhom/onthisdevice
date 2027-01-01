@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.onthisdevice/tools",
+  "name": "io.github.zhom/onthisdevice",
   "title": "onthisdevice",
   "description": "PDF, image, document, data, audio and video tools that run on your computer. No upload.",
   "version": "0.1.0",

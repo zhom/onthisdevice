@@ -72,17 +72,43 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - id: version
-        name: Compare with npm
+        name: Compare with npm and the MCP Registry
         working-directory: cli
         run: |
           version=$(node -p 'require("./package.json").version')
-          if [ -n "$(npm view "onthisdevice@$version" version 2>/dev/null)" ]; then
-            echo "onthisdevice@$version is on npm."
-          else
-            echo "new=true" >> "$GITHUB_OUTPUT"
-          fi
-      - if: steps.version.outputs.new
+          name=$(node -p 'encodeURIComponent(require("./package.json").mcpName)')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # Any other answer than 200 and 404 stops the job, so a registry that is down is not taken for a missing version.
+          for place in "npm https://registry.npmjs.org/onthisdevice/$version" "mcp https://registry.modelcontextprotocol.io/v0.1/servers/$name/versions/$version"; do
+            read -r id url <<< "$place"
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "$url")
+            echo "$id: $code"
+            case $code in
+              200) ;;
+              404) echo "$id=missing" >> "$GITHUB_OUTPUT" ;;
+              *) exit 1 ;;
+            esac
+          done
+      - if: steps.version.outputs.npm
         run: npm ci && npm run build:cli
-      - if: steps.version.outputs.new
+      - if: steps.version.outputs.npm
         working-directory: cli
         run: npm publish --provenance --access public
+      # The registry reads the package on npm, which shows a new version after some minutes.
+      - if: steps.version.outputs.mcp
+        name: Publish to the MCP Registry
+        working-directory: cli
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          PUBLISHER: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.64/mcp-publisher_linux_amd64.tar.gz
+          SHA256: 2633fc107d89f2b8ea819bf19772c8a07798680e41bd1b0813a82240d4ee9a65
+        run: |
+          for _ in $(seq 20); do
+            curl -sf -o /dev/null "https://registry.npmjs.org/onthisdevice/$VERSION" && break
+            sleep 30
+          done
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/publisher.tar.gz" "$PUBLISHER"
+          echo "$SHA256  $RUNNER_TEMP/publisher.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

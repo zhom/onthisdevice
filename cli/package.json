@@ -16,7 +16,7 @@
   },
   "bugs": "https://github.com/zhom/onthisdevice/issues",
   "keywords": ["pdf", "merge-pdf", "compress-pdf", "pdf-to-markdown", "image-converter", "heic-to-jpg", "file-converter", "redact", "cli", "mcp", "mcp-server", "model-context-protocol", "ai-agents", "offline", "privacy"],
-  "mcpName": "com.onthisdevice/tools",
+  "mcpName": "io.github.zhom/onthisdevice",
   "type": "module",
   "bin": {
     "onthisdevice": "dist/onthisdevice.js"

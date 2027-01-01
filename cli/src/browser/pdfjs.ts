@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url'
 
 Object.assign(globalThis, { pdfjsWorker: worker })
 
-const folder = (name: string): string => fileURLToPath(new URL(`./pdfjs/${name}/`, import.meta.url))
+/** pdf.js wants a slash at the end, also on Windows. */
+const folder = (name: string): string => fileURLToPath(new URL(`./pdfjs/${name}/`, import.meta.url)).replaceAll('\\', '/')
 
 export * from 'pdfjs-dist/legacy/build/pdf.mjs'
 
