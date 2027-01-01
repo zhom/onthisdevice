@@ -9,7 +9,7 @@ import { at, connect, ok, read, run, write } from './program.mjs'
 
 const TABLE = 'id,name,email,address.city,zip,active\n1,Ada Lovelace,ada@example.com,London,01234,true\n2,Grace Hopper,grace@example.com,New York,10001,false\n3,"Ann, B",ann@example.com,London,00501,true\n'
 const LOG = 'Mail anna.berg@example.com, card 4111 1111 1111 1111, call +1 415-555-0134.\nAWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\n'
-const MARKDOWN = (title) => `# ${title}\n\nHello **world**. This is a *test*.\n\n- one\n- two\n\n| Name | City |\n| --- | --- |\n| Ada | London |\n\nContact: ada@example.com\n`
+const MARKDOWN = (title) => `# ${title}\n\nHello **world**. This is a *test*.\n\n- one\n- two\n\n| Name | City |\n| --- | --- |\n| Ada | London |\n| Grace | New York |\n\nContact: ada@example.com\n`
 const SRT = '1\n00:00:02,000 --> 00:00:03,000\nHello there.\n\n2\n00:00:04,000 --> 00:00:06,500\n[music] <i>How</i> are you?\n'
 
 const pagesIn = async (name) => (await PDFDocument.load(read(name))).getPages()
@@ -209,7 +209,6 @@ describe('tools', { concurrency: 4 }, () => {
     assert.ok(!/berg|example\.com/i.test(await ok('redact-text', 'log.txt', '--hide', 'berg')))
     const scrubbed = await tool('secrets-scrubber', 'log.txt')
     assert.ok(scrubbed.includes('anna.berg') && !scrubbed.includes('wJalr'))
-    await tool('redact-pdf', 'all.pdf', '--pages', '1').catch(() => {})
     await tool('redact-pdf', 'a.pdf', '--hide', 'London', '-o', 'hidden.pdf')
     assert.ok(!/London|ada@/.test((await run('pdf-to-text', 'hidden.pdf')).out))
     assert.match(await tool('pdf-redaction-checker', 'hidden.pdf'), /No hidden or covered text found/)
@@ -224,7 +223,8 @@ describe('tools', { concurrency: 4 }, () => {
 
   test('hidden data of a photo', async () => {
     // A JPG with the camera "Cam" and the orientation 6 in its EXIF block.
-    const exif = Buffer.from('ffe1003645786966000049492a00080000000200' + '0f01020004000000' + '43616d00' + '120103000100000006000000' + '00000000' + '00000000000000000000', 'hex')
+    const tiff = Buffer.from('49492a0008000000' + '0200' + '0f01020004000000' + '43616d00' + '1201030001000000' + '06000000' + '00000000', 'hex')
+    const exif = Buffer.concat([Buffer.from([0xff, 0xe1, 0, tiff.length + 8]), Buffer.from('Exif\0\0'), tiff])
     const jpg = read('photo.jpg')
     write('camera.jpg', Buffer.concat([jpg.subarray(0, 2), exif, jpg.subarray(2)]))
     assert.equal(JSON.parse(await tool('image-metadata-viewer', 'camera.jpg')).Make, 'Cam')

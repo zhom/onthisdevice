@@ -22,10 +22,9 @@ export const read = (name) => fs.readFileSync(at(name))
 /** The exit code and both outputs. */
 export function run(...args) {
   return new Promise((resolve) => {
-    execFile(process.execPath, ['--import', GUARD, PROGRAM, ...args], { cwd: folder, maxBuffer: 1 << 28, env: { ...process.env, ONTHISDEVICE_PASSWORD: '' , ...run.env } }, (error, out, err) => resolve({ code: error ? error.code : 0, out, err }))
+    execFile(process.execPath, ['--import', GUARD, PROGRAM, ...args], { cwd: folder, maxBuffer: 1 << 28, env: { ...process.env, ONTHISDEVICE_PASSWORD: '' } }, (error, out, err) => resolve({ code: error ? error.code : 0, out, err }))
   })
 }
-run.env = {}
 
 /** Runs the program and fails on an error. Gives the standard output. */
 export async function ok(...args) {

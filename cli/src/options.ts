@@ -27,7 +27,7 @@ function read(name: string, option: Option, raw: unknown): unknown {
       }
       break
     case 'text': {
-      const value = raw ?? (option.env ? process.env[option.env] : undefined)
+      const value = raw ?? (option.env ? process.env[option.env] || undefined : undefined)
       if (value !== undefined) return String(value)
       break
     }
