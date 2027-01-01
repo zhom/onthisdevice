@@ -1,0 +1,31 @@
+{
+  "name": "onthisdevice",
+  "version": "0.1.1",
+  "description": "File tools and an MCP server for PDFs, images, documents, tables, audio and video that run on your own computer. No upload.",
+  "license": "MIT",
+  "homepage": "https://onthisdevice.com/integrations/cli",
+  "author": {
+    "name": "onthisdevice",
+    "email": "contact@onthisdevice.com",
+    "url": "https://onthisdevice.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhom/onthisdevice.git",
+    "directory": "cli"
+  },
+  "bugs": "https://github.com/zhom/onthisdevice/issues",
+  "keywords": ["pdf", "merge-pdf", "compress-pdf", "pdf-to-markdown", "image-converter", "heic-to-jpg", "file-converter", "redact", "cli", "mcp", "mcp-server", "model-context-protocol", "ai-agents", "offline", "privacy"],
+  "mcpName": "io.github.zhom/onthisdevice",
+  "type": "module",
+  "bin": {
+    "onthisdevice": "dist/onthisdevice.js"
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

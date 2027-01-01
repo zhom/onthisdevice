@@ -63,3 +63,6 @@ docs/plans/
 
 # Trial builds
 dist-*/
+
+# Copied into the npm package by cli/build.mjs
+cli/LICENSE

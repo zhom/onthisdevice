@@ -17,6 +17,7 @@ import { ErrorNote } from '@/components/shared/ErrorNote'
 import { FileDropzone } from '@/components/shared/FileDropzone'
 import { ToolPanel } from '@/components/shared/ToolPanel'
 import { formatBytes } from '@/lib/utils'
+import { writeDetails } from './details'
 import { humanPdfError, loadPdfLib, outputName, pdfBlob, readFileBytes } from './pdf-pages-core'
 
 interface Fields {
@@ -136,44 +137,7 @@ export default function PdfMetadataEditor() {
       const lib = await loadPdfLib()
       const doc = await lib.PDFDocument.load(bytes, { updateMetadata: false })
 
-      doc.setTitle(fields.title)
-      doc.setAuthor(fields.author)
-      doc.setSubject(fields.subject)
-      doc.setCreator(fields.creator)
-      doc.setProducer(fields.producer)
-      doc.setKeywords(
-        fields.keywords
-          .split(/[,\n]/)
-          .map((k) => k.trim())
-          .filter(Boolean),
-      )
-
-      const created = fromLocalInput(fields.created)
-      const modified = fromLocalInput(fields.modified)
-      if (created) doc.setCreationDate(created)
-      if (modified) doc.setModificationDate(modified)
-
-      /*
-       * pdf-lib only ever writes entries, so a field the user cleared has to be
-       * deleted from the information dictionary by hand — otherwise the old
-       * author name would silently survive in the saved file.
-       */
-      const info = doc.context.lookupMaybe(doc.context.trailerInfo.Info, lib.PDFDict)
-      if (info) {
-        const drop = (key: string, value: string) => {
-          if (!value.trim()) info.delete(lib.PDFName.of(key))
-        }
-        drop('Title', fields.title)
-        drop('Author', fields.author)
-        drop('Subject', fields.subject)
-        drop('Keywords', fields.keywords)
-        drop('Creator', fields.creator)
-        drop('Producer', fields.producer)
-        if (!created) info.delete(lib.PDFName.of('CreationDate'))
-        if (!modified) info.delete(lib.PDFName.of('ModDate'))
-      }
-
-      if (stripXmp) doc.catalog.delete(lib.PDFName.of('Metadata'))
+      writeDetails(lib, doc, { ...fields, created: fromLocalInput(fields.created), modified: fromLocalInput(fields.modified) }, stripXmp)
 
       const out = await doc.save({ useObjectStreams: false })
       setResult({ blob: pdfBlob(out), name: outputName(file.name, '-metadata') })

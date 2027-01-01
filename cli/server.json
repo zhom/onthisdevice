@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zhom/onthisdevice",
+  "title": "onthisdevice",
+  "description": "PDF, image, document, data, audio and video tools that run on your computer. No upload.",
+  "version": "0.1.1",
+  "websiteUrl": "https://onthisdevice.com/integrations/cli",
+  "repository": {
+    "url": "https://github.com/zhom/onthisdevice",
+    "source": "github",
+    "subfolder": "cli"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "onthisdevice",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [
+        { "type": "positional", "value": "mcp" },
+        {
+          "type": "named",
+          "name": "--allow",
+          "description": "Read and write in this folder only.",
+          "format": "filepath",
+          "isRequired": false,
+          "isRepeated": true
+        },
+        {
+          "type": "named",
+          "name": "--only",
+          "description": "Offer these groups of tools only, with commas between them: pdf, image, document, data, privacy, archive, media, code.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

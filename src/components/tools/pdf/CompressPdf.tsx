@@ -11,9 +11,9 @@ import { FileDropzone } from '@/components/shared/FileDropzone'
 import { ProgressPanel } from '@/components/shared/ProgressPanel'
 import { ResultStat } from '@/components/shared/ResultStat'
 import { ToolPanel } from '@/components/shared/ToolPanel'
-import { formatBytes, formatNumber, nextFrame, stripExtension } from '@/lib/utils'
+import { formatBytes, formatNumber, stripExtension } from '@/lib/utils'
+import { CANCELLED, PRESETS as SIZES, compressPdf, type CompressWish } from './compress'
 import {
-  copyBytes,
   humanPdfError,
   loadPdfLib,
   outputName,
@@ -24,24 +24,21 @@ import {
 import { countOf } from '@/lib/i18n/count'
 
 type Preset = 'strong' | 'recommended' | 'light' | 'custom'
-type Mode = 'raster' | 'lossless'
+type Mode = CompressWish['mode']
 
 const PRESETS: Record<Exclude<Preset, 'custom'>, { dpi: number; quality: number; label: string; blurb: string }> = {
   strong: {
-    dpi: 72,
-    quality: 0.5,
+    ...SIZES.strong,
     label: 'Strong: smallest file',
     blurb: 'For reading on screen. Small print can go soft.',
   },
   recommended: {
-    dpi: 110,
-    quality: 0.62,
+    ...SIZES.recommended,
     label: 'Recommended: balanced',
     blurb: 'For email and the web.',
   },
   light: {
-    dpi: 150,
-    quality: 0.8,
+    ...SIZES.light,
     label: 'Light: best quality',
     blurb: 'Close to print quality, with a smaller saving.',
   },
@@ -98,95 +95,6 @@ export default function CompressPdf() {
     }
   }, [])
 
-  const compressLossless = async (data: Uint8Array): Promise<Uint8Array> => {
-    const { PDFDocument } = await loadPdfLib()
-    const src = await PDFDocument.load(data, { updateMetadata: false })
-    // Copying into a fresh document drops orphaned objects and unused revisions.
-    const out = await PDFDocument.create()
-    const indices = src.getPageIndices()
-    const copied = await out.copyPages(src, indices)
-    for (let i = 0; i < copied.length; i++) {
-      out.addPage(copied[i])
-      if (i % 25 === 0) {
-        setProgress(Math.round((i / copied.length) * 90))
-        await nextFrame()
-      }
-    }
-    if (!stripMeta) {
-      const title = src.getTitle()
-      const author = src.getAuthor()
-      const subject = src.getSubject()
-      if (title) out.setTitle(title)
-      if (author) out.setAuthor(author)
-      if (subject) out.setSubject(subject)
-    }
-    out.setProducer('onthisdevice.com')
-    setProgress(95)
-    await nextFrame()
-    return out.save({ useObjectStreams: true, addDefaultPage: false })
-  }
-
-  const compressRaster = async (data: Uint8Array): Promise<Uint8Array> => {
-    const { pdfjs } = await import('./pdfjs-worker')
-    const { PDFDocument } = await loadPdfLib()
-    const doc = await pdfjs.getDocument({ data: copyBytes(data) }).promise
-    const out = await PDFDocument.create()
-    const scale = effectiveDpi / 72
-    const total = doc.numPages
-
-    for (let n = 1; n <= total; n++) {
-      if (cancelled.current) break
-      setProgressLabel(`Compressing page ${n} of ${total}…`)
-      const page = await doc.getPage(n)
-      const pointViewport = page.getViewport({ scale: 1 })
-      const viewport = page.getViewport({ scale })
-      const canvas = document.createElement('canvas')
-      canvas.width = Math.max(1, Math.round(viewport.width))
-      canvas.height = Math.max(1, Math.round(viewport.height))
-      const ctx = canvas.getContext('2d', { alpha: false })
-      if (!ctx) throw new Error('Your browser blocked canvas drawing, so the pages cannot be compressed.')
-      ctx.fillStyle = '#ffffff'
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
-      await page.render({ canvas, viewport }).promise
-      page.cleanup()
-
-      if (grayscale) {
-        const image = ctx.getImageData(0, 0, canvas.width, canvas.height)
-        const px = image.data
-        for (let i = 0; i < px.length; i += 4) {
-          const grey = (px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114) | 0
-          px[i] = grey
-          px[i + 1] = grey
-          px[i + 2] = grey
-        }
-        ctx.putImageData(image, 0, 0)
-      }
-
-      const jpeg = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, 'image/jpeg', effectiveQuality),
-      )
-      if (!jpeg) throw new Error('Your browser could not save this page as a JPEG.')
-      const embedded = await out.embedJpg(new Uint8Array(await jpeg.arrayBuffer()))
-      const newPage = out.addPage([pointViewport.width, pointViewport.height])
-      newPage.drawImage(embedded, {
-        x: 0,
-        y: 0,
-        width: pointViewport.width,
-        height: pointViewport.height,
-      })
-      canvas.width = 0
-      canvas.height = 0
-      setProgress(Math.round((n / total) * 96))
-      await nextFrame()
-    }
-
-    void doc.loadingTask.destroy()
-    if (cancelled.current) throw new Error('cancelled-by-user')
-    out.setProducer('onthisdevice.com')
-    out.setCreator('onthisdevice.com (Compress PDF)')
-    return out.save({ useObjectStreams: true })
-  }
-
   const run = async () => {
     if (!bytes || !file) return
     cancelled.current = false
@@ -196,32 +104,31 @@ export default function CompressPdf() {
     setProgress(0)
     setProgressLabel(mode === 'raster' ? 'Rendering pages…' : 'Making the PDF…')
     try {
-      let saved = mode === 'raster' ? await compressRaster(bytes) : await compressLossless(bytes)
-      let usedMode = mode
-      if (mode === 'raster' && saved.byteLength >= file.size) {
-        // Re-rendering a text PDF often makes it bigger; a clean-up may still help.
-        setProgressLabel('Trying the lossless clean-up…')
-        const lossless = await compressLossless(bytes)
-        if (lossless.byteLength < saved.byteLength) {
-          saved = lossless
-          usedMode = 'lossless'
-        }
-      }
-      // Never hand back a bigger file: keep the original when nothing helped.
-      const kept = saved.byteLength >= file.size
-      const blob = pdfBlob(kept ? bytes : saved)
+      const done = await compressPdf(
+        bytes,
+        { mode, dpi: effectiveDpi, quality: effectiveQuality, grayscale, stripMeta },
+        {
+          cancelled: () => cancelled.current,
+          onPage: (page, total) => {
+            if (mode === 'raster') setProgressLabel(`Compressing page ${page} of ${total}…`)
+            setProgress(Math.round((page / total) * 95))
+          },
+          onSecondTry: () => setProgressLabel('Trying the lossless clean-up…'),
+        },
+      )
+      const blob = pdfBlob(done.bytes)
       setResult({
         blob,
-        filename: kept ? file.name : outputName(file.name, '-compressed'),
+        filename: done.kept ? file.name : outputName(file.name, '-compressed'),
         before: file.size,
         after: blob.size,
         pages: pageCount,
-        mode: usedMode,
-        kept,
+        mode: done.mode,
+        kept: done.kept,
       })
       setProgress(100)
     } catch (err) {
-      if (err instanceof Error && err.message === 'cancelled-by-user') {
+      if (err instanceof Error && err.message === CANCELLED) {
         setError('Canceled. Your file was not changed.')
       } else {
         setError(humanPdfError(err, file.name))

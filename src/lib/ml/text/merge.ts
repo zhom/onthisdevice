@@ -62,9 +62,9 @@ export function trimSpan(text: string, s: Span): Span | null {
 }
 
 /**
- * Picks the best non-overlapping spans. A model address or an always-hide
- * match that partly overlaps a chosen span keeps its uncovered parts when they
- * still hold a word.
+ * Picks the best non-overlapping spans. A model address, an always-hide match
+ * and a rule match around an always-hide word keep the parts that no chosen span
+ * covers, when they still hold a word.
  */
 export function mergeSpans(text: string, spans: Span[]): Span[] {
   const ranked = spans
@@ -98,7 +98,8 @@ export function mergeSpans(text: string, spans: Span[]): Span[] {
     // An address from the model often runs past the street a rule found ("…, London");
     // keep the uncovered pieces. Other overlapping model spans are dropped: "Thanks Marco"
     // after a rule or a chat sender took "Marco" must not leave "Thanks".
-    if (!(s.source === 'model' && s.type === 'ADDRESS') && s.source !== 'list') continue
+    // An always-hide word inside an email address must not leave the rest of the address.
+    if (!(s.source === 'model' && s.type === 'ADDRESS') && s.source !== 'list' && !(s.source === 'rule' && hits.some((h) => h.source === 'list'))) continue
     let at = s.start
     const pieces: Span[] = []
     for (const h of hits) {

@@ -1,0 +1,114 @@
+name: Command line
+
+# Tests the npm package in cli/ on each system, on main and on branches with the name try/... On main, a version that npm does not have yet is published:
+# raise it in cli/package.json and cli/server.json and push. npm trusts this workflow file (trusted
+# publishing), so there is no token. When the file gets another name, change the trusted publisher of the
+# package on npmjs.com too.
+
+on:
+  push:
+    branches: [main, try/**]
+    paths: [cli/**, src/lib/**, src/components/tools/**, package.json, package-lock.json, .github/workflows/cli.yml]
+  pull_request:
+    branches: [main]
+    paths: [cli/**, src/lib/**, src/components/tools/**, package.json, package-lock.json, .github/workflows/cli.yml]
+  workflow_dispatch:
+
+concurrency:
+  # A newer push cancels no run on main.
+  group: cli-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Node ${{ matrix.node }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22.12.0 }
+          - { os: ubuntu-latest, node: 24 }
+          - { os: windows-latest, node: 24 }
+          - { os: macos-latest, node: 24 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build:cli
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm run test:cli
+
+  publish:
+    name: Publish
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - id: version
+        name: Compare with npm and the MCP Registry
+        working-directory: cli
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          name=$(node -p 'encodeURIComponent(require("./package.json").mcpName)')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # Any other answer than 200 and 404 stops the job, so a registry that is down is not taken for a missing version.
+          for place in "npm https://registry.npmjs.org/onthisdevice/$version" "mcp https://registry.modelcontextprotocol.io/v0.1/servers/$name/versions/$version"; do
+            read -r id url <<< "$place"
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "$url")
+            echo "$id: $code"
+            case $code in
+              200) ;;
+              404) echo "$id=missing" >> "$GITHUB_OUTPUT" ;;
+              *) exit 1 ;;
+            esac
+          done
+      - if: steps.version.outputs.npm
+        run: npm ci && npm run build:cli
+      - if: steps.version.outputs.npm
+        working-directory: cli
+        run: npm publish --provenance --access public
+      # The registry reads the package on npm, which shows a new version after some minutes.
+      - if: steps.version.outputs.mcp
+        name: Publish to the MCP Registry
+        working-directory: cli
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          PUBLISHER: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.64/mcp-publisher_linux_amd64.tar.gz
+          SHA256: 2633fc107d89f2b8ea819bf19772c8a07798680e41bd1b0813a82240d4ee9a65
+        run: |
+          for _ in $(seq 20); do
+            curl -sf -o /dev/null "https://registry.npmjs.org/onthisdevice/$VERSION" && break
+            sleep 30
+          done
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/publisher.tar.gz" "$PUBLISHER"
+          echo "$SHA256  $RUNNER_TEMP/publisher.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

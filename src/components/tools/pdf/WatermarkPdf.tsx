@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { PDFImage } from 'pdf-lib'
 import { ChevronLeft, ChevronRight, Droplets, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -15,23 +14,20 @@ import { FileDropzone } from '@/components/shared/FileDropzone'
 import { ProgressPanel } from '@/components/shared/ProgressPanel'
 import { ResultStat } from '@/components/shared/ResultStat'
 import { ToolPanel } from '@/components/shared/ToolPanel'
-import { clamp, formatBytes, formatNumber, nextFrame } from '@/lib/utils'
+import { clamp, formatBytes, formatNumber } from '@/lib/utils'
 import {
   allPages,
-  displaySize,
   findUnsupportedCharacter,
-  hexToRgb01,
   humanPdfError,
-  loadPdfLib,
-  mapDisplayToPage,
   outputName,
   parsePageRanges,
   pdfBlob,
   readFileBytes,
 } from './pdf-shared'
+import type { FontId } from './standard-font'
 import { useSinglePagePreview } from './useSinglePagePreview'
+import { CAP_RATIO, addWatermark } from './watermark'
 import {
-  originFromCenter,
   watermarkPlacements,
   type WatermarkPosition,
 } from './watermark-layout'
@@ -52,13 +48,11 @@ const POSITIONS: { id: WatermarkPosition; label: string }[] = [
   { id: 'bottom-right', label: 'Bottom right' },
 ]
 
-const FONTS = [
+const FONTS: { id: FontId; label: string; css: string }[] = [
   { id: 'Helvetica', label: 'Helvetica', css: 'Helvetica, Arial, sans-serif' },
   { id: 'Times', label: 'Times', css: '"Times New Roman", Times, serif' },
   { id: 'Courier', label: 'Courier', css: '"Courier New", Courier, monospace' },
-] as const
-
-type FontId = (typeof FONTS)[number]['id']
+]
 
 interface ImageAsset {
   file: File
@@ -67,9 +61,6 @@ interface ImageAsset {
   height: number
   type: 'png' | 'jpg'
 }
-
-/** Rough cap-height of a standard PDF font, good enough for centring. */
-const CAP_RATIO = 0.72
 
 export default function WatermarkPdf() {
   const [file, setFile] = useState<File | null>(null)
@@ -294,102 +285,24 @@ export default function WatermarkPdf() {
 
     try {
       const bytes = await readFileBytes(file)
-      const { PDFDocument, StandardFonts, degrees, rgb } = await loadPdfLib()
-      const src = await PDFDocument.load(bytes, { updateMetadata: false })
-      const srcPages = src.getPages()
-      const behind = layer === 'behind'
-      const target = behind ? await PDFDocument.create() : src
-
-      const fontName =
-        fontId === 'Times'
-          ? bold
-            ? StandardFonts.TimesRomanBold
-            : StandardFonts.TimesRoman
-          : fontId === 'Courier'
-            ? bold
-              ? StandardFonts.CourierBold
-              : StandardFonts.Courier
-            : bold
-              ? StandardFonts.HelveticaBold
-              : StandardFonts.Helvetica
-
-      const font = mode === 'text' ? await target.embedFont(fontName) : null
-      let embeddedImage: PDFImage | null = null
-      if (mode === 'image' && image) {
-        const imgBytes = await readFileBytes(image.file)
-        embeddedImage =
-          image.type === 'png' ? await target.embedPng(imgBytes) : await target.embedJpg(imgBytes)
-      }
-
-      const embeddedPages = behind ? await target.embedPages(srcPages) : []
-      const { r, g, b } = hexToRgb01(color)
-      const wanted = new Set(targetPages.pages)
-
-      for (let i = 0; i < srcPages.length; i++) {
-        const sourcePage = srcPages[i]
-        const { width: W, height: H } = sourcePage.getSize()
-        const rotation = sourcePage.getRotation().angle
-        const page = behind ? target.addPage([W, H]) : sourcePage
-        if (behind) page.setRotation(sourcePage.getRotation())
-
-        if (wanted.has(i + 1)) {
-          const disp = displaySize(W, H, rotation)
-          const itemW =
-            mode === 'text' && font ? font.widthOfTextAtSize(text, size) : itemSize.w
-          const itemH = mode === 'text' ? size * CAP_RATIO : itemSize.h
-
-          const placements = watermarkPlacements({
-            pageW: disp.w,
-            pageH: disp.h,
-            itemW,
-            itemH,
-            angleDeg: angle,
-            position,
-            margin,
-            tile,
-            gap,
-          })
-
-          for (const placement of placements) {
-            const origin = originFromCenter(placement.cx, placement.cy, itemW, itemH, angle)
-            const { x, y } = mapDisplayToPage(origin.x, origin.y, W, H, rotation)
-            const rotate = degrees(rotation + angle)
-            if (mode === 'text' && font) {
-              page.drawText(text, {
-                x,
-                y,
-                size,
-                font,
-                color: rgb(r, g, b),
-                opacity: clamp(opacity / 100, 0, 1),
-                rotate,
-              })
-            } else if (embeddedImage) {
-              page.drawImage(embeddedImage, {
-                x,
-                y,
-                width: itemW,
-                height: itemH,
-                opacity: clamp(opacity / 100, 0, 1),
-                rotate,
-              })
-            }
-          }
-        }
-
-        if (behind) {
-          const embedded = embeddedPages[i]
-          if (embedded) page.drawPage(embedded, { x: 0, y: 0, width: W, height: H })
-        }
-
-        if (i % 10 === 0) {
-          setProgress(Math.round((i / srcPages.length) * 90))
-          await nextFrame()
-        }
-      }
-
-      target.setProducer('onthisdevice.com')
-      const saved = await target.save({ useObjectStreams: true })
+      const saved = await addWatermark(
+        bytes,
+        {
+          mark:
+            mode === 'image' && image
+              ? { type: 'image', bytes: await readFileBytes(image.file), format: image.type, width: itemSize.w, height: itemSize.h }
+              : { type: 'text', text, font: fontId, bold, size, color },
+          pages: new Set(targetPages.pages),
+          opacity: opacity / 100,
+          angle,
+          position,
+          margin,
+          tile,
+          gap,
+          behind: layer === 'behind',
+        },
+        (fraction) => setProgress(Math.round(fraction * 90)),
+      )
       setResult({
         blob: pdfBlob(saved),
         filename: outputName(file.name, '-watermarked'),
