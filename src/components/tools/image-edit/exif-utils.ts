@@ -289,7 +289,7 @@ const PARSE_OPTIONS = {
 } as const
 
 /** Read every metadata block `exifr` understands and group it for display. */
-export async function readMetadata(file: File): Promise<MetaReport> {
+export async function readMetadata(file: Blob | ArrayBuffer): Promise<MetaReport> {
   const exifr = (await import('exifr')).default
   let raw: Record<string, unknown> = {}
   try {

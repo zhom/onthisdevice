@@ -266,7 +266,8 @@ export const imageTools = [
     takes: 'each',
     options: {},
     async run([file]) {
-      const { raw, count, gps } = await readMetadata(file)
+      // The library reads a Blob with the FileReader of a browser, so it gets the bytes here.
+      const { raw, count, gps } = await readMetadata(await file.arrayBuffer())
       return {
         text: { name: `${stem(file.name)}-metadata.json`, value: metadataToJson(raw) },
         summary: count === 0 ? `${file.name} has no metadata.` : `${file.name} has ${plural(count, 'field')}${gps ? `, with the place ${gps.lat.toFixed(5)}, ${gps.lon.toFixed(5)}` : ''}.`,
