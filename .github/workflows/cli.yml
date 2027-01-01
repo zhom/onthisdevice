@@ -8,10 +8,10 @@ name: Command line
 on:
   push:
     branches: [main, try/**]
-    paths: [cli/**, src/lib/**, src/components/tools/**, package-lock.json, .github/workflows/cli.yml]
+    paths: [cli/**, src/lib/**, src/components/tools/**, package.json, package-lock.json, .github/workflows/cli.yml]
   pull_request:
     branches: [main]
-    paths: [cli/**, src/lib/**, src/components/tools/**, package-lock.json, .github/workflows/cli.yml]
+    paths: [cli/**, src/lib/**, src/components/tools/**, package.json, package-lock.json, .github/workflows/cli.yml]
   workflow_dispatch:
 
 concurrency:
