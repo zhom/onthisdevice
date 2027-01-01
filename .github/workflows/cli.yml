@@ -1,13 +1,13 @@
 name: Command line
 
-# Tests the npm package in cli/ on each system. On main, a version that npm does not have yet is published:
+# Tests the npm package in cli/ on each system, on main and on branches with the name try/... On main, a version that npm does not have yet is published:
 # raise it in cli/package.json and cli/server.json and push. npm trusts this workflow file (trusted
 # publishing), so there is no token. When the file gets another name, change the trusted publisher of the
 # package on npmjs.com too.
 
 on:
   push:
-    branches: [main]
+    branches: [main, try/**]
     paths: [cli/**, src/lib/**, src/components/tools/**, package-lock.json, .github/workflows/cli.yml]
   pull_request:
     branches: [main]
