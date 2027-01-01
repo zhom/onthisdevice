@@ -3,7 +3,7 @@
   "name": "io.github.zhom/onthisdevice",
   "title": "onthisdevice",
   "description": "PDF, image, document, data, audio and video tools that run on your computer. No upload.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://onthisdevice.com/integrations/cli",
   "repository": {
     "url": "https://github.com/zhom/onthisdevice",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "onthisdevice",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "npx",
       "transport": { "type": "stdio" },
       "packageArguments": [

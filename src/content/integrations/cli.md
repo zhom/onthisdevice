@@ -9,14 +9,14 @@ faqs:
   - q: "Does the program send my files anywhere?"
     a: "No. It has no code that uploads, and its tests run with the network off. With an assistant, a text that a tool returns goes to the model of that assistant. Ask for an output file to avoid that."
   - q: "Can the assistant overwrite my files?"
-    a: "A file that exists is replaced only when the assistant asks for it with the overwrite option. Start the server with --allow and a folder, and it cannot read or write outside that folder."
+    a: "A file that exists is replaced only when the assistant asks for it with the overwrite option. You can also start the server for one folder only, and it cannot read or write outside that folder."
   - q: "Are all tools of the site in it?"
     a: "No. Text recognition, background removal, transcription and the other AI tools run in the browser only, and so do the calculators."
 ---
 
 ## Start
 
-You need [Node](https://nodejs.org) 22.12 or later. There is nothing else to install:
+You need [Node](https://nodejs.org) 22.12 or later, and `ffmpeg` for audio and video. Then run a command:
 
 ```sh
 npx onthisdevice merge-pdf a.pdf b.pdf -o all.pdf
@@ -63,7 +63,8 @@ The groups are `pdf`, `image`, `document`, `data`, `privacy`, `archive`, `media`
 
 ## What is different from the site
 
-- The audio and video tools use the `ffmpeg` program of your computer, so you have to install it. It is faster than the one in the browser.
-- [Redact Text](/redact-text) and [Redact PDF](/redact-pdf) find personal data by patterns only. The site also has a language model that finds names in running text. In the program, add names with `--hide`.
+The audio and video tools use the `ffmpeg` program of your computer. The site brings its own.
+
+[Text Redactor](/redact-text) and [Redact PDF](/redact-pdf) find personal data by patterns only. The site also has a language model that finds names in running text. In the program, add names with `--hide`.
 
 The [source code](https://github.com/zhom/onthisdevice/tree/main/cli) is under the MIT license.

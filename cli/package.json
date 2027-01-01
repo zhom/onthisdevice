@@ -1,6 +1,6 @@
 {
   "name": "onthisdevice",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "File tools and an MCP server for PDFs, images, documents, tables, audio and video that run on your own computer. No upload.",
   "license": "MIT",
   "homepage": "https://onthisdevice.com/integrations/cli",
