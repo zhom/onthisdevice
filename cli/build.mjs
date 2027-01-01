@@ -93,12 +93,13 @@ for (const input of [...Object.keys(result.metafile.inputs).map((f) => f.replace
   const match = /^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//.exec(path.resolve(ROOT, input))
   if (!match || packages.has(match[1])) continue
   const info = JSON.parse(fs.readFileSync(path.join(match[1], 'package.json'), 'utf8'))
-  const texts = fs.readdirSync(match[1]).filter((f) => /^(licen[cs]e|copying|notice)/i.test(f)).sort()
-  const body = texts.map((f) => fs.readFileSync(path.join(match[1], f), 'utf8').trim()).join('\n\n')
+  // A codec can have a license of its own, in the folder of its source.
+  const texts = fs.readdirSync(match[1], { recursive: true }).filter((f) => !f.includes('node_modules') && /^(licen[cs]e|copying|notice)/i.test(path.basename(f)) && !/\.(js|ts|mjs)$/.test(f)).sort()
+  const body = [...new Set(texts.map((f) => fs.readFileSync(path.join(match[1], f), 'utf8').trim()))].join('\n\n')
   packages.set(match[1], { name: info.name, version: info.version, license: info.license ?? 'see the text', source: info.repository?.url ?? info.repository ?? info.homepage ?? '', body })
 }
 const notices = [...packages.values()]
   .sort((a, b) => a.name.localeCompare(b.name))
   .map((p) => `${p.name} ${p.version}\nLicense: ${p.license}\nSource: ${p.source}\n\n${p.body}`.trimEnd())
-fs.writeFileSync(path.join(DIST, 'THIRD-PARTY-LICENSES.txt'), `This package contains code of these projects.\n\n${notices.join(`\n\n${'-'.repeat(72)}\n\n`)}\n`)
+fs.writeFileSync(path.join(DIST, 'THIRD-PARTY-LICENSES.txt'), `This package contains code of these projects. libheif is in a file of its own, libheif-bundle.mjs, so you can replace it with another build.\n\n${notices.join(`\n\n${'-'.repeat(72)}\n\n`)}\n`)
 fs.copyFileSync(path.join(ROOT, 'LICENSE'), path.join(CLI, 'LICENSE'))
