@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /** The command line. Paths and texts go to standard output, everything else to standard error. */
 import fs from 'node:fs'
 import { parseArgs, type ParseArgsConfig } from 'node:util'

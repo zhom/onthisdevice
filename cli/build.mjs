@@ -59,7 +59,7 @@ const siteModules = {
 }
 
 const result = await build({
-  entryPoints: { onthisdevice: path.join(CLI, 'src/main.ts') },
+  entryPoints: { onthisdevice: path.join(CLI, 'src/bin.ts') },
   outdir: DIST,
   bundle: true,
   splitting: true,

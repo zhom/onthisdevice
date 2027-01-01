@@ -64,6 +64,8 @@ class OffscreenCanvas {
 }
 
 const document = {
+  /** A page of the site has its translations in an element. Without one, the texts are English. */
+  getElementById: () => null,
   createElement(tag: string) {
     if (tag === 'canvas') return createCanvas(300, 150)
     throw new Error(`There is no page here, so <${tag}> cannot be made.`)
