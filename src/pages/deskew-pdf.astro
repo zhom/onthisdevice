@@ -1,0 +1,27 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import DeskewPdf from '@/components/tools/files/pdf/DeskewPdf.tsx'
+---
+
+<ToolLayout slug="deskew-pdf">
+  <DeskewPdf client:load />
+  <Fragment slot="explainer">
+    <h2>How to straighten a scan</h2>
+    <ol>
+      <li>Drop the scanned PDF. Every page is measured.</li>
+      <li>Go through the pages that lean. The gray lines show if the text is level.</li>
+      <li>Move the slider where the angle is not right, then press Straighten the pages.</li>
+    </ol>
+    <h2>How the angle is found</h2>
+    <p>
+      The tool looks at the lower edges of the letters and tries angles from -15 to 15 degrees. At the right angle, the letters of a line stand in one row, and the rows between them are empty.
+      The result is exact to about a tenth of a degree. On an A4 page, that is a third of a millimeter from one side to the other.
+    </p>
+    <h2>What stays the same</h2>
+    <ul>
+      <li>The scanned picture is not saved again, so it loses nothing.</li>
+      <li>An existing text layer turns together with the scan, and search still finds the right place.</li>
+      <li>Pages that are straight are not touched.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

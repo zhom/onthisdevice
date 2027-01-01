@@ -1,0 +1,29 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import HtmlToPdf from '@/components/tools/files/pdf/HtmlToPdf.tsx'
+---
+
+<ToolLayout slug="html-to-pdf">
+  <HtmlToPdf client:load />
+  <Fragment slot="explainer">
+    <h2>How to save a web page as a PDF</h2>
+    <ol>
+      <li>Open the page in Chrome or Edge and press Ctrl+S (Command+S on a Mac).</li>
+      <li>Choose “Webpage, Single File”. The browser writes one .mhtml file with the text, the styles and the pictures.</li>
+      <li>Drop that file here and download the PDF.</li>
+    </ol>
+    <p>Firefox saves an HTML file and a folder. Put both into a ZIP, or select the files in the folder together with the HTML file.</p>
+    <h2>What the converter supports</h2>
+    <ul>
+      <li>Your browser does the layout, so columns, flexbox, grid and tables have their places. Colors, borders, round corners, gradients and background pictures are drawn.</li>
+      <li>Text stays text. You can search, select and copy it, and links work.</li>
+      <li>Lines and pictures are not cut at the end of a page. <code>break-before</code>, <code>break-after</code> and <code>break-inside: avoid</code> are followed.</li>
+      <li>Shadows, filters, video and content that scripts load are not in the PDF.</li>
+    </ul>
+    <h2>Invoices and reports from HTML code</h2>
+    <p>
+      Paste the code of a template on the second tab. Give styles in a <code>&lt;style&gt;</code> block and pictures as <code>data:</code> addresses.
+      The code has no page margin of its own, so set one below.
+    </p>
+  </Fragment>
+</ToolLayout>

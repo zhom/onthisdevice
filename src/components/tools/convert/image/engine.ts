@@ -9,7 +9,10 @@
  */
 import heifUrl from 'libheif-js/libheif-wasm/libheif-bundle.mjs?url'
 import { decodeBytes, encodePixels, flattenOnto, hasTransparency, ImageError, sniffBytes } from '@/components/tools/image-convert/_engine'
+import { countOf } from '@/lib/i18n/count'
 import type { OutFormat } from '@/lib/convert/image/formats'
+import { encodeApng } from '@/lib/convert/image/apng'
+import { gifFrames, gifInfo } from '@/lib/convert/image/gif'
 import { encodeBmp, encodeIco, encodeTiff, muxAnimatedWebp } from '@/lib/convert/image/codecs'
 
 export interface ImageOptions {
@@ -27,7 +30,7 @@ export interface ImageOptions {
   /** SVG tracing. */
   traceColors: number
   traceDetail: 'low' | 'medium' | 'high'
-  /** Keep GIF and WebP animation when the target can hold it. */
+  /** Keep GIF and WebP animation when the target can hold it. For a PDF: one page for each frame. */
   keepAnimation: boolean
   /** JPEG in, JPG out: copy the bytes and only change the name. */
   passThroughJpeg: boolean
@@ -67,6 +70,7 @@ const MIME: Record<OutFormat, string> = {
   webp: 'image/webp',
   avif: 'image/avif',
   gif: 'image/gif',
+  apng: 'image/png',
   bmp: 'image/bmp',
   tiff: 'image/tiff',
   ico: 'image/x-icon',
@@ -172,6 +176,11 @@ async function decode(source: ImageSource, opts: ImageOptions): Promise<{ frames
   const isoBox = String.fromCharCode(...head) === 'ftyp'
   if (sniffed === 'heic' || (sniffed === 'unknown' && isoBox)) return { frames: await decodeHeif(source.bytes), animated: false, pages: true }
   if (sniffed === 'tiff') return { frames: await decodeTiff(source.bytes), animated: false, pages: true }
+  if (sniffed === 'gif' && opts.keepAnimation && opts.target === 'pdf') {
+    const gif = new Uint8Array(source.bytes)
+    const { width, height, frames } = gifInfo(gif)
+    if (frames > 1) return { frames: Array.from(gifFrames(gif), (f) => ({ image: newImageData(width, height, f.data), durationMs: 0 })), animated: false, pages: true }
+  }
   if ((sniffed === 'gif' || sniffed === 'webp') && opts.keepAnimation && (opts.target === 'gif' || opts.target === 'webp')) {
     const frames = await decodeAnimation(source.bytes, sniffed === 'gif' ? 'image/gif' : 'image/webp')
     if (frames) return { frames, animated: true, pages: false }
@@ -316,10 +325,34 @@ async function encodePdf(frames: Frame[], opts: ImageOptions): Promise<Uint8Arra
  * Job
  * ------------------------------------------------------------------ */
 
+function gifToApng(source: ImageSource, opts: ImageOptions): ImageResult {
+  if (source.kind !== 'bytes' || sniffBytes(source.bytes) !== 'gif') throw new ImageError('This file is not a GIF.')
+  const gif = new Uint8Array(source.bytes)
+  const { width, height, frames, plays } = gifInfo(gif)
+  if (frames === 0 || width === 0 || height === 0) throw new ImageError('This GIF has no picture that can be read. It may be damaged.')
+  const fill = opts.background
+  const bytes = encodeApng({
+    width,
+    height,
+    plays,
+    *frames() {
+      for (const f of gifFrames(gif)) yield fill ? { ...f, data: flattened(newImageData(width, height, f.data), fill).data } : f
+    },
+  })
+  return {
+    outputs: [{ bytes: toBuffer(bytes), mime: MIME.apng, ext: 'png', width, height }],
+    frames,
+    animated: frames > 1,
+    note: frames > 1 ? `${countOf(frames, 'frame', 'frames')} in the animation.` : 'This GIF has one frame, so the PNG is a still image.',
+  }
+}
+
 export async function runImageJob(source: ImageSource, opts: ImageOptions): Promise<ImageResult> {
   if (opts.passThroughJpeg && opts.target === 'jpg' && source.kind === 'bytes' && sniffBytes(source.bytes) === 'jpeg') {
     return { outputs: [{ bytes: source.bytes, mime: 'image/jpeg', ext: 'jpg', width: 0, height: 0 }], frames: 1, animated: false, note: 'Renamed without re-encoding.' }
   }
+
+  if (opts.target === 'apng') return gifToApng(source, opts)
 
   const { frames, animated, pages } = await decode(source, opts)
   const first = frames[0]

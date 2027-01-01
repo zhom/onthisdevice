@@ -1,0 +1,28 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import EpubToPdf from '@/components/tools/files/pdf/EpubToPdf.tsx'
+---
+
+<ToolLayout slug="epub-to-pdf">
+  <EpubToPdf client:load />
+  <Fragment slot="explainer">
+    <h2>How to turn an e-book into a PDF</h2>
+    <ol>
+      <li>Drop the .epub file. The PDF is made at once, in A5 size.</li>
+      <li>Look through the pages. Change the page size, the text size or the font, and convert again.</li>
+      <li>Download the PDF. The table of contents of the book is in its bookmarks.</li>
+    </ol>
+    <h2>What stays and what changes</h2>
+    <ul>
+      <li>Chapters, headings, pictures, tables, lists and footnote links stay. Each chapter starts on a new page.</li>
+      <li>The browser lays out the text, so Arabic and Hebrew run from right to left, and Chinese or Hindi characters are the ones that your device shows.</li>
+      <li>Japanese and Chinese books with vertical lines get horizontal ones.</li>
+      <li>Sound, video and scripts in a book are left out.</li>
+    </ul>
+    <h2>Text size on paper</h2>
+    <p>
+      Printed novels mostly use 10 to 11 points on a page of about A5 size. For A4, take 12 points and a margin of 25 mm,
+      or the lines get too long to read with ease. To print the book as a real booklet, make an A5 PDF here and give it to <a href="/pdf-booklet">PDF Booklet</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

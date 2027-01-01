@@ -79,6 +79,20 @@ Licence:       ZXing-C++ is Apache-2.0, full text in /licenses/zxing-cpp-Apache-
                site serves the package's build unchanged.
 
 
+Liberation Sans and the PDFium fonts (PDF/A)
+--------------------------------------------
+
+Files served:  LiberationSans-*.ttf and Foxit*.pfb, separate files under /_astro/ that only the
+               PDF to PDF/A tool loads. The tool puts a font into a PDF that names it but does
+               not contain it.
+Source package: pdfjs-dist 6.5 (https://github.com/mozilla/pdf.js), folder standard_fonts
+Licence:       Liberation Sans is under GPL-2.0 with the exception that a document with the embedded
+               font does not come under the GPL. Full texts in /licenses/liberation-fonts.txt and
+               /licenses/gpl-2.0.txt. Source: https://github.com/liberationfonts. The Foxit fonts
+               of PDFium are under a BSD licence, full text in /licenses/pdfium-fonts-BSD.txt. The
+               files are served unchanged.
+
+
 3. Data tables embedded in the site
 -----------------------------------
 

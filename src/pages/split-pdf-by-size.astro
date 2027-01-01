@@ -1,0 +1,26 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import SplitPdfBySize from '@/components/tools/files/pdf/SplitPdfBySize.tsx'
+---
+
+<ToolLayout slug="split-pdf-by-size">
+  <SplitPdfBySize client:load />
+  <Fragment slot="explainer">
+    <h2>How to split a PDF for an upload limit</h2>
+    <ol>
+      <li>Drop the PDF.</li>
+      <li>Enter the limit of the mail service or the form.</li>
+      <li>Press Split and download all parts as a ZIP, or one by one.</li>
+    </ol>
+    <h2>How the parts are made</h2>
+    <p>
+      The tool adds pages to a part until the next one would go over the limit. It then writes the part and measures the real file, so no part is larger than the limit.
+      1 MB counts as 1,000,000 bytes. Parts of 10 MB also fit where a service counts 1 MB as 1,048,576 bytes.
+    </p>
+    <h2>Split or compress?</h2>
+    <p>
+      A scan often gets to a fifth of its size with <a href="/compress-pdf-to-size">Compress PDF to a Size</a>, and the reader gets one file.
+      Split when the quality has to stay, or when a form has a field for each part. For cuts at fixed pages, use <a href="/split-pdf">Split PDF</a>.
+    </p>
+  </Fragment>
+</ToolLayout>

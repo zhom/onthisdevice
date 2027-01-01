@@ -1,0 +1,35 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import PdfBooklet from '@/components/tools/files/pdf/PdfBooklet.tsx'
+---
+
+<ToolLayout slug="pdf-booklet">
+  <PdfBooklet client:load />
+  <Fragment slot="explainer">
+    <h2>How to print and fold a booklet</h2>
+    <ol>
+      <li>Drop the PDF and choose the paper that is in your printer. A4 paper gives an A5 booklet, US Letter gives 5.5 × 8.5 inches.</li>
+      <li>Download the file and print sheet 1 as a test. The front has the last and the first page, the back has the second page and the one before the last.</li>
+      <li>Print the rest, fold the stack in the middle and staple it at the fold.</li>
+    </ol>
+    <h2>The order of the pages</h2>
+    <p>With 8 pages, two sheets are folded into each other:</p>
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th scope="col">Sheet</th><th scope="col">Front</th><th scope="col">Back</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>8 and 1</td><td>2 and 7</td></tr>
+          <tr><td>2</td><td>6 and 3</td><td>4 and 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Before you print many copies</h2>
+    <ul>
+      <li>Text of 11 points on an A4 page is 7.8 points in the booklet. Below 7 points, people stop reading.</li>
+      <li>In a thick stack, the inner sheets stick out after folding. Cut the edge, and leave 7 mm or more as the outer margin.</li>
+      <li>Office staplers do not reach the fold. Open the stapler and use cardboard below, or sew three holes with thread.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

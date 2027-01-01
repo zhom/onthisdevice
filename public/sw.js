@@ -18,7 +18,7 @@ const PAGES = `otd-pages-${VERSION}`
 const ASSETS = `otd-assets-${VERSION}`
 const KEEP = new Set([PAGES, ASSETS])
 /** The built files that a script names: imports, workers, WebAssembly, fonts. */
-const CODE = /["'`(](?:\.\/|\/?_astro\/)([\w.@~-]+[.-][\w-]{8}\.(?:js|mjs|wasm|css|ttf))["'`)]/g
+const CODE = /["'`(](?:\.\/|\/?_astro\/)([\w.@~-]+[.-][\w-]{8}\.(?:js|mjs|wasm|css|ttf|pfb))["'`)]/g
 /**
  * Engines above 1.5 MB that many pages can reach and few visitors need. They are cached when a
  * tool uses them. scripts/postbuild.mjs fails when a larger file is not in this list.

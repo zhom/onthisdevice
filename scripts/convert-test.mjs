@@ -207,7 +207,7 @@ for (const t of tools) {
   const f = t.faqs?.length ?? 0
   if (f < 3 || f > 5) bad.push(`${t.slug} ${f} FAQs`)
   if (/—|!/.test(t.description + JSON.stringify(t.faqs))) bad.push(`${t.slug} punctuation`)
-  if (t.updated !== '2026-11-07') bad.push(`${t.slug} updated`)
+  if (!['2026-11-07', '2027-01-01'].includes(t.updated)) bad.push(`${t.slug} updated`)
 }
 check(`${tools.length} registry entries follow the text rules`, bad.length === 0, bad.slice(0, 5).join('; '))
 

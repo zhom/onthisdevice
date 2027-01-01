@@ -150,6 +150,10 @@ const OVERRIDES = {
   'remove-silence-from-audio': ['pause.wav'],
   'csv-viewer': ['sample.csv'],
   'merge-csv-files': ['sample.csv', 'sample.tsv'],
+  'repair-pdf': ['cut.pdf'],
+  'deskew-pdf': ['leaning.pdf'],
+  'gif-to-apng': ['animated.gif'],
+  'gif-to-pdf': ['animated.gif'],
 }
 const OVERRIDE_RULES = [
   [/^xml-(?!unescape)/, 'sample.xml'],

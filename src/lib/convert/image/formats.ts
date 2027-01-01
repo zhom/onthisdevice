@@ -1,7 +1,7 @@
 /** Image formats and the format pair pages built from them. */
 
 export type InFormat = 'jpg' | 'jfif' | 'png' | 'webp' | 'avif' | 'gif' | 'bmp' | 'tiff' | 'heic' | 'heif' | 'ico' | 'svg'
-export type OutFormat = 'jpg' | 'png' | 'webp' | 'avif' | 'gif' | 'bmp' | 'tiff' | 'ico' | 'svg' | 'pdf'
+export type OutFormat = 'jpg' | 'png' | 'webp' | 'avif' | 'gif' | 'apng' | 'bmp' | 'tiff' | 'ico' | 'svg' | 'pdf'
 
 export interface FormatInfo {
   label: string
@@ -103,6 +103,20 @@ export const FORMATS: Record<InFormat | OutFormat, FormatInfo> = {
     about: 'GIF dates from 1987. It stores up to 256 colors per frame and supports simple animation, which keeps it alive for short loops and reactions.',
     bestFor: 'Short animations, simple graphics with few colors, and places that accept nothing newer.',
     limits: 'Photos lose color and show banding, and animated GIFs are much larger than the same clip as video or WebP.',
+  },
+  apng: {
+    label: 'APNG',
+    name: 'Animated Portable Network Graphics',
+    ext: ['png', 'apng'],
+    mime: 'image/apng',
+    compression: 'Lossless (Deflate)',
+    transparency: 'Yes, 256 levels',
+    animation: 'Yes',
+    colour: '8 or 16 bits per channel',
+    support: 'All current browsers; other programs show the first frame',
+    about: 'APNG is a PNG file with more frames in it. A program that does not know the animation shows the first frame as a normal PNG.',
+    bestFor: 'Stickers, emoji and short loops with soft edges or more than 256 colors.',
+    limits: 'Video clips are much larger than as MP4 or WebP, and some chat apps and upload forms remove the animation.',
   },
   bmp: {
     label: 'BMP',
@@ -226,6 +240,7 @@ export const IMAGE_PAIRS: ImagePairSpec[] = [
   pair('heic-to-png', 'heic', 'png', ['heic to png converter', 'convert heic to png'], 'PNG keeps every decoded pixel, but a photo as PNG is often 5 to 10 times larger than the HEIC.'),
   pair('heic-to-webp', 'heic', 'webp', ['convert heic to webp'], 'WebP keeps most of the size advantage of HEIC and opens in every current browser.'),
   pair('heic-to-pdf', 'heic', 'pdf', ['heic to pdf converter', 'iphone photo to pdf'], 'Each photo becomes one page of a single PDF, in the order you add them.'),
+  pair('heic-to-avif', 'heic', 'avif', ['heic to avif converter', 'convert heic to avif', 'iphone photo to avif'], 'AVIF is about as small as HEIC and opens in every current browser.'),
   pair('heif-to-jpg', 'heif', 'jpg', ['heif to jpeg', 'hif to jpg', 'convert heif'], 'Camera .hif and .heif files decode the same way as HEIC phone photos.'),
   pair('heif-to-png', 'heif', 'png', ['hif to png', 'convert heif to png'], 'PNG keeps every decoded pixel of the HEIF image without new compression.'),
   pair('tiff-to-jpg', 'tiff', 'jpg', ['tif to jpg', 'tiff to jpeg', 'convert tiff'], 'Each page of a multi-page TIFF becomes its own JPG. Scans shrink to a fraction of their size.'),
@@ -237,10 +252,13 @@ export const IMAGE_PAIRS: ImagePairSpec[] = [
   pair('bmp-to-png', 'bmp', 'png', ['bitmap to png', 'convert bmp'], 'PNG is lossless like BMP but usually several times smaller.'),
   pair('bmp-to-jpg', 'bmp', 'jpg', ['bmp to jpeg', 'bitmap to jpg'], 'A BMP photo shrinks by 90% or more as a JPG.'),
   pair('png-to-bmp', 'png', 'bmp', ['png to bitmap'], 'The BMP stores raw pixels: 24-bit for opaque images, 32-bit when the PNG has transparency.'),
+  pair('bmp-to-pdf', 'bmp', 'pdf', ['bitmap to pdf', 'convert bmp to pdf', 'bmp to pdf converter'], 'Each picture becomes one page of a single PDF, in the order you add them.'),
   pair('jpg-to-bmp', 'jpg', 'bmp', ['jpeg to bmp', 'jpg to bitmap'], 'The BMP holds the decoded pixels without compression, so expect a much larger file.'),
   pair('gif-to-png', 'gif', 'png', ['convert gif to png', 'gif frame to png'], 'The first frame of an animated GIF becomes a PNG with the same colors and transparency.'),
   pair('gif-to-jpg', 'gif', 'jpg', ['gif to jpeg', 'convert gif to jpg'], 'The first frame becomes a JPG. Transparent pixels get a solid background color.'),
   pair('gif-to-webp', 'gif', 'webp', ['animated gif to webp', 'convert gif to webp'], 'Animated GIFs stay animated, and the WebP is usually much smaller.'),
+  pair('gif-to-apng', 'gif', 'apng', ['animated gif to apng', 'gif to animated png', 'convert gif to apng', 'apng converter'], 'Every frame, its time and the number of loops stay the same.'),
+  pair('gif-to-pdf', 'gif', 'pdf', ['convert gif to pdf', 'animated gif to pdf', 'gif frames to pdf'], 'Each GIF becomes one page, or one page for each frame of an animation.'),
   pair('png-to-gif', 'png', 'gif', ['convert png to gif'], 'The image is reduced to at most 256 colors, which suits logos and simple graphics.'),
   pair('jpg-to-gif', 'jpg', 'gif', ['jpeg to gif', 'convert jpg to gif'], 'A photo is reduced to at most 256 colors, so expect some banding in gradients.'),
   pair('webp-to-gif', 'webp', 'gif', ['animated webp to gif', 'convert webp to gif'], 'Animated WebP files stay animated where the browser can read their frames.'),

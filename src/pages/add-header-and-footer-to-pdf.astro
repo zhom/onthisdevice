@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import PdfHeaderFooter from '@/components/tools/files/pdf/PdfHeaderFooter.tsx'
+---
+
+<ToolLayout slug="add-header-and-footer-to-pdf">
+  <PdfHeaderFooter client:load />
+  <Fragment slot="explainer">
+    <h2>How to add a header and footer</h2>
+    <ol>
+      <li>Drop the PDF. The preview shows its first pages with the text.</li>
+      <li>Type into the fields for left, center and right. The buttons put in values such as the page number or the date.</li>
+      <li>Choose the pages and press Add header and footer.</li>
+    </ol>
+    <h2>Values that change</h2>
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th scope="col">In the field</th><th scope="col">On the page</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>{'{page}'}</code></td><td>The number of this page</td></tr>
+          <tr><td><code>{'{total}'}</code></td><td>The number of the last page</td></tr>
+          <tr><td><code>{'{date}'}</code></td><td>Today, in the format of your language</td></tr>
+          <tr><td><code>{'{file}'}</code></td><td>The file name without .pdf</td></tr>
+          <tr><td><code>{'{title}'}</code></td><td>The title that is stored in the PDF</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Good to know</h2>
+    <ul>
+      <li>The content of the page does not change or move. The new text is written on top.</li>
+      <li>Rotated pages get the text at the edge that you see at the top.</li>
+      <li>Only page numbers? <a href="/add-page-numbers-to-pdf">Add Page Numbers to PDF</a> has fewer fields. For court files with fixed digits, use <a href="/bates-numbering-pdf">Bates Numbering</a>.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

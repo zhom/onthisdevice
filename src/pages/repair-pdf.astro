@@ -1,0 +1,27 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import RepairPdf from '@/components/tools/files/pdf/RepairPdf.tsx'
+---
+
+<ToolLayout slug="repair-pdf">
+  <RepairPdf client:load />
+  <Fragment slot="explainer">
+    <h2>How the repair works</h2>
+    <p>
+      A PDF is a collection of numbered parts, with a table at the end that says where each part starts. Most programs read that table first and stop when it is wrong.
+      This tool ignores it. It searches the file for every part, unpacks what it can, and writes a new file with a new table and a new list of pages.
+    </p>
+    <h2>Why PDFs break</h2>
+    <ul>
+      <li>The download or the copy to a USB stick stopped before the end.</li>
+      <li>A mail program or a server changed line ends, or put its own text before the file.</li>
+      <li>A program crashed while it saved the file.</li>
+      <li>The disk or the memory card has bad blocks.</li>
+    </ul>
+    <h2>If the file cannot be saved</h2>
+    <p>
+      Look for another copy: the sent mail, the trash, an earlier version in your cloud storage. A file that has the right size but holds only zeros has no PDF in it any more.
+      Pictures sometimes survive on pages that do not. Try <a href="/extract-images-from-pdf">Extract Images from PDF</a> with the repaired file.
+    </p>
+  </Fragment>
+</ToolLayout>

@@ -3,6 +3,8 @@ import type { Faq, Tool } from '@/lib/tools/types'
 import { fitDescription } from '@/lib/convert/units/registry'
 import { FORMATS, IMAGE_PAIRS, type ImagePairSpec } from './formats'
 
+/** Pairs that came after the first set. */
+const NEW = new Set(['heic-to-avif', 'bmp-to-pdf', 'gif-to-apng', 'gif-to-pdf'])
 const LOSSY = new Set(['jpg', 'webp', 'avif', 'pdf'])
 
 function pairFaq(p: ImagePairSpec): Faq | null {
@@ -21,6 +23,16 @@ function pairFaq(p: ImagePairSpec): Faq | null {
     return {
       q: 'How does the tracing work?',
       a: 'The image is reduced to a few colors, and the edge of each color area becomes lines and curves in an SVG. Fewer colors and lower detail give simpler shapes and a smaller file. Photos need many colors, which makes large files.',
+    }
+  if (p.to === 'apng')
+    return {
+      q: 'Why does the file end in .png?',
+      a: 'An APNG is a valid PNG, and more programs open that ending. Browsers play the animation. Other programs show the first frame.',
+    }
+  if (p.from === 'gif' && p.to === 'pdf')
+    return {
+      q: 'Can I get every frame of an animated GIF?',
+      a: 'Yes. Turn on One page for each frame. Without it, the PDF has the first frame only. A PDF cannot play an animation.',
     }
   if (p.from === 'gif' || p.to === 'gif' || p.from === 'webp')
     return {
@@ -117,6 +129,6 @@ export const imageTools: Tool[] = IMAGE_PAIRS.map((p) => {
     accepts: FORMATS[p.from].ext,
     faqs: faqs(p),
     related: [...(reverse ? [reverse] : []), ...siblings.slice(0, 4), 'image-converter'],
-    updated: '2026-11-07',
+    updated: NEW.has(p.slug) ? '2027-01-01' : '2026-11-07',
   }
 })

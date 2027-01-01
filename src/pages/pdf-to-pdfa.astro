@@ -1,0 +1,40 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro'
+import PdfToPdfA from '@/components/tools/files/pdf/PdfToPdfA.tsx'
+---
+
+<ToolLayout slug="pdf-to-pdfa">
+  <PdfToPdfA client:load />
+  <Fragment slot="explainer">
+    <h2>What PDF/A changes in a file</h2>
+    <p>
+      PDF/A is the ISO standard 19005 for documents that people must be able to open in many years. Such a file needs nothing from outside.
+      The converter makes these changes:
+    </p>
+    <ul>
+      <li>Fonts that the file only names, such as Helvetica or Arial, get their data.</li>
+      <li>A color profile says how the colors look, also for the four inks of print files.</li>
+      <li>Scripts, sound, video and links that start programs are removed.</li>
+      <li>The title, the author and the dates are written a second time in the form that archives read (XMP).</li>
+    </ul>
+    <h2>The three standards</h2>
+    <div class="overflow-x-auto">
+      <table>
+        <thead>
+          <tr><th scope="col">Standard</th><th scope="col">Based on</th><th scope="col">What it allows</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>PDF/A-1b</td><td>PDF 1.4</td><td>No transparent parts, no layers, no attached files</td></tr>
+          <tr><td>PDF/A-2b</td><td>PDF 1.7</td><td>Transparent parts, layers and JPEG 2000 pictures</td></tr>
+          <tr><td>PDF/A-3b</td><td>PDF 1.7</td><td>As PDF/A-2b, and attached files of any kind</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Before you convert</h2>
+    <ul>
+      <li>A PDF from a word processor that you still have is better exported again. Word and LibreOffice can save PDF/A themselves.</li>
+      <li>Make a scan searchable with <a href="/ocr-pdf">OCR PDF</a> first. A picture alone is valid PDF/A, but nobody can search it.</li>
+      <li>Remove the password with <a href="/unlock-pdf">Unlock PDF</a>. The standard allows none.</li>
+    </ul>
+  </Fragment>
+</ToolLayout>

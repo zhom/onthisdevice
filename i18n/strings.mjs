@@ -11,7 +11,7 @@ const EXT = ['', '.ts', '.tsx', '.astro', '/index.ts', '/index.tsx']
 /** Code that runs on every page. */
 const EVERYWHERE = ['src/components/site/palette-mount.tsx', 'src/components/site/search/drop-mount.tsx', 'src/components/site/motion.ts', 'src/components/site/Header.astro', 'src/components/site/ShareBar.astro']
 /** Holds no interface text, or only text that the pages print themselves. */
-export const SKIP = /^src\/(?:data|worker|lib\/tools|lib\/i18n)\/|^src\/lib\/(?:facts|search\/(?:synonyms|build))\.ts$|\.d\.ts$/
+export const SKIP = /^src\/(?:data|worker|lib\/tools|lib\/i18n)\/|^src\/lib\/(?:facts|search\/(?:synonyms|build))\.ts$|^src\/lib\/files\/pdf\/(?:archival|paint)\/|^src\/lib\/files\/pdf\/(?:booklet|objects|repair|running-text|skew|split-size|web\/(?:book|collect|frame|mhtml|paginate|prepare|sources))\.ts$|\.d\.ts$/
 
 function* walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

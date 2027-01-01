@@ -16,7 +16,6 @@ const DECODER: Record<string, string> = {
   tiff: 'a TIFF decoder in the page reads every page (LZW, Deflate, PackBits and JPEG compression)',
   svg: 'the browser draws the vectors at the width you choose',
   gif: 'the browser decodes the frames',
-
 }
 const ENCODER: Record<string, string> = {
   jpg: 'the page writes a progressive JPG at the quality you set',
@@ -24,6 +23,7 @@ const ENCODER: Record<string, string> = {
   webp: 'the page writes a WebP file, lossy or lossless',
   avif: 'the page writes an AVIF file at the quality you set',
   gif: 'the colors are reduced to at most 256 and the page writes the GIF',
+  apng: 'the page writes one PNG that holds the changed area of each frame, so no color is lost',
   bmp: 'the pixels are written as an uncompressed BMP: 24-bit, or 32-bit with transparency',
   tiff: 'the pixels are written as a TIFF with lossless Deflate compression, one page per image',
   ico: 'each icon size is scaled from the image, saved as PNG and packed into one ICO file',

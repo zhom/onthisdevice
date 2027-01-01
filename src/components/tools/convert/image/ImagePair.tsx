@@ -46,7 +46,7 @@ interface Done {
 }
 
 const ICO_SIZES = [16, 24, 32, 48, 64, 128, 256]
-const PREVIEWABLE = new Set<OutFormat>(['jpg', 'png', 'webp', 'avif', 'gif', 'bmp', 'ico', 'svg'])
+const PREVIEWABLE = new Set<OutFormat>(['jpg', 'png', 'webp', 'avif', 'gif', 'apng', 'bmp', 'ico', 'svg'])
 
 function defaults(from: InFormat, to: OutFormat): ImageOptions {
   return {
@@ -58,7 +58,7 @@ function defaults(from: InFormat, to: OutFormat): ImageOptions {
     icoSizes: [16, 32, 48, 64, 128, 256],
     traceColors: from === 'jpg' ? 8 : 16,
     traceDetail: 'medium',
-    keepAnimation: true,
+    keepAnimation: to !== 'pdf',
     passThroughJpeg: from === 'jfif',
     pdfPage: 'image',
   }
@@ -299,7 +299,7 @@ export default function ImagePair({ from, to, fromLabel, toLabel, accept }: Imag
                 <span className="num text-sm text-muted-foreground">{opts.background ?? '#ffffff'}</span>
               </div>
             </div>
-          ) : ['png', 'webp', 'gif', 'bmp', 'tiff', 'ico', 'svg'].includes(to) ? (
+          ) : ['png', 'webp', 'gif', 'apng', 'bmp', 'tiff', 'ico', 'svg'].includes(to) ? (
             <div className="flex items-center gap-2 self-start pt-6">
               <Switch id={`${uid}-fill`} checked={opts.background !== null} onCheckedChange={(v) => set('background', v ? '#ffffff' : null)} />
               <Label htmlFor={`${uid}-fill`}>Fill transparent areas with white</Label>
@@ -319,6 +319,12 @@ export default function ImagePair({ from, to, fromLabel, toLabel, accept }: Imag
             <div className="flex items-center gap-2 self-start pt-6">
               <Switch id={`${uid}-anim`} checked={opts.keepAnimation} onCheckedChange={(v) => set('keepAnimation', v)} />
               <Label htmlFor={`${uid}-anim`}>Keep the animation</Label>
+            </div>
+          ) : null}
+          {from === 'gif' && to === 'pdf' ? (
+            <div className="flex items-center gap-2 self-start pt-6">
+              <Switch id={`${uid}-frames`} checked={opts.keepAnimation} onCheckedChange={(v) => set('keepAnimation', v)} />
+              <Label htmlFor={`${uid}-frames`}>One page for each frame</Label>
             </div>
           ) : null}
           {to === 'svg' ? (
